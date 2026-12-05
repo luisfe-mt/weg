@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"sie\", \"right\": \"ihm\", \"tag\": \"case\", \"hint\": \"Check the pronoun: who is receiving the book, and which case does the verb 'geben' require for the recipient?\", \"rule\": \"The verb 'geben' takes the dative case for the recipient, so 'sie' (accusative) must be changed to 'ihm' (dative).\"}]}","tokens":659}

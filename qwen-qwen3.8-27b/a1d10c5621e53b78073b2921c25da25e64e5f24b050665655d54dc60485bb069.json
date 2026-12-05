@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"nicht Zeit heute\", \"right\": \"heute keine Zeit\", \"tag\": \"word-order\", \"hint\": \"In German, the time expression usually comes before the object, and 'no time' is expressed with 'keine'.\", \"rule\": \"Time adverbs like 'heute' typically precede the object, and the negation of 'Zeit' is 'keine Zeit'.\"}]}","tokens":657}

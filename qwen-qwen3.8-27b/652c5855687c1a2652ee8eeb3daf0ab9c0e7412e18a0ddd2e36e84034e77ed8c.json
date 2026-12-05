@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"deshalb ich bin\", \"right\": \"deshalb bin ich\", \"tag\": \"word-order\", \"hint\": \"Check the position of the verb after the conjunction 'deshalb'.\", \"rule\": \"After 'deshalb', the main verb must come in second position, before the subject.\"}]}","tokens":645}

@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"Arzt bekommen\", \"right\": \"zum Arzt gehen\", \"tag\": \"lexical\", \"hint\": \"You cannot 'get' a doctor; you need to go to them.\", \"rule\": \"To visit a doctor, use the verb 'gehen' with the preposition 'zum' (zu + dem), as in 'zum Arzt gehen'.\"}]}","tokens":646}

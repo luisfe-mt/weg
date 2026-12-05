@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"auf den\", \"right\": \"am\", \"tag\": \"lexical\", \"hint\": \"Check which preposition is used with specific dates in German.\", \"rule\": \"Specific dates require the preposition 'am' (e.g., am 3. Mai).\"}]}","tokens":634}

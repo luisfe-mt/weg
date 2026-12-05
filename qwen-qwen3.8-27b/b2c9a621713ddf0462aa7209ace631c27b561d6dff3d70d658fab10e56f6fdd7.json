@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"gestiegen sind kaufen\", \"right\": \"gestiegen sind, kaufen\", \"tag\": \"punctuation\", \"hint\": \"Falta una coma para separar la oración subordinada de la principal.\", \"rule\": \"Después de una oración subordinada iniciada por 'obwohl' se coloca una coma antes del verbo de la oración principal.\"}]}","tokens":655}
