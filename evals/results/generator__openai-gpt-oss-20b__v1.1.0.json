@@ -1,0 +1,1786 @@
+{
+  "role": "generator",
+  "model": "openai/gpt-oss-20b",
+  "promptVersion": "1.1.0",
+  "date": "2026-12-05",
+  "sample": null,
+  "metric": "texts at 95% known (with one retry)",
+  "score": 0.73,
+  "bar": 0.9,
+  "pass": false,
+  "limits": [],
+  "items": 100,
+  "invalid": 5,
+  "extra": {
+    "first attempt": "53.0%"
+  },
+  "failures": [
+    "lt-a1-004 (A1.1): 88.6% then 90.9%; unknown: hellen, Bett, Küche, Balkon",
+    "lt-a1-008 (A1.1): 85.0% then 89.7%; unknown: Müller, Grundwissen, schicken, Start",
+    "lt-a1-009 (A1.1): 88.6% then 91.1%; unknown: Film, fit, sich, dass",
+    "lt-a1-010 (A1.1): 74.4% then 83.8%; unknown: Garten, Kunst, zentral, Reisender, Wurst, sich",
+    "lt-a1-014 (A1.2): 85.4% then 87.5%; unknown: A, melden, Müller, Ankunft, Spaß, einziehen",
+    "lt-a1-015 (A1.2): 83.3% then 91.3%; unknown: Schmied, Hauptstraße, schicken, Vertrag",
+    "lt-a1-016 (A1.2): 93.1% then 93.1%; unknown: grün, gelb, Verkehr, ruhig",
+    "lt-a1-017 (A1.2): 87.5% then 87.5%; unknown: Büro, Bericht, zufrieden, werden, Aufgabe, dass, wachsen",
+    "lt-a2-001 (A2.1): 89.2% then 89.3%; unknown: werden",
+    "lt-a2-002 (A2.1): 90.7% then 92.5%; unknown: Lindenstraße, statt, Bescheid, ob"
+  ],
+  "records": [
+    {
+      "id": "lt-a1-001",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9705882352941176,
+        "unknown": [
+          "glücklich"
+        ],
+        "text": "Meine Familie ist klein. Ich habe einen Vater, eine Mutter, einen Bruder und eine Schwester. Wir wohnen in einer Wohnung. Wir essen zusammen. Mein Bruder spielt Fußball. Meine Schwester liest Bücher. Wir sind glücklich."
+      }
+    },
+    {
+      "id": "lt-a1-002",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Hallo, ich bin Anna.\n– Hallo Anna, ich bin Max.\n– Wo wohnst du?\n– Ich wohne in Berlin.\n– Und wie alt bist du?\n– Ich bin 22 Jahre alt.\n– Was machst du gern?\n– Ich lerne Deutsch und spiele Fußball.\n– Ich wohne bei Freundin.\n– Schön!"
+      }
+    },
+    {
+      "id": "lt-a1-003",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9354838709677419,
+        "unknown": [
+          "können",
+          "Glas"
+        ],
+        "text": "Hallo, ich habe Hunger. Ich möchte ein Brötchen mit Käse und Butter. Kannst du mir bitte ein Glas Wasser geben? Danke, bis später. Wir sehen uns morgen nach dem Kurs Heute."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Hallo, ich habe Hunger. Ich möchte ein Brötchen mit Käse und Butter. Bitte gib mir Wasser. Danke, bis später. Wir sehen uns morgen nach dem Kurs."
+      }
+    },
+    {
+      "id": "lt-a1-004",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.8863636363636364,
+        "unknown": [
+          "hellen",
+          "freundlich",
+          "Bett",
+          "Küche",
+          "Balkon"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Das Zimmer ist hell und freundlich. Ich habe ein Bett, einen Tisch und einen Stuhl. Die Küche ist klein, aber gut. Ich esse gern Pizza und trinke Kaffee. Ich mag Brot und Milch. Der Balkon ist aber schön."
+      },
+      "retry": {
+        "share": 0.9090909090909091,
+        "unknown": [
+          "hellen",
+          "Bett",
+          "Küche",
+          "Balkon"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Das Zimmer ist hell und nett. Ich habe ein Bett, einen Tisch und einen Stuhl. Die Küche ist klein, aber gut. Ich esse gern Pizza und trinke Kaffee. Ich mag Brot und Milch. Der Balkon ist aber schön."
+      }
+    },
+    {
+      "id": "lt-a1-005",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.8205128205128205,
+        "unknown": [
+          "Freizeit",
+          "treffen",
+          "Park",
+          "spazieren",
+          "warten",
+          "Bescheid",
+          "bald"
+        ],
+        "text": "Freizeit: Am Samstag um 15 Uhr treffen wir uns im Park. Wir gehen spazieren, spielen Karten und trinken Kaffee. Bitte bringe ein Buch mit. Wir freuen uns auf dich. Wir warten auf deine Antwort. Bitte sag uns Bescheid. Bis bald!"
+      },
+      "retry": {
+        "share": 0.972972972972973,
+        "unknown": [
+          "Garten"
+        ],
+        "text": "Zeit: Am Samstag um 15 Uhr kommen wir im Garten. Wir gehen gehen, spielen Karten und trinken Kaffee. Bitte bringe ein Buch mit. Wir freuen uns auf dich. Wir bleiben auf deine Antwort. Bitte sag uns Antwort. Jetzt!"
+      }
+    },
+    {
+      "id": "lt-a1-006",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9791666666666666,
+        "unknown": [
+          "Büro"
+        ],
+        "text": "Ich stehe um sieben Uhr. Ich frühstücke mit Brot und Kaffee. Ich gehe zur Uni. Ich lerne Deutsch. Ich esse Mittagessen in der Mensa. Ich arbeite im Büro. Ich gehe nach Hause. Ich koche Abendessen. Ich lese ein Buch. Ich schlafe um zehn Uhr. Nach Haus schlafen schon."
+      }
+    },
+    {
+      "id": "lt-a1-007",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Guten Morgen, hast du Hunger?\n– Ja, ich habe ein Brot.\n– Hast du Kaffee?\n– Nein, ich trinke Wasser.\n– Hast du noch etwas?\n– Nein, ich bin gut.\n– Dann gehen wir essen.\n– Ich bin gut noch.\n– Wir essen Pizza heute."
+      }
+    },
+    {
+      "id": "lt-a1-008",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.85,
+        "unknown": [
+          "Müller",
+          "anmelden",
+          "Grundkenntnis",
+          "senden",
+          "Kursbeginn",
+          "bald"
+        ],
+        "text": "Hallo Frau Müller, ich möchte mich für den Deutschkurs anmelden. Ich bin Student aus Spanien und habe bereits Grundkenntnisse. Bitte senden Sie mir Infos zu Kursbeginn und Kosten. Danke und Gruß, Carlos. Ich freue mich sehr auf die neue Lernzeit. Bis bald"
+      },
+      "retry": {
+        "share": 0.8974358974358975,
+        "unknown": [
+          "Müller",
+          "Grundwissen",
+          "schicken",
+          "Start"
+        ],
+        "text": "Hallo Frau Müller,\nich möchte mich für den Deutschkurs machen. Ich bin Student aus Spanien und habe bereits Grundwissen. Bitte schicken Sie mir Infos zu Start und Kosten. Danke und Gruß, Carlos. Ich freue mich sehr auf die neue Lernzeit. Jetzt"
+      }
+    },
+    {
+      "id": "lt-a1-009",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.8863636363636364,
+        "unknown": [
+          "Kino",
+          "namens",
+          "sportlich",
+          "lachen",
+          "wenn"
+        ],
+        "text": "Meine Freunde sind nett. Sie wohnen in Berlin. Wir gehen oft zusammen ins Kino. Ich habe einen Freund namens Max. Er ist sportlich. Wir spielen Fußball. Wir essen Pizza. Wir lachen viel. Wir trinken Kaffee nach dem Spiel. Wir freuen uns immer, wenn wir Zeit haben."
+      },
+      "retry": {
+        "share": 0.9111111111111111,
+        "unknown": [
+          "Film",
+          "fit",
+          "sich",
+          "dass"
+        ],
+        "text": "Meine Freunde sind nett. Sie wohnen in Berlin. Wir gehen oft zusammen ins Film. Ich habe einen Freund der Max. Er ist fit. Wir spielen Fußball. Wir essen Pizza. Wir sich freuen viel. Wir trinken Kaffee nach dem Spiel. Wir freuen uns immer, dass wir Zeit haben."
+      }
+    },
+    {
+      "id": "lt-a1-010",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.7435897435897436,
+        "unknown": [
+          "Park",
+          "Museum",
+          "Fluss",
+          "fließen",
+          "Mitte",
+          "Tourist",
+          "spazieren",
+          "Currywurst",
+          "lachen",
+          "gemeinsam"
+        ],
+        "text": "Die Stadt Berlin ist groß und schön. Viele Menschen wohnen hier. Es gibt viele Parks und Museen. Der Fluss Spree fließt durch die Mitte. Jeden Tag gehen Touristen hier spazieren und essen Currywurst. Nach dem Mittagessen trinken Kaffee und lachen gemeinsam."
+      },
+      "retry": {
+        "share": 0.8378378378378378,
+        "unknown": [
+          "Garten",
+          "Kunst",
+          "zentral",
+          "Reisender",
+          "Wurst",
+          "sich"
+        ],
+        "text": "Berlin ist groß und schön. Viele Menschen wohnen hier. Es gibt viele Garten und Kunst. Wasser geht durch die zentral. Jeden Tag gehen Reisender hier gehen und essen Wurst. Nach dem Mittagessen trinken Kaffee und freuen sich zusammen."
+      }
+    },
+    {
+      "id": "lt-a1-011",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9361702127659575,
+        "unknown": [
+          "lachen",
+          "Spaß",
+          "Baum"
+        ],
+        "text": "Ich gehe heute Abend ins Kino. Wir sehen einen Film. Danach essen wir Pizza. Wir lachen und sprechen. Es macht Spaß. Wir bleiben bis spät. Dann gehen wir nach Hause. Morgen früh gehen wir spazieren. Wir sehen Bäume. Wir trinken Kaffee. Wir freuen uns heute und morgen."
+      },
+      "retry": {
+        "share": 0.9574468085106383,
+        "unknown": [
+          "reden",
+          "Baum"
+        ],
+        "text": "Ich gehe heute Abend ins Kino. Wir sehen einen Film. Danach essen wir Pizza. Wir reden und sprechen. Es macht gut. Wir bleiben bis spät. Dann gehen wir nach Hause. Morgen früh gehen wir spazieren. Wir sehen Bäume. Wir trinken Kaffee. Wir freuen uns heute und morgen."
+      }
+    },
+    {
+      "id": "lt-a1-012",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9322033898305084,
+        "unknown": [
+          "fühlen",
+          "ausruhen",
+          "wünschen"
+        ],
+        "text": "– Hallo, ich habe Kopfschmerzen.\n– Du kannst ein Glas Wasser trinken.\n– Du musst die Tablette nehmen.\n– Trinke jetzt, und fühl dich besser.\n– Ich fühle mich schlecht.\n– Du solltest dich ausruhen.\n– Du kannst ein Buch lesen.\n– Du musst schlafen.\n– Gute Nacht.\n– geht Praxis.\n– Du musst einen Termin machen.\n– Du kannst die Apotheke besuchen.\n– Du solltest Rezept mitbringen.\n– Ich wünsche gute Besserung."
+      },
+      "retry": {
+        "share": 0.9827586206896551,
+        "unknown": [
+          "fühlen"
+        ],
+        "text": "– Hallo, ich habe Kopfschmerzen.\n– Du kannst ein Glas Wasser trinken.\n– Du musst die Tablette nehmen.\n– Trinke jetzt, und fühl dich besser.\n– Ich bin schlecht.\n– Du solltest schlafen.\n– Du kannst ein Buch lesen.\n– Du musst schlafen.\n– Gute Nacht.\n– Gehe zur Praxis.\n– Du musst einen Termin machen.\n– Du kannst die Apotheke besuchen.\n– Du solltest Rezept mitbringen.\n– Ich bitte gute Besserung."
+      }
+    },
+    {
+      "id": "lt-a1-013",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9574468085106383,
+        "unknown": [
+          "grün",
+          "weil"
+        ],
+        "text": "Ich fahre mit dem Bus zur Uni. Der Bus fährt jeden Tag. Ich muss früh aufstehen, um nicht zu spät zu kommen. Ich sehe die Ampel, sie ist grün. Ich gehe zur Haltestelle und warte. Ich nehme den Bus, weil er schnell ist. Ich komme sicher heute."
+      }
+    },
+    {
+      "id": "lt-a1-014",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.8541666666666666,
+        "unknown": [
+          "A",
+          "Koffer",
+          "melden",
+          "Müller",
+          "Ankunft",
+          "Spaß",
+          "einziehen"
+        ],
+        "text": "Liebe Studenten, ihr könnt ab morgen in der WG 12A wohnen. Die Miete ist 300 Euro pro Monat. Bitte bringt eure Koffer mit. Wir freuen uns, euch zu sehen. Meldet euch bei Frau Müller. Viele Grüße. Wir warten auf eure Ankunft. Viel Spaß beim Einziehen und gute Zeit Heute."
+      },
+      "retry": {
+        "share": 0.875,
+        "unknown": [
+          "A",
+          "melden",
+          "Müller",
+          "Ankunft",
+          "Spaß",
+          "einziehen"
+        ],
+        "text": "Liebe Studenten, ihr könnt ab morgen in der WG 12A wohnen. Die Miete ist 300 Euro pro Monat. Bitte bringt eure Taschen mit. Wir freuen uns, euch zu sehen. Meldet euch bei Frau Müller. Viele Grüße. Wir warten auf eure Ankunft. Viel Spaß beim Einziehen und gute Zeit Heute."
+      }
+    },
+    {
+      "id": "lt-a1-015",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.8333333333333334,
+        "unknown": [
+          "Müller",
+          "mitteilen",
+          "dass",
+          "Lindenstraße",
+          "werden",
+          "monatlich",
+          "senden",
+          "Mietvertrag"
+        ],
+        "text": "Hallo Herr Müller, ich muss Ihnen mitteilen, dass ich ab dem 1. September in der Wohnung Nr. 12 auf der Lindenstraße wohnen werde. Ich kann die Miete von 450 Euro monatlich zahlen. Bitte senden Sie mir die Mietvertrag und die Schlüssel. Danke und Grüße, Anna Ich freue mich auf die neue Wohnung und 48."
+      },
+      "retry": {
+        "share": 0.9130434782608695,
+        "unknown": [
+          "Schmied",
+          "Hauptstraße",
+          "schicken",
+          "Vertrag"
+        ],
+        "text": "Hallo Herr Schmidt, ich muss Ihnen sagen, ab dem 1. September in der Wohnung Nr. 12 auf der Hauptstraße wohnen. Ich kann die Miete von 450 Euro pro Monat zahlen. Bitte schicken Sie mir den Vertrag und die Schlüssel. Danke und Grüße, Anna Ich freue mich auf die neue Wohnung und 48."
+      }
+    },
+    {
+      "id": "lt-a1-016",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9310344827586207,
+        "unknown": [
+          "grün",
+          "gelb",
+          "Verkehr",
+          "ruhig"
+        ],
+        "text": "Der Bus fährt jeden Tag von der Schule zur Universität. Er fährt schnell und hält an jeder Haltestelle. Die Ampel zeigt grün, gelb und rot. Man wartet an der Kreuzung. Die Fahrkarte kostet zwei Euro. Man kann mit dem Fahrrad oder zu Fuß gehen. Der Verkehr ist ruhig. Man kann auch mit dem Bus fahren und die Stadt."
+      },
+      "retry": {
+        "share": 0.9310344827586207,
+        "unknown": [
+          "grün",
+          "gelb",
+          "Verkehr",
+          "ruhig"
+        ],
+        "text": "Der Bus fährt jeden Tag von der Schule zur Universität. Er fährt schnell und hält an jeder Haltestelle. Die Ampel zeigt grün, gelb und rot. Man wartet an der Kreuzung. Die Fahrkarte kostet zwei Euro. Man kann mit dem Fahrrad oder zu Fuß gehen. Der Verkehr ist ruhig. Man kann auch mit dem Bus fahren und die Stadt."
+      }
+    },
+    {
+      "id": "lt-a1-017",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.875,
+        "unknown": [
+          "Büro",
+          "Bericht",
+          "zufrieden",
+          "werden",
+          "Aufgabe",
+          "dass",
+          "wachsen"
+        ],
+        "text": "Ich arbeite in einem kleinen Büro. Heute habe ich viel Arbeit. Ich habe einen Bericht geschrieben. Danach bin ich nach Hause gegangen. Dort habe ich gegessen. Ich bin müde, aber zufrieden. Morgen werde ich wieder arbeiten. Ich freue mich auf neue Aufgaben. Ich denke, dass die Arbeit gut ist. Wir lernen viel und wir wachsen gemeinsam."
+      },
+      "retry": {
+        "share": 0.875,
+        "unknown": [
+          "Büro",
+          "Bericht",
+          "zufrieden",
+          "werden",
+          "Aufgabe",
+          "dass",
+          "wachsen"
+        ],
+        "text": "Ich arbeite in einem kleinen Büro. Heute habe ich viel Arbeit. Ich habe einen Bericht geschrieben. Danach bin ich nach Hause gegangen. Dort habe ich gegessen. Ich bin müde, aber zufrieden. Morgen werde ich wieder arbeiten. Ich freue mich auf neue Aufgaben. Ich denke, dass die Arbeit gut ist. Wir lernen viel und wir wachsen gemeinsam."
+      }
+    },
+    {
+      "id": "lt-a1-018",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9649122807017544,
+        "unknown": [
+          "hi",
+          "hin"
+        ],
+        "text": "– Hallo! Ich bin Anna. Ich wohne in der Stadt.\n– Hi Anna! Ich bin Ben. Ich komme aus Berlin.\n– Du bist in der Stadt? Ja, ich wohne hier.\n– Wo wohnst du? Ich wohne in der Nähe des Bahnhofs.\n– Der Bahnhof ist gut. Ich muss oft dort hin.\n– Du kannst mit dem Bus fahren. Der Bus ist schnell.\n– Danke, Ben! Ich gehe jetzt. Tschüss!"
+      }
+    },
+    {
+      "id": "lt-a1-019",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9705882352941176,
+        "unknown": [
+          "ob"
+        ],
+        "text": "Hallo! Wir wollen ein kleines Fest am Samstag. Du darfst kommen. Bring ein Getränk mit. Wir spielen Musik und essen Kuchen. Bitte sag mir, ob du dabei bist. Wir freuen uns sehr. Bis dann!"
+      }
+    },
+    {
+      "id": "lt-a1-020",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9454545454545454,
+        "unknown": [
+          "sauber",
+          "Kleiderschrank",
+          "wenn"
+        ],
+        "text": "Ich wohne in einer klein WG in Berlin. Mein Zimmer ist hell und sauber. Ich habe einen Schreibtisch, ein Bett und einen Kleiderschrank. Jeden Tag mache ich Frühstück, lese Buch und spiele Musik. Meine Mitbewohner ist nett und wir kochen oft zusammen. Wir trinken Kaffee und trinken Wasser, wenn wir müde sind und wir schlafen heute."
+      },
+      "retry": {
+        "share": 0.9642857142857143,
+        "unknown": [
+          "rein",
+          "falls"
+        ],
+        "text": "Ich wohne in einer kleinen WG in Berlin. Mein Zimmer ist hell und rein. Ich habe einen Schreibtisch, ein Bett und einen Schrank. Jeden Tag mache ich Frühstück, lese ein Buch und spiele Musik. Meine Mitbewohnerin ist nett und wir kochen oft zusammen. Wir trinken Kaffee und trinken Wasser, falls wir müde sind und wir schlafen heute."
+      }
+    },
+    {
+      "id": "lt-a2-001",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.8923076923076924,
+        "unknown": [
+          "online",
+          "aufregen",
+          "weil",
+          "Brandenburger",
+          "genießen",
+          "zufrieden",
+          "zurückkehren"
+        ],
+        "text": "Ich bin gestern nach Berlin geflogen. Ich habe mein Ticket online gebucht. Ich war sehr aufgeregt, weil ich die Stadt noch nie besucht hatte. Ich habe die Sehenswürdigkeiten gesehen, wie das Brandenburger Tor und den Reichstag. Ich habe dort ein Foto gemacht. Ich habe auch ein Café besucht, das sehr gemütlich war. Ich habe dort ein Sandwich gegessen. Ich habe die Stadt sehr genossen und bin zufrieden zurückgekehrt."
+      },
+      "retry": {
+        "share": 0.8928571428571429,
+        "unknown": [
+          "werden"
+        ],
+        "text": "Gestern bin nach Berlin geflogen. Mein Ticket wurde gebucht. Ich war sehr positiv, da ich die Stadt noch nie besucht hatte. Die Sehenswürdigkeiten wurden gesehen, wie das Tor und der Reichstag. Dort wurde ein Foto gemacht. Auch ein Café wurde besucht, das sehr gemütlich war. Dort wurde ein Sandwich gegessen. Die Stadt wurde sehr positiv gesehen und kam zurück."
+      }
+    },
+    {
+      "id": "lt-a2-002",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9074074074074074,
+        "unknown": [
+          "Lindenstraße",
+          "statt",
+          "werden",
+          "Bescheid",
+          "ob"
+        ],
+        "text": "Hallo Anna,\n\nich möchte dich zu meinem Geburtstag einladen. Wir feiern am Samstag, den 12. Juli, um 18 Uhr. Die Feier findet in meinem Haus in der Lindenstraße statt. Wir werden grillen, Musik hören und Spiele spielen. Bitte sag mir bis zum 5. Juli Bescheid, ob du kommen kannst. Ich freue mich sehr auf deine Gesellschaft.\n\nLiebe Grüße,\nLukas"
+      },
+      "retry": {
+        "share": 0.9245283018867925,
+        "unknown": [
+          "Lindenstraße",
+          "statt",
+          "Bescheid",
+          "ob"
+        ],
+        "text": "Hallo Anna,\n\nich möchte dich zu meinem Geburtstag einladen. Wir feiern am Samstag, den 12. Juli, um 18 Uhr. Die Feier findet in meinem Haus in der Lindenstraße statt. Wir grillen, hören Musik und spielen Spiele. Bitte sag mir bis zum 5. Juli Bescheid, ob du kommen kannst. Ich freue mich sehr auf deine Gesellschaft.\n\nLiebe Grüße,\nLukas"
+      }
+    },
+    {
+      "id": "lt-a2-003",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.7954545454545454,
+        "unknown": [
+          "fühlen",
+          "aufsuchen",
+          "werden",
+          "schlimm",
+          "täglich",
+          "einnehmen",
+          "verschlechtern",
+          "sich",
+          "ausruhen",
+          "Kontrolle",
+          "zurückkehren",
+          "Wenn",
+          "ernst",
+          "frühzeitig",
+          "schätzen",
+          "Ratschlag"
+        ],
+        "text": "– Ich habe seit gestern Grippe und fühle mich schlecht.\n– Du solltest sofort einen Arzt aufsuchen, sonst wird es schlimmer.\n– Der Arzt im Krankenhaus hat mir ein Rezept gegeben.\n– Ich muss die Medikamente täglich einnehmen, sonst verschlechtert sich die Situation.\n– Du solltest auch viel Wasser trinken und dich ausruhen.\n– Ich werde morgen zur Kontrolle zurückkehren.\n– Wenn du dich besser fühlst, kannst du wieder arbeiten.\n– Wir sollten die Gesundheit ernst nehmen und frühzeitig handeln.\n– Danke für die Hilfe, ich schätze deine Ratschläge sehr.\n– Du bist immer eine gute Unterstützung, danke!"
+      },
+      "retry": {
+        "share": 0.7954545454545454,
+        "unknown": [
+          "fühlen",
+          "aufsuchen",
+          "werden",
+          "schlimm",
+          "täglich",
+          "einnehmen",
+          "verschlechtern",
+          "sich",
+          "ausruhen",
+          "Kontrolle",
+          "zurückkehren",
+          "Wenn",
+          "ernst",
+          "frühzeitig",
+          "schätzen",
+          "Ratschlag"
+        ],
+        "text": "– Ich habe seit gestern Grippe und fühle mich schlecht.\n– Du solltest sofort einen Arzt aufsuchen, sonst wird es schlimmer.\n– Der Arzt im Krankenhaus hat mir ein Rezept gegeben.\n– Ich muss die Medikamente täglich einnehmen, sonst verschlechtert sich die Situation.\n– Du solltest auch viel Wasser trinken und dich ausruhen.\n– Ich werde morgen zur Kontrolle zurückkehren.\n– Wenn du dich besser fühlst, kannst du wieder arbeiten.\n– Wir sollten die Gesundheit ernst nehmen und frühzeitig handeln.\n– Danke für die Hilfe, ich schätze deine Ratschläge sehr.\n– Du bist immer eine gute Unterstützung, danke!"
+      }
+    },
+    {
+      "id": "lt-a2-004",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.948051948051948,
+        "unknown": [
+          "Kissen",
+          "benutzen",
+          "genießen",
+          "täglich"
+        ],
+        "text": "Ich wohne in einer kleinen Wohngemeinschaft. Wir haben ein großes Zimmer. Ich stelle mein Bett dort. Ich lege die Kissen auf das Bett. Wir sitzen im Wohnzimmer. Wir essen gemeinsam. Wir gehen oft in die Küche. Wir benutzen die Küche. Wir kochen zusammen. Wir haben einen Tisch. Wir sitzen an dem Tisch. Wir trinken Kaffee. Wir sprechen über die Woche. Wir planen die nächste Woche. Wir freuen uns auf die Ferien. Wir genießen das Leben täglich freundlich."
+      },
+      "retry": {
+        "share": 0.9864864864864865,
+        "unknown": [
+          "Kissen"
+        ],
+        "text": "Ich wohne in einer kleinen Wohngemeinschaft. Wir haben ein großes Zimmer. Ich stelle mein Bett dort. Ich lege die Kissen auf das Bett. Wir sitzen im Wohnzimmer. Wir essen gemeinsam. Wir gehen oft in die Küche. Wir nutzen die Küche. Wir kochen zusammen. Wir haben einen Tisch. Wir sitzen an dem Tisch. Wir trinken Kaffee. Wir sprechen über die Woche. Wir planen die nächste Woche. Wir freuen uns auf die Ferien. Wir leben freundlich."
+      }
+    },
+    {
+      "id": "lt-a2-005",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.8823529411764706,
+        "unknown": [
+          "bewerben",
+          "Vorstellungsgespräch",
+          "werden",
+          "weil",
+          "Fähigkeit",
+          "dass",
+          "Cafeteria",
+          "sparen"
+        ],
+        "text": "Ich habe gestern die Stelle bei der Firma bekommen. Ich habe mich dort beworben und die Einladung zum Vorstellungsgespräch bekommen. Ich werde nächste Woche dort arbeiten. Ich freue mich sehr, weil ich meine Fähigkeiten verbessern kann. Ich hoffe, dass alles gut läuft. Viele Grüße. Ich habe auch einen Nebenjob als Kellner in der Cafeteria. Das hilft mir, mein Geld zu sparen. Ich plane neues Projekt für meine Zukunft."
+      },
+      "retry": {
+        "share": 0.9692307692307692,
+        "unknown": [
+          "anmelden",
+          "Interview"
+        ],
+        "text": "Ich habe gestern die Stelle bei der Firma bekommen. Ich habe mich dort angemeldet und die Einladung zum Interview bekommen. Ich bin nächste Woche dort. Ich freue mich sehr, da ich meine Kraft verbessern kann. Ich hoffe, alles gut läuft. Viele Grüße. Ich habe auch einen Nebenjob als Kellner im Café. Das hilft mir, mein Geld zu halten. Ich plane neues Projekt für meine Zukunft."
+      }
+    },
+    {
+      "id": "lt-a2-006",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9315068493150684,
+        "unknown": [
+          "eingemeldet",
+          "auspacken",
+          "erkunden",
+          "Brandenburger",
+          "glücklich"
+        ],
+        "text": "Ich bin gestern früh am Flughafen angekommen. Ich habe mein Gepäck abgeholt und bin zum Bahnhof gefahren. Dort habe ich den Zug nach Berlin genommen. Ich bin in der Stadt angekommen und habe mich im Hotel eingemeldet. Ich habe meine Tasche ausgepackt und habe ein bisschen gegessen. Danach habe ich die Stadt erkundet. Ich habe das Brandenburger Tor gesehen und habe Fotos gemacht. Ich bin jetzt glücklich und freue mich auf die nächsten Tage."
+      },
+      "retry": {
+        "share": 0.9722222222222222,
+        "unknown": [
+          "anmelden",
+          "froh"
+        ],
+        "text": "Ich bin gestern früh am Flughafen angekommen. Ich habe mein Gepäck abgeholt und bin zum Bahnhof gefahren. Dort habe ich den Zug nach Berlin genommen. Ich bin in der Stadt angekommen und habe mich im Hotel angemeldet. Ich habe meine Tasche gepackt und habe ein bisschen gegessen. Danach habe ich die Stadt besucht. Ich habe das Tor gesehen und habe Fotos gemacht. Ich bin jetzt froh und freue mich auf die nächsten Tage."
+      }
+    },
+    {
+      "id": "lt-a2-007",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.7272727272727273,
+        "unknown": [
+          "vermieten",
+          "Hausverwaltung",
+          "monatlich",
+          "inklusive",
+          "Nebenkosten",
+          "Verwaltung",
+          "Schlüsselübergabe",
+          "Kooperation",
+          "wünschen"
+        ],
+        "text": "Wohnung seit September 2024 erneut vermietet. Allein wohnen bestimmt. Gerne melden vor dem 15. September bei Hausverwaltung. Miete 600 Euro monatlich, inklusive Nebenkosten. Fragen? Rufen Verwaltung an. Schlüsselübergabe 20. September. Danke Kooperation. Wir wünschen allen viel Spaß."
+      },
+      "retry": {
+        "share": 0.7272727272727273,
+        "unknown": [
+          "vermieten",
+          "Hausverwaltung",
+          "monatlich",
+          "inklusive",
+          "Nebenkosten",
+          "Verwaltung",
+          "Schlüsselübergabe",
+          "Kooperation",
+          "wünschen"
+        ],
+        "text": "Wohnung seit September 2024 erneut vermietet. Allein wohnen bestimmt. Gerne melden vor dem 15. September bei Hausverwaltung. Miete 600 Euro monatlich, inklusive Nebenkosten. Fragen? Rufen Verwaltung an. Schlüsselübergabe 20. September. Danke Kooperation. Wir wünschen allen viel Spaß."
+      }
+    },
+    {
+      "id": "lt-a2-008",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9032258064516129,
+        "unknown": [
+          "Lindenstraße",
+          "weil",
+          "Nachbar",
+          "einziehen",
+          "ob",
+          "Mark"
+        ],
+        "text": "Hallo Anna,\nich habe gestern die neue Wohnung in der Lindenstraße gesehen. Sie ist klein, aber sehr hell. Ich habe mich entschieden, dort zu wohnen, weil die Miete günstig ist. Die Nachbarn sind freundlich und die Wohnung hat einen Balkon. Ich plane, nächste Woche einzuziehen. Bitte sag mir, ob du noch Fragen hast. Ich freue mich, dich bald zu sehen.\nLiebe Grüße,\nMark"
+      },
+      "retry": {
+        "share": 0.9193548387096774,
+        "unknown": [
+          "Lindenstraße",
+          "Nachbar",
+          "einziehen",
+          "ob",
+          "Mark"
+        ],
+        "text": "Hallo Anna,\nich habe gestern die neue Wohnung in der Lindenstraße gesehen. Sie ist klein, aber sehr hell. Ich habe mich entschieden, dort zu wohnen, denn die Miete günstig ist. Die Nachbarn sind freundlich und die Wohnung hat einen Balkon. Ich plane, nächste Woche einzuziehen. Bitte sag mir, ob du noch Fragen hast. Ich freue mich, dich bald zu sehen.\nLiebe Grüße,\nMark"
+      }
+    },
+    {
+      "id": "lt-a2-009",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0,
+        "unknown": [],
+        "text": "–"
+      },
+      "retry": {
+        "share": 0.8769230769230769,
+        "unknown": [
+          "Modell",
+          "Abteilung",
+          "Elektronik",
+          "weil",
+          "Ladegerät",
+          "Quittung"
+        ],
+        "text": "– Hallo, ich brauche ein neues Handy.\n– Welches Modell möchtest du?\n– Ich will ein günstiges, aber gutes Modell.\n– Dann schaue ich in die Abteilung für Elektronik.\n– Dort gibt es viele Angebote.\n– Ich wähle das blaue, weil es mir gefällt.\n– Möchtest du auch ein Ladegerät?\n– Ja, bitte.\n– Hier, das ist ein gutes Ladegerät.\n– Danke, ich zahle mit Karte.\n– Alles klar, hier ist deine Quittung.\n– Danke, bis bald!"
+      }
+    },
+    {
+      "id": "lt-a2-010",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9518072289156626,
+        "unknown": [
+          "lachen",
+          "Garten",
+          "einander",
+          "singen"
+        ],
+        "text": "Meine Familie ist klein. Ich habe einen Bruder und eine Schwester. Wir wohnen zusammen im Haus. Mein Vater arbeitet in der Bank. Meine Mutter kocht gern. Jeden Sonntag essen wir zusammen. Wir spielen Karten und lachen viel. Meine Schwester hat einen Hund. Der Hund läuft gern im Garten. Wir gehen oft spazieren. Meine Familie ist sehr freundlich. Wir helfen einander. Ich liebe meine Familie sehr. Wir feiern Weihnachten zusammen. Wir schenken kleine Geschenke. Meine Mutter singt gern. Mein Vater liest. Wir haben Spaß."
+      }
+    },
+    {
+      "id": "lt-a2-011",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9090909090909091,
+        "unknown": [
+          "Unterzeichnung"
+        ],
+        "text": "Sehr geehrte Damen und Herren\nbitten Unterzeichnung Vertrag\nMit freundlichen Grüßen"
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Sehr geehrte Damen und Herren,\nbitten um Unterschrift des Vertrags.\nMit freundlichen Grüßen"
+      }
+    },
+    {
+      "id": "lt-a2-012",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Ich möchte in einer ruhigen Wohnung wohnen, weil ich dort besser lernen kann. Ich frage mich, ob die Miete zu hoch ist. Ich finde, dass die Wohnung kleiner ist als die meiner Freunde. Ich hoffe, dass ich bald einen Mietvertrag unterschreiben kann."
+      }
+    },
+    {
+      "id": "lt-a2-013",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Hallo, ich möchte ein Konto eröffnen.\n– Warum brauchen Sie ein Konto?\n– Ich muss Geld überweisen, weil ich ein Studium in Berlin beginne.\n– Haben Sie die Unterlagen?\n– Ja, hier ist die Kopie meines Ausweises und die Bestätigung der Universität.\n– Wir brauchen noch die Unterschrift.\n– Ich unterschreibe jetzt.\n– Das Konto ist eröffnet, Sie können Geld abheben.\n– Danke, ich überweise den Betrag sofort.\n– Bitte geben Sie die Geheimzahl ein, um die Überweisung abzuschließen."
+      }
+    },
+    {
+      "id": "lt-a2-014",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9285714285714286,
+        "unknown": [
+          "Nachbarschaft",
+          "bellen",
+          "Spielzeug",
+          "langweilen",
+          "Lächeln",
+          "wohlfühlen"
+        ],
+        "text": "Ich habe gestern ein neues Kind in der Nachbarschaft gesehen. Es hat einen kleinen Hund, der laut bellt. Ich habe ihm gesagt, dass er ruhig sein soll, weil der Hund Angst hat. Der Hund hat mich noch nicht gesehen, aber er hat mich sofort erkannt. Ich habe ihm ein Spielzeug gegeben, damit er sich nicht langweilt. Ich habe ihm gesagt, dass er hier wohnen kann, weil die Familie freundlich ist. Ich habe ihm ein Lächeln gegeben, weil ich hoffe, dass er sich hier wohlfühlt."
+      },
+      "retry": {
+        "share": 0.9382716049382716,
+        "unknown": [
+          "bellen",
+          "Keks",
+          "langweilen",
+          "Lächeln",
+          "wohlfühlen"
+        ],
+        "text": "Ich habe gestern einen neuen Nachbarn gesehen. Er hat einen kleinen Hund, der laut bellt. Ich habe ihm gesagt, dass er ruhig sein soll, weil der Hund Angst hat. Der Hund hat mich noch nicht gesehen, aber er hat mich sofort erkannt. Ich habe ihm ein Keks gegeben, damit er sich nicht langweilt. Ich habe ihm gesagt, dass er hier wohnen kann, weil die Familie freundlich ist. Ich habe ihm ein Lächeln gegeben, weil ich hoffe, dass er sich hier wohlfühlt."
+      }
+    },
+    {
+      "id": "lt-a2-015",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9787234042553191,
+        "unknown": [
+          "entgegennehmen"
+        ],
+        "text": "Hallo Nachbar,\nIch wollte dir mitteilen, dass ich nächste Woche ein Paket abholen muss. Wenn du Zeit hast, könntest du bitte das Paket für mich entgegennehmen? Ich würde dir dafür ein kleines Geschenk geben. Bitte sag mir Bescheid, ob du dabei sein kannst. Danke und bis bald!"
+      }
+    },
+    {
+      "id": "lt-a2-016",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9,
+        "unknown": [
+          "Verkäufer",
+          "Bekleidungsgeschäft",
+          "Auswahl",
+          "benutzen",
+          "Tablet",
+          "anordnen",
+          "sichtbar",
+          "korrigieren"
+        ],
+        "text": "Ich habe einen neuen Job als Verkäuferin in einem kleinen Bekleidungsgeschäft. Jeden Tag muss ich Kunden freundlich begrüßen und ihnen bei der Auswahl helfen. Ich benutze ein Tablet, um die Preise zu prüfen und die Waren zu bestellen. Manchmal muss ich die Regale neu anordnen, damit die Produkte besser sichtbar sind. Ich arbeite mit Kollegen zusammen, die mir oft Tipps geben. Wenn ich einen Fehler mache, korrigiere ich ihn sofort. Ich freue mich, dass ich in diesem Team arbeiten darf."
+      }
+    },
+    {
+      "id": "lt-a2-017",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9294117647058824,
+        "unknown": [
+          "Verkehr",
+          "Stau",
+          "verbringen",
+          "einführen",
+          "Sitzplatz",
+          "erkunden"
+        ],
+        "text": "Der Verkehr in der Stadt ist heute sehr schnell. Wenn die Ampel grün wird, fahren die Autos weiter. Das ist schneller als früher, weil die Straßen breiter sind. Die Menschen wollen weniger Zeit im Stau verbringen. Deshalb hat die Stadt ein neues Modell für Busse eingeführt. Diese Busse sind größer und haben mehr Sitzplätze. Sie fahren regelmäßig und sind sicherer als die alten Busse. Wenn man die Busse nutzt, kann man die Zeit besser nutzen. Das ist der beste Weg, um die Stadt zu erkunden."
+      },
+      "retry": {
+        "share": 0.9294117647058824,
+        "unknown": [
+          "Verkehr",
+          "Stau",
+          "verbringen",
+          "einführen",
+          "Sitzplatz",
+          "erkunden"
+        ],
+        "text": "Der Verkehr in der Stadt ist heute sehr schnell. Wenn die Ampel grün wird, fahren die Autos weiter. Das ist schneller als früher, weil die Straßen breiter sind. Die Menschen wollen weniger Zeit im Stau verbringen. Deshalb hat die Stadt ein neues Modell für Busse eingeführt. Diese Busse sind größer und haben mehr Sitzplätze. Sie fahren regelmäßig und sind sicherer als die alten Busse. Wenn man die Busse nutzt, kann man die Zeit besser nutzen. Das ist der beste Weg, um die Stadt zu erkunden."
+      }
+    },
+    {
+      "id": "lt-a2-018",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9838709677419355,
+        "unknown": [
+          "vorbereiten"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\nich möchte meinen Aufenthaltstitel verlängern. Der aktuelle Termin läuft bald ab. Ich habe die Unterlagen vorbereitet und möchte wissen, ob ich sie online einreichen kann. Bitte teilen Sie mir mit, welche Dokumente noch fehlen. Ich würde gern einen Termin am nächsten Dienstag vereinbaren, weil ich sonst die Frist verpasse. Vielen Dank für Ihre Hilfe. Mit freundlichen Grüßen,\nMax Mustermann"
+      }
+    },
+    {
+      "id": "lt-a2-019",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.95,
+        "unknown": [
+          "Verkäufer"
+        ],
+        "text": "Kunde: Ich habe ein defekt Gerät gekauft.\nVerkäufer: Möchten Sie es umtauschen?\nKunde: Ja, das Gerät ist defekt, ich möchte es zurückgeben.\nVerkäufer: Könnten Sie mir die Quittung zeigen.\nKunde: Hier ist die Quittung, ich habe sie gestern erhalten.\nVerkäufer: Ich prüfe das Gerät, wenn es defekt ist, geben wir Ersatz, noch nicht mehr, dass es funktioniert.\nKunde: Ich hoffe, das ist kein Problem, ich möchte es reparieren.\nVerkäufer: Wir können es reparieren, wenn Sie es zurückschicken.\nKunde: Könnten Sie mir die Kosten erstatten.\nVerkäufer: Wir erstatten die Kosten, wenn das Gerät beschädigt ist.\nKunde: Ich hoffe, dass es funktioniert."
+      }
+    },
+    {
+      "id": "lt-a2-020",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9558823529411765,
+        "unknown": [
+          "vorbereiten",
+          "Zahlung",
+          "erledigen"
+        ],
+        "text": "Ich bin Student und muss einen Antrag bei der Ausländerbehörde stellen. Ich habe die Unterlage vorbereitet, weil ich die Frist nicht verpassen will. Der Mitarbeiterin sagte, dass ich die Kopie des Ausweises unterschreiben muss. Ich frage, ob ich die Gebühr online überweisen kann. Wenn ich die Zahlung erledige, bekomme ich einen Bescheid. Dann kann ich meinen Aufenthaltstitel verlängern. Ich freue mich, weil ich bald in Deutschland bleiben darf."
+      }
+    },
+    {
+      "id": "lt-b1-001",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9478260869565217,
+        "unknown": [
+          "erkunden",
+          "entlangging",
+          "Passant",
+          "Hauptstraße",
+          "folgen",
+          "kehren"
+        ],
+        "text": "Ich bin gestern in Berlin angekommen. Als ich die U-Bahn verließ, sah ich viele Menschen. Obwohl es regnete, fühlte ich mich glücklich. Ich hatte einen Plan, die Stadt zu erkunden. Während ich die Straße entlangging, hörte ich Musik aus einem Café. Ich fragte einen Passanten nach dem Weg. Er sagte, die Hauptstraße sei nur ein paar Minuten entfernt. Ich folgte ihm und kam an einem großen Park. Dort traf ich einen Freund, der mir die Stadt zeigte. Wir sprachen über Kultur und Geschichte. Danach gingen wir in ein Restaurant. Ich bestellte ein vegetarisches Gericht. Wir lachten und genossen das Essen. Am Abend kehrte ich in mein Hotel zurück. Ich war zufrieden mit meinem ersten Tag in Berlin."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Ich bin gestern in Berlin angekommen. Als ich die U-Bahn verließ, sah ich viele Menschen. Obwohl es regnete, fühlte ich mich glücklich. Ich hatte einen Plan, die Stadt zu sehen. Während ich die Straße ging, hörte ich Musik aus einem Café. Ich fragte einen Menschen nach dem Weg. Er sagte, der Hauptweg sei nur ein paar Minuten entfernt. Ich ging ihm und kam an einem großen Park. Dort traf ich einen Freund, der mir die Stadt zeigte. Wir sprachen über Kultur und Geschichte. Danach gingen wir in ein Restaurant. Ich bestellte ein vegetarisches Gericht. Wir lachten und genossen das Essen. Am Abend ging ich zurück zu meinem Hotel. Ich war zufrieden mit meinem ersten Tag in Berlin."
+      }
+    },
+    {
+      "id": "lt-b1-002",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9104477611940298,
+        "unknown": [
+          "Wohnblock",
+          "Gemeinschaftsfläche",
+          "Zusammenleben",
+          "angenehm",
+          "Gegend",
+          "Spaziergang"
+        ],
+        "text": "Hallo, ich möchte dir von meinem neuen Wohnort erzählen. Der Wohnblock, in dem ich wohne, hat eine große Gemeinschaftsfläche. Dort gibt es einen Garten, in dem wir gemeinsam grillen können. Außerdem gibt es einen Gemeinschaftsraum, in dem wir oft Spiele spielen. Ich finde, dass das Zusammenleben hier sehr angenehm ist. Wenn du auch in dieser Gegend wohnst, lass uns doch mal zusammen einen Spaziergang machen. Viele Grüße"
+      },
+      "retry": {
+        "share": 0.9508196721311475,
+        "unknown": [
+          "Wohnhaus",
+          "Zusammenleben",
+          "Spaziergang"
+        ],
+        "text": "Hallo, ich möchte dir von meinem neuen Wohnhaus erzählen. Das Haus, in dem ich wohne, hat einen großen Garten. Dort können wir gemeinsam grillen. Außerdem gibt es einen Gemeinschaftsraum, in dem wir oft Spiele spielen. Ich finde, dass das Zusammenleben hier sehr gut ist. Wenn du auch in dieser Stadt wohnst, lass uns doch mal zusammen einen Spaziergang machen. Viele Grüße"
+      }
+    },
+    {
+      "id": "lt-b1-003",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.8617021276595744,
+        "unknown": [
+          "Arbeitsbedingungen",
+          "flexibel",
+          "ausstatten",
+          "Führungskraft",
+          "Angestellter",
+          "Arbeitsbelastung",
+          "Bezahlung",
+          "fair",
+          "dokumentieren"
+        ],
+        "text": "Der Bericht beschreibt die Arbeitsbedingungen in einer großen Firma. Die Mitarbeiter arbeiten acht Stunden täglich. Die Arbeitszeit ist flexibel, weil die Firma einen Plan hat. Die Arbeitsplätze sind sauber und gut ausgestattet. Die Führungskräfte beraten die Angestellten regelmäßig. Die Arbeitsbelastung ist hoch, aber die Bezahlung ist fair. Die Firma hat einen Plan, die Arbeitsbedingungen zu verbessern. Die Mitarbeiter haben ein gutes Verhältnis zu ihren Vorgesetzten. Die Firma hat eine klare Regelung, die Arbeitszeit zu dokumentieren. Die Arbeitsbedingungen sind wichtig für die Gesundheit der Angestellten. Der Bericht zeigt, dass die Firma die Arbeitsbedingungen ernst nimmt."
+      },
+      "retry": {
+        "share": 0.9130434782608695,
+        "unknown": [
+          "Arbeitsumgebung",
+          "anpassbar",
+          "ausstatten",
+          "gerecht",
+          "aufzeichnen"
+        ],
+        "text": "Der Bericht beschreibt die Arbeitsumgebung in einer großen Firma. Die Mitarbeiter arbeiten acht Stunden täglich. Die Arbeitszeit ist anpassbar, weil die Firma einen Plan hat. Die Arbeitsplätze sind sauber und gut ausgestattet. Die Chefs beraten die Mitarbeiter regelmäßig. Das Arbeitspensum ist hoch, aber der Lohn ist gerecht. Die Firma hat einen Plan, die Arbeitsumgebung zu verbessern. Die Mitarbeiter haben ein gutes Verhältnis zu ihren Vorgesetzten. Die Firma hat eine klare Regelung, die Arbeitszeit aufzuzeichnen. Die Arbeitsumgebung ist wichtig für die Gesundheit der Mitarbeiter. Der Bericht zeigt, dass die Firma die Arbeitsumgebung ernst nimmt."
+      }
+    },
+    {
+      "id": "lt-b1-004",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9615384615384616,
+        "unknown": [
+          "bedrohen",
+          "zusammenarbeiten",
+          "erlassen",
+          "Industrie"
+        ],
+        "text": "Ich finde, dass die Umwelt sehr wichtig ist. Die Politiker wollen neue Pläne, die die Luft sauber halten. Obwohl die Kosten hoch sind, ist es notwendig, weil die Erde bedroht ist. Die Menschen, die Plastik benutzen, sollten es reduzieren. Die Organisationen, die Mülltrennung fördern, zeigen, dass es möglich ist. Wenn wir alle zusammenarbeiten, kann die Stadt sauber bleiben. Die Regierung, die Gesetze erlässt, muss die Industrie kontrollieren. Trotzdem gibt es noch viele Probleme. Die Kinder, die in der Schule lernen, brauchen mehr Wissen. Deshalb sollten wir mehr Projekte starten, die die Natur schützen. Ich glaube, dass jeder Verantwortung trägt, damit die Zukunft besser wird."
+      }
+    },
+    {
+      "id": "lt-b1-005",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.8829787234042553,
+        "unknown": [
+          "Grammatik",
+          "besprechen",
+          "N",
+          "Deklination",
+          "üben",
+          "indem",
+          "I",
+          "E",
+          "zukommen",
+          "Fortschritt"
+        ],
+        "text": "Hallo Anna,\n\nich habe einen Lernplan erstellt, den wir gemeinsam diskutieren können. Der Plan enthält einen Kurs, der sich mit der Grammatik beschäftigt, die wir in der letzten Woche besprochen haben. Wir werden die n‑Deklination üben, indem wir Sätze mit Präpositionen bilden. Außerdem plane ich, dass du die Technik des Futurs I lernst, damit du in Zukunft über deine Ziele sprechen kannst.\n\nIch lasse dir die Materialien per E‑Mail zukommen. Bitte prüfe sie und sag mir, ob du noch Fragen hast. Wir können dann nächste Woche ein Treffen vereinbaren, um die Fortschritte zu besprechen.\n\nViele Grüße,\nMax"
+      },
+      "retry": {
+        "share": 0.9565217391304348,
+        "unknown": [
+          "N",
+          "E",
+          "Fortschritt",
+          "besprechen"
+        ],
+        "text": "Hallo Anna,\n\nich habe einen Lernplan erstellt, den wir gemeinsam diskutieren können. Der Plan enthält einen Kurs, der sich mit der Sprache beschäftigt, die wir in der letzten Woche geredet haben. Wir werden die n‑Form machen, wenn wir Sätze mit Präpositionen bilden. Außerdem plane ich, dass du die Technik des Futurs lernst, damit du in Zukunft über deine Ziele sprechen kannst.\n\nIch lasse dir die Materialien per E‑Mail schicken. Bitte prüfe sie und sag mir, ob du noch Fragen hast. Wir können dann nächste Woche ein Treffen vereinbaren, um die Fortschritte besprechen.\n\nViele Grüße,\nMax"
+      }
+    },
+    {
+      "id": "lt-b1-006",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.8723404255319149,
+        "unknown": [
+          "Medienlandschaft",
+          "Radio",
+          "Fernsehen",
+          "Netzwerk",
+          "Smartphone",
+          "Geschwindigkeit",
+          "Medienunternehmen",
+          "Journalist",
+          "Fakt",
+          "recherchieren",
+          "Medienregulierung",
+          "unterhalten"
+        ],
+        "text": "Die Medienlandschaft hat sich stark verändert. Früher gab es nur Zeitungen und Radio. Heute gibt es Fernsehen, Internet und soziale Netzwerke. Viele Menschen nutzen Smartphones, um Nachrichten zu lesen. Das hat die Art, wie wir Informationen bekommen, verändert. Manche sagen, dass die Geschwindigkeit der Nachrichten wichtig ist. Andere warnen vor Falschmeldungen. Deshalb ist es wichtig, Quellen zu prüfen. Medienunternehmen arbeiten oft mit Journalisten zusammen, die Fakten recherchieren. In vielen Ländern gibt es Gesetze, die die Medienregulierung betreffen. Trotzdem bleibt die Debatte offen. Medien spielen eine entscheidende Rolle in der Gesellschaft. Sie informieren, bilden und unterhalten."
+      },
+      "retry": {
+        "share": 0.9340659340659341,
+        "unknown": [
+          "Rundfunk",
+          "Netzwerk",
+          "Tempo",
+          "Reporter",
+          "Tatsache",
+          "Medienrecht"
+        ],
+        "text": "Die Medienwelt hat sich stark verändert. Früher gab es nur Zeitungen und Rundfunk. Heute gibt es TV, Internet und soziale Netzwerke. Viele Menschen nutzen Handys, um Nachrichten zu lesen. Das hat die Art, wie wir Informationen bekommen, verändert. Manche sagen, dass das Tempo der Nachrichten wichtig ist. Andere warnen vor Falschmeldungen. Deshalb ist es wichtig, Quellen zu prüfen. Medienfirmen arbeiten oft mit Reportern zusammen, die Tatsachen suchen. In vielen Ländern gibt es Gesetze, die das Medienrecht betreffen. Trotzdem bleibt die Debatte offen. Medien spielen eine entscheidende Rolle in der Gesellschaft. Sie informieren, bilden und Spaß."
+      }
+    },
+    {
+      "id": "lt-b1-007",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9545454545454546,
+        "unknown": [
+          "Kerze",
+          "entwerfen",
+          "Option",
+          "Zutat",
+          "DJ"
+        ],
+        "text": "– Hallo, hast du schon die Einladung zum Stadtfest bekommen?\n– Ja, ich habe sie gestern erhalten. Ich freue mich sehr.\n– Ich auch. Wir sollten die Dekoration vorbereiten.\n– Richtig. Ich habe die Farben bestellt. Wir brauchen noch mehr Kerzen.\n– Ich kann die Kerzen aus dem Laden holen.\n– Danke. Wir sollten auch das Buffet planen.\n– Ich habe die Speisekarte entworfen. Wir brauchen vegetarische Optionen.\n– Das ist gut. Ich werde die Zutaten besorgen.\n– Wir sollten die Musik organisieren.\n– Ich kenne einen DJ, der gute Musik spielt.\n– Perfekt. Wir brauchen einen Tisch für die Getränke.\n– Ich habe einen Tisch reserviert. Wir brauchen noch einen Stuhl.\n– Ich bringe einen Stuhl mit.\n– Super. Wir sollten die Gäste informieren.\n– Ich schreibe eine Nachricht.\n– Ich rufe die Nachbarn an.\n– Wir sind bereit. Das Fest beginnt morgen.\n– Ich freue mich darauf. Viel Spaß!"
+      }
+    },
+    {
+      "id": "lt-b1-008",
+      "sublevel": "B1.1"
+    },
+    {
+      "id": "lt-b1-009",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9818181818181818,
+        "unknown": [
+          "Forschung"
+        ],
+        "text": "Hallo,\nIch möchte ein Studium beginnen. Ich habe einen Plan, der von der Universität angeboten wird. Die Universität hat einen Kurs, der sich mit der Forschung beschäftigt. Ich frage, ob ich mich anmelden kann. Ich werde die Unterlagen vorbereiten. Ich hoffe, dass die Universität mir helfen kann. Ich freue mich auf die Antwort.\nViele Grüße"
+      }
+    },
+    {
+      "id": "lt-b1-010",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9611650485436893,
+        "unknown": [
+          "Brücke",
+          "servieren",
+          "Verkehrssystem",
+          "Atmosphäre"
+        ],
+        "text": "Die Stadt ist groß und schön. Sie hat viele Straßen und Plätze. Die Menschen wohnen dort seit Jahren. Es gibt ein großes Museum, das viele Besucher anzieht. Der Fluss fließt durch die Mitte. Die Brücke ist alt und stark. In der Nähe gibt es einen Park mit Bäumen. Die Kinder spielen dort gern. Es gibt ein Café, das Kaffee und Kuchen serviert. Die Stadt hat ein gutes Verkehrssystem. Viele Busse fahren hier. Die Schule ist modern und hat viele Lernräume. Die Bibliothek ist ruhig und freundlich. Die Stadt ist bekannt für ihre Kultur und ihre Geschichte. Besucher fühlen sich willkommen und genießen die Atmosphäre."
+      }
+    },
+    {
+      "id": "lt-b1-011",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.875,
+        "unknown": [
+          "Projektmanager",
+          "Projektleitung",
+          "Fähigkeit",
+          "einbringen",
+          "strukturieren",
+          "Arbeitsweise",
+          "beitragen",
+          "erläutern"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich um die Stelle als Projektmanager in Ihrem Unternehmen. Ich habe bereits Erfahrung in der Projektleitung und möchte meine Fähigkeiten in Ihrem Team einbringen. Ich bin überzeugt, dass ich durch meine strukturierte Arbeitsweise und mein Engagement zum Erfolg Ihres Unternehmens beitragen kann. Ich freue mich darauf, meine Ideen in einem persönlichen Gespräch zu erläutern.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich um die Stelle als Leitung in Ihrem Unternehmen. Ich habe bereits Erfahrung in der Leitung und möchte in Ihrem Team arbeiten. Ich bin sicher, dass ich zum Erfolg Ihres Unternehmens helfen kann. Ich freue mich darauf, meine Ideen in einem persönlichen Gespräch zu sprechen.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+      }
+    },
+    {
+      "id": "lt-b1-012",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9333333333333333,
+        "unknown": [
+          "Herkunft",
+          "transparent",
+          "Herstellung",
+          "bereitstellen",
+          "irreführend",
+          "realistisch"
+        ],
+        "text": "Die Werbung wird oft als Mittel zur Beeinflussung des Konsumverhaltens genutzt. Wenn Verbraucher mehr über die Herkunft von Produkten wüssten, würde das Vertrauen steigen. Ich wünsche mir, dass Unternehmen ihre Werbung transparenter gestalten. Je mehr Informationen über die Herstellung bereitgestellt werden, desto weniger Zweifel entstehen. Die Werbung wird häufig als positiv dargestellt, obwohl sie manchmal irreführend sein kann. Wenn die Werbung realistisch wäre, würde sie das Vertrauen stärken. Ich wünsche mir, dass die Werbung nicht nur Produkte verkauft, sondern auch Werte vermittelt. Je mehr Verantwortung die Werbetreibenden übernehmen, desto besser für die Gesellschaft."
+      },
+      "retry": {
+        "share": 0.9333333333333333,
+        "unknown": [
+          "Herkunft",
+          "transparent",
+          "Herstellung",
+          "bereitstellen",
+          "irreführend",
+          "realistisch"
+        ],
+        "text": "Die Werbung wird oft als Mittel zur Beeinflussung des Konsumverhaltens genutzt. Wenn Verbraucher mehr über die Herkunft von Produkten wüssten, würde das Vertrauen steigen. Ich wünsche mir, dass Unternehmen ihre Werbung transparenter gestalten. Je mehr Informationen über die Herstellung bereitgestellt werden, desto weniger Zweifel entstehen. Die Werbung wird häufig als positiv dargestellt, obwohl sie manchmal irreführend sein kann. Wenn die Werbung realistisch wäre, würde sie das Vertrauen stärken. Ich wünsche mir, dass die Werbung nicht nur Produkte verkauft, sondern auch Werte vermittelt. Je mehr Verantwortung die Werbetreibenden übernehmen, desto besser für die Gesellschaft."
+      }
+    },
+    {
+      "id": "lt-b1-013",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9857142857142858,
+        "unknown": [
+          "Sauerstoff"
+        ],
+        "text": "Die Stadt plant ein neues Projekt. Es soll die Luft sauberer machen. Dafür wird ein Park gebaut. Der Park hat viele Bäume. Die Bäume spüren die Sonne. Sie geben Sauerstoff. Das Projekt ist wichtig. Es hilft, die Luft zu verbessern. Die Stadt arbeitet mit vielen Menschen. Sie wollen gemeinsam handeln. Das Ziel ist klar. Die Luft soll besser werden. Das Projekt ist ein Beispiel. Es zeigt, dass wir handeln können."
+      }
+    },
+    {
+      "id": "lt-b1-014",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.8539325842696629,
+        "unknown": [
+          "Elektroauto",
+          "verbreiten",
+          "Luftqualität",
+          "effizient",
+          "Batterie",
+          "Ladeinfrastruktur",
+          "zurücklegen",
+          "setzen",
+          "Umstellung",
+          "erfolgen",
+          "Nachhaltigkeit",
+          "kommend"
+        ],
+        "text": "Die Zukunft der Mobilität wird von neuen Technologien geprägt. Wenn Elektroautos weiter verbreitet sind, wird die Luftqualität deutlich besser. Unternehmen investieren in Forschung, um effizientere Batterien zu entwickeln. Wenn die Kosten sinken, wird der Kauf von Elektroautos für viele Menschen möglich. Gleichzeitig wird die Ladeinfrastruktur ausgebaut, damit lange Strecken sicher zurückgelegt werden können. Die Politik setzt auf Förderprogramme, damit die Umstellung schneller erfolgt. Wenn die Menschen mehr Wert auf Nachhaltigkeit legen, wird die Nachfrage nach umweltfreundlichen Verkehrsmitteln steigen. So wird die Mobilität in den kommenden Jahren sicherer, sauberer und günstiger."
+      },
+      "retry": {
+        "share": 0.9090909090909091,
+        "unknown": [
+          "verbreiten",
+          "Batterie",
+          "Ladeinfrastruktur",
+          "setzen",
+          "Umstellung",
+          "erfolgen",
+          "Nachhaltigkeit",
+          "kommend"
+        ],
+        "text": "Die Zukunft der Mobilität wird von neuen Technologien geprägt. Wenn Autos weiter verbreitet sind, wird die Luft deutlich besser. Unternehmen investieren in Forschung, um Batterien zu entwickeln. Wenn die Kosten sinken, wird der Kauf von Autos für viele Menschen möglich. Gleichzeitig wird die Ladeinfrastruktur ausgebaut, damit lange Strecken sicher gefahren werden können. Die Politik setzt auf Förderprogramme, damit die Umstellung schneller erfolgt. Wenn die Menschen mehr Wert auf Nachhaltigkeit legen, wird die Nachfrage nach umweltfreundlichen Verkehrsmitteln steigen. So wird die Mobilität in den kommenden Jahren sicherer, sauberer und günstiger."
+      }
+    },
+    {
+      "id": "lt-b1-015",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9130434782608695,
+        "unknown": [
+          "Mittagspause",
+          "Projektplanung",
+          "einführen",
+          "Anleitung",
+          "durchliest",
+          "loslegen"
+        ],
+        "text": "Hallo Team,\n\nich möchte euch über eine kleine Änderung informieren. Ab nächste Woche wird die Mittagspause um 12:30 Uhr beginnen. Das bedeutet, dass wir die Besprechung um 13:00 Uhr starten. Wenn ihr euch nicht einrichten könnt, sagt mir bitte Bescheid.\n\nAußerdem wird die neue Software für die Projektplanung eingeführt. Ich empfehle, dass ihr euch die Anleitung durchliest, bevor ihr loslegt. Falls ihr Fragen habt, könnt ihr mich jederzeit anrufen.\n\nViele Grüße,\nAnna"
+      },
+      "retry": {
+        "share": 0.9701492537313433,
+        "unknown": [
+          "Mittagspause",
+          "Projektplanung"
+        ],
+        "text": "Hallo Team,\n\nich möchte euch über eine kleine Änderung informieren. Ab nächste Woche beginnt die Mittagspause um 12:30 Uhr. Das bedeutet, dass wir die Besprechung um 13:00 Uhr starten. Wenn ihr euch nicht einrichten könnt, sagt mir bitte Bescheid.\n\nAußerdem wird die neue Software für die Projektplanung einleiten. Ich empfehle, dass ihr die Software nutzt, bevor ihr losgeht. Falls ihr Fragen habt, könnt ihr mich jederzeit anrufen.\n\nViele Grüße,\nAnna"
+      }
+    },
+    {
+      "id": "lt-b1-016",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9603960396039604,
+        "unknown": [
+          "Bürgerin",
+          "Stadtverwaltung",
+          "Schulung",
+          "lebendig"
+        ],
+        "text": "In der Stadt wird das ehrenamtliche Engagement immer wichtiger. Viele Menschen melden sich freiwillig, um bei Veranstaltungen zu helfen. Die Bürgermeisterin hat ein neues Programm gestartet, damit mehr Bürgerinnen und Bürger mithelfen können. Dabei werden die Helfer in kleinen Gruppen betreut, damit sie sich sicher fühlen. Das Ziel ist, dass die Stadt mehr soziale Projekte umsetzen kann. Die Helfer arbeiten in der Tafel, beim Aufräumen von Parks und bei der Organisation von Spendenaktionen. Durch diese Arbeit wird die Gemeinschaft gestärkt. Die Stadtverwaltung sorgt dafür, dass die Helfer ausreichend Schulungen erhalten. So kann jeder Beitrag sinnvoll sein und die Stadt bleibt lebendig."
+      }
+    },
+    {
+      "id": "lt-b1-017",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9523809523809523,
+        "unknown": [
+          "anpassen",
+          "verständlich",
+          "verdeutlichen",
+          "Aufmerksamkeit",
+          "Ressource"
+        ],
+        "text": "– Ich bin der Leiter des Clubs.\n– Wir vermitteln eine Präsentation über die Reform.\n– Die Präsentation wird vermittelt, um die Mitglieder zu informieren.\n– Ich wünsche, dass jeder die Inhalte versteht.\n– Wenn ihr Fragen habt, könnt ihr sie stellen.\n– Wir können die Präsentation anpassen, damit sie verständlich ist.\n– Bitte nutzt die Folien, um die Punkte zu verdeutlichen.\n– Ich möchte, dass ihr die Folien nutzt, um die Ideen zu zeigen.\n– Wir werden die Präsentation später online stellen.\n– Danke für eure Aufmerksamkeit, und viel Erfolg!\n– Der Club unterstützt euch bei der Vorbereitung.\n– Wir haben genügend Ressourcen, um euch zu helfen.\n– Nutzt die Software, um die Folien zu gestalten heute."
+      }
+    },
+    {
+      "id": "lt-b1-018",
+      "sublevel": "B1.2"
+    },
+    {
+      "id": "lt-b1-019",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9555555555555556,
+        "unknown": [
+          "Luftqualität",
+          "einführen",
+          "fortzubewegen",
+          "lebendig"
+        ],
+        "text": "In der Stadt wird die Mobilität immer wichtiger. Viele Menschen nutzen Carsharing, um die Umwelt zu schützen. Das Konzept ist einfach: Man leiht ein Auto für kurze Zeit und zahlt nur für die gefahrene Strecke. Dadurch wird der Verkehr reduziert und die Luftqualität verbessert. Die Stadt plant, mehr Fahrradwege zu bauen, damit Pendler sicher und schnell zur Arbeit gelangen. Außerdem wird ein neues Busnetz eingeführt, das alle Viertel verbindet. Diese Maßnahmen sollen die Mobilität für alle Bürger erleichtern. Wenn die Menschen mehr Möglichkeiten haben, sich fortzubewegen, wird die Stadt lebendiger und attraktiver."
+      }
+    },
+    {
+      "id": "lt-b1-020",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9473684210526315,
+        "unknown": [
+          "Kundenbetreuung",
+          "Vertrieb",
+          "Fähigkeit",
+          "motivieren"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich möchte mich um ein Praktikum in Ihrem Unternehmen bewerben. Ich habe bereits Erfahrung in der Kundenbetreuung gesammelt und möchte mein Wissen erweitern. Mein Ziel ist es, die Abläufe im Vertrieb zu verstehen und meine Fähigkeiten im Umgang mit Kunden zu verbessern. Ich bin motiviert, engagiert und bereit, Verantwortung zu übernehmen. Ich freue mich auf die Möglichkeit, Teil Ihres Teams zu werden und gemeinsam erfolgreich zu arbeiten.\n\nMit freundlichen Grüßen,\n[Name]"
+      },
+      "retry": {
+        "share": 0.9605263157894737,
+        "unknown": [
+          "Betreuung",
+          "Kompetenz",
+          "motivieren"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich möchte mich um ein Praktikum in Ihrem Unternehmen bewerben. Ich habe bereits Erfahrung in der Betreuung gesammelt und möchte mein Wissen erweitern. Mein Ziel ist es, die Abläufe im Verkauf zu verstehen und meine Kompetenzen im Umgang mit Kunden zu verbessern. Ich bin motiviert, engagiert und bereit, Verantwortung zu übernehmen. Ich freue mich auf die Möglichkeit, Teil Ihres Teams zu werden und gemeinsam erfolgreich zu arbeiten.\n\nMit freundlichen Grüßen,\n[Name]"
+      }
+    },
+    {
+      "id": "lt-b2-001",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9811320754716981,
+        "unknown": [
+          "weiterentwickeln"
+        ],
+        "text": "Ich finde, dass ein Studium wichtig ist. Es gibt viele Vorteile. Man lernt viel Wissen. Man kann später gut arbeiten. Auch wenn es manchmal schwer ist, lohnt es sich. Man kann neue Leute treffen. Man kann sich weiterentwickeln. Man kann später ein gutes Gehalt bekommen. Ich glaube, dass ein Studium die Zukunft verbessert."
+      }
+    },
+    {
+      "id": "lt-b2-002",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9764705882352941,
+        "unknown": [
+          "Stadtverwaltung",
+          "Bedürfnis"
+        ],
+        "text": "In Berlin ist die Wohnungssuche schwierig. Viele Menschen suchen nach einer kleinen Wohnung. Während die Mieten steigen, bleibt die Nachfrage hoch. Wohingegen die Stadtverwaltung versucht, neue Wohnungen zu bauen, dauert es lange. Dagegen gibt es viele Angebote, die nicht den Bedürfnissen entsprechen. Statt zu warten, nutzen manche Menschen Online-Plattformen. Sie vergleichen Preise und Lage. Wenn sie eine passende Wohnung finden, melden sie sich sofort. Manchmal muss man einen Mietvertrag unterschreiben. Danach kann man einziehen. Die Nachbarn heißen freundlich. Man merkt schnell, dass das Leben in Berlin spannend ist."
+      }
+    },
+    {
+      "id": "lt-b2-003",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9753086419753086,
+        "unknown": [
+          "Wichtigkeit",
+          "Effizienz"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich möchte höflich um Unterstützung bei der Anpassung meiner Wohnung bitten. Die aktuelle Situation ist nicht optimal, und ich sehe einen Wandel in den Bedürfnissen. Bitte gewähren Sie mir die Möglichkeit, die Räume neu zu organisieren. Ich erkenne die Wichtigkeit von Effizienz und möchte die Kapazität erhöhen. Die Anpassung soll regulär erfolgen, damit die Nutzung verbessert wird. Ich danke Ihnen für die Anerkennung meiner Anliegen und freue mich auf eine positive Antwort.\n\nMit freundlichen Grüßen,\n[Name]"
+      }
+    },
+    {
+      "id": "lt-b2-004",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9797979797979798,
+        "unknown": [
+          "Ressource",
+          "bereitstellen"
+        ],
+        "text": "Die aktuelle Studie zeigt, dass der Aufwand für Studierende in Deutschland steigt. In der Analyse wurden Daten von 1.200 Studierenden gesammelt. Die Ergebnisse zeigen, dass 65 % der Befragten mehr Zeit für Hausaufgaben benötigen. Die Grafik vergleicht die durchschnittliche Lernzeit pro Woche. Die Kurve steigt von 20 % im ersten Semester auf 35 % im dritten Semester. Die Studie betont, dass die Betreuung durch Dozenten entscheidend ist. Die Datenbank enthält auch Informationen zu den Kosten für Bücher. Die Ergebnisse zeigen, dass die Kosten im Durchschnitt 300 Euro pro Semester betragen. Die Studie schließt mit dem Hinweis, dass die Universität mehr Ressourcen bereitstellen sollte, um die Belastung zu reduzieren."
+      }
+    },
+    {
+      "id": "lt-b2-005",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9655172413793104,
+        "unknown": [
+          "auftauchen",
+          "Meeting",
+          "Arbeitsalltag",
+          "stressig"
+        ],
+        "text": "Im Büro muss jeder seine Aufgaben erledigen. Der Manager erklärt, dass die Regeln klar sind. Die Mitarbeiter arbeiten an Projekten, die von der Kommission genehmigt wurden. Man muss die Daten elektronisch vorlegen, damit die Abteilung die Ergebnisse prüfen kann. Wenn ein Problem auftaucht, kann man sich an den Ansprechpartner wenden. Der Chef sagt, dass die Qualität wichtig ist. Man muss die Arbeit rechtzeitig abschließen, sonst gibt es Verzögerungen. Die Kollegen unterstützen sich gegenseitig. Das Team arbeitet in kurzen Meetings, um die Ziele zu besprechen. Man kann die Aufgaben anpassen, wenn sich die Situation ändert. Der Arbeitsalltag ist manchmal stressig, aber man kann die Stimmung verbessern, indem man positiv bleibt. Das Ziel ist, die Projekte erfolgreich abzuschließen."
+      }
+    },
+    {
+      "id": "lt-b2-006",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9340659340659341,
+        "unknown": [
+          "Berichterstattung",
+          "objektiv",
+          "Reporter",
+          "tappen",
+          "übertreiben",
+          "Transparenz"
+        ],
+        "text": "Ich glaube, dass die Medien heute viel Einfluss haben. Viele Menschen hören von Nachrichten, die sie online finden. Oft wird berichtet, dass die Berichterstattung nicht immer objektiv ist. Ich habe gehört, dass manche Reporter versuchen, die Stimmung zu beeinflussen. Deshalb denke ich, dass es wichtig ist, kritisch zu bleiben. Wenn man sich nur auf eine Quelle verlässt, kann man leicht in die Falle tappen. Ich finde, dass die Medien Verantwortung tragen. Sie sollten versuchen, die Wahrheit zu zeigen, ohne zu übertreiben. Ich hoffe, dass die Zukunft der Medien mehr Transparenz bringt."
+      },
+      "retry": {
+        "share": 0.978021978021978,
+        "unknown": [
+          "vergrößern",
+          "Klarheit"
+        ],
+        "text": "Ich glaube, dass die Medien heute viel Einfluss haben. Viele Menschen hören von Nachrichten, die sie online finden. Oft wird berichtet, dass die Meldung nicht immer gut ist. Ich habe gehört, dass manche Mitarbeiter versuchen, die Stimmung zu beeinflussen. Deshalb denke ich, dass es wichtig ist, kritisch zu bleiben. Wenn man sich nur auf eine Quelle verlässt, kann man leicht in die Falle fallen. Ich finde, dass die Medien Verantwortung tragen. Sie sollten versuchen, die Wahrheit zu zeigen, ohne zu vergrößern. Ich hoffe, dass die Zukunft der Medien mehr Klarheit bringt."
+      }
+    },
+    {
+      "id": "lt-b2-007",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9120879120879121,
+        "unknown": [
+          "ausgeschrieben",
+          "Projektmanager",
+          "Projektleitung",
+          "strukturieren",
+          "Arbeitsweise",
+          "Kommunikationsstärke",
+          "vertiefen"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich um die ausgeschriebene Position als Projektmanager in Ihrem Unternehmen. Durch meine bisherige Tätigkeit als Projektmanager bei der Firma Innovatech konnte ich umfangreiche Erfahrung in der Planung, Umsetzung und Kontrolle von Projekten sammeln. Dabei habe ich stets darauf geachtet, die Ziele effizient zu erreichen und die Ressourcen optimal zu nutzen.\n\nIch bin überzeugt, dass meine Fähigkeiten in der Projektleitung, meine strukturierte Arbeitsweise und meine Kommunikationsstärke gut zu den Anforderungen dieser Position passen. Gerne möchte ich meine Kenntnisse in einem persönlichen Gespräch vertiefen.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich um die offene Position als Leiter in Ihrem Unternehmen. Durch meine bisherige Tätigkeit als Leiter bei der Firma Innovatech konnte ich umfangreiche Erfahrung in der Planung, Umsetzung und Kontrolle von Projekten sammeln. Dabei habe ich stets darauf geachtet, die Ziele effizient zu erreichen und die Ressourcen optimal zu nutzen.\n\nIch bin überzeugt, dass meine Fähigkeiten in der Leitung, meine ordentliche Arbeit und meine gute Kommunikation gut zu den Anforderungen dieser Position passen. Gerne möchte ich meine Kenntnisse in einem persönlichen Gespräch verstehen.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+      }
+    },
+    {
+      "id": "lt-b2-008",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.976,
+        "unknown": [
+          "Zulassung",
+          "Motivationsschreiben",
+          "überfordern"
+        ],
+        "text": "Ein Student aus Madrid wollte ein Studium in Berlin beginnen. Er hatte gehört, dass die Hochschule sehr gut ist. Er sagte, er würde dort studieren, wenn die Zulassung möglich sei. Die Kommission erklärte, dass die Plätze begrenzt seien. Er fragte, ob er noch eine Chance habe. Die Antwort war, dass er sich früh bewerben müsse. Er schrieb ein Motivationsschreiben. Die Personalabteilung sagte, dass er die Unterlagen einreichen müsse. Er reiste nach Berlin. Dort lernte er neue Leute kennen. Er fand die Atmosphäre freundlich. Er dachte, das Studium sei einfach. Doch die Prüfungen waren schwierig. Er fühlte sich überfordert. Er fragte die Dozenten um Hilfe. Sie sagten, er solle mehr Zeit investieren. Er arbeitete hart. Er bestand die Prüfungen. Er fühlte sich stolz. Er dachte, er hätte es geschafft."
+      }
+    },
+    {
+      "id": "lt-b2-009",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9846153846153847,
+        "unknown": [
+          "unfair"
+        ],
+        "text": "– Hallo, ich habe ein Problem mit meinem Studium. – Was ist los? – Ich habe keine Anerkennung für meine Arbeit bekommen. – Warum? – Der Professor hat gesagt, dass die Arbeit nicht den Standards entspricht. – Das ist unfair. – Ich denke, ich muss mich an die Institution wenden. – Das ist eine gute Idee. – Vielleicht kann ich einen Antrag stellen. – Ja, und ich hoffe, dass die Entscheidung positiv ausfällt. – Viel Glück!"
+      }
+    },
+    {
+      "id": "lt-b2-010",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9532710280373832,
+        "unknown": [
+          "Fremdsprache",
+          "ordnungsgemäß",
+          "strukturieren",
+          "ausdrücken",
+          "Schatz"
+        ],
+        "text": "Sprache verbindet Menschen. Sie ist ein Prinzip, das Menschen auf jeder Ebene verbindet. Wenn wir sprechen, vermuten wir, dass wir verstanden werden. Das Ministerium für Bildung fördert die Integration von Fremdsprachen. Es gibt Programme, die das Wissen erweitern. In der Schule lernen Kinder Spanisch, Englisch und Deutsch. Sie nutzen elektronische Lernplattformen. Der Unterricht ist ordnungsgemäß strukturiert. Lehrer erklären die Regeln klar. Schüler üben, sprechen und schreiben. Sie erhalten Feedback. Das Ziel ist, dass sie sich bewusst fühlen. Sie können ihre Gedanken ausdrücken. Sprache ist ein Faktor für gesellschaftlichen Fortschritt. Sie schafft Verständnis. Sie reduziert Missverständnisse. Sie stärkt die Gemeinschaft. Sprache ist ein wertvoller Schatz, den wir schützen sollten."
+      }
+    },
+    {
+      "id": "lt-b2-011",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9620253164556962,
+        "unknown": [
+          "ausgeschrieben",
+          "Ausdrucksweise",
+          "moderieren"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich bewerbe mich um die ausgeschriebene Position als Moderator in Ihrem Unternehmen. Meine Erfahrung in der Presse und mein Talent für klare Ausdrucksweise machen mich zu einem geeigneten Kandidaten. Ich habe bereits mehrere Projekte moderiert und dabei stets die Bedürfnisse der Zuschauer berücksichtigt. Meine Leidenschaft für Medien und mein Engagement für Qualität zeichnen mich aus. Ich freue mich darauf, meine Fähigkeiten in Ihrem Team einzubringen und gemeinsam erfolgreich zu arbeiten.\n\nMit freundlichen Grüßen,\n[Name]"
+      }
+    },
+    {
+      "id": "lt-b2-012",
+      "sublevel": "B2.2"
+    },
+    {
+      "id": "lt-b2-013",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9661016949152542,
+        "unknown": [
+          "benachteiligen",
+          "Lehrplan",
+          "schulen",
+          "motivierender"
+        ],
+        "text": "Die Bildung wird als Schlüssel zur Zukunft gesehen. Viele Menschen glauben, dass ein guter Abschluss die Tür zu besseren Jobs öffnet. Deshalb wird in vielen Ländern viel Geld in Schulen investiert. Der Staat plant, die Lernbedingungen zu verbessern. Er will, dass alle Kinder gleiche Chancen bekommen. Das Prinzip der Chancengleichheit ist wichtig. Man muss dafür sorgen, dass niemand benachteiligt wird. Deshalb wird die Lehrpläne regelmäßig aktualisiert. Die Lehrerinnen und Lehrer werden geschult, um moderne Methoden einzusetzen. So soll das Lernen motivierender werden. Gleichzeitig wird die digitale Infrastruktur ausgebaut. So können Schüler online lernen, wenn sie es brauchen. Das Ziel ist, dass jeder die Möglichkeit hat, sein Wissen zu erweitern. Bildung ist ein gemeinsames Projekt, das wir alle unterstützen sollten."
+      }
+    },
+    {
+      "id": "lt-b2-014",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9606299212598425,
+        "unknown": [
+          "ausgewogen",
+          "Fitness",
+          "konzentriert",
+          "praxisnah",
+          "knüpfen"
+        ],
+        "text": "Die Gesundheit ist ein Thema, das immer wichtiger wird. Viele Menschen erkennen, dass ein gesunder Lebensstil die Basis für ein glückliches Leben ist. Deshalb motivieren Experten, regelmäßig Sport zu treiben und ausgewogene Ernährung zu wählen. Ein Beispiel ist die neue Initiative, die von einer großen Institution gestartet wurde. Sie bietet kostenlose Workshops an, in denen man lernt, wie man Stress reduziert und die eigene Fitness verbessert. Die Teilnehmer berichten, dass sie sich danach ruhiger und konzentrierter fühlen. Die Initiative ist sehr beliebt, weil sie einfach zugänglich ist und die Inhalte praxisnah sind. Wer sich dafür interessiert, kann sich online anmelden. Die Veranstaltung ist ein guter Treffpunkt, um neue Kontakte zu knüpfen und sich auszutauschen. Insgesamt zeigt sich, dass Gesundheit ein wertvolles Gut ist, das wir schützen sollten."
+      }
+    },
+    {
+      "id": "lt-b2-015",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9891304347826086,
+        "unknown": [
+          "anspruchsvoll"
+        ],
+        "text": "Das Studium ist ein wichtiger Teil des Lebens. Viele Studierende haben große Ziele. Sie wollen ihre Karriere starten. Das Studium kostet Zeit und Geld. Man muss sich an die Regeln halten. Die Universität bietet viele Kurse an. Studierende lernen neue Themen. Sie arbeiten in Gruppen. Der Professor erklärt die Aufgaben. Man muss Hausarbeiten schreiben. Man muss Prüfungen bestehen. Das Studium ist anspruchsvoll. Viele Studierende fühlen sich gestresst. Sie brauchen Unterstützung. Die Betreuung hilft ihnen. Sie lernen, ihre Zeit zu planen. Das Studium bereitet auf die Zukunft vor. Es ist ein wichtiger Schritt."
+      }
+    },
+    {
+      "id": "lt-b2-016",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9743589743589743,
+        "unknown": [
+          "Rücksendung"
+        ],
+        "text": "Betreff: Reklamation und Umtausch\n\nSehr geehrte Damen und Herren,\n\nich habe am 12.03.2024 ein Produkt bestellt, das leider nicht den Erwartungen entspricht. Das Gerät funktioniert nicht, und die Verpackung war beschädigt. Ich bitte um Rücksendung und Ersatz.\n\nMit freundlichen Grüßen,\nMax Mustermann"
+      }
+    },
+    {
+      "id": "lt-b2-017",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9609375,
+        "unknown": [
+          "Montagmorgen",
+          "Meeting",
+          "Pausenstopp",
+          "Marktveränderung",
+          "zuschickte"
+        ],
+        "text": "Am Montagmorgen traf ich mich mit meinem Team im großen Konferenzraum. Wir diskutierten die neue Projektidee, die wir von unserem Sponsor erhalten hatten. Der Chef erklärte, dass wir die Aufgabe in zwei Phasen erledigen müssten. Zuerst sammeln wir Daten, danach analysieren wir die Ergebnisse. Ich war motiviert, weil ich glaubte, dass unsere Arbeit einen echten Unterschied machen könnte. Während des Meetings gab es einen kurzen Pausenstopp, bei dem wir Kaffee tranken und uns über die aktuelle Marktveränderung austauschten. Nach dem Mittagessen ging ich zum Computer, um die Präsentation zu überarbeiten. Ich fühlte mich sicher, weil ich wusste, dass mein Beitrag anerkannt wird. Am Ende des Tages schrieb ich eine kurze Zusammenfassung, die ich dem Chef zuschickte. Er lobte meine klare Darstellung und sagte, dass wir auf dem richtigen Weg sind."
+      }
+    },
+    {
+      "id": "lt-b2-018",
+      "sublevel": "B2.1"
+    },
+    {
+      "id": "lt-b2-019",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9576271186440678,
+        "unknown": [
+          "bedingungen",
+          "bezahlbar",
+          "Zuhause",
+          "kennenlernen",
+          "situation"
+        ],
+        "text": "Ich finde, dass die Wohn­bedingungen in der Stadt sich ständig verändern. Wenn die Mieten steigen, muss man sich entscheiden, ob man in der Nähe bleibt oder weiter zieht. Auch wenn die Stadt neue Wohnungen baut, sind sie oft nicht günstig. Deshalb ist es wichtig, dass die Politik mehr bezahlbare Wohnungen schafft. Solange die Preise hoch bleiben, wird es für viele Menschen schwierig, ein gutes Zuhause zu finden. Dennoch gibt es Möglichkeiten, die Kosten zu senken, zum Beispiel durch Wohngemeinschaften. Wenn man gemeinsam lebt, kann man die Miete teilen und gleichzeitig neue Leute kennenlernen. Ich glaube, dass die Stadt mehr tun sollte, um die Wohn­situation zu verbessern. Dafür braucht es klare Regeln und mehr Unterstützung für Familien."
+      }
+    },
+    {
+      "id": "lt-b2-020",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9819819819819819,
+        "unknown": [
+          "ordnungsgemäß",
+          "anwenden"
+        ],
+        "text": "Der Bericht über die Uni‑Verwaltung wurde von der Kommission erstellt. Die Kommission sagt, dass die Uni‑Verwaltung die Regeln ordnungsgemäß durchsetzt. Sie berichtet, dass die Uni‑Verwaltung die Einnahme elektronisch erfasst. Die Uni‑Verwaltung erklärt, dass die Regeln intern angepasst werden. Die Kommission meint, dass die Uni‑Verwaltung die Regeln vorsehen muss. Die Uni‑Verwaltung erklärt, dass die Regeln die Prinzipien der Ordnung berücksichtigen. Die Kommission sagt, dass die Uni‑Verwaltung die Regeln in der Praxis anwenden muss. Die Uni‑Verwaltung berichtet, dass die Regeln die Verwaltung erleichtern. Die Kommission meint, dass die Uni‑Verwaltung die Regeln regelmäßig aktualisieren muss. Die Uni‑Verwaltung erklärt, dass die Regeln die Verwaltung verbessern."
+      }
+    },
+    {
+      "id": "lt-c1-001",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9024390243902439,
+        "unknown": [
+          "faszinierend",
+          "herausfordern",
+          "Entdeckung",
+          "Chemie",
+          "Wissenschaftlerin",
+          "renommiert",
+          "Fachzeitschrift",
+          "nachvollziehen",
+          "Diskurs",
+          "voranbringt",
+          "Universum"
+        ],
+        "text": "Die Wissenschaft ist ein faszinierendes Feld, das ständig neue Erkenntnisse liefert. In der Forschung werden oft unerwartete Ergebnisse erzielt, die die bisherigen Annahmen herausfordern. Ein Beispiel dafür ist die Entdeckung eines neuen Elements, das in der Chemie als „Xenon“ bezeichnet wird. Diese Entdeckung war zunächst seltsam, doch nach intensiven Experimenten wurde sie als gültig bestätigt. Die Wissenschaftlerinnen und Wissenschaftler arbeiten dabei sehr sorgfältig und nutzen moderne Instrumente. Sie veröffentlichen ihre Ergebnisse in renommierten Fachzeitschriften, damit andere Forscher sie nachvollziehen können. Durch diesen Austausch entsteht ein dynamischer Diskurs, der die Wissenschaft voranbringt. Jeder Beitrag ist dabei wichtig, denn nur gemeinsam können wir die komplexen Zusammenhänge des Universums verstehen. Diese Fortschritte motivieren junge Forscher, neue Fragen zu stellen und innovative Lösungen zu entwickeln und weiter gemeinsam."
+      },
+      "retry": {
+        "share": 0.9504132231404959,
+        "unknown": [
+          "Entdeckung",
+          "Chemie",
+          "nachvollziehen",
+          "voranbringt",
+          "Universum"
+        ],
+        "text": "Die Wissenschaft ist ein spannendes Feld, das ständig neue Erkenntnisse liefert. In der Forschung werden oft unerwartete Ergebnisse erzielt, die die bisherigen Annahmen prüfen. Ein Beispiel dafür ist die Entdeckung eines neuen Elements, das in der Chemie als „Xenon“ bezeichnet wird. Diese Entdeckung war zunächst seltsam, doch nach intensiven Experimenten wurde sie als gültig bestätigt. Die Forscher arbeiten dabei sehr sorgfältig und nutzen moderne Instrumente. Sie veröffentlichen ihre Ergebnisse in bekannten Zeitschriften, damit andere Forscher sie nachvollziehen können. Durch diesen Austausch entsteht ein dynamischer Dialog, der die Wissenschaft voranbringt. Jeder Beitrag ist dabei wichtig, denn nur gemeinsam können wir die komplexen Zusammenhänge des Universums verstehen. Diese Fortschritte motivieren junge Forscher, neue Fragen zu stellen und innovative Lösungen zu entwickeln und weiter gemeinsam."
+      }
+    },
+    {
+      "id": "lt-c1-002",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.991304347826087,
+        "unknown": [
+          "profitabel"
+        ],
+        "text": "Ich finde, die Medien sind oft sehr vielversprechend, aber gleichzeitig auch tragisch. Man sieht immer neue Programme, die angeblich sehr intelligent sind, aber manchmal sind sie nur harmlos und langweilig. Die meisten Menschen schauen Fernsehen, weil es bequem ist, und das ist verständlich. Doch die Werbung ist oft sehr vielseitig und kann sehr wütend machen, wenn man merkt, dass sie nur profitabel ist. Ich denke, wir sollten uns mehr Zeit nehmen, um die Inhalte zu prüfen, bevor wir sie akzeptieren. Das ist nicht einfach, aber es lohnt sich. Man kann nicht einfach alles glauben, was man sieht. Deshalb ist es wichtig, kritisch zu bleiben und nicht zu viel zu glauben, was die Medien uns erzählen."
+      }
+    },
+    {
+      "id": "lt-c1-003",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9789473684210527,
+        "unknown": [
+          "formal",
+          "Mare"
+        ],
+        "text": "Die aktuelle Forschung zur Stabilität des Gehirns ist sehr relevant. Die Ergebnisse zeigen, dass die Genitiv‑Beziehungen in formalen Texten oft übersehen werden. Die Forscherin Maria Becker hat einen Bericht erstellt, der die wichtigsten Punkte klar darstellt. Sie betont, dass die Analyse der Daten gründlich sein muss. Die Studie nutzt qualitative und quantitative Methoden. Die Ergebnisse sind eindeutig und zeigen, dass die Genitiv‑Verwendung in wissenschaftlichen Arbeiten entscheidend ist. Die Autoren empfehlen, die Regeln konsequent anzuwenden. Der Bericht ist verständlich und bietet einen guten Überblick. Die Schlussfolgerung ist, dass die Genitiv‑Regeln in der Praxis stärker beachtet werden sollten."
+      }
+    },
+    {
+      "id": "lt-c1-004",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9693877551020408,
+        "unknown": [
+          "Studienantrag",
+          "kommend",
+          "Studienpläne"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil ich ein Problem mit meinem Studienantrag habe. Der Antrag ist noch nicht bearbeitet, obwohl er vor zwei Wochen eingereicht wurde. Ich habe die Unterlagen sorgfältig vorbereitet und die Frist eingehalten. Trotzdem habe ich noch keine Rückmeldung erhalten. Das ist sehr enttäuschend, denn ich habe mich sehr auf das kommende Semester gefreut.\n\nIch bitte Sie daher, den Status meines Antrags zu prüfen und mir mitzuteilen, ob noch weitere Unterlagen fehlen. Ich bin sehr daran interessiert, meine Studienpläne fortzusetzen, und hoffe, dass Sie mir schnell helfen können.\n\nMit freundlichen Grüßen,\n\n[Name]"
+      }
+    },
+    {
+      "id": "lt-c1-005",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9885057471264368,
+        "unknown": [
+          "Arbeitswelt"
+        ],
+        "text": "Ich finde, dass die Gesellschaft heute sehr dynamisch ist. Viele Menschen arbeiten in neuen Feldern, die vorher nicht existierten. Das macht die Arbeitswelt spannend. Gleichzeitig gibt es aber auch Probleme. Manche Menschen fühlen sich ausgeschlossen, weil sie nicht die gleichen Chancen haben. Das ist nicht fair. Wir sollten mehr Möglichkeiten schaffen, damit jeder mitmachen kann. Das bedeutet, dass wir Bildung und Jobs zugänglich machen müssen. Nur so kann die Gesellschaft stark bleiben. Ich glaube, dass wir gemeinsam Lösungen finden können, wenn wir offen und ehrlich miteinander sprechen."
+      }
+    },
+    {
+      "id": "lt-c1-006",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9586776859504132,
+        "unknown": [
+          "Arbeitsalltag",
+          "Mittagspause",
+          "Produktivität",
+          "untergehen",
+          "produktiv"
+        ],
+        "text": "Der Arbeitsalltag in der Firma ist seltsam, weil die Kollegen oft unerwartet kommen. Während der wöchentlichen Besprechung, die frühzeitig beginnt, ist die Stimmung mild, aber gleichzeitig dynamisch. Die Manager, die konservativ sind, geben klare Anweisungen, die jedoch manchmal unerwartet sind. Ein Projekt, das ursprünglich erfolglos schien, wird plötzlich herrlich, weil ein Teammitglied mutig neue Ideen einbringt. Die Arbeitszeit ist flexibel, aber die Aufgaben bleiben anspruchsvoll. Während der Mittagspause, die spontan stattfindet, diskutieren die Kollegen über die neuesten Trends, die sowohl künstlerisch als auch praktisch sind. Der Chef, der stets großzügig ist, lobt die Bemühungen, die die Produktivität steigern. Am Ende des Tages, wenn die Sonne untergeht, verlassen die Mitarbeiter die Büros, zufrieden mit dem Tag, der produktiv und zugleich entspannt war."
+      }
+    },
+    {
+      "id": "lt-c1-007",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9902912621359223,
+        "unknown": [
+          "ausdrücken"
+        ],
+        "text": "Die Sprache wirkt seltsam, wenn sie sich als lebendig präsentiert. Sie scheint, als sei sie gleichzeitig konservativ und dynamisch, was ihr erlaubt, sich zu entwickeln. In vielen Fällen ist sie hilfreich, weil sie Menschen verbindet. Man sieht, dass sie sich erweist als wichtig, wenn sie in der Gesellschaft verwendet wird. Die Sprache ist nicht nur ein Mittel, sondern auch ein Symbol, das zeigt, wie Menschen denken. Sie scheint, als sei sie ein Spiegel der Kultur, und das macht sie interessant. Die Sprache ist ein Werkzeug, das Menschen nutzen, um ihre Ideen auszudrücken. Sie ist ein Mittel, das Menschen verbindet, und das ist wichtig."
+      }
+    },
+    {
+      "id": "lt-c1-008",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9927536231884058,
+        "unknown": [
+          "trüben"
+        ],
+        "text": "Der Tag begann wie immer. Die Sonne schien, aber die Stimmung war eher trüb. Ich saß an meinem Schreibtisch und wartete auf die nächste Aufgabe. Plötzlich klingelte das Telefon. Ein Kunde rief an, um ein Problem zu melden. Ich erklärte ihm, dass wir das Problem lösen würden. Er war wütend, aber ich blieb ruhig. Nach dem Gespräch schrieb ich einen Bericht. Der Bericht war sehr ausführlich, aber ich wollte nicht zu viel Zeit damit verbringen. Ich dachte, dass das Büro ein Ort ist, an dem man viel arbeitet. Doch manchmal ist es auch ein Ort, an dem man sich entspannen kann. Ich nahm mir einen Kaffee und las ein paar Zeilen. Das war ein kleiner Moment der Ruhe. Am Ende des Tages war ich zufrieden. Ich hatte meine Arbeit erledigt und konnte mich auf den nächsten Tag freuen."
+      }
+    },
+    {
+      "id": "lt-c1-009",
+      "sublevel": "C1.1"
+    },
+    {
+      "id": "lt-c1-010",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.94,
+        "unknown": [
+          "ausgeschrieben",
+          "Projektmanager",
+          "Aufgabenbeschreibung",
+          "Koordination",
+          "analytisch",
+          "Herangehensweise"
+        ],
+        "text": "Sehr geehrte Frau Müller,\n\nwenngleich ich erst vor kurzem in Berlin angekommen bin, möchte ich mich um die ausgeschriebene Stelle als Projektmanager bewerben. Die Aufgabenbeschreibung erscheint mir sehr vielseitig und herausragend. Ich habe bereits mehrere Projekte im Bereich Marketing und Kommunikation geleitet, wobei ich stets darauf geachtet habe, dass die Ziele systematisch erreicht werden. Meine Erfahrung in der Koordination von Teams und der Umsetzung von Strategien ist umfangreich. Ich bin überzeugt, dass ich mit meiner analytischen und kreativen Herangehensweise einen wertvollen Beitrag leisten kann.\n\nIch freue mich auf die Möglichkeit, meine Fähigkeiten in einem persönlichen Gespräch zu erläutern.\n\nMit freundlichen Grüßen,\n\nMax Mustermann"
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Sehr geehrte Frau Müller,\n\nwenngleich ich erst vor kurzem in Berlin angekommen bin, möchte ich mich um die offene Stelle als Projektleiter bewerben. Die Beschreibung erscheint mir sehr vielseitig und herausragend. Ich habe bereits mehrere Projekte im Bereich Marketing und Kommunikation geleitet, wobei ich stets darauf geachtet habe, dass die Ziele systematisch erreicht werden. Meine Erfahrung in der Organisation von Teams und der Umsetzung von Strategien ist umfangreich. Ich bin überzeugt, dass ich mit meiner logisch und kreativen Methode einen wertvollen Beitrag leisten kann.\n\nIch freue mich auf die Möglichkeit, meine Fähigkeiten in einem persönlichen Gespräch zu erläutern.\n\nMit freundlichen Grüßen,\n\nMax Mustermann"
+      }
+    },
+    {
+      "id": "lt-c1-011",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9781420765027322,
+        "unknown": [
+          "respektieren",
+          "Verbreitung",
+          "wachsam",
+          "vorankommen"
+        ],
+        "text": "Die Gesellschaft ist vielfältig und gleichzeitig herausragend. Viele Menschen leben in einer Stadt, die gleichzeitig modern und traditionell ist. Ich finde, dass die Vielfalt der Menschen die Gesellschaft stärkt. Wenn Menschen ihre Ideen teilen, entsteht ein kreativer Austausch. Die Politik sollte mehr auf die Bedürfnisse der Bürger eingehen. Ich glaube, dass Bildung die Basis für eine bessere Zukunft ist. Jeder Mensch hat das Recht, seine Meinung frei zu äußern. Wenn wir uns gegenseitig respektieren, kann die Gesellschaft friedlich leben. Ich denke, dass wir gemeinsam Verantwortung übernehmen müssen. Nur so können wir eine stabile und gerechte Gesellschaft schaffen. Die Medien spielen eine wichtige Rolle, wenn es um die Verbreitung von Informationen geht. Jeder sollte kritisch hinterfragen, was er hört. Nur so bleibt die Gesellschaft wachsam. Die Politik muss klare Ziele setzen, damit die Gesellschaft vorankommt. Jeder Bürger hat die Chance, sich einzubringen. Wenn wir gemeinsam handeln, können wir Probleme lösen. Es ist wichtig, dass wir uns gegenseitig unterstützen. Nur so bleibt die Gesellschaft stark und gerecht. Die Medien sollten fair berichten, damit die Öffentlichkeit informiert bleibt. Jeder kann durch kleine Taten einen Unterschied machen."
+      }
+    },
+    {
+      "id": "lt-c1-012",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.8631578947368421,
+        "unknown": [
+          "Bernd",
+          "Lehrplan",
+          "Lehrkraft",
+          "weiterbilden",
+          "Lernumfeld",
+          "Teilhabe",
+          "Bildungssystem"
+        ],
+        "text": "Anna: Die Bildung ist ein dynamisches Feld, das ständig wächst.\nBernd: Genau, aber die Qualität bleibt oft problematisch.\nAnna: Deshalb brauchen wir mehr transparente Lehrpläne.\nBernd: Transparenz ist entscheidend, sonst bleibt das System unklar.\nAnna: Wir sollten Projekte einführen.\nBernd: Praktische Projekte fördern die Motivation und das Verständnis.\nAnna: Und die Studierenden können so ihre Fähigkeiten besser zeigen.\nBernd: Genau, das ist ein wesentlicher Schritt zur Selbstständigkeit.\nAnna: Wir müssen auch die Lehrkräfte weiterbilden.\nBernd: Weiterbildung stärkt die Qualität und schafft Vertrauen.\nAnna: Das schafft Lernumfeld.\nBernd: Es fördert Teilhabe.\nAnna: Wir bauen aus.\nBernd: Digitalisierung ermöglicht Lernen.\nAnna: Zusammen schaffen wir Bildungssystem."
+      },
+      "retry": {
+        "share": 0.9772727272727273,
+        "unknown": [
+          "weiterlernen",
+          "Mitwirkung"
+        ],
+        "text": "Anna: Die Bildung ist ein dynamisches Feld, das ständig wächst.\nPeter: Genau, aber die Qualität bleibt oft problematisch.\nAnna: Deshalb brauchen wir mehr transparente Pläne.\nPeter: Transparenz ist entscheidend, sonst bleibt das System unklar.\nAnna: Wir sollten Projekte einführen.\nPeter: Praktische Projekte fördern die Motivation und das Verständnis.\nAnna: Und die Studierenden können so ihre Fähigkeiten besser zeigen.\nPeter: Genau, das ist ein wesentlicher Schritt zur Selbstständigkeit.\nAnna: Wir müssen auch die Lehrer weiterlernen.\nPeter: Weiterbildung stärkt die Qualität und schafft Vertrauen.\nAnna: Das schafft Umfeld.\nPeter: Es fördert Mitwirkung.\nAnna: Wir bauen aus.\nPeter: Digitalisierung ermöglicht Lernen.\nAnna: Zusammen schaffen wir Bildung."
+      }
+    },
+    {
+      "id": "lt-c1-013",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9185185185185185,
+        "unknown": [
+          "niederlassen",
+          "Atelier",
+          "Lernender",
+          "tiefgründig",
+          "Neues"
+        ],
+        "text": "Ein Künstler, der sich in einer kleinen Stadt niedergelassen hat, hat ein seltsames Projekt gestartet. Er hat ein Atelier eröffnet, das von einer Gruppe von Lernenden besucht wird. Die Lernenden, die sich für Kunst interessieren, haben sich spontan angemeldet. Sie haben das Atelier frühzeitig betreten, um die Werke zu betrachten. Der Künstler hat ihnen erklärt, dass die Kunst nicht nur schön, sondern auch tiefgründig sein kann. Er hat ihnen gezeigt, wie man Farben mischt und Formen gestaltet. Die Lernenden haben das Gefühl, dass sie etwas Neues lernen. Sie haben das Atelier verlassen, um ihre eigenen Ideen zu entwickeln. Der Künstler hat ihnen gesagt, dass sie mutig sein sollten, wenn sie ihre eigenen Werke schaffen. Er hat ihnen gratuliert, weil sie so engagiert waren. Die Lernenden haben das Atelier verlassen, um ihre eigenen Ideen zu entwickeln."
+      },
+      "retry": {
+        "share": 0.9185185185185185,
+        "unknown": [
+          "niederlassen",
+          "Atelier",
+          "Lernender",
+          "tiefgründig",
+          "Neues"
+        ],
+        "text": "Ein Künstler, der sich in einer kleinen Stadt niedergelassen hat, hat ein seltsames Projekt gestartet. Er hat ein Atelier eröffnet, das von einer Gruppe von Lernenden besucht wird. Die Lernenden, die sich für Kunst interessieren, haben sich spontan angemeldet. Sie haben das Atelier frühzeitig betreten, um die Werke zu betrachten. Der Künstler hat ihnen erklärt, dass die Kunst nicht nur schön, sondern auch tiefgründig sein kann. Er hat ihnen gezeigt, wie man Farben mischt und Formen gestaltet. Die Lernenden haben das Gefühl, dass sie etwas Neues lernen. Sie haben das Atelier verlassen, um ihre eigenen Ideen zu entwickeln. Der Künstler hat ihnen gesagt, dass sie mutig sein sollten, wenn sie ihre eigenen Werke schaffen. Er hat ihnen gratuliert, weil sie so engagiert waren. Die Lernenden haben das Atelier verlassen, um ihre eigenen Ideen zu entwickeln."
+      }
+    },
+    {
+      "id": "lt-c1-014",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9659090909090909,
+        "unknown": [
+          "modernisieren",
+          "Akzeptanz",
+          "Lernender"
+        ],
+        "text": "Zufällig ist die Bildung im Wandel. Wenngleich die Politik vielversprechend wirkt, ist die Umsetzung oft tragisch. Wiewohl die Schulen modernisiert werden, fehlt es an Ressourcen. So auch an motivierten Lehrkräften. Mag die Digitalisierung helfen, ist die Akzeptanz nicht überall. Trotzdem bleibt die Herausforderung bestehen. Wenn man die Lernenden einbezieht, kann man Fortschritte erzielen. Konjunktiv II: Wenn die Lehrer mehr Zeit hätten, würden sie individuell unterstützen. Kritik: Man sollte mehr finanzielle Mittel bereitstellen. Hypothese: Wenn die Eltern stärker eingebunden sind, steigt die Motivation. Bildung bleibt ein zentrales Thema, das uns alle betrifft."
+      }
+    },
+    {
+      "id": "lt-c1-015",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9901960784313726,
+        "unknown": [
+          "applaudieren"
+        ],
+        "text": "Zufällig trifft sich ein herausragender Künstler in einer Stadt. Er präsentiert ein vielseitiges Werk, das psychologisch wirkt. Das Publikum ist begeistert, weil die Kunst sehr vielversprechend ist. Der Künstler erklärt, dass die Idee aus einer tragischen Geschichte stammt. Er sagt, dass die Arbeit sehr komplex ist, aber gleichzeitig sanft. Die Besucher fühlen sich komfortabel, weil die Umgebung sehr übersichtlich ist. Der Künstler nutzt ein smartes Konzept, das sehr abwechslungsreich ist. Er zeigt, dass Kunst nicht nur schön, sondern auch wichtig ist. Die Besucher applaudieren, weil das Werk sehr beeindruckend ist. Der Künstler bedankt sich und sagt, dass er weiterhin kreativ sein will."
+      }
+    },
+    {
+      "id": "lt-c1-016",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9833333333333333,
+        "unknown": [
+          "Studienanmeldung"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, um meine Frage zur Studienanmeldung zu klären. Ich habe die Unterlagen erhalten und möchte wissen, ob die Frist noch gilt. Bitte bestätigen Sie mir, ob die Unterlagen vollständig sind. Falls noch etwas fehlt, teilen Sie mir bitte mit, was ich einreichen muss. Ich danke Ihnen für Ihre Unterstützung.\n\nMit freundlichen Grüßen,\n[Name]"
+      }
+    },
+    {
+      "id": "lt-c1-017",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9692307692307692,
+        "unknown": [
+          "Horizont",
+          "stressfrei"
+        ],
+        "text": "Reisen ist ein vielseitiges Thema. Viele Menschen finden es spannend. Ich finde, dass Reisen sehr wichtig ist. Es erweitert den Horizont. Es hilft, neue Kulturen zu verstehen. Man lernt viel. Man kann neue Freundschaften schließen. Reisen kann auch stressfrei sein. Man kann entspannen. Es ist auch schön, neue Landschaften zu sehen. Ich denke, dass Reisen ein wertvoller Teil des Lebens ist. Es ist ein Geschenk."
+      }
+    },
+    {
+      "id": "lt-c1-018",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9805825242718447,
+        "unknown": [
+          "ticken",
+          "erschöpfen"
+        ],
+        "text": "Der Tag begann wie immer. Ich saß an meinem Schreibtisch und schrieb einen Bericht. Plötzlich klingelte das Telefon. Ein Kunde rief an und sagte, er sei sehr zufrieden mit dem Service. Ich lächelte und antwortete, dass ich ihm gerne helfen würde. Während ich das Gespräch führte, bemerkte ich, dass die Uhr im Raum sehr laut tickte. Ich dachte, das ist ein Zeichen dafür, dass ich mehr Zeit brauche. Doch ich blieb ruhig und schrieb weiter. Am Ende des Tages war ich erschöpft, aber zufrieden. Ich dachte, das war ein ganz normaler Tag. Doch ich wusste, dass ich immer noch viel zu lernen habe."
+      }
+    },
+    {
+      "id": "lt-c1-019",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9743589743589743,
+        "unknown": [
+          "Medienprojekt",
+          "abzielen",
+          "Kontext"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich möchte Ihnen meine Beobachtung zu Ihrem neuesten Medienprojekt mitteilen. Wenn ich die Inhalte analysiere, erscheint mir die Darstellung der Themen als sehr vielseitig, jedoch gleichzeitig etwas tragisch in ihrer Wirkung. Ich würde gern anmerken, dass die Auswahl der Bilder, die Sie verwenden, zwar sehr beeindruckend ist, aber gleichzeitig ein wenig zu stark auf die psychologische Wirkung abzielt.\n\nSollte die Redaktion in Zukunft mehr Wert auf eine ausgewogene Darstellung legen, könnte das Ergebnis deutlich besser sein. Ich bin der Meinung, dass ein wenig mehr Kontext und ein wenig weniger Untertreibung die Leserschaft besser erreichen würden. Wenn Sie das berücksichtigen, würde ich mich freuen, wenn Sie mir eine Rückmeldung geben.\n\nMit freundlichen Grüßen,\n\n[Name]"
+      }
+    },
+    {
+      "id": "lt-c1-020",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9615384615384616,
+        "unknown": [
+          "präsent",
+          "Psychologie",
+          "jahrzehntelang",
+          "faszinierend"
+        ],
+        "text": "Zufällig entdeckt man, dass die Wissenschaft im Alltag oft unterschätzt wird. Wenngleich viele Menschen denken, sie sei nur in großen Labors relevant, ist sie tatsächlich überall präsent. Wiewohl die Forschung manchmal komplex erscheint, kann sie auch spielerisch und leicht verständlich vermittelt werden. So kann ein einfacher Experiment, wie das Mischen von Farben, zeigen, wie Licht funktioniert. Auch die Psychologie erklärt, warum wir bestimmte Entscheidungen treffen. Darüber hinaus ist die Technologie, die wir täglich nutzen, das Ergebnis jahrzehntelanger Forschung. Auch wenn manche Studien noch nicht endgültig sind, bleibt die Wissenschaft ein wesentlicher Motor für Fortschritt. So bleibt sie ein faszinierendes Feld, das uns immer wieder überrascht."
+      }
+    }
+  ]
+}
