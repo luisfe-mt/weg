@@ -1,0 +1,1841 @@
+{
+  "role": "generator",
+  "model": "qwen/qwen3.8-27b",
+  "promptVersion": "1.1.0",
+  "date": "2026-12-05",
+  "sample": null,
+  "metric": "texts at 95% known (with one retry)",
+  "score": 0.97,
+  "bar": 0.9,
+  "pass": true,
+  "limits": [],
+  "items": 100,
+  "invalid": 1,
+  "extra": {
+    "first attempt": "78.0%"
+  },
+  "failures": [
+    "lt-b1-003 (B1.1): 94.4% then 94.4%; unknown: begegnen, Unsicherheit, Beste, respektieren, loben, Atmosphäre, verbringen, fair",
+    "lt-b1-019 (B1.2): 90.3% then 90.3%; unknown: reformieren, Carsharing-Angebot, einführen, Stadtverwaltung, Straßenverkehr, Radverkehr, Luftqualität, überwachen",
+    "lt-b2-018 (B2.1): 0.0% then 0.0%; unknown: no text"
+  ],
+  "records": [
+    {
+      "id": "lt-a1-001",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.961038961038961,
+        "unknown": [
+          "Ingenieur",
+          "Arzt",
+          "lieben"
+        ],
+        "text": "Hallo! Ich heiße Anna. Ich bin Studentin. Ich habe eine kleine Familie. Mein Vater heißt Thomas. Er ist Ingenieur. Meine Mutter heißt Lisa. Sie ist Ärztin. Ich habe einen Bruder. Er heißt Ben. Er ist Student. Ich habe eine Schwester. Sie heißt Mia. Sie ist jung. Wir wohnen in Berlin. Wir haben ein Haus. Das Haus ist groß. Wir haben einen Hund. Er heißt Max. Max ist nett. Ich liebe meine Familie. Sie sind sehr wichtig für mich. Wir essen oft zusammen. Das ist schön."
+      }
+    },
+    {
+      "id": "lt-a1-002",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9629629629629629,
+        "unknown": [
+          "zweiundzwanzig",
+          "Müller",
+          "Schmied"
+        ],
+        "text": "– Hallo! Wie heißt du?\n– Ich heiße Anna. Und du?\n– Ich bin Tom. Woher kommst du?\n– Ich komme aus Spanien. Und du?\n– Ich komme aus Deutschland. Wo wohnst du?\n– Ich wohne in Berlin. Und du?\n– Ich wohne in München. Was ist dein Beruf?\n– Ich bin Studentin. Und du?\n– Ich bin Student. Was studierst du?\n– Ich studiere Medizin. Und du?\n– Ich studiere Informatik. Wie alt bist du?\n– Ich bin zweiundzwanzig Jahre alt. Und du?\n– Ich bin zweiundzwanzig Jahre alt. Hast du eine Familie?\n– Ja, ich habe eine Schwester. Und du?\n– Ich habe einen Bruder. Wie ist dein Name?\n– Mein Name ist Anna Müller. Und du?\n– Mein Name ist Tom Schmidt. Freut mich!\n– Freut mich auch. Tschüss!"
+      }
+    },
+    {
+      "id": "lt-a1-003",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Hallo Anna, wie geht es dir? Ich habe Hunger. Hast du Hunger? Ich esse Pizza. Du trinkst Wasser. Wir essen zusammen. Das ist gut. Ich mag Pizza. Du magst Suppe. Wir trinken Kaffee. Der Kaffee ist warm. Das Brot ist frisch. Ich habe Durst. Du hast Durst. Wir gehen in die Mensa. Wann? Um zwölf Uhr. Ja, das ist gut. Ich komme. Du kommst auch. Wir sehen uns. Tschüss."
+      }
+    },
+    {
+      "id": "lt-a1-004",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9836065573770492,
+        "unknown": [
+          "froh"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist neu und schön. Ich habe ein Zimmer. Das Zimmer ist groß. Ich habe einen Tisch und einen Stuhl. Der Tisch ist nicht klein. Ich habe auch einen Hund. Der Hund ist nett. Ich mag meinen Hund. Die Miete ist nicht teuer. Ich bin froh. Die Wohnung ist gemütlich. Ich wohne hier gern."
+      }
+    },
+    {
+      "id": "lt-a1-005",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Hallo! Wir haben Zeit. Am Samstag spielen wir Fußball. Am Sonntag lesen wir Bücher. Wir sind in der Stadt. Das Wetter ist gut. Wir essen Pizza. Wir trinken Kaffee. Wir sind müde. Wir gehen nach Hause. Wir schlafen. Das ist schön. Wir freuen uns. Bis Samstag!"
+      }
+    },
+    {
+      "id": "lt-a1-006",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9887640449438202,
+        "unknown": [
+          "zweiundzwanzig"
+        ],
+        "text": "Guten Morgen! Ich stehe um sieben Uhr auf. Dann dusche ich. Um acht Uhr frühstücke ich. Ich esse Brot und trinke Kaffee. Um neun Uhr fahre ich zur Uni. Ich habe eine Vorlesung. Um zwölf Uhr esse ich in der Mensa. Ich esse Suppe. Um vierzehn Uhr habe ich eine Pause. Ich trinke Tee. Um sechzehn Uhr bin ich fertig. Ich gehe nach Hause. Um achtzehn Uhr koche ich. Ich esse mit meiner Familie. Um zwanzig Uhr lese ich ein Buch. Um zweiundzwanzig Uhr gehe ich schlafen. Gute Nacht!"
+      }
+    },
+    {
+      "id": "lt-a1-007",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Hallo! Möchtest du Kaffee?\n– Ja, bitte. Und du?\n– Nein, danke. Ich trinke Wasser.\n– Hast du Hunger?\n– Ja, ich habe Hunger. Ich möchte ein Brötchen.\n– Gut. Ich möchte eine Pizza.\n– Ist das teuer?\n– Nein, es ist günstig.\n– Super. Wir essen zusammen."
+      }
+    },
+    {
+      "id": "lt-a1-008",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9361702127659575,
+        "unknown": [
+          "Müller",
+          "froh",
+          "bald"
+        ],
+        "text": "Hallo Anna, wie geht es dir? Ich bin im Deutschkurs. Der Kurs ist sehr gut. Wir lernen viel. Die Lehrerin heißt Frau Müller. Sie ist nett. Wir sprechen und lesen. Ich habe ein Buch und ein Heft. Der Kurs beginnt um neun Uhr. Ich bin froh. Bis bald, Tom"
+      },
+      "retry": {
+        "share": 0.9791666666666666,
+        "unknown": [
+          "Schmied"
+        ],
+        "text": "Hallo Anna, wie geht es dir? Ich bin im Deutschkurs. Der Kurs ist sehr gut. Wir lernen viel. Die Lehrerin heißt Frau Schmidt. Sie ist nett. Wir sprechen und lesen. Ich habe ein Buch und ein Heft. Der Kurs beginnt um neun Uhr. Ich bin sehr gut. Bis morgen, Tom"
+      }
+    },
+    {
+      "id": "lt-a1-009",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9782608695652174,
+        "unknown": [
+          "froh"
+        ],
+        "text": "Ich habe zwei Freunde. Mein Freund heißt Tom. Er ist aus Spanien. Tom ist sehr nett. Wir sind zusammen in der Stadt. Wir trinken Kaffee. Mein Freund ist jung. Er studiert Informatik. Wir spielen Fußball. Das ist gut. Ich bin froh. Wir sind immer zusammen. Das ist schön."
+      }
+    },
+    {
+      "id": "lt-a1-010",
+      "sublevel": "A1.1",
+      "first": {
+        "share": 0.9775280898876404,
+        "unknown": [
+          "breit",
+          "froh"
+        ],
+        "text": "Ich wohne in einer großen Stadt. Die Stadt hat viele Häuser und viele Straßen. Es gibt auch kleine Straßen. Die Straßen sind nicht breit. Ich habe eine Wohnung. Die Wohnung ist klein, aber sie ist schön. Ich habe zwei Zimmer. In der Stadt gibt es viele Menschen. Die Menschen sind nett. Ich gehe oft in die Stadt. Ich kaufe Brot und Käse. Der Supermarkt ist nah. Ich fahre mit dem Bus. Der Bus ist schnell. Ich bin müde. Ich gehe nach Hause. Ich bin froh. Die Stadt ist gut."
+      }
+    },
+    {
+      "id": "lt-a1-011",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9795918367346939,
+        "unknown": [
+          "froh"
+        ],
+        "text": "Gestern war Samstag. Das Wetter war schön. Ich hatte Zeit. Ich bin mit Anna in den Park gegangen. Wir haben Fußball gespielt. Das war toll. Dann sind wir nach Hause gegangen. Ich habe Pizza gegessen. Das war lecker. Ich war müde. Aber ich war froh. Es war ein guter Tag."
+      }
+    },
+    {
+      "id": "lt-a1-012",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9615384615384616,
+        "unknown": [
+          "Müller",
+          "Doktor"
+        ],
+        "text": "– Guten Morgen, Herr Müller. Was fehlt Ihnen?\n– Ich habe Kopfschmerzen und Fieber.\n– Sie müssen heute zu Hause bleiben.\n– Kann ich morgen arbeiten?\n– Nein, Sie dürfen nicht arbeiten.\n– Ich muss eine Tablette nehmen.\n– Ja, das ist wichtig.\n– Ich muss auch viel Wasser trinken.\n– Sie können Tee trinken.\n– Danke, Frau Doktor.\n– Bitte. Gute Besserung!"
+      }
+    },
+    {
+      "id": "lt-a1-013",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Hallo Anna, ich komme heute nicht. Der Bus ist kaputt. Ich muss mit dem Fahrrad fahren. Das ist schwer. Ich kann nicht schnell fahren. Bitte warte auf mich. Ich bin um 18 Uhr da. Tschüss, Max"
+      }
+    },
+    {
+      "id": "lt-a1-014",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.875,
+        "unknown": [
+          "dieser",
+          "Regel",
+          "sauber",
+          "wenn",
+          "räumen",
+          "Mülltonne",
+          "rausstellen",
+          "bewegen",
+          "Hilfe"
+        ],
+        "text": "Hallo zusammen! Bitte lesen Sie diese Regeln. Sie dürfen hier nicht rauchen. Sie sollen die Wohnung sauber halten. Bitte machen Sie das Fenster auf, wenn Sie duschen. Sie müssen die Miete am ersten Tag im Monat zahlen. Wir wollen zusammen kochen. Sie dürfen den Kühlschrank nicht voll stellen. Bitte räumen Sie die Küche auf. Sie sollen die Mülltonne am Samstag rausstellen. Wir dürfen die Möbel nicht bewegen. Bitte rufen Sie mich an, wenn etwas kaputt ist. Danke für Ihre Hilfe!"
+      },
+      "retry": {
+        "share": 0.9583333333333334,
+        "unknown": [
+          "Müll",
+          "rausbringen",
+          "wenn"
+        ],
+        "text": "Hallo zusammen! Bitte lesen Sie das. Sie dürfen hier nicht rauchen. Sie sollen die Wohnung halten. Bitte machen Sie das Fenster auf. Sie müssen die Miete am ersten Tag im Monat zahlen. Wir wollen zusammen kochen. Sie dürfen den Kühlschrank nicht voll stellen. Bitte machen Sie die Küche frei. Sie sollen den Müll am Samstag rausbringen. Wir dürfen die Möbel nicht tragen. Bitte rufen Sie mich an, wenn etwas kaputt ist. Danke!"
+      }
+    },
+    {
+      "id": "lt-a1-015",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9833333333333333,
+        "unknown": [
+          "froh"
+        ],
+        "text": "Hallo Anna, wie geht es dir? Ich wohne jetzt in einer neuen Wohnung. Sie ist klein, aber sehr hell. Das Zimmer ist neben der Küche. Ich muss die Miete jeden Monat zahlen. Kannst du am Samstag kommen? Wir können zusammen die Möbel stellen. Die Wohnung ist in der Stadt, aber nicht laut. Ich bin sehr froh. Bitte schreib mir. Viele Grüße, Tom"
+      }
+    },
+    {
+      "id": "lt-a1-016",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9878048780487805,
+        "unknown": [
+          "Fahrt"
+        ],
+        "text": "Ich wohne in einer kleinen Stadt. Meine Wohnung ist nah an der Uni. Jeden Morgen fahre ich mit dem Bus zur Uni. Der Bus hält an der Haltestelle vor meinem Haus. Ich steige ein und fahre durch die Stadt. Die Fahrt dauert etwa zwanzig Minuten. Ich sitze auf meinem Platz und lese ein Buch. Dann steige ich an der Ecke aus. Ich gehe zu Fuß zur Uni. Die Uni ist groß und schön. Ich komme pünktlich an. Das ist gut für mich."
+      }
+    },
+    {
+      "id": "lt-a1-017",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9375,
+        "unknown": [
+          "Firma",
+          "Chef",
+          "froh",
+          "glücklich"
+        ],
+        "text": "Gestern war ich in der Firma. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe viele Fragen gestellt. Der Chef hat mir alles erklärt. Es war ein guter Tag. Ich war sehr froh. Jetzt bin ich müde. Aber ich bin glücklich. Morgen arbeite ich wieder. Ich freue mich auf den neuen Tag."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Gestern war ich bei der Arbeit. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe viele Fragen gestellt. Der Mann hat mir alles erklärt. Es war ein guter Tag. Ich war sehr gut. Jetzt bin ich müde. Aber ich bin super. Morgen arbeite ich wieder. Ich freue mich auf den neuen Tag."
+      }
+    },
+    {
+      "id": "lt-a1-018",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Hallo Anna. Wo wohnst du?\n– Ich wohne in der Stadt. Mein Haus ist klein.\n– Kannst du zu Fuß gehen?\n– Ja, ich kann. Der Weg ist kurz.\n– Muss du den Bus nehmen?\n– Nein, ich muss nicht. Ich fahre mit dem Fahrrad.\n– Das ist gut. Sei pünktlich!\n– Okay. Ich komme um acht Uhr.\n– Wo ist die Haltestelle?\n– Sie ist links. Geh geradeaus.\n– Danke. Bis später!"
+      }
+    },
+    {
+      "id": "lt-a1-019",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9464285714285714,
+        "unknown": [
+          "anfangen",
+          "aufräumen",
+          "bald"
+        ],
+        "text": "Hallo Anna, ich lade dich zu einem Fest ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 18 Uhr anfangen. Ich muss das Haus aufräumen. Kannst du helfen? Wir möchten Musik hören. Das ist wichtig. Ich freue mich sehr. Bitte antworte mir. Danke und bis bald."
+      },
+      "retry": {
+        "share": 0.9824561403508771,
+        "unknown": [
+          "sauber"
+        ],
+        "text": "Hallo Anna, ich lade dich zu einem Fest ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 18 Uhr starten. Ich muss das Haus sauber machen. Kannst du helfen? Wir möchten Musik hören. Das ist wichtig. Ich freue mich sehr. Bitte antworte mir. Danke und bis später."
+      }
+    },
+    {
+      "id": "lt-a1-020",
+      "sublevel": "A1.2",
+      "first": {
+        "share": 0.9662921348314607,
+        "unknown": [
+          "Pflanze",
+          "Lage",
+          "froh"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist hell und schön. Ich habe ein Zimmer und eine Küche. Die Küche ist klein, aber sie ist gemütlich. Ich kann dort kochen. Ich möchte einen Balkon. Ich brauche einen Platz für meine Pflanzen. Die Miete ist teuer, aber die Lage ist gut. Ich fahre mit dem Bus zur Uni. Das ist schnell und einfach. Ich lerne Deutsch. Ich muss viel lesen und schreiben. Ich bin müde, aber ich bin froh. Ich habe nette Mitbewohner. Wir essen zusammen. Das ist schön."
+      }
+    },
+    {
+      "id": "lt-a2-001",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9689119170984456,
+        "unknown": [
+          "besteigen",
+          "anstrengend",
+          "Luft",
+          "froh",
+          "Plan",
+          "werden"
+        ],
+        "text": "Ich habe im Sommer nach Italien gereist. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Der Flug war schnell. Ich bin am Flughafen angekommen. Danach habe ich mein Gepäck geholt. Ich habe ein Taxi genommen. Das Hotel war sehr schön. Ich habe am Strand gelegen. Das Wasser war warm. Ich habe viel gegessen. Das Essen hat gut geschmeckt. Am zweiten Tag habe ich die Stadt besucht. Ich habe viele Sehenswürdigkeiten gesehen. Es war sehr schön. Am dritten Tag habe ich einen Berg bestiegen. Es war anstrengend, aber toll. Ich habe viele Fotos gemacht. Am letzten Tag habe ich meine Sachen gepackt. Ich habe das Hotel verlassen. Ich bin zum Flughafen gefahren. Der Flug nach Hause war lang. Ich habe das Fenster geöffnet. Die Luft war frisch. Ich habe meine Tante angerufen. Ich habe ihr von meiner Reise erzählt. Sie war sehr froh. Ich habe ihr ein Bild geschickt. Ich habe mich sehr gefreut. Die Reise war eine gute Erfahrung. Ich habe viel gelernt. Ich möchte bald wieder reisen. Vielleicht gehe ich nächstes Jahr an das Meer. Ich habe schon einen Plan. Ich werde das Hotel buchen. Ich freue mich sehr darauf."
+      }
+    },
+    {
+      "id": "lt-a2-002",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.989247311827957,
+        "unknown": [
+          "ob"
+        ],
+        "text": "Hallo Anna, ich schreibe dir eine kurze E-Mail. Mein Bruder hat morgen Geburtstag. Wir planen eine kleine Feier in der Wohnung. Ich brauche deine Hilfe. Kannst du mir bitte ein Geschenk bringen? Mein Geschenk ist ein Buch. Das Buch ist sehr schön. Ich lade dich herzlich ein. Die Feier beginnt um 18 Uhr. Wir essen Kuchen und trinken Kaffee. Das Essen schmeckt immer gut. Bitte komm nicht allein. Nimm deine Schwester mit. Sie ist auch eingeladen. Wir freuen uns sehr auf dich. Sag mir, ob du kommen kannst. Ich warte auf deine Antwort. Viele Grüße, Tom"
+      }
+    },
+    {
+      "id": "lt-a2-003",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9855072463768116,
+        "unknown": [
+          "Büro"
+        ],
+        "text": "– Hallo, ich bin erkältet.\n– Seit wann?\n– Seit drei Tagen.\n– Wo hast du das?\n– Im Büro.\n– Du solltest zu Hause bleiben.\n– Ich muss arbeiten.\n– Das ist schlecht für dich.\n– Ich habe Fieber.\n– Du solltest trinken.\n– Was soll ich trinken?\n– Tee oder Wasser.\n– Ich bin müde.\n– Du solltest schlafen.\n– Ich kann nicht schlafen.\n– Nimm eine Tablette.\n– Wo ist die Apotheke?\n– Hier in der Stadt.\n– Danke für die Hilfe.\n– Bitte. Gute Besserung."
+      }
+    },
+    {
+      "id": "lt-a2-004",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9609375,
+        "unknown": [
+          "Kissen",
+          "Boden",
+          "staubsauge",
+          "herunter",
+          "froh"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist sehr schön. Mein Zimmer ist groß. Das Bett steht in der Mitte. Auf dem Bett liegen zwei Kissen. Der Teppich liegt auf dem Boden. Ich putze den Teppich jeden Tag. Die Schublade ist voll. Ich räume die Schublade auf. Das Messer liegt in der Schublade. Der Staubsauger steht in der Ecke. Ich staubsauge den Teppich. Das Geschirr ist in der Spülmaschine. Ich spüle das Geschirr. Die Spülmaschine ist voll. Ich öffne die Spülmaschine. Das Wasser ist heiß. Ich trage das Geschirr in die Küche. Die Küche ist klein. Der Kühlschrank steht an der Wand. Das WLAN funktioniert gut. Ich lade die App herunter. Das Passwort ist schwer. Ich vergesse das Passwort oft. Die Wohnung ist sauber. Ich bin froh."
+      }
+    },
+    {
+      "id": "lt-a2-005",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9433962264150944,
+        "unknown": [
+          "Kollege",
+          "froh",
+          "werden"
+        ],
+        "text": "Ich habe gestern lange gearbeitet. Der Chef hat mir die Aufgabe gegeben. Ich habe sie schnell gemacht. Danach habe ich den Kollegen angerufen. Er hat mir gedankt. Wir haben über das Projekt gesprochen. Es war schwierig, aber wir haben es gelöst. Ich bin müde, aber froh. Morgen habe ich frei. Ich werde schlafen."
+      },
+      "retry": {
+        "share": 0.9622641509433962,
+        "unknown": [
+          "Kollege",
+          "werden"
+        ],
+        "text": "Ich habe gestern lange gearbeitet. Der Chef hat mir die Aufgabe gegeben. Ich habe sie schnell gemacht. Danach habe ich den Kollegen angerufen. Er hat mir gedankt. Wir haben über das Projekt gesprochen. Es war schwierig, aber wir haben es gelöst. Ich bin müde, aber gut. Morgen habe ich frei. Ich werde schlafen."
+      }
+    },
+    {
+      "id": "lt-a2-006",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9285714285714286,
+        "unknown": [
+          "Brandenburger",
+          "ausruhen",
+          "prüfen",
+          "fühlen",
+          "sich",
+          "beschließen",
+          "Plan",
+          "werden",
+          "dass",
+          "optimistisch",
+          "umsetzen",
+          "vorbereiten",
+          "ordnen",
+          "entspannen",
+          "glücklich",
+          "stolz"
+        ],
+        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Brandenburger Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Am Abend habe ich mich ausgeruht. Ich war müde. Am nächsten Morgen habe ich meinen Stundenplan geprüft. Ich habe eine E-Mail geschrieben. Ich habe meinen Dozenten informiert. Er hat mir geantwortet. Ich habe mich gefreut. Die Situation war gut. Ich habe mich sicher gefühlt. Berlin ist eine große Stadt. Ich habe viele Menschen gesehen. Ich habe ein Foto gemacht. Ich habe es meiner Familie geschickt. Sie haben sich gefreut. Ich habe beschlossen, hier zu bleiben. Es ist eine gute Entscheidung. Ich habe viele Chancen. Ich möchte meine Erfahrung nutzen. Ich habe einen Plan. Ich werde hart arbeiten. Ich hoffe, dass alles gut wird. Ich bin optimistisch. Die Zukunft ist offen. Ich habe viele Ideen. Ich werde sie umsetzen. Ich bin bereit. Ich habe alles vorbereitet. Ich habe meine Sachen geordnet. Ich habe meine Notizen gemacht. Ich bin entspannt. Ich habe Spaß. Ich bin glücklich. Ich habe ein neues Leben begonnen. Es ist ein neuer Schritt. Ich bin stolz. Ich habe es geschafft. Ich habe mein Ziel erreicht. Ich bin angekommen."
+      },
+      "retry": {
+        "share": 0.970954356846473,
+        "unknown": [
+          "fühlen",
+          "sich",
+          "werden",
+          "dass",
+          "froh"
+        ],
+        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Am Abend habe ich geschlafen. Ich war müde. Am nächsten Morgen habe ich meinen Stundenplan geschaut. Ich habe eine E-Mail geschrieben. Ich habe meinen Dozenten informiert. Er hat mir geantwortet. Ich habe mich gefreut. Die Situation war gut. Ich habe mich sicher gefühlt. Berlin ist eine große Stadt. Ich habe viele Menschen gesehen. Ich habe ein Foto gemacht. Ich habe es meiner Familie geschickt. Sie haben sich gefreut. Ich habe entschieden, hier zu bleiben. Es ist eine gute Entscheidung. Ich habe viele Chancen. Ich möchte meine Erfahrung nutzen. Ich habe eine Idee. Ich werde hart arbeiten. Ich hoffe, dass alles gut wird. Ich bin froh. Die Zukunft ist offen. Ich habe viele Ideen. Ich werde sie machen. Ich bin bereit. Ich habe alles gemacht. Ich habe meine Sachen gelegt. Ich habe meine Notizen gemacht. Ich habe Spaß. Ich habe ein neues Leben begonnen. Es ist ein neuer Schritt. Ich habe es geschafft. Ich habe mein Ziel erreicht. Ich bin angekommen."
+      }
+    },
+    {
+      "id": "lt-a2-007",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9344262295081968,
+        "unknown": [
+          "gültig",
+          "benutzen",
+          "Ruhe",
+          "anmelden"
+        ],
+        "text": "Liebe Mitbewohner, wir haben eine wichtige Sache. Der Putzplan ist ab dem 1. Mai gültig. Bitte spült euer Geschirr sofort. Der Staubsauger ist in der Küche. Bitte benutzt ihn nicht. Wir brauchen Ruhe. Der Vertrag endet am 30. Juni. Wir müssen uns anmelden. Das ist wichtig. Bitte schaut in die Notiz. Danke für eure Hilfe. Wir freuen uns auf den Sommer. Alles Gute."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Liebe Mitbewohner, wir haben eine wichtige Sache. Der Putzplan ist ab dem 1. Mai da. Bitte spült euer Geschirr sofort. Der Staubsauger ist in der Küche. Bitte macht ihn nicht an. Wir brauchen Zeit. Der Vertrag endet am 30. Juni. Wir müssen das machen. Das ist wichtig. Bitte schaut in die Notiz. Danke für eure Hilfe. Wir freuen uns auf den Sommer. Alles Gute."
+      }
+    },
+    {
+      "id": "lt-a2-008",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9852941176470589,
+        "unknown": [
+          "Holz"
+        ],
+        "text": "Hallo Anna, ich wohne seit dem 1. Mai in einer neuen Wohnung. Die Wohnung ist klein, aber sie ist sehr schön. Ich habe ein neues Bett und einen großen Tisch. Der Tisch ist aus Holz. Ich brauche eine neue Lampe. Die Lampe ist teuer. Ich suche eine günstige Lampe. Am 15. Mai komme ich zu dir. Wir trinken zusammen Kaffee. Der Kaffee ist gut. Ich freue mich auf dich. Viele Grüße, Tom"
+      }
+    },
+    {
+      "id": "lt-a2-009",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9833333333333333,
+        "unknown": [
+          "paar"
+        ],
+        "text": "– Hallo! Was suchst du?\n– Ich brauche ein kleines Brot.\n– Hier ist ein gutes Brot.\n– Wo ist der Käse?\n– Der Käse ist in der Mitte.\n– Ich nehme diesen Käse.\n– Möchtest du eine große Flasche?\n– Nein, ich nehme eine kleine Flasche.\n– Das ist ein teures Produkt.\n– Ich habe wenig Geld.\n– Hier ist ein günstiges Produkt.\n– Danke! Ich zahle bar.\n– Bitte schön. Tschüss!"
+      }
+    },
+    {
+      "id": "lt-a2-010",
+      "sublevel": "A2.1",
+      "first": {
+        "share": 0.9875,
+        "unknown": [
+          "waschen"
+        ],
+        "text": "Meine Familie ist groß. Mein Vater hat ein neues Auto. Er fährt es gerne. Meine Mutter kocht ein warmes Essen. Das Essen schmeckt sehr gut. Ich helfe ihr in der Küche. Ich wasche das Geschirr. Meine Schwester ist jung. Sie hat ein kleines Zimmer. Sie spielt mit ihren Tieren. Mein Bruder studiert in Berlin. Er braucht viel Zeit für seine Klausur. Er ist oft müde. Wir treffen uns am Wochenende. Wir essen zusammen. Das ist schön. Ich liebe meine Familie sehr."
+      }
+    },
+    {
+      "id": "lt-a2-011",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.975609756097561,
+        "unknown": [
+          "fair",
+          "Ordnung"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil ich eine Frage habe. Ich wohne seit drei Monaten in der Wohnung. Der Mietvertrag ist wichtig für mich. Ich möchte wissen, dass die Nebenkosten fair sind. Wenn die Rechnung kommt, prüfe ich sie genau. Ich habe eine Kopie des Vertrags. Die Unterschrift ist dort. Ich bitte um eine kurze Antwort. Ich bin zufrieden mit der Wohnung. Die Lage ist gut. Die Heizung funktioniert. Ich hoffe, dass alles in Ordnung ist. Mit freundlichen Grüßen, Anna"
+      }
+    },
+    {
+      "id": "lt-a2-012",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9625,
+        "unknown": [
+          "wohlfühlen",
+          "froh",
+          "Zuhause"
+        ],
+        "text": "Ich wohne in einer kleinen Wohnung. Ich finde, dass die Miete zu hoch ist. Ich frage mich, ob es eine bessere Wohnung gibt. Ich suche eine Wohnung, die größer ist. Ich möchte mich in einem ruhigen Haus wohlfühlen. Ich denke, dass die Lage sehr wichtig ist. Ich weiß nicht, wie lange die Suche dauert. Ich bin froh, dass ich einen guten Nachbarn habe. Er ist sehr freundlich. Ich hoffe, dass ich bald umziehen kann. Ich wünsche mir ein neues Zuhause."
+      }
+    },
+    {
+      "id": "lt-a2-013",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9739130434782609,
+        "unknown": [
+          "Fünfhundert",
+          "unsicher",
+          "verstreichen"
+        ],
+        "text": "– Guten Tag. Ich möchte Geld abheben.\n– Warum möchten Sie das?\n– Weil ich die Miete zahlen muss.\n– Wissen Sie, ob das Konto genug Geld hat?\n– Ja, ich habe genug gespart.\n– Was ist der Betrag?\n– Fünfhundert Euro.\n– Ist das bar oder Überweisung?\n– Bar, bitte.\n– Warum bar?\n– Weil der Vermieter das wünscht.\n– Gut. Haben Sie Ihre Geheimzahl?\n– Ja, sie ist hier.\n– Bitte warten Sie kurz.\n– Warten Sie, weil Sie unsicher sind?\n– Nein, ich warte, weil ich auf Sie warte.\n– Ist das Konto gültig?\n– Ja, es ist gültig.\n– Was ist die Frist?\n– Die Frist ist morgen.\n– Wissen Sie, ob die Frist verstreicht?\n– Nein, ich weiß es nicht.\n– Dann beeilen Sie sich.\n– Danke. Ich beeile mich, weil es wichtig ist."
+      }
+    },
+    {
+      "id": "lt-a2-014",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9439252336448598,
+        "unknown": [
+          "überraschen",
+          "versprechen",
+          "froh",
+          "regulieren",
+          "lachen",
+          "glücklich"
+        ],
+        "text": "Mein neuer Nachbar wohnt im dritten Stock. Er ist sehr laut. Ich bin nicht mehr zufrieden, weil er jeden Abend Musik macht. Ich rufe ihn an. Ich sage, dass er leise sein muss. Er ist überrascht. Er fühlt sich schlecht. Er verspricht, dass er sich ändert. Am nächsten Tag klingelt er bei mir. Er bringt mir ein Geschenk. Ich bin froh. Wir trinken zusammen Kaffee. Ich merke, dass er ein netter Mensch ist. Wir sprechen über die Wohnung. Er fragt, ob ich die Heizung regulieren kann. Ich sage, dass ich das nicht kann. Er lacht. Wir sind jetzt gute Freunde. Ich bin glücklich, dass ich ihn habe."
+      },
+      "retry": {
+        "share": 0.9626168224299065,
+        "unknown": [
+          "schockieren",
+          "froh",
+          "lachen"
+        ],
+        "text": "Mein neuer Nachbar wohnt im dritten Stock. Er ist sehr laut. Ich bin nicht mehr zufrieden, weil er jeden Abend Musik macht. Ich rufe ihn an. Ich sage, dass er leise sein muss. Er ist schockiert. Er fühlt sich schlecht. Er sagt, dass er sich ändert. Am nächsten Tag klingelt er bei mir. Er bringt mir ein Geschenk. Ich bin froh. Wir trinken zusammen Kaffee. Ich merke, dass er ein netter Mensch ist. Wir sprechen über die Wohnung. Er fragt, ob ich die Heizung einstellen kann. Ich sage, dass ich das nicht kann. Er lacht. Wir sind jetzt gute Freunde. Ich bin froh, dass ich ihn habe."
+      }
+    },
+    {
+      "id": "lt-a2-015",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9428571428571428,
+        "unknown": [
+          "benutzen",
+          "streiten",
+          "Verständnis",
+          "Schmied"
+        ],
+        "text": "Hallo Frau Müller, ich schreibe Ihnen, weil der Lärm im Treppenhaus mich stört. Ich weiß, dass Sie die Waschmaschine benutzen. Bitte machen Sie das nur, wenn es nicht zu laut ist. Ich bin müde und muss morgen früh arbeiten. Es ist wichtig, dass wir ruhig bleiben. Ich möchte nicht, dass wir streiten. Bitte achten Sie darauf, dass die Musik leise ist. Danke für Ihr Verständnis. Mit freundlichen Grüßen, Herr Schmidt"
+      },
+      "retry": {
+        "share": 0.971830985915493,
+        "unknown": [
+          "Ärger",
+          "Schmied"
+        ],
+        "text": "Hallo Frau Müller, ich schreibe Ihnen, weil der Lärm im Treppenhaus mich stört. Ich weiß, dass Sie die Waschmaschine nutzen. Bitte machen Sie das nur, wenn es nicht zu laut ist. Ich bin müde und muss morgen früh arbeiten. Es ist wichtig, dass wir ruhig bleiben. Ich möchte nicht, dass wir Ärger haben. Bitte achten Sie darauf, dass die Musik leise ist. Danke für Ihre Hilfe. Mit freundlichen Grüßen, Herr Schmidt"
+      }
+    },
+    {
+      "id": "lt-a2-016",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9438202247191011,
+        "unknown": [
+          "froh",
+          "nervös",
+          "Neues",
+          "stolz",
+          "genießen",
+          "dankbar",
+          "optimistisch",
+          "glücklich",
+          "mutig",
+          "klug"
+        ],
+        "text": "Ich suche eine neue Arbeit. Ich bewerbe mich bei einem großen Konzern. Die Stelle ist dort sehr gut. Ich verdiene dort mehr Geld. Das ist besser als vorher. Ich bin sehr froh. Ich melde mich beim Bürgeramt an. Ich brauche eine Bescheinigung. Ich muss den Antrag unterschreiben. Ich gebe die Kopie ab. Die Mitarbeiterin hilft mir. Sie ist sehr nett. Ich vereinbare einen Termin. Ich warte auf den Bescheid. Das dauert manchmal lange. Ich bin etwas nervös. Aber ich habe Hoffnung. Ich will dort arbeiten. Die Kollegen sind freundlich. Ich fühle mich dort wohl. Ich lerne viel Neues. Die Arbeit ist interessant. Ich bin zufrieden. Das ist mein Ziel. Ich arbeite regelmäßig. Ich komme pünktlich. Ich mache meine Sache gut. Ich bin stolz. Ich genieße die Zeit. Das ist wichtig für mich. Ich bin dankbar. Ich habe Glück. Die Zukunft ist hell. Ich bin optimistisch. Ich freue mich. Das ist schön. Ich bin glücklich. Ich bin frei. Ich bin stark. Ich bin mutig. Ich bin klug. Ich bin gut. Ich bin hier. Ich bin da. Ich bin ich."
+      },
+      "retry": {
+        "share": 0.9935483870967742,
+        "unknown": [
+          "genießen"
+        ],
+        "text": "Ich suche eine neue Arbeit. Ich bewerbe mich bei einem großen Konzern. Die Stelle ist dort sehr gut. Ich verdiene dort mehr Geld. Das ist besser als vorher. Ich bin sehr zufrieden. Ich melde mich beim Bürgeramt an. Ich brauche eine Bescheinigung. Ich muss den Antrag unterschreiben. Ich gebe die Kopie ab. Die Mitarbeiterin hilft mir. Sie ist sehr nett. Ich vereinbare einen Termin. Ich warte auf den Bescheid. Das dauert manchmal lange. Ich habe Angst. Aber ich habe Hoffnung. Ich will dort arbeiten. Die Kollegen sind freundlich. Ich fühle mich dort wohl. Ich lerne viel. Die Arbeit ist interessant. Ich bin zufrieden. Das ist mein Ziel. Ich arbeite regelmäßig. Ich komme pünktlich. Ich mache meine Sache gut. Ich bin stark. Ich genieße die Zeit. Das ist wichtig für mich. Ich habe Glück. Die Zukunft ist hell. Ich freue mich. Das ist schön. Ich bin frei. Ich bin hier. Ich bin da. Ich bin ich."
+      }
+    },
+    {
+      "id": "lt-a2-017",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.934640522875817,
+        "unknown": [
+          "zuverlässig",
+          "Tunnel",
+          "genießen",
+          "Fahrt",
+          "nachdenken",
+          "froh",
+          "Stau",
+          "bequem"
+        ],
+        "text": "Ich fahre jeden Tag mit der U-Bahn zur Arbeit. Die Strecke ist länger als der Weg zu Fuß. Wenn die Bahn Verspätung hat, bin ich nicht zufrieden. Ich weiß, dass der Bus schneller ist. Der Bus ist aber teurer als die U-Bahn. Ich finde, dass die U-Bahn besser ist. Sie ist zuverlässig und pünktlich. Manchmal ist die Luft im Tunnel schlecht. Dann öffne ich das Fenster. Das ist wichtig für meine Gesundheit. Ich beobachte die Menschen im Zug. Sie lesen Zeitungen oder schauen auf ihr Handy. Ich genieße die Ruhe. Die Fahrt dauert ungefähr zwanzig Minuten. Das ist eine gute Zeit, um nachzudenken. Ich bin froh, dass ich nicht im Stau stehe. Der Stau ist oft sehr lang. Ich spare Zeit und Geld. Das ist mein Vorteil. Ich empfehle die U-Bahn allen Kollegen. Sie ist bequem und sicher. Die Qualität der Fahrt ist hoch. Ich fühle mich wohl. Das ist mein täglicher Weg."
+      },
+      "retry": {
+        "share": 0.9935064935064936,
+        "unknown": [
+          "glücklich"
+        ],
+        "text": "Ich fahre jeden Tag mit der U-Bahn zur Arbeit. Die Strecke ist länger als der Weg zu Fuß. Wenn die Bahn Verspätung hat, bin ich nicht zufrieden. Ich weiß, dass der Bus schneller ist. Der Bus ist aber teurer als die U-Bahn. Ich finde, dass die U-Bahn besser ist. Sie ist gut und pünktlich. Manchmal ist die Luft im Zug schlecht. Dann öffne ich das Fenster. Das ist wichtig für meine Gesundheit. Ich beobachte die Menschen im Zug. Sie lesen Zeitungen oder schauen auf ihr Handy. Ich mag die Ruhe. Die Reise dauert ungefähr zwanzig Minuten. Das ist eine gute Zeit, um zu warten. Ich bin glücklich, dass ich nicht im Auto stehe. Das Auto ist oft sehr langsam. Ich spare Zeit und Geld. Das ist mein Vorteil. Ich empfehle die U-Bahn allen Kollegen. Sie ist gut und sicher. Die Qualität der Reise ist hoch. Ich fühle mich wohl. Das ist mein täglicher Weg."
+      }
+    },
+    {
+      "id": "lt-a2-018",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9583333333333334,
+        "unknown": [
+          "Aufenthaltserlaubnis",
+          "vorbereiten",
+          "dankbar"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil meine Aufenthaltserlaubnis bald abläuft. Ich brauche eine Verlängerung, weil ich meine Studie noch nicht abgeschlossen habe. Ich habe alle Unterlagen vorbereitet. Ich möchte Sie höflich bitten, den Antrag zu prüfen. Ich würde gern einen Termin vereinbaren, wenn das möglich ist. Ich habe die Gebühr bereits auf mein Konto überwiesen. Die Bestätigung liegt vor. Ich bin sehr dankbar für Ihre Hilfe. Mit freundlichen Grüßen, Anna"
+      }
+    },
+    {
+      "id": "lt-a2-019",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.9797979797979798,
+        "unknown": [
+          "schaden",
+          "froh"
+        ],
+        "text": "– Guten Tag. Ich habe ein Problem. Mein Handy ist defekt.\n– Tut mir leid. Was ist passiert?\n– Es ist kaputt. Ich würde es gerne umtauschen.\n– Können Sie die Quittung zeigen?\n– Ja, hier ist die Quittung. Ich habe das Gerät gestern gekauft.\n– Das ist schade. Wir müssen das prüfen.\n– Ich bin enttäuscht. Ich brauche das Handy für die Arbeit.\n– Wenn Sie die Ware zurückgeben, bekommen Sie ein neues Gerät.\n– Das ist gut. Ich habe keine Angst vor dem Umtausch.\n– Bitte warten Sie kurz. Wir machen die Reklamation.\n– Danke. Ich bin froh, dass Sie helfen.\n– Kein Problem. Wir sind für Sie da."
+      }
+    },
+    {
+      "id": "lt-a2-020",
+      "sublevel": "A2.2",
+      "first": {
+        "share": 0.987012987012987,
+        "unknown": [
+          "nervös"
+        ],
+        "text": "Ich bin nervös, weil ich zum ersten Mal zur Ausländerbehörde gehe. Ich habe Angst, dass ich die Frist verpasse. Wenn ich dort bin, muss ich alle Unterlagen mitbringen. Ich frage mich, ob mein Visum noch gültig ist. Die Mitarbeiterin am Schalter ist freundlich. Sie sagt, dass ich einen Termin vereinbaren muss. Ich muss die Gebühr überweisen. Ich überlege, ob ich das Geld bar mitbringe. Es ist wichtig, dass alles vollständig ist. Ich hoffe, dass alles gut verläuft."
+      }
+    },
+    {
+      "id": "lt-b1-001",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9652173913043478,
+        "unknown": [
+          "verirren",
+          "neugierig",
+          "lebendig",
+          "Lebensmittel"
+        ],
+        "text": "Ich landete in Berlin, nachdem ich lange auf den Flug gewartet hatte. Obwohl es regnete, war ich glücklich. Ich hatte meine Koffer schon gepackt, bevor ich das Haus verließ. Während der Fahrt zum Hotel dachte ich an meine neue Wohnung. Es war ein spannender Moment. Ich hatte Angst, mich zu verirren. Trotzdem war ich neugierig. Am nächsten Tag besuchte ich die Innenstadt. Ich sah viele Menschen und neue Gebäude. Die Stadt war riesig und lebendig. Ich traf einen Bekannten, der mir half. Er zeigte mir den Weg zum Supermarkt. Ich kaufte Lebensmittel und entspannte mich. Am Abend saß ich in einer Kneipe. Ich trank ein Bier und dachte an die Zukunft. Es war ein guter Anfang."
+      }
+    },
+    {
+      "id": "lt-b1-002",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9802631578947368,
+        "unknown": [
+          "integrieren",
+          "neugierig",
+          "gespannt"
+        ],
+        "text": "Ich wohne jetzt in einer Wohnung, die sehr hell ist. Der Vermieter, der mir die Wohnung gezeigt hat, war sehr freundlich. Obwohl die Miete hoch ist, bin ich glücklich. Ich werde nächste Woche den Umzug machen. Das ist ein wichtiger Schritt für mich. Ich habe Angst, dass es schwierig wird. Trotzdem freue ich mich auf die neuen Nachbarn. Die Nachbarschaft, in der ich lebe, ist sehr ruhig. Ich möchte dort lange bleiben. Vielleicht lerne ich bald die Leute kennen, die hier wohnen. Es ist wichtig, dass man sich integriert. Ich habe vor, einen Sprachkurs zu besuchen. Der Kurs, den ich suche, beginnt im Herbst. Ich hoffe, dass ich dort neue Freunde finde. Das Leben in Deutschland ist anders als zu Hause. Aber ich bin neugierig. Ich will die Kultur verstehen. Die Stadt, in der ich wohne, hat viele Parks. Ich gehe oft spazieren. Das entspannt mich. Ich bin gespannt auf die Zukunft."
+      }
+    },
+    {
+      "id": "lt-b1-003",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9436619718309859,
+        "unknown": [
+          "begegnen",
+          "Unsicherheit",
+          "Beste",
+          "respektieren",
+          "loben",
+          "Atmosphäre",
+          "verbringen",
+          "fair"
+        ],
+        "text": "Ich begann im Januar mit meiner neuen Arbeit. Die Firma, in der ich arbeite, ist sehr groß. Der Chef, dem ich täglich begegne, ist freundlich. Wegen des hohen Budgets, das wir haben, können wir viel lernen. Während der ersten Woche war ich sehr nervös. Trotz der Unsicherheit, die ich hatte, gab ich mein Bestes. Ich diskutierte mit meinem Kollegen, der sehr erfahren ist, über die Aufgaben. Die Besprechung, an der ich teilnahm, war wichtig. Ich erstellte einen Plan, der die Ziele klar beschrieb. Der Vorgesetzte, dessen Meinung ich respektiere, lobte meine Arbeit. Ich war glücklich, weil ich einen guten Eindruck machte. Die Atmosphäre, in der wir arbeiten, ist entspannt. Ich genieße die Zeit, die ich mit dem Team verbringe. Mein Gehalt, das ich monatlich erhalte, ist fair. Ich plane, meine Karriere langfristig auszubauen. Die Zukunft, die vor mir liegt, sieht gut aus."
+      },
+      "retry": {
+        "share": 0.9436619718309859,
+        "unknown": [
+          "begegnen",
+          "Unsicherheit",
+          "Beste",
+          "respektieren",
+          "loben",
+          "Atmosphäre",
+          "verbringen",
+          "fair"
+        ],
+        "text": "Ich begann im Januar mit meiner neuen Arbeit. Die Firma, in der ich arbeite, ist sehr groß. Der Chef, dem ich täglich begegne, ist freundlich. Wegen des hohen Budgets, das wir haben, können wir viel lernen. Während der ersten Woche war ich sehr nervös. Trotz der Unsicherheit, die ich hatte, gab ich mein Bestes. Ich diskutierte mit meinem Kollegen, der sehr erfahren ist, über die Aufgaben. Die Besprechung, an der ich teilnahm, war wichtig. Ich erstellte einen Plan, der die Ziele klar beschrieb. Der Vorgesetzte, dessen Meinung ich respektiere, lobte meine Arbeit. Ich war glücklich, weil ich einen guten Eindruck machte. Die Atmosphäre, in der wir arbeiten, ist entspannt. Ich genieße die Zeit, die ich mit dem Team verbringe. Mein Gehalt, das ich monatlich erhalte, ist fair. Ich plane, meine Karriere langfristig auszubauen. Die Zukunft, die vor mir liegt, sieht gut aus."
+      }
+    },
+    {
+      "id": "lt-b1-004",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9714285714285714,
+        "unknown": [
+          "Abgas",
+          "verschmutzen",
+          "abstellen",
+          "sorgfältig"
+        ],
+        "text": "Ich bin der Meinung, dass jeder Mensch Verantwortung für die Umwelt trägt. Viele Menschen, die in der Stadt leben, benutzen täglich das Auto. Das ist schlecht, weil die Abgase die Luft verschmutzen. Ich fahre lieber mit dem Fahrrad, das ich vor dem Haus abstelle. Der Radweg, der durch den Park führt, ist sehr schön. Obwohl es manchmal regnet, genieße ich die Fahrt. Viele Politiker, die im Parlament sitzen, sprechen über neue Gesetze. Sie wollen die Produktion von Plastik senken. Das ist eine gute Idee, denn Plastik ist ein großes Problem. Ich sammle meinen Müll und trenne ihn sorgfältig. Die Gemeinde, die für die Mülltrennung zuständig ist, bietet viele Informationen an. Ich finde es wichtig, dass wir gemeinsam handeln. Jeder kleine Schritt zählt. Wir müssen unseren Lebensstil ändern, um die Natur zu schützen. Das ist die Grundlage für eine bessere Zukunft."
+      }
+    },
+    {
+      "id": "lt-b1-005",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Liebe Anna, ich schreibe dir, weil ich einen Plan für mein Lernen habe. Ich werde im nächsten Semester einen Sprachkurs besuchen. Der Kurs, den ich besuchen werde, ist sehr intensiv. Ich brauche die Hilfe, die mir der Lehrer gibt. Ich werde auch ein Praktikum machen. Die Firma, bei der ich arbeiten werde, ist groß. Ich muss die Unterlagen, die ich brauche, besorgen. Ich werde meine Zeit gut nutzen. Ich werde jeden Tag lernen. Ich werde nicht müde sein. Ich werde erfolgreich sein. Ich freue mich auf die Zukunft. Bitte schreib mir zurück. Viele Grüße, Tom"
+      }
+    },
+    {
+      "id": "lt-b1-006",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9617834394904459,
+        "unknown": [
+          "Neues",
+          "schalten",
+          "prägen",
+          "Kommunikation",
+          "froh",
+          "Entwicklung"
+        ],
+        "text": "Ich lese täglich eine Zeitung. Dabei nutze ich oft das Internet. Die Schlagzeilen sind manchmal heftig. Ich diskutiere gern mit Freunden. Wir sprechen über Politik und Umwelt. Der Klimawandel ist ein wichtiges Thema. Viele Menschen sind besorgt. Sie wollen die Natur schützen. Ich versuche, weniger Plastik zu benutzen. Das ist gut für die Umwelt. Außerdem höre ich Podcasts. Die Stimmen klingen sehr natürlich. Ich lerne viel Neues. Manchmal finde ich die Themen langweilig. Dann schalte ich schnell um. Ich suche nach anderen Quellen. So bleibe ich informiert. Das ist mir wichtig. Ich möchte die Welt verstehen. Medien sind ein Teil meines Lebens. Sie prägen meine Meinung. Ich bin kritisch gegenüber den Nachrichten. Nicht alles ist wahr. Man muss die Quellen prüfen. Das ist eine gute Gewohnheit. Ich empfehle das jedem. So vermeidet man Missverständnisse. Die Kommunikation wird besser. Wir verstehen uns leichter. Das ist ein großer Vorteil. Ich bin froh über diese Entwicklung. Medien verbinden uns alle."
+      }
+    },
+    {
+      "id": "lt-b1-007",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9910714285714286,
+        "unknown": [
+          "Erinnerung"
+        ],
+        "text": "– Hallo! Kommst du zur Feier?\n– Ja, ich komme. Es ist eine große Feier im Garten.\n– Der Garten ist schön. Die Pflanze dort ist neu.\n– Ja, die Pflanze, die wir gestern gekauft haben, ist groß.\n– Wir haben wegen der Hitze eine Alternative gesucht.\n– Trotz der Kälte war die Stimmung gut.\n– Während des Essens haben wir viel diskutiert.\n– Die Gäste, die wir eingeladen haben, sind alle da.\n– Der Mann, dem ich den Becher gegeben habe, lacht.\n– Die Frau, mit der ich gesprochen habe, ist meine Nachbarin.\n– Wir genießen die Zeit. Es ist entspannt.\n– Die Dekoration, die wir erstellt haben, ist perfekt.\n– Alle freuen sich über die Einladung.\n– Es ist eine schöne Erinnerung für uns."
+      }
+    },
+    {
+      "id": "lt-b1-008",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.95,
+        "unknown": [
+          "pflegen",
+          "gießen",
+          "Blume",
+          "schneiden",
+          "zuhören",
+          "entspannt",
+          "stolz"
+        ],
+        "text": "Meine Familie war gestern sehr beschäftigt. Zuerst hat mein Vater den Garten gepflegt. Er hat die Pflanzen gegossen und die Blumen geschnitten. Meine Mutter hat in der Küche gekocht. Sie hat ein großes Abendessen vorbereitet. Ich habe meine Schwester besucht. Wir haben zusammen gespielt und viel gelacht. Danach haben wir den Film gesehen. Es war ein schöner Film über die Natur. Am Abend haben wir alle zusammen gegessen. Das Essen war sehr lecker. Meine Eltern haben mir von ihrer Arbeit erzählt. Sie waren sehr gestresst, aber glücklich. Ich habe ihnen zugehört. Es war ein entspannter Abend. Wir haben viel über die Zukunft gesprochen. Meine Schwester hat von ihrem Studium erzählt. Sie ist sehr engagiert. Ich bin stolz auf sie. Am Ende des Tages waren wir alle müde. Aber wir waren auch zufrieden. Es war ein guter Tag mit meiner Familie."
+      }
+    },
+    {
+      "id": "lt-b1-009",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9914529914529915,
+        "unknown": [
+          "dankbar"
+        ],
+        "text": "Hallo Frau Müller, ich schreibe Ihnen, weil ich eine Frage habe. Ich studiere im dritten Semester. Mein Schwerpunkt ist Wirtschaft. Ich habe eine Idee für mein Praktikum. Ich möchte bei einer Firma arbeiten, die sich mit Umwelt beschäftigt. Die Firma ist in Berlin. Ich habe die Stelle auf der Homepage gesehen. Die Stelle ist sehr interessant. Ich denke, dass die Arbeit dort wichtig ist. Ich habe schon Erfahrung. Ich habe letztes Jahr ein Praktikum gemacht. Das war gut. Ich war dort sehr glücklich. Ich habe viel gelernt. Ich möchte diese Erfahrung fortsetzen. Ich werde nächste Woche anrufen. Ich werde mich bewerben. Ich brauche Ihre Hilfe. Können Sie mir einen Tipp geben? Ich bin Ihnen dankbar. Mit freundlichen Grüßen, Anna"
+      }
+    },
+    {
+      "id": "lt-b1-010",
+      "sublevel": "B1.1",
+      "first": {
+        "share": 0.9801324503311258,
+        "unknown": [
+          "wunderschön",
+          "begegnen",
+          "froh"
+        ],
+        "text": "Ich wohne in einem Haus, das in der Innenstadt steht. Die Wohnung, in der ich lebe, ist klein, aber sie ist gemütlich. Ich mag die Stadt, weil sie viel Leben hat. Der Park, in dem ich oft spazieren gehe, ist wunderschön. Dort sitzen viele Menschen, die ihre Zeit genießen. Ich fahre mit dem Bus, der mich zur Arbeit bringt. Die Fahrt, die ich jeden Tag mache, ist lang, aber ich höre Musik. Mein Chef, dem ich täglich begegne, ist sehr freundlich. Er gibt mir Aufgaben, die ich gerne mache. Ich habe Kollegen, mit denen ich oft diskutiere. Wir sprechen über Politik, die uns alle betrifft. Die Debatte, die wir führen, ist interessant. Ich lerne viel, weil ich offen bin. Die Stadt, in der ich wohne, verändert sich ständig. Neue Gebäude, die entstehen, sehen modern aus. Ich bin froh, dass ich hier lebe. Das Leben, das ich führe, ist einfach und gut."
+      }
+    },
+    {
+      "id": "lt-b1-011",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9824561403508771,
+        "unknown": [
+          "senden"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle als Aushilfe. Ich bin flexibel und belastbar. Damit ich die Arbeit gut erledigen kann, bringe ich Teamfähigkeit mit. Falls Sie mich einstellen, arbeite ich zuverlässig. Ich würde mich freuen, wenn ich Sie im Vorstellungsgespräch überzeugen könnte. Bitte senden Sie mir eine Rückmeldung. Mit freundlichen Grüßen, Anna Müller"
+      }
+    },
+    {
+      "id": "lt-b1-012",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.927007299270073,
+        "unknown": [
+          "Täuschung",
+          "Konsum",
+          "überdenken",
+          "sparsam",
+          "schonen",
+          "wegwerfen",
+          "aufpassen",
+          "täuschen",
+          "bewusst"
+        ],
+        "text": "Werbung wird heute überall gezeigt. Viele Menschen fühlen sich dadurch beeinflusst. Wenn es weniger Werbung gäbe, würden wir vielleicht weniger kaufen. Je mehr Werbung man sieht, desto mehr will man besitzen. Das ist ein Problem. Wir sollten kritisch sein. Man muss nicht alles kaufen, was angeboten wird. Oft ist das Angebot nur eine Täuschung. Wir brauchen keine neuen Dinge, nur weil sie modern aussehen. Es ist wichtig, den Konsum zu überdenken. Wenn wir sparsamer leben, schont das die Umwelt. Jeder kann etwas tun. Man kann zum Beispiel weniger einkaufen. Oder man kann Dinge reparieren, statt sie wegzuwerfen. Werbung soll uns etwas verkaufen. Aber wir sind die Verbraucher. Wir entscheiden, was wir kaufen. Deshalb sollten wir aufpassen. Wir dürfen uns nicht täuschen lassen. Ein bewusster Konsum ist sinnvoll. So leben wir besser und glücklicher. Das ist meine Meinung."
+      },
+      "retry": {
+        "share": 0.9642857142857143,
+        "unknown": [
+          "Trick",
+          "entsorgen",
+          "vorsichtig",
+          "irren",
+          "klug"
+        ],
+        "text": "Werbung wird heute überall gezeigt. Viele Menschen fühlen sich dadurch beeinflusst. Wenn es weniger Werbung gäbe, würden wir vielleicht weniger kaufen. Je mehr Werbung man sieht, desto mehr will man besitzen. Das ist ein Problem. Wir sollten kritisch sein. Man muss nicht alles kaufen, was angeboten wird. Oft ist das Angebot nur ein Trick. Wir brauchen keine neuen Dinge, nur weil sie modern aussehen. Es ist wichtig, den Kauf zu prüfen. Wenn wir weniger kaufen, ist das gut für die Umwelt. Jeder kann etwas tun. Man kann zum Beispiel weniger einkaufen. Oder man kann Dinge reparieren, statt sie zu entsorgen. Werbung soll uns etwas verkaufen. Aber wir sind die Verbraucher. Wir entscheiden, was wir kaufen. Deshalb sollten wir vorsichtig sein. Wir dürfen uns nicht irren. Ein kluger Kauf ist sinnvoll. So leben wir besser und glücklicher. Das ist meine Meinung."
+      }
+    },
+    {
+      "id": "lt-b1-013",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9354838709677419,
+        "unknown": [
+          "messen",
+          "beitragen",
+          "pflanzen",
+          "zusammenarbeiten",
+          "sparsam",
+          "umgehen",
+          "erneuerbar",
+          "austauschen"
+        ],
+        "text": "Viele Menschen sind stolz auf ihre Stadt. Die Luft wird täglich gemessen, damit die Werte stabil bleiben. Müll wird sortiert, indem jeder seinen Anteil beiträgt. Das ist selbstverständlich. Sobald der Frühling kommt, werden Bäume gepflanzt. Die Anwohner freuen sich über die grüne Umgebung. Viele Bürger engagieren sich ehrenamtlich. Sie sammeln Müll ein, falls er auf dem Boden liegt. So wird die Stadt sauberer. Die Bürgermeisterin lobt dieses Engagement. Es ist wichtig, dass wir zusammenarbeiten. Jeder kann helfen, indem er sparsam mit Wasser umgeht. Die Energie wird erneuerbar erzeugt. Das ist ein großer Fortschritt. Wir müssen die Natur schützen, damit sie überlebt. Die Zukunft wird besser, wenn wir heute handeln. Jeder Schritt zählt. Die Gemeinschaft wächst, indem sie sich austauscht. Das ist ein starkes Signal."
+      },
+      "retry": {
+        "share": 0.9838709677419355,
+        "unknown": [
+          "setzen",
+          "unterhalten"
+        ],
+        "text": "Viele Menschen sind stolz auf ihre Stadt. Die Luft wird täglich kontrolliert, damit die Werte stabil bleiben. Müll wird sortiert, indem jeder seinen Anteil bringt. Das ist selbstverständlich. Sobald der Frühling kommt, werden Bäume gesetzt. Die Anwohner freuen sich über die grüne Umgebung. Viele Bürger engagieren sich ehrenamtlich. Sie sammeln Müll ein, falls er auf dem Boden liegt. So wird die Stadt sauberer. Die Bürgermeisterin lobt dieses Engagement. Es ist wichtig, dass wir gemeinsam arbeiten. Jeder kann helfen, indem er wenig Wasser nutzt. Die Energie wird sauber erzeugt. Das ist ein großer Fortschritt. Wir müssen die Natur schützen, damit sie überlebt. Die Zukunft wird besser, wenn wir heute handeln. Jeder Schritt zählt. Die Gemeinschaft wächst, indem sie sich unterhält. Das ist ein starkes Signal."
+      }
+    },
+    {
+      "id": "lt-b1-014",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9787234042553191,
+        "unknown": [
+          "optimistisch",
+          "Beste"
+        ],
+        "text": "Ich denke oft an die Zukunft. Wenn ich mehr Zeit hätte, würde ich mehr reisen. Je mehr ich lerne, desto besser wird meine Arbeit. Ich möchte einen neuen Job finden. Es ist wichtig, sich zu bewerben. Ich würde gerne im Homeoffice arbeiten. Das wäre ideal für mich. Wenn das Wetter schön wäre, würde ich draußen sitzen. Ich hoffe, dass alles gut wird. Die Zukunft ist voller Möglichkeiten. Ich bin optimistisch. Ich werde mein Bestes geben. So kann ich meine Ziele erreichen. Es ist nie zu spät, anzufangen. Ich freue mich auf die nächsten Jahre."
+      }
+    },
+    {
+      "id": "lt-b1-015",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9658119658119658,
+        "unknown": [
+          "Arbeitsalltag",
+          "Meeting",
+          "zusammenarbeiten",
+          "anpassen"
+        ],
+        "text": "Hallo Frau Müller, ich schreibe Ihnen über meinen Arbeitsalltag. Ich muss die E-Mails täglich beantworten. Die Dokumente müssen von mir gedruckt werden. Wenn ich mehr Zeit hätte, würde ich die Berichte schneller schreiben. Es wäre ideal, wenn wir die Meetings kürzer gestalten könnten. Ich rate Ihnen, den Zeitplan zu überprüfen. Die Aufgaben müssen pünktlich erledigt werden. Ich versuche, die Arbeit zu organisieren. Es ist wichtig, dass wir zusammenarbeiten. Ich würde gerne mehr Feedback bekommen. Die Kollegen müssen die Dateien hochladen. Wenn das System schneller wäre, könnten wir besser arbeiten. Ich finde, wir sollten die Regeln anpassen. Die Arbeit muss flexibel sein. Ich hoffe, dass alles gut klappt. Bitte melden Sie sich, wenn Sie Fragen haben. Viele Grüße, Anna"
+      }
+    },
+    {
+      "id": "lt-b1-016",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9583333333333334,
+        "unknown": [
+          "Freiwilliger",
+          "spenden",
+          "bewirken",
+          "fortführen",
+          "opfern"
+        ],
+        "text": "Viele Menschen engagieren sich ehrenamtlich, um anderen zu helfen. Die Arbeit wird oft von Freiwilligen geleistet, damit die Gemeinschaft stärker wird. Indem sie Zeit spenden, verbessern sie den Alltag. Es ist wichtig, dass jeder mitmacht, falls Hilfe benötigt wird. Die Bürgermeisterin lobt das Engagement, sodass die Stadt bunter wird. Viele Helfer arbeiten in der Kantine oder im Sportverein. Sie sortieren Lebensmittel und helfen bei der Spendenaktion. Die Teilnehmer sind stolz, weil sie etwas bewirken. Die Finanzierung wird durch Spenden gesichert, um die Projekte fortzuführen. Ohne diese Unterstützung wäre vieles nicht möglich. Die Atmosphäre ist freundlich, und die Zusammenarbeit funktioniert gut. Jeder kann mitmachen, indem er sich meldet. Die Stadt dankt allen, die ihre Zeit opfern, um die Gesellschaft zu stärken."
+      }
+    },
+    {
+      "id": "lt-b1-017",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.991869918699187,
+        "unknown": [
+          "hilfreich"
+        ],
+        "text": "– Hallo Lena, wie läuft die Präsentation?\n– Gut. Ich muss die Folien noch drucken.\n– Du solltest den Beamer vorher testen.\n– Das wird automatisch erledigt.\n– Die Gliederung ist wichtig. Die Zuhörer müssen den Ablauf verstehen.\n– Ich fasse die Punkte kurz zusammen.\n– Du kannst das Diagramm zeigen, um die Zahlen zu erklären.\n– Das ist sinnvoll, damit alle den Überblick behalten.\n– Vergiss nicht, das Feedback zu notieren.\n– Ich werde die Rückfragen beantworten.\n– Es wäre gut, wenn du die Zusammenfassung hochlädst.\n– So können die Kollegen die Daten sehen.\n– Das ist professionell und nützlich.\n– Ich stimme dir zu. Der Zeitplan wird eingehalten.\n– Wir müssen die Datenschutzregeln beachten.\n– Das ist selbstverständlich.\n– Gut, dann los. Ich helfe dir beim Sortieren.\n– Danke. Das ist sehr hilfreich.\n– Wir besprechen die Details später.\n– Okay, bis gleich."
+      }
+    },
+    {
+      "id": "lt-b1-018",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9572649572649573,
+        "unknown": [
+          "fit",
+          "durchgehen",
+          "weinen",
+          "anhören",
+          "abschneiden"
+        ],
+        "text": "Hallo Lena, ich hoffe, du bist fit. Die Prüfung ist morgen. Du musst nicht nervös sein. Je mehr du übst, desto besser wird dein Ergebnis. Es ist wichtig, den Wortschatz zu wiederholen. Du kannst die Vokabeln am Abend noch einmal durchgehen. Das ist sinnvoll. Du brauchst nicht zu weinen, wenn du eine Frage nicht kennst. Bleib ruhig. Ich rate dir, früh ins Bett zu gehen. Schlaf ist wichtig. Du solltest nicht zu spät aufhören. Vielleicht kannst du noch ein Hörtext anhören. Das hilft dir, dich zu konzentrieren. Ich wünsche dir viel Glück. Du schaffst das. Ich bin sicher, dass du gut abschneidest. Schreib mir, wenn du fertig bist. Ich freue mich auf deine Nachricht. Bis morgen, dein Freund Tom"
+      }
+    },
+    {
+      "id": "lt-b1-019",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.902834008097166,
+        "unknown": [
+          "reformieren",
+          "Carsharing-Angebot",
+          "einführen",
+          "Stadtverwaltung",
+          "Straßenverkehr",
+          "Radverkehr",
+          "Luftqualität",
+          "überwachen",
+          "Zone",
+          "Zufriedenheit",
+          "erfolgen",
+          "sorgfältig",
+          "Lebensqualität",
+          "smart",
+          "Privatsphäre",
+          "fair",
+          "Bedienung",
+          "Handlung",
+          "folgen",
+          "real",
+          "Entwicklung",
+          "Tendenz",
+          "Mühe",
+          "Anstrengung",
+          "Belohnung",
+          "spürbar",
+          "Dankbarkeit",
+          "Wertschätzung",
+          "Anerkennung",
+          "Ehre",
+          "Würde",
+          "wahren",
+          "Gerechtigkeit",
+          "Ordnung",
+          "Harmonie",
+          "Balance",
+          "Ankunft",
+          "Entspannung",
+          "Erholung",
+          "Motivation",
+          "Begeisterung",
+          "Leidenschaft",
+          "Verbundenheit",
+          "Vogel",
+          "Blume",
+          "blühen",
+          "wertvoll",
+          "Gegenwart",
+          "ewig",
+          "Ewigkeit",
+          "Glaube",
+          "Mut",
+          "Menschlichkeit",
+          "Güte",
+          "Freundlichkeit",
+          "Hilfsbereitschaft",
+          "Offenheit",
+          "Ehrlichkeit",
+          "Aufrichtigkeit",
+          "Treue",
+          "Loyalität",
+          "Verlässlichkeit",
+          "Zuverlässigkeit"
+        ],
+        "text": "Die Mobilität in unserer Stadt wird derzeit umfassend reformiert. Viele Pendler pendeln täglich zur Arbeit, was oft zu einem großen Stau führt. Um die Situation zu verbessern, wird ein neues Carsharing-Angebot eingeführt. Dieses Projekt wird von der Stadtverwaltung finanziert, sodass die Kosten für die Bürger sinken. Die Anwohner sind zufrieden, indem sie mehr Platz im Straßenverkehr haben. Außerdem wird der Radverkehr gefördert. Viele Menschen fahren jetzt mit dem Rad, weil es gesund und schnell ist. Die Zahl der Autos nimmt ab, was die Luftqualität verbessert. Es ist wichtig, dass die Regeln eingehalten werden. Die Polizei überwacht die Zonen, um die Sicherheit zu gewährleisten. Die neuen Stationen werden überall in der Stadt aufgebaut. Die Nutzung ist einfach und flexibel. Man kann das Rad jederzeit mieten. Die App ist sehr nützlich. Die Nutzer bewerten das Angebot positiv. Die Zufriedenheit steigt, da die Wege kürzer werden. Die Stadt plant weitere Maßnahmen. Die Finanzierung erfolgt über verschiedene Quellen. Die Umsetzung wird sorgfältig geplant. Die Bürger werden informiert. Die Kommunikation ist offen. Die Zusammenarbeit mit den Vereinen ist gut. Die Sportvereine nutzen die neuen Wege. Die Schülerin fährt auch mit dem Rad. Die Eltern sind stolz. Die Zukunft der Mobilität ist hell. Die Reform ist ein Erfolg. Die Stadt wird grüner. Die Luft wird sauberer. Die Menschen sind gesünder. Die Lebensqualität steigt. Die Stadt ist attraktiver. Die Besucher kommen gerne. Die Wirtschaft profitiert. Die Geschäfte verkaufen mehr. Die Stimmung ist gut. Die Stadt lebt. Die Mobilität ist modern. Die Technik hilft. Die Apps sind smart. Die Daten werden gesichert. Die Privatsphäre wird geschützt. Die Sicherheit ist hoch. Die Qualität ist gut. Die Preise sind fair. Die Angebote sind vielfältig. Die Auswahl ist groß. Die Entscheidung ist leicht. Die Nutzung ist einfach. Die Bedienung ist klar. Die Hilfe ist da. Die Beratung ist gut. Die Unterstützung ist stark. Die Gemeinschaft wächst. Die Stadt wird besser. Die Zukunft ist nah. Die Zeit ist jetzt. Die Chance ist da. Die Handlung ist klar. Die Tat folgt. Die Wirkung ist sichtbar. Die Veränderung ist real. Die Entwicklung ist positiv. Die Tendenz ist steigend. Die Prognose ist gut. Die Aussicht ist hell. Die Perspektive ist klar. Die Strategie ist stark. Die Methode ist gut. Die Technik ist neu. Die Lösung ist smart. Die Antwort ist klar. Die Frage ist beantwortet. Die Aufgabe ist erledigt. Die Arbeit ist getan. Die Mühe lohnt sich. Die Anstrengung zahlt sich aus. Die Belohnung ist groß. Die Freude ist echt. Die Zufriedenheit ist spürbar. Die Dankbarkeit ist da. Die Wertschätzung ist groß. Die Anerkennung ist verdient. Die Ehre ist hoch. Die Würde ist gewahrt. Die Freiheit ist gesichert. Die Gerechtigkeit ist da. Die Ordnung ist gut. Die Ruhe ist da. Die Harmonie ist spürbar. Die Balance ist gehalten. Die Mitte ist gefunden. Der Weg ist frei. Das Ziel ist erreicht. Die Reise ist beendet. Die Ankunft ist da. Die Heimat ist erreicht. Die Ruhe ist da. Die Entspannung ist spürbar. Die Erholung ist da. Die Kraft ist zurück. Die Energie ist da. Die Motivation ist hoch. Die Begeisterung ist groß. Die Leidenschaft ist da. Die Liebe ist spürbar. Die Verbundenheit ist stark. Die Gemeinschaft ist da. Die Familie ist zusammen. Die Freunde sind da. Die Nachbarn sind freundlich. Die Stadt ist schön. Die Natur ist da. Die Luft ist rein. Die Sonne scheint. Der Himmel ist blau. Die Vögel singen. Die Blumen blühen. Die Bäume wachsen. Die Erde ist grün. Die Welt ist schön. Das Leben ist gut. Die Zeit ist schön. Die Momente sind wertvoll. Die Erinnerungen sind da. Die Geschichten sind da. Die Lieder sind da. Die Musik ist da. Die Kunst ist da. Die Kultur ist da. Die Tradition ist da. Die Geschichte ist da. Die Zukunft ist da. Die Gegenwart ist da. Die Vergangenheit ist da. Die Zeit ist ewig. Die Ewigkeit ist da. Die Unendlichkeit ist da. Die Freiheit ist da. Die Liebe ist da. Die Hoffnung ist da. Der Glaube ist da. Die Kraft ist da. Die Stärke ist da. Die Mut ist da. Die Courage ist da. Die Tapferkeit ist da. Die Ehre ist da. Die Würde ist da. Die Menschlichkeit ist da. Die Güte ist da. Die Freundlichkeit ist da. Die Hilfsbereitschaft ist da. Die Großzügigkeit ist da. Die Offenheit ist da. Die Ehrlichkeit ist da. Die Aufrichtigkeit ist da. Die Treue ist da. Die Loyalität ist da. Die Verlässlichkeit ist da. Die Zuverlässigkeit ist da. Die Verantwortung ist da. Die Pflicht ist da. Die Ehre ist da. Die Ehre ist da."
+      },
+      "retry": {
+        "share": 0.902834008097166,
+        "unknown": [
+          "reformieren",
+          "Carsharing-Angebot",
+          "einführen",
+          "Stadtverwaltung",
+          "Straßenverkehr",
+          "Radverkehr",
+          "Luftqualität",
+          "überwachen",
+          "Zone",
+          "Zufriedenheit",
+          "erfolgen",
+          "sorgfältig",
+          "Lebensqualität",
+          "smart",
+          "Privatsphäre",
+          "fair",
+          "Bedienung",
+          "Handlung",
+          "folgen",
+          "real",
+          "Entwicklung",
+          "Tendenz",
+          "Mühe",
+          "Anstrengung",
+          "Belohnung",
+          "spürbar",
+          "Dankbarkeit",
+          "Wertschätzung",
+          "Anerkennung",
+          "Ehre",
+          "Würde",
+          "wahren",
+          "Gerechtigkeit",
+          "Ordnung",
+          "Harmonie",
+          "Balance",
+          "Ankunft",
+          "Entspannung",
+          "Erholung",
+          "Motivation",
+          "Begeisterung",
+          "Leidenschaft",
+          "Verbundenheit",
+          "Vogel",
+          "Blume",
+          "blühen",
+          "wertvoll",
+          "Gegenwart",
+          "ewig",
+          "Ewigkeit",
+          "Glaube",
+          "Mut",
+          "Menschlichkeit",
+          "Güte",
+          "Freundlichkeit",
+          "Hilfsbereitschaft",
+          "Offenheit",
+          "Ehrlichkeit",
+          "Aufrichtigkeit",
+          "Treue",
+          "Loyalität",
+          "Verlässlichkeit",
+          "Zuverlässigkeit"
+        ],
+        "text": "Die Mobilität in unserer Stadt wird derzeit umfassend reformiert. Viele Pendler pendeln täglich zur Arbeit, was oft zu einem großen Stau führt. Um die Situation zu verbessern, wird ein neues Carsharing-Angebot eingeführt. Dieses Projekt wird von der Stadtverwaltung finanziert, sodass die Kosten für die Bürger sinken. Die Anwohner sind zufrieden, indem sie mehr Platz im Straßenverkehr haben. Außerdem wird der Radverkehr gefördert. Viele Menschen fahren jetzt mit dem Rad, weil es gesund und schnell ist. Die Zahl der Autos nimmt ab, was die Luftqualität verbessert. Es ist wichtig, dass die Regeln eingehalten werden. Die Polizei überwacht die Zonen, um die Sicherheit zu gewährleisten. Die neuen Stationen werden überall in der Stadt aufgebaut. Die Nutzung ist einfach und flexibel. Man kann das Rad jederzeit mieten. Die App ist sehr nützlich. Die Nutzer bewerten das Angebot positiv. Die Zufriedenheit steigt, da die Wege kürzer werden. Die Stadt plant weitere Maßnahmen. Die Finanzierung erfolgt über verschiedene Quellen. Die Umsetzung wird sorgfältig geplant. Die Bürger werden informiert. Die Kommunikation ist offen. Die Zusammenarbeit mit den Vereinen ist gut. Die Sportvereine nutzen die neuen Wege. Die Schülerin fährt auch mit dem Rad. Die Eltern sind stolz. Die Zukunft der Mobilität ist hell. Die Reform ist ein Erfolg. Die Stadt wird grüner. Die Luft wird sauberer. Die Menschen sind gesünder. Die Lebensqualität steigt. Die Stadt ist attraktiver. Die Besucher kommen gerne. Die Wirtschaft profitiert. Die Geschäfte verkaufen mehr. Die Stimmung ist gut. Die Stadt lebt. Die Mobilität ist modern. Die Technik hilft. Die Apps sind smart. Die Daten werden gesichert. Die Privatsphäre wird geschützt. Die Sicherheit ist hoch. Die Qualität ist gut. Die Preise sind fair. Die Angebote sind vielfältig. Die Auswahl ist groß. Die Entscheidung ist leicht. Die Nutzung ist einfach. Die Bedienung ist klar. Die Hilfe ist da. Die Beratung ist gut. Die Unterstützung ist stark. Die Gemeinschaft wächst. Die Stadt wird besser. Die Zukunft ist nah. Die Zeit ist jetzt. Die Chance ist da. Die Handlung ist klar. Die Tat folgt. Die Wirkung ist sichtbar. Die Veränderung ist real. Die Entwicklung ist positiv. Die Tendenz ist steigend. Die Prognose ist gut. Die Aussicht ist hell. Die Perspektive ist klar. Die Strategie ist stark. Die Methode ist gut. Die Technik ist neu. Die Lösung ist smart. Die Antwort ist klar. Die Frage ist beantwortet. Die Aufgabe ist erledigt. Die Arbeit ist getan. Die Mühe lohnt sich. Die Anstrengung zahlt sich aus. Die Belohnung ist groß. Die Freude ist echt. Die Zufriedenheit ist spürbar. Die Dankbarkeit ist da. Die Wertschätzung ist groß. Die Anerkennung ist verdient. Die Ehre ist hoch. Die Würde ist gewahrt. Die Freiheit ist gesichert. Die Gerechtigkeit ist da. Die Ordnung ist gut. Die Ruhe ist da. Die Harmonie ist spürbar. Die Balance ist gehalten. Die Mitte ist gefunden. Der Weg ist frei. Das Ziel ist erreicht. Die Reise ist beendet. Die Ankunft ist da. Die Heimat ist erreicht. Die Ruhe ist da. Die Entspannung ist spürbar. Die Erholung ist da. Die Kraft ist zurück. Die Energie ist da. Die Motivation ist hoch. Die Begeisterung ist groß. Die Leidenschaft ist da. Die Liebe ist spürbar. Die Verbundenheit ist stark. Die Gemeinschaft ist da. Die Familie ist zusammen. Die Freunde sind da. Die Nachbarn sind freundlich. Die Stadt ist schön. Die Natur ist da. Die Luft ist rein. Die Sonne scheint. Der Himmel ist blau. Die Vögel singen. Die Blumen blühen. Die Bäume wachsen. Die Erde ist grün. Die Welt ist schön. Das Leben ist gut. Die Zeit ist schön. Die Momente sind wertvoll. Die Erinnerungen sind da. Die Geschichten sind da. Die Lieder sind da. Die Musik ist da. Die Kunst ist da. Die Kultur ist da. Die Tradition ist da. Die Geschichte ist da. Die Zukunft ist da. Die Gegenwart ist da. Die Vergangenheit ist da. Die Zeit ist ewig. Die Ewigkeit ist da. Die Unendlichkeit ist da. Die Freiheit ist da. Die Liebe ist da. Die Hoffnung ist da. Der Glaube ist da. Die Kraft ist da. Die Stärke ist da. Die Mut ist da. Die Courage ist da. Die Tapferkeit ist da. Die Ehre ist da. Die Würde ist da. Die Menschlichkeit ist da. Die Güte ist da. Die Freundlichkeit ist da. Die Hilfsbereitschaft ist da. Die Großzügigkeit ist da. Die Offenheit ist da. Die Ehrlichkeit ist da. Die Aufrichtigkeit ist da. Die Treue ist da. Die Loyalität ist da. Die Verlässlichkeit ist da. Die Zuverlässigkeit ist da. Die Verantwortung ist da. Die Pflicht ist da. Die Ehre ist da. Die Ehre ist da."
+      }
+    },
+    {
+      "id": "lt-b1-020",
+      "sublevel": "B1.2",
+      "first": {
+        "share": 0.9859154929577465,
+        "unknown": [
+          "senden"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, um mich für den Kurs anzumelden. Der Kurs soll am Montag beginnen. Ich möchte meine Deutschkenntnisse verbessern, um besser zu arbeiten. Es ist wichtig, dass die Teilnahme an der Prüfung möglich ist. Die Kosten wurden bereits besprochen. Ich brauche eine Bestätigung, damit ich den Termin einhalten kann. Bitte senden Sie mir die Unterlagen zu. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Anna Müller"
+      }
+    },
+    {
+      "id": "lt-b2-001",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9558441558441558,
+        "unknown": [
+          "Aufwand",
+          "logisch",
+          "vergehen",
+          "Erholung",
+          "Talent",
+          "Fundament",
+          "Innovation",
+          "Digitalisierung",
+          "unvermeidlich",
+          "Flexibilität",
+          "lebenslang",
+          "kontinuierlich",
+          "Entschlossenheit",
+          "realistisch",
+          "Schönheit",
+          "Philosophie",
+          "Religion"
+        ],
+        "text": "Das Studium ist wichtig. Viele Studenten sind motiviert. Die Hochschule bietet viele Module an. Man muss die Prüfungsordnung kennen. Die Prüfung ist oft anstrengend. Die Studierenden müssen sich vorbereiten. Die Lektüre ist umfangreich. Die Seminararbeit ist ein großer Aufwand. Die Dozenten erwarten viel. Die Studierenden müssen argumentieren. Die These muss klar sein. Die Begründung ist entscheidend. Die Schlussfolgerung muss logisch sein. Die Studierenden nutzen das Tutorium. Die Kommilitonen helfen sich gegenseitig. Die Zusammenarbeit ist gut. Die Atmosphäre ist entspannt. Die Bibliothek ist voll. Die Studierenden lernen viel. Die Zeit vergeht schnell. Die Semesterferien sind schön. Die Erholung ist wichtig. Die Motivation bleibt hoch. Die Zukunft ist unsicher. Die Arbeitsmarkt ist schwierig. Die Fachkräftemangel ist groß. Die Unternehmen suchen Talente. Die Qualifikation ist entscheidend. Die Bewerbung muss perfekt sein. Das Anschreiben ist wichtig. Die Referenzen sind wertvoll. Die Chancen sind gut. Die Studierenden haben Hoffnung. Die Gesellschaft braucht Fachkräfte. Die Vielfalt ist ein Vorteil. Die Integration ist wichtig. Die Chancengleichheit ist ein Ziel. Die Gerechtigkeit ist entscheidend. Die Bildung ist das Fundament. Die Wissenschaft ist wichtig. Die Forschung ist notwendig. Die Innovation ist entscheidend. Die Technologie entwickelt sich schnell. Die Digitalisierung ist unvermeidlich. Die Studierenden müssen sich anpassen. Die Flexibilität ist wichtig. Die Lebenslanges Lernen ist ein Prinzip. Die Weiterbildung ist notwendig. Die Karriere ist ein Prozess. Die Entwicklung ist kontinuierlich. Die Erfahrung ist wertvoll. Die Praxis ist wichtig. Die Theorie ist die Basis. Die Kombination ist ideal. Die Studierenden sind bereit. Die Zukunft ist hell. Die Chancen sind groß. Die Motivation ist stark. Die Entschlossenheit ist vorhanden. Die Ziele sind klar. Die Pläne sind realistisch. Die Umsetzung ist möglich. Die Unterstützung ist da. Die Gemeinschaft hilft. Die Zukunft ist sicher. Die Bildung ist die Zukunft. Die Studierenden sind die Zukunft. Die Gesellschaft ist die Zukunft. Die Welt ist die Zukunft. Die Hoffnung ist die Zukunft. Die Liebe ist die Zukunft. Die Freiheit ist die Zukunft. Die Gerechtigkeit ist die Zukunft. Die Wahrheit ist die Zukunft. Die Schönheit ist die Zukunft. Die Kunst ist die Zukunft. Die Musik ist die Zukunft. Die Literatur ist die Zukunft. Die Philosophie ist die Zukunft. Die Religion ist die Zukunft. Die Politik ist die Zukunft. Die Wirtschaft ist die Zukunft. Die Technik ist die Zukunft. Die Medizin ist die Zukunft. Die Wissenschaft ist die Zukunft. Die Bildung ist die Zukunft."
+      }
+    },
+    {
+      "id": "lt-b2-002",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.94,
+        "unknown": [
+          "Großstadt",
+          "Geduld",
+          "angespannt",
+          "stabilisieren",
+          "skeptisch",
+          "realistisch",
+          "ungewiss",
+          "zusammenstehen",
+          "dringen",
+          "Respekt",
+          "gerecht",
+          "kreativ",
+          "folgen",
+          "froh",
+          "dankbar",
+          "friedlich",
+          "würdigen",
+          "vereinen",
+          "mutig",
+          "ermutigen",
+          "leuchten",
+          "strahlen",
+          "inspirieren",
+          "anregen",
+          "absichern"
+        ],
+        "text": "Das Thema Wohnen ist aktuell sehr wichtig. Viele Menschen suchen eine Wohnung in der Stadt. Während die Mieten in Berlin sehr hoch sind, sind sie in kleineren Städten oft günstiger. Dagegen ist die Infrastruktur in den Großstädten besser. Man muss die Kosten genau berechnen. Oft fehlen die Mittel für eine gute Wohnung. Die Situation ist schwierig. Viele Mieter sind unzufrieden. Sie möchten eine faire Lösung. Die Politik muss handeln. Es gibt viele Diskussionen. Die Menschen erwarten schnelle Hilfe. Die Wohnungssuche ist anstrengend. Man braucht Geduld. Die Preise steigen weiter. Das ist ein großes Problem. Viele Familien leiden darunter. Sie brauchen mehr Platz. Die Lage ist angespannt. Die Behörden versuchen zu helfen. Es gibt neue Regeln. Diese sollen den Markt stabilisieren. Die Experten sind skeptisch. Sie zweifeln am Erfolg. Die Realität ist hart. Man muss realistisch bleiben. Die Zukunft ist ungewiss. Viele hoffen auf Besserung. Die Stimmung ist angespannt. Die Menschen sind besorgt. Sie fürchten um ihre Zukunft. Die Politik muss Verantwortung übernehmen. Es braucht klare Maßnahmen. Die Gesellschaft muss zusammenstehen. Nur so kann man das Problem lösen. Die Zeit drängt. Man muss jetzt handeln. Die Situation ist ernst. Alle sind betroffen. Die Lösung muss fair sein. Die Menschen verdienen Respekt. Die Politik muss zuhören. Die Bürger haben ein Recht auf gute Wohnungen. Die Zukunft muss gerecht sein. Die Gesellschaft muss sich ändern. Die Politik muss Verantwortung tragen. Die Menschen erwarten Gerechtigkeit. Die Situation ist komplex. Man braucht Zeit. Die Lösung ist nicht einfach. Die Politik muss kreativ sein. Die Menschen sind geduldig. Sie warten auf Ergebnisse. Die Zukunft ist offen. Die Hoffnung bleibt. Die Politik muss liefern. Die Menschen vertrauen. Die Zukunft ist möglich. Die Gesellschaft wächst. Die Politik muss folgen. Die Menschen sind stark. Die Zukunft ist hell. Die Politik muss handeln. Die Menschen sind bereit. Die Zukunft ist nah. Die Politik muss liefern. Die Menschen sind froh. Die Zukunft ist gut. Die Politik muss helfen. Die Menschen sind dankbar. Die Zukunft ist schön. Die Politik muss unterstützen. Die Menschen sind zufrieden. Die Zukunft ist ruhig. Die Politik muss stabilisieren. Die Menschen sind sicher. Die Zukunft ist klar. Die Politik muss führen. Die Menschen sind ruhig. Die Zukunft ist friedlich. Die Politik muss schützen. Die Menschen sind frei. Die Zukunft ist offen. Die Politik muss ermöglichen. Die Menschen sind glücklich. Die Zukunft ist wunderbar. Die Politik muss feiern. Die Menschen sind stolz. Die Zukunft ist großartig. Die Politik muss würdigen. Die Menschen sind verbunden. Die Zukunft ist gemeinsam. Die Politik muss vereinen. Die Menschen sind eins. Die Zukunft ist stark. Die Politik muss stärken. Die Menschen sind mutig. Die Zukunft ist mutig. Die Politik muss ermutigen. Die Menschen sind optimistisch. Die Zukunft ist hell. Die Politik muss leuchten. Die Menschen sind strahlend. Die Zukunft ist strahlend. Die Politik muss inspirieren. Die Menschen sind inspiriert. Die Zukunft ist inspirierend. Die Politik muss anregen. Die Menschen sind aktiv. Die Zukunft ist aktiv. Die Politik muss fördern. Die Menschen sind gefördert. Die Zukunft ist gefördert. Die Politik muss unterstützen. Die Menschen sind unterstützt. Die Zukunft ist unterstützt. Die Politik muss begleiten. Die Menschen sind begleitet. Die Zukunft ist begleitet. Die Politik muss stärken. Die Menschen sind gestärkt. Die Zukunft ist gestärkt. Die Politik muss schützen. Die Menschen sind geschützt. Die Zukunft ist geschützt. Die Politik muss sichern. Die Menschen sind sicher. Die Zukunft ist sicher. Die Politik muss garantieren. Die Menschen sind garantiert. Die Zukunft ist garantiert. Die Politik muss versichern. Die Menschen sind versichert. Die Zukunft ist versichert. Die Politik muss absichern. Die Menschen sind abgesichert. Die Zukunft ist abgesichert. Die Politik muss absichern. Die Menschen sind abgesichert. Die Zukunft ist abgesichert."
+      },
+      "retry": {
+        "share": 0.9643463497453311,
+        "unknown": [
+          "Großstadt",
+          "ordnen",
+          "zusammenhalten",
+          "Anerkennung",
+          "stabilisieren",
+          "friedlich",
+          "würdigen",
+          "vereinen",
+          "mutig",
+          "ermutigen",
+          "leuchten",
+          "strahlen",
+          "inspirieren",
+          "anregen",
+          "absichern"
+        ],
+        "text": "Das Thema Wohnen ist aktuell sehr wichtig. Viele Menschen suchen eine Wohnung in der Stadt. Während die Mieten in Berlin sehr hoch sind, sind sie in kleineren Städten oft günstiger. Dagegen ist die Infrastruktur in den Großstädten besser. Man muss die Kosten genau berechnen. Oft fehlen die Mittel für eine gute Wohnung. Die Situation ist schwierig. Viele Mieter sind unzufrieden. Sie möchten eine faire Lösung. Die Politik muss handeln. Es gibt viele Diskussionen. Die Menschen erwarten schnelle Hilfe. Die Wohnungssuche ist anstrengend. Man braucht Zeit. Die Preise steigen weiter. Das ist ein großes Problem. Viele Familien leiden darunter. Sie brauchen mehr Platz. Die Lage ist schwierig. Die Behörden versuchen zu helfen. Es gibt neue Regeln. Diese sollen den Markt ordnen. Die Experten sind vorsichtig. Sie zweifeln am Erfolg. Die Realität ist hart. Man muss klar denken. Die Zukunft ist offen. Viele hoffen auf Besserung. Die Stimmung ist ernst. Die Menschen sind besorgt. Sie fürchten um ihre Zukunft. Die Politik muss Verantwortung übernehmen. Es braucht klare Maßnahmen. Die Gesellschaft muss zusammenhalten. Nur so kann man das Problem lösen. Die Zeit ist knapp. Man muss jetzt handeln. Die Situation ist ernst. Alle sind betroffen. Die Lösung muss fair sein. Die Menschen verdienen Anerkennung. Die Politik muss zuhören. Die Bürger haben ein Recht auf gute Wohnungen. Die Zukunft muss fair sein. Die Gesellschaft muss sich ändern. Die Politik muss Verantwortung tragen. Die Menschen erwarten Gerechtigkeit. Die Situation ist komplex. Man braucht Zeit. Die Lösung ist nicht einfach. Die Politik muss flexibel sein. Die Menschen sind geduldig. Sie warten auf Ergebnisse. Die Zukunft ist offen. Die Hoffnung bleibt. Die Politik muss liefern. Die Menschen vertrauen. Die Zukunft ist möglich. Die Gesellschaft wächst. Die Politik muss mitmachen. Die Menschen sind stark. Die Zukunft ist hell. Die Politik muss handeln. Die Menschen sind bereit. Die Zukunft ist nah. Die Politik muss liefern. Die Menschen sind zufrieden. Die Zukunft ist gut. Die Politik muss helfen. Die Menschen sind glücklich. Die Zukunft ist schön. Die Politik muss unterstützen. Die Menschen sind zufrieden. Die Zukunft ist ruhig. Die Politik muss stabilisieren. Die Menschen sind sicher. Die Zukunft ist klar. Die Politik muss führen. Die Menschen sind ruhig. Die Zukunft ist friedlich. Die Politik muss schützen. Die Menschen sind frei. Die Zukunft ist offen. Die Politik muss ermöglichen. Die Menschen sind glücklich. Die Zukunft ist wunderbar. Die Politik muss feiern. Die Menschen sind stolz. Die Zukunft ist großartig. Die Politik muss würdigen. Die Menschen sind verbunden. Die Zukunft ist gemeinsam. Die Politik muss vereinen. Die Menschen sind eins. Die Zukunft ist stark. Die Politik muss stärken. Die Menschen sind mutig. Die Zukunft ist mutig. Die Politik muss ermutigen. Die Menschen sind optimistisch. Die Zukunft ist hell. Die Politik muss leuchten. Die Menschen sind strahlend. Die Zukunft ist strahlend. Die Politik muss inspirieren. Die Menschen sind inspiriert. Die Zukunft ist inspirierend. Die Politik muss anregen. Die Menschen sind aktiv. Die Zukunft ist aktiv. Die Politik muss fördern. Die Menschen sind gefördert. Die Zukunft ist gefördert. Die Politik muss unterstützen. Die Menschen sind unterstützt. Die Zukunft ist unterstützt. Die Politik muss begleiten. Die Menschen sind begleitet. Die Zukunft ist begleitet. Die Politik muss stärken. Die Menschen sind gestärkt. Die Zukunft ist gestärkt. Die Politik muss schützen. Die Menschen sind geschützt. Die Zukunft ist geschützt. Die Politik muss sichern. Die Menschen sind sicher. Die Zukunft ist sicher. Die Politik muss garantieren. Die Menschen sind garantiert. Die Zukunft ist garantiert. Die Politik muss versichern. Die Menschen sind versichert. Die Zukunft ist versichert. Die Politik muss absichern. Die Menschen sind abgesichert. Die Zukunft ist abgesichert."
+      }
+    },
+    {
+      "id": "lt-b2-003",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9776119402985075,
+        "unknown": [
+          "Aufzug",
+          "Einkunft",
+          "Schmied"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil ich eine neue Wohnung suche. Ich wohne seit zwei Jahren in Berlin und möchte jetzt umziehen. Die aktuelle Miete ist sehr hoch, und die Wohnung ist zu klein für mich. Ich brauche ein größeres Zimmer und einen Balkon. In Ihrer Anzeige habe ich eine schöne Wohnung in der Altstadt gesehen. Das Haus ist neu und hat einen Aufzug. Die Lage ist sehr gut, denn der Bus hält direkt vor dem Haus. Ich bin sehr interessiert und möchte die Wohnung gerne besichtigen. Bitte lassen Sie mir einen Termin geben. Ich bin flexibel und kann auch am Wochenende kommen. Meine Einkünfte sind stabil, und ich habe keine Schulden. Ich bin ein ruhiger Mieter und achte auf die Nachbarn. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Anna Schmidt"
+      }
+    },
+    {
+      "id": "lt-b2-004",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9885931558935361,
+        "unknown": [
+          "Vorjahr",
+          "Lehre",
+          "vielversprechend"
+        ],
+        "text": "Dieser Bericht analysiert die Entwicklung im Studium. Die Daten stammen aus einer Erhebung. Die Zahl der Studierenden ist gestiegen. Im ersten Halbjahr lag der Durchschnitt bei 500. Im zweiten Halbjahr betrug er 600. Das ist eine Steigerung von 20 Prozent. Die Kurve zeigt einen klaren Trend. Die Quote der Absolventen ist ebenfalls gestiegen. Sie liegt jetzt bei 85 Prozent. Im Vorjahr waren es nur 70 Prozent. Diese Entwicklung ist positiv. Die Stadtverwaltung hat die Zahlen geprüft. Das Gutachten bestätigt die Tendenz. Die Zahl der Bewerber ist gestiegen. Der Aufwand für die Betreuung ist höher. Die Universität muss mehr Personal einstellen. Die Kosten steigen dadurch. Die Finanzierung ist eine Herausforderung. Die Mittel sind begrenzt. Die Universität plant eine Erweiterung. Sie will neue Räume bauen. Die Bauarbeiten beginnen im nächsten Jahr. Die Dauer beträgt zwei Jahre. Die Kosten belaufen sich auf fünf Millionen Euro. Die Stadtverwaltung zahlt die Hälfte. Die Universität zahlt die andere Hälfte. Die Finanzierung ist gesichert. Die Studierenden profitieren davon. Die Qualität der Lehre steigt. Die Zufriedenheit ist hoch. Die Ergebnisse sind vielversprechend. Die Universität ist stolz auf den Erfolg. Die Zahlen sprechen für sich. Die Entwicklung ist positiv. Die Zukunft sieht gut aus. Die Universität wird weiter wachsen. Die Zahl der Studierenden wird steigen. Die Qualität bleibt hoch. Die Studierenden sind zufrieden. Die Dozenten sind motiviert. Die Zusammenarbeit ist gut. Die Ergebnisse sind erfolgreich. Die Universität ist zufrieden. Die Zahlen sind klar. Die Entwicklung ist positiv. Die Zukunft ist hell. Die Universität wächst. Die Qualität steigt. Die Zufriedenheit ist hoch. Die Ergebnisse sind gut. Die Universität ist erfolgreich. Die Zahlen sind klar. Die Entwicklung ist positiv."
+      }
+    },
+    {
+      "id": "lt-b2-005",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9253112033195021,
+        "unknown": [
+          "angemessen",
+          "minimal",
+          "Weiterleitung",
+          "Berechtigung",
+          "logisch",
+          "relevant",
+          "korrekt",
+          "definieren",
+          "nachvollziehbar",
+          "eloquent",
+          "informativ",
+          "hilfreich",
+          "Erwähnung",
+          "konstruktiv",
+          "aufrichtig",
+          "Wiedergabe",
+          "Schilderung",
+          "lebendig",
+          "Beurteilung",
+          "sorgfältig",
+          "Gegenüberstellung",
+          "subtil",
+          "ehrlich",
+          "Zugeständnis",
+          "Ankündigung",
+          "Unterstreichung",
+          "Äußerung",
+          "unnötig",
+          "wahren"
+        ],
+        "text": "Die Firma hat die Arbeitszeit geändert. Die Belegschaft muss sich anpassen. Viele Mitarbeiter sind überrascht. Der Betriebsrat hat die neue Regelung kommentiert. Er sagt, die Änderung sei fair. Die Arbeitnehmer müssen ihre Zeit besser planen. Es gibt weniger Überlastung. Der Zeitdruck ist geringer. Die Einarbeitung neuer Kollegen läuft ordentlich. Die Personalabteilung hat die Unterlagen aktualisiert. Die Stellenbeschreibung wurde angepasst. Die Anforderungsprofile sind klarer. Die Gehaltsvorstellungen werden besprochen. Die Verhandlungen verlaufen ruhig. Die Zufriedenheit steigt. Die Bezahlung ist angemessen. Die Gleitzeit wird genutzt. Die Schichtarbeit entfällt. Die Dienstreisen werden reduziert. Die Schulungen finden online statt. Die Weiterbildung ist wichtig. Die Fachkräfte bleiben motiviert. Die Teamleiter unterstützen die Belegschaft. Die Ansprechpartner sind erreichbar. Die Vertretung bei Abwesenheit funktioniert. Die Korrekturen werden schnell erledigt. Die Fehlermeldungen sind selten. Die Verzögerungen gehören der Vergangenheit an. Die Verschiebungen sind minimal. Die Mahnungen entfallen. Die Anliegen werden gehört. Die Unterlagen sind vollständig. Die Anrede ist höflich. Die Betreffzeile ist klar. Die Grußformel ist passend. Die Weiterleitung erfolgt umgehend. Die Erstattung ist geregelt. Das Einverständnis liegt vor. Die Verpflichtung ist klar. Die Berechtigung ist gegeben. Die Verpflichtung wird erfüllt. Die Hinweise sind nützlich. Der Besprechungsraum ist frei. Die Teilnehmerin ist pünktlich. Das Ergebnisprotokoll ist vollständig. Der Tagesordnungspunkt ist erledigt. Der Gesprächspartner ist freundlich. Die Vorgehensweise ist logisch. Der Zwischenstand ist gut. Der Verbesserungsvorschlag wird angenommen. Der Projektleiter ist zufrieden. Die Mitschrift ist sauber. Das Stichwort ist klar. Der Einwand wird geprüft. Die These ist stark. Das Gegenargument ist schwach. Die Kernaussage ist deutlich. Die Fragestellung ist relevant. Die Hypothese wird getestet. Die Theorie ist bekannt. Der Befund ist eindeutig. Die Schlussfolgerung ist logisch. Das Fazit ist positiv. Die Behauptung wird belegt. Der Beleg ist stark. Das Zitat ist korrekt. Die Fußnote ist vorhanden. Das Literaturverzeichnis ist vollständig. Der Fachbegriff ist definiert. Die Definition ist klar. Die Gegenposition wird gehört. Die Überzeugung ist stark. Die Argumentation ist logisch. Die Begründung ist nachvollziehbar. Der Widerspruch wird gelöst. Der Konsens ist erreicht. Der Streitpunkt ist geklärt. Der Redner ist eloquent. Die Redezeit ist eingehalten. Die Wortmeldung ist erlaubt. Die Einleitung ist spannend. Der Hauptteil ist informativ. Die Veranschaulichung ist hilfreich. Die Verdeutlichung ist klar. Die Hervorhebung ist wichtig. Die Erwähnung ist nötig. Die Anführung ist korrekt. Die Entgegnung ist fair. Die Erwiderung ist ruhig. Der Einwand wird geprüft. Die Bemängelung ist konstruktiv. Das Bedauern ist aufrichtig. Die Widerlegung ist stark. Die Schlussfolgerung ist logisch. Die Ableitung ist korrekt. Die Wiedergabe ist genau. Die Schilderung ist lebendig. Die Beurteilung ist fair. Das Abwägen ist sorgfältig. Die Gegenüberstellung ist klar. Die Andeutung ist subtil. Das Einräumen ist ehrlich. Das Zugeständnis ist fair. Die Bekräftigung ist stark. Die Ankündigung ist wichtig. Die Unterstreichung ist deutlich. Die Äußerung ist klar. Die Leugnung ist unnötig. Die Anmerkung ist hilfreich. Die Stellung ist klar. Die Tendenz ist positiv. Die Annahme ist richtig. Der Grundsatz ist wichtig. Der Gesichtspunkt ist relevant. Die Sichtweise ist breit. Die Gerechtigkeit wird gewahrt. Die Chancengleichheit ist gegeben. Die Einwanderer sind willkommen. Die Vielfalt ist wertvoll."
+      },
+      "retry": {
+        "share": 0.9772256728778468,
+        "unknown": [
+          "Weiterleitung",
+          "Berechtigung",
+          "Erwähnung",
+          "Wiedergabe",
+          "Schilderung",
+          "Beurteilung",
+          "Gegenüberstellung",
+          "Zugeständnis",
+          "Ankündigung",
+          "Unterstreichung",
+          "Äußerung"
+        ],
+        "text": "Die Firma hat die Arbeitszeit geändert. Die Belegschaft muss sich anpassen. Viele Mitarbeiter sind überrascht. Der Betriebsrat hat die neue Regelung kommentiert. Er sagt, die Änderung sei fair. Die Arbeitnehmer müssen ihre Zeit besser planen. Es gibt weniger Überlastung. Der Zeitdruck ist geringer. Die Einarbeitung neuer Kollegen läuft ordentlich. Die Personalabteilung hat die Unterlagen aktualisiert. Die Stellenbeschreibung wurde angepasst. Die Anforderungsprofile sind klarer. Die Gehaltsvorstellungen werden besprochen. Die Verhandlungen verlaufen ruhig. Die Zufriedenheit steigt. Die Bezahlung ist gut. Die Gleitzeit wird genutzt. Die Schichtarbeit entfällt. Die Dienstreisen werden reduziert. Die Schulungen finden online statt. Die Weiterbildung ist wichtig. Die Fachkräfte bleiben motiviert. Die Teamleiter unterstützen die Belegschaft. Die Ansprechpartner sind erreichbar. Die Vertretung bei Abwesenheit funktioniert. Die Korrekturen werden schnell erledigt. Die Fehlermeldungen sind selten. Die Verzögerungen gehören der Vergangenheit an. Die Verschiebungen sind klein. Die Mahnungen entfallen. Die Anliegen werden gehört. Die Unterlagen sind vollständig. Die Anrede ist höflich. Die Betreffzeile ist klar. Die Grußformel ist passend. Die Weiterleitung erfolgt umgehend. Die Erstattung ist geregelt. Das Einverständnis liegt vor. Die Verpflichtung ist klar. Die Berechtigung ist gegeben. Die Verpflichtung wird erfüllt. Die Hinweise sind nützlich. Der Besprechungsraum ist frei. Die Teilnehmerin ist pünktlich. Das Ergebnisprotokoll ist vollständig. Der Tagesordnungspunkt ist erledigt. Der Gesprächspartner ist freundlich. Die Vorgehensweise ist klar. Der Zwischenstand ist gut. Der Verbesserungsvorschlag wird angenommen. Der Projektleiter ist zufrieden. Die Mitschrift ist sauber. Das Stichwort ist klar. Der Einwand wird geprüft. Die These ist stark. Das Gegenargument ist schwach. Die Kernaussage ist deutlich. Die Fragestellung ist wichtig. Die Hypothese wird getestet. Die Theorie ist bekannt. Der Befund ist eindeutig. Die Schlussfolgerung ist klar. Das Fazit ist positiv. Die Behauptung wird belegt. Der Beleg ist stark. Das Zitat ist richtig. Die Fußnote ist vorhanden. Das Literaturverzeichnis ist vollständig. Der Fachbegriff ist erklärt. Die Definition ist klar. Die Gegenposition wird gehört. Die Überzeugung ist stark. Die Argumentation ist klar. Die Begründung ist klar. Der Widerspruch wird gelöst. Der Konsens ist erreicht. Der Streitpunkt ist geklärt. Der Redner ist gut. Die Redezeit ist eingehalten. Die Wortmeldung ist erlaubt. Die Einleitung ist spannend. Der Hauptteil ist gut. Die Veranschaulichung ist gut. Die Verdeutlichung ist klar. Die Hervorhebung ist wichtig. Die Erwähnung ist nötig. Die Anführung ist richtig. Die Entgegnung ist fair. Die Erwiderung ist ruhig. Der Einwand wird geprüft. Die Bemängelung ist gut. Das Bedauern ist echt. Die Widerlegung ist stark. Die Schlussfolgerung ist klar. Die Ableitung ist richtig. Die Wiedergabe ist genau. Die Schilderung ist gut. Die Beurteilung ist fair. Das Abwägen ist gut. Die Gegenüberstellung ist klar. Die Andeutung ist klar. Das Einräumen ist fair. Das Zugeständnis ist fair. Die Bekräftigung ist stark. Die Ankündigung ist wichtig. Die Unterstreichung ist deutlich. Die Äußerung ist klar. Die Leugnung ist nicht nötig. Die Anmerkung ist gut. Die Stellung ist klar. Die Tendenz ist positiv. Die Annahme ist richtig. Der Grundsatz ist wichtig. Der Gesichtspunkt ist wichtig. Die Sichtweise ist breit. Die Gerechtigkeit wird gehalten. Die Chancengleichheit ist gegeben. Die Einwanderer sind willkommen. Die Vielfalt ist wertvoll."
+      }
+    },
+    {
+      "id": "lt-b2-006",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.958139534883721,
+        "unknown": [
+          "lügen",
+          "Presse",
+          "rasant",
+          "aufpassen",
+          "recherchieren",
+          "gründlich",
+          "respektieren",
+          "Dunkles",
+          "Spiegel"
+        ],
+        "text": "Ich finde, die Medien sind sehr wichtig. Viele Menschen lesen nur Nachrichten online. Das ist schnell, aber oft nicht genau. Ich glaube, die Zeitungen müssen die Wahrheit sagen. Wenn eine Zeitung lügt, verliert sie das Vertrauen der Leser. Das ist ein großes Problem. Wir müssen die Quellen prüfen. Ein Artikel ohne Beleg ist nur eine Behauptung. Ich bin der Meinung, dass die Redaktion unabhängig sein muss. Sonst kann sie nicht fair berichten. Die Politik sollte die Medien nicht kontrollieren. Das Prinzip der Freiheit ist wertvoll. Wir brauchen eine vielfältige Presse. So sehen wir verschiedene Sichtweisen. Ein Konsens ist oft schwer zu finden. Doch der Austausch ist wichtig. Ich empfehle, täglich verschiedene Quellen zu lesen. Dann kann man besser abwägen. Die Entwicklung der Medien ist rasant. Wir müssen aufpassen. Die Qualität ist wichtiger als die Geschwindigkeit. Ein guter Journalist recherchiert gründlich. Er stellt Fragen und sucht Beweise. Das ist seine Pflicht. Wir sollten die Arbeit der Journalisten respektieren. Sie informieren uns über die Realität. Ohne sie wären wir im Dunkeln. Die Medien sind ein Spiegel der Gesellschaft. Sie zeigen uns, was passiert. Wir müssen kritisch bleiben. Nicht alles, was wir lesen, ist wahr. Wir müssen selbst denken. Das ist unsere Aufgabe. Die Medien haben eine große Verantwortung. Sie müssen die Wahrheit suchen. Das ist mein Fazit."
+      }
+    },
+    {
+      "id": "lt-b2-007",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9663865546218487,
+        "unknown": [
+          "Projektmanager",
+          "IT-Branche",
+          "Teamführung",
+          "Weber"
+        ],
+        "text": "Sehr geehrte Frau Müller, ich schreibe Ihnen, weil ich den Posten als Projektmanager bei Ihrer Firma sehr interessant finde. Ich habe Ihre Anzeige auf der Internetseite gesehen und bin sofort begeistert. Meine Kompetenz passt gut zu Ihren Anforderungen. Ich arbeite seit fünf Jahren in der IT-Branche und habe viel Erfahrung in der Teamführung. Ich bin motiviert, Ihr Team zu unterstützen und neue Ideen einzubringen. Mein Lebenslauf und meine Zeugnisse finden Sie im Anhang. Ich bin zuversichtlich, dass ich Ihre Erwartungen erfüllen kann. Ich freue mich auf ein persönliches Gespräch. Bitte lassen Sie mich wissen, wann es Ihnen passt. Ich bin flexibel und kann auch am Wochenende kommen. Vielen Dank für Ihre Zeit und Ihre Aufmerksamkeit. Mit freundlichen Grüßen, Lukas Weber"
+      }
+    },
+    {
+      "id": "lt-b2-008",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9681274900398407,
+        "unknown": [
+          "weitermachen",
+          "lohnenswert",
+          "froh",
+          "durchhalten",
+          "selbstbewusst",
+          "Freundschaft",
+          "dankbar",
+          "Abenteuer"
+        ],
+        "text": "Mein Studium war eine große Herausforderung. Ich habe viel gelernt und viele Fehler gemacht. Manchmal habe ich gedacht, ich würde die Prüfung nicht bestehen. Doch ich habe weitergemacht. Meine Kommilitonen haben mir geholfen. Wir haben zusammen in der Bibliothek gesessen. Die Atmosphäre war konzentriert, aber auch entspannt. Ich habe gemerkt, dass Teamarbeit wichtig ist. Ohne die Hilfe meiner Freunde wäre es schwieriger gewesen. Die Professoren waren streng, aber fair. Sie haben uns viel Wissen vermittelt. Ich habe gelernt, wie man argumentiert und Beweise findet. Das war anstrengend, aber lohnenswert. Heute bin ich froh, dass ich durchgehalten habe. Das Studium hat mich verändert. Ich bin selbstbewusster geworden. Ich habe neue Freunde gefunden. Diese Freundschaften sind wertvoll. Ich denke oft an die Semesterferien zurück. Das waren schöne Zeiten. Wir haben viel gelacht und gefeiert. Aber auch die schweren Zeiten waren wichtig. Sie haben mich stärker gemacht. Ich bin dankbar für diese Erfahrung. Das Studium war nicht nur Arbeit. Es war auch ein großes Abenteuer. Ich habe viel über mich selbst gelernt. Ich weiß jetzt, was ich kann. Ich weiß auch, wo meine Grenzen liegen. Das ist eine wichtige Erkenntnis. Ich bin bereit für den nächsten Schritt. Ich freue mich auf die Zukunft. Das Studium war ein wichtiger Abschnitt in meinem Leben. Es hat mich geprägt. Ich werde es nie vergessen. Es war eine Zeit voller Spannung und Freude. Ich bin stolz auf mich. Ich habe es geschafft. Das war mein Ziel. Und ich habe es erreicht. Ich bin glücklich. Das Studium war großartig."
+      }
+    },
+    {
+      "id": "lt-b2-009",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "– Hast du die neue Regelung gesehen?\n– Ja, sie soll die Anerkennung der Studienleistungen erleichtern.\n– Das ist ein Fakt, der viele Studierende betrifft.\n– Es ist möglich, dass die Institutionen das System ändern.\n– Warum denkst du, dass das passieren wird?\n– Weil die Politik den Wandel fördern möchte.\n– Ich bin mir nicht sicher, ob das wirklich hilft.\n– Es könnte sein, dass die Kosten steigen.\n– Das wäre ein Problem für viele Familien.\n– Man muss die Situation genau beobachten.\n– Die Studierenden haben oft wenig Zeit für die Prüfung.\n– Es ist wichtig, dass die Fristen klar sind.\n– Die Verwaltung sollte die Informationen schneller geben.\n– Ich hoffe, dass die Änderung wirksam wird.\n– Das ist eine gute Hoffnung für die Zukunft."
+      }
+    },
+    {
+      "id": "lt-b2-010",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.984375,
+        "unknown": [
+          "pflegen",
+          "lebendig"
+        ],
+        "text": "Sprache ist ein komplexes System. Wir nutzen Wörter, um Gedanken zu teilen. Dabei ist die Ebene der Bedeutung wichtig. Oft vermuten wir, dass ein Wort nur eine Bedeutung hat. Das ist falsch. Ein Wort kann mehrere Ebenen haben. Wir müssen die Spannung zwischen Form und Inhalt verstehen. Es ist ein Prinzip, das wir beachten sollten. Die Realität zeigt, dass Sprache sich verändert. Neue Wörter entstehen, alte verschwinden. Wir müssen die Entwicklung beobachten. Wissenschaftler forschen an diesem Thema. Sie wollen die Regeln der Sprache erklären. Es ist ein schwieriges, aber interessantes Feld. Wir sollten aufmerksam zuhören. So verstehen wir besser, was andere sagen. Sprache verbindet uns. Sie ist ein wertvolles Gut. Wir müssen sie pflegen und schützen. Nur so bleibt sie lebendig und klar. Das ist unser gemeinsames Ziel."
+      }
+    },
+    {
+      "id": "lt-b2-011",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9642857142857143,
+        "unknown": [
+          "ausgeschrieben",
+          "Projektmanagement",
+          "Teamführung",
+          "ernsthaft"
+        ],
+        "text": "Sehr geehrte Damen und Herren, hiermit bewerbe ich mich um die ausgeschriebene Stelle. Ich bringe langjährige Erfahrung im Projektmanagement mit. Meine Stärken liegen in der Teamführung und der termingerechten Umsetzung von Aufgaben. Ich bin belastbar und arbeite selbstständig. In meiner bisherigen Tätigkeit habe ich mehrere Projekte erfolgreich abgeschlossen. Dabei habe ich enge Zusammenarbeit mit verschiedenen Abteilungen gepflegt. Ich schätze es, komplexe Sachverhalte zu analysieren und Lösungen zu entwickeln. Meine Motivation ist hoch, da ich meine Fähigkeiten in Ihrem Unternehmen einbringen möchte. Ich bin flexibel und lerne schnell. Bitte betrachten Sie meine Bewerbung als Ausdruck meines ernsthaften Interesses. Ich freue mich auf ein persönliches Gespräch, um weitere Details zu besprechen. Mit freundlichen Grüßen, Max Mustermann"
+      }
+    },
+    {
+      "id": "lt-b2-012",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.9529411764705882,
+        "unknown": [
+          "Arbeitsbedingungen",
+          "anschaffen",
+          "Produktivität",
+          "Gewinnmarge",
+          "konstant",
+          "Expansion",
+          "erschließen",
+          "Work-Life-Balance",
+          "Anerkennung",
+          "Wertschätzung",
+          "Aktionär"
+        ],
+        "text": "Der Abschlussbericht zeigt die Entwicklung der Firma. Die Umsätze sind deutlich gestiegen. Dies ist ein positives Resultat. Wir haben neue Mitarbeiter eingestellt. Die Anzahl der Angestellten ist gewachsen. Die Zufriedenheit im Team ist hoch. Viele Kollegen sind dankbar für die Unterstützung. Die Arbeitsbedingungen sind gut. Wir haben neue Dienstgeräte angeschafft. Die Ausstattung ist modern. Die Produktivität hat sich verbessert. Die Kosten sind kontrolliert. Die Gewinnmarge ist stabil. Die Kunden sind zufrieden. Die Nachfrage ist konstant. Wir planen weitere Expansion. Neue Märkte werden erschlossen. Die Strategie ist klar. Die Ziele sind realistisch. Die Umsetzung ist erfolgreich. Die Zusammenarbeit ist effektiv. Die Kommunikation ist offen. Die Teamarbeit ist stark. Die Motivation ist hoch. Die Leistung ist gut. Die Qualität ist hoch. Die Sicherheit ist gewährleistet. Der Arbeitsschutz wird beachtet. Die Richtlinien werden eingehalten. Die Vorschriften sind klar. Die Schulungen sind wichtig. Die Weiterbildung ist gefördert. Die Karrierechancen sind gut. Die Gehälter sind fair. Die Arbeitszeiten sind angemessen. Die Work-Life-Balance ist gut. Die Gesundheit wird gefördert. Die Erholung ist wichtig. Die Belastung ist fair. Die Anerkennung ist hoch. Die Wertschätzung ist groß. Die Zukunft ist hell. Die Entwicklung ist positiv. Die Firma wächst. Die Mitarbeiter sind zufrieden. Die Kunden sind glücklich. Die Partner sind zufrieden. Die Aktionäre sind froh. Die Gesellschaft profitiert. Die Wirtschaft wächst. Die Gesellschaft ist stabil. Die Zukunft ist sicher. Die Entwicklung ist gut. Die Firma ist stark. Die Mitarbeiter sind gut. Die Kunden sind gut. Die Partner sind gut. Die Aktionäre sind gut. Die Gesellschaft ist gut. Die Wirtschaft ist gut. Die Zukunft ist gut."
+      }
+    },
+    {
+      "id": "lt-b2-013",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.8982035928143712,
+        "unknown": [
+          "Lehre",
+          "Digitalisierung",
+          "digitalisieren",
+          "angespannt",
+          "sorgfältig",
+          "hilfreich",
+          "essenziell",
+          "produktiv",
+          "Arbeitsbedingungen",
+          "Work-Life-Balance",
+          "bereichern",
+          "ausdrucksstark",
+          "tiefgründig",
+          "Philosophie",
+          "anregen",
+          "lehrreich",
+          "Geografie",
+          "Biologie",
+          "faszinieren",
+          "Physik",
+          "Chemie",
+          "Mathematik",
+          "logisch",
+          "heilsam",
+          "Psychologie",
+          "Soziologie",
+          "aufschlussreich",
+          "dynamisch",
+          "fortschrittlich",
+          "schützenswert",
+          "liebenswert",
+          "Zuhause"
+        ],
+        "text": "Die Bildung ist ein zentraler Faktor für die Zukunft. Man muss die Qualität der Lehre verbessern. Die Hochschule soll die Studierenden besser unterstützen. Es ist wichtig, dass die Finanzierung der Bildung gesichert ist. Die Politik muss klare Regeln vorsehen. Die Chancengleichheit ist ein Grundsatz. Jeder Mensch soll Zugang zu Wissen haben. Die Infrastruktur an den Universitäten muss modern sein. Die Digitalisierung ist ein wichtiger Schritt. Die Lehre lässt sich digital anpassen. Die Prüfungen sind zu digitalisieren. Die Studierenden sind motiviert. Die Wissenschaftler arbeiten intensiv. Die Forschung ist wertvoll. Die Ergebnisse sind beeindruckend. Die Gesellschaft profitiert davon. Die Bildung ist ein Bestandteil der Demokratie. Die Vielfalt ist ein Vorteil. Die Einwanderer bringen neue Ideen mit. Die Integration ist wichtig. Die Sprache ist ein Schlüssel. Die Sprachkenntnisse sind erforderlich. Die Weiterbildung ist notwendig. Die Fachkräfte fehlen. Der Arbeitsmarkt ist angespannt. Die Unternehmen suchen Personal. Die Qualifikation ist entscheidend. Die Bewerbung muss sorgfältig sein. Das Anschreiben ist wichtig. Die Referenzen sind hilfreich. Die Motivation ist sichtbar. Die Teamfähigkeit ist gefragt. Die Kommunikation ist essenziell. Die Zusammenarbeit ist produktiv. Die Ergebnisse sind gut. Die Zufriedenheit ist hoch. Die Bezahlung ist fair. Die Arbeitsbedingungen sind ordentlich. Die Gesundheit ist wichtig. Die Work-Life-Balance ist entscheidend. Die Freizeit ist wertvoll. Die Familie ist wichtig. Die Freunde sind wertvoll. Die Kultur ist bereichernd. Die Musik ist schön. Die Kunst ist ausdrucksstark. Die Literatur ist tiefgründig. Die Philosophie ist anregend. Die Geschichte ist lehrreich. Die Geografie ist interessant. Die Biologie ist faszinierend. Die Physik ist komplex. Die Chemie ist praktisch. Die Mathematik ist logisch. Die Informatik ist modern. Die Medizin ist heilsam. Die Psychologie ist hilfreich. Die Soziologie ist aufschlussreich. Die Politik ist wichtig. Die Wirtschaft ist dynamisch. Die Technik ist fortschrittlich. Die Umwelt ist schützenswert. Die Natur ist schön. Die Tiere sind liebenswert. Die Pflanzen sind vielfältig. Die Erde ist unser Zuhause. Die Zukunft liegt in unseren Händen. Wir müssen handeln. Wir müssen lernen. Wir müssen wachsen. Wir müssen teilen. Wir müssen lieben. Wir müssen hoffen. Wir müssen glauben. Wir müssen leben."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Die Bildung ist ein zentraler Faktor für die Zukunft. Man muss die Qualität des Unterrichts verbessern. Die Hochschule soll die Studierenden besser unterstützen. Es ist wichtig, dass die Finanzierung der Bildung gesichert ist. Die Politik muss klare Regeln vorsehen. Die Chancengleichheit ist ein Grundsatz. Jeder Mensch soll Zugang zu Wissen haben. Die Infrastruktur an den Universitäten muss modern sein. Die digitale Entwicklung ist ein wichtiger Schritt. Der Unterricht lässt sich elektronisch anpassen. Die Prüfungen sind elektronisch zu gestalten. Die Studierenden sind motiviert. Die Wissenschaftler arbeiten intensiv. Die Forschung ist wertvoll. Die Ergebnisse sind beeindruckend. Die Gesellschaft profitiert davon. Die Bildung ist ein Bestandteil der Demokratie. Die Vielfalt ist ein Vorteil. Die Einwanderer bringen neue Ideen mit. Die Integration ist wichtig. Die Sprache ist ein Schlüssel. Die Sprachkenntnisse sind erforderlich. Die Weiterbildung ist notwendig. Die Fachkräfte fehlen. Der Arbeitsmarkt ist schwierig. Die Unternehmen suchen Personal. Die Qualifikation ist entscheidend. Die Bewerbung muss gut sein. Das Anschreiben ist wichtig. Die Referenzen sind nützlich. Die Motivation ist sichtbar. Die Teamfähigkeit ist gefragt. Die Kommunikation ist wichtig. Die Zusammenarbeit ist gut. Die Ergebnisse sind gut. Die Zufriedenheit ist hoch. Die Bezahlung ist fair. Die Arbeitsverhältnisse sind ordentlich. Die Gesundheit ist wichtig. Die Freizeit ist wertvoll. Die Familie ist wichtig. Die Freunde sind wertvoll. Die Kultur ist schön. Die Musik ist schön. Die Kunst ist stark. Die Literatur ist gut. Die Geschichte ist gut. Die Natur ist schön. Die Tiere sind gut. Die Pflanzen sind vielfältig. Die Erde ist unser Ort. Die Zukunft liegt in unseren Händen. Wir müssen handeln. Wir müssen lernen. Wir müssen wachsen. Wir müssen teilen. Wir müssen lieben. Wir müssen hoffen. Wir müssen glauben. Wir müssen leben."
+      }
+    },
+    {
+      "id": "lt-b2-014",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9676898222940227,
+        "unknown": [
+          "Spaziergang",
+          "unkonzentriert",
+          "Fett",
+          "meiden",
+          "Treppe",
+          "Aufzug",
+          "Luxus",
+          "Sorgfalt",
+          "bereuen",
+          "Selbstfürsorge",
+          "Marathon",
+          "Sprint",
+          "Kapital",
+          "summieren",
+          "Wohlbefinden",
+          "Lebensqualität",
+          "Disziplin",
+          "präsent",
+          "Zuversicht"
+        ],
+        "text": "Viele Menschen achten heute stärker auf ihre Gesundheit. Es ist ein Fakt, dass Bewegung wichtig ist. Man sollte sich regelmäßig bewegen, um fit zu bleiben. Oftmals fehlt die Zeit, aber man muss es versuchen. Ein Spaziergang ist eine gute Möglichkeit, um sich zu erholen. Der Körper braucht auch Ruhe. Schlaf ist entscheidend für die Erholung. Wer wenig schläft, ist oft müde und unkonzentriert. Die Ernährung spielt ebenfalls eine große Rolle. Man sollte viel Gemüse und Obst essen. Zucker und Fett sollte man eher meiden. Es ist nicht leicht, aber es lohnt sich. Viele Leute finden es schwierig, ihre Gewohnheiten zu ändern. Dabei hilft es, kleine Schritte zu machen. Man kann zum Beispiel öfter zu Fuß gehen. Oder man nimmt die Treppe statt den Aufzug. Diese kleinen Dinge wirken sich positiv aus. Die Gesundheit ist kein Luxus, sondern eine Basis. Man sollte sie nicht ignorieren. Ein gesunder Lebensstil ist die beste Investition. Es ist durchaus möglich, sich besser zu fühlen. Man muss nur anfangen. Jeder Tag ist eine neue Chance. Sei ehrlich zu dir selbst. Was ist dir wichtig? Nimm dir Zeit für dich. Deine Gesundheit ist dein größtes Vermögen. Pflege sie mit Sorgfalt und Geduld. Dann wirst du dich besser fühlen. Das ist ein realistisches Ziel. Es ist kein Geheimnis, dass Bewegung gut tut. Also, starte heute. Mach einen Schritt. Du wirst es nicht bereuen. Die Veränderung beginnt jetzt. Sei zuversichtlich. Du schaffst das. Es ist ein Abenteuer, das sich lohnt. Bleib aktiv und gesund. Das ist die beste Entscheidung. Für dich und deine Zukunft. Genieße den Weg. Es ist ein Weg der Selbstfürsorge. Sei stolz auf dich. Du tust etwas Gutes. Für deinen Körper und deinen Geist. Das ist die wahre Stärke. Bleib dran. Es ist ein Marathon, kein Sprint. Genieße jeden Moment. Deine Gesundheit ist wertvoll. Behüte sie. Sie ist dein Kapital. Für ein langes und glückliches Leben. Das ist die Vision. Arbeite daran. Jeden Tag. Ein bisschen. Es summiert sich. Du wirst es sehen. Die Veränderung ist erkennbar. Sei geduldig. Es braucht Zeit. Aber es lohnt sich. Immer. Für deine Gesundheit. Für dein Wohlbefinden. Für deine Lebensqualität. Das ist das Ziel. Strebe danach. Es ist erreichbar. Mit Willen und Disziplin. Und etwas Glück. Aber vor allem mit Arbeit. An dir selbst. Das ist der Schlüssel. Zur Gesundheit. Zum Glück. Zum Leben. In vollen Zügen. Genieße es. Du hast es verdient. Sei gesund. Bleib gesund. Das ist die wichtigste Botschaft. Für alle. Immer. Überall. Gesundheit ist alles. Denk daran. Jeden Tag. In jeder Situation. Sei bewusst. Sei präsent. Sei gesund. Das ist die Wahrheit. Das ist die Realität. Das ist das Leben. In seiner schönsten Form. Genieße sie. Mit allen Sinnen. Mit voller Kraft. Mit ganzem Herzen. Das ist die Einladung. Nimm sie an. Für dich. Für deine Gesundheit. Für dein Leben. Jetzt. Sofort. Beginne. Heute. Jetzt. Du bist bereit. Du bist stark. Du bist gesund. Bleib so. Das ist die Hoffnung. Die Zuversicht. Die Motivation. Für jeden Tag. Für jede Stunde. Für jede Minute. Sei gesund. Sei glücklich. Sei du selbst. Das ist die beste Medizin. Für Körper und Seele. Für Geist und Sinn. Für Leben und Liebe. Das ist die Wahrheit. Das ist die Realität. Das ist das Leben. In seiner schönsten Form. Genieße sie. Mit allen Sinnen. Mit voller Kraft. Mit ganzem Herzen. Das ist die Einladung. Nimm sie an. Für dich. Für deine Gesundheit. Für dein Leben. Jetzt. Sofort. Beginne. Heute. Jetzt. Du bist bereit. Du bist stark. Du bist gesund. Bleib so. Das ist die Hoffnung. Die Zuversicht. Die Motivation. Für jeden Tag. Für jede Stunde. Für jede Minute. Sei gesund. Sei glücklich. Sei du selbst. Das ist die beste Medizin. Für Körper und Seele. Für Geist und Sinn. Für Leben und Liebe."
+      }
+    },
+    {
+      "id": "lt-b2-015",
+      "sublevel": "B2.2",
+      "first": {
+        "share": 0.97165991902834,
+        "unknown": [
+          "Vorjahr",
+          "Studiengebühr",
+          "moderat",
+          "verlässlich",
+          "gründlich",
+          "Anstrengung",
+          "reifen"
+        ],
+        "text": "Die neue Erhebung zeigt eine klare Entwicklung. Die Zahl der Studierenden ist deutlich gestiegen. Im Vergleich zum Vorjahr liegt der Zuwachs bei fünf Prozent. Diese Steigerung ist besonders im Bereich Maschinenbau auffällig. Die Kurve im Balkendiagramm steigt kontinuierlich an. Der Mittelwert der Studienzeit hat sich leicht verändert. Er schwankt zwischen drei und vier Jahren. Die Quote der Absolventen ist ebenfalls gestiegen. Viele Unternehmen suchen gezielt nach Talenten. Die Nachfrage nach Fachkräften ist hoch. Die Stadtverwaltung hat neue Richtlinien eingeführt. Diese sollen die Betreuung verbessern. Die Kosten für die Ausbildung sind ein wichtiges Kriterium. Die durchschnittlichen Studiengebühren sind moderat. Die Finanzierung ist für viele eine große Last. Es gibt jedoch viele Stipendien. Die Auswahl an Programmen ist breit. Die Studierenden können sich frei orientieren. Die Zufriedenheit ist hoch. Die meisten sind froh über die Möglichkeiten. Die Zukunft sieht positiv aus. Die Tendenz bleibt stabil. Die Daten sind verlässlich. Die Analyse ist gründlich. Die Ergebnisse sind eindeutig. Die Entwicklung ist positiv. Die Zahlen sprechen für sich. Die Situation ist gut. Die Aussichten sind hell. Die Motivation ist stark. Die Arbeit lohnt sich. Die Anstrengung ist groß. Der Erfolg ist nah. Die Freude ist groß. Die Zukunft ist hell. Die Hoffnung ist da. Die Zeit ist reif. Die Chance ist gut. Die Entscheidung ist klar. Der Weg ist frei. Die Reise beginnt. Die Zukunft wartet. Die Zeit ist jetzt. Die Chance ist da. Die Entscheidung ist getroffen. Der Weg ist frei. Die Reise beginnt. Die Zukunft wartet. Die Zeit ist jetzt."
+      }
+    },
+    {
+      "id": "lt-b2-016",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9868421052631579,
+        "unknown": [
+          "dankbar"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil ich mit meinem neuen Laptop nicht zufrieden bin. Das Gerät ist leider defekt. Ich habe es gestern erhalten. Der Bildschirm zeigt nur schwarze Punkte. Ich habe es mehrfach neu gestartet. Es funktioniert nicht. Ich möchte den Laptop umtauschen. Oder ich möchte eine Erstattung. Bitte senden Sie mir eine Antwort. Ich hoffe, Sie können das Problem lösen. Ich bin Ihnen dankbar für Ihre Hilfe. Mit freundlichen Grüßen, Anna Müller"
+      }
+    },
+    {
+      "id": "lt-b2-017",
+      "sublevel": "B2.3",
+      "first": {
+        "share": 0.9947368421052631,
+        "unknown": [
+          "nicken"
+        ],
+        "text": "Der Montag beginnt oft mit einer großen Aufregung. Ich sitze im Großraumbüro und schaue auf meinen Posteingang. Es gibt viele Mails. Ich muss sie schnell lesen. Meine Kollegin Anna ist schon da. Sie sagt: „Guten Morgen! Hast du den Dienstplan gesehen?“ Ich nicke. Ja, ich habe ihn gesehen. Heute ist ein wichtiger Tag. Wir haben eine Besprechung um zehn Uhr. Das Thema ist der neue Arbeitsablauf. Wir müssen die Aufgabenverteilung klären. Ich bin etwas nervös. Aber ich bin zuversichtlich. Wir sind ein gutes Team. Wir helfen uns gegenseitig. Das ist wichtig für das Betriebsklima. Um elf Uhr sind wir fertig. Dann machen wir eine kurze Pause. Ich trinke einen Kaffee. Die Stimmung ist gut. Wir lachen viel. Das ist schön. Am Nachmittag arbeite ich an der Dokumentation. Ich muss die Details prüfen. Das ist wichtig. Ich will keine Fehler machen. Um fünf Uhr bin ich fertig. Ich packe meine Sachen. Ich gehe nach Hause. Ich bin müde, aber zufrieden. Es war ein guter Tag. Ich freue mich auf den nächsten Tag. Die Arbeit macht mir Spaß. Ich bin froh, hier zu sein. Das ist mein Alltag. Und er ist nicht schlecht."
+      }
+    },
+    {
+      "id": "lt-b2-018",
+      "sublevel": "B2.1"
+    },
+    {
+      "id": "lt-b2-019",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9680365296803652,
+        "unknown": [
+          "ungerecht",
+          "Zwischenzeit",
+          "Lebensqualität",
+          "wohlfühlen",
+          "Grünfläche",
+          "stressig",
+          "lebendig"
+        ],
+        "text": "Ich wohne seit zwei Jahren in Berlin. Die Miete ist hier sehr hoch. Viele Menschen finden das ungerecht. Ich bin der Meinung, dass die Stadt mehr tun muss. Es ist wichtig, dass es genug günstige Wohnungen gibt. Wenn die Mieten weiter steigen, können viele Familien nicht mehr bleiben. Das ist ein großes Problem. Die Politik muss handeln. Man sollte neue Wohnungen bauen. Aber das dauert lange. In der Zwischenzeit müssen die Regeln fair sein. Auch wenn die Stadt wächst, muss sie auf die Menschen achten. Die Infrastruktur muss besser werden. Die Verkehrsmittel müssen schneller sein. So kann man schneller zur Arbeit kommen. Ich denke, dass die Lebensqualität wichtig ist. Eine Wohnung muss nicht nur billig sein. Sie muss auch schön und sicher sein. Die Nachbarschaft spielt eine große Rolle. Wenn man sich wohlfühlt, ist man glücklicher. Die Stadt sollte Parks und Grünflächen schaffen. Das ist gut für die Gesundheit. Außerdem braucht man Kultur und Sport. Die Stadt bietet viel. Aber sie ist auch laut und stressig. Manche Menschen mögen das nicht. Sie ziehen aufs Land. Dort ist es ruhiger. Aber die Wege sind länger. Ich bleibe in der Stadt. Ich mag das Leben hier. Es ist vielfältig und lebendig. Ich hoffe, dass die Stadt sich weiter verbessert. Dann können alle hier gut leben. Das ist mein Wunsch für die Zukunft."
+      }
+    },
+    {
+      "id": "lt-b2-020",
+      "sublevel": "B2.1",
+      "first": {
+        "share": 0.9047619047619048,
+        "unknown": [
+          "erlassen",
+          "beschleunigen",
+          "Bürokratie",
+          "Dekan",
+          "Effizienz",
+          "Bedenken",
+          "fehleranfällig",
+          "bereitstehen",
+          "angespannt",
+          "konstruktiv",
+          "einigen",
+          "empfinden",
+          "einvernehmlich"
+        ],
+        "text": "Die Verwaltung der Hochschule hat eine neue Regelung erlassen. Demnach müssen Studierende ihre Unterlagen elektronisch vorlegen. Diese Maßnahme soll den Prozess beschleunigen. Viele Studenten vermuten, dass die Bürokratie dadurch sinkt. Der Dekan erklärte, dass die Änderung notwendig sei. Er betonte, dass die Effizienz gesteigert werden müsse. Die Studierenden äußerten jedoch Bedenken. Sie befürchteten, dass die Technik fehleranfällig sei. Die Verwaltung wies darauf hin, dass ein Support-Team bereitstehe. Zudem wurde angekündigt, dass Schulungen angeboten würden. Die Stimmung war angespannt, aber konstruktiv. Am Ende einigten sich beide Seiten auf einen Kompromiss. Die Frist wurde verlängert, um die Umstellung zu erleichtern. Diese Lösung wurde als fair empfunden. Die Verwaltung zeigte sich zufrieden mit dem Ergebnis. Sie betonte, dass die Zusammenarbeit wichtig sei. Die Studierenden dankten für das offene Gespräch. Man einigte sich, den Verlauf regelmäßig zu überprüfen. So konnte eine einvernehmliche Lösung gefunden werden. Die neue Regelung tritt somit in Kraft."
+      },
+      "retry": {
+        "share": 1,
+        "unknown": [],
+        "text": "Die Verwaltung der Hochschule hat eine neue Regelung gemacht. Demnach müssen Studierende ihre Unterlagen elektronisch vorlegen. Diese Maßnahme soll den Vorgang schneller machen. Viele Studenten vermuten, dass die Arbeit dadurch leichter wird. Der Professor sagte, dass die Änderung notwendig sei. Er betonte, dass die Arbeit besser laufen müsse. Die Studierenden äußerten jedoch Zweifel. Sie befürchteten, dass die Technik Probleme habe. Die Verwaltung wies darauf hin, dass ein Team helfe. Zudem wurde angekündigt, dass Schulungen angeboten würden. Die Stimmung war ernst, aber gut. Am Ende fanden beide Seiten eine Lösung. Die Frist wurde verlängert, um die Umstellung zu erleichtern. Diese Lösung wurde als fair angesehen. Die Verwaltung zeigte sich zufrieden mit dem Ergebnis. Sie betonte, dass die Zusammenarbeit wichtig sei. Die Studierenden dankten für das offene Gespräch. Man vereinbarte, den Verlauf regelmäßig zu überprüfen. So konnte eine gute Lösung gefunden werden. Die neue Regelung gilt somit ab sofort."
+      }
+    },
+    {
+      "id": "lt-c1-001",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9714285714285714,
+        "unknown": [
+          "nachvollziehen",
+          "Publikation",
+          "logisch",
+          "Neugier",
+          "Menschheit"
+        ],
+        "text": "Eine neue Studie ist erschienen. Die Forscherin hat die Daten ausgewertet. Das Ergebnis ist überraschend. Viele Menschen sind begeistert. Die Methode ist empirisch. Die Daten sind aussagekräftig. Die Kernthese ist plausibel. Man kann die Ergebnisse nachvollziehen. Die Literaturangabe ist korrekt. Die Quellenkritik ist gründlich. Die Forschungslücke wird geschlossen. Die Untersuchung ist relevant. Die Ergebnisse sind wichtig. Die Wissenschaftler sind zufrieden. Die Arbeit ist abgeschlossen. Die Publikation ist erfolgt. Die Resonanz ist positiv. Die Fachwelt diskutiert. Die Studie ist ein Erfolg. Die Daten sind sicher. Die Analyse ist klar. Die Schlussfolgerung ist logisch. Die Arbeit ist wertvoll. Die Forschung geht weiter. Neue Fragen entstehen. Die Wissenschaft lebt. Die Neugier ist groß. Die Arbeit lohnt sich. Die Erkenntnis ist tief. Die Wahrheit ist nah. Die Forschung ist wichtig. Die Zukunft ist hell. Die Wissenschaft hilft. Die Menschheit lernt. Die Welt wird besser. Die Forschung ist gut. Die Arbeit ist klar. Die Methode ist stark. Die Daten sind echt. Die Studie ist neu. Die Forschung ist frei. Die Wissenschaft ist frei. Die Arbeit ist frei. Die Forschung ist frei."
+      }
+    },
+    {
+      "id": "lt-c1-002",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9627659574468085,
+        "unknown": [
+          "anstrengen",
+          "Medienlandschaft",
+          "gelinde",
+          "passiv",
+          "Skepsis",
+          "naiv",
+          "folgen"
+        ],
+        "text": "Man muss sich nicht groß anstrengen, um zu erkennen, dass unsere Medienlandschaft sich grundlegend verändert hat. Es ist nicht von der Hand zu weisen, dass Algorithmen heute mehr über uns wissen als unsere besten Freunde. Das ist, gelinde gesagt, eine bemerkenswerte Entwicklung. Viele Nutzer fühlen sich dabei nicht wirklich einbezogen, sondern eher passiv beobachtet. Die Ironie liegt auf der Hand: Wir suchen nach Freiheit, aber wir liefern ständig Daten. Das ist eine klassische Verallgemeinerung, die man aber nicht einfach ignorieren kann. Zwischen den Zeilen liest man oft eine tiefe Skepsis gegenüber den großen Tech-Konzernen. Sie behaupten, uns zu dienen, aber im Hintergrund läuft ein komplexes Spiel um Aufmerksamkeit und Klicks. Das ist kein Zufall, sondern eine strategische Entscheidung. Man sollte hier nicht zu voreilig sein, aber auch nicht zu naiv. Die Wahrscheinlichkeit, dass wir uns ohne kritische Distanz verunsichern lassen, ist hoch. Es ist an der Zeit, dass wir uns zu Wort melden und einen klaren Standpunkt vertreten. Wir müssen die Dynamik der Plattformen in Frage stellen. Nur so können wir unsere Unabhängigkeit wahren und nicht einfach dem Strom folgen. Das ist keine Frage der Technik, sondern der Haltung."
+      }
+    },
+    {
+      "id": "lt-c1-003",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.987667009249743,
+        "unknown": [
+          "ernüchternd",
+          "Relevanz",
+          "Einordnung",
+          "Lösungansatz",
+          "wahren",
+          "mühsam",
+          "Logik",
+          "logisch",
+          "formell",
+          "unvollständig"
+        ],
+        "text": "Die aktuelle Studie zur Nachhaltigkeit ist abgeschlossen. Die Forschungsfrage war klar definiert. Wir haben die Daten sorgfältig ausgewertet. Die Ergebnisse sind überraschend. Die Korrelation ist schwach. Das ist problematisch. Die Aussagekraft ist eingeschränkt. Wir müssen die Daten relativieren. Die Primärquelle war nicht stichhaltig. Die Sekundärliteratur war hilfreich. Die Kernthese muss überarbeitet werden. Die Argumentationskette ist nicht schlüssig. Wir dürfen nicht verallgemeinern. Die Forschungslücke bleibt bestehen. Die Erhebungsmethode war qualitativ. Das war eine bewusste Entscheidung. Die Fallstudie war aussagekräftig. Die Zwischenbilanz ist ernüchternd. Die Tragweite ist begrenzt. Wir müssen die Folgerung zurückziehen. Die Beweisführung war schwach. Die Überzeugungskraft fehlt. Die Quellenkritik war streng. Die Literaturangabe war korrekt. Die Belegstelle war schwer zu finden. Die Recherche war aufwendig. Die Datenerhebung dauerte lange. Die Stichprobe war zu klein. Das ist ein Kritikpunkt. Wir müssen die Gewichtung ändern. Die Differenz ist gering. Die Relevanz ist hoch. Die Studienlage ist dünn. Die Fachliteratur war knapp. Die methodisch saubere Arbeit fehlt. Wir müssen die Leitfrage anpassen. Der rote Faden war klar. Die Schlussfolgerung ist vorsichtig. Die Einordnung ist schwierig. Die Gegenüberstellung war fair. Die Abwägung war nötig. Der Lösungansatz ist neu. Die Kernpunkt ist wichtig. Die Sachlichkeit war gewahrt. Die Diskussionsleitung war gut. Die Moderation war professionell. Die Abstimmung war mehrheitlich. Der Beschluss ist gefasst. Die Protokollführerin hat alles notiert. Die Redeliste war lang. Der Wortbeitrag war kurz. Die Zwischenfazit ist positiv. Die Positionspapier ist klar. Die Geschäftsordnung wurde eingehalten. Das Stimmrecht war gleich. Die Fachschaft war vertreten. Der Fakultätsrat war anwesend. Das Studierendenparlament hat zugestimmt. Das Abstimmungsergebnis ist eindeutig. Der Protokollführer hat unterschrieben. Der Redebeitrag war prägnant. Die Fakultät ist zufrieden. Das Mandat ist erfüllt. Die Beschlussfassung war zügig. Die Diskussionsleitung war souverän. Die Sprecherin hat geredet. Die mehrheitlich Zustimmung war groß. Das Abstract ist kurz. Die Paraphrase war klar. Der Forschungsstand ist neu. Der Verfasser ist bekannt. Die Verfasserin ist jung. Das Paraphrasieren war leicht. Die Korrelation ist null. Die Datenerhebung ist fertig. Die Aussagekraft ist hoch. Das Verallgemeinern ist falsch. Das Plagiat ist kein Thema. Der Gutachter ist streng. Die Überarbeitung ist nötig. Das Verzeichnis ist lang. Die Fachliteratur ist teuer. Die Forschungsfrage ist neu. Der Aufsatz ist gut. Die Recherche ist schnell. Die Literaturrecherche war mühsam. Die qualitative Methode war gut. Die quantitative Methode war klar. Die empirische Arbeit ist stark. Die methodisch saubere Arbeit ist selten. Die aussagekräftige Daten sind selten. Die stichhaltigen Beweise fehlen. Die schlüssige Argumentation fehlt. Die nachvollziehbare Logik fehlt. Die plausible Erklärung fehlt. Das Anzweifeln ist erlaubt. Das Hinterfragen ist gut. Das Differenzieren ist wichtig. Das Relativieren ist klug. Das Einordnen ist schwer. Das Gewichten ist fair. Das Aufgreifen ist gut. Das Folgern ist logisch. Das Erörtern ist nötig. Das Erheben ist mühsam. Die Gewichtung ist wichtig. Die Primärquelle ist selten. Die Sekundärliteratur ist viel. Die Kernthese ist klar. Die Leitfrage ist neu. Die Belegstelle ist schwer. Die Literaturangabe ist klar. Die Quellenangabe ist wichtig. Die Quellenkritik ist streng. Der Fachaufsatz ist gut. Die Studienlage ist dünn. Die Forschungslücke ist groß. Der Untersuchungsgegenstand ist neu. Die Erhebungsmethode ist klar. Die Fallstudie ist gut. Der Schlussteil ist kurz. Die Zwischenbilanz ist klar. Der Gedankengang ist klar. Die Argumentationskette ist stark. Der Lösungsansatz ist neu. Die Gegenüberstellung ist fair. Die Beweisführung ist stark. Die Überzeugungskraft ist hoch. Die Rechtfertigung ist klar. Der Verweis ist gut. Das Hinzufügen ist klar. Die Abwägung ist fair. Der Kernpunkt ist wichtig. Der Meinungsbeitrag ist klar. Der Leserbrief ist kurz. Der Befürworter ist laut. Das Appellieren ist gut. Der Appell ist klar. Der Einspruch ist laut. Der Vorbehalt ist klar. Der Missstand ist groß. Der Kritikpunkt ist klar. Das Einseitig ist falsch. Das Ausgewogen ist gut. Das Polemisch ist schlecht. Das Zugespitzt ist klar. Das Anmahnen ist laut. Die Entgegnung ist klar. Das Beipflichten ist gut. Das Beschwichtigen ist falsch. Die Sachlichkeit ist gut. Der Fachvortrag ist gut. Der Gastvortrag ist neu. Die Ringvorlesung ist alt. Die Podiumsdiskussion ist laut. Das Podium ist hoch. Der Diskussionsbeitrag ist klar. Das Thesenpapier ist klar. Das Handout ist gut. Das Fachgespräch ist ernst. Der Referent ist alt. Die Referentin ist jung. Die Rednerin ist laut. Die Zuhörerin ist still. Die Vortragende ist gut. Die Zuhörerschaft ist groß. Die Gesprächsrunde ist klein. Der Podiumsgast ist neu. Das Anschaulich ist gut. Das Prägnant ist klar. Das Mitreißend ist laut. Das Einleuchtend ist klar. Das Nachfragen ist gut. Das Anknüpfen ist klar. Das Abschweifen ist falsch. Das Überblicken ist gut. Die Vermittlerin ist gut. Die Vermittlung ist klar. Die Schlichtung ist fair. Der Streitfall ist neu. Der Gegenvorschlag ist klar. Das Nachgeben ist gut. Das Schlichten ist fair. Das Beharren ist stark. Das Einlenken ist klug. Der Spielraum ist groß. Die Gegenleistung ist fair. Das Unverbindlich ist klar. Die Gegenseite ist klar. Die Bereitschaft ist gut. Die Kompromissbereitschaft ist hoch. Die Verständigung ist klar. Die Eskalation ist schlecht. Die Deeskalation ist gut. Das Vermittlungsgespräch ist ernst. Der Verhandlungsführer ist stark. Die Eingangsbestätigung ist klar. Das Hiermit ist formell. Das Diesbezüglich ist klar. Das Anbei ist klar. Das Beiliegend ist klar. Die Erwiderung ist klar. Die Bezugnahme ist klar. Der Beschwerdebrief ist laut. Das Überdies ist klar. Das Mithin ist klar. Das Indes ist klar. Das Wonach ist klar. Das Wodurch ist klar. Die Masterarbeit ist schwer. Die Bachelorarbeit ist leicht. Der Zweitgutachter ist streng. Das Kolloquium ist laut. Der Abgabetermin ist nah. Die Schreibphase ist lang. Die Schreibblockade ist hart. Die Rohfassung ist unvollständig. Der Nachweis ist klar. Der Gegenbeweis ist stark. Die Tragweite ist groß. Die Folgerung ist klar. Das Wort erteilen ist formell. Zur Abstimmung stellen ist klar. Auf den Punkt bringen ist gut. Zu bedenken geben ist klug. Bezug nehmen auf ist klar. Roter Faden ist klar. Zu Wort kommen ist gut. Ins Wort fallen ist schlecht. In Kauf nehmen ist klar. Zur Sprache bringen ist klar. Den Standpunkt vertreten ist stark. Ausreden lassen ist gut. Pro und Kontra ist klar."
+      }
+    },
+    {
+      "id": "lt-c1-004",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9607843137254902,
+        "unknown": [
+          "Klärung",
+          "Logik"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, um eine Klärung meiner Situation zu verlangen. Die aktuelle Verordnung ist mir unklar. Ich bitte um eine differenzierte Auskunft. Die Kosten sind beträchtlich. Ich verstehe die Logik nicht. Bitte senden Sie mir die Unterlagen zu. Ich warte auf Ihre Antwort. Mit freundlichen Grüßen, Max Mustermann"
+      }
+    },
+    {
+      "id": "lt-c1-005",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9770992366412213,
+        "unknown": [
+          "vergehen",
+          "Ewigkeit",
+          "Trauer",
+          "Wut"
+        ],
+        "text": "Die Diskussion im Parlament war anstrengend. Die Sprecherin moderierte den Prozess souverän. Viele Teilnehmer waren angespannt. Die Stimmung kippte plötzlich. Ein Zwischenruf störte die Rede. Die Diskussionsleitung griff ein. Sie verlangte Sachlichkeit. Die Argumente waren schlüssig. Die Daten stützten die These. Die Gegenstimme war laut. Die Mehrheit stimmte zu. Der Beschluss war gefasst. Die Protokollführerin notierte alles. Die Sitzung endete zügig. Alle waren zufrieden. Die Transparenz war hoch. Die Stimmung war entspannt. Die Arbeit war gut. Die Zukunft ist hell. Die Gesellschaft ist stark. Die Demokratie lebt. Die Bürger sind aktiv. Die Politik ist nah. Die Wahlen sind frei. Die Stimmen zählen. Die Rechte sind gleich. Die Pflichten sind klar. Die Ordnung ist gut. Die Ruhe ist da. Die Stille ist schön. Die Zeit vergeht. Die Tage vergehen. Die Jahre vergehen. Das Leben geht weiter. Die Hoffnung bleibt. Der Glaube bleibt. Die Liebe bleibt. Die Freundschaft bleibt. Die Familie bleibt. Die Heimat bleibt. Die Welt bleibt. Die Erde bleibt. Der Himmel bleibt. Die Sterne bleiben. Die Sonne bleibt. Der Mond bleibt. Der Wind bleibt. Das Wasser bleibt. Das Feuer bleibt. Die Luft bleibt. Die Erde bleibt. Die Natur bleibt. Die Tiere bleiben. Die Pflanzen bleiben. Die Menschen bleiben. Die Gesellschaft bleibt. Die Kultur bleibt. Die Geschichte bleibt. Die Zukunft bleibt. Die Gegenwart bleibt. Die Vergangenheit bleibt. Die Zeit bleibt. Die Ewigkeit bleibt. Die Unendlichkeit bleibt. Die Freiheit bleibt. Die Gerechtigkeit bleibt. Die Wahrheit bleibt. Die Liebe bleibt. Die Hoffnung bleibt. Der Glaube bleibt. Die Freude bleibt. Die Trauer bleibt. Die Angst bleibt. Die Wut bleibt. Die Liebe bleibt. Die Hoffnung bleibt. Der Glaube bleibt."
+      }
+    },
+    {
+      "id": "lt-c1-006",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9710144927536232,
+        "unknown": [
+          "Arbeitsalltag",
+          "remote",
+          "Führungskraft",
+          "Problematik"
+        ],
+        "text": "Seit der Digitalisierung hat sich unser Arbeitsalltag grundlegend verändert. Viele Kollegen, die zuvor im Büro saßen, arbeiten nun remote. Diese Flexibilität, die von der Firma großzügig ermöglicht wird, ist für viele ein großer Vorteil. Allerdings ist die Grenze zwischen Arbeit und Freizeit oft fließend. Man ist ständig erreichbar, was auf Dauer anstrengend sein kann. Die Führungskräfte versuchen, diese Problematik zu lösen, indem sie klare Regeln festlegen. So ist es nun untersagt, nachts E-Mails zu senden. Diese Maßnahme wird von den Mitarbeitern begrüßt, da sie mehr Ruhe finden. Gleichzeitig wird erwartet, dass man zügig auf Nachrichten antwortet. Dieser Widerspruch ist nicht immer leicht zu verstehen. Manche fühlen sich überfordert, während andere die neue Freiheit genießen. Es ist wichtig, einen gesunden Mittelweg zu finden. Nur so kann man langfristig motiviert und gesund bleiben. Die Zukunft des Arbeitens bleibt spannend und dynamisch."
+      }
+    },
+    {
+      "id": "lt-c1-007",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9516908212560387,
+        "unknown": [
+          "veraltet",
+          "puristische",
+          "formell",
+          "informell",
+          "unvermeidbar",
+          "begreifen",
+          "bereichern",
+          "Neues",
+          "Dynamik",
+          "inspirieren"
+        ],
+        "text": "Die deutsche Sprache scheint sich allmählich zu verändern. Viele Wörter gelten als veraltet, während neue Begriffe sich rasch durchsetzen. Dieses Phänomen ist nicht neu, doch es wirkt heute besonders dynamisch. Sozusagen erleben wir eine Blüte der digitalen Kommunikation. Die Nutzung von Emojis und Abkürzungen ist zumeist akzeptiert, auch wenn puristische Kreise dies ablehnen. Es ist wichtig, die Differenz zwischen formeller und informeller Sprache zu verstehen. In der Wissenschaft muss man streng auf die Quellenkritik achten. Jeder Aufsatz sollte eine klare Kernthese enthalten, die schlüssig begründet ist. Die Argumentationskette muss nachvollziehbar sein, damit die Aussagekraft nicht leidet. Oft wird die Forschungslücke erst durch eine gründliche Literaturrecherche sichtbar. Man sollte die Primärquellen sorgfältig auswerten, um die Tragweite der Ergebnisse zu prüfen. Gleichwohl bleibt die Sprache ein lebendiges Wesen, das sich weiterentwickelt. Neue Wörter entstehen, alte verschwinden. Dieser Übergang ist natürlich und unvermeidbar. Wir müssen die Veränderungen hinnehmen und sie als Chance begreifen. Die Vielfalt der Ausdrücke bereichert unsere Kommunikation. Es ist hilfreich, die herkömmlichen Regeln zu kennen, aber auch offen für Neues zu sein. So bleibt die Sprache verständlich und zugleich kreativ. Die Zukunft der Sprache hängt von uns allen ab. Wir sind die Gestalter dieses Prozesses. Lassen wir uns von der Dynamik inspirieren und gestalten wir die Sprache mit."
+      }
+    },
+    {
+      "id": "lt-c1-008",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9831649831649831,
+        "unknown": [
+          "delegiert",
+          "Aufforderung",
+          "nicken",
+          "Führer",
+          "respektieren"
+        ],
+        "text": "Herr Müller ist der neue Teamleiter. Er wirkt auf den ersten Blick sehr ruhig. Die Mitarbeiter sind überrascht. Sie erwarten viel Druck. Doch Herr Müller bleibt gelassen. Er spricht leise. Seine Worte sind klar. Er nutzt viel Ironie. Er sagt: „Das ist ja ein kleines Problem.“ Gemeint ist: Das ist ein gravierendes Hindernis. Die Mitarbeiter lernen schnell. Sie müssen zwischen den Zeilen lesen. Ein Unterton ist wichtig. Herr Müller unterstreicht nichts. Er deutet an. Er spielt an. Die Stimmung im Büro ist entspannt. Aber die Arbeitsbelastung ist hoch. Herr Müller delegiert Aufgaben. Er vertraut dem Team. Er stellt keine Zwischenfragen. Er wartet auf Ergebnisse. Die Dynamik im Büro verändert sich. Die Kollegen arbeiten zusammen. Sie kommunizieren offen. Herr Müller schweigt oft. Sein Schweigen hat Gewicht. Es ist kein Tadel. Es ist eine Aufforderung. Die Mitarbeiter fühlen sich frei. Sie entwickeln Lösungen. Herr Müller lobt selten. Ein kurzes Nicken genügt. Das ist ein starkes Zeichen. Er setzt Maßstäbe. Er bleibt auf Augenhöhe. Die Zusammenarbeit ist konstruktiv. Die Produktivität steigt. Die Stimmung ist gut. Herr Müller ist ein Vorbild. Er zeigt: Ruhe ist Kraft. Er ist kein lauter Chef. Er ist ein intelligenter Führer. Die Mitarbeiter respektieren ihn. Sie verstehen seine Art. Es ist eine neue Kultur. Sie ist leise. Sie ist wirksam. Herr Müller bleibt im Hintergrund. Er lässt das Team wirken. Das ist seine Strategie. Sie ist erfolgreich. Die Ergebnisse sind beeindruckend. Herr Müller ist zufrieden. Er lächelt selten. Aber er ist froh. Das Team ist stolz. Sie haben viel gelernt. Sie lesen die Zeichen. Sie verstehen die Ironie. Sie arbeiten besser. Herr Müller ist ein Meister. Er führt mit wenig Worten. Das ist seine Kunst. Sie ist einzigartig. Sie ist wirksam. Das Team wächst. Die Ziele werden erreicht. Herr Müller ist ein Gewinn. Für alle. Immer."
+      }
+    },
+    {
+      "id": "lt-c1-009",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9824561403508771,
+        "unknown": [
+          "Wohnprojekt",
+          "Hit",
+          "Segen"
+        ],
+        "text": "Das neue Wohnprojekt ist ungewöhnlich. Die Architektur ist modern und großzügig. Viele Menschen finden das Konzept spannend. Es gibt viele Gemeinschaftsflächen. Die Räume sind hell und offen. Die Bewohner treffen sich oft im Garten. Sie sprechen über ihre Ideen. Das Projekt ist sehr dynamisch. Es ist ein lebendiger Ort. Die Nachbarn helfen sich gegenseitig. Das ist hilfreich und schön. Die Kosten sind fair. Man muss nicht viel zahlen. Das ist ein großer Vorteil. Die Lage ist zentral. Man ist schnell in der Stadt. Die Umgebung ist ruhig. Man kann gut entspannen. Das Projekt ist einzigartig. Es ist ein neuer Ansatz. Viele sind begeistert. Die Stimmung ist positiv. Es ist ein guter Ort zum Leben. Die Zukunft sieht hell aus. Man freut sich auf die Zeit. Das Projekt ist ein Erfolg. Es zeigt neue Wege. Es ist ein gutes Beispiel. Man kann viel lernen. Die Idee ist stark. Sie ist relevant. Das Projekt ist wichtig. Es ist ein Gewinn. Man ist stolz darauf. Es ist ein Traum. Der Traum wird wahr. Das ist wunderbar. Man ist froh. Das Projekt ist gut. Es ist ein Plus. Man ist zufrieden. Das Projekt ist toll. Es ist ein Hit. Man ist begeistert. Das Projekt ist super. Es ist ein Traum. Man ist glücklich. Das Projekt ist perfekt. Es ist ein Wunder. Man ist dankbar. Das Projekt ist ein Geschenk. Es ist ein Segen. Man ist froh. Das Projekt ist ein Gewinn. Es ist ein Plus. Man ist zufrieden. Das Projekt ist toll. Es ist ein Hit. Man ist begeistert. Das Projekt ist super. Es ist ein Traum. Man ist glücklich. Das Projekt ist perfekt. Es ist ein Wunder. Man ist dankbar. Das Projekt ist ein Geschenk. Es ist ein Segen."
+      }
+    },
+    {
+      "id": "lt-c1-010",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9895833333333334,
+        "unknown": [
+          "dazulernen"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle als Projektleiter. Wenngleich meine bisherige Erfahrung im Marketing liegt, bringe ich doch eine hohe Motivation mit. So unterschiedlich meine Aufgaben auch waren, habe ich stets Verantwortung übernommen. Mag der Wechsel auch groß erscheinen, bin ich überzeugt, dass ich schnell dazulernen werde. Ich möchte meine Fähigkeiten in Ihrem Team einbringen und die Weiterentwicklung unterstützen. Dabei ist es mir wichtig, auf Augenhöhe zu kommunizieren und ein Zeichen zu setzen. Ich freue mich auf ein persönliches Gespräch und stehe für Rückfragen gerne zur Verfügung. Mit freundlichen Grüßen, Anna Müller"
+      }
+    },
+    {
+      "id": "lt-c1-011",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9770992366412213,
+        "unknown": [
+          "Komplexität",
+          "Medienkompetenz",
+          "anpacken"
+        ],
+        "text": "Die gesellschaftliche Dynamik ist derzeit enorm. Viele Bürger fühlen sich durch die politischen Entscheidungen verunsichert. Es ist zwingend, dass wir auf Augenhöhe kommunizieren. Wir dürfen die Komplexität der Themen nicht unterschätzen. Stattdessen sollten wir differenziert argumentieren. Ein konstruktiver Dialog ist die Basis für jede Lösung. Wir müssen die Interessen aller Gruppen einbeziehen. Sonst entsteht ein gravierender Interessenkonflikt. Die Medien spielen dabei eine zentrale Rolle. Sie können Meinungen prägen oder verfälschen. Deshalb ist Medienkompetenz so wichtig. Wir sollten kritisch hinterfragen, was wir lesen und hören. Nur so können wir uns ein eigenes Bild machen. Die Zukunft hängt von unserer Bereitschaft ab, zusammenzuarbeiten. Wir müssen anpacken und Verantwortung übernehmen. Jeder kann ein Zeichen setzen. Kleine Schritte führen oft zu großen Veränderungen. Lasst uns optimistisch in die Zukunft blicken. Gemeinsam können wir viel bewegen."
+      }
+    },
+    {
+      "id": "lt-c1-012",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9790209790209791,
+        "unknown": [
+          "aufsuchen",
+          "riskieren",
+          "betreiben"
+        ],
+        "text": "– Hallo Lena, wie läuft die Masterarbeit?\n– Ehrlich gesagt, bin ich gerade in einer Schreibblockade. Die Rohfassung ist noch dünn.\n– Das ist normal. Hast du schon die Literaturrecherche abgeschlossen?\n– Ja, die Primärquellen sind da. Aber die Argumentationskette ist noch nicht schlüssig.\n– Du solltest die Kernthese klarer formulieren. Sonst wirkt es einseitig.\n– Stimmt. Ich muss die Gegenargumente stärker gewichten.\n– Hast du schon mit deiner Betreuerin gesprochen?\n– Noch nicht. Ich warte auf ihre Rückmeldung zur Zwischenbilanz.\n– Vielleicht kannst du sie morgen im Büro aufsuchen.\n– Gut Idee. Ich will den roten Faden nicht verlieren.\n– Denk daran, dass die Quellenangabe maßgeblich ist.\n– Ja, das weiß ich. Ich will kein Plagiat riskieren.\n– Du bist sehr gründlich. Das ist eine gute Eigenschaft.\n– Danke. Ich hoffe, die Arbeit wird nachvollziehbar.\n– Das wird sie. Du hast viel Recherche betrieben.\n– Ich muss jetzt die Schreibphase beenden.\n– Viel Erfolg beim Kolloquium. Du schaffst das souverän."
+      }
+    },
+    {
+      "id": "lt-c1-013",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9649595687331537,
+        "unknown": [
+          "anmahnde",
+          "beipflichtende",
+          "nicken",
+          "beschwichtigende",
+          "sanft",
+          "nachfragende",
+          "anknüpfende",
+          "abschweifende",
+          "nachgebende",
+          "schlichtende",
+          "beharrende",
+          "einlenkende"
+        ],
+        "text": "Die Forschungslücke war groß. Die Leitfrage: Wie lernt das Gehirn am besten? Die Primärquelle war ein alter Aufsatz. Die Sekundärliteratur war dünn. Die Kernthese: Lernen ist ein Prozess. Die Argumentationskette war schlüssig. Die Beweisführung war stark. Die Überzeugungskraft war hoch. Die Rechtfertigung war klar. Der Verweis war wichtig. Die Abwägung war nötig. Der Kernpunkt war zentral. Der Meinungsbeitrag war wertvoll. Der Leserbrief war kritisch. Der Befürworter war laut. Der Appell war dringend. Der Einspruch war klar. Der Vorbehalt war groß. Der Missstand war akut. Der Kritikpunkt war scharf. Die einseitige Sicht war falsch. Die ausgewogene Sicht war gut. Die polemische Art war schlecht. Die zugespitzte Form war klar. Die anmahnde Stimme war laut. Die Entgegnung war ruhig. Das beipflichtende Nicken war warm. Das beschwichtigende Wort war sanft. Die Sachlichkeit war wichtig. Der Fachvortrag war gut. Der Gastvortrag war neu. Die Ringvorlesung war alt. Die Podiumsdiskussion war laut. Das Podium war hoch. Der Diskussionsbeitrag war klar. Das Thesenpapier war dick. Das Handout war dünn. Das Fachgespräch war ernst. Der Referent war alt. Die Referentin war jung. Die Rednerin war laut. Die Zuhörerin war still. Die Vortragende war klar. Die Zuhörerschaft war groß. Die Gesprächsrunde war klein. Der Podiumsgast war neu. Die anschauliche Form war gut. Die prägnante Form war klar. Die mitreißende Form war stark. Die einleuchtende Form war klar. Das nachfragende Wort war wichtig. Das anknüpfende Wort war gut. Das abschweifende Wort war schlecht. Die Vermittlerin war klug. Die Vermittlung war gut. Die Schlichtung war klar. Der Streitfall war alt. Der Gegenvorschlag war neu. Das nachgebende Wort war sanft. Das schlichtende Wort war klar. Das beharrende Wort war fest. Das einlenkende Wort war gut. Der Spielraum war groß. Die Gegenleistung war fair. Die unverbindliche Form war locker. Die Gegenseite war klar. Die Bereitschaft war groß. Die Kompromissbereitschaft war hoch. Die Verständigung war gut. Die Eskalation war schlecht. Die Deeskalation war gut. Das Vermittlungsgespräch war lang. Der Verhandlungsführer war klug. Die Eingangsbestätigung war klar. Hiermit ist alles klar. Diesbezüglich ist alles gut. Anbei ist alles da. Beiliegend ist alles da. Die Erwiderung war klar. Die Bezugnahme war gut. Der Beschwerdebrief war lang. Überdies ist alles klar. Mithin ist alles gut. Indes ist alles klar. Wonach ist alles klar. Wodurch ist alles gut."
+      }
+    },
+    {
+      "id": "lt-c1-014",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Wenngleich das Bildungssystem oft kritisiert wird, so ist es auch ein Bereich, der Hoffnung macht. Mag der Leistungsdruck auch hoch sein, bleibt die Motivation vieler Schüler erstaunlich. Wiewohl die Lehrerausbildung anspruchsvoll ist, so ist sie auch ein Weg zur persönlichen Entwicklung. Man sollte nicht vergessen, dass Bildung Hand in Hand mit gesellschaftlichem Wohl geht. Es ist nicht von der Hand zu weisen, dass ein gutes System die Zukunft sichert. Wir müssen auf Augenhöhe kommunizieren, um Lösungen zu finden. Dabei gilt es, die Interessen aller einzubeziehen. So können wir ein Zeichen setzen für eine bessere Zukunft."
+      }
+    },
+    {
+      "id": "lt-c1-015",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9370860927152318,
+        "unknown": [
+          "Inszenierung",
+          "Präzision",
+          "elektrisierend",
+          "Regie",
+          "klatschen",
+          "unvergesslich",
+          "Ästhetik",
+          "interpretieren",
+          "Juwel",
+          "Magnet",
+          "Einheimischer",
+          "Staunen",
+          "Herzschlag",
+          "Atemzug",
+          "Funke",
+          "Inspiration",
+          "Dunkelheit",
+          "Wegweiser",
+          "Anker",
+          "Verbundenheit",
+          "Strahl",
+          "Tropfen",
+          "Gebet",
+          "Augenzwinkern",
+          "nicken",
+          "Händedruck",
+          "Umarmung",
+          "Kuss"
+        ],
+        "text": "Die neue Oper in der Landeshauptstadt ist ein herausragendes Kunstwerk. Die Architektur ist vielseitig und beeindruckt jeden Besucher. Man spürt die Dynamik der Stadt. Die Inszenierung des Dramas war genial. Das Orchester spielte mit großer Präzision. Die Stimmung im Saal war elektrisierend. Viele Menschen kamen, um die Aufführung zu sehen. Die Kritik war überwiegend positiv. Einige fanden die Musik zu laut, andere zu leise. Die Regie war taktisch klug. Die Schauspieler zeigten viel Leidenschaft. Die Bühne war mit modernen Lichteffekten beleuchtet. Die Zuschauer klatschten begeistert. Es war ein unvergesslicher Abend. Die Kultur in dieser Stadt lebt. Man merkt, dass hier viel Wert auf Ästhetik gelegt wird. Die Oper zieht Menschen aus dem ganzen Land an. Sie ist ein Symbol für kulturelle Vielfalt. Die Stadtwerke unterstützen das Projekt finanziell. Die Zusammenarbeit mit lokalen Künstlern ist wichtig. So bleibt die Kunst lebendig und relevant. Die Zukunft der Oper sieht vielversprechend aus. Neue Stücke werden entwickelt. Alte Klassiker werden neu interpretiert. Die Mischung aus Alt und Neu funktioniert gut. Die Oper ist ein Ort der Begegnung. Hier treffen sich Menschen mit unterschiedlichen Hintergründen. Sie teilen ihre Leidenschaft für die Künste. Die Oper fördert den Dialog. Sie bringt Menschen zusammen. Sie schafft Gemeinschaft. Die Kultur ist ein wichtiger Teil des Stadtlebens. Sie gibt der Stadt ihr Gesicht. Die Oper ist ein Juwel. Sie strahlt über die Stadtgrenzen hinaus. Sie ist ein Magnet für Touristen. Sie ist ein Stolz für die Einheimischen. Die Oper ist mehr als nur ein Gebäude. Sie ist ein Erlebnis. Sie ist eine Erfahrung. Sie ist ein Moment der Stille und des Staunens. Sie ist ein Ort, an dem die Seele ruht. Die Oper ist ein Geschenk an die Stadt. Sie ist ein Versprechen für die Zukunft. Sie ist ein Zeichen der Hoffnung. Sie ist ein Beweis dafür, dass Kultur lebt. Sie ist ein Herzschlag der Stadt. Sie ist ein Atemzug der Kultur. Sie ist ein Funke der Inspiration. Sie ist ein Licht in der Dunkelheit. Sie ist ein Wegweiser in die Zukunft. Sie ist ein Anker in der Zeit. Sie ist ein Spiegel der Seele. Sie ist ein Fenster zur Welt. Sie ist ein Tor zur Freiheit. Sie ist ein Schlüssel zum Verständnis. Sie ist ein Brücke zwischen den Menschen. Sie ist ein Band der Verbundenheit. Sie ist ein Faden der Erinnerung. Sie ist ein Strahl der Hoffnung. Sie ist ein Funke der Kreativität. Sie ist ein Tropfen der Inspiration. Sie ist ein Atemzug der Freiheit. Sie ist ein Herzschlag der Kultur. Sie ist ein Licht der Hoffnung. Sie ist ein Weg in die Zukunft. Sie ist ein Schritt in die Freiheit. Sie ist ein Sprung in die Zukunft. Sie ist ein Flug in die Freiheit. Sie ist ein Tanz in der Freiheit. Sie ist ein Lied in der Freiheit. Sie ist ein Gedicht in der Freiheit. Sie ist ein Traum in der Freiheit. Sie ist ein Wunsch in der Freiheit. Sie ist ein Gebet in der Freiheit. Sie ist ein Dank in der Freiheit. Sie ist ein Gruß in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Augenzwinkern in der Freiheit. Sie ist ein Nicken in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Augenzwinkern in der Freiheit. Sie ist ein Nicken in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit."
+      },
+      "retry": {
+        "share": 0.9746543778801844,
+        "unknown": [
+          "Sorgfalt",
+          "Regie",
+          "besondere",
+          "Schatz",
+          "Anziehungspunkt",
+          "Puls",
+          "Atem",
+          "Funke",
+          "Händedruck",
+          "Umarmung",
+          "Kuss"
+        ],
+        "text": "Die neue Oper in der Landeshauptstadt ist ein herausragendes Kunstwerk. Die Architektur ist vielseitig und beeindruckt jeden Besucher. Man spürt die Dynamik der Stadt. Die Aufführung des Dramas war genial. Das Orchester spielte mit großer Sorgfalt. Die Stimmung im Saal war intensiv. Viele Menschen kamen, um die Aufführung zu sehen. Die Kritik war überwiegend positiv. Einige fanden die Musik zu laut, andere zu leise. Die Regie war taktisch klug. Die Schauspieler zeigten viel Leidenschaft. Die Bühne war mit modernen Lichteffekten beleuchtet. Die Zuschauer zeigten ihren Beifall. Es war ein besonderer Abend. Die Kultur in dieser Stadt lebt. Man merkt, dass hier viel Wert auf Schönheit gelegt wird. Die Oper zieht Menschen aus dem ganzen Land an. Sie ist ein Symbol für kulturelle Vielfalt. Die Stadtwerke unterstützen das Projekt finanziell. Die Zusammenarbeit mit lokalen Künstlern ist wichtig. So bleibt die Kunst lebendig und relevant. Die Zukunft der Oper sieht vielversprechend aus. Neue Stücke werden entwickelt. Alte Klassiker werden neu gestaltet. Die Mischung aus Alt und Neu funktioniert gut. Die Oper ist ein Ort der Begegnung. Hier treffen sich Menschen mit unterschiedlichen Hintergründen. Sie teilen ihre Leidenschaft für die Künste. Die Oper fördert den Dialog. Sie bringt Menschen zusammen. Sie schafft Gemeinschaft. Die Kultur ist ein wichtiger Teil des Stadtlebens. Sie gibt der Stadt ihr Gesicht. Die Oper ist ein Schatz. Sie strahlt über die Stadtgrenzen hinaus. Sie ist ein Anziehungspunkt für Touristen. Sie ist ein Stolz für die Bewohner. Die Oper ist mehr als nur ein Gebäude. Sie ist ein Erlebnis. Sie ist eine Erfahrung. Sie ist ein Moment der Stille und des Erstaunens. Sie ist ein Ort, an dem die Seele ruht. Die Oper ist ein Geschenk an die Stadt. Sie ist ein Versprechen für die Zukunft. Sie ist ein Zeichen der Hoffnung. Sie ist ein Beweis dafür, dass Kultur lebt. Sie ist ein Puls der Stadt. Sie ist ein Atem der Kultur. Sie ist ein Funken der Kreativität. Sie ist ein Licht in der Nacht. Sie ist ein Weg in die Zukunft. Sie ist ein Schritt in die Freiheit. Sie ist ein Sprung in die Zukunft. Sie ist ein Flug in die Freiheit. Sie ist ein Tanz in der Freiheit. Sie ist ein Lied in der Freiheit. Sie ist ein Gedicht in der Freiheit. Sie ist ein Traum in der Freiheit. Sie ist ein Wunsch in der Freiheit. Sie ist ein Dank in der Freiheit. Sie ist ein Gruß in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit."
+      }
+    },
+    {
+      "id": "lt-c1-016",
+      "sublevel": "C1.1",
+      "first": {
+        "share": 0.9666666666666667,
+        "unknown": [
+          "Studienorganisation",
+          "Verwirrung",
+          "Erhalt"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen diesbezüglich bezüglich meiner aktuellen Studienorganisation. Die aktuelle Situation ist für mich problematisch, da die Fristen sehr eng gesetzt sind. Ich bitte Sie höflich, die Abgabetermine für die Masterarbeit zu überprüfen. Es ist mir wichtig, dass die Vorgaben transparent und nachvollziehbar bleiben. Die bisherige Kommunikation war leider nicht ausreichend, was zu Verwirrung geführt hat. Ich erwarte eine klare Rückmeldung, um meine Planung anzupassen. Bitte bestätigen Sie den Erhalt dieses Schreibens. Ich danke Ihnen für Ihre Bemühungen und Ihre Zeit. Mit freundlichen Grüßen, Anna Müller"
+      }
+    },
+    {
+      "id": "lt-c1-017",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9619047619047619,
+        "unknown": [
+          "B",
+          "Komfort",
+          "Abwechslung",
+          "Reiseziel",
+          "weiser",
+          "Horizont",
+          "kostbar",
+          "wärmen"
+        ],
+        "text": "Reisen ist mehr als nur ein Transport von A nach B. Es ist eine Reise in die eigene Seele. Viele Menschen glauben, dass Komfort das Wichtigste ist. Doch ich denke, dass die Abwechslung entscheidend ist. Ein gutes Reiseziel muss nicht teuer sein. Oft genügt ein einfacher Spaziergang durch die Stadt. Man sollte die Kultur vor Ort erleben. Das bedeutet, die Sprache zu lernen und die Menschen zu treffen. Es ist wichtig, offen zu sein. So kann man neue Freunde finden. Die Erfahrung bleibt ein Leben lang. Man lernt, anders zu denken. Das ist der wahre Mehrwert. Reisen macht uns klüger und weiser. Es erweitert den Horizont. Man sieht die Welt mit neuen Augen. Das ist ein Geschenk. Es lohnt sich, die Mühe auf sich zu nehmen. Die Erinnerung ist kostbar. Sie wärmt das Herz. Also, packt die Koffer und geht los. Die Welt wartet auf euch. Es ist eine Einladung. Nutzt sie. Das Leben ist kurz. Genießt jeden Moment. Das ist meine Meinung. Ich stehe dazu. Reisen ist eine Bereicherung. Es gibt uns Kraft. Es gibt uns Hoffnung. Es gibt uns Freude. Das ist alles, was zählt. Also, reist viel. Reist oft. Reist frei. Das ist mein Rat. Hört mir zu. Es ist wichtig. Es ist richtig. Es ist gut. Reist."
+      }
+    },
+    {
+      "id": "lt-c1-018",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 1,
+        "unknown": [],
+        "text": "Es war ein gewöhnlicher Dienstag. Der Himmel war sonnig, die Luft warm. Ich ging spazieren. Alles schien in Ordnung. Plötzlich sah ich eine Schlange vor dem Bäcker. Die Leute standen still. Niemand sprach. Es war peinlich. Ich dachte, es sei ein Witz. Doch die Gesichter waren ernst. Ein Mann weinte leise. Eine Frau schrie nicht, sie schwieg. Das war seltsam. Ich blieb stehen. Die Stimmung war ungewiss. Vielleicht war etwas Schlimmes passiert. Oder nur ein Missverständnis. Ich atmete tief. Die Zeit stand still. Dann lachte jemand. Es war ein kurzes, trockenes Lachen. Die Spannung brach. Die Schlange löste sich auf. Alle gingen weiter. Ich blieb noch eine Sekunde. Es war ein seltsamer Moment. Aber das Leben ging weiter. So ist es oft. Man liest zwischen den Zeilen. Und man bleibt gefasst."
+      }
+    },
+    {
+      "id": "lt-c1-019",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9194630872483222,
+        "unknown": [
+          "Berichterstattung",
+          "zutiefst",
+          "unprofessionell",
+          "manipulativ",
+          "Sorgfalt",
+          "walten",
+          "Interpretation",
+          "akzeptabel",
+          "redaktionell",
+          "solcher",
+          "Glaubwürdigkeit",
+          "festigen"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil die aktuelle Berichterstattung in Ihrem Haus mich zutiefst enttäuscht hat. Die Art, wie Sie die letzten Ereignisse dargestellt haben, wirkt auf mich nicht nur unprofessionell, sondern auch leicht manipulativ. Es wäre doch wünschenswert, wenn Sie hier etwas mehr Sorgfalt walten ließen, oder? Die Faktenlage ist klar, doch Ihre Interpretation scheint sie zu verfälschen. Man könnte fast meinen, Sie wollten die Wahrheit unter den Teppich kehren, um ein bestimmtes Image zu wahren. Das ist jedoch keinesfalls akzeptabel. Ich würde mir wünschen, dass Sie Ihre redaktionellen Standards überprüfen, um der Öffentlichkeit gegenüber transparenter zu agieren. Eine solche Vorgehensweise würde das Vertrauen der Leser stärken und Ihre Glaubwürdigkeit festigen. Bitte bedenken Sie, dass Medien eine wichtige Rolle in der Gesellschaft spielen und dass Ihre Worte Gewicht haben. Ich erwarte eine klare Stellungnahme zu diesem Vorfall und hoffe auf eine konstruktive Lösung. Mit freundlichen Grüßen, Max Mustermann"
+      },
+      "retry": {
+        "share": 0.9791666666666666,
+        "unknown": [
+          "aufwenden",
+          "solcher",
+          "festigen"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil die aktuelle Darstellung in Ihrem Haus mich sehr enttäuscht hat. Die Art, wie Sie die letzten Ereignisse gezeigt haben, wirkt auf mich nicht nur dumm, sondern auch leicht falsch. Es wäre doch wünschenswert, wenn Sie hier etwas mehr Mühe aufwenden würden, oder? Die Faktenlage ist klar, doch Ihre Sicht scheint sie zu verfälschen. Man könnte fast meinen, Sie wollten die Wahrheit verbergen, um ein bestimmtes Image zu wahren. Das ist jedoch keinesfalls angebracht. Ich würde mir wünschen, dass Sie Ihre Standards überprüfen, um der Öffentlichkeit gegenüber transparenter zu agieren. Eine solche Vorgehensweise würde das Vertrauen der Leser stärken und Ihre Seriosität festigen. Bitte bedenken Sie, dass Medien eine wichtige Rolle in der Gesellschaft spielen und dass Ihre Worte Gewicht haben. Ich erwarte eine klare Stellungnahme zu diesem Vorfall und hoffe auf eine konstruktive Lösung. Mit freundlichen Grüßen, Max Mustermann"
+      }
+    },
+    {
+      "id": "lt-c1-020",
+      "sublevel": "C1.2",
+      "first": {
+        "share": 0.9774436090225563,
+        "unknown": [
+          "statisch",
+          "ungebrochen",
+          "Lebensqualität"
+        ],
+        "text": "Wissenschaft ist kein statischer Zustand, sondern ein dynamischer Prozess. Wenngleich die Ergebnisse oft komplex erscheinen, so ist die Methode doch logisch und systematisch. Man muss die Daten genau analysieren, um Kausalität zu verstehen. Wiewohl die Finanzierung knapp ist, bleibt der Optimismus der Forscher ungebrochen. Mag die Forschung auch teuer sein, so ist der Mehrwert für die Gesellschaft immens. Die Zusammenarbeit zwischen Ingenieur und Mediziner ist zwingend, um neue Lösungen zu finden. Abgesehen von der Theorie, muss die Praxis die Hypothesen untermauern. Es ist nicht von der Hand zu weisen, dass die Technologie unser Leben verändert. Wir müssen auf Augenhöhe kommunizieren, um Missverständnisse zu vermeiden. Die Ergebnisse sind zwar teilweise fragwürdig, aber insgesamt vielversprechend. So auch die Kritik, die konstruktiv sein sollte. Letztendlich geht es um das Wohl der Menschheit und die Verbesserung der Lebensqualität."
+      }
+    }
+  ]
+}

@@ -1,0 +1,3364 @@
+{
+  "role": "coach",
+  "model": "qwen/qwen3.8-27b",
+  "promptVersion": "1.1.0",
+  "date": "2026-12-05",
+  "sample": null,
+  "metric": "precision",
+  "score": 0.7526881720430108,
+  "bar": 0.75,
+  "pass": true,
+  "limits": [],
+  "items": 300,
+  "invalid": 0,
+  "extra": {
+    "recall": "63.6%",
+    "flags": "186",
+    "false flags": "46",
+    "mustNotFlag hit": "6",
+    "correct sentences flagged": "6/88"
+  },
+  "failures": [
+    "gc-0001 missed: \"habe\"→\"bin\", \"\"→\"alt\" in \"Ich habe 24 Jahre.\"",
+    "gc-0003 missed: \"Bin\"→\"Ich bin\" in \"Bin aus Mexiko und wohne in Leipzig.\"",
+    "gc-0004 missed: \"ein\"→\"\" in \"Ich bin ein Student.\"",
+    "gc-0005 false flag: \"nicht verstehe\"→\"verstehe nicht\" in \"Ich nicht verstehe das Wort.\"",
+    "gc-0011 missed: \"von\"→\"aus\" in \"Ich komme von Kolumbien.\"",
+    "gc-0017 false flag: \"ein Wasser\"→\"Wasser\" in \"Ich mochte ein Wasser, bitte.\"",
+    "gc-0020 false flag: \"bin gehen\"→\"bin gegangen\" in \"Ich bin gehen nach Hause.\"",
+    "gc-0024 missed: \"esst\"→\"isst\" in \"Er esst kein Fleisch.\"",
+    "gc-0026 false flag: \"sprechen ein\"→\"ein bisschen\" in \"Ich kann sprechen ein bisschen Deutsch.\"",
+    "gc-0027 false flag: \"Ich aufstehe\"→\"Ich stehe auf\" in \"Ich aufstehe um sieben Uhr.\""
+  ],
+  "records": [
+    {
+      "id": "gc-0001",
+      "flags": [
+        {
+          "wrong": "habe",
+          "right": "bin"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 2
+    },
+    {
+      "id": "gc-0002",
+      "flags": [
+        {
+          "wrong": "Heute ich",
+          "right": "Heute gehe ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0003",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0004",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0005",
+      "flags": [
+        {
+          "wrong": "nicht verstehe",
+          "right": "verstehe nicht"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0006",
+      "flags": [
+        {
+          "wrong": "arbeite",
+          "right": "arbeitet"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0007",
+      "flags": [
+        {
+          "wrong": "ist",
+          "right": "sind"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0008",
+      "flags": [
+        {
+          "wrong": "ein Bruder",
+          "right": "einen Bruder"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0009",
+      "flags": [
+        {
+          "wrong": "Der Auto",
+          "right": "Das Auto"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0010",
+      "flags": [
+        {
+          "wrong": "nicht ein",
+          "right": "kein"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0011",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0012",
+      "flags": [
+        {
+          "wrong": "Wo du wohnst?",
+          "right": "Wo wohnst du?"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0013",
+      "flags": [
+        {
+          "wrong": "eine Problem",
+          "right": "ein Problem"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0014",
+      "flags": [
+        {
+          "wrong": "ein Kaffee",
+          "right": "einen Kaffee"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0015",
+      "flags": [
+        {
+          "wrong": "Mein Schwester",
+          "right": "Meine Schwester"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0016",
+      "flags": [
+        {
+          "wrong": "deutsch",
+          "right": "Deutsch"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0017",
+      "flags": [
+        {
+          "wrong": "ein Wasser",
+          "right": "Wasser"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0018",
+      "flags": [
+        {
+          "wrong": "und Ich",
+          "right": "und ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0019",
+      "flags": [
+        {
+          "wrong": "katze",
+          "right": "Katze"
+        },
+        {
+          "wrong": "hund",
+          "right": "Hund"
+        }
+      ],
+      "trueFlags": 2,
+      "falseFlags": 0,
+      "found": 2,
+      "expected": 2
+    },
+    {
+      "id": "gc-0020",
+      "flags": [
+        {
+          "wrong": "bin gehen",
+          "right": "bin gegangen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0021",
+      "flags": [
+        {
+          "wrong": "kostet",
+          "right": "kostet das"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0022",
+      "flags": [
+        {
+          "wrong": "weiß Berlin",
+          "right": "kenne Berlin"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0023",
+      "flags": [
+        {
+          "wrong": "sprecht",
+          "right": "sprichst"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0024",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0025",
+      "flags": [
+        {
+          "wrong": "nicht Zeit heute",
+          "right": "heute keine Zeit"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0026",
+      "flags": [
+        {
+          "wrong": "sprechen ein",
+          "right": "ein bisschen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0027",
+      "flags": [
+        {
+          "wrong": "Ich aufstehe",
+          "right": "Ich stehe auf"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0028",
+      "flags": [
+        {
+          "wrong": "an dich",
+          "right": "dich an"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0029",
+      "flags": [
+        {
+          "wrong": "mein",
+          "right": "meinem"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0030",
+      "flags": [
+        {
+          "wrong": "in die Bibliothek",
+          "right": "in der Bibliothek"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0031",
+      "flags": [
+        {
+          "wrong": "spielen",
+          "right": "gespielt"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0032",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0033",
+      "flags": [
+        {
+          "wrong": "In dem Morgen",
+          "right": "Am Morgen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0034",
+      "flags": [
+        {
+          "wrong": "sehe er",
+          "right": "sehe ich"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0035",
+      "flags": [
+        {
+          "wrong": "zu Hause",
+          "right": "nach Hause"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0036",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0037",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0038",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0039",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0040",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0041",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0042",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0043",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0044",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0045",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0046",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0047",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0048",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0049",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0050",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0051",
+      "flags": [
+        {
+          "wrong": "mag sehr die",
+          "right": "mag die Stadt sehr"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0052",
+      "flags": [
+        {
+          "wrong": "in die",
+          "right": "an der"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0053",
+      "flags": [
+        {
+          "wrong": "estudiere",
+          "right": "studiere"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0054",
+      "flags": [
+        {
+          "wrong": "ein Supermarkt",
+          "right": "einen Supermarkt"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0055",
+      "flags": [
+        {
+          "wrong": "nicht Fisch",
+          "right": "Fisch nicht"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0056",
+      "flags": [
+        {
+          "wrong": "sind",
+          "right": "ist"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0057",
+      "flags": [
+        {
+          "wrong": "an 9 Uhr",
+          "right": "um 9 Uhr"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0058",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0059",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0060",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0061",
+      "flags": [
+        {
+          "wrong": "für",
+          "right": "seit"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 2
+    },
+    {
+      "id": "gc-0062",
+      "flags": [
+        {
+          "wrong": "vergesst",
+          "right": "vergessen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0063",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0064",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0065",
+      "flags": [
+        {
+          "wrong": "beim Umzug geholfen",
+          "right": "beim Umzug zu helfen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0066",
+      "flags": [
+        {
+          "wrong": "sie",
+          "right": "ihm"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0067",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0068",
+      "flags": [
+        {
+          "wrong": "auf dem",
+          "right": "auf den"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0069",
+      "flags": [
+        {
+          "wrong": "an die Wand",
+          "right": "an der Wand"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0070",
+      "flags": [
+        {
+          "wrong": "lege",
+          "right": "liege"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0071",
+      "flags": [
+        {
+          "wrong": "einen neuer",
+          "right": "einen neuen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0072",
+      "flags": [
+        {
+          "wrong": "ein gut",
+          "right": "ein gutes"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0073",
+      "flags": [
+        {
+          "wrong": "könnte",
+          "right": "konnte"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0074",
+      "flags": [
+        {
+          "wrong": "deshalb ich bin",
+          "right": "deshalb bin ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0075",
+      "flags": [
+        {
+          "wrong": "auf den",
+          "right": "am"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0076",
+      "flags": [
+        {
+          "wrong": "weil ich bin",
+          "right": "weil ich"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0077",
+      "flags": [
+        {
+          "wrong": "dass Deutsch ist schwer",
+          "right": "dass Deutsch schwer ist"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0078",
+      "flags": [
+        {
+          "wrong": "ich habe Zeit",
+          "right": "ich Zeit habe"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0079",
+      "flags": [
+        {
+          "wrong": "habe, ich",
+          "right": "habe, koche"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0080",
+      "flags": [
+        {
+          "wrong": "wo ist",
+          "right": "wo die"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0081",
+      "flags": [
+        {
+          "wrong": "freue auf",
+          "right": "freue mich auf"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0082",
+      "flags": [
+        {
+          "wrong": "mich die",
+          "right": "mir die"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0083",
+      "flags": [
+        {
+          "wrong": "für",
+          "right": "auf"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0084",
+      "flags": [
+        {
+          "wrong": "in",
+          "right": "an"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0085",
+      "flags": [
+        {
+          "wrong": "mehr groß",
+          "right": "größer"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0086",
+      "flags": [
+        {
+          "wrong": "dem neue",
+          "right": "dem neuen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0087",
+      "flags": [
+        {
+          "wrong": "viele Freunden",
+          "right": "viele Freunde"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0088",
+      "flags": [
+        {
+          "wrong": "zu",
+          "right": "an"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0089",
+      "flags": [
+        {
+          "wrong": "glaube dass",
+          "right": "glaube, dass"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0090",
+      "flags": [
+        {
+          "wrong": "Arzt bekommen",
+          "right": "zum Arzt gehen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0091",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0092",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0093",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0094",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0095",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0096",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0097",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0098",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0099",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0100",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0101",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0102",
+      "flags": [
+        {
+          "wrong": "Die Problem",
+          "right": "Das Problem"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0103",
+      "flags": [
+        {
+          "wrong": "Der Sonne",
+          "right": "Die Sonne"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0104",
+      "flags": [
+        {
+          "wrong": "eine neue Handy",
+          "right": "ein neues Handy"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0105",
+      "flags": [
+        {
+          "wrong": "einem kleinen Wohnung",
+          "right": "einer kleinen Wohnung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0106",
+      "flags": [
+        {
+          "wrong": "Der Wetter",
+          "right": "Das Wetter"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0107",
+      "flags": [
+        {
+          "wrong": "sie",
+          "right": "es"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0108",
+      "flags": [
+        {
+          "wrong": "den Tür",
+          "right": "die Tür"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0109",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0110",
+      "flags": [
+        {
+          "wrong": "geesst",
+          "right": "gegessen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0111",
+      "flags": [
+        {
+          "wrong": "verliert",
+          "right": "verloren"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0112",
+      "flags": [
+        {
+          "wrong": "aufräumt",
+          "right": "aufgeräumt"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0113",
+      "flags": [
+        {
+          "wrong": "vergesen",
+          "right": "vergessen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0114",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0115",
+      "flags": [
+        {
+          "wrong": "arbeitet",
+          "right": "arbeiten"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0116",
+      "flags": [
+        {
+          "wrong": "den Deutschkurs",
+          "right": "dem Deutschkurs"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0117",
+      "flags": [
+        {
+          "wrong": "Zeit in",
+          "right": "Zeit für"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0118",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0119",
+      "flags": [
+        {
+          "wrong": "kenne, dass",
+          "right": "kenne, dass"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0120",
+      "flags": [
+        {
+          "wrong": "Angst von",
+          "right": "Angst vor"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0121",
+      "flags": [
+        {
+          "wrong": "in",
+          "right": "für"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0122",
+      "flags": [
+        {
+          "wrong": "träume mit",
+          "right": "träume von"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0123",
+      "flags": [
+        {
+          "wrong": "mit du",
+          "right": "mit dir"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0124",
+      "flags": [
+        {
+          "wrong": "weil mir tut der Kopf weh",
+          "right": "weil mir der Kopf weh tut"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0125",
+      "flags": [
+        {
+          "wrong": "ob kommt er",
+          "right": "ob er kommt"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0126",
+      "flags": [
+        {
+          "wrong": "fühle",
+          "right": "fühle mich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0127",
+      "flags": [
+        {
+          "wrong": "als",
+          "right": "wie"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0128",
+      "flags": [
+        {
+          "wrong": "am gut",
+          "right": "am besten"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0129",
+      "flags": [
+        {
+          "wrong": "schon nicht",
+          "right": "nicht mehr"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0130",
+      "flags": [
+        {
+          "wrong": "haben die",
+          "right": "die ... haben"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0131",
+      "flags": [
+        {
+          "wrong": "nicht weil",
+          "right": "nicht, weil"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0132",
+      "flags": [
+        {
+          "wrong": "wochenende",
+          "right": "Wochenende"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0133",
+      "flags": [
+        {
+          "wrong": "erofnen",
+          "right": "eröffnen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0134",
+      "flags": [
+        {
+          "wrong": "Vieleicht",
+          "right": "Vielleicht"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0135",
+      "flags": [
+        {
+          "wrong": "gegangen",
+          "right": "gewesen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0136",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0137",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0138",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0139",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0140",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0141",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0142",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0143",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0144",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0145",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0146",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0147",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0148",
+      "flags": [
+        {
+          "wrong": "Wegen dem",
+          "right": "Wegen des"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0149",
+      "flags": [
+        {
+          "wrong": "Brot kaufen",
+          "right": "Brot zu kaufen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0150",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0151",
+      "flags": [
+        {
+          "wrong": "ich war ein Kind",
+          "right": "ich ein Kind war"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0152",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0153",
+      "flags": [
+        {
+          "wrong": "gingte",
+          "right": "ging"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0154",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0155",
+      "flags": [
+        {
+          "wrong": "das mir",
+          "right": "der mir"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0156",
+      "flags": [
+        {
+          "wrong": "der ich",
+          "right": "den ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0157",
+      "flags": [
+        {
+          "wrong": "mit die",
+          "right": "mit der"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0158",
+      "flags": [
+        {
+          "wrong": "meines Vater",
+          "right": "meines Vaters"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0159",
+      "flags": [
+        {
+          "wrong": "Während die Ferien",
+          "right": "Während der Ferien"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0160",
+      "flags": [
+        {
+          "wrong": "großer Balkon",
+          "right": "großem Balkon"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0161",
+      "flags": [
+        {
+          "wrong": "Guten Kaffee",
+          "right": "Guter Kaffee"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0162",
+      "flags": [
+        {
+          "wrong": "ich werde",
+          "right": "werde ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0163",
+      "flags": [
+        {
+          "wrong": "morgen dich",
+          "right": "dich morgen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0164",
+      "flags": [
+        {
+          "wrong": "dem Student",
+          "right": "dem Studenten"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0165",
+      "flags": [
+        {
+          "wrong": "du Herr",
+          "right": "du den Herrn"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0166",
+      "flags": [
+        {
+          "wrong": "aber",
+          "right": "sondern"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0167",
+      "flags": [
+        {
+          "wrong": "oder",
+          "right": "noch"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0168",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0169",
+      "flags": [
+        {
+          "wrong": "Ein Bekannte",
+          "right": "Eine Bekannte"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0170",
+      "flags": [
+        {
+          "wrong": "ist 1990 gebaut",
+          "right": "wurde 1990 gebaut"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0171",
+      "flags": [
+        {
+          "wrong": "ausfüllen",
+          "right": "ausgefüllt"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0172",
+      "flags": [
+        {
+          "wrong": "werde",
+          "right": "würde"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0173",
+      "flags": [
+        {
+          "wrong": "würde mehr",
+          "right": "mehr"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0174",
+      "flags": [
+        {
+          "wrong": "ins Kino gehen",
+          "right": "ins Kino zu gehen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0175",
+      "flags": [
+        {
+          "wrong": "für in Deutschland arbeiten",
+          "right": "in Deutschland zu arbeiten"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 2
+    },
+    {
+      "id": "gc-0176",
+      "flags": [
+        {
+          "wrong": "besuchen können",
+          "right": "besuchen zu können"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0177",
+      "flags": [
+        {
+          "wrong": "desto ich verstehe",
+          "right": "desto mehr verstehe ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0178",
+      "flags": [
+        {
+          "wrong": "langweilig",
+          "right": "langweilt"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0179",
+      "flags": [
+        {
+          "wrong": "Kurs den",
+          "right": "Kurs, den"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 2
+    },
+    {
+      "id": "gc-0180",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 2
+    },
+    {
+      "id": "gc-0181",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 2
+    },
+    {
+      "id": "gc-0182",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0183",
+      "flags": [
+        {
+          "wrong": "angewendet",
+          "right": "beworben"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0184",
+      "flags": [
+        {
+          "wrong": "Erfarung",
+          "right": "Erfahrung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0185",
+      "flags": [
+        {
+          "wrong": "kommen morgen",
+          "right": "morgen kommen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0186",
+      "flags": [
+        {
+          "wrong": "morgen",
+          "right": "morgen"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0187",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0188",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0189",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0190",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0191",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0192",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0193",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0194",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0195",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0196",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0197",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0198",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0199",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0200",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0201",
+      "flags": [
+        {
+          "wrong": "kommst pünktlich",
+          "right": "pünktlich kommst"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0202",
+      "flags": [
+        {
+          "wrong": "kommte",
+          "right": "kam"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0203",
+      "flags": [
+        {
+          "wrong": "geöffnen",
+          "right": "geöffnet"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0204",
+      "flags": [
+        {
+          "wrong": "bestehen",
+          "right": "bestehen werde"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0205",
+      "flags": [
+        {
+          "wrong": "zu abschließen",
+          "right": "abzuschließen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0206",
+      "flags": [
+        {
+          "wrong": "gewesen",
+          "right": ""
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0207",
+      "flags": [
+        {
+          "wrong": "Entscheidung genommen",
+          "right": "Entscheidung getroffen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0208",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0209",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0210",
+      "flags": [
+        {
+          "wrong": "verpasse",
+          "right": "vermisse"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0211",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0212",
+      "flags": [
+        {
+          "wrong": "Der Reise",
+          "right": "Die Reise"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0213",
+      "flags": [
+        {
+          "wrong": "das Entscheidung",
+          "right": "die Entscheidung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0214",
+      "flags": [
+        {
+          "wrong": "ein gute",
+          "right": "eine gute"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0215",
+      "flags": [
+        {
+          "wrong": "willst können",
+          "right": "willst, können"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0216",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0217",
+      "flags": [
+        {
+          "wrong": "zu lernen jeden Tag",
+          "right": "jeden Tag zu lernen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0218",
+      "flags": [
+        {
+          "wrong": "wie viel kostet",
+          "right": "wie viel das Ticket kostet"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0219",
+      "flags": [
+        {
+          "wrong": "wohne, ich habe",
+          "right": "wohne, habe ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0220",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0221",
+      "flags": [
+        {
+          "wrong": "auf das",
+          "right": "vom"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0222",
+      "flags": [
+        {
+          "wrong": "an dem",
+          "right": "an"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0223",
+      "flags": [
+        {
+          "wrong": "von",
+          "right": "auf"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0224",
+      "flags": [
+        {
+          "wrong": "zu",
+          "right": "mit"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0225",
+      "flags": [
+        {
+          "wrong": "Unterstüzung",
+          "right": "Unterstützung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0226",
+      "flags": [
+        {
+          "wrong": "Universitet",
+          "right": "Universität"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0227",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0228",
+      "flags": [
+        {
+          "wrong": "sind",
+          "right": "ist"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0229",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0230",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0231",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0232",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0233",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0234",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0235",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0236",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0237",
+      "flags": [
+        {
+          "wrong": "Sinn macht",
+          "right": "Sinn ergibt"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0238",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0239",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0240",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0241",
+      "flags": [
+        {
+          "wrong": "sollen",
+          "right": "sollte"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0242",
+      "flags": [
+        {
+          "wrong": "Maßnahmen nimmt",
+          "right": "Maßnahmen ergreift"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0243",
+      "flags": [
+        {
+          "wrong": "Anzahl der Studierenden haben",
+          "right": "Anzahl der Studierenden hat"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0244",
+      "flags": [
+        {
+          "wrong": "Trotz er",
+          "right": "Obwohl er"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0245",
+      "flags": [
+        {
+          "wrong": "wegen ich",
+          "right": "weil ich"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0246",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0247",
+      "flags": [
+        {
+          "wrong": "bestanden haben",
+          "right": "bestanden zu haben"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0248",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0249",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0250",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0251",
+      "flags": [
+        {
+          "wrong": "hat",
+          "right": "haben"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0252",
+      "flags": [
+        {
+          "wrong": "soll",
+          "right": "sollte"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0253",
+      "flags": [
+        {
+          "wrong": "nicht gekommen",
+          "right": "nicht gekommen sein"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0254",
+      "flags": [
+        {
+          "wrong": "hätte können",
+          "right": "hätte ... können"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0255",
+      "flags": [
+        {
+          "wrong": "kommen gekonnt",
+          "right": "kommen können"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0256",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0257",
+      "flags": [
+        {
+          "wrong": "dessen",
+          "right": "deren"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0258",
+      "flags": [
+        {
+          "wrong": "der hohe",
+          "right": "der hohen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0259",
+      "flags": [
+        {
+          "wrong": "des Streik",
+          "right": "des Streiks"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0260",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0261",
+      "flags": [
+        {
+          "wrong": "wachsend",
+          "right": "wachsendes"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0262",
+      "flags": [
+        {
+          "wrong": "erfahren",
+          "right": "zu erfahren"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0263",
+      "flags": [
+        {
+          "wrong": "Anstatt zu lernen, er hat",
+          "right": "Anstatt zu lernen, hat er"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0264",
+      "flags": [
+        {
+          "wrong": "verabschieden",
+          "right": "zu verabschieden"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0265",
+      "flags": [
+        {
+          "wrong": "ob sollten",
+          "right": "ob"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0266",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0267",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0268",
+      "flags": [
+        {
+          "wrong": "von die",
+          "right": "von den"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0269",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0270",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0271",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0272",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0273",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0274",
+      "flags": [
+        {
+          "wrong": "ist gesichert",
+          "right": "gesichert ist"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0275",
+      "flags": [
+        {
+          "wrong": "leiden von",
+          "right": "leiden unter"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0276",
+      "flags": [
+        {
+          "wrong": "sich zu",
+          "right": "sich auf"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0277",
+      "flags": [
+        {
+          "wrong": "Studie die",
+          "right": "Studie, die"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 2
+    },
+    {
+      "id": "gc-0278",
+      "flags": [
+        {
+          "wrong": "gestiegen sind kaufen",
+          "right": "gestiegen sind, kaufen"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0279",
+      "flags": [
+        {
+          "wrong": "Diskusion",
+          "right": "Diskussion"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0280",
+      "flags": [
+        {
+          "wrong": "Entwiklung",
+          "right": "Entwicklung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0281",
+      "flags": [
+        {
+          "wrong": "Verspetung",
+          "right": "Verspätung"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0282",
+      "flags": [
+        {
+          "wrong": "eine große",
+          "right": "ein großer"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0283",
+      "flags": [
+        {
+          "wrong": "Der Ergebnis",
+          "right": "Das Ergebnis"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0284",
+      "flags": [
+        {
+          "wrong": "Der Thema",
+          "right": "Das Thema"
+        }
+      ],
+      "trueFlags": 1,
+      "falseFlags": 0,
+      "found": 1,
+      "expected": 1
+    },
+    {
+      "id": "gc-0285",
+      "flags": [
+        {
+          "wrong": "sein von",
+          "right": "sein über"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 1
+    },
+    {
+      "id": "gc-0286",
+      "flags": [
+        {
+          "wrong": "nicht hat kommen",
+          "right": "nicht kommen hat"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0287",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0288",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0289",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0290",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0291",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0292",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0293",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0294",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0295",
+      "flags": [
+        {
+          "wrong": "er hat",
+          "right": "er habe"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0296",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0297",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0298",
+      "flags": [
+        {
+          "wrong": "Trotz dem",
+          "right": "Trotz des"
+        }
+      ],
+      "trueFlags": 0,
+      "falseFlags": 1,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0299",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    },
+    {
+      "id": "gc-0300",
+      "flags": [],
+      "trueFlags": 0,
+      "falseFlags": 0,
+      "found": 0,
+      "expected": 0
+    }
+  ]
+}
