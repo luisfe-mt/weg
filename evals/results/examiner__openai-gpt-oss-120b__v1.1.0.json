@@ -1,0 +1,4783 @@
+{
+  "role": "examiner",
+  "model": "openai/gpt-oss-120b",
+  "promptVersion": "1.1.0",
+  "date": "2026-12-11",
+  "sample": null,
+  "metric": "within one band",
+  "score": 1,
+  "bar": 0.8,
+  "pass": false,
+  "limits": [
+    {
+      "metric": "false pass",
+      "score": 0.050505050505050504,
+      "max": 0.05
+    }
+  ],
+  "items": 396,
+  "invalid": 0,
+  "extra": {
+    "exact": "70.7%",
+    "criteria within one": "99.2%",
+    "pass/fail agree": "94.7%",
+    "false passes": "10/198 failing anchors",
+    "low confidence": "103",
+    "pass/fail disagreements marked low": "9/21"
+  },
+  "failures": [],
+  "records": [
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b1s2",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b1s3",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b2s1",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": true
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b2s2",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/schreiben-formular-nachricht/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b1s3",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.1/sprechen-sich-vorstellen/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b2s1",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/schreiben-email-absage/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b2s2",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A1.2/sprechen-arzttermin-telefon/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/schreiben-email-ausflug/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b1s3",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b2s2",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.1/sprechen-wochenende/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/schreiben-beschwerde/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b1s3",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b2s1",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b2s3",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "A2.2/sprechen-problem-im-amt/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b0s2",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b1s3",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/schreiben-forumsbeitrag/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.1/sprechen-feier-planen/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-email-nebenjob/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b1s2",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b2s1",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-meinung-onlineshopping/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b0s2",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b1s2",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b1s3",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/schreiben-nachricht-schicht/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b0s2",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b2s3",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-feedback-fragen/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 1,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b2s3",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 1,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-gemeinsam-planen/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b0s2",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b1s2",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B1.2/sprechen-thema-praesentieren/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b1s3",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 0,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-email-besprechung/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-spelling": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/schreiben-formalbrief-arbeitszeiten/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b1s3",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-einwaende-beantworten/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b0s1",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b0s2",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.1/sprechen-vortrag-viertagewoche/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "text-structure": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "text-structure": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "text-structure": 0,
+        "grammar": 0,
+        "vocabulary-spelling": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "text-structure": 0,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "text-structure": 1,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "text-structure": 0,
+        "grammar": 1,
+        "vocabulary-spelling": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "text-structure": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "text-structure": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "text-structure": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "text-structure": 3,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "text-structure": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/schreiben-kurzbericht/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "text-structure": 2,
+        "grammar": 2,
+        "vocabulary-spelling": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 1,
+        "vocabulary": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.2/sprechen-vorstellungsgespraech/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b1s3",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-antwort-beschwerde/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 1,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b2s1",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 3,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/schreiben-teamnachricht-terminaenderung/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-konfliktgespraech-kollege/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b2s1",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b3s2",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-kundenanruf-beschwerde/b3s3",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 3,
+        "grammar": 2,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b1s1",
+      "anchor": 1,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 0,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b2s3",
+      "anchor": 2,
+      "overall": 3,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary-register": 3
+      },
+      "low": false
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 1,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 1,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "B2.3/sprechen-statusbericht-teamleiterin/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "organisation-cohesion": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "organisation-cohesion": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b0s3",
+      "anchor": 0,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "organisation-cohesion": 0,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "organisation-cohesion": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "organisation-cohesion": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "organisation-cohesion": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 1,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/schreiben-meinungsbeitrag/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "organisation-cohesion": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 3,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b3s1",
+      "anchor": 3,
+      "overall": 3,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 3
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.1/sprechen-sitzung-leiten/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 2,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-meinungsbeitrag-anwesenheitspflicht/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "coherence": 0,
+        "grammar": 1,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b1s1",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b1s2",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 1,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/schreiben-zusammenfassung-semesterticket/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "coherence": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b2s3",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-gespraech-journalistin/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b0s1",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b0s2",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b0s3",
+      "anchor": 0,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b1s1",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b1s2",
+      "anchor": 1,
+      "overall": 0,
+      "bands": {
+        "task-completion": 0,
+        "interaction-fluency": 0,
+        "grammar": 0,
+        "vocabulary-register": 0
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b1s3",
+      "anchor": 1,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 0,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b2s1",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b2s2",
+      "anchor": 2,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b2s3",
+      "anchor": 2,
+      "overall": 1,
+      "bands": {
+        "task-completion": 1,
+        "interaction-fluency": 1,
+        "grammar": 1,
+        "vocabulary-register": 1
+      },
+      "low": true
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b3s1",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b3s2",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 2,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    },
+    {
+      "id": "C1.2/sprechen-verhandlung-projektumfang/b3s3",
+      "anchor": 3,
+      "overall": 2,
+      "bands": {
+        "task-completion": 3,
+        "interaction-fluency": 2,
+        "grammar": 2,
+        "vocabulary-register": 2
+      },
+      "low": false
+    }
+  ]
+}
