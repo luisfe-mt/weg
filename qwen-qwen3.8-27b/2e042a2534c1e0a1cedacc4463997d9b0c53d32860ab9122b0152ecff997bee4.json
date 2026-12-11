@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"ich werde\", \"right\": \"werde ich\", \"tag\": \"word-order\", \"hint\": \"Check the position of the verb in the main clause.\", \"rule\": \"In a main clause, the conjugated verb (werde) must be in the second position, so the subject (ich) follows it.\"}]}","tokens":646}

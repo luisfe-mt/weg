@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"weil ich bin\", \"right\": \"weil ich\", \"tag\": \"word-order\", \"hint\": \"En las oraciones subordinadas con 'weil', la posición del verbo cambia.\", \"rule\": \"En una oración con 'weil', el verbo conjugado se coloca al final de la frase (weil ich krank bin).\"}]}","tokens":652}

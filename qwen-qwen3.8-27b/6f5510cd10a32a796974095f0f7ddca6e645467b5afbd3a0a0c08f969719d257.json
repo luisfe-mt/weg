@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"wo ist\", \"right\": \"wo die\", \"tag\": \"word-order\", \"hint\": \"En una oración subordinada, el verbo no va en la segunda posición.\", \"rule\": \"En una oración subordinada con 'wo', el verbo se desplaza al final: 'wo die Bibliothek ist'.\"}]}","tokens":646}

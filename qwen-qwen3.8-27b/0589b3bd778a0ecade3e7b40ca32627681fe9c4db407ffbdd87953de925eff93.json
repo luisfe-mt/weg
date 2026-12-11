@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"kostet\", \"right\": \"kostet das\", \"tag\": \"lexical\", \"hint\": \"El verbo 'kosten' necesita un objeto directo para saber qué se está preguntando.\", \"rule\": \"La pregunta 'Wie viel kostet das?' requiere el pronombre 'das' como objeto directo.\"}]}","tokens":634}

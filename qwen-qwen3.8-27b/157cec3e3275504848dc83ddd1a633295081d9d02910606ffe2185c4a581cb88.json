@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"ein Supermarkt\", \"right\": \"einen Supermarkt\", \"tag\": \"case\", \"hint\": \"Check the case of the noun after the verb 'es gibt'.\", \"rule\": \"The verb 'es gibt' requires the accusative case, so the article becomes 'einen'.\"}]}","tokens":640}
