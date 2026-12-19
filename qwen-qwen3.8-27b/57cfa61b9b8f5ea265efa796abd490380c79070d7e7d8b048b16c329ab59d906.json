@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"Wegen dem\", \"right\": \"Wegen des\", \"tag\": \"case\", \"hint\": \"Check the case required by the preposition 'wegen'.\", \"rule\": \"The preposition 'wegen' always takes the genitive case, so 'dem' becomes 'des'.\"}]}","tokens":639}

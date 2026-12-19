@@ -1,0 +1,1 @@
+{"content":"{\"errors\":[{\"wrong\":\"Wie viel kostet?\",\"right\":\"Wie viel kostet das?\",\"tag\":\"lexical\",\"hint\":\"Falta un elemento que indique qué se está preguntando.\",\"rule\":\"En preguntas de precio se necesita un pronombre como \\\"das\\\" después de \\\"kostet\\\".\"}]}","tokens":788}

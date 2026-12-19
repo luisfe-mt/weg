@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"weil mir tut der Kopf weh\", \"right\": \"weil mir der Kopf weh tut\", \"tag\": \"word-order\", \"hint\": \"En las oraciones subordinadas con 'weil', el verbo conjugado debe ir al final.\", \"rule\": \"En una oración con 'weil', el verbo principal 'tut' se coloca al final de la frase.\"}]}","tokens":663}

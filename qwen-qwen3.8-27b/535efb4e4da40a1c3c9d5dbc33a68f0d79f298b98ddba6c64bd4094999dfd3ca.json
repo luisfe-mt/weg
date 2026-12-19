@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"ich habe Zeit\", \"right\": \"ich Zeit habe\", \"tag\": \"word-order\", \"hint\": \"En una oración subordinada con 'wenn', la posición del verbo cambia.\", \"rule\": \"En oraciones subordinadas con 'wenn', el verbo conjugado se coloca al final de la frase (Zeit habe).\"}]}","tokens":648}
