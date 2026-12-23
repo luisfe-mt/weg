@@ -3,6 +3,7 @@ import type { Services } from "../../screens/session/types";
 import { createScriptedAiGateway } from "./ai-gateway";
 import { createFixedClock } from "./clock";
 import { createFakeGrammarCheck } from "./grammar-check";
+import { createFakeProviderSettings } from "./provider-settings";
 import { createFakeSpeech } from "./speech";
 import * as stores from "./stores";
 
@@ -20,6 +21,7 @@ export function createFakeServices(): Services {
     known: stores.createKnownLemmas(),
     lemmas: stores.createLemmaSource(),
     ai: createScriptedAiGateway(),
+    provider: createFakeProviderSettings(),
     grammarCheck: createFakeGrammarCheck(),
     speech: createFakeSpeech(),
   };
