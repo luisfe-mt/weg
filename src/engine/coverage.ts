@@ -15,10 +15,12 @@ export interface CoverageTables {
 export interface CoverageResult {
   /** 0 to 1. A text with no word to judge scores 0, so it is never shown. */
   knownShare: number;
-  /** Words judged: numbers, punctuation and names are not counted. */
+  /** Words judged: numbers, punctuation and the words in `names` are not counted. */
   tokenCount: number;
   /** In order of first appearance. */
   unknown: { lemma: string; count: number }[];
+  /** Capitalised words left out of the count as names, one entry per occurrence. */
+  names: string[];
 }
 
 // Prefixes a separable verb leaves at the end of the clause: "Ich rufe dich an."
@@ -62,11 +64,21 @@ function endsInNoun(token: string, tables: CoverageTables): boolean {
  * Share of the words of `text` whose base word is in `known`. An ambiguous form
  * counts as known when any of its lemmas is known. Closed-class words get no
  * free pass: they must be in `known` like any other word.
+ *
+ * A capitalised word no table knows cannot be told apart from a name. Without
+ * `declaredNames` it is taken for one, as in scripts/lib/lemma.mjs. With it (for a
+ * generated text) only the declared words are, and any other one counts as unknown.
  */
-export function checkCoverage(text: string, known: ReadonlySet<string>, tables: CoverageTables): CoverageResult {
+export function checkCoverage(
+  text: string,
+  known: ReadonlySet<string>,
+  tables: CoverageTables,
+  declaredNames?: ReadonlySet<string>,
+): CoverageResult {
   let tokenCount = 0;
   let knownCount = 0;
   const unknown = new Map<string, number>();
+  const names: string[] = [];
 
   for (const sentence of tokenize(text)) {
     sentence.forEach((token, i) => {
@@ -78,8 +90,11 @@ export function checkCoverage(text: string, known: ReadonlySet<string>, tables: 
         // "rufe ... an" -> anrufen
         sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
         ENDINGS.some((e) => token.endsWith(e) && known.has(token.slice(0, -e.length)));
-      // A capitalised word no table knows is taken for a name and not counted.
-      if (!isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables)) return;
+      const looksLikeName = !isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables);
+      if (looksLikeName && (declaredNames?.has(token) ?? true)) {
+        names.push(token);
+        return;
+      }
 
       tokenCount++;
       if (isKnown) {
@@ -95,6 +110,7 @@ export function checkCoverage(text: string, known: ReadonlySet<string>, tables: 
     knownShare: tokenCount === 0 ? 0 : knownCount / tokenCount,
     tokenCount,
     unknown: [...unknown].map(([lemma, count]) => ({ lemma, count })),
+    names,
   };
 }
 

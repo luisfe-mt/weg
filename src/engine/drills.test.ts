@@ -230,6 +230,11 @@ describe("checkDrill with a missing comma", () => {
     expect(logged(["Ich lache, undankbar ist er."], "Ich lache undankbar ist er")).toBe(true);
   });
 
+  it("logs the comma before und zwar, which is not optional", () => {
+    expect(logged(["Die Kosten sind gestiegen, und zwar deutlich."], "Die Kosten sind gestiegen und zwar deutlich")).toBe(true);
+    expect(logged(["Ich arbeite bis drei, und am Abend gehe ich einkaufen."], "Ich arbeite bis drei und am Abend gehe ich einkaufen")).toBe(false);
+  });
+
   it("logs the comma before an extended infinitive with zu", () => {
     expect(logged(["Ich habe vor, in Berlin zu studieren."], "Ich habe vor in Berlin zu studieren")).toBe(true);
   });
@@ -277,7 +282,7 @@ describe("every drill in the curriculum", () => {
           .filter((answer) => {
             const result = checkDrill(d, answer.replaceAll(",", ""), clock);
             if (result.verdict !== "near") return false; // no comma to remove, or the prompt itself
-            const owed = d.type !== "complete" && /,(?!\s*(und|oder)\s)/.test(answer);
+            const owed = d.type !== "complete" && /,(?!\s*(und(?!\s+zwar\s)|oder)\s)/.test(answer);
             return ("error" in result) !== owed;
           })
           .map((answer) => `${d.grammarPointId}: ${answer}`),

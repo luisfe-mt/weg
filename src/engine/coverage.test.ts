@@ -53,15 +53,16 @@ describe("checkCoverage", () => {
         { lemma: "gehen", count: 2 },
         { lemma: "da", count: 1 },
       ],
+      names: [],
     });
   });
 
   it("does not count numbers or punctuation", () => {
-    expect(check("Ich, ich – 24 (2023) ___ ich?", "ich")).toEqual({ knownShare: 1, tokenCount: 3, unknown: [] });
+    expect(check("Ich, ich – 24 (2023) ___ ich?", "ich")).toEqual({ knownShare: 1, tokenCount: 3, unknown: [], names: [] });
   });
 
   it("keeps a hyphenated word as one token", () => {
-    expect(check("E-Mail")).toEqual({ knownShare: 0, tokenCount: 1, unknown: [{ lemma: "E-Mail", count: 1 }] });
+    expect(check("E-Mail")).toEqual({ knownShare: 0, tokenCount: 1, unknown: [{ lemma: "E-Mail", count: 1 }], names: [] });
   });
 
   it("counts closed-class words like any other word", () => {
@@ -104,7 +105,7 @@ describe("checkCoverage", () => {
   });
 
   it("counts a known word the tables lack, even a capitalised one", () => {
-    expect(check("Krause", "Krause")).toEqual({ knownShare: 1, tokenCount: 1, unknown: [] });
+    expect(check("Krause", "Krause")).toEqual({ knownShare: 1, tokenCount: 1, unknown: [], names: [] });
   });
 
   it("counts a lower-case word no table knows", () => {
@@ -113,7 +114,7 @@ describe("checkCoverage", () => {
 
   it("accepts an inflected form of a taught word the tables lack", () => {
     // The whole result: a dropped word would leave the share at 1 but not the count at 2.
-    expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [] });
+    expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [], names: [] });
   });
 
   it("leaves names out of the count but not untaught compounds", () => {
@@ -121,6 +122,20 @@ describe("checkCoverage", () => {
       knownShare: 0.5,
       tokenCount: 2,
       unknown: [{ lemma: "Semesterticket", count: 1 }],
+      names: ["Krause"],
+    });
+  });
+
+  it("lists every word it left out as a name", () => {
+    expect(check("Mensaamt, ich. Kautionsgeld, Mensaamt!", "ich").names).toEqual(["Mensaamt", "Kautionsgeld", "Mensaamt"]);
+  });
+
+  it("counts a skipped word that was not declared a name as unknown, when names are declared", () => {
+    expect(checkCoverage("ich Krause Mensaamt", new Set(["ich"]), tables, new Set(["Krause"]))).toEqual({
+      knownShare: 0.5,
+      tokenCount: 2,
+      unknown: [{ lemma: "Mensaamt", count: 1 }],
+      names: ["Krause"],
     });
   });
 
@@ -136,7 +151,7 @@ describe("checkCoverage", () => {
 
   it("reports nothing as known when there is no word to judge", () => {
     for (const text of ["", "24. !", "Krause."]) {
-      expect(check(text, "ich")).toEqual({ knownShare: 0, tokenCount: 0, unknown: [] });
+      expect(check(text, "ich")).toMatchObject({ knownShare: 0, tokenCount: 0, unknown: [] });
     }
   });
 });
@@ -177,6 +192,7 @@ describe("parity with scripts/lib/lemma.mjs", () => {
         const unknown = engine.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma));
         expect(unknown.sort(), id).toEqual([...script.unknown].sort());
         expect(engine.tokenCount, id).toBe(script.tokens);
+        expect(engine.names, id).toEqual(script.names);
       }
     }
   });
