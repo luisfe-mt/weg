@@ -80,6 +80,8 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     if (!paused) focusBeforePause.current?.focus();
   }, [paused]);
 
+  // Progress from another day belongs to another plan.
+  const resumed = lesson.progress?.day === lesson.plan.day ? lesson.progress : undefined;
   const finished = index + (line === undefined ? 0 : 1);
   const props: BlockProps | undefined = block && {
     block,
@@ -88,6 +90,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     l1: lesson.l1,
     services,
     paused,
+    secondsDone: resumed && resumed.blockIndex === index ? resumed.secondsDone : 0,
     onDone: (summary) => setLines((all) => ({ ...all, [index]: summary })),
   };
 
@@ -125,8 +128,9 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
                   Block {index + 1} of {blocks.length}, {block.minutes} min
                 </p>
               </div>
-              {running && !paused && (
-                <Button variant="outline" className="focus-visible:ring-ring" onClick={pause}>
+              {/* Hidden, not removed, so Resume can give the focus back to it. */}
+              {running && (
+                <Button variant="outline" className="focus-visible:ring-ring" hidden={paused} onClick={pause}>
                   Pause (Esc)
                 </Button>
               )}

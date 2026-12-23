@@ -2,9 +2,15 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { listSublevels } from "@/content/curriculum";
 import type { SublevelId } from "@/content/types";
+import type { L1 } from "@/ports/ai-gateway";
 import type { Services } from "./session/types";
 
 type Status = { state: "idle" } | { state: "saved" } | { state: "error"; message: string };
+
+const INTRO: Record<L1, string> = {
+  en: "Until the placement test exists, pick the sublevel you want to start with.",
+  es: "Mientras no exista la prueba de nivel, elige el subnivel por el que quieres empezar.",
+};
 
 function loadIds(): { ids: SublevelId[]; error?: string } {
   try {
@@ -22,6 +28,7 @@ export function Placement({ services }: { services?: Services }) {
   const settings = services?.settings;
   const [{ ids, error }] = useState(loadIds);
   const [current, setCurrent] = useState<string>();
+  const [language, setLanguage] = useState<L1>();
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
   useEffect(() => {
@@ -30,6 +37,8 @@ export function Placement({ services }: { services?: Services }) {
       (saved) => setCurrent((picked) => picked ?? saved),
       (e: unknown) => setStatus({ state: "error", message: String(e) }),
     );
+    // If this fails, both languages stay on screen.
+    settings?.get("explanationLanguage").then(setLanguage, () => {});
   }, [settings]);
 
   function pick(id: SublevelId) {
@@ -48,7 +57,12 @@ export function Placement({ services }: { services?: Services }) {
         <h1 className="text-3xl font-semibold tracking-tight">Placement</h1>
         <p className="text-muted-foreground">Not built yet</p>
       </header>
-      <p>Until the placement test exists, pick the sublevel you want to start with.</p>
+      {/* Both languages until the learner has chosen one. */}
+      {(language ? [language] : (["en", "es"] as const)).map((l1) => (
+        <p key={l1} lang={l1}>
+          {INTRO[l1]}
+        </p>
+      ))}
       <div role="group" aria-label="Starting sublevel" className="flex flex-wrap gap-2">
         {ids.map((id) => (
           <Button

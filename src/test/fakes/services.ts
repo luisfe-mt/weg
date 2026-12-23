@@ -1,0 +1,26 @@
+// Every service a screen can be given, all fake. A new field in Services gets its fake here.
+import type { Services } from "../../screens/session/types";
+import { createScriptedAiGateway } from "./ai-gateway";
+import { createFixedClock } from "./clock";
+import { createFakeGrammarCheck } from "./grammar-check";
+import { createFakeSpeech } from "./speech";
+import * as stores from "./stores";
+
+export function createFakeServices(): Services {
+  const cards = stores.createCardStore();
+  return {
+    clock: createFixedClock(),
+    settings: stores.createSettingsStore(),
+    cards,
+    reviews: stores.createReviewLog(cards),
+    ledger: stores.createLedgerStore(),
+    errors: stores.createErrorLog(),
+    texts: stores.createTextStore(),
+    attempts: stores.createAttemptStore(),
+    known: stores.createKnownLemmas(),
+    lemmas: stores.createLemmaSource(),
+    ai: createScriptedAiGateway(),
+    grammarCheck: createFakeGrammarCheck(),
+    speech: createFakeSpeech(),
+  };
+}

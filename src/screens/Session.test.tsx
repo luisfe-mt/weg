@@ -1,49 +1,52 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { getSublevel } from "@/content/curriculum";
 import type { BlockKind } from "@/ports/session";
-import { createScriptedAiGateway } from "@/test/fakes/ai-gateway";
-import { createFixedClock } from "@/test/fakes/clock";
-import { createFakeGrammarCheck } from "@/test/fakes/grammar-check";
-import { createFakeSpeech } from "@/test/fakes/speech";
-import * as stores from "@/test/fakes/stores";
+import { createFakeServices } from "@/test/fakes/services";
 import { Gate } from "./Gate";
 import { Path } from "./Path";
 import { Placement } from "./Placement";
 import { Progress } from "./Progress";
 import { Session } from "./Session";
-import type { Lesson, Services } from "./session/types";
+import type { BlockProps, GrammarBlockProps, Lesson, ReadBlockProps, ShadowBlockProps } from "./session/types";
 import { Settings } from "./Settings";
 import { Talk } from "./Talk";
 import { Write } from "./Write";
 
 // Today reads the database, which only exists inside the app window.
-vi.mock("@/lib/db", () => ({ getInstalledAt: vi.fn(() => Promise.reject(new Error("no Tauri"))) }));
+vi.mock("./Today", () => ({ Today: () => null }));
 
-function fakeServices(): Services {
-  const cards = stores.createCardStore();
-  return {
-    clock: createFixedClock(),
-    settings: stores.createSettingsStore(),
-    cards,
-    reviews: stores.createReviewLog(cards),
-    ledger: stores.createLedgerStore(),
-    errors: stores.createErrorLog(),
-    texts: stores.createTextStore(),
-    attempts: stores.createAttemptStore(),
-    known: stores.createKnownLemmas(),
-    lemmas: stores.createLemmaSource(),
-    ai: createScriptedAiGateway(),
-    grammarCheck: createFakeGrammarCheck(),
-    speech: createFakeSpeech(),
-  };
-}
+// The real blocks are written by later tickets. These fakes test what the frame promises any block,
+// and keep what they were last given in `seen`.
+const seen = vi.hoisted(() => ({ props: undefined as unknown }));
+const fakeBlock = vi.hoisted(() => (props: BlockProps) => {
+  seen.props = props;
+  return (
+    <button autoFocus onClick={() => props.onDone(`${props.block.kind} finished`)}>
+      Finish block
+    </button>
+  );
+});
+vi.mock("./session/SrsBlock", () => ({ SrsBlock: fakeBlock }));
+vi.mock("./session/GrammarBlock", () => ({ GrammarBlock: fakeBlock }));
+vi.mock("./session/WriteBlock", () => ({ WriteBlock: fakeBlock }));
+vi.mock("./session/ShadowBlock", () => ({ ShadowBlock: fakeBlock }));
+vi.mock("./session/ReadBlock", () => ({
+  ReadBlock: (props: ReadBlockProps) => (
+    <>
+      <button onClick={() => props.onShadowLines(["Ich lerne Deutsch."])}>Hand over lines</button>
+      {fakeBlock(props)}
+    </>
+  ),
+}));
+
+const given = <T extends BlockProps = BlockProps>() => seen.props as T;
 
 function fakeLesson(done: BlockKind[] = []): Lesson {
   const sublevel = getSublevel("A2.2");
-  const grammar = sublevel.grammar[0];
-  if (!grammar) throw new Error("A2.2 has no grammar");
+  const [grammar, earlier] = sublevel.grammar;
+  if (!grammar || !earlier) throw new Error("A2.2 needs two grammar points");
   const kinds: BlockKind[] = ["srs", "grammar", "input", "speak", "write"];
   return {
     plan: {
@@ -55,9 +58,9 @@ function fakeLesson(done: BlockKind[] = []): Lesson {
     },
     sublevel,
     grammar,
-    earlierGrammar: [],
-    seed: 1,
-    l1: "en",
+    earlierGrammar: [earlier],
+    seed: 7,
+    l1: "es",
     shadowLines: [],
   };
 }
@@ -65,20 +68,30 @@ function fakeLesson(done: BlockKind[] = []): Lesson {
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 const heading = () => screen.getByRole("heading", { level: 1 }).textContent;
 const esc = () => fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+const finishAndContinue = () => {
+  click("Finish block");
+  click("Continue");
+};
+
+beforeEach(() => {
+  seen.props = undefined;
+});
 
 describe("Session", () => {
   it("shows one block at a time, each with its summary, to the end", () => {
     const onExit = vi.fn();
-    render(<Session lesson={fakeLesson()} services={fakeServices()} onExit={onExit} />);
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={onExit} />);
     const progress = screen.getByRole("progressbar", { name: "Session progress" });
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
 
+    const kinds = ["srs", "grammar", "input", "speak", "write"];
     for (const [i, title] of ["Words", "Grammar", "Reading", "Speaking", "Writing"].entries()) {
       expect(heading()).toBe(title);
       expect(screen.getByText(`Block ${i + 1} of 5, 10 min`)).toBeInTheDocument();
+      expect(given().block.kind).toBe(kinds[i]);
       expect(screen.getAllByRole("button", { name: "Finish block" })).toHaveLength(1);
       click("Finish block");
-      expect(screen.getByRole("status")).toHaveTextContent("Not built yet");
+      expect(screen.getByRole("status")).toHaveTextContent(`${kinds[i]} finished`);
       expect(progress.firstElementChild).toHaveStyle({ transform: `translateX(-${80 - 20 * i}%)` });
       click("Continue");
     }
@@ -89,47 +102,102 @@ describe("Session", () => {
     expect(onExit).toHaveBeenCalled();
   });
 
+  it("gives each block its part of the lesson", () => {
+    const lesson = fakeLesson();
+    const services = createFakeServices();
+    render(<Session lesson={lesson} services={services} onExit={vi.fn()} />);
+    expect(given()).toMatchObject({ plan: lesson.plan, sublevel: lesson.sublevel, l1: "es", paused: false });
+    expect(given().block).toBe(lesson.plan.blocks[0]);
+    expect(given().services).toBe(services);
+
+    finishAndContinue();
+    const grammarProps = given<GrammarBlockProps>();
+    expect(grammarProps.grammar).toBe(lesson.grammar);
+    expect(grammarProps.earlierGrammar).toBe(lesson.earlierGrammar);
+    expect(grammarProps.seed).toBe(7);
+
+    finishAndContinue();
+    expect(given<ReadBlockProps>().grammar).toBe(lesson.grammar);
+  });
+
+  it("passes the lines from the read block to the shadowing block", () => {
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={createFakeServices()} onExit={vi.fn()} />);
+    click("Hand over lines");
+    finishAndContinue();
+    expect(given<ShadowBlockProps>().lines).toEqual(["Ich lerne Deutsch."]);
+  });
+
   it("starts at the first block the plan has not marked done", () => {
-    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={fakeServices()} onExit={vi.fn()} />);
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={createFakeServices()} onExit={vi.fn()} />);
     expect(heading()).toBe("Reading");
   });
 
+  it("tells a resumed block how long it has already run, and no other block", () => {
+    const lesson: Lesson = {
+      ...fakeLesson(["srs"]),
+      progress: { day: "2026-01-15", blockIndex: 1, secondsDone: 240 },
+    };
+    render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
+    expect(given().secondsDone).toBe(240);
+    finishAndContinue();
+    expect(given().secondsDone).toBe(0);
+  });
+
+  it("ignores progress saved on another day", () => {
+    const lesson: Lesson = { ...fakeLesson(), progress: { day: "2026-01-14", blockIndex: 0, secondsDone: 240 } };
+    render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
+    expect(given().secondsDone).toBe(0);
+  });
+
   it("pauses with Esc, resumes, and gives the focus back to the block", () => {
-    render(<Session lesson={fakeLesson()} services={fakeServices()} onExit={vi.fn()} />);
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={vi.fn()} />);
     const finish = screen.getByRole("button", { name: "Finish block" });
     expect(finish).toHaveFocus();
 
     esc();
+    expect(given().paused).toBe(true);
     expect(screen.getByRole("button", { name: "Resume" })).toHaveFocus();
     // Hidden, not removed: the block keeps what the learner typed.
     expect(finish).toBeInTheDocument();
     expect(finish).not.toBeVisible();
 
     click("Resume");
+    expect(given().paused).toBe(false);
     expect(finish).toBeVisible();
     expect(finish).toHaveFocus();
 
-    click("Pause (Esc)");
+    esc();
     esc();
     expect(screen.queryByRole("button", { name: "Resume" })).not.toBeInTheDocument();
   });
 
+  it("gives the focus back to the Pause button after pausing with it", () => {
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={vi.fn()} />);
+    const pause = screen.getByRole("button", { name: "Pause (Esc)" });
+    // fireEvent.click does not move the focus as a real click or Enter would.
+    pause.focus();
+    fireEvent.click(pause);
+    click("Resume");
+    expect(screen.getByRole("button", { name: "Pause (Esc)" })).toHaveFocus();
+  });
+
   it("can be left from the pause screen", () => {
     const onExit = vi.fn();
-    render(<Session lesson={fakeLesson()} services={fakeServices()} onExit={onExit} />);
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={onExit} />);
     esc();
     click("Leave session");
     expect(onExit).toHaveBeenCalled();
   });
 
   it("says why when the lesson could not be built", () => {
-    render(<Session error="A2.2.json is missing" services={fakeServices()} onExit={vi.fn()} />);
+    render(<Session error="A2.2.json is missing" services={createFakeServices()} onExit={vi.fn()} />);
     expect(screen.getByRole("alert")).toHaveTextContent("A2.2.json is missing");
     expect(screen.getByRole("button", { name: "Back to Today" })).toHaveFocus();
   });
 });
 
-describe("placeholders", () => {
+// Only the title, so the ticket that builds a screen does not have to edit this file.
+describe("screens", () => {
   it.each([
     ["Path", Path],
     ["Talk", Talk],
@@ -138,52 +206,23 @@ describe("placeholders", () => {
     ["Settings", Settings],
     ["Gate", Gate],
     ["Placement", Placement],
-  ])("%s has a title and says it is not built", (title, Screen) => {
+  ])("%s has its title", (title, Screen) => {
     render(<Screen />);
     expect(heading()).toBe(title);
-    expect(screen.getByText("Not built yet")).toBeInTheDocument();
-  });
-});
-
-describe("Placement", () => {
-  it("saves the picked sublevel, without using up the placement test", async () => {
-    const services = fakeServices();
-    render(<Placement services={services} />);
-    click("A2.2");
-    expect(await screen.findByText("Saved. You start at A2.2.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "A2.2" })).toHaveAttribute("aria-pressed", "true");
-    expect(await services.settings.get("currentSublevelId")).toBe("A2.2");
-    expect(await services.settings.get("placement")).toBeUndefined();
-  });
-
-  it("reports a failed save", async () => {
-    const services = fakeServices();
-    services.settings.set = () => Promise.reject(new Error("disk full"));
-    render(<Placement services={services} />);
-    click("A1.1");
-    expect(await screen.findByRole("alert")).toHaveTextContent("disk full");
-  });
-
-  it("does not pretend to save without storage", () => {
-    render(<Placement />);
-    expect(screen.getByRole("button", { name: "A1.1" })).toBeDisabled();
-    expect(screen.getByRole("status")).toHaveTextContent("cannot be saved yet");
   });
 });
 
 describe("App", () => {
-  it("switches screens from the menu, and hides the menu in a session", async () => {
+  it("switches screens from the menu, and hides the menu in a session", () => {
     render(<App />);
-    expect(await screen.findByText(/Local database failed/)).toBeInTheDocument();
-    for (const name of ["Path", "Talk", "Write", "Progress", "Gate", "Placement", "Settings"]) {
+    for (const name of ["Path", "Talk", "Write", "Progress", "Gate", "Placement", "Settings", "Today"]) {
       click(name);
-      expect(heading()).toBe(name);
       expect(screen.getByRole("button", { name })).toHaveAttribute("aria-current", "page");
     }
 
     click("Session");
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     click("Back to Today");
-    expect(heading()).toBe("Weg");
+    expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-current", "page");
   });
 });

@@ -9,7 +9,7 @@ import type { KnownLemmas } from "@/ports/known-lemmas";
 import type { LedgerStore } from "@/ports/ledger-store";
 import type { LemmaSource } from "@/ports/lemma-source";
 import type { ReviewLog } from "@/ports/review-log";
-import type { Block, SessionPlan } from "@/ports/session";
+import type { Block, SessionPlan, SessionProgress } from "@/ports/session";
 import type { SettingsStore } from "@/ports/settings-store";
 import type { Speech } from "@/ports/speech";
 import type { TextStore } from "@/ports/text-store";
@@ -47,8 +47,14 @@ export interface Lesson {
   l1: L1;
   /** Empty until the read block has today's text, unless saved from an earlier run today. */
   shadowLines: string[];
+  /** Where an earlier run stopped, if the session is being reopened. */
+  progress?: SessionProgress;
 }
 
+/**
+ * What every block gets. A block must take the focus when it mounts, so the learner can go on
+ * by keyboard.
+ */
 export interface BlockProps {
   /** This block of the plan, with its minutes. */
   block: Block;
@@ -62,7 +68,12 @@ export interface BlockProps {
    * ignore window-level keys. A block that uses Esc itself calls preventDefault on it.
    */
   paused: boolean;
-  /** Ends the block. `line` is its one-line summary, such as "14 reviews, 2 lapses". */
+  /** Time already spent in this block before it mounted, so its timer does not start again. */
+  secondsDone: number;
+  /**
+   * Ends the block. `line` is its one-line summary, such as "14 reviews, 2 lapses". Never call it
+   * while paused. It is a new function on every render, so do not make it an effect dependency.
+   */
   onDone(line: string): void;
 }
 
