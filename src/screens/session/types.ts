@@ -1,0 +1,95 @@
+import type { GrammarPoint, Sublevel } from "@/content/types";
+import type { AiGateway, L1 } from "@/ports/ai-gateway";
+import type { AttemptStore } from "@/ports/attempt-store";
+import type { CardStore } from "@/ports/card-store";
+import type { Clock } from "@/ports/clock";
+import type { ErrorLog } from "@/ports/error-log";
+import type { GrammarCheck } from "@/ports/grammar-check";
+import type { KnownLemmas } from "@/ports/known-lemmas";
+import type { LedgerStore } from "@/ports/ledger-store";
+import type { LemmaSource } from "@/ports/lemma-source";
+import type { ReviewLog } from "@/ports/review-log";
+import type { Block, SessionPlan, SessionProgress } from "@/ports/session";
+import type { SettingsStore } from "@/ports/settings-store";
+import type { Speech } from "@/ports/speech";
+import type { TextStore } from "@/ports/text-store";
+
+/**
+ * Everything a screen may use, always through a port. They arrive as props, not from a global,
+ * so a test renders a screen or block with the fakes in src/test/fakes.
+ */
+export interface Services {
+  clock: Clock;
+  settings: SettingsStore;
+  cards: CardStore;
+  reviews: ReviewLog;
+  ledger: LedgerStore;
+  errors: ErrorLog;
+  texts: TextStore;
+  attempts: AttemptStore;
+  known: KnownLemmas;
+  lemmas: LemmaSource;
+  ai: AiGateway;
+  grammarCheck: GrammarCheck;
+  speech: Speech;
+}
+
+/** What is taught today. Built before the session starts. */
+export interface Lesson {
+  plan: SessionPlan;
+  sublevel: Sublevel;
+  /** The plan does not pick the grammar point; the drills engine does. */
+  grammar: GrammarPoint;
+  /** Points already introduced, for interleaved drills. */
+  earlierGrammar: GrammarPoint[];
+  /** Makes today's drill set the same if the session is reopened. */
+  seed: number;
+  l1: L1;
+  /** Empty until the read block has today's text, unless saved from an earlier run today. */
+  shadowLines: string[];
+  /** Where an earlier run stopped, if the session is being reopened. */
+  progress?: SessionProgress;
+}
+
+/**
+ * What every block gets. A block must take the focus when it mounts, so the learner can go on
+ * by keyboard.
+ */
+export interface BlockProps {
+  /** This block of the plan, with its minutes. */
+  block: Block;
+  plan: SessionPlan;
+  sublevel: Sublevel;
+  /** Language of explanations; practice stays in German. */
+  l1: L1;
+  services: Services;
+  /**
+   * The block stays mounted, hidden, while the session is paused. Stop timers and audio, and
+   * ignore window-level keys. A block that uses Esc itself calls preventDefault on it.
+   */
+  paused: boolean;
+  /** Time already spent in this block before it mounted, so its timer does not start again. */
+  secondsDone: number;
+  /**
+   * Ends the block. `line` is its one-line summary, such as "14 reviews, 2 lapses". Never call it
+   * while paused. It is a new function on every render, so do not make it an effect dependency.
+   */
+  onDone(line: string): void;
+}
+
+export interface GrammarBlockProps extends BlockProps {
+  grammar: GrammarPoint;
+  earlierGrammar: GrammarPoint[];
+  seed: number;
+}
+
+export interface ReadBlockProps extends BlockProps {
+  grammar: GrammarPoint;
+  /** Hands the lines to shadow to the session, which passes them to the next block. */
+  onShadowLines(lines: string[]): void;
+}
+
+export interface ShadowBlockProps extends BlockProps {
+  /** May be empty, when there was no text today. */
+  lines: string[];
+}
