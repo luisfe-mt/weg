@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #29 (merging corrections), #32 (AI gateway). **Blocked:** #30 (session planner), which holds up #39 (Today screen) and #41 (A2.2 lesson 1 on screen). **Next up:** #33, #40, #91, then #92 (after #32) and the session blocks whose dependencies are closed.
+**In progress:** #29 (merging corrections, PR #95, review fixes waiting for a free builder), #33 (German voice), #40 (Settings). **Blocked:** #30 (session planner), which holds up #39 (Today screen) and #41 (A2.2 lesson 1 on screen). **Next up:** #91, #92, #96 (after #33), #97, and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -26,18 +26,20 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | in progress |
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | blocked: PR #86 failed review twice, see the issue |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
-| #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | in progress |
-| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | todo |
+| #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
+| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | in progress |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | todo |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | todo |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31 | todo |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | todo |
-| #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | todo |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40 | todo |
+| #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | in progress |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
+| #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32, #33 | todo |
+| #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 
 ## Speak + write
 
