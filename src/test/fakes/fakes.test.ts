@@ -5,6 +5,7 @@ import type { StoredText } from "../../ports/text-store";
 import { aiError, createScriptedAiGateway } from "./ai-gateway";
 import { createFixedClock } from "./clock";
 import { createFakeGrammarCheck } from "./grammar-check";
+import { createFakeProviderSettings } from "./provider-settings";
 import { createFakeSpeech } from "./speech";
 import * as stores from "./stores";
 
@@ -172,6 +173,17 @@ describe("fakes", () => {
     expect(speech.played).toEqual([{ path: "tts/0.8/Hallo" }]);
     const session = await speech.record("shadow");
     await expect(session.stop()).resolves.toEqual({ path: "recordings/shadow-1.webm" });
+  });
+
+  it("provider settings: remembers the provider and whether it has a key", async () => {
+    const provider = createFakeProviderSettings();
+    await expect(provider.getProvider()).resolves.toBeUndefined();
+    await provider.setProvider("https://example.org/v1");
+    await expect(provider.getProvider()).resolves.toBe("https://example.org/v1");
+    await provider.saveKey("https://example.org/v1", "k");
+    await expect(provider.hasKey("https://example.org/v1")).resolves.toBe(true);
+    await provider.deleteKey("https://example.org/v1");
+    await expect(provider.hasKey("https://example.org/v1")).resolves.toBe(false);
   });
 
   it("grammar check: returns matches or fails as scripted", async () => {

@@ -1,3 +1,6 @@
+mod keys;
+mod net;
+
 use tauri_plugin_sql::{Migration, MigrationKind};
 
 /// Must match `DB_URL` in src/lib/db.ts.
@@ -18,6 +21,17 @@ pub fn run() {
                 .add_migrations(DB_URL, migrations())
                 .build(),
         )
+        .manage(Box::new(keys::CredentialManager) as keys::Keys)
+        .manage(net::Net::default())
+        .invoke_handler(tauri::generate_handler![
+            keys::set_api_key,
+            keys::has_api_key,
+            keys::delete_api_key,
+            net::set_provider,
+            net::get_provider,
+            net::ai_request,
+            net::grammar_check,
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
