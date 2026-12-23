@@ -1,0 +1,79 @@
+# Weg: status
+
+The orchestrator reads this file first after an interruption. The orchestrator updates it after every merge; the rules are in `CLAUDE.md`, section Autonomy.
+
+**Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
+
+**In progress:** #18 and #19. **Next up:** #20, #21, #22 and #23, then set 2.
+
+States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
+
+## Core loop
+
+| Issue | Title | Depends on | State |
+| --- | --- | --- | --- |
+| #18 | Content: typed loader for curriculum/ with validation at load | none | in progress |
+| #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | in progress |
+| #20 | Migration 0002: core-loop tables, and migrations registered from the folder | none | todo |
+| #21 | Engine: coverage checker (share of known words in a German text) | none | todo |
+| #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | todo |
+| #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | todo |
+| #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | todo |
+| #25 | Engine: today's grammar point and its drills | #18, #19 | todo |
+| #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | todo |
+| #27 | Rust: key store, ai_request and grammar_check commands | #19 | todo |
+| #28 | Engine: generated reading text with coverage check and repair | #19, #21 | todo |
+| #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | todo |
+| #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | todo |
+| #31 | App shell: navigation, Session frame and screen placeholders | #19 | todo |
+| #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | todo |
+| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | todo |
+| #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31 | todo |
+| #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | todo |
+| #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | todo |
+| #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
+| #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31 | todo |
+| #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | todo |
+| #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | todo |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40 | todo |
+
+## Speak + write
+
+| Issue | Title | Depends on | State |
+| --- | --- | --- | --- |
+| #42 | Migration 0003 and store: gate results | #20, #26 | todo |
+| #43 | Engine: gate (unlock, timing, scoring, pass rule, never on a guess) | #18, #22 | todo |
+| #44 | Rust + adapters: microphone recordings and Whisper transcription | #27, #32 | todo |
+| #45 | Content: sound hints for Spanish and English speakers | none | todo |
+| #46 | Engine: Talk turn rules (level check, short turns, feedback after the turn) | #19, #21 | todo |
+| #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | todo |
+| #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | todo |
+| #49 | Write screen: exam-format practice and gate writing tasks | #38 | todo |
+| #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | todo |
+| #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
+| #52 | Remedial week after a failed gate | #43, #30 | todo |
+| #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
+
+## Full path + release
+
+| Issue | Title | Depends on | State |
+| --- | --- | --- | --- |
+| #54 | Content: placement test items A1.1 to C1.2 | none | todo |
+| #55 | Content: writing tasks for the other ten sublevels | #23 | todo |
+| #56 | Path screen and path engine | #22, #42 | todo |
+| #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | todo |
+| #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | todo |
+| #59 | Placement test | #54, #56 | todo |
+| #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | todo |
+| #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | todo |
+| #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
+| #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | todo |
+| #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
+
+## Without a milestone
+
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #23 or #55. #4 must not run alongside #55 either.
+
+## Open questions for LuisFe
+
+- PR #17 (nightly eval scoreboard) is open and its checks wait for approval in GitHub Actions. The app may only use a model for a role once the scoreboard on `main` admits it.
