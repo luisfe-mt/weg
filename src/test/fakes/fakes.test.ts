@@ -102,6 +102,17 @@ describe("fakes", () => {
     expect(await store.list({ sublevelId: "B1.1" })).toEqual([]);
   });
 
+  it("attempt store: assigns ids and filters", async () => {
+    const store = stores.createAttemptStore();
+    const attempt = { at, sublevelId: "A2.2", taskId: "wt-1", response: "Ich bin hier.", feedback: null };
+    const written = await store.save({ ...attempt, kind: "writing" });
+    const spoken = await store.save({ ...attempt, kind: "speaking", audioPath: "recordings/talk-1.webm" });
+    expect(written.id).not.toBe(spoken.id);
+    expect(await store.list()).toEqual([written, spoken]);
+    expect(await store.list({ sublevelId: "A2.2", kind: "speaking" })).toEqual([spoken]);
+    expect(await store.list({ sublevelId: "B1.1" })).toEqual([]);
+  });
+
   it("known lemmas and lemma source", async () => {
     const known = stores.createKnownLemmas(["sein"]);
     await known.add(["Haus", "sein"]);

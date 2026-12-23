@@ -1,6 +1,7 @@
 // In-memory versions of the storage ports. They copy on the way in and out, as a database does,
 // so a test cannot pass by changing an object it still holds.
 import type { AiCall, AiCallLog } from "../../ports/ai-call-log";
+import type { Attempt, AttemptStore } from "../../ports/attempt-store";
 import type { Card, CardStore } from "../../ports/card-store";
 import type { ErrorEntry, ErrorLog } from "../../ports/error-log";
 import type { KnownLemmas } from "../../ports/known-lemmas";
@@ -67,6 +68,23 @@ export function createTextStore(): TextStore {
     },
     list: async (filter) =>
       copy(texts.filter((t) => t.sublevelId === filter.sublevelId)).sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  };
+}
+
+export function createAttemptStore(): AttemptStore {
+  const attempts: Attempt[] = [];
+  return {
+    save: async (attempt) => {
+      const stored = { ...copy(attempt), id: `attempt-${attempts.length + 1}` };
+      attempts.push(stored);
+      return copy(stored);
+    },
+    list: async (filter) =>
+      since(
+        attempts.filter(
+          (a) => (!filter?.sublevelId || a.sublevelId === filter.sublevelId) && (!filter?.kind || a.kind === filter.kind),
+        ),
+      ),
   };
 }
 
