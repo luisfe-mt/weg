@@ -1,0 +1,183 @@
+// @vitest-environment node
+// Node, because the parity test reads the real tables through the script's file loader.
+import { describe, expect, it } from "vitest";
+import examples from "../../schemas/examples/leveled-text.valid.jsonl?raw";
+import { coverage as scriptCoverage, loadLemmaData } from "../../scripts/lib/lemma.mjs";
+import { checkCoverage, isShowable, MIN_KNOWN_SHARE, type CoverageTables } from "./coverage";
+
+// A tiny table in the shape of data/lemma/, so the rule tests need no data files.
+const lemma = (...pos: string[]) => ({ pos });
+const tables: CoverageTables = {
+  lemmas: new Map([
+    ["der", lemma("article")],
+    ["ich", lemma("pron")],
+    ["sein", lemma("det", "verb")],
+    ["sie", lemma("pron")],
+    ["Sie", lemma("pron")],
+    ["gehen", lemma("verb")],
+    ["hören", lemma("verb")],
+    ["gehören", lemma("verb")],
+    ["rufen", lemma("verb")],
+    ["an", lemma("prep")],
+    ["da", lemma("adv")],
+    ["Ticket", lemma("noun")],
+    ["Arm", lemma("noun")],
+    ["arm", lemma("adj")],
+    ["E-Mail", lemma("noun")],
+    ["Haus", lemma("noun")],
+    ["Karte", lemma("noun")],
+    ["Jemand", lemma("pron")],
+  ]),
+  forms: new Map([
+    ["die", ["der"]],
+    ["das", ["der"]],
+    ["seine", ["sein"]],
+    ["ist", ["sein"]],
+    ["ging", ["gehen"]],
+    ["rufe", ["rufen"]],
+    ["gehört", ["gehören", "hören"]],
+    ["Sie", ["Sie"]],
+    ["Arme", ["Arm"]],
+    ["arme", ["arm"]],
+  ]),
+};
+
+const check = (text: string, ...known: string[]) => checkCoverage(text, new Set(known), tables);
+
+describe("checkCoverage", () => {
+  it("counts tokens whose base word is known and lists the others with their count", () => {
+    expect(check("Ich ging. Ich ging da!", "ich")).toEqual({
+      knownShare: 2 / 5,
+      tokenCount: 5,
+      unknown: [
+        { lemma: "gehen", count: 2 },
+        { lemma: "da", count: 1 },
+      ],
+    });
+  });
+
+  it("does not count numbers or punctuation", () => {
+    expect(check("Ich, ich – 24 (2023) ___ ich?", "ich")).toEqual({ knownShare: 1, tokenCount: 3, unknown: [] });
+  });
+
+  it("keeps a hyphenated word as one token", () => {
+    expect(check("E-Mail")).toEqual({ knownShare: 0, tokenCount: 1, unknown: [{ lemma: "E-Mail", count: 1 }] });
+  });
+
+  it("counts closed-class words like any other word", () => {
+    expect(check("Die ist da.", "sein", "da").unknown).toEqual([{ lemma: "der", count: 1 }]);
+    expect(check("Die ist da.", "der", "sein", "da").knownShare).toBe(1);
+  });
+
+  it.each(["gehören", "hören"])("counts an ambiguous form as known when %s is known", (known) => {
+    expect(check("ich gehört", "ich", known).knownShare).toBe(1);
+  });
+
+  it("counts 'sein' as verb or possessive alike", () => {
+    expect(check("sein ist seine", "sein").knownShare).toBe(1);
+  });
+
+  it("counts 'Sie' as known when either 'Sie' or 'sie' is known", () => {
+    for (const known of ["Sie", "sie"]) {
+      expect(check("Sie ging. Ging Sie?", "gehen", known).knownShare).toBe(1);
+    }
+  });
+
+  it("tries the lower-case spelling of a capitalised form only at the start of a sentence", () => {
+    expect(check("Arme", "arm").knownShare).toBe(1);
+    expect(check("ich Arme", "ich", "arm").unknown).toEqual([{ lemma: "Arm", count: 1 }]);
+  });
+
+  it("joins a separable verb with a prefix later in the same sentence only", () => {
+    const known = ["ich", "der", "anrufen"];
+    expect(check("Ich rufe die an.", ...known).unknown).toEqual([{ lemma: "an", count: 1 }]);
+    expect(check("Ich rufe die. An!", ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
+  });
+
+  it.each([".", "!", "?", ":", ";", "…", "\n", " __ "])("does not join a verb to a prefix across %j", (end) => {
+    const known = ["ich", "der", "da", "anrufen"];
+    expect(check(`Ich rufe die${end} da an`, ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
+  });
+
+  it("does not join a verb to a prefix that stands before it", () => {
+    expect(check("da an ich rufe", "da", "an", "ich", "anrufen").unknown).toEqual([{ lemma: "rufen", count: 1 }]);
+  });
+
+  it("counts a known word the tables lack, even a capitalised one", () => {
+    expect(check("Krause", "Krause")).toEqual({ knownShare: 1, tokenCount: 1, unknown: [] });
+  });
+
+  it("counts a lower-case word no table knows", () => {
+    expect(check("ich blubb", "ich").unknown).toEqual([{ lemma: "blubb", count: 1 }]);
+  });
+
+  it("accepts an inflected form of a taught word the tables lack", () => {
+    // The whole result: a dropped word would leave the share at 1 but not the count at 2.
+    expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [] });
+  });
+
+  it("leaves names out of the count but not untaught compounds", () => {
+    expect(check("ich Krause Semesterticket", "ich")).toEqual({
+      knownShare: 0.5,
+      tokenCount: 2,
+      unknown: [{ lemma: "Semesterticket", count: 1 }],
+    });
+  });
+
+  it.each([
+    ["Uniticket", 1], // 3 letters before the noun
+    ["Exticket", 0], // 2 letters before it
+    ["Buskarte", 1], // noun of 5 letters
+    ["Gasthaus", 0], // noun of 4 letters
+    ["Irgendjemand", 0], // ends in a lemma that is no noun
+  ])("takes %s for a compound only if it ends in a long enough noun (%i)", (word, counted) => {
+    expect(check(word).tokenCount).toBe(counted);
+  });
+
+  it("reports nothing as known when there is no word to judge", () => {
+    for (const text of ["", "24. !", "Krause."]) {
+      expect(check(text, "ich")).toEqual({ knownShare: 0, tokenCount: 0, unknown: [] });
+    }
+  });
+});
+
+describe("isShowable", () => {
+  const share = (known: number, unknown: number) => check("ich ".repeat(known) + "da ".repeat(unknown), "ich");
+
+  it("shows a text only at 95% known words or more", () => {
+    expect(MIN_KNOWN_SHARE).toBe(0.95);
+    expect(isShowable(share(19, 1))).toBe(true);
+    expect(isShowable(share(20, 0))).toBe(true);
+    expect(isShowable(share(18, 1))).toBe(false); // 94.7%
+    expect(isShowable(share(189, 11))).toBe(false); // 94.5%
+  });
+
+  it("does not show an empty text", () => {
+    expect(isShowable(check(""))).toBe(false);
+  });
+});
+
+describe("parity with scripts/lib/lemma.mjs", () => {
+  const data = loadLemmaData();
+  const texts = examples
+    .split("\n")
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line) as { id: string; text: string });
+  // Different amounts of vocabulary, so both the known and the unknown paths are compared.
+  const knownSets = [0, 100, 1000].map(
+    (top) => new Set([...data.lemmas].filter(([, e]) => e.rank <= top).map(([word]) => word)),
+  );
+
+  it("reports the same unknown lemmas on the example texts", () => {
+    expect(texts.length).toBeGreaterThan(0);
+    for (const { id, text } of texts) {
+      for (const known of knownSets) {
+        const script = scriptCoverage(text, known, data);
+        const engine = checkCoverage(text, known, data);
+        const unknown = engine.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma));
+        expect(unknown.sort(), id).toEqual([...script.unknown].sort());
+        expect(engine.tokenCount, id).toBe(script.tokens);
+      }
+    }
+  });
+});

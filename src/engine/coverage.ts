@@ -1,0 +1,104 @@
+// The 95% rule (north star P3) as pure code. The word rules repeat scripts/lib/lemma.mjs,
+// which checks the curriculum; the parity test keeps the two from drifting apart (ADR 0007).
+
+/** North star section 2, P3: a generated text has 95% or more words the learner knows. */
+export const MIN_KNOWN_SHARE = 0.95;
+
+/** The part of the data/lemma/ tables the check reads. An adapter loads them. */
+export interface CoverageTables {
+  /** Keyed by lemma. */
+  lemmas: ReadonlyMap<string, { readonly pos: readonly string[] }>;
+  /** Word form to every lemma it may belong to. */
+  forms: ReadonlyMap<string, readonly string[]>;
+}
+
+export interface CoverageResult {
+  /** 0 to 1. A text with no word to judge scores 0, so it is never shown. */
+  knownShare: number;
+  /** Words judged: numbers, punctuation and names are not counted. */
+  tokenCount: number;
+  /** In order of first appearance. */
+  unknown: { lemma: string; count: number }[];
+}
+
+// Prefixes a separable verb leaves at the end of the clause: "Ich rufe dich an."
+const SEPARABLE_PREFIXES = new Set([
+  "ab", "an", "auf", "aus", "bei", "ein", "fest", "her", "hin", "los", "mit", "nach", "statt", "teil",
+  "um", "vor", "weg", "weiter", "zu", "zurück", "zusammen", "vorbei", "heraus", "herein", "hinaus",
+  "hinein", "herunter", "hinunter", "kennen", "spazieren", "fern", "frei", "hoch", "rein", "raus",
+]);
+// Endings tried on a taught word Wiktionary has no table for (a new compound).
+const ENDINGS = ["ern", "en", "es", "er", "se", "e", "n", "s"];
+
+const lower = (word: string) => word.toLocaleLowerCase("de");
+const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0));
+
+/** Sentences of word tokens. Digits and punctuation are dropped. */
+function tokenize(text: string): string[][] {
+  return text
+    .split(/[.!?:;…\n]+|_{2,}/u)
+    .map((sentence): string[] => sentence.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+    .filter((sentence) => sentence.length > 0);
+}
+
+/** Base words a token may belong to. At the start of a sentence both spellings count. */
+function candidates(token: string, tables: CoverageTables, sentenceInitial: boolean): readonly string[] {
+  const lookUp = (word: string) => tables.forms.get(word) ?? (tables.lemmas.has(word) ? [word] : []);
+  const exact = lookUp(token);
+  if (!isCapitalised(token) || (exact.length > 0 && !sentenceInitial)) return exact;
+  return [...new Set([...exact, ...lookUp(lower(token))])];
+}
+
+/** An unknown capitalised word ending in a noun is an untaught compound, not a name. */
+function endsInNoun(token: string, tables: CoverageTables): boolean {
+  for (let cut = 3; cut <= token.length - 5; cut++) {
+    const tail = token.charAt(cut).toLocaleUpperCase("de") + token.slice(cut + 1);
+    if (tables.lemmas.get(tail)?.pos.includes("noun")) return true;
+  }
+  return false;
+}
+
+/**
+ * Share of the words of `text` whose base word is in `known`. An ambiguous form
+ * counts as known when any of its lemmas is known. Closed-class words get no
+ * free pass: they must be in `known` like any other word.
+ */
+export function checkCoverage(text: string, known: ReadonlySet<string>, tables: CoverageTables): CoverageResult {
+  let tokenCount = 0;
+  let knownCount = 0;
+  const unknown = new Map<string, number>();
+
+  for (const sentence of tokenize(text)) {
+    sentence.forEach((token, i) => {
+      const lemmas = candidates(token, tables, i === 0);
+      const isKnown =
+        known.has(token) ||
+        known.has(lower(token)) ||
+        lemmas.some((lemma) => known.has(lemma)) ||
+        // "rufe ... an" -> anrufen
+        sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
+        ENDINGS.some((e) => token.endsWith(e) && known.has(token.slice(0, -e.length)));
+      // A capitalised word no table knows is taken for a name and not counted.
+      if (!isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables)) return;
+
+      tokenCount++;
+      if (isKnown) {
+        knownCount++;
+        return;
+      }
+      const lemma = lemmas[0] ?? token;
+      unknown.set(lemma, (unknown.get(lemma) ?? 0) + 1);
+    });
+  }
+
+  return {
+    knownShare: tokenCount === 0 ? 0 : knownCount / tokenCount,
+    tokenCount,
+    unknown: [...unknown].map(([lemma, count]) => ({ lemma, count })),
+  };
+}
+
+/** Whether the learner may be shown the text this result was measured on. */
+export function isShowable(result: CoverageResult): boolean {
+  return result.knownShare >= MIN_KNOWN_SHARE;
+}
