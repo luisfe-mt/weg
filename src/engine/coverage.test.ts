@@ -21,6 +21,12 @@ const tables: CoverageTables = {
     ["an", lemma("prep")],
     ["da", lemma("adv")],
     ["Ticket", lemma("noun")],
+    ["Arm", lemma("noun")],
+    ["arm", lemma("adj")],
+    ["E-Mail", lemma("noun")],
+    ["Haus", lemma("noun")],
+    ["Karte", lemma("noun")],
+    ["Jemand", lemma("pron")],
   ]),
   forms: new Map([
     ["die", ["der"]],
@@ -31,6 +37,8 @@ const tables: CoverageTables = {
     ["rufe", ["rufen"]],
     ["gehört", ["gehören", "hören"]],
     ["Sie", ["Sie"]],
+    ["Arme", ["Arm"]],
+    ["arme", ["arm"]],
   ]),
 };
 
@@ -52,6 +60,10 @@ describe("checkCoverage", () => {
     expect(check("Ich, ich – 24 (2023) ___ ich?", "ich")).toEqual({ knownShare: 1, tokenCount: 3, unknown: [] });
   });
 
+  it("keeps a hyphenated word as one token", () => {
+    expect(check("E-Mail")).toEqual({ knownShare: 0, tokenCount: 1, unknown: [{ lemma: "E-Mail", count: 1 }] });
+  });
+
   it("counts closed-class words like any other word", () => {
     expect(check("Die ist da.", "sein", "da").unknown).toEqual([{ lemma: "der", count: 1 }]);
     expect(check("Die ist da.", "der", "sein", "da").knownShare).toBe(1);
@@ -71,14 +83,37 @@ describe("checkCoverage", () => {
     }
   });
 
+  it("tries the lower-case spelling of a capitalised form only at the start of a sentence", () => {
+    expect(check("Arme", "arm").knownShare).toBe(1);
+    expect(check("ich Arme", "ich", "arm").unknown).toEqual([{ lemma: "Arm", count: 1 }]);
+  });
+
   it("joins a separable verb with a prefix later in the same sentence only", () => {
     const known = ["ich", "der", "anrufen"];
     expect(check("Ich rufe die an.", ...known).unknown).toEqual([{ lemma: "an", count: 1 }]);
     expect(check("Ich rufe die. An!", ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
   });
 
+  it.each([".", "!", "?", ":", ";", "…", "\n", " __ "])("does not join a verb to a prefix across %j", (end) => {
+    const known = ["ich", "der", "da", "anrufen"];
+    expect(check(`Ich rufe die${end} da an`, ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
+  });
+
+  it("does not join a verb to a prefix that stands before it", () => {
+    expect(check("da an ich rufe", "da", "an", "ich", "anrufen").unknown).toEqual([{ lemma: "rufen", count: 1 }]);
+  });
+
+  it("counts a known word the tables lack, even a capitalised one", () => {
+    expect(check("Krause", "Krause")).toEqual({ knownShare: 1, tokenCount: 1, unknown: [] });
+  });
+
+  it("counts a lower-case word no table knows", () => {
+    expect(check("ich blubb", "ich").unknown).toEqual([{ lemma: "blubb", count: 1 }]);
+  });
+
   it("accepts an inflected form of a taught word the tables lack", () => {
-    expect(check("die Mietvertrags", "der", "Mietvertrag").knownShare).toBe(1);
+    // The whole result: a dropped word would leave the share at 1 but not the count at 2.
+    expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [] });
   });
 
   it("leaves names out of the count but not untaught compounds", () => {
@@ -87,6 +122,16 @@ describe("checkCoverage", () => {
       tokenCount: 2,
       unknown: [{ lemma: "Semesterticket", count: 1 }],
     });
+  });
+
+  it.each([
+    ["Uniticket", 1], // 3 letters before the noun
+    ["Exticket", 0], // 2 letters before it
+    ["Buskarte", 1], // noun of 5 letters
+    ["Gasthaus", 0], // noun of 4 letters
+    ["Irgendjemand", 0], // ends in a lemma that is no noun
+  ])("takes %s for a compound only if it ends in a long enough noun (%i)", (word, counted) => {
+    expect(check(word).tokenCount).toBe(counted);
   });
 
   it("reports nothing as known when there is no word to judge", () => {
