@@ -16,8 +16,10 @@ export interface PointDrill extends Drill {
   errorTags: ErrorTag[];
 }
 
+/** `near` carries an error only for a missing comma on a punctuation point. */
 export type DrillCheck =
-  | { verdict: "correct" | "near"; preferred: string }
+  | { verdict: "correct"; preferred: string }
+  | { verdict: "near"; preferred: string; error?: ErrorEntry }
   | { verdict: "wrong"; preferred: string; error: ErrorEntry };
 
 /**
@@ -85,23 +87,50 @@ function words(text: string): string {
   return normaliseAnswer(text).toLocaleLowerCase("de").replace(/\p{P}/gu, " ").replace(/\s+/g, " ").trim();
 }
 
+/** Each comma as the number of words before it, so that two spellings of a sentence compare. */
+function commas(text: string): number[] {
+  let count = 0;
+  return text
+    .split(",")
+    .slice(0, -1)
+    .map((part) => (count += words(part).split(" ").filter(Boolean).length));
+}
+
+/** The commas that must be there. Before "und" and "oder" they are optional between main clauses. */
+function requiredCommas(answer: string): number[] {
+  const all = words(answer).split(" ");
+  return commas(answer).filter((position) => all[position] !== "und" && all[position] !== "oder");
+}
+
 /** `say` drills are checked like the others: the learner types until there is speech input. */
 export function checkDrill(drill: PointDrill, answer: string, clock: Clock): DrillCheck {
   const preferred = drill.answers[0]!; // the schema asks for at least one
   const typed = normaliseAnswer(answer);
   if (drill.answers.some((a) => normaliseAnswer(a) === typed)) return { verdict: "correct", preferred };
 
-  const typedWords = words(answer);
-  if (typedWords !== "" && drill.answers.some((a) => words(a) === typedWords)) return { verdict: "near", preferred };
-
-  const error: ErrorEntry = {
+  const entry = (tags: ErrorTag[], right: string): ErrorEntry => ({
     at: clock.now().toISOString(),
     source: "drill",
     sublevelId: drill.sublevelId,
     grammarPointId: drill.grammarPointId,
-    tags: drill.errorTags,
+    tags,
     wrong: answer,
-    right: preferred,
-  };
-  return { verdict: "wrong", preferred, error };
+    right,
+  });
+  const wrong: DrillCheck = { verdict: "wrong", preferred, error: entry(drill.errorTags, preferred) };
+  // Copying the prompt is not an answer, even where only commas or capitals were to be added.
+  if (typed === normaliseAnswer(drill.prompt)) return wrong;
+
+  const typedWords = words(answer);
+  const sameWords = drill.answers.filter((a) => words(a) === typedWords);
+  const closest = sameWords[0];
+  if (typedWords === "" || closest === undefined) return wrong;
+
+  // In a `complete` drill a comma may only separate two gaps.
+  if (drill.type !== "complete" && drill.errorTags.includes("punctuation")) {
+    const typedCommas = new Set(commas(answer));
+    const complete = sameWords.some((a) => requiredCommas(a).every((position) => typedCommas.has(position)));
+    if (!complete) return { verdict: "near", preferred, error: entry(["punctuation"], closest) };
+  }
+  return { verdict: "near", preferred };
 }

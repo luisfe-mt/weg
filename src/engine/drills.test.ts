@@ -133,7 +133,7 @@ describe("checkDrill", () => {
     expect(verdict(answers, "ich bleibe zu Hause, weil ich krank bin")).toBe("near");
     expect(verdict(answers, "Ich bleibe zu Hause weil ich krank bin!")).toBe("near");
     expect(verdict(["Wo wohnst du?"], "Wo wohnst du")).toBe("near");
-    expect(checkDrill(drillWith(answers), "weil ich krank bin bleibe ich zu hause", clock)).toEqual({
+    expect(checkDrill(drillWith(answers), "weil ich krank bin, bleibe ich zu hause", clock)).toEqual({
       verdict: "near",
       preferred: answers[0],
     });
@@ -155,6 +155,18 @@ describe("checkDrill", () => {
     });
   });
 
+  it("counts the prompt typed back as wrong, also when only commas or capitals are missing", () => {
+    const drill = { ...drillWith(["Ich frage, um zu lernen."]), prompt: "Ich frage um zu lernen." };
+    expect(checkDrill(drill, "  Ich frage um zu lernen ", clock)).toMatchObject({
+      verdict: "wrong",
+      error: { tags: ["word-order", "punctuation"], right: "Ich frage, um zu lernen." },
+    });
+  });
+
+  it("accepts the prompt when it is itself a listed answer", () => {
+    expect(checkDrill({ ...drillWith(["Ja."]), prompt: "Ja." }, "Ja", clock).verdict).toBe("correct");
+  });
+
   it("does not forgive spelling, joined words or an empty answer", () => {
     expect(verdict(["heißt"], "heisst")).toBe("wrong");
     expect(verdict(["zurückruft"], "zurück ruft")).toBe("wrong");
@@ -167,6 +179,74 @@ describe("checkDrill", () => {
   it("takes a typed answer for a say drill", () => {
     const say = drillWith(["Ich bin Ana. Ich bin aus Peru."], "say");
     expect(checkDrill(say, "Ich bin Ana. Ich bin aus Peru", clock).verdict).toBe("correct");
+  });
+});
+
+describe("checkDrill with a missing comma", () => {
+  const check = (answers: string[], answer: string) => checkDrill(drillWith(answers), answer, clock);
+  const logged = (answers: string[], answer: string) => {
+    const result = check(answers, answer);
+    expect(result.verdict).toBe("near");
+    return "error" in result;
+  };
+  const weilAnswer = ["Ich bleibe zu Hause, weil ich krank bin."];
+
+  it("stays near and logs the comma as punctuation only", () => {
+    expect(check(weilAnswer, "Ich bleibe zu Hause weil ich krank bin")).toEqual({
+      verdict: "near",
+      preferred: weilAnswer[0],
+      error: {
+        at: "2026-01-15T09:00:00.000Z",
+        source: "drill",
+        sublevelId: "A2.2",
+        grammarPointId: "g-subordinate-weil",
+        tags: ["punctuation"],
+        wrong: "Ich bleibe zu Hause weil ich krank bin",
+        right: weilAnswer[0],
+      },
+    });
+  });
+
+  it("logs a comma in the wrong place, but no extra one and no capital", () => {
+    expect(logged(weilAnswer, "Ich bleibe zu, Hause weil ich krank bin")).toBe(true);
+    expect(logged(weilAnswer, "Ich bleibe, zu Hause, weil ich krank bin")).toBe(false);
+    expect(logged(weilAnswer, "ich bleibe zu hause, weil ich krank bin")).toBe(false);
+  });
+
+  it("logs nothing when the point is not about punctuation", () => {
+    const drill = { ...drillWith(weilAnswer), errorTags: ["word-order" as const] };
+    expect(checkDrill(drill, "Ich bleibe zu Hause weil ich krank bin", clock)).not.toHaveProperty("error");
+  });
+
+  it("skips complete drills, where a comma may only separate two gaps", () => {
+    const drill = drillWith(["ob, Wenn"], "complete");
+    expect(checkDrill(drill, "ob Wenn", clock)).toEqual({ verdict: "near", preferred: "ob, Wenn" });
+  });
+
+  it("never logs the comma before und or oder, but still the others", () => {
+    expect(logged(["Ich koche, und du isst."], "Ich koche und du isst")).toBe(false);
+    expect(logged(["Komm, oder bleib."], "Komm oder bleib")).toBe(false);
+    expect(logged(["Er sagt, er kocht, und isst."], "Er sagt er kocht und isst")).toBe(true);
+    expect(logged(["Ich lache, undankbar ist er."], "Ich lache undankbar ist er")).toBe(true);
+  });
+
+  it("logs the comma before an extended infinitive with zu", () => {
+    expect(logged(["Ich habe vor, in Berlin zu studieren."], "Ich habe vor in Berlin zu studieren")).toBe(true);
+  });
+
+  it("is content with the commas of any one answer that has these words", () => {
+    const either = ["Er hofft heute, bald zu kommen.", "Er hofft, heute bald zu kommen."];
+    expect(logged(either, "er hofft, heute bald zu kommen")).toBe(false);
+    expect(logged(either, "Er hofft heute, bald zu kommen!")).toBe(false);
+    expect(logged(either, "Er hofft heute bald zu kommen")).toBe(true);
+  });
+
+  it("compares only with the answers whose words match, and names that one", () => {
+    const answers = ["Krank bin ich.", "Ich bleibe, weil ich krank bin."];
+    expect(check(answers, "Ich bleibe weil ich krank bin")).toMatchObject({
+      preferred: answers[0],
+      error: { right: answers[1] },
+    });
   });
 });
 
@@ -184,12 +264,24 @@ describe("every drill in the curriculum", () => {
     expect(rejected).toEqual([]);
   });
 
-  // Retyping the prompt can be "near": where only commas or capitals were to be added, and in
-  // build drills whose pieces already stand in order. It must never count as correct.
-  it("does not accept an empty answer, or take the prompt typed back as correct", () => {
-    const accepted = all.filter(
-      (d) => checkDrill(d, "", clock).verdict !== "wrong" || checkDrill(d, d.prompt, clock).verdict === "correct",
-    );
+  it("counts an empty answer and the prompt typed back as wrong", () => {
+    const accepted = all.filter((d) => [d.prompt, ""].some((a) => checkDrill(d, a, clock).verdict !== "wrong"));
     expect(accepted).toEqual([]);
+  });
+
+  it("logs the commas left out of an answer on punctuation points, outside complete drills", () => {
+    const unexpected = all
+      .filter((d) => d.errorTags.includes("punctuation"))
+      .flatMap((d) =>
+        d.answers
+          .filter((answer) => {
+            const result = checkDrill(d, answer.replaceAll(",", ""), clock);
+            if (result.verdict !== "near") return false; // no comma to remove, or the prompt itself
+            const owed = d.type !== "complete" && /,(?!\s*(und|oder)\s)/.test(answer);
+            return ("error" in result) !== owed;
+          })
+          .map((answer) => `${d.grammarPointId}: ${answer}`),
+      );
+    expect(unexpected).toEqual([]);
   });
 });
