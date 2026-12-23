@@ -143,12 +143,12 @@ Five subagents live in `.claude/agents/`:
 
 ## Autonomy
 
-LuisFe approved this on 23 Dec 2026. An orchestrator session plans, delegates, checks and merges; it does not write code or content itself. While it runs, this section replaces the "wait for go" and "never merge" steps of `/next-sprint`. Every other rule in this file still holds.
+LuisFe approved this on 23 Dec 2026. An orchestrator session plans, delegates, checks and merges; it does not write code or content itself. While it runs, this section replaces the "wait for go" and "never merge" steps of `/next-sprint`, and the places in `docs/build-plan.md` and `.claude/agents/` that say LuisFe merges. Every other rule in this file still holds.
 
 - **Order:** milestone by milestone: Core loop, then Speak + write, then Full path + release. First priority: A2.2 lesson 1 visible and usable on screen.
 - **Picking work:** take the next issues whose dependencies are closed and whose files do not overlap. At most 2 builder subagents run at a time, each in its own git worktree. One issue = one PR with tests.
 - **Review and merge:** a reviewer subagent, never the author, checks every PR. The orchestrator merges when CI and the reviewer both pass, then closes the issue.
-- **Status:** `docs/STATUS.md` is kept current with every merge. Each issue PR updates its own row, so the change lands with the merge.
+- **Status:** the orchestrator updates `docs/STATUS.md` after every merge, in a small status-only PR. Issue PRs do not touch it, so parallel PRs cannot conflict on it.
 - **Two strikes:** if a PR fails twice, stop working on it, comment why on the issue, and move on.
 - **Stop and wait for LuisFe only when:**
   - a milestone is finished: give a 5-line summary and what to try with `npm run tauri dev`;

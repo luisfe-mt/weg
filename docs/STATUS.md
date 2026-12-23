@@ -1,10 +1,10 @@
 # Weg: status
 
-The orchestrator reads this file first after an interruption. Each issue PR updates its own row; the rules are in `CLAUDE.md`, section Autonomy.
+The orchestrator reads this file first after an interruption. The orchestrator updates it after every merge; the rules are in `CLAUDE.md`, section Autonomy.
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**Next up:** #19 and #18, then #20, #21, #22 and #23, then set 2.
+**In progress:** #18 and #19. **Next up:** #20, #21, #22 and #23, then set 2.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -12,8 +12,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 | Issue | Title | Depends on | State |
 | --- | --- | --- | --- |
-| #18 | Content: typed loader for curriculum/ with validation at load | none | todo |
-| #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | todo |
+| #18 | Content: typed loader for curriculum/ with validation at load | none | in progress |
+| #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | in progress |
 | #20 | Migration 0002: core-loop tables, and migrations registered from the folder | none | todo |
 | #21 | Engine: coverage checker (share of known words in a German text) | none | todo |
 | #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | todo |
@@ -72,7 +72,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #23 or #55.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #23 or #55. #4 must not run alongside #55 either.
 
 ## Open questions for LuisFe
 
