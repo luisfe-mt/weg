@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #23 (PR #76), #24 and #26. **Next up:** #30 (after #23), #25, #27, #28 and #29, then the session blocks.
+**In progress:** #24 (PR #79), #25 and #27. **Next up:** #30 (planner), then #39 (Today screen), #28, #29 and the session blocks.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -17,11 +17,11 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #20 | Migration 0002: core-loop tables, and migrations registered from the folder | none | done (PR #72) |
 | #21 | Engine: coverage checker (share of known words in a German text) | none | done (PR #70) |
 | #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | done (PR #75) |
-| #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | in progress |
+| #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | done (PR #76) |
 | #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | in progress |
-| #25 | Engine: today's grammar point and its drills | #18, #19 | todo |
-| #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | in progress |
-| #27 | Rust: key store, ai_request and grammar_check commands | #19 | todo |
+| #25 | Engine: today's grammar point and its drills | #18, #19 | in progress |
+| #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | done (PR #78) |
+| #27 | Rust: key store, ai_request and grammar_check commands | #19 | in progress |
 | #28 | Engine: generated reading text with coverage check and repair | #19, #21 | todo |
 | #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | todo |
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | todo |
