@@ -141,6 +141,21 @@ Five subagents live in `.claude/agents/`:
 | `eval-runner` | Runs the AI evals and updates the scoreboard | `evals/` results only |
 | `reviewer` | Reviews a change against this file | Nothing; reports |
 
+## Autonomy
+
+LuisFe approved this on 23 Dec 2026. An orchestrator session plans, delegates, checks and merges; it does not write code or content itself. While it runs, this section replaces the "wait for go" and "never merge" steps of `/next-sprint`. Every other rule in this file still holds.
+
+- **Order:** milestone by milestone: Core loop, then Speak + write, then Full path + release. First priority: A2.2 lesson 1 visible and usable on screen.
+- **Picking work:** take the next issues whose dependencies are closed and whose files do not overlap. At most 2 builder subagents run at a time, each in its own git worktree. One issue = one PR with tests.
+- **Review and merge:** a reviewer subagent, never the author, checks every PR. The orchestrator merges when CI and the reviewer both pass, then closes the issue.
+- **Status:** `docs/STATUS.md` is kept current with every merge. Each issue PR updates its own row, so the change lands with the merge.
+- **Two strikes:** if a PR fails twice, stop working on it, comment why on the issue, and move on.
+- **Stop and wait for LuisFe only when:**
+  - a milestone is finished: give a 5-line summary and what to try with `npm run tauri dev`;
+  - a decision is about content quality, licences, money, LuisFe's accounts, API keys or privacy.
+- **Never** change files in `gold/`. Never add payments, accounts or ads: the app stays free.
+- **After an interruption**, on "continue", read `docs/STATUS.md` and pick up from there.
+
 ## Git
 
 - Branch names: `<issue number>-<short-slug>`. Commit messages: imperative, one line, then why if it is not obvious.
