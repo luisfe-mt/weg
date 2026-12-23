@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #22 and #31. **Next up:** #23, then the rest of set 2.
+**In progress:** #23 (PR #76), #24 and #26. **Next up:** #30 (after #23), #25, #27, #28 and #29, then the session blocks.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -16,16 +16,16 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | done (PR #68) |
 | #20 | Migration 0002: core-loop tables, and migrations registered from the folder | none | done (PR #72) |
 | #21 | Engine: coverage checker (share of known words in a German text) | none | done (PR #70) |
-| #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | in progress |
-| #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | todo |
-| #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | todo |
+| #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | done (PR #75) |
+| #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | in progress |
+| #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | in progress |
 | #25 | Engine: today's grammar point and its drills | #18, #19 | todo |
-| #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | todo |
+| #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | in progress |
 | #27 | Rust: key store, ai_request and grammar_check commands | #19 | todo |
 | #28 | Engine: generated reading text with coverage check and repair | #19, #21 | todo |
 | #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | todo |
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | todo |
-| #31 | App shell: navigation, Session frame and screen placeholders | #19 | in progress |
+| #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | todo |
 | #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | todo |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31 | todo |
@@ -77,5 +77,6 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 ## Open questions for LuisFe
 
 - PR #17 (nightly eval scoreboard) is open and its checks wait for approval in GitHub Actions. The app may only use a model for a role once the scoreboard on `main` admits it.
-- **The 95% known-words rule has a gap (#28).** A capitalised word that the word tables lack is taken for a name and not counted, for example "Mensaamt" or "Kautionsgeld". A generated text can then pass the check with hard words in it. The plan is for #28 to report such words instead of ignoring them.
+- **The 95% known-words rule has a gap (#28).** A capitalised word that the word tables lack, and that does not end in a known noun of five or more letters, is taken for a name and not counted, for example "Mensaamt" or "Kautionsgeld". A generated text can then pass the check with hard words in it. The plan is for #28 to report such words instead of ignoring them.
 - **Hand-checked sentences for the word lookup.** ADR 0007 asks for a set of sentences with their expected base words before the 95% rule decides on real texts. No issue covers it yet, and agents may not change `gold/`. Do you want one, and who checks it?
+- **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
