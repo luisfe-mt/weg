@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sanitizeAiText } from "@/lib/sanitize";
 import type { AiError, AiFailureKind, L1 } from "@/ports/ai-gateway";
@@ -16,9 +17,10 @@ const TEXT = {
     en: "Nothing can be saved yet: storage is not connected.",
     es: "Todavía no se puede guardar nada: el almacenamiento no está conectado.",
   },
+  // North star P7. Audio of a task can be a recording, so "apart from that" comes last.
   sent: {
-    en: "When you are online, Weg sends the text or audio of one task to the AI provider you chose. Texts you write are also sent to LanguageTool (api.languagetool.org) to check the grammar. Your progress and recordings stay on this computer.",
-    es: "Cuando hay conexión, Weg envía el texto o el audio de una sola tarea al proveedor de IA que hayas elegido. Los textos que escribes también se envían a LanguageTool (api.languagetool.org) para revisar la gramática. Tu progreso y tus grabaciones se quedan en este ordenador.",
+    en: "When you are online, Weg sends the text or audio of one task to the AI provider you chose, and texts you write to LanguageTool (api.languagetool.org) to check the grammar. Apart from that, your progress and your recordings stay on this computer.",
+    es: "Cuando hay conexión, Weg envía el texto o el audio de una tarea al proveedor de IA que hayas elegido, y los textos que escribes a LanguageTool (api.languagetool.org) para revisar la gramática. Aparte de eso, tu progreso y tus grabaciones se quedan en este ordenador.",
   },
   providerSaved: { en: "Provider saved.", es: "Proveedor guardado." },
   providerNotSaved: {
@@ -29,7 +31,7 @@ const TEXT = {
     en: "The saved provider could not be read. Restart Weg, or save the provider again.",
     es: "No se ha podido leer el proveedor guardado. Reinicia Weg o guarda el proveedor otra vez.",
   },
-  providerFirst: { en: "Save a provider first.", es: "Primero guarda un proveedor." },
+  providerFirst: { en: "Save the provider first.", es: "Primero guarda el proveedor." },
   localKey: {
     en: "A server on this computer needs no real key, but Weg needs one of at least 8 characters. Type any, for example local-server.",
     es: "Un servidor en este ordenador no necesita una clave real, pero Weg pide una de al menos 8 caracteres. Escribe cualquiera, por ejemplo local-server.",
@@ -42,6 +44,12 @@ const TEXT = {
     en: "No key saved for this address. Paste the key from your provider below and save it.",
     es: "No hay ninguna clave guardada para esta dirección. Pega abajo la clave de tu proveedor y guárdala.",
   },
+  keySaved: { en: "Your key is saved.", es: "Tu clave está guardada." },
+  keyReplaced: {
+    en: "New key saved. It replaced the old one.",
+    es: "Se ha guardado la clave nueva. Ha sustituido a la anterior.",
+  },
+  keyDeleted: { en: "Key deleted.", es: "Clave borrada." },
   keyEmpty: { en: "Paste a key first.", es: "Primero pega una clave." },
   keyNotSaved: {
     en: "The key was not saved. Copy it again, all of it and without spaces, and paste it here. If it still fails, restart Weg.",
@@ -60,8 +68,8 @@ const TEXT = {
     es: "La clave de tu proveedor anterior sigue guardada en este ordenador. Si ya no la necesitas, bórrala.",
   },
   checkSends: {
-    en: "“Check key” sends one short test sentence to your provider.",
-    es: "«Check key» envía una frase corta de prueba a tu proveedor.",
+    en: "“Check key” sends a short test request to your provider.",
+    es: "«Check key» envía una pequeña petición de prueba a tu proveedor.",
   },
   checking: { en: "Checking…", es: "Comprobando…" },
   checkWorks: { en: "The provider accepted the key.", es: "El proveedor ha aceptado la clave." },
@@ -70,8 +78,12 @@ const TEXT = {
     es: "No se ha encontrado ninguna clave para este proveedor. Pega tu clave y guárdala.",
   },
   checkRefused: {
-    en: "The provider refused the request. The key may be wrong: copy it again and save it. If the key is right, check the address or try later.",
-    es: "El proveedor ha rechazado la petición. Puede que la clave sea incorrecta: cópiala otra vez y guárdala. Si la clave es correcta, revisa la dirección o inténtalo más tarde.",
+    en: "The provider refused the request. The key may be wrong, or the provider may have a problem. Copy the key again and save it, or try later.",
+    es: "El proveedor ha rechazado la petición. Puede que la clave sea incorrecta o que el proveedor tenga un problema. Copia la clave otra vez y guárdala, o inténtalo más tarde.",
+  },
+  checkUnclear: {
+    en: "The provider answered, but not in a usable way, so Weg cannot tell whether the key works. Try again later.",
+    es: "El proveedor ha respondido, pero la respuesta no sirve, así que Weg no sabe si la clave funciona. Inténtalo más tarde.",
   },
   checkNetwork: {
     en: "The provider could not be reached. Check your internet connection (or that your local server is running) and try again.",
@@ -97,6 +109,10 @@ const TEXT = {
     en: "How long one daily session takes: 45 to 120 minutes.",
     es: "Cuánto dura la sesión diaria: de 45 a 120 minutos.",
   },
+  minutesDefault: {
+    en: "Not saved yet: 75 minutes is only the default. Press “Save minutes” to keep it.",
+    es: "Todavía sin guardar: 75 minutos es solo el valor inicial. Pulsa «Save minutes» para guardarlo.",
+  },
   minutesInvalid: {
     en: "Not saved. Enter a whole number from 45 to 120.",
     es: "No se ha guardado. Escribe un número entero entre 45 y 120.",
@@ -113,18 +129,19 @@ const TEXT = {
 } satisfies Record<string, Record<L1, string>>;
 
 type TextId = keyof typeof TEXT;
-type Notice = { id: TextId; alert?: boolean; detail?: string };
+type Notice = { id: TextId; detail?: string };
+/** Shows a message in the one status region, or empties it. */
+type Say = (id: TextId | undefined) => void;
 
-/** How a failed key check reads. An unusable answer still means the provider accepted the key. */
-const CHECK_FAILURES: Record<AiFailureKind, Notice> = {
-  "no-key": { id: "checkNoKey", alert: true },
-  http: { id: "checkRefused", alert: true },
-  network: { id: "checkNetwork", alert: true },
-  offline: { id: "checkOfflineMode", alert: true },
-  "rate-limited": { id: "checkRateLimited", alert: true },
-  "role-blocked": { id: "checkNotMade", alert: true },
-  "budget-exceeded": { id: "checkNotMade", alert: true },
-  "invalid-output": { id: "checkWorks" },
+const CHECK_FAILURES: Record<AiFailureKind, TextId> = {
+  "no-key": "checkNoKey",
+  http: "checkRefused",
+  network: "checkNetwork",
+  offline: "checkOfflineMode",
+  "rate-limited": "checkRateLimited",
+  "role-blocked": "checkNotMade",
+  "budget-exceeded": "checkNotMade",
+  "invalid-output": "checkUnclear",
 };
 
 /** An error's message as plain text, without the key should anything ever repeat it. */
@@ -146,33 +163,46 @@ function Explain({ id, l1 }: { id: TextId; l1?: L1 }) {
   ));
 }
 
-function Message({ notice, l1, children }: { notice?: Notice; l1?: L1; children?: ReactNode }) {
+/** A problem: a border and a sign set it apart from explanations, not only a colour. */
+function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
   if (!notice) return null;
   return (
-    <div role={notice.alert ? "alert" : "status"}>
-      <Explain id={notice.id} l1={l1} />
-      {notice.detail && <p className="text-sm text-muted-foreground">{notice.detail}</p>}
-      {children}
+    <div role="alert" className="flex gap-3 rounded-md border-2 border-destructive p-3">
+      <TriangleAlert aria-hidden="true" className="mt-1 size-5 shrink-0" />
+      <div>
+        <Explain id={notice.id} l1={l1} />
+        {notice.detail && <p className="text-sm text-muted-foreground">{notice.detail}</p>}
+      </div>
     </div>
   );
 }
 
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
-function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
+function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: Say }) {
   const provider = services?.provider;
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState<string>();
+  const [savingProvider, setSavingProvider] = useState(false);
   const [custom, setCustom] = useState(false);
   const [url, setUrl] = useState("");
   // By address, so a slow answer about one provider is never shown for another.
   const [keys, setKeys] = useState<Record<string, boolean | "unreadable">>({});
-  const [providerNotice, setProviderNotice] = useState<Notice>();
-  const [keyNotice, setKeyNotice] = useState<Notice>();
-  const [check, setCheck] = useState<Notice>();
+  const [providerAlert, setProviderAlert] = useState<Notice>();
+  const [keyAlert, setKeyAlert] = useState<Notice>();
+  const [checkAlert, setCheckAlert] = useState<Notice>();
   // Uncontrolled on purpose: the key is never React state or a DOM attribute.
   const keyField = useRef<HTMLInputElement>(null);
+  // `saved` for code that runs after waiting: its message may be about an earlier provider.
+  const current = useRef<string>(undefined);
+  const savingKey = useRef(false);
   // Counts checks, so that an answer about an earlier key or provider is dropped.
   const latestCheck = useRef(0);
+  const checking = useRef(false);
+
+  function show(address: string) {
+    current.current = address;
+    setSaved(address);
+  }
 
   async function readKey(address: string) {
     const answer = await provider?.hasKey(address).catch(() => "unreadable" as const);
@@ -184,44 +214,51 @@ function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
       ?.getProvider()
       .then(async (address) => {
         if (!address) return;
-        setSaved(address);
+        show(address);
         if (address !== GROQ_URL) {
           setCustom(true);
           setUrl(address);
         }
         await readKey(address);
       })
-      .catch((e: unknown) => setProviderNotice({ id: "providerUnreadable", alert: true, detail: errorText(e) }))
+      .catch((e: unknown) => setProviderAlert({ id: "providerUnreadable", detail: errorText(e) }))
       .finally(() => setLoading(false));
-    // readKey only wraps `provider`.
+    // show and readKey only wrap `provider` and state setters.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [provider]);
 
   function forgetCheck() {
     latestCheck.current++;
-    setCheck(undefined);
+    checking.current = false;
+    setCheckAlert(undefined);
+    say(undefined);
   }
 
   async function saveProvider(event: FormEvent) {
     event.preventDefault();
-    if (!provider) return;
+    if (!provider || savingProvider) return;
     const wanted = custom ? url : GROQ_URL;
+    setSavingProvider(true);
+    setProviderAlert(undefined);
+    say(undefined);
     try {
       await provider.setProvider(wanted);
-      // Rust stores one spelling of the address, and files the key under it.
-      const address = (await provider.getProvider()) ?? wanted;
-      if (address !== saved) {
+      // Rust stores one spelling of the address. The provider is saved even if reading it fails.
+      const address = (await provider.getProvider().catch(() => undefined)) ?? wanted;
+      if (address !== current.current) {
         // A key pasted for the last provider must not go to this one.
         if (keyField.current) keyField.current.value = "";
-        setKeyNotice(undefined);
+        setKeyAlert(undefined);
         forgetCheck();
       }
-      setSaved(address);
+      show(address);
       if (custom) setUrl(address);
-      setProviderNotice({ id: "providerSaved" });
+      say("providerSaved");
       await readKey(address);
     } catch (e) {
-      setProviderNotice({ id: "providerNotSaved", alert: true, detail: errorText(e) });
+      setProviderAlert({ id: "providerNotSaved", detail: errorText(e) });
+    } finally {
+      setSavingProvider(false);
     }
   }
 
@@ -232,18 +269,23 @@ function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
     const key = field.value.trim();
     field.value = "";
     field.focus();
-    forgetCheck();
     if (!key) {
-      setKeyNotice({ id: "keyEmpty", alert: true });
+      // A second press of the button finds the field already empty.
+      if (hasKey !== true && !savingKey.current) setKeyAlert({ id: "keyEmpty" });
       return;
     }
+    forgetCheck();
+    setKeyAlert(undefined);
+    const replaces = hasKey === true;
+    savingKey.current = true;
     try {
       await provider.saveKey(saved, key);
-      setKeyNotice(undefined);
+      if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
-      setKeyNotice({ id: "keyNotSaved", alert: true, detail: errorText(e, key) });
+      if (current.current === saved) setKeyAlert({ id: "keyNotSaved", detail: errorText(e, key) });
     }
     await readKey(saved);
+    savingKey.current = false;
   }
 
   async function deleteKey(address: string) {
@@ -251,33 +293,43 @@ function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
     // The button pressed is about to disappear.
     keyField.current?.focus();
     forgetCheck();
+    setKeyAlert(undefined);
+    const shown = current.current;
     try {
       await provider.deleteKey(address);
-      setKeyNotice(undefined);
+      if (current.current === shown) say("keyDeleted");
     } catch (e) {
-      setKeyNotice({ id: "keyNotDeleted", alert: true, detail: errorText(e) });
+      if (current.current === shown) setKeyAlert({ id: "keyNotDeleted", detail: errorText(e) });
     }
     await readKey(address);
   }
 
   async function checkKey() {
-    if (!services || check?.id === "checking") return;
+    if (!services || checking.current) return;
+    checking.current = true;
     const run = ++latestCheck.current;
-    setCheck({ id: "checking" });
-    let result: Notice = { id: "checkWorks" };
+    setCheckAlert(undefined);
+    say("checking");
+    let failure: Notice | undefined;
     try {
       const lang = l1 ?? "en";
       await services.ai.complete("coach", { level: "A1", sublevel: "A1.1", l1: lang, lang, text: "Ich lerne Deutsch." });
     } catch (e) {
-      const known = CHECK_FAILURES[(e as Partial<AiError>).kind as AiFailureKind];
-      result = known ?? { id: "checkFailed", alert: true };
-      if (result.alert) result = { ...result, detail: errorText(e) };
+      const id = CHECK_FAILURES[(e as Partial<AiError>).kind as AiFailureKind] ?? "checkFailed";
+      failure = { id, detail: errorText(e) };
     }
-    if (run === latestCheck.current) setCheck(result);
+    if (run !== latestCheck.current) return;
+    checking.current = false;
+    setCheckAlert(failure);
+    say(failure ? undefined : "checkWorks");
   }
 
   const hasKey = saved ? keys[saved] : undefined;
+  // The key form works only while it shows the provider that is chosen and typed above.
+  const unsaved = saved !== (custom ? url : GROQ_URL);
   const local = /^https?:\/\/(localhost|127\.0\.0\.1)([:/]|$)/i.test(saved ?? "");
+  // The check sends Groq's model names, so elsewhere a good key could be called wrong.
+  const canCheck = hasKey === true && saved === GROQ_URL;
   const oldAddresses = Object.keys(keys).filter((address) => address !== saved && keys[address] === true);
 
   return (
@@ -287,7 +339,8 @@ function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
       </h2>
       <Explain id="sent" l1={l1} />
 
-      <form onSubmit={saveProvider}>
+      {/* noValidate: the browser's own bubble would hide our message in two languages. */}
+      <form onSubmit={saveProvider} noValidate>
         <fieldset disabled={!provider || loading} className="flex flex-col items-start gap-2">
           <legend className="sr-only">Provider</legend>
           <label className="flex items-center gap-2">
@@ -316,85 +369,95 @@ function AiProvider({ services, l1 }: { services?: Services; l1?: L1 }) {
           </Button>
         </fieldset>
       </form>
-      <Message notice={providerNotice} l1={l1} />
+      <Alert notice={providerAlert} l1={l1} />
 
-      {saved ? (
+      {saved && (
         <p className="break-all">
           Saved provider: <span className="font-medium">{saved}</span>
         </p>
-      ) : (
-        <Explain id="providerFirst" l1={l1} />
       )}
-      {hasKey === true && <p role="status">Key saved</p>}
-      {hasKey === false && <Message notice={{ id: saved === GROQ_URL ? "noGroqKey" : "noKey" }} l1={l1} />}
-      {hasKey === "unreadable" && <Message notice={{ id: "keyStoreUnavailable", alert: true }} l1={l1} />}
+      {unsaved && <Explain id="providerFirst" l1={l1} />}
+      {hasKey === true && <p>Key saved</p>}
+      {hasKey === false && <Explain id={saved === GROQ_URL ? "noGroqKey" : "noKey"} l1={l1} />}
+      {hasKey === "unreadable" && <Alert notice={{ id: "keyStoreUnavailable" }} l1={l1} />}
       {local && <Explain id="localKey" l1={l1} />}
 
       <form onSubmit={saveKey}>
-        <fieldset disabled={!saved} className="flex flex-col items-start gap-2">
+        <fieldset disabled={unsaved || savingProvider} className="flex flex-col items-start gap-2">
           <legend className="sr-only">Key</legend>
           <label className="flex w-full flex-col gap-1">
-            API key
+            <span className="break-all">{saved ? `API key for ${saved}` : "API key"}</span>
             <input ref={keyField} type="password" className={INPUT} autoComplete="off" spellCheck={false} />
           </label>
           <div className="flex flex-wrap gap-2">
             <Button type="submit" className={RING}>
               Save key
             </Button>
+            {canCheck && (
+              <Button type="button" variant="outline" className={RING} onClick={checkKey}>
+                Check key
+              </Button>
+            )}
             {hasKey === true && (
-              <>
-                <Button type="button" variant="outline" className={RING} onClick={checkKey}>
-                  Check key
-                </Button>
-                <Button type="button" variant="outline" className={RING} onClick={() => deleteKey(saved!)}>
-                  Delete key
-                </Button>
-              </>
+              <Button type="button" variant="outline" className={RING} onClick={() => deleteKey(saved!)}>
+                Delete key
+              </Button>
             )}
           </div>
         </fieldset>
       </form>
-      <Message notice={keyNotice} l1={l1} />
-      {hasKey === true && <Explain id="checkSends" l1={l1} />}
-      <Message notice={check} l1={l1} />
+      <Alert notice={keyAlert} l1={l1} />
+      {canCheck && <Explain id="checkSends" l1={l1} />}
+      <Alert notice={checkAlert} l1={l1} />
 
       {oldAddresses.map((address) => (
-        <Message key={address} notice={{ id: "oldKey" }} l1={l1}>
+        <div key={address}>
+          <Explain id="oldKey" l1={l1} />
           <p className="break-all">{address}</p>
           <Button variant="outline" className={RING} onClick={() => deleteKey(address)}>
             Delete old key
           </Button>
-        </Message>
+        </div>
       ))}
     </section>
   );
 }
 
-function DailyMinutes({ services, l1 }: { services?: Services; l1?: L1 }) {
+function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say: Say }) {
   const settings = services?.settings;
   const [minutes, setMinutes] = useState<string>();
-  const [notice, setNotice] = useState<Notice>();
+  // True while the number shown is only the default.
+  const [unset, setUnset] = useState(false);
+  const [alert, setAlert] = useState<Notice>();
 
   useEffect(() => {
     settings?.get("dailyMinutes").then(
-      (saved) => setMinutes(String(saved ?? DEFAULT_MINUTES)),
+      (saved) => {
+        setUnset(saved === undefined);
+        setMinutes(String(saved ?? DEFAULT_MINUTES));
+      },
       (e: unknown) => {
         setMinutes(String(DEFAULT_MINUTES));
-        setNotice({ id: "settingsUnreadable", alert: true, detail: errorText(e) });
+        setAlert({ id: "settingsUnreadable", detail: errorText(e) });
       },
     );
   }, [settings]);
 
   function save(event: FormEvent) {
     event.preventDefault();
+    say(undefined);
     const value = Number(minutes);
     if (!Number.isInteger(value) || value < MIN_MINUTES || value > MAX_MINUTES) {
-      setNotice({ id: "minutesInvalid", alert: true });
+      setAlert({ id: "minutesInvalid" });
       return;
     }
+    setAlert(undefined);
     settings?.set("dailyMinutes", value).then(
-      () => setNotice({ id: "saved" }),
-      (e: unknown) => setNotice({ id: "settingsNotSaved", alert: true, detail: errorText(e) }),
+      () => {
+        setUnset(false);
+        say("saved");
+      },
+      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
     );
   }
 
@@ -418,7 +481,8 @@ function DailyMinutes({ services, l1 }: { services?: Services; l1?: L1 }) {
               value={minutes ?? ""}
               onChange={(e) => {
                 setMinutes(e.target.value);
-                setNotice(undefined);
+                setAlert(undefined);
+                say(undefined);
               }}
             />
           </label>
@@ -427,7 +491,8 @@ function DailyMinutes({ services, l1 }: { services?: Services; l1?: L1 }) {
           </Button>
         </fieldset>
       </form>
-      <Message notice={notice} l1={l1} />
+      {unset && <Explain id="minutesDefault" l1={l1} />}
+      <Alert notice={alert} l1={l1} />
     </section>
   );
 }
@@ -435,30 +500,33 @@ function DailyMinutes({ services, l1 }: { services?: Services; l1?: L1 }) {
 export function Settings({ services }: { services?: Services }) {
   const settings = services?.settings;
   const [l1, setL1] = useState<L1>();
-  const [languageNotice, setLanguageNotice] = useState<Notice>();
+  const [languageAlert, setLanguageAlert] = useState<Notice>();
+  const [status, say] = useState<TextId>();
 
   useEffect(() => {
     settings?.get("explanationLanguage").then(
       // A pick made while this was loading wins.
       (saved) => setL1((picked) => picked ?? saved),
-      (e: unknown) => setLanguageNotice({ id: "settingsUnreadable", alert: true, detail: errorText(e) }),
+      (e: unknown) => setLanguageAlert({ id: "settingsUnreadable", detail: errorText(e) }),
     );
   }, [settings]);
 
   function pickLanguage(language: L1) {
+    say(undefined);
+    setLanguageAlert(undefined);
     settings?.set("explanationLanguage", language).then(
       () => {
         setL1(language);
-        setLanguageNotice({ id: "saved" });
+        say("saved");
       },
-      (e: unknown) => setLanguageNotice({ id: "settingsNotSaved", alert: true, detail: errorText(e) }),
+      (e: unknown) => setLanguageAlert({ id: "settingsNotSaved", detail: errorText(e) }),
     );
   }
 
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-8 p-8">
       <h1 className="text-3xl font-semibold tracking-tight">Settings</h1>
-      {!services && <Message notice={{ id: "notConnected" }} l1={l1} />}
+      {!services && <Explain id="notConnected" l1={l1} />}
 
       <section className="flex flex-col gap-4">
         <fieldset disabled={!settings} className="flex flex-col items-start gap-2">
@@ -475,11 +543,16 @@ export function Settings({ services }: { services?: Services }) {
             </label>
           ))}
         </fieldset>
-        <Message notice={languageNotice} l1={l1} />
+        <Alert notice={languageAlert} l1={l1} />
       </section>
 
-      <DailyMinutes services={services} l1={l1} />
-      <AiProvider services={services} l1={l1} />
+      <DailyMinutes services={services} l1={l1} say={say} />
+      <AiProvider services={services} l1={l1} say={say} />
+
+      {/* Always in the page, so that screen readers announce what is put in it. */}
+      <div role="status" className="sticky bottom-0 bg-background py-2 font-medium">
+        {status && <Explain id={status} l1={l1} />}
+      </div>
     </main>
   );
 }
