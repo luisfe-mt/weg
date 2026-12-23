@@ -57,6 +57,10 @@ function germanStrings(spec) {
       for (const o of i.options ?? []) add(t.id, o);
     }
   }
+  for (const w of spec.writeTasks ?? []) {
+    add(w.id, w.format);
+    add(w.id, w.instructions);
+  }
   return out;
 }
 
