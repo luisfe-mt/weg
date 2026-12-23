@@ -1,14 +1,104 @@
+import { useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
+import type { GrammarPoint } from "@/content/types";
+import { drillSet, type DrillCheck } from "@/engine/drills";
+import { DrillForm } from "./grammar/DrillForm";
+import { Explanation } from "./grammar/Explanation";
+import { Feedback } from "./grammar/Feedback";
+import { checkAnswer } from "./grammar/gaps";
 import type { GrammarBlockProps } from "./types";
 
-/** Stub until #35. */
-export function GrammarBlock({ onDone }: GrammarBlockProps) {
+/** A held Enter key must not press the button that has just appeared under it. */
+function ignoreRepeat(event: KeyboardEvent) {
+  if (event.repeat) event.preventDefault();
+}
+
+/** `grammar` is undefined once every point of the sublevel has been taught. */
+type Props = Omit<GrammarBlockProps, "grammar"> & { grammar?: GrammarPoint };
+
+/**
+ * North star §6, module 2: the explanation, then the drills. Needs `services.clock` and
+ * `services.errors`. Where the learner was in the drills is not stored, so a session that is
+ * left and reopened starts this block again, with the same drills.
+ */
+export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDone }: Props) {
+  const [drills] = useState(() => (grammar ? drillSet(grammar, earlierGrammar, seed) : []));
+  /** -1 while the explanation is shown. */
+  const [index, setIndex] = useState(-1);
+  const [check, setCheck] = useState<DrillCheck>();
+  const [right, setRight] = useState(0);
+  const [saveError, setSaveError] = useState<string>();
+
+  if (!grammar) {
+    return (
+      <div className="flex flex-col items-start gap-4">
+        <p className="text-xl">There is no new grammar point today.</p>
+        <Button
+          size="lg"
+          className="focus-visible:ring-ring"
+          autoFocus
+          onKeyDown={ignoreRepeat}
+          onClick={() => onDone("No new grammar today")}
+        >
+          Finish block
+        </Button>
+      </div>
+    );
+  }
+
+  const drill = drills[index];
+  const last = index === drills.length - 1;
+
+  function answer(values: string[]) {
+    if (!drill) return;
+    const result = checkAnswer(drill, values, services.clock);
+    setCheck(result);
+    if (result.verdict === "correct") setRight((n) => n + 1);
+    // Stored at once, so that leaving the session loses nothing.
+    else if (result.error) {
+      services.errors.add([result.error]).catch((e: unknown) => setSaveError(String(e)));
+    }
+  }
+
+  function next() {
+    if (last) return onDone(`${drills.length} ${drills.length === 1 ? "drill" : "drills"}, ${right} right`);
+    setCheck(undefined);
+    setIndex(index + 1);
+  }
+
   return (
-    <div className="flex flex-col items-start gap-4">
-      <p className="text-muted-foreground">Not built yet</p>
-      <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={() => onDone("Not built yet")}>
-        Finish block
-      </Button>
+    <div className="flex flex-col items-start gap-6">
+      {!drill ? (
+        <>
+          <Explanation grammar={grammar} l1={l1} />
+          {drills.length === 0 && <p role="alert">This grammar point has no drills yet.</p>}
+          <Button
+            size="lg"
+            className="focus-visible:ring-ring"
+            onKeyDown={ignoreRepeat}
+            onClick={() => (drills.length ? setIndex(0) : onDone("No drills today"))}
+          >
+            {drills.length ? "Start drills" : "Finish block"}
+          </Button>
+        </>
+      ) : (
+        <>
+          <p className="text-muted-foreground">
+            Drill {index + 1} of {drills.length}
+          </p>
+          <DrillForm key={index} drill={drill} l1={l1} checked={check !== undefined} onCheck={answer} />
+          {/* Always there, so that a screen reader announces what appears in it. */}
+          <div role="status">{check && <Feedback check={check} />}</div>
+          {check && (
+            <Button size="lg" className="focus-visible:ring-ring" autoFocus onKeyDown={ignoreRepeat} onClick={next}>
+              {last ? "Finish block" : "Next drill"}
+            </Button>
+          )}
+        </>
+      )}
+      {saveError && (
+        <p role="alert">A mistake could not be saved, so it is missing from your error list: {saveError}</p>
+      )}
     </div>
   );
 }

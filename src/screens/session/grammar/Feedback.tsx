@@ -1,0 +1,23 @@
+import type { DrillCheck } from "@/engine/drills";
+
+/** Says in words what the engine decided, so nothing depends on colour. */
+export function Feedback({ check }: { check: DrillCheck }) {
+  // A `near` answer carries an error only when a comma is missing.
+  const comma = check.verdict === "near" ? check.error : undefined;
+  return (
+    <div className="flex flex-col gap-1">
+      <p className="text-xl font-semibold">
+        {check.verdict === "correct" && "Correct."}
+        {check.verdict === "wrong" && "Not right."}
+        {check.verdict === "near" &&
+          (comma ? "Nearly right: a comma is missing." : "Nearly right: check the capitals and punctuation.")}
+      </p>
+      {check.verdict !== "correct" && (
+        <p className="text-2xl">
+          {/* The sentence that matches what was typed, which may not be the first listed one. */}
+          Answer: <span lang="de">{comma ? comma.right : check.preferred}</span>
+        </p>
+      )}
+    </div>
+  );
+}
