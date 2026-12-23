@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #24 (PR #79), #25 and #27. **Next up:** #30 (planner), then #39 (Today screen), #28, #29 and the session blocks.
+**In progress:** #27, and small follow-up fixes for #24 and #25. **Next up:** #30 (planner), then #39 (Today screen), #28, #29 and the session blocks.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -18,8 +18,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #21 | Engine: coverage checker (share of known words in a German text) | none | done (PR #70) |
 | #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | done (PR #75) |
 | #23 | Content: writing tasks per sublevel (schema field + A2.2 tasks) | none | done (PR #76) |
-| #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | in progress |
-| #25 | Engine: today's grammar point and its drills | #18, #19 | in progress |
+| #24 | Engine: FSRS scheduler for vocabulary cards (10 new a day, both directions) | #18, #19 | in progress: merged (PR #79), follow-up fix open |
+| #25 | Engine: today's grammar point and its drills | #18, #19 | in progress: merged (PR #81), follow-up fix open |
 | #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | done (PR #78) |
 | #27 | Rust: key store, ai_request and grammar_check commands | #19 | in progress |
 | #28 | Engine: generated reading text with coverage check and repair | #19, #21 | todo |
@@ -76,7 +76,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Open questions for LuisFe
 
-- PR #17 (nightly eval scoreboard) is open and its checks wait for approval in GitHub Actions. The app may only use a model for a role once the scoreboard on `main` admits it.
 - **The 95% known-words rule has a gap (#28).** A capitalised word that the word tables lack, and that does not end in a known noun of five or more letters, is taken for a name and not counted, for example "Mensaamt" or "Kautionsgeld". A generated text can then pass the check with hard words in it. The plan is for #28 to report such words instead of ignoring them.
 - **Hand-checked sentences for the word lookup.** ADR 0007 asks for a set of sentences with their expected base words before the 95% rule decides on real texts. No issue covers it yet, and agents may not change `gold/`. Do you want one, and who checks it?
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
+- **Another correct word on a vocabulary card.** A correct German word that is not the one on the card counts as wrong today. Suggestion: say "right meaning, another word" and let the learner try again.
