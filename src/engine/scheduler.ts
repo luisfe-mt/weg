@@ -152,8 +152,11 @@ export function review(card: Card, rating: Rating, clock: Clock, answer: Answer)
   return result;
 }
 
+const withoutSich = (text: string) => text.replace(/^sich /i, "");
+
 /** What the learner is asked to type: a noun with its article and, where it has one, plural. */
 export function germanForm(item: VocabularyItem): string {
+  if (item.pos === "verb" && item.verb.reflexive) return `sich ${withoutSich(item.lemma)}`;
   if (item.pos !== "noun") return item.lemma;
   const singular = `${item.article} ${item.lemma}`;
   return item.plural === null || item.pluralOnly ? singular : `${singular}, die ${item.plural}`;
@@ -181,21 +184,40 @@ function isOneLetterOff(a: string, b: string): boolean {
   return short.slice(rest).join("") === long.slice(i + 1).join("");
 }
 
+/** The words a typed answer is checked against, for `gradeTyped`. */
+export function otherLemmas(sublevel: Sublevel, known: ReadonlySet<string>): Set<string> {
+  return new Set([...sublevel.vocabulary.map((item) => item.lemma), ...known]);
+}
+
+const fold = (word: string) => normaliseAnswer(word).toLowerCase();
+
 /** null when the word is a different one, not a slip. */
-function compareWord(typed: string, expected: string): GradeReason[] | null {
+function compareWord(typed: string, expected: string, others: Iterable<string>): GradeReason[] | null {
   if (typed === expected) return [];
-  return isOneLetterOff(typed, expected) ? ["typo"] : null;
+  if (!isOneLetterOff(typed, expected)) return null;
+  // One letter can turn a word into another (ein, kein), which is not a typing slip. A wrong
+  // capital is one, even where the small word is a lemma of its own (Essen, essen).
+  if (fold(typed) !== fold(expected)) {
+    for (const other of others) if (fold(other) === fold(typed)) return null;
+  }
+  return ["typo"];
 }
 
 /** For a noun the answer is read as: article, noun, then the plural with or without "die". */
-function compareNoun(typed: string, item: VocabularyItem & { pos: "noun" }): GradeReason[] | null {
+function compareNoun(
+  typed: string,
+  item: VocabularyItem & { pos: "noun" },
+  others: ReadonlySet<string>,
+): GradeReason[] | null {
   const words = typed.split(/[\s,;/]+/).filter(Boolean);
   // A capital on the article only says the learner started the line with one.
   const first = words[0]?.toLowerCase() ?? "";
   const article = ["der", "die", "das"].includes(first) ? first : "";
   if (article) words.shift();
   const length = item.lemma.split(" ").length;
-  const reasons = compareWord(words.slice(0, length).join(" "), item.lemma);
+  // The plural in the singular's place is a real word too (die Wochen for die Woche).
+  const real = item.plural === null ? others : [...others, item.plural];
+  const reasons = compareWord(words.slice(0, length).join(" "), item.lemma, real);
   if (!reasons) return null;
 
   const rest = words.slice(length);
@@ -219,11 +241,14 @@ export interface TypedGrade {
   reasons: GradeReason[];
 }
 
-export function gradeTyped(item: VocabularyItem, answer: string): TypedGrade {
+/** `others` is required: without it "kein" would pass for "ein". Build it with `otherLemmas`. */
+export function gradeTyped(item: VocabularyItem, answer: string, others: ReadonlySet<string>): TypedGrade {
   let typed = normaliseAnswer(answer);
-  if (item.pos === "verb" && item.verb.reflexive) typed = typed.replace(/^sich /i, "");
+  let expected = normaliseAnswer(item.lemma);
+  // "sich" is optional, whether or not the content writes it in the lemma.
+  if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
   const reasons =
-    item.pos === "noun" ? compareNoun(typed, item) : compareWord(typed, normaliseAnswer(item.lemma));
+    item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others);
   if (!reasons) return { rating: TYPED_RATING.wrong, reasons: [] };
   const [first] = reasons;
   return { rating: TYPED_RATING[first ?? "exact"], reasons };
