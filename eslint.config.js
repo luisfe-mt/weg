@@ -13,9 +13,11 @@ const htmlSyntax = [
 ];
 
 // CLAUDE.md coding rule 2: the engine is pure.
-const pureImports = "The engine is pure: no React, Tauri or adapters. Depend on a port in src/ports/.";
+const pureImports = "The engine is pure: no React, Tauri, adapters, database or AI client. Depend on a port in src/ports/.";
+const pureIo = "The engine does no I/O. Depend on a port in src/ports/.";
 const pureTime = "The engine is pure: take time from a Clock and randomness from a seed (src/engine/random.ts).";
-const impureModules = "^react(-dom)?(/|$)|^@tauri-apps/|(^|/)adapters(/|$)";
+// src/lib/db is listed because it loads the Tauri SQL plugin.
+const impureModules = "^react(-dom)?(/|$)|^@tauri-apps/|^openai(/|$)|(^|/)adapters(/|$)|(^|/)lib/db(\\.[jt]s)?$";
 
 export default tseslint.config(
   // .claude holds agent worktrees: whole copies of the repo, checked from their own root.
@@ -38,13 +40,18 @@ export default tseslint.config(
     files: ["src/engine/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": ["error", { patterns: [{ regex: impureModules, message: pureImports }] }],
+      "no-restricted-globals": ["error", { name: "fetch", message: pureIo }],
       // A later rule entry replaces the earlier one, so the HTML selectors are repeated here.
       "no-restricted-syntax": [
         "error",
         ...htmlSyntax,
         { selector: "MemberExpression[object.name='Date'][property.name='now']", message: pureTime },
         { selector: "NewExpression[callee.name='Date'][arguments.length=0]", message: pureTime },
+        { selector: "CallExpression[callee.name='Date']", message: pureTime },
+        { selector: "MemberExpression[object.name='performance'][property.name='now']", message: pureTime },
         { selector: "MemberExpression[object.name='Math'][property.name='random']", message: pureTime },
+        { selector: "MemberExpression[property.name=/^(randomUUID|getRandomValues)$/]", message: pureTime },
+        { selector: "MemberExpression[object.name=/^(window|globalThis|self)$/][property.name='fetch']", message: pureIo },
         // no-restricted-imports does not look at import().
         { selector: `ImportExpression[source.value=/${impureModules.replaceAll("/", "\\/")}/]`, message: pureImports },
       ],

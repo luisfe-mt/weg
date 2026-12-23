@@ -19,6 +19,10 @@ describe("engine lint rules", { timeout: 30_000 }, () => {
     'import "../adapters/sqlite";',
     'import "@/adapters/sqlite";',
     'export * from "../adapters/sqlite";',
+    'import "@/lib/db";',
+    'import "../lib/db";',
+    'import "../../lib/db.ts";',
+    'import "openai";',
   ])("rejects %s", async (code) => {
     expect(await ruleIds(code)).toContain("no-restricted-imports");
   });
@@ -28,8 +32,23 @@ describe("engine lint rules", { timeout: 30_000 }, () => {
     "export const a = new Date();",
     "export const a = Math.random();",
     'export const a = () => import("../adapters/sqlite");',
+    'export const a = () => import("@/lib/db");',
+    'export const a = () => import("openai");',
+    "export const a = Date();",
+    "export const a = performance.now();",
+    "export const a = crypto.randomUUID();",
+    "export const a = crypto.getRandomValues(new Uint8Array(1));",
+    'export const a = window.fetch("x");',
   ])("rejects %s", async (code) => {
     expect(await ruleIds(code)).toContain("no-restricted-syntax");
+  });
+
+  it('rejects fetch("x")', async () => {
+    expect(await ruleIds('export const a = fetch("x");')).toContain("no-restricted-globals");
+  });
+
+  it("allows the other helpers in src/lib", async () => {
+    expect(await ruleIds('export * from "../lib/sanitize";')).toEqual([]);
   });
 
   it("allows engine code that takes time and randomness as arguments", async () => {

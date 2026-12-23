@@ -8,7 +8,7 @@ export interface Recording {
   path: string;
 }
 
-export type RecordingKind = "shadow" | "retell" | "talk";
+export type RecordingKind = "shadow" | "retell" | "talk" | "gate" | "mensch";
 
 export type VoiceStatus =
   | { state: "ready" }

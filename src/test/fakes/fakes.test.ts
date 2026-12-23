@@ -63,7 +63,8 @@ describe("fakes", () => {
   });
 
   it("review log: lists oldest first from a time", async () => {
-    const log = stores.createReviewLog();
+    const cards = stores.createCardStore();
+    const log = stores.createReviewLog(cards);
     const review = {
       itemId: "v-haus",
       direction: "production",
@@ -72,6 +73,8 @@ describe("fakes", () => {
       answeredBy: "typed",
       previousState: "new",
     } as const;
+    await expect(log.append({ ...review, at })).rejects.toThrow("no card");
+    await cards.save([card]);
     await log.append({ ...review, at: later });
     await log.append({ ...review, at });
     expect((await log.list()).map((r) => r.at)).toEqual([at, later]);
@@ -154,6 +157,10 @@ describe("fakes", () => {
     await expect(gateway.complete("generator", input)).rejects.toThrow("no scripted reply");
     await expect(gateway.transcribe({ path: "r.webm" }, { language: "de" })).resolves.toEqual({ text: "Hallo" });
     expect(gateway.calls.map((c) => c.role)).toEqual(["generator", "generator", "generator", "transcribe"]);
+    await expect(gateway.complete("generator", input, { signal: AbortSignal.abort() })).rejects.toMatchObject({
+      name: "AbortError",
+    });
+    expect(gateway.calls).toHaveLength(4);
   });
 
   it("speech: needs a download before it speaks, then plays and records", async () => {
@@ -161,6 +168,7 @@ describe("fakes", () => {
     await expect(speech.synthesize("Hallo")).rejects.toThrow();
     await speech.download();
     await speech.play(await speech.synthesize("Hallo", 0.8));
+    await speech.play({ path: "skipped" }, { signal: AbortSignal.abort() });
     expect(speech.played).toEqual([{ path: "tts/0.8/Hallo" }]);
     const session = await speech.record("shadow");
     await expect(session.stop()).resolves.toEqual({ path: "recordings/shadow-1.webm" });

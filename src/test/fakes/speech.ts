@@ -21,7 +21,9 @@ export function createFakeSpeech(initial: VoiceStatus = { state: "ready" }): Fak
       if (status.state !== "ready") throw new Error(`fake voice is ${status.state}`);
       return { path: `tts/${speed}/${text}` };
     },
-    play: async (clip) => void played.push(clip),
+    play: async (clip, opts) => {
+      if (!opts?.signal?.aborted) played.push(clip);
+    },
     record: async (kind) => ({ stop: async () => ({ path: `recordings/${kind}-${++recordings}.webm` }) }),
   };
 }

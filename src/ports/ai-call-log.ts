@@ -11,6 +11,8 @@ export interface AiCall {
   promptTokens: number;
   completionTokens: number;
   latencyMs: number;
+  /** Absent when the price is not known. */
+  costEstimate?: number;
 }
 
 export interface AiCallLog {

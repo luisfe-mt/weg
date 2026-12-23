@@ -110,6 +110,8 @@ export interface Transcript {
 export type AiFailureKind =
   | "role-blocked" // no model passes the evals for this role; no call was made
   | "invalid-output" // still invalid after one retry
+  | "budget-exceeded" // the daily token cap is reached; no call was made
+  | "offline" // offline mode is on; no call was made
   | "no-key"
   | "rate-limited"
   | "http"

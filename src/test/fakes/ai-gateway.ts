@@ -34,7 +34,13 @@ export function createScriptedAiGateway(script: Script = {}): ScriptedAiGateway 
 
   return {
     calls,
-    async complete<R extends Role>(role: R, input: RoleInputs[R]): Promise<Completion<R>> {
+    async complete<R extends Role>(
+      role: R,
+      input: RoleInputs[R],
+      opts?: { signal?: AbortSignal },
+    ): Promise<Completion<R>> {
+      // An aborted call is not made, so it uses up no scripted reply.
+      opts?.signal?.throwIfAborted();
       calls.push({ role, input: structuredClone(input) });
       return { output: next(role) as RoleOutputs[R], model: "fake-model", promptVersion: "0.0.0" };
     },
