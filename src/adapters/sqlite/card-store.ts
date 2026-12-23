@@ -1,0 +1,81 @@
+import { getDb } from "../../lib/db";
+import type { Card, CardDirection, CardState, CardStore } from "../../ports/card-store";
+import type { GetDb } from "./database";
+import { readRow } from "./rows";
+
+export const DIRECTIONS: Record<CardDirection, true> = { production: true, recognition: true };
+export const CARD_STATES: Record<CardState, true> = { new: true, learning: true, review: true, relearning: true };
+
+function toCard(row: unknown): Card {
+  const r = readRow("cards", row);
+  return {
+    itemId: r.text("item_id"),
+    direction: r.oneOf("direction", DIRECTIONS),
+    lemma: r.text("lemma"),
+    state: r.oneOf("state", CARD_STATES),
+    due: r.time("due"),
+    stability: r.number("stability"),
+    difficulty: r.number("difficulty"),
+    scheduledDays: r.integer("scheduled_days"),
+    learningSteps: r.integer("learning_steps"),
+    reps: r.integer("reps"),
+    lapses: r.integer("lapses"),
+    lastReview: r.values.last_review === null ? null : r.time("last_review"),
+    suspended: r.flag("suspended"),
+  };
+}
+
+export function createCardStore(db: GetDb = getDb): CardStore {
+  const select = async (sql: string, params: unknown[] = []) =>
+    (await (await db()).select<unknown[]>(sql, params)).map(toCard);
+
+  return {
+    get: async (itemId, direction) =>
+      (
+        await select(
+          `SELECT item_id, direction, lemma, state, due, stability, difficulty, scheduled_days,
+                  learning_steps, reps, lapses, last_review, suspended
+             FROM cards WHERE item_id = $1 AND direction = $2`,
+          [itemId, direction],
+        )
+      )[0],
+
+    all: () =>
+      select(
+        `SELECT item_id, direction, lemma, state, due, stability, difficulty, scheduled_days,
+                learning_steps, reps, lapses, last_review, suspended
+           FROM cards ORDER BY item_id, direction`,
+      ),
+
+    due: (at) =>
+      select(
+        `SELECT item_id, direction, lemma, state, due, stability, difficulty, scheduled_days,
+                learning_steps, reps, lapses, last_review, suspended
+           FROM cards WHERE suspended = 0 AND due <= $1 ORDER BY due, item_id, direction`,
+        [at],
+      ),
+
+    // All cards go in one statement, so either all are saved or none: the plugin has no
+    // transactions. "WHERE true" is needed for SQLite to read ON CONFLICT after a SELECT.
+    // Never INSERT OR REPLACE: it would delete the card the review log points to.
+    save: async (cards) => {
+      await (await db()).execute(
+        `INSERT INTO cards (item_id, direction, lemma, state, due, stability, difficulty,
+                            scheduled_days, learning_steps, reps, lapses, last_review, suspended)
+         SELECT value ->> '$.itemId', value ->> '$.direction', value ->> '$.lemma',
+                value ->> '$.state', value ->> '$.due', value ->> '$.stability',
+                value ->> '$.difficulty', value ->> '$.scheduledDays',
+                value ->> '$.learningSteps', value ->> '$.reps', value ->> '$.lapses',
+                value ->> '$.lastReview', value ->> '$.suspended'
+           FROM json_each($1) WHERE true
+         ON CONFLICT (item_id, direction) DO UPDATE SET
+           lemma = excluded.lemma, state = excluded.state, due = excluded.due,
+           stability = excluded.stability, difficulty = excluded.difficulty,
+           scheduled_days = excluded.scheduled_days, learning_steps = excluded.learning_steps,
+           reps = excluded.reps, lapses = excluded.lapses, last_review = excluded.last_review,
+           suspended = excluded.suspended`,
+        [JSON.stringify(cards)],
+      );
+    },
+  };
+}
