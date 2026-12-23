@@ -3,7 +3,7 @@ import type { Sublevel, VocabularyItem } from "../content/types";
 import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
-import { germanForm, gradeTyped, knownLemmas, newCardsForToday, review } from "./scheduler";
+import { germanForm, gradeTyped, knownLemmas, newCardsForToday, otherLemmas, review } from "./scheduler";
 
 const base = {
   sublevel: "A2.2" as const,
@@ -266,6 +266,8 @@ describe("gradeTyped", () => {
   };
   const phrase: VocabularyItem = { ...base, id: "v-gm", lemma: "Guten Morgen", frequencyRank: 1, pos: "phrase" };
 
+  const others = new Set<string>();
+
   it.each([
     [study, "die Studie, die Studien"],
     [study, "die Studie, Studien"],
@@ -281,7 +283,7 @@ describe("gradeTyped", () => {
     [verb, "sich erinnern"],
     [phrase, "Guten  Morgen"],
   ])("rates %o typed as %s good", (item, typed) => {
-    expect(gradeTyped(item, typed)).toEqual({ rating: "good", reasons: [] });
+    expect(gradeTyped(item, typed, others)).toEqual({ rating: "good", reasons: [] });
   });
 
   it.each([
@@ -299,7 +301,7 @@ describe("gradeTyped", () => {
     [verb, "errinnern", ["typo"]],
     [phrase, "Guten morgen", ["typo"]],
   ])("rates %o typed as %s hard, with the reason", (item, typed, reasons) => {
-    expect(gradeTyped(item, typed)).toEqual({ rating: "hard", reasons });
+    expect(gradeTyped(item, typed, others)).toEqual({ rating: "hard", reasons });
   });
 
   it.each([
@@ -313,7 +315,7 @@ describe("gradeTyped", () => {
     // "sich" is only optional for a reflexive verb.
     [{ ...verb, verb: { ...verb.verb, reflexive: false } }, "sich erinnern"],
   ])("rates %o typed as %s again", (item, typed) => {
-    expect(gradeTyped(item, typed)).toEqual({ rating: "again", reasons: [] });
+    expect(gradeTyped(item, typed, others)).toEqual({ rating: "again", reasons: [] });
   });
 
   it("gives the form to show after an answer", () => {
@@ -321,9 +323,77 @@ describe("gradeTyped", () => {
       "die Studie, die Studien",
       "das Obst",
       "die Eltern",
-      "erinnern",
+      "sich erinnern",
     ]);
   });
+
+  it("shows sich once, and only for a reflexive verb", () => {
+    const written = { ...verb, lemma: "sich erinnern" };
+    expect(germanForm(written)).toBe("sich erinnern");
+    expect(germanForm({ ...verb, verb: { ...verb.verb, reflexive: false } })).toBe("erinnern");
+    for (const typed of ["sich erinnern", "erinnern"]) {
+      expect(gradeTyped(written, typed, others)).toEqual({ rating: "good", reasons: [] });
+    }
+  });
+
+  describe("a slip that spells another word", () => {
+    const one = adjective("ein", 1);
+    const give = adjective("geben", 1);
+    const week = noun("Woche", "die", "Wochen");
+    const year = noun("Jahr", "das", "Jahre");
+    const food = noun("Essen", "das", null);
+    const lemmas = new Set(["ein", "Kein", "gehen", "geben", "essen", "Essen"]);
+
+    it.each([
+      [one, "kein"],
+      [one, "Kein"],
+      [give, "gehen"],
+      [give, "Gehen"],
+      [week, "die Wochen, die Wochen"],
+      [week, "die wochen, die Wochen"],
+      [year, "das Jahre, die Jahre"],
+    ])("rates %o typed as %s again", (item, typed) => {
+      expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "again", reasons: [] });
+    });
+
+    it.each([
+      [one, "eim"],
+      [give, "gebem"],
+      // Only the capital is wrong, although the small word is a lemma too.
+      [food, "das essen"],
+    ])("rates %o typed as %s hard", (item, typed) => {
+      expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "hard", reasons: ["typo"] });
+    });
+
+    it("collects the lemmas of the sublevel and the ones already known", () => {
+      expect(otherLemmas(sublevel([one, give]), new Set(["vor"]))).toEqual(new Set(["ein", "geben", "vor"]));
+    });
+  });
+});
+
+describe("every word in curriculum/", () => {
+  const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
+
+  it.each(Object.entries(files))(
+    "%s: its own form is good, and no other lemma passes as a typo",
+    (_, file) => {
+      const lemmas = otherLemmas(file, new Set());
+      const wrong: string[] = [];
+      for (const item of file.vocabulary) {
+        const own = germanForm(item);
+        if (gradeTyped(item, own, lemmas).rating !== "good") wrong.push(`${item.id} rejects ${own}`);
+        for (const other of lemmas) {
+          // A lemma that differs only in capitals (Essen, essen) is a slip of the same word.
+          if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
+          const typed = own.replace(item.lemma, () => other);
+          if (gradeTyped(item, typed, lemmas).reasons.includes("typo")) wrong.push(`${item.id} takes ${typed}`);
+        }
+      }
+      expect(Object.keys(files)).toHaveLength(11);
+      expect(wrong).toEqual([]);
+    },
+    30_000,
+  );
 });
 
 describe("knownLemmas", () => {
