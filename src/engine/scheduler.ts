@@ -1,0 +1,235 @@
+// Vocabulary scheduling: FSRS (ADR 0005) plus Weg's own rules around it. Nothing here saves
+// anything; the caller stores the returned cards, review rows and error entries.
+import { createEmptyCard, fsrs, Rating as Grade, State, type Card as FsrsCard } from "ts-fsrs";
+import type { Sublevel, VocabularyItem } from "../content/types";
+import type { Card, CardDirection, CardState } from "../ports/card-store";
+import type { Clock } from "../ports/clock";
+import type { ErrorEntry } from "../ports/error-log";
+import type { Rating, Review } from "../ports/review-log";
+import { normaliseAnswer } from "./normalise";
+
+/** North star section 6, module 1: about 10 new a day. An item is one word, so two cards. */
+export const NEW_ITEMS_PER_DAY = 10;
+
+const DIRECTIONS: readonly CardDirection[] = ["production", "recognition"];
+
+// Fuzz off, so the same answer at the same time always gives the same due date. Every call
+// passes `now`: ts-fsrs would otherwise read the machine's clock.
+const scheduler = fsrs({ request_retention: 0.9, enable_fuzz: false });
+
+const GRADES = { again: Grade.Again, hard: Grade.Hard, good: Grade.Good, easy: Grade.Easy } as const;
+const STATES: Record<CardState, State> = {
+  new: State.New,
+  learning: State.Learning,
+  review: State.Review,
+  relearning: State.Relearning,
+};
+const STATE_NAMES: Record<State, CardState> = {
+  [State.New]: "new",
+  [State.Learning]: "learning",
+  [State.Review]: "review",
+  [State.Relearning]: "relearning",
+};
+
+function toFsrs(card: Card): FsrsCard {
+  return {
+    due: new Date(card.due),
+    stability: card.stability,
+    difficulty: card.difficulty,
+    // Unused: ts-fsrs works out the elapsed days from last_review.
+    elapsed_days: 0,
+    scheduled_days: card.scheduledDays,
+    learning_steps: card.learningSteps,
+    reps: card.reps,
+    lapses: card.lapses,
+    state: STATES[card.state],
+    last_review: card.lastReview === null ? undefined : new Date(card.lastReview),
+  };
+}
+
+function fromFsrs(card: FsrsCard, identity: Pick<Card, "itemId" | "direction" | "lemma" | "suspended">): Card {
+  const { itemId, direction, lemma, suspended } = identity;
+  return {
+    itemId,
+    direction,
+    lemma,
+    suspended,
+    state: STATE_NAMES[card.state],
+    due: card.due.toISOString(),
+    stability: card.stability,
+    difficulty: card.difficulty,
+    scheduledDays: card.scheduled_days,
+    learningSteps: card.learning_steps,
+    reps: card.reps,
+    lapses: card.lapses,
+    lastReview: card.last_review?.toISOString() ?? null,
+  };
+}
+
+/** How many items were answered for the very first time on `day`. */
+function introducedOn(day: string, reviews: readonly Review[]): number {
+  const firstDay = new Map<string, string>();
+  for (const r of reviews) {
+    if (r.previousState !== "new") continue;
+    const earliest = firstDay.get(r.itemId);
+    if (earliest === undefined || r.day < earliest) firstDay.set(r.itemId, r.day);
+  }
+  return [...firstDay.values()].filter((d) => d === day).length;
+}
+
+const rank = (item: VocabularyItem) => (Number.isFinite(item.frequencyRank) ? item.frequencyRank : Infinity);
+
+/**
+ * The cards to add now: two for each new item, most frequent first. Save them before they are
+ * answered. A saved card that was never answered is due, so it comes back that way and still
+ * counts against the ten. `reviews` is the whole review log.
+ */
+export function newCardsForToday(
+  sublevel: Sublevel,
+  cards: readonly Card[],
+  known: ReadonlySet<string>,
+  clock: Clock,
+  reviews: readonly Review[],
+): Card[] {
+  const hasCard = new Set(cards.map((c) => c.itemId));
+  const answered = new Set(cards.filter((c) => c.state !== "new").map((c) => c.itemId));
+  const waiting = new Set(cards.filter((c) => !c.suspended && !answered.has(c.itemId)).map((c) => c.itemId));
+  const room = NEW_ITEMS_PER_DAY - waiting.size - introducedOn(clock.localDay().key, reviews);
+
+  const empty = createEmptyCard(clock.now());
+  return sublevel.vocabulary
+    .filter((item) => !hasCard.has(item.id) && !known.has(item.lemma))
+    .sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))
+    .slice(0, Math.max(0, room))
+    .flatMap((item) =>
+      DIRECTIONS.map((direction) =>
+        fromFsrs(empty, { itemId: item.id, direction, lemma: item.lemma, suspended: false }),
+      ),
+    );
+}
+
+export interface Answer {
+  /** The card's item, for the error entry. */
+  item: VocabularyItem;
+  answeredBy: Review["answeredBy"];
+  /** What the learner typed or said; absent when they only rated themselves. */
+  typed?: string;
+}
+
+export interface ReviewResult {
+  card: Card;
+  review: Review;
+  /** Set only on a lapse: a learned card that was forgotten. */
+  error?: ErrorEntry;
+}
+
+export function review(card: Card, rating: Rating, clock: Clock, answer: Answer): ReviewResult {
+  const now = clock.now();
+  const at = now.toISOString();
+  const result: ReviewResult = {
+    card: fromFsrs(scheduler.next(toFsrs(card), now, GRADES[rating]).card, card),
+    review: {
+      itemId: card.itemId,
+      direction: card.direction,
+      rating,
+      at,
+      day: clock.localDay(now).key,
+      answeredBy: answer.answeredBy,
+      previousState: card.state,
+    },
+  };
+  if (card.state === "review" && rating === "again") {
+    result.error = {
+      at,
+      source: "srs",
+      sublevelId: answer.item.sublevel,
+      tags: [],
+      itemId: card.itemId,
+      wrong: answer.typed ?? "",
+      right: germanForm(answer.item),
+    };
+  }
+  return result;
+}
+
+/** What the learner is asked to type: a noun with its article and, where it has one, plural. */
+export function germanForm(item: VocabularyItem): string {
+  if (item.pos !== "noun") return item.lemma;
+  const singular = `${item.article} ${item.lemma}`;
+  return item.plural === null || item.pluralOnly ? singular : `${singular}, die ${item.plural}`;
+}
+
+export type GradeReason = "article" | "plural" | "typo";
+
+/** How a typed answer becomes a rating (ADR 0005, an assumption to revisit with review data). */
+export const TYPED_RATING = {
+  exact: "good",
+  article: "hard",
+  plural: "hard",
+  typo: "hard",
+  wrong: "again",
+} as const satisfies Record<GradeReason | "exact" | "wrong", Rating>;
+
+/** One letter added, missing or replaced. */
+function isOneLetterOff(a: string, b: string): boolean {
+  const [short, long] = [[...a], [...b]].sort((x, y) => x.length - y.length) as [string[], string[]];
+  if (a === b) return false;
+  let i = 0;
+  while (i < short.length && short[i] === long[i]) i++;
+  const rest = short.length === long.length ? i + 1 : i;
+  // Words two or more letters apart in length leave tails of different lengths, so never match.
+  return short.slice(rest).join("") === long.slice(i + 1).join("");
+}
+
+/** null when the word is a different one, not a slip. */
+function compareWord(typed: string, expected: string): GradeReason[] | null {
+  if (typed === expected) return [];
+  return isOneLetterOff(typed, expected) ? ["typo"] : null;
+}
+
+/** For a noun the answer is read as: article, noun, then the plural with or without "die". */
+function compareNoun(typed: string, item: VocabularyItem & { pos: "noun" }): GradeReason[] | null {
+  const words = typed.split(/[\s,;/]+/).filter(Boolean);
+  // A capital on the article only says the learner started the line with one.
+  const first = words[0]?.toLowerCase() ?? "";
+  const article = ["der", "die", "das"].includes(first) ? first : "";
+  if (article) words.shift();
+  const length = item.lemma.split(" ").length;
+  const reasons = compareWord(words.slice(0, length).join(" "), item.lemma);
+  if (!reasons) return null;
+
+  const rest = words.slice(length);
+  if (rest[0]?.toLowerCase() === "die") rest.shift();
+  const plural = rest.join(" ");
+  // A plural-only noun is its own plural, so typing it once is enough.
+  const pluralRight = item.pluralOnly
+    ? plural === "" || plural === item.lemma
+    : plural === normaliseAnswer(item.plural ?? "");
+
+  return [
+    ...(article === item.article ? [] : (["article"] as const)),
+    ...reasons,
+    ...(pluralRight ? [] : (["plural"] as const)),
+  ];
+}
+
+export interface TypedGrade {
+  rating: Rating;
+  /** Why a Hard answer is not Good; empty otherwise. */
+  reasons: GradeReason[];
+}
+
+export function gradeTyped(item: VocabularyItem, answer: string): TypedGrade {
+  let typed = normaliseAnswer(answer);
+  if (item.pos === "verb" && item.verb.reflexive) typed = typed.replace(/^sich /i, "");
+  const reasons =
+    item.pos === "noun" ? compareNoun(typed, item) : compareWord(typed, normaliseAnswer(item.lemma));
+  if (!reasons) return { rating: TYPED_RATING.wrong, reasons: [] };
+  const [first] = reasons;
+  return { rating: TYPED_RATING[first ?? "exact"], reasons };
+}
+
+/** A word is known once the learner can produce it: its production card is in review. */
+export function knownLemmas(cards: readonly Card[]): Set<string> {
+  return new Set(cards.filter((c) => c.direction === "production" && c.state === "review").map((c) => c.lemma));
+}
