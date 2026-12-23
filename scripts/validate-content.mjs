@@ -135,6 +135,7 @@ function checkSublevel(spec, file, { isFixture }) {
     grammar: spec.grammar,
     vocabulary: spec.vocabulary,
     talkScenarios: spec.talkScenarios,
+    writeTasks: spec.writeTasks ?? [],
   };
   for (const [name, items] of Object.entries(groups)) {
     for (const dup of duplicates(items.map((x) => x.id))) fail(file, `${name}: duplicate id ${dup}`);
@@ -153,6 +154,14 @@ function checkSublevel(spec, file, { isFixture }) {
   const scenarios = new Set(spec.talkScenarios.map((s) => s.id));
   for (const s of spec.talkScenarios) {
     if (s.theme && !themes.has(s.theme)) fail(file, `talkScenarios: ${s.id} names unknown theme ${s.theme}`);
+  }
+  const grammar = new Set(spec.grammar.map((g) => g.id));
+  for (const w of spec.writeTasks ?? []) {
+    if (!themes.has(w.theme)) fail(file, `writeTasks: ${w.id} names unknown theme ${w.theme}`);
+    for (const g of w.grammar) if (!grammar.has(g)) fail(file, `writeTasks: ${w.id} names unknown grammar ${g}`);
+    // North star module 5: 60 to 200 words, depending on level.
+    if (w.minWords < 60 || w.maxWords > 200) fail(file, `writeTasks: ${w.id} must stay within 60 to 200 words`);
+    if (w.maxWords < w.minWords) fail(file, `writeTasks: ${w.id} has maxWords below minWords`);
   }
   if (spec.gate.sublevel !== spec.id) fail(file, `gate: says sublevel ${spec.gate.sublevel}`);
   for (const t of spec.gate.tasks) {
@@ -207,12 +216,30 @@ for (const file of list(exampleDir, ".valid.jsonl")) {
   const name = path.basename(file, ".valid.jsonl");
   validateJsonl(name, file, { "gold-correction": checkCorrection, "leveled-text": checkLeveledText }[name]);
 }
+// A fixture holds either the whole document (`data`) or the top-level keys to
+// replace in the valid fixture (`patch`). `expect` names the reason it must be
+// rejected for, so a fixture cannot pass by being broken in some other way.
 for (const file of list(path.join(exampleDir, "invalid"), ".json")) {
-  const { schema, why, data } = readJson(file);
+  const { schema, why, data, patch, expect } = readJson(file);
   const v = validators[schema];
   checked++;
-  if (!v) fail(file, `no schema named ${schema}`);
-  else if (v(data)) fail(file, `should be rejected (${why}) but validates`);
+  if (!v) {
+    fail(file, `no schema named ${schema}`);
+    continue;
+  }
+  const doc = patch ? { ...readJson(path.join(exampleDir, `${schema}.valid.json`)), ...patch } : data;
+  const before = errors.length;
+  let reasons;
+  if (!v(doc)) reasons = v.errors.map((e) => `${e.instancePath} ${e.message} ${JSON.stringify(e.params)}`);
+  else {
+    // Rules a schema cannot express are checked in code: what it reports counts as rejection.
+    if (schema === "sublevel") checkSublevel(doc, file, { isFixture: true });
+    reasons = errors.splice(before);
+  }
+  if (!reasons.length) fail(file, `should be rejected (${why}) but validates`);
+  else if (expect && !reasons.some((r) => r.includes(expect))) {
+    fail(file, `rejected, but not for "${expect}": ${reasons.join("; ")}`);
+  }
 }
 
 // ---- 4. Real content, where it exists yet ---------------------------------
