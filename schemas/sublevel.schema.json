@@ -88,6 +88,33 @@
       "minItems": 1
     },
     "gate": { "$ref": "gate-test.schema.json" },
+    "writeTasks": {
+      "description": "Short exam-format tasks for the daily Write block, in teaching order. Optional until every sublevel has them.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "pattern": "^wt-[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 80 },
+          "theme": { "description": "A theme id of this sublevel.", "$ref": "common.schema.json#/$defs/slug" },
+          "grammar": {
+            "description": "Grammar point ids of this sublevel that the task practises.",
+            "type": "array",
+            "items": { "$ref": "grammar-point.schema.json#/properties/id" },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "format": { "$ref": "common.schema.json#/$defs/text" },
+          "instructions": { "description": "In German.", "$ref": "common.schema.json#/$defs/text" },
+          "instructionsGloss": { "$ref": "common.schema.json#/$defs/explanation" },
+          "minWords": { "type": "integer", "minimum": 1 },
+          "maxWords": { "type": "integer", "minimum": 1 },
+          "minutes": { "type": "integer", "minimum": 1 }
+        },
+        "required": ["id", "theme", "grammar", "format", "instructions", "instructionsGloss", "minWords", "maxWords", "minutes"],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
     "sources": {
       "description": "Every source the spec draws on, for the attribution screen.",
       "type": "array",
