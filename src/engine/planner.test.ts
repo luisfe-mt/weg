@@ -26,6 +26,32 @@ const wroteDaysAgo = (n: number, skill?: Skill, sublevelId?: string) =>
 const plan = (input: Partial<PlanInput> = {}) =>
   planSession({ sublevel: a22, lessonIndex: 1, dailyMinutes: 75, clock, history: { ledger: [] }, ...input });
 
+/**
+ * The ledger of a learner now at `lessonIndex`, one lesson a day, who wrote on the lessons given.
+ * All of it is more than a week back, so it does not count against today's write block.
+ */
+function studied(lessonIndex: number, wrote: number[]) {
+  return {
+    ledger: Array.from({ length: lessonIndex - 1 }, (_, i) =>
+      wroteDaysAgo(lessonIndex - i + 6, wrote.includes(i + 1) ? "writing" : "srs"),
+    ),
+  };
+}
+
+/** A learner doing lesson after lesson, `gaps` days apart in turn, logging the time as they go. */
+function simulate(lessons: number, gaps: number[]) {
+  const moving = createFixedClock();
+  const ledger: LedgerEntry[] = [];
+  return Array.from({ length: lessons }, (_, i) => {
+    const lesson = i + 1;
+    const task = plan({ clock: moving, lessonIndex: lesson, history: { ledger } }).writeTaskId;
+    ledger.push(entry(moving.now().toISOString(), "srs"));
+    if (task) ledger.push(entry(moving.now().toISOString()));
+    moving.advance(gaps[i % gaps.length]! * DAY_MS);
+    return { lesson, task };
+  });
+}
+
 const kinds = (p: SessionPlan) => p.blocks.map((b) => b.kind);
 const minutes = (p: SessionPlan) => Object.fromEntries(p.blocks.map((b) => [b.kind, b.minutes]));
 const total = (p: SessionPlan) => p.blocks.reduce((sum, b) => sum + b.minutes, 0);
@@ -162,6 +188,14 @@ describe("write days", () => {
   });
 });
 
+describe("lessonIndex", () => {
+  it("must be a whole number from 1", () => {
+    for (const lessonIndex of [0, -1, 1.5, Number.NaN]) {
+      expect(() => plan({ lessonIndex })).toThrow("lessonIndex must be a whole number from 1");
+    }
+  });
+});
+
 describe("themes", () => {
   it("rotate in sublevel order and start again", () => {
     const ids = a22.themes.map((t) => t.id);
@@ -187,18 +221,74 @@ describe("write tasks", () => {
     expect(taskFor(2)).toBe("wt-a22-ueberweisung-miete");
   });
 
-  it("come from the next theme with a ready task when today's theme has none", () => {
-    // Lesson 4 is vertraege-versicherung; its only task needs the comparative.
-    expect(plan({ lessonIndex: 4 }).themeId).toBe("vertraege-versicherung");
-    expect(taskFor(4)).toBe("wt-a22-paket-nachbarin");
+  it("come from another theme when today's has none unused", () => {
+    // Lesson 4 is vertraege-versicherung; its only task needs the comparative. Lessons 1 to 3
+    // used three tasks, so the one that became ready today is next.
+    const fourth = plan({ lessonIndex: 4, history: studied(4, [1, 2, 3]) });
+    expect(fourth.themeId).toBe("vertraege-versicherung");
+    expect(fourth.writeTaskId).toBe("wt-a22-zimmer-anzeige");
   });
 
-  it("move on to the theme's next task when the theme comes round again", () => {
-    // bank-geld is lesson 2, 10 and 18; the superlative task is ready from lesson 10.
-    expect(taskFor(2)).toBe("wt-a22-ueberweisung-miete");
-    expect(taskFor(10)).toBe("wt-a22-drei-banken");
-    expect(taskFor(18)).toBe("wt-a22-ueberweisung-miete");
+  it("count only the writing of this sublevel, before today", () => {
+    const at = (history: PlanInput["history"]) => plan({ lessonIndex: 4, history }).writeTaskId;
+    // Writing done today must not change today's task.
+    expect(at({ ledger: [...studied(4, [1, 2, 3]).ledger, wroteDaysAgo(0)] })).toBe("wt-a22-zimmer-anzeige");
+    // Study days of another sublevel are not lessons of this one.
+    const other = [10, 9, 8].map((n) => wroteDaysAgo(n, "writing", "A2.1"));
+    expect(at({ ledger: other })).toBe("wt-a22-paket-nachbarin");
   });
+
+  // One task for each of the first six themes, all ready from the start. Writing on lessons 1 to 6
+  // uses them in order; lessons 9 and later come round to the themes again.
+  const six = {
+    ...a22,
+    writeTasks: a22.themes.slice(0, 6).map((theme, i) => ({ ...a22.writeTasks![0]!, id: `wt-${i}`, theme: theme.id })),
+  };
+  const sixAt = (lessonIndex: number, wrote = [1, 2, 3, 4, 5, 6]) =>
+    plan({ sublevel: six, lessonIndex, history: studied(lessonIndex, wrote) }).writeTaskId;
+
+  it("repeat today's theme when it was not among the last four written", () => {
+    expect(sixAt(10)).toBe("wt-1");
+  });
+
+  it("repeat the least recently used task when today's theme was used recently", () => {
+    expect(sixAt(11)).toBe("wt-0");
+  });
+
+  it("take an unused task before repeating today's theme", () => {
+    expect(sixAt(9, [1, 2, 3, 4, 5])).toBe("wt-5");
+  });
+
+  describe.each([
+    { use: "daily use", gaps: [1] },
+    { use: "three days a week", gaps: [2, 2, 3] },
+  ])("over 40 lessons of $use", ({ gaps }) => {
+    const written = simulate(40, gaps).filter((session) => session.task);
+
+    it("never give the same task in two writing sessions in a row", () => {
+      expect(written.length).toBeGreaterThan(20);
+      for (let i = 1; i < written.length; i++) {
+        expect(written[i]!.task, `lesson ${written[i]!.lesson}`).not.toBe(written[i - 1]!.task);
+      }
+    });
+
+    it("use every ready task before repeating one, and every task in the end", () => {
+      const used = new Set<string>();
+      for (const { lesson, task } of written) {
+        const taught = grammarIntroducedBy(a22, lesson);
+        const ready = a22.writeTasks!.filter((w) => w.grammar.every((id) => taught.includes(id)));
+        expect(ready.map((w) => w.id), `lesson ${lesson}`).toContain(task);
+        if (used.has(task!)) expect(ready.filter((w) => !used.has(w.id)), `lesson ${lesson}`).toEqual([]);
+        used.add(task!);
+      }
+      expect(used.size).toBe(a22.writeTasks!.length);
+    });
+  });
+
+  it("are picked quickly at lesson 200", () => {
+    const history = studied(200, Array.from({ length: 199 }, (_, i) => i + 1));
+    expect(plan({ lessonIndex: 200, history }).writeTaskId).toBeDefined();
+  }, 1000); // the time limit is the check
 
   it("treat grammar of an earlier sublevel as known", () => {
     const task = { ...a22.writeTasks![0]!, grammar: ["g-from-a21"] };

@@ -16,16 +16,18 @@ const MAX_MINUTES = 120;
 
 /** North star section 6, module 5 asks for 3 to 5 writing days a week; this gives 4. */
 const WRITE_DAYS_PER_WEEK = 4;
+/** A task among this many last written is not repeated just because its theme is today's. */
+const RECENT_WRITES = 4;
 
 export interface PlanInput {
   sublevel: Sublevel;
-  /** 1 for the first lesson of the sublevel. */
+  /** 1 for the first lesson of the sublevel, then one more for each day studied. */
   lessonIndex: number;
   /** The learner's setting; kept between 45 and 120. */
   dailyMinutes: number;
   clock: Clock;
   history: {
-    /** The whole ledger, all sublevels: it says on which days the learner wrote. */
+    /** The whole ledger, all sublevels: it says on which days the learner studied and wrote. */
     ledger: readonly LedgerEntry[];
     /** Where a session stopped. Ignored when it is from another day. */
     progress?: SessionProgress;
@@ -60,24 +62,53 @@ function isWriteDay(ledger: readonly LedgerEntry[], today: string, clock: Clock)
 }
 
 /**
- * A task for today's theme that needs no grammar the learner has not had. When the theme has none,
- * the next theme that has one. A theme's later visits take its later tasks.
+ * The task for today's write block. An unused ready task comes first, the one on the theme
+ * nearest to today's in rotation order. When all are used: today's theme if it was not among the
+ * last few, else the one written longest ago. A task is ready when its grammar has been taught.
+ *
+ * Which task was written is not stored, so it is worked out again: the same choice is replayed
+ * for every earlier writing day of this sublevel. That counts one lesson to each day studied.
  */
-function pickWriteTask(sublevel: Sublevel, lessonIndex: number): WriteTask | undefined {
-  const taughtHere = new Set(sublevel.grammar.map((point) => point.id));
-  const introduced = new Set(grammarIntroducedBy(sublevel, lessonIndex));
-  // Grammar from an earlier sublevel is not in this file: the learner is past it.
-  const ready = (sublevel.writeTasks ?? []).filter((task) =>
-    task.grammar.every((id) => !taughtHere.has(id) || introduced.has(id)),
-  );
-  const { themes } = sublevel;
-  const visit = Math.floor((lessonIndex - 1) / themes.length);
-  for (let step = 0; step < themes.length; step++) {
-    const theme = themes[(lessonIndex - 1 + step) % themes.length]!;
-    const tasks = ready.filter((task) => task.theme === theme.id);
-    if (tasks.length > 0) return tasks[visit % tasks.length];
+function pickWriteTask(
+  { sublevel, lessonIndex, clock, history }: PlanInput,
+  today: string,
+): WriteTask | undefined {
+  // Each earlier day this sublevel was studied, and whether it had writing.
+  const studied = new Map<string, boolean>();
+  for (const entry of history.ledger) {
+    const day = clock.localDay(new Date(entry.startedAt)).key;
+    if (entry.sublevelId !== sublevel.id || day >= today) continue;
+    studied.set(day, studied.get(day) === true || entry.skill === "writing");
   }
-  return undefined;
+  const days = [...studied.keys()].sort();
+
+  const taughtIn = new Map(grammarIntroducedBy(sublevel, lessonIndex).map((id, i) => [id, i + 1]));
+  const taughtHere = new Set(sublevel.grammar.map((point) => point.id));
+  const themes = sublevel.themes.map((theme) => theme.id);
+  const used: string[] = []; // task ids, oldest first
+
+  function pick(lesson: number): WriteTask | undefined {
+    // Grammar from an earlier sublevel is not in this file: the learner is past it.
+    const ready = (sublevel.writeTasks ?? []).filter((task) =>
+      task.grammar.every((id) => !taughtHere.has(id) || (taughtIn.get(id) ?? Infinity) <= lesson),
+    );
+    /** 0 for today's theme, 1 for the next one in the rotation, and so on. */
+    const away = (task: WriteTask) =>
+      (themes.indexOf(task.theme) - ((lesson - 1) % themes.length) + themes.length) % themes.length;
+    const [first] = ready.sort(
+      (x, y) => used.lastIndexOf(x.id) - used.lastIndexOf(y.id) || away(x) - away(y),
+    );
+    if (!first || !used.includes(first.id)) return first;
+    const recent = used.slice(-RECENT_WRITES);
+    return ready.find((task) => away(task) === 0 && !recent.includes(task.id)) ?? first;
+  }
+
+  days.forEach((day, i) => {
+    if (!studied.get(day)) return;
+    const task = pick(i + 1);
+    if (task) used.push(task.id);
+  });
+  return pick(lessonIndex);
 }
 
 /** Splits whole minutes in proportion to the shares, so that they add up exactly. */
@@ -92,9 +123,13 @@ function split(total: number, kinds: readonly BlockKind[]): number[] {
 }
 
 /** The same day, ledger and progress always give the same plan. */
-export function planSession({ sublevel, lessonIndex, dailyMinutes, clock, history }: PlanInput): SessionPlan {
+export function planSession(input: PlanInput): SessionPlan {
+  const { sublevel, lessonIndex, dailyMinutes, clock, history } = input;
+  if (!Number.isInteger(lessonIndex) || lessonIndex < 1) {
+    throw new RangeError(`lessonIndex must be a whole number from 1, not ${lessonIndex}`);
+  }
   const day = clock.localDay().key;
-  const task = isWriteDay(history.ledger, day, clock) ? pickWriteTask(sublevel, lessonIndex) : undefined;
+  const task = isWriteDay(history.ledger, day, clock) ? pickWriteTask(input, day) : undefined;
 
   // Without a write block the others share its time, so the session still lasts as long as set.
   const kinds = ORDER.filter((kind) => kind !== "write" || task);
