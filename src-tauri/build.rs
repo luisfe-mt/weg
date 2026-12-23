@@ -1,8 +1,22 @@
 use std::{env, fs, path::PathBuf};
 
+/// The app's own commands. Listing them makes each one need an `allow-…` line in
+/// capabilities/default.json. A new command goes here, there and into lib.rs.
+const COMMANDS: &[&str] = &[
+    "set_api_key",
+    "has_api_key",
+    "delete_api_key",
+    "set_provider",
+    "get_provider",
+    "ai_request",
+    "grammar_check",
+];
+
 fn main() {
     write_migration_list();
-    tauri_build::build()
+    let manifest = tauri_build::AppManifest::new().commands(COMMANDS);
+    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
+        .expect("run the Tauri build script");
 }
 
 /// Turns migrations/NNNN_name.sql into the list lib.rs includes, so that adding a

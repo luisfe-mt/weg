@@ -40,6 +40,34 @@ pub fn run() {
 mod tests {
     use super::*;
     use rusqlite::Connection;
+    use tauri::ipc::Origin;
+
+    /// The permission check Tauri makes before it runs a command, with the capabilities as built.
+    #[test]
+    fn the_window_may_call_only_the_listed_commands() {
+        let mut context: tauri::Context = tauri::generate_context!();
+        let authority = context.runtime_authority_mut();
+        let allowed = |command: &str, window: &str| {
+            authority
+                .resolve_access(command, window, window, &Origin::Local)
+                .is_some()
+        };
+        for command in [
+            "set_api_key",
+            "has_api_key",
+            "delete_api_key",
+            "set_provider",
+            "get_provider",
+            "ai_request",
+            "grammar_check",
+            // A plugin's, to see that the app's list did not replace the others.
+            "plugin:sql|execute",
+        ] {
+            assert!(allowed(command, "main"), "{command}");
+            assert!(!allowed(command, "other"), "{command} from another window");
+        }
+        assert!(!allowed("unlisted", "main"));
+    }
 
     /// An in-memory database as the app would have it. sqlx, which runs the
     /// migrations in the app, turns foreign keys on.

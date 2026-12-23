@@ -190,6 +190,7 @@ pub async fn grammar_check(net: State<'_, Net>, text: String) -> Result<String, 
 #[cfg(test)]
 mod tests {
     use std::{
+        io::{Read, Write},
         net::TcpListener,
         path::PathBuf,
         process::Command,
@@ -198,6 +199,7 @@ mod tests {
     };
 
     use mockito::{Matcher, Server, ServerGuard};
+    use native_tls::{Identity, TlsAcceptor};
     use tauri::async_runtime::block_on;
 
     use super::*;
@@ -433,6 +435,43 @@ mod tests {
         stolen.assert();
     }
 
+    /// An https server on this computer whose certificate nobody has signed. It answers every
+    /// request it gets through to.
+    fn untrusted_server() -> String {
+        let identity = Identity::from_pkcs8(TEST_CERT, TEST_KEY).unwrap();
+        let acceptor = TlsAcceptor::new(identity).unwrap();
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let base = format!("https://{}/v1", listener.local_addr().unwrap());
+        thread::spawn(move || {
+            for stream in listener.incoming().flatten() {
+                // Fails when the client refuses the certificate.
+                let Ok(mut tls) = acceptor.accept(stream) else {
+                    continue;
+                };
+                let _ = tls.read(&mut [0; 4096]);
+                let _ = tls.write_all(b"HTTP/1.1 200 OK\r\ncontent-length: 2\r\n\r\n{}");
+                let _ = tls.shutdown();
+            }
+        });
+        base
+    }
+
+    #[test]
+    fn a_server_with_an_untrusted_certificate_is_refused() {
+        let base = untrusted_server();
+        let (dir, keys) = set_up("untrusted", &base);
+        assert_eq!(ask(&Net::default(), &keys, &dir), Err(NetError::Network));
+
+        // The certificate is all that is wrong: without the check, the same server answers.
+        let unchecked = Client::builder()
+            .no_proxy()
+            .danger_accept_invalid_certs(true)
+            .build()
+            .unwrap();
+        let answer = block_on(send(unchecked.post(&base))).unwrap();
+        assert_eq!(answer.status, 200);
+    }
+
     #[test]
     fn a_silent_or_missing_server_is_a_network_error() {
         assert_eq!(Net::default().timeout, Duration::from_secs(60));
@@ -545,4 +584,57 @@ mod tests {
             Err(NetError::RateLimited)
         );
     }
+
+    // A throwaway key and self-signed certificate for `untrusted_server`, made with openssl.
+    // They protect nothing: no computer trusts them and the app never contains them.
+    const TEST_CERT: &[u8] = b"-----BEGIN CERTIFICATE-----
+MIIDTjCCAjagAwIBAgIUbIgtLpz14CvFQz8On1k9x1lsDbkwDQYJKoZIhvcNAQEL
+BQAwLTErMCkGA1UEAwwiV2VnIHRlc3Qgc2VydmVyLCB0cnVzdGVkIGJ5IG5vYm9k
+eTAgFw0yNjEyMjMxOTU2NTJaGA8yMTI2MTEyOTE5NTY1MlowLTErMCkGA1UEAwwi
+V2VnIHRlc3Qgc2VydmVyLCB0cnVzdGVkIGJ5IG5vYm9keTCCASIwDQYJKoZIhvcN
+AQEBBQADggEPADCCAQoCggEBAIxKk/Cu05JazMwtZKQgKnlDzYj/uzA1cuLow3CL
+qzw4IIyU1FyLJfAKZiL2/O0tezwLyt0RsR3vSKf3iaTvTJVNlckBQ/lMNXdhQ7P4
+2Va6p1W/iBPsUPwY4q9sENamSeHRIKDnVXbeXi82pdlwbBb68zmH3CEbmW3OBXHT
+kkTBiwUl6+Bm1OS0965n9cwMLxGpesTfWlGC+KeQ+GigRp5Rv+fWK5RHIFFD0pO3
+9i9QU6FWQ6qlJhXkmDdjgKua34z6SBVCzNr0RKbLbOm+8ZyG9TvzpvqWYvE4dGDq
+HN/ko7tVHxTLCeSuTun2T1a6LW5OvyZPiMT5a6uhQrs4bOcCAwEAAaNkMGIwHQYD
+VR0OBBYEFDvRdCoWeaNrOmo+iTLYutdFViqpMB8GA1UdIwQYMBaAFDvRdCoWeaNr
+Omo+iTLYutdFViqpMA8GA1UdEwEB/wQFMAMBAf8wDwYDVR0RBAgwBocEfwAAATAN
+BgkqhkiG9w0BAQsFAAOCAQEAf73VGsePOTz+TfdhiN1Tr8Is+PeScdSQVot6Df6V
+g1bjaO70AMcOZaK1w8ba1PTH4Sn3dbXoC6sTy1/sZCKl2jd3HEIa7EnebDUu5yGf
+nOTDgG8Cv7pbTbdOSW7F0fcNtzFvDkWN3nGl1VXEaWMCViJG/6U6oSrh/0M/qA9y
+SD1tsg+Svq1xU5FEl99FiN0OW2oZ7QKZ1loE8TdHWLMKz1EgiEDs4WyfWqkxlmvp
+TuvBcFeoajyU9LsGlKWBoVnUUIKlMbc8IMKvx7yBNdK9qQXu4441dw8hG7fhtecn
+jW509f2shwEqKhSzdcreM2y9nYRlNPcg1/fIyI2AzMlACw==
+-----END CERTIFICATE-----
+";
+    const TEST_KEY: &[u8] = b"-----BEGIN PRIVATE KEY-----
+MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCMSpPwrtOSWszM
+LWSkICp5Q82I/7swNXLi6MNwi6s8OCCMlNRciyXwCmYi9vztLXs8C8rdEbEd70in
+94mk70yVTZXJAUP5TDV3YUOz+NlWuqdVv4gT7FD8GOKvbBDWpknh0SCg51V23l4v
+NqXZcGwW+vM5h9whG5ltzgVx05JEwYsFJevgZtTktPeuZ/XMDC8RqXrE31pRgvin
+kPhooEaeUb/n1iuURyBRQ9KTt/YvUFOhVkOqpSYV5Jg3Y4Crmt+M+kgVQsza9ESm
+y2zpvvGchvU786b6lmLxOHRg6hzf5KO7VR8Uywnkrk7p9k9Wui1uTr8mT4jE+Wur
+oUK7OGznAgMBAAECggEAGRzqgZ2SAvNdELmZd+XIJJ/2BW2dwQH4WFUJUza1RtjX
+PsMPhqdj+aWq5dxnpz9KfZOw00Ts+ypPy718drldcKaMRwiCdfhl48JV/7vuj99m
+v+tCvSpCzvXXckZ6dyoaNKGeYR84BcjFfFcgdh1xQ+XVLzm6NnT90JGeGOOiHctx
+r/XJ08bPFac1iowQotkZ679+dys2UxphGoDOK71nhntCtMOgxaIAkRTnnrZhFODh
+yqsX8iINNHDRjiFjPIJnUiJwzDpHRF/lU3dWMSiaPl1w3d+o/rzDZrNJpfO8RnA3
+1cwRAUFuAawYjjAu1qlTEPJYNRM4PiJABnhNt2yrfQKBgQDALFdf7KyXaZx37BJz
+bIRhFUmJjTwsW0+2ZCGueBwylglF8gyVVtav35t6RII1Aw0Q4g6ZU300xDVhFpZa
+aDvNzMDDWjBff/fN6xbDvNtpjJfkmQNRN8j7KGZfcHTWKjhAxXkrkoCVqFwcwUDB
+SQczUAlrizg9AjsRZLMUUMR8VQKBgQC64vGIBdNWiGlPowzqbmslorNnuhJ1eaCR
+0QxFAcDbRBcAtTiSGV+AVtQdWxeDrI17sIUn+SulG3qlsDbQATG/5bKTQqBEg1Hh
+SoN4ta6Sl4St/vtQarmLc+A/T8Q1+shSuYvkYSrGN5Vj+4AlXimmFpo7JURUKkxP
+PdANcwgASwKBgQCZhFKgfK87ndCzNFFhB7WQ4LKIQd1qCd/Z8o+9kpHkD1uFFuHa
+gy6p/NV1jTj/JFrRu+Sxs7J37q49yw99VXtA4mqzJF80S0Qoqb7bywj0fq3wnhO6
+U/goO5Pcdje/xqZ9h8NOfZBe/cnn5rHWNoKcCTodQXBBvIB3Wpx8hDESqQKBgBR3
+T+4OfUNnsui2uW5e4zr+41jDpsvYov30/7v64izg+wfn0KcnQi8i0x3X4O5ZkjDu
+dtaW0fHF3ZuRfZ8v0kvqkrDPxg9atjfO2jD47II/N5d6afk3htQ/v1oPmTQ0H4X3
+rds3zOBiK+kEHNd6xWLb7M33WdFBxJOU+FjQtRqbAoGARZJcIBJH2ggopR7NFnvp
+uZfv1A1lzzBtYYf6FAXPh++57nmyb0bDLVrMZOjPU9H0MjHVc1cQJVuJOCpNdb6x
+A4AJO8vA91r/aOl7mv5jBggGd2VfHI5zfVrccISqOPvGYZdLINIMPj/4cT9hNgWs
+Ec5KjMBOV6E8VhBuPNfx/ak=
+-----END PRIVATE KEY-----
+";
 }

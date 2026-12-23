@@ -7,6 +7,13 @@
     "core:default",
     "opener:default",
     "sql:default",
-    "sql:allow-execute"
+    "sql:allow-execute",
+    "allow-set-api-key",
+    "allow-has-api-key",
+    "allow-delete-api-key",
+    "allow-set-provider",
+    "allow-get-provider",
+    "allow-ai-request",
+    "allow-grammar-check"
   ]
 }
