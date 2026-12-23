@@ -29,6 +29,9 @@ const lt = (offset: number, length: number, change: Partial<GrammarMatch> = {}):
 const on = (text: string, words: string, change: Partial<GrammarMatch> = {}) =>
   lt(text.indexOf(words), words.length, change);
 
+/** A LanguageTool match on the first `words` that proposes these instead. */
+const fix = (text: string, words: string, ...replacements: string[]) => on(text, words, { replacements });
+
 function merge(
   text: string,
   errors: CoachError[] | undefined,
@@ -42,9 +45,11 @@ function merge(
 
 const apple = "Ich habe ein Apfel.";
 
+const statuses = (shown: ReturnType<typeof merge>["shown"]) => shown.map((c) => [c.wrong, c.right, c.status]);
+
 describe("aligning the Coach with LanguageTool", () => {
-  it("marks an error both found as sure and shows it once, with the Coach's words", () => {
-    const { shown, more } = merge(apple, [coach("ein", "einen")], [on(apple, "ein Apfel")]);
+  it("marks an error both fix alike as sure and shows it once, with the Coach's words", () => {
+    const { shown, more } = merge(apple, [coach("ein", "einen")], [fix(apple, "ein Apfel", "einen Apfel")]);
     expect(shown).toStrictEqual([
       {
         offset: 9,
@@ -60,31 +65,175 @@ describe("aligning the Coach with LanguageTool", () => {
     expect(more).toBe(0);
   });
 
-  it("marks what only one of them found as unsure", () => {
-    const text = "Ich habe ein Apfel gegesen.";
-    const { shown, log } = merge(text, [coach("ein", "einen")], [on(text, "gegesen", { categoryId: "TYPOS" })]);
-    expect(shown.map((c) => [c.wrong, c.status])).toEqual([
-      ["ein", "unsure"],
-      ["gegesen", "unsure"],
+  it("is unsure and logs nothing when the two fixes differ, and shows both", () => {
+    const text = "Ich helfe der Mann.";
+    const { shown, log } = merge(text, [coach("der Mann", "den Mann")], [fix(text, "der Mann", "dem Mann")]);
+    expect(statuses(shown)).toEqual([
+      ["der Mann", "den Mann", "unsure"],
+      ["der Mann", "dem Mann", "unsure"],
     ]);
     expect(log).toEqual([]);
   });
 
-  it("does not take a neighbouring match for the same error", () => {
-    // The match ends where the Coach's words begin, and the other way round.
-    const before = merge(apple, [coach("ein", "einen")], [lt(4, 5)]);
-    const after = merge(apple, [coach("habe", "hatte")], [lt(8, 4)]);
-    for (const { shown } of [before, after]) expect(shown.map((c) => c.status)).toEqual(["unsure", "unsure"]);
+  it("is sure when any one of several replacements is the Coach's", () => {
+    const { shown, log } = merge(apple, [coach("ein", "einen")], [fix(apple, "ein", "eine", "einen", "einem")]);
+    expect(statuses(shown)).toEqual([["ein", "einen", "sure"]]);
+    expect(log).toHaveLength(1);
   });
 
-  it("shows one item when a Coach error covers two matches", () => {
-    const { shown } = merge(apple, [coach("ein Apfel", "einen Apfel")], [lt(9, 3), lt(13, 5)]);
-    expect(shown).toMatchObject([{ wrong: "ein Apfel", status: "sure" }]);
+  it.each([
+    ["no replacement", []],
+    ["a replacement that changes nothing", ["ein"]],
+  ])("keeps a match with %s beside the Coach error, both unsure", (_name, replacements) => {
+    const { shown, log } = merge(apple, [coach("ein", "einen")], [on(apple, "ein", { replacements })]);
+    expect(shown.map((c) => c.status)).toEqual(["unsure", "unsure"]);
+    expect(log).toEqual([]);
   });
 
-  it("keeps two Coach errors that overlap each other", () => {
-    const { shown } = merge(apple, [coach("ein Apfel", "einen Apfel"), coach("ein", "einen")], []);
+  it("keeps a typo that the Coach's fix does not settle", () => {
+    const text = "Ich habe gekauft ein Apfl.";
+    const move = coach("gekauft ein Apfl", "ein Apfl gekauft", "word-order");
+    const { shown } = merge(text, [move], [fix(text, "Apfl", "Apfel")]);
+    expect(statuses(shown)).toEqual([
+      ["gekauft ein Apfl", "ein Apfl gekauft", "unsure"],
+      ["Apfl", "Apfel", "unsure"],
+    ]);
+  });
+
+  it("takes both matches into a fix that also moves a word, without showing them again", () => {
+    const text = "Ich habe gekauft ein Apfl.";
+    const all = coach("habe gekauft ein Apfl", "habe einen Apfel gekauft", "word-order");
+    const { shown, log } = merge(text, [all], [fix(text, "ein", "einen"), fix(text, "Apfl", "Apfel")]);
+    expect(statuses(shown)).toEqual([["habe gekauft ein Apfl", "habe einen Apfel gekauft", "unsure"]]);
+    expect(log).toEqual([]);
+  });
+
+  it("still sees a word form behind a capital letter when a word has also moved", () => {
+    const text = "Ich habe gekauft ein apfl.";
+    const all = coach("habe gekauft ein apfl", "habe einen Apfel gekauft", "word-order");
+    const { shown } = merge(text, [all], [fix(text, "ein", "einen"), fix(text, "apfl", "Apfel")]);
+    expect(shown).toHaveLength(1);
+  });
+
+  it("does not take removing a word for replacing it by another", () => {
+    const text = "Ich komme von Kolumbien.";
+    const { shown } = merge(text, [coach("von", "aus", "lexical")], [fix(text, "von ", "")]);
+    expect(shown.map((c) => c.right)).toEqual(["aus", ""]);
+  });
+
+  it("reads a doubled word as removed, also inside a longer fix", () => {
+    const text = "Er hat ein einen Bal.";
+    const longer = coach("ein einen Bal", "einen Ball");
+    const { shown } = merge(text, [longer], [fix(text, "ein einen", "einen")]);
+    expect(statuses(shown)).toEqual([["ein einen Bal", "einen Ball", "unsure"]]);
+  });
+
+  it("does not let a capital letter swallow the word order or another word", () => {
+    const text = "Heute ich gehe mit mein Freund.";
+    const { shown, log } = merge(
+      text,
+      [coach("ich", "Ich", "spelling")],
+      [fix(text, "ich gehe", "gehe ich"), fix(text, "mein", "meinem")],
+    );
+    expect(statuses(shown)).toEqual([
+      ["ich gehe", "gehe ich", "unsure"],
+      ["mein", "meinem", "unsure"],
+      ["ich", "Ich", "unsure"],
+    ]);
+    expect(log).toEqual([]);
+  });
+
+  it("takes one match into a longer Coach fix that does what it proposes, but stays unsure", () => {
+    const text = "Ich habe ein Apfl.";
+    const both = coach("ein Apfl", "einen Apfel");
+    const { shown, log } = merge(text, [both], [fix(text, "Apfl", "Apfel")]);
+    expect(statuses(shown)).toEqual([["ein Apfl", "einen Apfel", "unsure"]]);
+    expect(log).toEqual([]);
+  });
+
+  it("is sure when two matches together say what the Coach said in one", () => {
+    const text = "Ich habe ein Apfl.";
+    const { shown } = merge(
+      text,
+      [coach("ein Apfl", "einen Apfel")],
+      [fix(text, "ein", "einen"), fix(text, "Apfl", "Apfel")],
+    );
+    expect(statuses(shown)).toEqual([["ein Apfl", "einen Apfel", "sure"]]);
+  });
+
+  it("does not add up two replacements of one match", () => {
+    const text = "Ich habe ein Apfl.";
+    const { shown } = merge(text, [coach("ein Apfl", "einen Apfel")], [fix(text, "ein Apfl", "einen Apfl", "ein Apfel")]);
+    expect(shown.map((c) => c.status)).toEqual(["unsure"]);
+  });
+
+  it("counts the replacement that agrees most", () => {
+    const text = "Ich habe ein Apfl.";
+    const match = fix(text, "ein Apfl", "einen Apfl", "einen Apfel");
+    const { shown } = merge(text, [coach("ein Apfl", "einen Apfel")], [match]);
+    expect(shown.map((c) => c.status)).toEqual(["sure"]);
+  });
+
+  it("keeps a match that changes more than the Coach did", () => {
+    const text = "Ich habe ein Apfl.";
+    const { shown } = merge(text, [coach("ein", "einen")], [fix(text, "ein Apfl", "einen Apfel")]);
+    expect(statuses(shown)).toEqual([
+      ["ein", "einen", "unsure"],
+      ["ein Apfl", "einen Apfel", "unsure"],
+    ]);
+  });
+
+  it.each([
+    ["a removed word", "Ich bin ein Student.", "ein Student", "Student", "ein ", ""],
+    ["an added comma", "Ich weiß dass er kommt.", "weiß dass", "weiß, dass", "weiß", "weiß,"],
+    ["an added word", "Ich versuche das lernen.", "das lernen", "das zu lernen", "lernen", "zu lernen"],
+    ["a moved word", "Ich nicht verstehe das.", "nicht verstehe das", "verstehe das nicht", "Ich nicht verstehe das", "Ich verstehe das nicht"],
+    ["two words joined", "Die Haus Tür ist zu.", "Haus Tür", "Haustür", "Haus Tür", "Haustür"],
+  ])("sees the same German in %s quoted differently", (_name, text, wrong, right, words, replacement) => {
+    const { shown } = merge(text, [coach(wrong, right)], [fix(text, words, replacement)]);
+    expect(shown.map((c) => c.status)).toEqual(["sure"]);
+  });
+
+  it("sees an added word from a match of no length", () => {
+    const text = "Ich versuche das lernen.";
+    const match = lt(text.indexOf("lernen"), 0, { replacements: ["zu "] });
+    expect(merge(text, [coach("das lernen", "das zu lernen")], [match]).shown[0]?.status).toBe("sure");
+  });
+
+  it("does not take a match on another word for agreement", () => {
+    const { shown } = merge(apple, [coach("ein", "einen")], [fix(apple, "habe", "hatte")]);
+    expect(shown.map((c) => c.status)).toEqual(["unsure", "unsure"]);
+  });
+
+  it("is not sure of a fix that LanguageTool makes on another repetition", () => {
+    const text = "Er ist in in Berlin.";
+    const { shown } = merge(text, [coach("in in", "in", "lexical")], [fix(text, "Berlin", "Bern")]);
+    expect(shown.map((c) => c.status)).toEqual(["unsure", "unsure"]);
+  });
+
+  it.each([
+    ["contained one second", [coach("ein Apfel", "einen Apfel"), coach("ein", "einen")]],
+    ["contained one first", [coach("ein", "einen"), coach("ein Apfel", "einen Apfel")]],
+  ])("counts one mistake once, with the %s", (_name, errors) => {
+    const { shown, more, log } = merge(apple, errors, [fix(apple, "ein", "einen")]);
+    expect(shown).toHaveLength(1);
+    expect(more).toBe(0);
+    expect(log).toHaveLength(1);
+  });
+
+  it("counts a mistake the Coach quoted twice in different lengths once, as the longer fix", () => {
+    const text = "Ich habe ein Apfl.";
+    const { shown } = merge(text, [coach("ein", "einen"), coach("ein Apfl", "einen Apfel")], []);
+    expect(shown.map((c) => c.wrong)).toEqual(["ein Apfl"]);
+  });
+
+  it("keeps two Coach errors that overlap but change different things", () => {
+    const { shown } = merge(apple, [coach("ein Apfel", "ein Apfl"), coach("ein", "einen")], []);
     expect(shown.map((c) => c.wrong)).toEqual(["ein Apfel", "ein"]);
+  });
+
+  it.each(["ein", "mein", "inen"])("never finds %s inside another word", (wrong) => {
+    expect(merge("Ich sehe meinen.", [coach(wrong, "x")], []).shown).toEqual([]);
   });
 
   it("finds whole words, not the same letters inside another word", () => {
@@ -97,35 +246,55 @@ describe("aligning the Coach with LanguageTool", () => {
     expect(merge("Um 2012 um 12 Uhr", [coach("12", "13")], []).shown[0]).toMatchObject({ offset: 11 });
   });
 
-  it("finds a part of a word when the text has it nowhere as a whole word", () => {
-    expect(merge("Das Haustürr.", [coach("rr", "r")], []).shown[0]).toMatchObject({ offset: 10 });
+  const twice = "Ich sehe der Mann und der Hund.";
+
+  it("takes the repetition that LanguageTool fixes alike, past one it flagged for something else", () => {
+    const matches = [fix(twice, "der", "die"), lt(twice.lastIndexOf("der"), 3, { replacements: ["den"] })];
+    const { shown } = merge(twice, [coach("der", "den")], matches);
+    expect(shown.map((c) => [c.offset, c.status])).toEqual([
+      [22, "sure"],
+      [9, "unsure"],
+    ]);
   });
 
-  it("takes the repetition that LanguageTool flagged too", () => {
-    const text = "Ich sehe der Mann und der Hund.";
-    const { shown } = merge(text, [coach("der", "den")], [lt(text.lastIndexOf("der"), 3)]);
-    expect(shown).toMatchObject([{ offset: 22, status: "sure" }]);
-    expect(shown).toHaveLength(1);
+  it("takes the repetition that LanguageTool flagged when no fix agrees", () => {
+    const { shown } = merge(twice, [coach("der", "den")], [lt(22, 3, { replacements: ["dem"] })]);
+    expect(shown.map((c) => c.offset)).toEqual([22, 22]);
+  });
+
+  it("does not count a match that only touches a repetition as flagging it", () => {
+    for (const touching of [lt(18, 4), lt(25, 4)]) {
+      const { shown } = merge(twice, [coach("der", "den")], [touching]);
+      expect(shown.find((c) => c.right === "den")?.offset).toBe(9);
+    }
   });
 
   it("gives repeated errors one repetition each, and drops one too many", () => {
-    const text = "Ich sehe der Mann und der Hund.";
     const thrice = [coach("der", "den"), coach("der", "den"), coach("der", "den")];
-    expect(merge(text, thrice, []).shown.map((c) => c.offset)).toEqual([9, 22]);
+    expect(merge(twice, thrice, []).shown.map((c) => c.offset)).toEqual([9, 22]);
   });
 
   it("counts offsets as LanguageTool does after umlauts and emoji", () => {
     const text = "Schöne Grüße 😀👍 über ein Apfel.";
     const offset = text.indexOf("ein");
-    const { shown } = merge(text, [coach("ein", "einen")], [lt(offset, 3)]);
+    const match = lt(offset, 3, { replacements: ["einen"] });
+    const { shown } = merge(text, [coach("ein", "einen")], [match]);
     expect(shown).toMatchObject([{ offset, wrong: "ein", status: "sure" }]);
-    expect(merge(text, undefined, [lt(offset, 3)]).shown[0]?.wrong).toBe("ein");
+    expect(merge(text, undefined, [match]).shown[0]?.wrong).toBe("ein");
+  });
+
+  it("refuses decomposed text instead of finding no errors in it", () => {
+    const typed = "Ich mag die Äpfel nicht.".normalize("NFD");
+    const errors = [coach("Äpfel", "Birnen")];
+    expect(() => merge(typed, errors, [])).toThrow("NFC");
+    expect(merge(typed.normalize("NFC"), errors, []).shown).toHaveLength(1);
   });
 
   it.each([
     ["words that are not in the text", coach("einem", "einen")],
     ["no words at all", coach("", "einen")],
     ["a fix that changes nothing", coach("ein", "ein")],
+    ["a fix that only changes spacing", coach("ein Apfel.", "ein  Apfel .")],
   ])("drops a Coach error with %s", (_name, error) => {
     expect(merge(apple, [error], []).shown).toEqual([]);
   });
@@ -146,7 +315,7 @@ describe("LanguageTool alone on a place", () => {
   });
 
   it("does not let a dropped match make a Coach error sure", () => {
-    const { shown, log } = merge(apple, [coach("ein", "einen")], [on(apple, "ein", { categoryId: "STYLE" })]);
+    const { shown, log } = merge(apple, [coach("ein", "einen")], [on(apple, "ein", { categoryId: "STYLE", replacements: ["einen"] })]);
     expect(shown).toMatchObject([{ status: "unsure" }]);
     expect(log).toEqual([]);
   });
@@ -163,12 +332,21 @@ describe("LanguageTool alone on a place", () => {
     expect(merge(apple, [], [on(apple, "ein", { categoryId })]).shown[0]?.tag).toBe(tag);
   });
 
-  it.each([
-    ["en", "Grammar. LanguageTool: Meldung", "Check the grammar here."],
-    ["es", "Gramática. LanguageTool: Meldung", "Revisa la gramática aquí."],
-  ] as const)("speaks the learner's language (%s) without giving the fix in the hint", (lang, rule, hint) => {
-    const match = on(apple, "ein", { replacements: ["einen", "eines"] });
-    expect(merge(apple, undefined, [match], lang).shown).toMatchObject([{ hint, right: "einen", rule }]);
+  it.each(["en", "es"] as const)("explains in the learner's language (%s), never with LanguageTool's German", (lang) => {
+    const categories = ["CONFUSED_WORDS", "TYPOS", "PUNCTUATION", "GRAMMAR"];
+    const seen = categories.map((categoryId) => {
+      const match = on(apple, "ein", { categoryId, replacements: ["einen", "eines"] });
+      const [item] = merge(apple, undefined, [match], lang).shown;
+      expect(item?.right).toBe("einen");
+      expect(`${item?.hint} ${item?.rule}`).not.toMatch(/Meldung|einen/);
+      return item;
+    });
+    const names = {
+      en: ["Word choice:", "Spelling:", "Punctuation:", "Grammar:"],
+      es: ["Elección de palabra:", "Ortografía:", "Puntuación:", "Gramática:"],
+    }[lang];
+    seen.forEach((c, i) => expect(c?.rule.startsWith(names[i]!)).toBe(true));
+    expect(new Set(seen.map((c) => c?.hint)).size).toBe(4);
   });
 
   it("has no fix when LanguageTool offers none, and an empty one when the words must go", () => {
@@ -196,9 +374,17 @@ describe("choosing what to show", () => {
     expect(merge(text, errors, [on(text, "c")]).shown.map((c) => c.tag)).toEqual(["gender", "grammar", "spelling"]);
   });
 
+  it("puts a severe unsure error before a mild sure one", () => {
+    const errors = [coach("a", "z", "punctuation"), coach("b", "z", "lexical")];
+    expect(merge(text, errors, [fix(text, "a", "z")]).shown.map((c) => [c.wrong, c.status])).toEqual([
+      ["b", "unsure"],
+      ["a", "sure"],
+    ]);
+  });
+
   it("puts a sure error before an unsure one of the same kind, then goes by position", () => {
     const errors = [coach("e", "z"), coach("c", "z"), coach("a", "z")];
-    expect(merge(text, errors, [on(text, "e")]).shown.map((c) => c.wrong)).toEqual(["e", "a", "c"]);
+    expect(merge(text, errors, [fix(text, "e", "z")]).shown.map((c) => c.wrong)).toEqual(["e", "a", "c"]);
   });
 });
 
@@ -206,7 +392,7 @@ describe("the error log", () => {
   it("gets every sure error, also the ones counted as more, and no unsure one", () => {
     const text = "a b c d e";
     const errors = ["a", "b", "c", "d", "e"].map((word) => coach(word, "z"));
-    const { log, more } = merge(text, errors, [on(text, "a"), on(text, "b"), on(text, "c"), on(text, "d")]);
+    const { log, more } = merge(text, errors, ["a", "b", "c", "d"].map((word) => fix(text, word, "z")));
     expect(more).toBe(2);
     expect(log.map((e) => e.wrong)).toEqual(["a", "b", "c", "d"]);
     expect(log[0]).toStrictEqual({
