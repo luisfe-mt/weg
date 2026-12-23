@@ -157,6 +157,14 @@ describe("GrammarBlock, the drills", () => {
     expect(onDone).toHaveBeenCalledWith("1 drill, 0 right");
   });
 
+  it("shows the comma in the listed answer that matches what was typed", () => {
+    const other = "Weil ich Zeit habe, bleibe ich.";
+    show({ grammar: withDrills({ type: "transform", prompt: "Schreiben Sie.", answers: [sentence, other] }) });
+    start();
+    answer("Weil ich Zeit habe bleibe ich.");
+    expect(feedback()).toBe(`Nearly right: a comma is missing.Answer: ${other}`);
+  });
+
   it("does not log a slip in the capitals", async () => {
     const { services } = show({ grammar: withDrills(transform(sentence)) });
     start();
@@ -194,7 +202,7 @@ describe("GrammarBlock, gaps in the sentence", () => {
     enter();
     expect(feedback()).toBe("");
     expect(fields()[1]).toHaveFocus();
-    type("Wann", "wenn ");
+    type("Wann ", "wenn");
     enter();
     expect(feedback()).toBe("Correct.");
   });

@@ -25,7 +25,7 @@ interface DrillFormProps {
   l1: L1;
   /** After the check the answer stays on screen but cannot be changed. */
   checked: boolean;
-  /** One entry per field. Never called with all of them empty. */
+  /** One entry per field, none of them empty. */
   onCheck(values: string[]): void;
 }
 
@@ -42,7 +42,8 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (checked || values.every((value) => !value.trim())) return;
+    if (checked) return;
+    // An empty field is not an answer: go to it instead of checking.
     const empty = values.findIndex((value) => !value.trim());
     if (empty === -1) onCheck(values);
     else fields.current[empty]?.focus();
