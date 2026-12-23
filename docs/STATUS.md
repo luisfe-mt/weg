@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #19 (PR #68), #20 and #21. **Next up:** #22, #23 and #31, then the rest of set 2.
+**In progress:** #20 and #21 (PR #70). **Next up:** #31 (app shell), then #22, #23 and the rest of set 2.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -13,7 +13,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | Issue | Title | Depends on | State |
 | --- | --- | --- | --- |
 | #18 | Content: typed loader for curriculum/ with validation at load | none | done (PR #67) |
-| #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | in progress |
+| #19 | Ports: interfaces and test fakes for clock, stores, AI, speech and grammar check | none | done (PR #68) |
 | #20 | Migration 0002: core-loop tables, and migrations registered from the folder | none | in progress |
 | #21 | Engine: coverage checker (share of known words in a German text) | none | in progress |
 | #22 | Engine: hours ledger ("42 of 100 hours", gate unlock at 90%) | none | todo |
