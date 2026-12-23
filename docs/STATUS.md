@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #30 (session planner, PR #86, restarted with LuisFe's approval), #40 (Settings, PR #99, review fixes). **Blocked:** #33 (German voice, licence decision). **Next up:** #39 (Today screen, after #30), #91, #92, #96, #97, #100, #101, #102, and the session blocks whose dependencies are closed.
+**In progress:** #40 (Settings, PR #99, second review), #35 (grammar block), #100 (another right word on a card). **Blocked:** #33 (German voice, licence decision). **Next up:** #39 (Today screen), #91, #92, #96, #97, #101, #102, and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -24,12 +24,12 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #27 | Rust: key store, ai_request and grammar_check commands | #19 | done (PR #83) |
 | #28 | Engine: generated reading text with coverage check and repair | #19, #21 | done (PR #90) |
 | #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | done (PR #95) |
-| #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | in progress |
+| #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | done (PR #86) |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
 | #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: licence decision on the voice, see the issue |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
-| #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | todo |
+| #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | in progress |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | todo |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | todo |
@@ -40,7 +40,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | todo |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
-| #100 | Engine: another right word on a vocabulary card | #24 | todo |
+| #100 | Engine: another right word on a vocabulary card | #24 | in progress |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | todo |
 
@@ -83,5 +83,5 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Open questions for LuisFe
 
-- **German voice (#33): which one?** Piper needs espeak-ng, which is GPL and not on the allow-list. Suggestion: the CSS10 voice, after LuisFe has listened to sample sentences. All options are on the issue.
+- **German voice (#33): which one?** Piper voices usually need espeak-ng, which is GPL and not on the allow-list. Suggestion: the CSS10 voice, after LuisFe has listened to sample sentences. All options are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
