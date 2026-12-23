@@ -96,10 +96,16 @@ function commas(text: string): number[] {
     .map((part) => (count += words(part).split(" ").filter(Boolean).length));
 }
 
-/** The commas that must be there. Before "und" and "oder" they are optional between main clauses. */
+/**
+ * The commas that must be there. Before "und" and "oder" they are optional between main clauses,
+ * but not before "und zwar", which sets off an added explanation.
+ */
 function requiredCommas(answer: string): number[] {
   const all = words(answer).split(" ");
-  return commas(answer).filter((position) => all[position] !== "und" && all[position] !== "oder");
+  return commas(answer).filter((position) => {
+    if (all[position] === "und") return all[position + 1] === "zwar";
+    return all[position] !== "oder";
+  });
 }
 
 /** `say` drills are checked like the others: the learner types until there is speech input. */
