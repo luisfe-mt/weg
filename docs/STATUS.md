@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #28 (reading texts), #32 (AI gateway). **Blocked:** #30 (session planner), which holds up #39 (Today screen) and #41 (A2.2 lesson 1 on screen). **Next up:** #29, #33, then the session blocks whose dependencies are closed.
+**In progress:** #29 (merging corrections), #32 (AI gateway). **Blocked:** #30 (session planner), which holds up #39 (Today screen) and #41 (A2.2 lesson 1 on screen). **Next up:** #33, #40, #91, then #92 (after #32) and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -22,8 +22,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #25 | Engine: today's grammar point and its drills | #18, #19 | done (PRs #81, #85, #88) |
 | #26 | Adapters: SQLite stores and the lemma tables | #19, #20 | done (PR #78) |
 | #27 | Rust: key store, ai_request and grammar_check commands | #19 | done (PR #83) |
-| #28 | Engine: generated reading text with coverage check and repair | #19, #21 | in progress |
-| #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | todo |
+| #28 | Engine: generated reading text with coverage check and repair | #19, #21 | done (PR #90) |
+| #29 | Engine: merge Coach corrections with LanguageTool (unsure rule, top three) | #19 | in progress |
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | blocked: PR #86 failed review twice, see the issue |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | in progress |
@@ -36,6 +36,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | todo |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | todo |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40 | todo |
+| #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
+| #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
 
 ## Speak + write
 
@@ -77,7 +79,6 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 ## Open questions for LuisFe
 
 - **Session planner (#30): may work on it restart?** PR #86 failed review twice, so agents stopped, as the two-strikes rule says. The reviewer proposed a small fix, written on the issue. #39 and #41 wait for it.
-- **The 95% known-words rule has a gap (#28).** A capitalised word that the word tables lack, and that does not end in a known noun of five or more letters, is taken for a name and not counted, for example "Mensaamt" or "Kautionsgeld". A generated text can then pass the check with hard words in it. The plan is for #28 to report such words instead of ignoring them.
 - **Hand-checked sentences for the word lookup.** ADR 0007 asks for a set of sentences with their expected base words before the 95% rule decides on real texts. No issue covers it yet, and agents may not change `gold/`. Do you want one, and who checks it?
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
 - **Another correct word on a vocabulary card.** A correct German word that is not the one on the card counts as wrong today. Suggestion: say "right meaning, another word" and let the learner try again.
