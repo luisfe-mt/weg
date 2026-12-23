@@ -466,6 +466,24 @@
       }
     ]
   },
+  "writeTasks": [
+    {
+      "id": "wt-heizung-kaputt",
+      "theme": "wohnen-und-vermieter",
+      "grammar": [
+        "g-weil-nebensatz"
+      ],
+      "format": "E-Mail an den Vermieter",
+      "instructions": "Ihre Heizung ist kaputt. Schreiben Sie Ihrem Vermieter eine E-Mail. Warum schreiben Sie? Wann sind Sie zu Hause?",
+      "instructionsGloss": {
+        "en": "Your heating is broken. Write your landlord an email. Why are you writing? When are you at home?",
+        "es": "Tu calefacción está estropeada. Escribe un correo a tu casero. ¿Por qué escribes? ¿Cuándo estás en casa?"
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    }
+  ],
   "sources": [],
   "gaps": [
     "Fixture only: frequencyRank values are placeholders, not taken from a frequency list.",

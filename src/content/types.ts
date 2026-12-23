@@ -207,6 +207,19 @@ export interface GateTest {
   tasks: GateTask[];
 }
 
+/** A short exam-format task for the daily Write block. */
+export interface WriteTask {
+  id: string;
+  theme: string;
+  grammar: string[];
+  format: string;
+  instructions: string;
+  instructionsGloss: Explanation;
+  minWords: number;
+  maxWords: number;
+  minutes: number;
+}
+
 export interface Sublevel {
   $schema?: string;
   id: SublevelId;
@@ -222,6 +235,7 @@ export interface Sublevel {
   vocabulary: VocabularyItem[];
   talkScenarios: TalkScenario[];
   gate: GateTest;
+  writeTasks?: WriteTask[];
   sources: Source[];
   gaps: string[];
 }

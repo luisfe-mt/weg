@@ -1,0 +1,24 @@
+{
+  "schema": "sublevel",
+  "why": "the gloss needs both languages",
+  "expect": "\"missingProperty\":\"es\"",
+  "patch": {
+    "writeTasks": [
+      {
+        "id": "wt-heizung-kaputt",
+        "theme": "wohnen-und-vermieter",
+        "grammar": [
+          "g-weil-nebensatz"
+        ],
+        "format": "E-Mail an den Vermieter",
+        "instructions": "Ihre Heizung ist kaputt. Schreiben Sie Ihrem Vermieter eine E-Mail. Warum schreiben Sie? Wann sind Sie zu Hause?",
+        "instructionsGloss": {
+          "en": "Your heating is broken. Write your landlord an email. Why are you writing? When are you at home?"
+        },
+        "minWords": 60,
+        "maxWords": 80,
+        "minutes": 10
+      }
+    ]
+  }
+}

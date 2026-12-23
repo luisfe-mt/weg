@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 4,
   "cefrLevel": "A2",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -14041,5 +14041,223 @@
       }
     ],
     "sublevel": "A2.2"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-a22-termin-verschieben",
+      "theme": "auslaenderbehoerde",
+      "grammar": [
+        "g-subordinate-weil"
+      ],
+      "format": "E-Mail an ein Amt",
+      "instructions": "Sie haben am Donnerstag um zehn Uhr einen Termin im Bürgeramt. Sie können nicht kommen, weil Sie dann eine Klausur haben. Schreiben Sie eine E-Mail an das Bürgeramt. Schreiben Sie etwas zu diesen drei Fragen: Warum können Sie nicht kommen? Wann haben Sie Zeit? Warum ist der Termin für Sie wichtig? Schreiben Sie 60 bis 80 Wörter und mindestens zwei Sätze mit „weil“. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have an appointment at the citizens' office on Thursday at ten. You cannot come because you have an exam then. Write an email to the citizens' office. Write something on these three questions: Why can't you come? When are you free? Why is the appointment important to you? Write 60 to 80 words and at least two sentences with 'weil'. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tienes una cita en la oficina de atención ciudadana el jueves a las diez. No puedes ir porque a esa hora tienes un examen. Escribe un correo a la oficina. Escribe algo sobre estas tres preguntas: ¿Por qué no puedes ir? ¿Cuándo tienes tiempo? ¿Por qué es importante la cita para ti? Escribe entre 60 y 80 palabras y al menos dos frases con «weil». Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-ueberweisung-miete",
+      "theme": "bank-geld",
+      "grammar": [
+        "g-subordinate-dass",
+        "g-subordinate-weil"
+      ],
+      "format": "E-Mail an die Bank",
+      "instructions": "Sie haben Ihre Miete überwiesen, aber Ihr Vermieter sagt, dass das Geld nicht angekommen ist. Schreiben Sie eine E-Mail an Ihre Bank. Schreiben Sie etwas zu diesen drei Fragen: Was ist das Problem? Wann haben Sie das Geld überwiesen, und wie viel? Was soll die Bank jetzt machen? Schreiben Sie auch, dass die Sache dringend ist, und erklären Sie den Grund. Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have transferred your rent, but your landlord says that the money has not arrived. Write an email to your bank. Write something on these three questions: What is the problem? When did you transfer the money, and how much? What should the bank do now? Also write that the matter is urgent, and explain the reason. Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Has transferido el alquiler, pero tu casero dice que el dinero no ha llegado. Escribe un correo a tu banco. Escribe algo sobre estas tres preguntas: ¿Cuál es el problema? ¿Cuándo transferiste el dinero y cuánto? ¿Qué debe hacer ahora el banco? Escribe también que el asunto es urgente y explica el motivo. Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-paket-nachbarin",
+      "theme": "post-pakete",
+      "grammar": [
+        "g-subordinate-wenn",
+        "g-subordinate-weil"
+      ],
+      "format": "Nachricht an eine Nachbarin",
+      "instructions": "Morgen kommt ein Paket für Sie, aber Sie sind bis 18 Uhr in der Uni. Schreiben Sie Ihrer Nachbarin, Frau Schneider, einen Zettel. Schreiben Sie etwas zu diesen drei Fragen: Warum brauchen Sie Hilfe? Was soll Frau Schneider machen, wenn das Paket kommt? Wann holen Sie das Paket ab? Schreiben Sie 60 bis 80 Wörter und mindestens einen Satz mit „wenn“. Beginnen Sie mit „Liebe Frau Schneider“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "A parcel is coming for you tomorrow, but you are at university until 6 p.m. Write a note to your neighbour, Ms Schneider. Write something on these three questions: Why do you need help? What should Ms Schneider do when the parcel comes? When will you pick the parcel up? Write 60 to 80 words and at least one sentence with 'wenn'. Begin with 'Liebe Frau Schneider' and end with 'Viele Grüße'.",
+        "es": "Mañana llega un paquete para ti, pero vas a estar en la universidad hasta las 18:00. Escribe una nota a tu vecina, la señora Schneider. Escribe algo sobre estas tres preguntas: ¿Por qué necesitas ayuda? ¿Qué debe hacer la señora Schneider cuando llegue el paquete? ¿Cuándo vas a recoger el paquete? Escribe entre 60 y 80 palabras y al menos una frase con «wenn». Empieza con «Liebe Frau Schneider» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-zimmer-anzeige",
+      "theme": "wohnungssuche-vermieter",
+      "grammar": [
+        "g-indirect-questions"
+      ],
+      "format": "E-Mail auf eine Anzeige",
+      "instructions": "Sie haben eine Anzeige gelesen: Herr Wagner hat in der Nähe von der Uni ein Zimmer frei. Schreiben Sie ihm eine E-Mail. Schreiben Sie zuerst: Wer sind Sie, und warum suchen Sie ein Zimmer? Fragen Sie dann: Wie hoch ist die Kaution? Sind die Nebenkosten in der Miete enthalten? Wann können Sie das Zimmer besichtigen? Beginnen Sie Ihre Fragen zum Beispiel so: „Können Sie mir sagen, …?“ oder „Ich möchte wissen, …“. Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrter Herr Wagner“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have read an advert: Mr Wagner has a room free near the university. Write him an email. First write: who are you, and why are you looking for a room? Then ask: How much is the deposit? Are the extra costs included in the rent? When can you view the room? Begin your questions like this, for example: 'Können Sie mir sagen, …?' or 'Ich möchte wissen, …'. Write 60 to 80 words. Begin with 'Sehr geehrter Herr Wagner' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Has leído un anuncio: el señor Wagner tiene una habitación libre cerca de la universidad. Escríbele un correo. Primero escribe: ¿quién eres y por qué buscas una habitación? Después pregunta: ¿Cuánto es la fianza? ¿Están incluidos los gastos adicionales en el alquiler? ¿Cuándo puedes ver la habitación? Empieza tus preguntas, por ejemplo, así: «Können Sie mir sagen, …?» o «Ich möchte wissen, …». Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrter Herr Wagner» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-pruefung-anmelden",
+      "theme": "uni-verwaltung",
+      "grammar": [
+        "g-reflexive-accusative",
+        "g-subordinate-weil"
+      ],
+      "format": "E-Mail an die Uni",
+      "instructions": "Sie möchten sich online für eine Prüfung anmelden, aber die Seite funktioniert nicht. Die Anmeldung endet am Freitag. Schreiben Sie eine E-Mail an das Prüfungsamt. Schreiben Sie etwas zu diesen drei Fragen: Für welche Prüfung möchten Sie sich anmelden? Was ist das Problem? Warum müssen Sie sich beeilen? Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You want to register online for an exam, but the page does not work. Registration ends on Friday. Write an email to the examinations office. Write something on these three questions: Which exam do you want to register for? What is the problem? Why do you have to hurry? Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Quieres inscribirte en línea para un examen, pero la página no funciona. El plazo de inscripción termina el viernes. Escribe un correo a la oficina de exámenes. Escribe algo sobre estas tres preguntas: ¿Para qué examen quieres inscribirte? ¿Cuál es el problema? ¿Por qué tienes que darte prisa? Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-zimmer-angesehen",
+      "theme": "wohnungssuche-vermieter",
+      "grammar": [
+        "g-reflexive-dative",
+        "g-reflexive-accusative"
+      ],
+      "format": "Nachricht an eine Freundin",
+      "instructions": "Sie haben sich gestern ein Zimmer angesehen. Ihre Freundin Lena möchte wissen, wie es war. Schreiben Sie ihr eine Nachricht. Schreiben Sie etwas zu diesen drei Fragen: Wie ist das Zimmer? Können Sie sich die Miete leisten? Was müssen Sie sich noch überlegen? Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Liebe Lena“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Yesterday you had a look at a room. Your friend Lena wants to know how it went. Write her a message. Write something on these three questions: What is the room like? Can you afford the rent? What do you still have to think over? Write 60 to 80 words. Begin with 'Liebe Lena' and end with 'Viele Grüße'.",
+        "es": "Ayer fuiste a ver una habitación. Tu amiga Lena quiere saber qué tal fue. Escríbele un mensaje. Escribe algo sobre estas tres preguntas: ¿Cómo es la habitación? ¿Puedes permitirte el alquiler? ¿Qué tienes que pensar todavía? Escribe entre 60 y 80 palabras. Empieza con «Liebe Lena» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-aufenthaltstitel-warten",
+      "theme": "auslaenderbehoerde",
+      "grammar": [
+        "g-verbs-with-prepositions"
+      ],
+      "format": "E-Mail an ein Amt",
+      "instructions": "Sie warten seit zwei Monaten auf Ihren neuen Aufenthaltstitel. Ihr Visum läuft bald ab. Schreiben Sie eine E-Mail an die Ausländerbehörde. Schreiben Sie etwas zu diesen drei Fragen: Seit wann warten Sie, und worauf? Warum ist die Sache dringend? Was soll die Behörde jetzt machen? Bitten Sie am Ende um eine Antwort. Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have been waiting for your new residence permit for two months. Your visa expires soon. Write an email to the immigration office. Write something on these three questions: How long have you been waiting, and for what? Why is the matter urgent? What should the office do now? At the end, ask for a reply. Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Llevas dos meses esperando tu nuevo permiso de residencia. Tu visado caduca pronto. Escribe un correo a la oficina de extranjería. Escribe algo sobre estas tres preguntas: ¿Desde cuándo esperas y qué estás esperando? ¿Por qué es urgente el asunto? ¿Qué debe hacer ahora la oficina? Al final, pide una respuesta. Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-waschmaschine",
+      "theme": "nachbarn-hausordnung",
+      "grammar": [
+        "g-da-wo-compounds",
+        "g-verbs-with-prepositions"
+      ],
+      "format": "E-Mail an die Hausverwaltung",
+      "instructions": "Die Waschmaschine im Keller ist seit zwei Wochen kaputt, und niemand kümmert sich darum. Schreiben Sie eine E-Mail an die Hausverwaltung. Schreiben Sie etwas zu diesen drei Fragen: Worüber beschweren Sie sich? Warum ist das ein Problem für Sie und die Nachbarn? Wann soll sich jemand darum kümmern? Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "The washing machine in the cellar has been broken for two weeks, and nobody is taking care of it. Write an email to the property management. Write something on these three questions: What are you complaining about? Why is this a problem for you and the neighbours? When should somebody take care of it? Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "La lavadora del sótano lleva dos semanas estropeada y nadie se ocupa de ello. Escribe un correo a la administración del edificio. Escribe algo sobre estas tres preguntas: ¿De qué te quejas? ¿Por qué es un problema para ti y para los vecinos? ¿Cuándo debería ocuparse alguien de ello? Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-handytarife",
+      "theme": "vertraege-versicherung",
+      "grammar": [
+        "g-comparative"
+      ],
+      "format": "Nachricht an einen Freund",
+      "instructions": "Ihr Freund Jonas sucht einen Handyvertrag und hat zwei Angebote. Tarif Blau kostet 10 Euro im Monat, hat wenig Daten und läuft zwei Jahre. Tarif Grün kostet 15 Euro im Monat, hat viele Daten, und Jonas kann jeden Monat kündigen. Schreiben Sie Jonas eine Nachricht. Vergleichen Sie die zwei Tarife: Was ist bei Blau besser, und was ist bei Grün besser? Welchen Tarif empfehlen Sie ihm, und warum? Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Lieber Jonas“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Jonas is looking for a mobile phone contract and has two offers. The Blau plan costs 10 euros a month, has little data and runs for two years. The Grün plan costs 15 euros a month, has a lot of data, and Jonas can cancel every month. Write Jonas a message. Compare the two plans: what is better about Blau, and what is better about Grün? Which plan do you recommend to him, and why? Write 60 to 80 words. Begin with 'Lieber Jonas' and end with 'Viele Grüße'.",
+        "es": "Tu amigo Jonas busca un contrato de móvil y tiene dos ofertas. La tarifa Blau cuesta 10 euros al mes, tiene pocos datos y dura dos años. La tarifa Grün cuesta 15 euros al mes, tiene muchos datos y Jonas puede cancelarla cada mes. Escríbele un mensaje a Jonas. Compara las dos tarifas: ¿qué es mejor en Blau y qué es mejor en Grün? ¿Qué tarifa le recomiendas y por qué? Escribe entre 60 y 80 palabras. Empieza con «Lieber Jonas» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-drei-banken",
+      "theme": "bank-geld",
+      "grammar": [
+        "g-superlative",
+        "g-comparative"
+      ],
+      "format": "Nachricht an eine Freundin",
+      "instructions": "Ihre Freundin Sofia ist neu in Deutschland und möchte ein Konto eröffnen. Sie haben drei Angebote gefunden. Bei Bank A kostet das Konto nichts, aber es gibt nur wenige Geldautomaten. Bei Bank B kostet es 3 Euro im Monat, und es gibt viele Geldautomaten. Bei Bank C kostet es 8 Euro im Monat, und es gibt sehr viele Geldautomaten und eine Filiale in der Nähe von der Uni. Schreiben Sie Sofia eine Nachricht: Welches Konto ist am billigsten? Welche Bank hat die meisten Geldautomaten? Welches Angebot finden Sie am besten, und warum? Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Liebe Sofia“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Sofia is new in Germany and wants to open an account. You have found three offers. At bank A the account costs nothing, but there are only a few cash machines. At bank B it costs 3 euros a month, and there are many cash machines. At bank C it costs 8 euros a month, and there are very many cash machines and a branch near the university. Write Sofia a message: Which account is the cheapest? Which bank has the most cash machines? Which offer do you think is best, and why? Write 60 to 80 words. Begin with 'Liebe Sofia' and end with 'Viele Grüße'.",
+        "es": "Tu amiga Sofia acaba de llegar a Alemania y quiere abrir una cuenta. Has encontrado tres ofertas. En el banco A la cuenta no cuesta nada, pero hay pocos cajeros. En el banco B cuesta 3 euros al mes y hay muchos cajeros. En el banco C cuesta 8 euros al mes y hay muchísimos cajeros y una sucursal cerca de la universidad. Escríbele un mensaje a Sofia: ¿Qué cuenta es la más barata? ¿Qué banco tiene más cajeros? ¿Qué oferta te parece la mejor y por qué? Escribe entre 60 y 80 palabras. Empieza con «Liebe Sofia» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-jacke-umtauschen",
+      "theme": "reklamation-umtausch",
+      "grammar": [
+        "g-adjective-endings-definite-dative",
+        "g-comparative"
+      ],
+      "format": "E-Mail an ein Geschäft",
+      "instructions": "Sie haben am Samstag in einem kleinen Geschäft eine neue Jacke gekauft. Zu Hause haben Sie gemerkt, dass die Jacke zu klein ist. Schreiben Sie eine E-Mail an das Geschäft. Schreiben Sie etwas zu diesen drei Fragen: Welche Jacke haben Sie gekauft (Farbe, Größe, Preis)? Warum möchten Sie die Jacke umtauschen, und welche Größe brauchen Sie? Wann können Sie in das Geschäft kommen? Schreiben Sie genau, welche Jacke es ist, zum Beispiel: „die neue blaue Jacke“. Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "On Saturday you bought a new jacket in a small shop. At home you noticed that the jacket is too small. Write an email to the shop. Write something on these three questions: Which jacket did you buy (colour, size, price)? Why do you want to exchange the jacket, and which size do you need? When can you come to the shop? Say exactly which jacket it is, for example: 'die neue blaue Jacke'. Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "El sábado compraste una chaqueta nueva en una tienda pequeña. En casa te diste cuenta de que la chaqueta te queda pequeña. Escribe un correo a la tienda. Escribe algo sobre estas tres preguntas: ¿Qué chaqueta compraste (color, talla, precio)? ¿Por qué quieres cambiarla y qué talla necesitas? ¿Cuándo puedes ir a la tienda? Di exactamente qué chaqueta es, por ejemplo: «die neue blaue Jacke». Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-bescheinigung-studienbuero",
+      "theme": "uni-verwaltung",
+      "grammar": [
+        "g-polite-konjunktiv",
+        "g-indirect-questions"
+      ],
+      "format": "E-Mail an die Uni",
+      "instructions": "Für Ihren Nebenjob brauchen Sie eine Immatrikulationsbescheinigung. Schreiben Sie eine höfliche E-Mail an das Studienbüro. Schreiben Sie etwas zu diesen drei Punkten: Was hätten Sie gern? Warum und bis wann brauchen Sie das Dokument? Wie können Sie die Bescheinigung bekommen? Verwenden Sie höfliche Formen, zum Beispiel „Ich hätte gern …“ oder „Könnten Sie …?“. Schreiben Sie 60 bis 80 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "For your part-time job you need a certificate of enrolment. Write a polite email to the registrar's office. Write something on these three points: What would you like? Why do you need the document, and by when? How can you get the certificate? Use polite forms, for example 'Ich hätte gern …' or 'Könnten Sie …?'. Write 60 to 80 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Para tu trabajo de estudiante necesitas un certificado de matrícula. Escribe un correo cortés a la secretaría de estudios. Escribe algo sobre estos tres puntos: ¿Qué te gustaría recibir? ¿Por qué necesitas el documento y para cuándo? ¿Cómo puedes conseguir el certificado? Usa fórmulas de cortesía, por ejemplo «Ich hätte gern …» o «Könnten Sie …?». Escribe entre 60 y 80 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a22-paket-noch-nicht-da",
+      "theme": "post-pakete",
+      "grammar": [
+        "g-noch-schon-nicht-mehr"
+      ],
+      "format": "Nachricht an eine Freundin",
+      "instructions": "Ihre Freundin Mia hat Ihnen vor zwei Wochen ein Paket geschickt. Es ist noch nicht angekommen. Schreiben Sie Mia eine Nachricht. Schreiben Sie etwas zu diesen drei Fragen: Haben Sie schon eine Benachrichtigung bekommen? Was haben Sie schon gemacht? Was soll Mia jetzt machen? Schreiben Sie 60 bis 80 Wörter und verwenden Sie „schon“ und „noch nicht“. Beginnen Sie mit „Liebe Mia“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Mia sent you a parcel two weeks ago. It has not arrived yet. Write Mia a message. Write something on these three questions: Have you already had a delivery notice? What have you already done? What should Mia do now? Write 60 to 80 words and use 'schon' and 'noch nicht'. Begin with 'Liebe Mia' and end with 'Viele Grüße'.",
+        "es": "Tu amiga Mia te envió un paquete hace dos semanas. Todavía no ha llegado. Escríbele un mensaje a Mia. Escribe algo sobre estas tres preguntas: ¿Ya has recibido un aviso de entrega? ¿Qué has hecho ya? ¿Qué debe hacer Mia ahora? Escribe entre 60 y 80 palabras y usa «schon» y «noch nicht». Empieza con «Liebe Mia» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 80,
+      "minutes": 10
+    }
+  ]
 }

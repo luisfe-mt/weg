@@ -1,0 +1,25 @@
+{
+  "schema": "sublevel",
+  "why": "the theme must exist in the sublevel",
+  "expect": "unknown theme",
+  "patch": {
+    "writeTasks": [
+      {
+        "id": "wt-heizung-kaputt",
+        "theme": "bank-und-reisen",
+        "grammar": [
+          "g-weil-nebensatz"
+        ],
+        "format": "E-Mail an den Vermieter",
+        "instructions": "Ihre Heizung ist kaputt. Schreiben Sie Ihrem Vermieter eine E-Mail. Warum schreiben Sie? Wann sind Sie zu Hause?",
+        "instructionsGloss": {
+          "en": "Your heating is broken. Write your landlord an email. Why are you writing? When are you at home?",
+          "es": "Tu calefacción está estropeada. Escribe un correo a tu casero. ¿Por qué escribes? ¿Cuándo estás en casa?"
+        },
+        "minWords": 60,
+        "maxWords": 80,
+        "minutes": 10
+      }
+    ]
+  }
+}
