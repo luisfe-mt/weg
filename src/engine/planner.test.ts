@@ -24,31 +24,41 @@ const wroteDaysAgo = (n: number, skill?: Skill, sublevelId?: string) =>
   entry(new Date(clock.now().getTime() - n * DAY_MS).toISOString(), skill, sublevelId);
 
 const plan = (input: Partial<PlanInput> = {}) =>
-  planSession({ sublevel: a22, lessonIndex: 1, dailyMinutes: 75, clock, history: { ledger: [] }, ...input });
+  planSession({ sublevel: a22, lessonIndex: 1, dailyMinutes: 75, clock, history: { ledger: [], written: [] }, ...input });
+
+/** The attempt of having written `taskId` `n` days before today. */
+const attempt = (taskId: string, n: number) => ({
+  taskId: taskId.startsWith("wt-") ? taskId : `wt-a22-${taskId}`,
+  at: new Date(clock.now().getTime() - n * DAY_MS).toISOString(),
+});
 
 /**
- * The ledger of a learner now at `lessonIndex`, one lesson a day, who wrote on the lessons given.
- * All of it is more than a week back, so it does not count against today's write block.
+ * The tasks written one a day, oldest first, the last one a week before yesterday, so that they
+ * do not count against today's write block.
  */
-function studied(lessonIndex: number, wrote: number[]) {
-  return {
-    ledger: Array.from({ length: lessonIndex - 1 }, (_, i) =>
-      wroteDaysAgo(lessonIndex - i + 6, wrote.includes(i + 1) ? "writing" : "srs"),
-    ),
-  };
-}
+const wrote = (...taskIds: string[]) => taskIds.map((id, i) => attempt(id, taskIds.length + 6 - i));
 
-/** A learner doing lesson after lesson, `gaps` days apart in turn, logging the time as they go. */
-function simulate(lessons: number, gaps: number[]) {
+/**
+ * A learner doing lesson after lesson, `gaps` days apart in turn. Every `redo`th session is left
+ * unfinished after writing, so the next session has the same lesson again.
+ */
+function simulate(sessions: number, gaps: number[], redo = 0) {
   const moving = createFixedClock();
   const ledger: LedgerEntry[] = [];
-  return Array.from({ length: lessons }, (_, i) => {
-    const lesson = i + 1;
-    const task = plan({ clock: moving, lessonIndex: lesson, history: { ledger } }).writeTaskId;
-    ledger.push(entry(moving.now().toISOString(), "srs"));
-    if (task) ledger.push(entry(moving.now().toISOString()));
+  const written: { taskId: string; at: string }[] = [];
+  let lesson = 1;
+  return Array.from({ length: sessions }, (_, i) => {
+    const task = plan({ clock: moving, lessonIndex: lesson, history: { ledger, written } }).writeTaskId;
+    const at = moving.now().toISOString();
+    ledger.push(entry(at, "srs"));
+    if (task) {
+      ledger.push(entry(at));
+      written.push({ taskId: task, at });
+    }
     moving.advance(gaps[i % gaps.length]! * DAY_MS);
-    return { lesson, task };
+    const session = { lesson, task };
+    if (!redo || (i + 1) % redo !== 0) lesson += 1;
+    return session;
   });
 }
 
@@ -59,7 +69,7 @@ const done = (p: SessionPlan) => p.blocks.map((b) => b.done);
 
 const ALL: BlockKind[] = ["srs", "grammar", "input", "speak", "write"];
 const NO_WRITE: BlockKind[] = ["srs", "grammar", "input", "speak"];
-const fourWrites = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n)) };
+const fourWrites = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n)), written: [] };
 /** The north star's ranges at 75 minutes (section 6). */
 const RANGES = { srs: [15, 20], grammar: [10, 15], input: [25, 30], speak: [10, 15], write: [10, 10] } as const;
 
@@ -93,7 +103,7 @@ describe("A2.2 lesson 1", () => {
 
 describe("minutes", () => {
   it("sit in the north-star ranges at 75", () => {
-    for (const history of [{ ledger: [] }, fourWrites]) {
+    for (const history of [{ ledger: [], written: [] }, fourWrites]) {
       for (const block of plan({ history }).blocks) {
         expect(block.minutes).toBeGreaterThanOrEqual(RANGES[block.kind][0]);
         expect(block.minutes).toBeLessThanOrEqual(RANGES[block.kind][1]);
@@ -110,7 +120,7 @@ describe("minutes", () => {
     expect(minutes(plan({ dailyMinutes: 120 }))).toEqual({ srs: 27, grammar: 19, input: 40, speak: 18, write: 16 });
     const share: Record<BlockKind, number> = { srs: 17, grammar: 12, input: 25, speak: 11, write: 10 };
     for (let daily = 45; daily <= 120; daily++) {
-      for (const history of [{ ledger: [] }, fourWrites]) {
+      for (const history of [{ ledger: [], written: [] }, fourWrites]) {
         const p = plan({ dailyMinutes: daily, history });
         const shares = p.blocks.reduce((sum, b) => sum + share[b.kind], 0);
         expect(total(p)).toBe(daily);
@@ -134,7 +144,7 @@ describe("minutes", () => {
 
 describe("write days", () => {
   it("has a write block after three writes and none after four", () => {
-    const three = { ledger: [1, 2, 3].map((n) => wroteDaysAgo(n)) };
+    const three = { ledger: [1, 2, 3].map((n) => wroteDaysAgo(n)), written: [] };
     expect(kinds(plan({ history: three }))).toEqual(ALL);
     const without = plan({ history: fourWrites });
     expect(kinds(without)).toEqual(NO_WRITE);
@@ -142,31 +152,31 @@ describe("write days", () => {
   });
 
   it("counts a week: six days back counts, seven does not", () => {
-    const writes = (oldest: number) => ({ ledger: [1, 2, 3, oldest].map((n) => wroteDaysAgo(n)) });
+    const writes = (oldest: number) => ({ ledger: [1, 2, 3, oldest].map((n) => wroteDaysAgo(n)), written: [] });
     expect(kinds(plan({ history: writes(6) }))).toEqual(NO_WRITE);
     expect(kinds(plan({ history: writes(7) }))).toEqual(ALL);
   });
 
   it("keeps the write block after today's write, so a reopened session has the same plan", () => {
-    const history = { ledger: [0, 1, 2, 3].map((n) => wroteDaysAgo(n)) };
+    const history = { ledger: [0, 1, 2, 3].map((n) => wroteDaysAgo(n)), written: [] };
     expect(kinds(plan({ history }))).toEqual(ALL);
   });
 
   it("counts days, not ledger entries", () => {
-    const history = { ledger: [1, 1, 1, 1].map((n) => wroteDaysAgo(n)) };
+    const history = { ledger: [1, 1, 1, 1].map((n) => wroteDaysAgo(n)), written: [] };
     expect(kinds(plan({ history }))).toEqual(ALL);
   });
 
   it("counts only writing, from every sublevel", () => {
-    const other = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n, "speaking")) };
+    const other = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n, "speaking")), written: [] };
     expect(kinds(plan({ history: other }))).toEqual(ALL);
-    const earlier = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n, "writing", "A2.1")) };
+    const earlier = { ledger: [1, 2, 3, 4].map((n) => wroteDaysAgo(n, "writing", "A2.1")), written: [] };
     expect(kinds(plan({ history: earlier }))).toEqual(NO_WRITE);
   });
 
   it("goes by the local day of an entry, not the UTC date", () => {
     // 23:30 UTC on the 8th is already the 9th in Germany, the first day inside the week.
-    const history = { ledger: [wroteDaysAgo(1), wroteDaysAgo(2), wroteDaysAgo(3), entry("2026-01-08T23:30:00.000Z")] };
+    const history = { ledger: [wroteDaysAgo(1), wroteDaysAgo(2), wroteDaysAgo(3), entry("2026-01-08T23:30:00.000Z")], written: [] };
     expect(kinds(plan({ history }))).toEqual(NO_WRITE);
   });
 
@@ -175,7 +185,7 @@ describe("write days", () => {
     const ledger: LedgerEntry[] = [];
     const wrote: boolean[] = [];
     for (let day = 0; day < 14; day++) {
-      const today = plan({ clock: moving, lessonIndex: day + 1, history: { ledger } });
+      const today = plan({ clock: moving, lessonIndex: day + 1, history: { ledger, written: [] } });
       wrote.push(today.writeTaskId !== undefined);
       if (today.writeTaskId) ledger.push(entry(moving.now().toISOString()));
       moving.advance(DAY_MS);
@@ -222,48 +232,95 @@ describe("write tasks", () => {
   });
 
   it("come from another theme when today's has none unused", () => {
-    // Lesson 4 is vertraege-versicherung; its only task needs the comparative. Lessons 1 to 3
-    // used three tasks, so the one that became ready today is next.
-    const fourth = plan({ lessonIndex: 4, history: studied(4, [1, 2, 3]) });
+    // Lesson 4 is vertraege-versicherung; its only task needs the comparative. Three tasks are
+    // used, so the one that became ready today is next.
+    const written = wrote("termin-verschieben", "ueberweisung-miete", "paket-nachbarin");
+    const fourth = plan({ lessonIndex: 4, history: { ledger: [], written } });
     expect(fourth.themeId).toBe("vertraege-versicherung");
     expect(fourth.writeTaskId).toBe("wt-a22-zimmer-anzeige");
   });
 
-  it("count only the writing of this sublevel, before today", () => {
-    const at = (history: PlanInput["history"]) => plan({ lessonIndex: 4, history }).writeTaskId;
-    // Writing done today must not change today's task.
-    expect(at({ ledger: [...studied(4, [1, 2, 3]).ledger, wroteDaysAgo(0)] })).toBe("wt-a22-zimmer-anzeige");
-    // Study days of another sublevel are not lessons of this one.
-    const other = [10, 9, 8].map((n) => wroteDaysAgo(n, "writing", "A2.1"));
-    expect(at({ ledger: other })).toBe("wt-a22-paket-nachbarin");
+  it("are the same before and after today's writing", () => {
+    const written = wrote("termin-verschieben", "ueberweisung-miete", "paket-nachbarin");
+    const before = plan({ lessonIndex: 4, history: { ledger: [], written } });
+    const after = plan({
+      lessonIndex: 4,
+      history: { ledger: [wroteDaysAgo(0)], written: [...written, attempt("zimmer-anzeige", 0)] },
+    });
+    expect(after).toEqual(before);
   });
 
-  // One task for each of the first six themes, all ready from the start. Writing on lessons 1 to 6
-  // uses them in order; lessons 9 and later come round to the themes again.
+  it("count writing practice outside the session as used", () => {
+    // An extra text on the Write screen, on the day of lesson 3.
+    const written = [...wrote("termin-verschieben", "ueberweisung-miete", "paket-nachbarin"), attempt("zimmer-anzeige", 7)];
+    expect(plan({ lessonIndex: 5, history: { ledger: [], written } }).writeTaskId).toBe("wt-a22-pruefung-anmelden");
+    expect(plan({ lessonIndex: 4, history: { ledger: [], written } }).writeTaskId).not.toBe("wt-a22-zimmer-anzeige");
+  });
+
+  it("go by the local day of an attempt, not the UTC date", () => {
+    // Lesson 2 has two ready tasks, and its theme's one is taken unless it was written before today.
+    const taskAfter = (at: string) =>
+      plan({ lessonIndex: 2, history: { ledger: [], written: [{ taskId: "wt-a22-ueberweisung-miete", at }] } }).writeTaskId;
+    // 23:30 UTC yesterday is already today in Germany.
+    expect(taskAfter("2026-01-14T23:30:00.000Z")).toBe("wt-a22-ueberweisung-miete");
+    expect(taskAfter("2026-01-14T22:30:00.000Z")).toBe("wt-a22-termin-verschieben");
+  });
+
+  // One task for each of the first six themes, all ready from the start. Lessons 9 and later come
+  // round to the themes again.
   const six = {
     ...a22,
     writeTasks: a22.themes.slice(0, 6).map((theme, i) => ({ ...a22.writeTasks![0]!, id: `wt-${i}`, theme: theme.id })),
   };
-  const sixAt = (lessonIndex: number, wrote = [1, 2, 3, 4, 5, 6]) =>
-    plan({ sublevel: six, lessonIndex, history: studied(lessonIndex, wrote) }).writeTaskId;
+  const all = ["wt-0", "wt-1", "wt-2", "wt-3", "wt-4", "wt-5"];
+  const sixAt = (lessonIndex: number, written: { taskId: string; at: string }[]) =>
+    plan({ sublevel: six, lessonIndex, history: { ledger: [], written } }).writeTaskId;
 
   it("repeat today's theme when it was not among the last four written", () => {
-    expect(sixAt(10)).toBe("wt-1");
+    expect(sixAt(10, wrote(...all))).toBe("wt-1");
   });
 
   it("repeat the least recently used task when today's theme was used recently", () => {
-    expect(sixAt(11)).toBe("wt-0");
+    expect(sixAt(11, wrote(...all))).toBe("wt-0");
   });
 
   it("take an unused task before repeating today's theme", () => {
-    expect(sixAt(9, [1, 2, 3, 4, 5])).toBe("wt-5");
+    expect(sixAt(9, wrote(...all.slice(0, 5)))).toBe("wt-5");
+  });
+
+  it("go by when a text was written, not by the order of the list", () => {
+    expect(sixAt(11, wrote(...all).reverse())).toBe("wt-0");
+  });
+
+  it("count the same task once a day, however often it was submitted", () => {
+    const written = wrote(...all);
+    expect(sixAt(11, [...written, written[5]!])).toBe("wt-0");
+  });
+
+  it("count the same task again on another day", () => {
+    // wt-5 on two days fills two of the last four, so today's theme (wt-2) is no longer recent.
+    expect(sixAt(11, wrote(...all, "wt-5"))).toBe("wt-2");
+  });
+
+  it("ignore an id that is no longer in the curriculum", () => {
+    // It must not take one of the last four places.
+    expect(sixAt(11, wrote(...all, "wt-gone"))).toBe("wt-0");
+  });
+
+  it("offer a lesson left unfinished a different task the next day", () => {
+    const [, second, again] = simulate(3, [1], 2);
+    expect([second!.lesson, again!.lesson]).toEqual([2, 2]);
+    expect(second!.task).toBe("wt-a22-ueberweisung-miete");
+    expect(again!.task).toBe("wt-a22-termin-verschieben");
   });
 
   describe.each([
-    { use: "daily use", gaps: [1] },
-    { use: "three days a week", gaps: [2, 2, 3] },
-  ])("over 40 lessons of $use", ({ gaps }) => {
-    const written = simulate(40, gaps).filter((session) => session.task);
+    { use: "daily use", gaps: [1], redo: 0 },
+    { use: "three days a week", gaps: [2, 2, 3], redo: 0 },
+    { use: "daily use with gaps of weeks", gaps: [1, 1, 1, 21], redo: 0 },
+    { use: "one lesson in three left unfinished", gaps: [1], redo: 3 },
+  ])("over 40 sessions of $use", ({ gaps, redo }) => {
+    const written = simulate(40, gaps, redo).filter((session) => session.task);
 
     it("never give the same task in two writing sessions in a row", () => {
       expect(written.length).toBeGreaterThan(20);
@@ -286,8 +343,9 @@ describe("write tasks", () => {
   });
 
   it("are picked quickly at lesson 200", () => {
-    const history = studied(200, Array.from({ length: 199 }, (_, i) => i + 1));
-    expect(plan({ lessonIndex: 200, history }).writeTaskId).toBeDefined();
+    const ids = a22.writeTasks!.map((task) => task.id);
+    const written = wrote(...Array.from({ length: 199 }, (_, i) => ids[i % ids.length]!));
+    expect(plan({ lessonIndex: 200, history: { ledger: [], written } }).writeTaskId).toBeDefined();
   }, 1000); // the time limit is the check
 
   it("treat grammar of an earlier sublevel as known", () => {
@@ -327,6 +385,7 @@ describe("after the last grammar point", () => {
 describe("resume", () => {
   const progress = (blockIndex: number, day = "2026-01-15") => ({
     ledger: [],
+    written: [],
     progress: { day, blockIndex, secondsDone: 120 },
   });
 

@@ -2,6 +2,7 @@
 // write task. The learner chooses nothing. The grammar point itself is picked by ./drills.
 import type { Sublevel, WriteTask } from "../content/types";
 import type { Clock } from "../ports/clock";
+import type { Attempt } from "../ports/attempt-store";
 import type { LedgerEntry } from "../ports/ledger-store";
 import type { BlockKind, SessionPlan, SessionProgress } from "../ports/session";
 import { grammarForLesson } from "./drills";
@@ -21,14 +22,19 @@ const RECENT_WRITES = 4;
 
 export interface PlanInput {
   sublevel: Sublevel;
-  /** 1 for the first lesson of the sublevel, then one more for each day studied. */
+  /**
+   * 1 for the first lesson of the sublevel. The session's composition root works it out (#41); it
+   * must stay the same for the whole day.
+   */
   lessonIndex: number;
   /** The learner's setting; kept between 45 and 120. */
   dailyMinutes: number;
   clock: Clock;
   history: {
-    /** The whole ledger, all sublevels: it says on which days the learner studied and wrote. */
+    /** The whole ledger, all sublevels: it says on which days the learner wrote. */
     ledger: readonly LedgerEntry[];
+    /** This sublevel's writings: `attempts.list({ sublevelId, kind: "writing" })`. */
+    written: readonly Pick<Attempt, "taskId" | "at">[];
     /** Where a session stopped. Ignored when it is from another day. */
     progress?: SessionProgress;
   };
@@ -62,53 +68,45 @@ function isWriteDay(ledger: readonly LedgerEntry[], today: string, clock: Clock)
 }
 
 /**
+ * The tasks written before today, oldest first, each once per day. Today is left out so that the
+ * plan stays the same after the write block; ids the sublevel no longer has are dropped.
+ */
+function usedTasks({ sublevel, clock, history }: PlanInput, today: string): string[] {
+  const known = new Set(sublevel.writeTasks?.map((task) => task.id));
+  const used = new Map<string, string>(); // day and task to task
+  for (const { taskId, at } of [...history.written].sort((a, b) => a.at.localeCompare(b.at))) {
+    const day = clock.localDay(new Date(at)).key;
+    if (day < today && known.has(taskId)) used.set(`${day} ${taskId}`, taskId);
+  }
+  return [...used.values()];
+}
+
+/**
  * The task for today's write block. An unused ready task comes first, the one on the theme
  * nearest to today's in rotation order. When all are used: today's theme if it was not among the
  * last few, else the one written longest ago. A task is ready when its grammar has been taught.
- *
- * Which task was written is not stored, so it is worked out again: the same choice is replayed
- * for every earlier writing day of this sublevel. That counts one lesson to each day studied.
  */
-function pickWriteTask(
-  { sublevel, lessonIndex, clock, history }: PlanInput,
-  today: string,
-): WriteTask | undefined {
-  // Each earlier day this sublevel was studied, and whether it had writing.
-  const studied = new Map<string, boolean>();
-  for (const entry of history.ledger) {
-    const day = clock.localDay(new Date(entry.startedAt)).key;
-    if (entry.sublevelId !== sublevel.id || day >= today) continue;
-    studied.set(day, studied.get(day) === true || entry.skill === "writing");
-  }
-  const days = [...studied.keys()].sort();
-
-  const taughtIn = new Map(grammarIntroducedBy(sublevel, lessonIndex).map((id, i) => [id, i + 1]));
+function pickWriteTask(input: PlanInput, today: string): WriteTask | undefined {
+  const { sublevel, lessonIndex } = input;
+  const introduced = new Set(grammarIntroducedBy(sublevel, lessonIndex));
   const taughtHere = new Set(sublevel.grammar.map((point) => point.id));
+  // Grammar from an earlier sublevel is not in this file: the learner is past it.
+  const ready = (sublevel.writeTasks ?? []).filter((task) =>
+    task.grammar.every((id) => !taughtHere.has(id) || introduced.has(id)),
+  );
+
   const themes = sublevel.themes.map((theme) => theme.id);
-  const used: string[] = []; // task ids, oldest first
+  /** 0 for today's theme, 1 for the next one in the rotation, and so on. */
+  const away = (task: WriteTask) =>
+    (themes.indexOf(task.theme) - ((lessonIndex - 1) % themes.length) + themes.length) % themes.length;
 
-  function pick(lesson: number): WriteTask | undefined {
-    // Grammar from an earlier sublevel is not in this file: the learner is past it.
-    const ready = (sublevel.writeTasks ?? []).filter((task) =>
-      task.grammar.every((id) => !taughtHere.has(id) || (taughtIn.get(id) ?? Infinity) <= lesson),
-    );
-    /** 0 for today's theme, 1 for the next one in the rotation, and so on. */
-    const away = (task: WriteTask) =>
-      (themes.indexOf(task.theme) - ((lesson - 1) % themes.length) + themes.length) % themes.length;
-    const [first] = ready.sort(
-      (x, y) => used.lastIndexOf(x.id) - used.lastIndexOf(y.id) || away(x) - away(y),
-    );
-    if (!first || !used.includes(first.id)) return first;
-    const recent = used.slice(-RECENT_WRITES);
-    return ready.find((task) => away(task) === 0 && !recent.includes(task.id)) ?? first;
-  }
-
-  days.forEach((day, i) => {
-    if (!studied.get(day)) return;
-    const task = pick(i + 1);
-    if (task) used.push(task.id);
-  });
-  return pick(lessonIndex);
+  const used = usedTasks(input, today);
+  const [first] = ready.sort(
+    (x, y) => used.lastIndexOf(x.id) - used.lastIndexOf(y.id) || away(x) - away(y),
+  );
+  if (!first || !used.includes(first.id)) return first;
+  const recent = used.slice(-RECENT_WRITES);
+  return ready.find((task) => away(task) === 0 && !recent.includes(task.id)) ?? first;
 }
 
 /** Splits whole minutes in proportion to the shares, so that they add up exactly. */
@@ -122,7 +120,7 @@ function split(total: number, kinds: readonly BlockKind[]): number[] {
   return minutes;
 }
 
-/** The same day, ledger and progress always give the same plan. */
+/** The same day and history always give the same plan. */
 export function planSession(input: PlanInput): SessionPlan {
   const { sublevel, lessonIndex, dailyMinutes, clock, history } = input;
   if (!Number.isInteger(lessonIndex) || lessonIndex < 1) {
