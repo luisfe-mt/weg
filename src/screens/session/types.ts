@@ -8,6 +8,7 @@ import type { GrammarCheck } from "@/ports/grammar-check";
 import type { KnownLemmas } from "@/ports/known-lemmas";
 import type { LedgerStore } from "@/ports/ledger-store";
 import type { LemmaSource } from "@/ports/lemma-source";
+import type { ProviderSettings } from "@/ports/provider-settings";
 import type { ReviewLog } from "@/ports/review-log";
 import type { Block, SessionPlan, SessionProgress } from "@/ports/session";
 import type { SettingsStore } from "@/ports/settings-store";
@@ -30,6 +31,7 @@ export interface Services {
   known: KnownLemmas;
   lemmas: LemmaSource;
   ai: AiGateway;
+  provider: ProviderSettings;
   grammarCheck: GrammarCheck;
   speech: Speech;
 }
