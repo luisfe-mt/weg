@@ -7,7 +7,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import standaloneCode from "ajv/dist/standalone/index.js";
 import addFormats from "ajv-formats";
 import type { Plugin } from "vite";
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 
 const host = process.env.TAURI_DEV_HOST;
 
@@ -92,5 +92,8 @@ export default defineConfig({
     globals: false,
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts", "evals/**/*.test.ts"],
+    // .claude holds agent worktrees: whole copies of the repo. The pattern is relative to the
+    // root, so tests still run when the checkout is itself one of those worktrees.
+    exclude: [...configDefaults.exclude, ".claude/**"],
   },
 });
