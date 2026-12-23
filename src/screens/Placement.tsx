@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import { Button } from "@/components/ui/button";
+import { listSublevels } from "@/content/curriculum";
+import type { SublevelId } from "@/content/types";
+import type { Services } from "./session/types";
+
+type Status = { state: "idle" } | { state: "saved" } | { state: "error"; message: string };
+
+function loadIds(): { ids: SublevelId[]; error?: string } {
+  try {
+    return { ids: listSublevels().map((s) => s.id) };
+  } catch (e) {
+    return { ids: [], error: String(e) };
+  }
+}
+
+/**
+ * Stand-in for the placement test: the learner picks where to start. It sets only the current
+ * sublevel, never `placement`, so the real test can still be taken once.
+ */
+export function Placement({ services }: { services?: Services }) {
+  const settings = services?.settings;
+  const [{ ids, error }] = useState(loadIds);
+  const [current, setCurrent] = useState<string>();
+  const [status, setStatus] = useState<Status>({ state: "idle" });
+
+  useEffect(() => {
+    settings?.get("currentSublevelId").then(
+      // A pick made while this was loading wins.
+      (saved) => setCurrent((picked) => picked ?? saved),
+      (e: unknown) => setStatus({ state: "error", message: String(e) }),
+    );
+  }, [settings]);
+
+  function pick(id: SublevelId) {
+    settings?.set("currentSublevelId", id).then(
+      () => {
+        setCurrent(id);
+        setStatus({ state: "saved" });
+      },
+      (e: unknown) => setStatus({ state: "error", message: String(e) }),
+    );
+  }
+
+  return (
+    <main className="mx-auto flex w-full max-w-xl flex-col gap-4 p-8">
+      <header>
+        <h1 className="text-3xl font-semibold tracking-tight">Placement</h1>
+        <p className="text-muted-foreground">Not built yet</p>
+      </header>
+      <p>Until the placement test exists, pick the sublevel you want to start with.</p>
+      <div role="group" aria-label="Starting sublevel" className="flex flex-wrap gap-2">
+        {ids.map((id) => (
+          <Button
+            key={id}
+            variant={id === current ? "default" : "outline"}
+            className="focus-visible:ring-ring"
+            aria-pressed={id === current}
+            disabled={!settings}
+            onClick={() => pick(id)}
+          >
+            {id}
+          </Button>
+        ))}
+      </div>
+      {error && <p role="alert">The sublevels could not be read: {error}</p>}
+      {!settings && <p role="status">Your choice cannot be saved yet: storage is not connected.</p>}
+      {status.state === "saved" && <p role="status">Saved. You start at {current}.</p>}
+      {status.state === "error" && <p role="alert">Could not read or save the choice: {status.message}</p>}
+    </main>
+  );
+}
