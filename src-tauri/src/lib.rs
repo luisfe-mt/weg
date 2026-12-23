@@ -3,14 +3,10 @@ use tauri_plugin_sql::{Migration, MigrationKind};
 /// Must match `DB_URL` in src/lib/db.ts.
 const DB_URL: &str = "sqlite:weg.db";
 
-/// Append only. Never edit a migration that has shipped; add the next version.
+/// Every file in migrations/, in order; build.rs writes the list.
+/// Append only: never edit a migration that has shipped, add the next number.
 fn migrations() -> Vec<Migration> {
-    vec![Migration {
-        version: 1,
-        description: "init",
-        sql: include_str!("../migrations/0001_init.sql"),
-        kind: MigrationKind::Up,
-    }]
+    include!(concat!(env!("OUT_DIR"), "/migrations.rs"))
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
@@ -29,11 +25,192 @@ pub fn run() {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rusqlite::Connection;
+
+    /// An in-memory database as the app would have it. sqlx, which runs the
+    /// migrations in the app, turns foreign keys on.
+    fn database_at(version: i64) -> Connection {
+        let db = Connection::open_in_memory().unwrap();
+        db.pragma_update(None, "foreign_keys", true).unwrap();
+        apply(&db, 1, version);
+        db
+    }
+
+    fn apply(db: &Connection, from: i64, to: i64) {
+        for m in migrations() {
+            if (from..=to).contains(&m.version) {
+                db.execute_batch(m.sql).unwrap();
+            }
+        }
+    }
+
+    fn latest() -> Connection {
+        database_at(i64::MAX)
+    }
+
+    fn strings(db: &Connection, sql: &str) -> Vec<String> {
+        let mut statement = db.prepare(sql).unwrap();
+        let rows = statement.query_map([], |row| row.get(0)).unwrap();
+        rows.map(Result::unwrap).collect()
+    }
+
+    const CARD: &str = "INSERT INTO cards (item_id, direction, lemma, state, due, stability,
+        difficulty, scheduled_days, learning_steps, reps, lapses, last_review)
+        VALUES ('v-haus', 'production', 'Haus', 'new', '2026-01-01T00:00:00.000Z',
+        0, 0, 0, 0, 0, 0, NULL)";
+    const REVIEW: &str = "INSERT INTO reviews
+        (item_id, direction, rating, at, day, answered_by, previous_state)
+        VALUES ('v-haus', 'production', 'good', '2026-01-01T00:00:00.000Z',
+        '2026-01-01', 'typed', 'new')";
+    const LEDGER: &str = "INSERT INTO ledger (day, started_at, seconds, sublevel_id, skill)
+        VALUES ('2026-01-01', '2026-01-01T00:00:00.000Z', 60, 'A2.2', 'srs')";
 
     #[test]
     fn migration_versions_are_sequential_from_one() {
         let versions: Vec<i64> = migrations().iter().map(|m| m.version).collect();
         let expected: Vec<i64> = (1..=versions.len() as i64).collect();
         assert_eq!(versions, expected);
+    }
+
+    #[test]
+    fn every_table_exists_and_is_strict() {
+        let db = latest();
+        let tables = strings(
+            &db,
+            "SELECT name FROM pragma_table_list
+             WHERE schema = 'main' AND strict = 1 ORDER BY name",
+        );
+        assert_eq!(
+            tables,
+            [
+                "ai_calls",
+                "app_meta",
+                "attempts",
+                "cards",
+                "error_log",
+                "known_lemmas",
+                "ledger",
+                "reviews",
+                "texts",
+            ]
+        );
+    }
+
+    #[test]
+    fn reviews_and_ledger_are_append_only() {
+        let db = latest();
+        db.execute_batch(&format!("{CARD}; {REVIEW}; {LEDGER};"))
+            .unwrap();
+
+        for table in ["reviews", "ledger"] {
+            for sql in [
+                format!("UPDATE {table} SET day = '2000-01-01'"),
+                format!("DELETE FROM {table}"),
+                format!("INSERT OR REPLACE INTO {table} SELECT * FROM {table}"),
+            ] {
+                let error = db.execute(&sql, []).unwrap_err().to_string();
+                assert!(error.contains("append-only"), "{sql}: {error}");
+            }
+        }
+        // Appending still works.
+        db.execute_batch(&format!("{REVIEW}; {LEDGER};")).unwrap();
+    }
+
+    #[test]
+    fn a_review_needs_its_card() {
+        let error = latest().execute(REVIEW, []).unwrap_err().to_string();
+        assert!(error.contains("FOREIGN KEY"), "{error}");
+    }
+
+    #[test]
+    fn ai_calls_has_no_place_for_a_body() {
+        let columns = strings(&latest(), "SELECT name FROM pragma_table_info('ai_calls')");
+        assert_eq!(
+            columns,
+            [
+                "id",
+                "at",
+                "role",
+                "model",
+                "prompt_version",
+                "prompt_tokens",
+                "completion_tokens",
+                "latency_ms",
+                "cost_estimate",
+            ]
+        );
+    }
+
+    #[test]
+    fn attempts_takes_an_audio_path_but_not_audio() {
+        let db = latest();
+        let insert = |audio: &str| {
+            db.execute(
+                &format!(
+                    "INSERT INTO attempts (at, sublevel_id, kind, task_id, response, audio_path)
+                     VALUES ('2026-01-01T00:00:00.000Z', 'A2.2', 'speaking', 'ts-miete',
+                     'Hallo', {audio})"
+                ),
+                [],
+            )
+        };
+        insert("'recordings/1.wav'").unwrap();
+        assert!(insert("x'52494646'").is_err());
+    }
+
+    /// The port types' less obvious values: several tags or none, a word that is
+    /// also SQL (`right`), a lemma added twice.
+    #[test]
+    fn stores_error_entries_and_known_lemmas() {
+        let db = latest();
+        db.execute_batch(
+            "INSERT INTO error_log (at, source, sublevel_id, tags, wrong, right) VALUES
+             ('2026-01-01T00:00:00.000Z', 'coach', 'A2.2', '[\"case\",\"gender\"]', 'a', 'b'),
+             ('2026-01-01T00:00:00.000Z', 'srs', 'A2.2', '[]', '', 'das Haus');
+             INSERT OR IGNORE INTO known_lemmas (lemma) VALUES ('Haus');
+             INSERT OR IGNORE INTO known_lemmas (lemma) VALUES ('Haus');",
+        )
+        .unwrap();
+        assert_eq!(
+            strings(&db, "SELECT right FROM error_log ORDER BY id"),
+            ["b", "das Haus"]
+        );
+        assert_eq!(strings(&db, "SELECT status FROM known_lemmas"), ["known"]);
+    }
+
+    #[test]
+    fn due_cards_and_ledger_days_use_their_indexes() {
+        let db = latest();
+        for (query, index) in [
+            (
+                "SELECT * FROM cards WHERE suspended = 0 AND due <= '2026' ORDER BY due",
+                "cards_due",
+            ),
+            (
+                "SELECT * FROM ledger WHERE day = '2026-01-01'",
+                "ledger_day",
+            ),
+        ] {
+            let plan: String = db
+                .query_row(&format!("EXPLAIN QUERY PLAN {query}"), [], |row| row.get(3))
+                .unwrap();
+            assert!(plan.contains(index), "{plan}");
+        }
+    }
+
+    /// An existing weg.db has only 0001 applied; upgrading must keep its data.
+    #[test]
+    fn upgrading_from_the_first_version_keeps_installed_at() {
+        let db = database_at(1);
+        db.execute(
+            "UPDATE app_meta SET value = '2000-01-02 03:04:05' WHERE key = 'installed_at'",
+            [],
+        )
+        .unwrap();
+        apply(&db, 2, i64::MAX);
+        assert_eq!(
+            strings(&db, "SELECT value FROM app_meta WHERE key = 'installed_at'"),
+            ["2000-01-02 03:04:05"]
+        );
     }
 }
