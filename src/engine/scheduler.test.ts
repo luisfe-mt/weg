@@ -365,11 +365,10 @@ describe("gradeTyped", () => {
       expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "hard", reasons: ["typo"] });
     });
 
-    // Both spellings of an adverb that has two: a final -e or -s, or dar- shortened to dr-.
+    // Both spellings of an adverb that has two: a final -e, or dar- shortened to dr-.
     const variants = [
       ["gerne", "gern"],
       ["vorne", "vorn"],
-      ["nochmals", "nochmal"],
       ["darin", "drin"],
       ["daran", "dran"],
     ].flatMap(([long, short]) => [[long!, short!], [short!, long!]]);
@@ -384,6 +383,13 @@ describe("gradeTyped", () => {
     });
 
     it.each([
+      // A final -s often changes the meaning, so it is not a spelling variant.
+      ["nicht", "nichts"],
+      ["etwa", "etwas"],
+      ["morgen", "morgens"],
+      ["morgens", "morgen"],
+      // The price of that: this one is a real variant.
+      ["nochmals", "nochmal"],
       // Another letter at the end, and an ending that is not the only difference.
       ["dann", "denn"],
       ["gerne", "gerns"],
@@ -402,15 +408,10 @@ describe("gradeTyped", () => {
 // What the adverb spelling patterns let through, as "lemma of the item <- lemma typed".
 const SAME_WORD = [
   "daran <- dran", "dran <- daran", "darin <- drin", "drin <- darin", "gern <- gerne", "gerne <- gern",
-  "nochmal <- nochmals", "nochmals <- nochmal", "vorn <- vorne", "vorne <- vorn",
+  "vorn <- vorne", "vorne <- vorn",
 ];
-// These fit the same patterns but mean something else, so they are graded more kindly than they
-// should be. Listed so that the cost of the patterns is visible and cannot grow unnoticed.
-const OTHER_MEANING = [
-  "erstmal <- erstmals", "erstmals <- erstmal", "etwa <- etwas", "lange <- lang", "links <- link",
-  "morgen <- morgens", "morgens <- morgen", "nicht <- nichts", "rechts <- recht",
-];
-const ADVERB_PAIRS = [...SAME_WORD, ...OTHER_MEANING].sort();
+// This fits the -e pattern although "lang" is mostly the adjective; close enough in meaning to keep.
+const ADVERB_PAIRS = [...SAME_WORD, "lange <- lang"].sort();
 
 describe("every word in curriculum/", () => {
   const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
