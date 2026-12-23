@@ -365,11 +365,53 @@ describe("gradeTyped", () => {
       expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "hard", reasons: ["typo"] });
     });
 
+    // Both spellings of an adverb that has two: a final -e, or dar- shortened to dr-.
+    const variants = [
+      ["gerne", "gern"],
+      ["vorne", "vorn"],
+      ["darin", "drin"],
+      ["daran", "dran"],
+    ].flatMap(([long, short]) => [[long!, short!], [short!, long!]]);
+    const adverb = (lemma: string): VocabularyItem => ({ ...base, id: `v-${lemma}`, lemma, frequencyRank: 1, pos: "adverb" });
+
+    it.each(variants)("rates the adverb %s typed as %s hard, although both are lemmas", (lemma, typed) => {
+      expect(gradeTyped(adverb(lemma), typed, new Set([lemma, typed]))).toEqual({ rating: "hard", reasons: ["typo"] });
+    });
+
+    it.each(variants)("rates %s typed as %s again when it is not an adverb", (lemma, typed) => {
+      expect(gradeTyped(adjective(lemma, 1), typed, new Set([lemma, typed]))).toEqual({ rating: "again", reasons: [] });
+    });
+
+    it.each([
+      // A final -s often changes the meaning, so it is not a spelling variant.
+      ["nicht", "nichts"],
+      ["etwa", "etwas"],
+      ["morgen", "morgens"],
+      ["morgens", "morgen"],
+      // The price of that: this one is a real variant.
+      ["nochmals", "nochmal"],
+      // Another letter at the end, and an ending that is not the only difference.
+      ["dann", "denn"],
+      ["gerne", "gerns"],
+      // "dr" for "dar" counts only at the start of the word.
+      ["sodar", "sodr"],
+    ])("rates the adverb %s typed as %s again", (lemma, typed) => {
+      expect(gradeTyped(adverb(lemma), typed, new Set([lemma, typed])).rating).toBe("again");
+    });
+
     it("collects the lemmas of the sublevel and the ones already known", () => {
       expect(otherLemmas(sublevel([one, give]), new Set(["vor"]))).toEqual(new Set(["ein", "geben", "vor"]));
     });
   });
 });
+
+// What the adverb spelling patterns let through, as "lemma of the item <- lemma typed".
+const SAME_WORD = [
+  "daran <- dran", "dran <- daran", "darin <- drin", "drin <- darin", "gern <- gerne", "gerne <- gern",
+  "vorn <- vorne", "vorne <- vorn",
+];
+// This fits the -e pattern although "lang" is mostly the adjective; close enough in meaning to keep.
+const ADVERB_PAIRS = [...SAME_WORD, "lange <- lang"].sort();
 
 describe("every word in curriculum/", () => {
   const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
@@ -385,7 +427,10 @@ describe("every word in curriculum/", () => {
         for (const other of lemmas) {
           // A lemma that differs only in capitals (Essen, essen) is a slip of the same word.
           if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
+      // Two letters apart in length is never a slip; skipping those keeps the test quick.
+      if (Math.abs(other.length - item.lemma.length) > 1) continue;
           const typed = own.replace(item.lemma, () => other);
+          if (item.pos === "adverb" && ADVERB_PAIRS.includes(`${item.lemma} <- ${other}`)) continue;
           if (gradeTyped(item, typed, lemmas).reasons.includes("typo")) wrong.push(`${item.id} takes ${typed}`);
         }
       }
@@ -410,3 +455,20 @@ describe("knownLemmas", () => {
     expect(knownLemmas(cards)).toEqual(new Set(["known", "dropped from content"]));
   });
 });
+
+it("lets these adverbs in curriculum/ pass for another lemma", () => {
+  const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
+  const vocabulary = Object.values(files).flatMap((file) => file.vocabulary);
+  // Every lemma of every sublevel: the learner may know any of them by now.
+  const lemmas = new Set(vocabulary.map((item) => item.lemma));
+  const passed = new Set<string>();
+  for (const item of vocabulary.filter((i) => i.pos === "adverb")) {
+    for (const other of lemmas) {
+      if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
+      // Two letters apart in length is never a slip; skipping those keeps the test quick.
+      if (Math.abs(other.length - item.lemma.length) > 1) continue;
+      if (gradeTyped(item, other, lemmas).reasons.includes("typo")) passed.add(`${item.lemma} <- ${other}`);
+    }
+  }
+  expect([...passed].sort()).toEqual(ADVERB_PAIRS);
+}, 30_000);

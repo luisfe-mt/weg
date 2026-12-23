@@ -191,13 +191,29 @@ export function otherLemmas(sublevel: Sublevel, known: ReadonlySet<string>): Set
 
 const fold = (word: string) => normaliseAnswer(word).toLowerCase();
 
+/**
+ * Many adverbs have two correct spellings: with or without a final -e (gern, gerne), and dar- or
+ * dr- (darin, drin). Both may be lemmas, and writing the other one is not another word. A final -s
+ * is deliberately not one of them: it mostly changes the meaning (nicht, nichts).
+ */
+function isAdverbVariant(a: string, b: string): boolean {
+  const [short, long] = a.length < b.length ? [a, b] : [b, a];
+  return long === `${short}e` || long.replace(/^dar/, "dr") === short;
+}
+
 /** null when the word is a different one, not a slip. */
-function compareWord(typed: string, expected: string, others: Iterable<string>): GradeReason[] | null {
+function compareWord(
+  typed: string,
+  expected: string,
+  others: Iterable<string>,
+  isAdverb = false,
+): GradeReason[] | null {
   if (typed === expected) return [];
   if (!isOneLetterOff(typed, expected)) return null;
   // One letter can turn a word into another (ein, kein), which is not a typing slip. A wrong
   // capital is one, even where the small word is a lemma of its own (Essen, essen).
-  if (fold(typed) !== fold(expected)) {
+  const variant = isAdverb && isAdverbVariant(fold(typed), fold(expected));
+  if (!variant && fold(typed) !== fold(expected)) {
     for (const other of others) if (fold(other) === fold(typed)) return null;
   }
   return ["typo"];
@@ -248,7 +264,7 @@ export function gradeTyped(item: VocabularyItem, answer: string, others: Readonl
   // "sich" is optional, whether or not the content writes it in the lemma.
   if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
   const reasons =
-    item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others);
+    item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others, item.pos === "adverb");
   if (!reasons) return { rating: TYPED_RATING.wrong, reasons: [] };
   const [first] = reasons;
   return { rating: TYPED_RATING[first ?? "exact"], reasons };
