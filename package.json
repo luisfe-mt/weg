@@ -30,7 +30,8 @@
     "radix-ui": "^1.8.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "ts-fsrs": "^5.4.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
