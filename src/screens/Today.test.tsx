@@ -1,25 +1,175 @@
-import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { getInstalledAt } from "@/lib/db";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import type { SessionPlan } from "@/ports/session";
+import { createFakeServices } from "@/test/fakes/services";
 import { Today } from "./Today";
 
-vi.mock("@/lib/db", () => ({ getInstalledAt: vi.fn() }));
+// The fake clock stands at 15 Jan 2026, 10:00 local.
+const DAY = "2026-01-15";
+const SUBLEVEL = { id: "A2.2", hoursBudget: 100 } as const;
+
+function plan(done = 0): SessionPlan {
+  const blocks = [
+    ["srs", 17],
+    ["grammar", 12],
+    ["input", 25],
+    ["speak", 11],
+    ["write", 10],
+  ] as const;
+  return {
+    day: DAY,
+    sublevelId: "A2.2",
+    lessonIndex: 1,
+    themeId: "wohnen",
+    blocks: blocks.map(([kind, minutes], i) => ({ kind, minutes, done: i < done })),
+  };
+}
+
+async function servicesWith(hours: number, sublevelId = "A2.2") {
+  const services = createFakeServices();
+  if (hours) {
+    await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: hours * 3600, sublevelId, skill: "srs" });
+  }
+  return services;
+}
+
+function show(props: Partial<Parameters<typeof Today>[0]>) {
+  const onStart = vi.fn();
+  render(<Today plan={plan()} sublevel={SUBLEVEL} onStart={onStart} {...props} />);
+  return onStart;
+}
+
+const GATE = /gate of this sublevel is unlocked/;
 
 describe("Today", () => {
-  beforeEach(() => {
-    vi.mocked(getInstalledAt).mockReset();
+  it("shows the sublevel, the hours, the five blocks and one focused Start button", async () => {
+    const services = await servicesWith(42.9);
+    await services.ledger.append({ startedAt: "2026-01-11T08:00:00.000Z", seconds: 36000, sublevelId: "A2.1", skill: "srs" });
+    const onStart = show({ services });
+
+    const start = await screen.findByRole("button", { name: "Start" });
+    expect(screen.getByRole("heading", { name: "Sublevel A2.2" })).toBeInTheDocument();
+    expect(screen.getByText("42 of 100 hours")).toBeInTheDocument();
+    const bar = screen.getByRole("progressbar", { name: "Hours done in this sublevel" });
+    expect(bar).toHaveAttribute("aria-valuetext", "42 of 100 hours");
+    expect(bar).toHaveAttribute("aria-valuenow", "42");
+    const blocks = within(screen.getByRole("list", { name: "Today's blocks" })).getAllByRole("listitem");
+    expect(blocks.map((b) => b.textContent)).toEqual([
+      "Words17 min",
+      "Grammar12 min",
+      "Reading25 min",
+      "Speaking11 min",
+      "Writing10 min",
+    ]);
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    // A focused button is what Enter presses.
+    expect(start).toHaveFocus();
+    fireEvent.click(start);
+    expect(onStart).toHaveBeenCalledOnce();
+    expect(screen.queryByText(GATE)).not.toBeInTheDocument();
   });
 
-  it("shows a disabled Start button until a session can be planned", async () => {
-    vi.mocked(getInstalledAt).mockResolvedValue("2026-11-14 10:00:00");
-    render(<Today />);
+  it("starts from nothing on the first day", async () => {
+    show({ services: await servicesWith(0) });
+    expect(await screen.findByRole("button", { name: "Start" })).toBeEnabled();
+    expect(screen.getByText("0 of 100 hours")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["inside block 1", 0, { day: DAY, blockIndex: 0, secondsDone: 30 }],
+    ["at the start of block 2", 0, { day: DAY, blockIndex: 1, secondsDone: 0 }],
+    ["with a block marked done in the plan", 1, undefined],
+  ])("offers Resume to a learner who stopped %s", async (_, done, progress) => {
+    const services = await servicesWith(1);
+    if (progress) await services.settings.set("sessionProgress", progress);
+    const onStart = show({ services, plan: plan(done) });
+
+    const resume = await screen.findByRole("button", { name: "Resume" });
+    expect(resume).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Start" })).not.toBeInTheDocument();
+    fireEvent.click(resume);
+    expect(onStart).toHaveBeenCalledOnce();
+  });
+
+  it.each([
+    ["from another day", { day: "2026-01-14", blockIndex: 2, secondsDone: 60 }],
+    ["with no time spent", { day: DAY, blockIndex: 0, secondsDone: 0 }],
+  ])("offers Start when the saved progress is %s", async (_, progress) => {
+    const services = await servicesWith(1);
+    await services.settings.set("sessionProgress", progress);
+    show({ services });
+    expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();
+  });
+
+  it("is calm once today's session is finished", async () => {
+    show({ services: await servicesWith(1), plan: plan(5) });
+    expect(await screen.findByText("Today's session is done.")).toBeInTheDocument();
+    expect(screen.getByText("La sesión de hoy está hecha.")).toBeInTheDocument();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByText("Words").parentElement).toHaveTextContent("17 min, done");
+    expect(document.body).not.toHaveTextContent(/streak|points|badge|congrat|missed/i);
+  });
+
+  it.each([
+    [89.99, false],
+    [90, true],
+    [120, true],
+  ])("after %s hours of 100, says the gate is unlocked: %s", async (hours, unlocked) => {
+    show({ services: await servicesWith(hours) });
+    await screen.findByRole("button", { name: "Start" });
+    expect(screen.queryByText(GATE) !== null).toBe(unlocked);
+    // Saying so adds nothing to press.
+    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(Number(screen.getByRole("progressbar").getAttribute("aria-valuenow"))).toBeLessThanOrEqual(100);
+  });
+
+  it("explains in the language the learner chose", async () => {
+    const services = await servicesWith(95);
+    await services.settings.set("explanationLanguage", "es");
+    show({ services });
+    expect(await screen.findByText(/está desbloqueada/)).toBeInTheDocument();
+    expect(screen.queryByText(GATE)).not.toBeInTheDocument();
+  });
+
+  it("says it is loading while storage has not answered", async () => {
+    const services = createFakeServices();
+    services.ledger.list = () => new Promise(() => {});
+    show({ services });
+    expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…Cargando la sesión de hoy…");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("keeps loading until the plan is handed in", async () => {
+    show({ services: createFakeServices(), plan: undefined });
+    // Lets the reads of the in-memory stores finish, so only the plan is missing.
+    await act(() => new Promise((done) => setTimeout(done)));
+    expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("reports a storage failure instead of hiding it", async () => {
+    const services = createFakeServices();
+    services.ledger.list = () => Promise.reject(new Error("disk full"));
+    show({ services });
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Your progress could not be read. Restart Weg.");
+    expect(alert).toHaveTextContent("No se ha podido leer tu progreso. Reinicia Weg.");
+    expect(alert).toHaveTextContent("Error: disk full");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("reports why today's session could not be built", () => {
+    show({ error: "curriculum/A2.2.json is invalid", plan: undefined });
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Today's session could not be built.");
+    expect(alert).toHaveTextContent("curriculum/A2.2.json is invalid");
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("shows a disabled Start button and says why while no services are connected", () => {
+    show({ services: undefined });
     expect(screen.getByRole("button", { name: "Start" })).toBeDisabled();
-    expect(await screen.findByText("Local database ready.")).toBeInTheDocument();
-  });
-
-  it("reports a database failure instead of hiding it", async () => {
-    vi.mocked(getInstalledAt).mockRejectedValue(new Error("disk full"));
-    render(<Today />);
-    expect(await screen.findByText(/Local database failed: Error: disk full/)).toBeInTheDocument();
+    expect(screen.getByText(/storage is not connected/)).toBeInTheDocument();
+    expect(screen.getByText(/el almacenamiento no está conectado/)).toBeInTheDocument();
   });
 });
