@@ -2,7 +2,8 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sanitizeAiText } from "@/lib/sanitize";
-import type { AiError, AiFailureKind, L1 } from "@/ports/ai-gateway";
+import type { L1 } from "@/ports/ai-gateway";
+import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import type { Services } from "./session/types";
 
 const GROQ_URL = "https://api.groq.com/openai/v1";
@@ -52,8 +53,8 @@ const TEXT = {
   keyDeleted: { en: "Key deleted.", es: "Clave borrada." },
   keyEmpty: { en: "Paste a key first.", es: "Primero pega una clave." },
   keyKept: {
-    en: "Nothing was pasted. The key you saved before is kept.",
-    es: "No se ha pegado nada. Se conserva la clave que guardaste antes.",
+    en: "Nothing was pasted, so your saved key has not changed.",
+    es: "No se ha pegado nada, así que tu clave guardada no ha cambiado.",
   },
   keyNotSavedEarlier: {
     en: "The key for your earlier provider was not saved. To try again, choose that provider, save it and paste the key again.",
@@ -85,17 +86,10 @@ const TEXT = {
     en: "No key was found for this provider. Paste your key and save it.",
     es: "No se ha encontrado ninguna clave para este proveedor. Pega tu clave y guárdala.",
   },
-  checkRefused: {
-    en: "The provider refused the request. The key may be wrong, or the provider may have a problem. Copy the key again and save it, or try later.",
-    es: "El proveedor ha rechazado la petición. Puede que la clave sea incorrecta o que el proveedor tenga un problema. Copia la clave otra vez y guárdala, o inténtalo más tarde.",
-  },
+  ...PROVIDER_PROBLEMS,
   checkUnclear: {
     en: "The provider answered, but not in a usable way, so Weg cannot tell whether the key works. Try again later.",
     es: "El proveedor ha respondido, pero la respuesta no sirve, así que Weg no sabe si la clave funciona. Inténtalo más tarde.",
-  },
-  checkNetwork: {
-    en: "The provider could not be reached. Check your internet connection (or that your local server is running) and try again.",
-    es: "No se ha podido conectar con el proveedor. Revisa tu conexión a internet (o que tu servidor local esté en marcha) e inténtalo otra vez.",
   },
   checkOfflineMode: {
     en: "Offline mode is on, so nothing was sent. Turn it off to check the key.",
@@ -145,10 +139,11 @@ type Notice = { id: TextId; detail?: string };
 /** Shows a message in the one status region, or empties it. */
 type Say = (id: TextId | undefined) => void;
 
-const CHECK_FAILURES: Record<AiFailureKind, TextId> = {
+const CHECK_FAILURES: Record<Failure, TextId> = {
   "no-key": "checkNoKey",
-  http: "checkRefused",
-  network: "checkNetwork",
+  "key-refused": "key-refused",
+  "provider-fault": "provider-fault",
+  "request-refused": "request-refused",
   offline: "checkOfflineMode",
   "rate-limited": "checkRateLimited",
   "role-blocked": "checkNotMade",
@@ -160,6 +155,17 @@ const CHECK_FAILURES: Record<AiFailureKind, TextId> = {
 function errorText(error: unknown, key?: string): string {
   const message = error instanceof Error ? error.message : String(error);
   return sanitizeAiText(key ? message.replaceAll(key, "[key]") : message, 300);
+}
+
+/** True for text that "Save minutes" accepts. */
+function isLength(minutes: string | undefined): boolean {
+  const value = Number(minutes);
+  return Number.isInteger(value) && value >= MIN_MINUTES && value <= MAX_MINUTES;
+}
+
+/** The record with those entries left out. */
+function without<T>(record: Record<string, T>, drop: (key: string, value: T) => boolean): Record<string, T> {
+  return Object.fromEntries(Object.entries(record).filter(([key, value]) => !drop(key, value)));
 }
 
 const INPUT =
@@ -212,14 +218,15 @@ function AiProvider({
   const [providerAlert, setProviderAlert] = useState<Notice>();
   const [keyAlert, setKeyAlert] = useState<Notice>();
   const [checkAlert, setCheckAlert] = useState<Notice>();
-  // Kept with its address: the answer can arrive after the learner has moved to another provider.
-  const [failedSave, setFailedSave] = useState<{ address: string; detail: string }>();
+  // By address: an answer can arrive after the learner has moved to another provider.
+  const [failedSaves, setFailedSaves] = useState<Record<string, { detail: string }>>({});
   const heading = useRef<HTMLHeadingElement>(null);
   // Uncontrolled on purpose: the key is never React state or a DOM attribute.
   const keyField = useRef<HTMLInputElement>(null);
   // `saved` for code that runs after waiting: its message may be about an earlier provider.
   const current = useRef<string>(undefined);
-  const savingKey = useRef(false);
+  // The addresses a key is being saved for.
+  const savingKeys = useRef(new Set<string>());
   // Counts checks, so that an answer about an earlier key or provider is dropped.
   const latestCheck = useRef(0);
   const checking = useRef(false);
@@ -266,8 +273,8 @@ function AiProvider({
     const wanted = custom ? url : GROQ_URL;
     setSavingProvider(true);
     setProviderAlert(undefined);
-    // Seen by now. A failure that arrives during this save is set again, and stays.
-    setFailedSave(undefined);
+    // Failures on the screen now. One that arrives during this save is not among them.
+    const seen = failedSaves;
     say(undefined);
     try {
       await provider.setProvider(wanted);
@@ -277,6 +284,7 @@ function AiProvider({
         // A key pasted for the last provider must not go to this one.
         if (keyField.current) keyField.current.value = "";
         setKeyAlert(undefined);
+        setFailedSaves((all) => without(all, (other, failed) => seen[other] === failed));
         forgetCheck();
       }
       show(address);
@@ -299,33 +307,36 @@ function AiProvider({
     field.focus();
     if (!key) {
       // A second press of the button finds the field already empty.
-      if (savingKey.current) return;
+      if (savingKeys.current.has(saved)) return;
       if (hasKey === true) say("keyKept");
       else setKeyAlert({ id: "keyEmpty" });
       return;
     }
     forgetCheck();
     setKeyAlert(undefined);
-    setFailedSave(undefined);
+    setFailedSaves((all) => without(all, (address) => address === saved));
     const replaces = hasKey === true;
-    savingKey.current = true;
+    savingKeys.current.add(saved);
     try {
       await provider.saveKey(saved, key);
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
-      setFailedSave({ address: saved, detail: errorText(e, key) });
+      const failed = { detail: errorText(e, key) };
+      setFailedSaves((all) => ({ ...all, [saved]: failed }));
     }
     await readKey(saved);
-    savingKey.current = false;
+    savingKeys.current.delete(saved);
   }
 
   async function deleteKey(address: string) {
     if (!provider) return;
     // The button pressed is about to disappear, and a closed key field cannot take the focus.
     (unsaved || savingProvider ? heading : keyField).current?.focus();
-    forgetCheck();
+    // A running check is about the current key, so deleting an old one leaves it running.
+    if (address === current.current) forgetCheck();
+    else say(undefined);
     setKeyAlert(undefined);
-    setFailedSave((failed) => (failed?.address === address ? undefined : failed));
+    setFailedSaves((all) => without(all, (other) => other === address));
     const shown = current.current;
     try {
       await provider.deleteKey(address);
@@ -348,7 +359,7 @@ function AiProvider({
       const lang = l1 ?? "en";
       await services.ai.complete("coach", { level: "A1", sublevel: "A1.1", l1: lang, lang, text: "Ich lerne Deutsch." });
     } catch (e) {
-      const id = CHECK_FAILURES[(e as Partial<AiError>).kind as AiFailureKind] ?? "checkFailed";
+      const id = CHECK_FAILURES[failureOf(e) as Failure] ?? "checkFailed";
       failure = { id, detail: errorText(e) };
     }
     if (run !== latestCheck.current) return;
@@ -441,16 +452,17 @@ function AiProvider({
         </fieldset>
       </form>
       <Alert notice={keyAlert} l1={l1} />
-      {failedSave && (
+      {Object.entries(failedSaves).map(([address, { detail }]) => (
         <Alert
+          key={address}
           notice={
-            failedSave.address === saved
-              ? { id: "keyNotSaved", detail: failedSave.detail }
-              : { id: "keyNotSavedEarlier", detail: `${failedSave.address}: ${failedSave.detail}` }
+            address === saved
+              ? { id: "keyNotSaved", detail }
+              : { id: "keyNotSavedEarlier", detail: `${address}: ${detail}` }
           }
           l1={l1}
         />
-      )}
+      ))}
       {canCheck && <Explain id="checkSends" l1={l1} />}
       <Alert notice={checkAlert} l1={l1} />
 
@@ -494,13 +506,12 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
   function save(event: FormEvent) {
     event.preventDefault();
     say(undefined);
-    const value = Number(minutes);
-    if (!Number.isInteger(value) || value < MIN_MINUTES || value > MAX_MINUTES) {
+    if (!isLength(minutes)) {
       setAlert({ id: "minutesInvalid" });
       return;
     }
     setAlert(undefined);
-    settings?.set("dailyMinutes", value).then(
+    settings?.set("dailyMinutes", Number(minutes)).then(
       () => {
         setUnset(false);
         setKept(minutes);
@@ -541,7 +552,7 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
         </fieldset>
       </form>
       {minutes !== kept ? (
-        <Explain id="minutesEdited" l1={l1} />
+        isLength(minutes) && <Explain id="minutesEdited" l1={l1} />
       ) : (
         unset && <Explain id="minutesDefault" l1={l1} />
       )}

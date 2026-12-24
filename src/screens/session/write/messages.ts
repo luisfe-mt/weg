@@ -1,9 +1,10 @@
 // Explanations and messages of the write block, in the learner's language. Labels and buttons are
 // English, and are written where they are used.
-import type { AiFailureKind, L1 } from "@/ports/ai-gateway";
+import type { L1 } from "@/ports/ai-gateway";
+import { PROVIDER_PROBLEMS, type Failure } from "../../provider-problem";
 
 /** Why the Coach gave no answer. "settings": the offline setting could not be read. */
-export type CoachFailure = AiFailureKind | "settings" | "failed";
+export type CoachFailure = Failure | "settings" | "failed";
 
 type Words = Record<L1, string>;
 
@@ -112,14 +113,7 @@ export const COACH_FAILURES: Record<CoachFailure, Words> = {
     en: "The AI provider is limiting requests. Wait a minute and try again.",
     es: "El proveedor de IA está limitando las peticiones. Espera un minuto e inténtalo otra vez.",
   },
-  http: {
-    en: "The AI provider refused the request. Check your key in Settings, or try later.",
-    es: "El proveedor de IA ha rechazado la petición. Revisa tu clave en Settings o inténtalo más tarde.",
-  },
-  network: {
-    en: "The AI provider could not be reached. It needs a connection.",
-    es: "No se ha podido conectar con el proveedor de IA. Necesita conexión.",
-  },
+  ...PROVIDER_PROBLEMS,
   "role-blocked": {
     en: "This version of Weg has no AI model approved for correction.",
     es: "Esta versión de Weg no tiene ningún modelo de IA aprobado para corregir.",
