@@ -6,7 +6,7 @@ import { drillSet, type PointDrill } from "@/engine/drills";
 import { createFakeServices } from "@/test/fakes/services";
 import { Session } from "../Session";
 import { GrammarBlock } from "./GrammarBlock";
-import { checkAnswer, GAP } from "./grammar/gaps";
+import { checkAnswer, GAP, gluedTo } from "./grammar/gaps";
 import type { Lesson, Services } from "./types";
 
 const sublevel = getSublevel("A2.2");
@@ -151,7 +151,7 @@ describe("GrammarBlock, the drills", () => {
     const { services, onDone } = show({ grammar: withDrills(transform(sentence)) });
     start();
     answer("Ich bleibe weil ich Zeit habe.");
-    expect(feedback()).toBe(`Nearly right: a comma is missing.Answer: ${sentence}`);
+    expect(feedback()).toBe(`Nearly right.A comma is missing.Answer: ${sentence}`);
     expect(await services.errors.list()).toMatchObject([{ tags: ["punctuation"], right: sentence }]);
     click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 drill, 0 right");
@@ -162,15 +162,17 @@ describe("GrammarBlock, the drills", () => {
     show({ grammar: withDrills({ type: "transform", prompt: "Schreiben Sie.", answers: [sentence, other] }) });
     start();
     answer("Weil ich Zeit habe bleibe ich.");
-    expect(feedback()).toBe(`Nearly right: a comma is missing.Answer: ${other}`);
+    expect(feedback()).toBe(`Nearly right.A comma is missing.Answer: ${other}`);
   });
 
-  it("does not log a slip in the capitals", async () => {
-    const { services } = show({ grammar: withDrills(transform(sentence)) });
+  it("neither logs nor counts a slip in the capitals", async () => {
+    const { services, onDone } = show({ grammar: withDrills(transform(sentence)) });
     start();
     answer("ich bleibe, weil ich zeit habe");
-    expect(feedback()).toBe(`Nearly right: check the capitals and punctuation.Answer: ${sentence}`);
+    expect(feedback()).toBe(`Nearly right.Check the capitals and punctuation.Answer: ${sentence}`);
     expect(await services.errors.list()).toEqual([]);
+    click("Finish block");
+    expect(onDone).toHaveBeenCalledWith("1 drill, 0 right");
   });
 
   it("does not check an empty answer", async () => {
@@ -207,23 +209,87 @@ describe("GrammarBlock, gaps in the sentence", () => {
     expect(feedback()).toBe("Correct.");
   });
 
-  it("puts the field after the start of a word when the ending is asked for", () => {
-    show({ grammar: withDrills(complete("Die neu___ Kollegin.", "e")) });
-    start();
-    expect(fields()[0]!.closest("p")).toHaveTextContent("Die neu Kollegin.");
-    expect(screen.queryByText("Type the whole word.")).not.toBeInTheDocument();
-    answer("e");
-    expect(feedback()).toBe("Correct.");
+  // The content lists these endings as whole words or as endings; the learner may type either.
+  const glued = listSublevels().flatMap((level) =>
+    level.grammar.flatMap((grammar) =>
+      drillSet(grammar, [], 1)
+        .filter((drill) => drill.type === "complete" && /\p{L}___|___\p{L}/u.test(drill.prompt))
+        .map((drill) => ({ grammar, drill })),
+    ),
+  );
+  const asked = (id: string) => glued.filter((g) => g.grammar.id === id).map((g) => g.drill);
+
+  it("takes the ending the instruction asks for, or the whole word, with the stem in view", async () => {
+    const drills = asked("g-adjective-endings-indefinite");
+    expect(drills.map((d) => d.instruction!.en)).toEqual(Array(4).fill("Write the adjective ending."));
+    const endings = ["en", "es", "es", "e"];
+    const words = ["neuen", "kleines", "altes", "große"];
+    const stems = ["neu", "klein", "alt", "groß"];
+    for (const typed of [endings, words]) {
+      const { services, unmount } = show({ grammar: withDrills(...drills) });
+      start();
+      drills.forEach((drill, i) => {
+        expect(fields()[0]!.closest("span")).toHaveTextContent(stems[i]!);
+        expect(fields()[0]!.closest("p")).toHaveTextContent(drill.prompt.replace("___", ""));
+        answer(typed[i]!);
+        expect(feedback()).toBe("Correct.");
+        click(i === 3 ? "Finish block" : "Next drill");
+      });
+      expect(await services.errors.list()).toEqual([]);
+      unmount();
+    }
   });
 
-  it("takes the whole word when the content lists whole words", () => {
-    show({ grammar: withDrills(complete("Einen neu___ Laptop.", "neuen")) });
+  it("marks a wrong ending wrong and logs what was typed, once", async () => {
+    const [drill] = asked("g-adjective-endings-indefinite");
+    const { services } = show({ grammar: withDrills(drill!) });
     start();
-    expect(fields()[0]!.closest("p")).toHaveTextContent("Einen Laptop.");
-    expect(fields()[0]).toHaveAttribute("placeholder", "neu…");
-    expect(screen.getByText("Type the whole word.")).toBeInTheDocument();
-    answer("neuen");
-    expect(feedback()).toBe("Correct.");
+    answer("er");
+    expect(feedback()).toBe("Not right.Answer: neuen");
+    expect(await services.errors.list()).toMatchObject([{ wrong: "er", right: "neuen" }]);
+  });
+
+  it("accepts the ending or the whole word in every glued gap of the curriculum, and no other", () => {
+    const clock = createFakeServices().clock;
+    expect(glued.length).toBeGreaterThan(20);
+    for (const { drill } of glued) {
+      const gaps = drill.prompt.split(GAP).length - 1;
+      const verdict = (values: string[]) => checkAnswer(drill, values, clock).verdict;
+      for (const listed of drill.answers) {
+        const values = gaps > 1 ? listed.split(/, | /) : [listed];
+        const { stems, tails } = {
+          stems: values.map((_, i) => gluedTo(drill.prompt, i).stem),
+          tails: values.map((_, i) => gluedTo(drill.prompt, i).tail),
+        };
+        const isWhole = values.map((v, i) => stems[i] !== "" && v.startsWith(stems[i]!));
+        const endings = values.map((v, i) => (isWhole[i] ? v.slice(stems[i]!.length) : v));
+        const wholes = endings.map((e, i) => stems[i] + e + tails[i]);
+        expect(verdict(endings), `${drill.prompt} ${endings}`).toBe("correct");
+        expect(verdict(wholes), `${drill.prompt} ${wholes}`).toBe("correct");
+      }
+      const right = drill.answers.join(" ").split(/[, ]+/);
+      for (const bad of ["em", "er", "es", "en", "e", "x"].filter((b) => !right.some((r) => r.endsWith(b)))) {
+        expect(verdict(Array(gaps).fill(bad)), `${drill.prompt} ${bad}`).toBe("wrong");
+        expect(verdict(Array(gaps).fill("x" + bad)), `${drill.prompt} x${bad}`).toBe("wrong");
+      }
+    }
+  });
+
+  it.each([".", ",", " - ", "!"])("does not check a gap that holds only %j", async (mark) => {
+    const { services } = show({ grammar: withDrills(complete("Es ist ___ ___.", "am größten")) });
+    start();
+    answer("am größten", mark);
+    expect(feedback()).toBe("");
+    expect(fields()[1]).toHaveFocus();
+    expect(await services.errors.list()).toEqual([]);
+  });
+
+  it("does not let ? in one gap pass when the other holds the whole answer", async () => {
+    const { services } = show({ grammar: withDrills(complete("Es ist ___ ___.", "am größten")) });
+    start();
+    answer("am größten", "?");
+    expect(feedback()).toBe("Not right.Answer: am größten");
+    expect(await services.errors.list()).toMatchObject([{ wrong: "am größten ?" }]);
   });
 
   // Every listed answer of every `complete` drill, typed gap by gap, is correct.
@@ -271,9 +337,81 @@ describe("GrammarBlock, typing German letters", () => {
     enter();
     expect(feedback()).toBe("Correct.");
   });
+
+  /** A key pressed in whatever has the focus, as a keyboard does. */
+  const press = (key: string, more: KeyboardEventInit = {}) =>
+    fireEvent.keyDown(document.activeElement!, { key, altKey: true, ...more });
+  const insertText = (text: string) =>
+    fireEvent.change(document.activeElement!, { target: { value: (document.activeElement as HTMLInputElement).value + text } });
+
+  it("types the letters into either gap by keyboard alone, with Alt", () => {
+    show({ grammar: withDrills(complete("Ich ___ gern einen Termin. Ich ___ gern kommen.", "hätte, würde")) });
+    start();
+    expect(screen.getByText(/press Alt with a, o, u or s/)).toBeInTheDocument();
+    expect(fields()[0]).toHaveFocus();
+    insertText("h");
+    expect(press("a")).toBe(false);
+    insertText("tte");
+    act(() => fields()[1]!.focus());
+    insertText("w");
+    press("u");
+    insertText("rde");
+    expect(fields().map((f) => f.value)).toEqual(["hätte", "würde"]);
+    enter();
+    expect(feedback()).toBe("Correct.");
+  });
+
+  it("has a shortcut for each letter, and Shift for the capital", () => {
+    show({ grammar: withDrills(transform("x"), transform("x")) });
+    start();
+    for (const key of ["a", "o", "u", "s"]) press(key);
+    press("A", { shiftKey: true });
+    press("S", { shiftKey: true });
+    expect(fields()[0]!.value).toBe("äöüßÄß");
+  });
+
+  it("leaves AltGr, other keys and a checked answer alone", () => {
+    show({ grammar: withDrills(transform("x")) });
+    start();
+    expect(press("a", { ctrlKey: true })).toBe(true);
+    expect(press("a", { altKey: false })).toBe(true);
+    expect(press("x")).toBe(true);
+    expect(fields()[0]!.value).toBe("");
+    answer("x");
+    fireEvent.keyDown(fields()[0]!, { key: "a", altKey: true });
+    expect(fields()[0]!.value).toBe("x");
+  });
 });
 
 describe("GrammarBlock, when something is missing or fails", () => {
+  it("explains in Spanish when that is the learner's language", async () => {
+    const services = createFakeServices();
+    services.errors.add = () => Promise.reject(new Error("locked"));
+    const plain = { type: "transform" as const, prompt: "Schreiben Sie.", answers: [sentence] };
+    show({ grammar: withDrills(plain), l1: "es", services });
+    start();
+    expect(screen.getByText("Reescribe la frase.")).toHaveAttribute("lang", "es");
+    expect(screen.getByText(/Si no sabes la respuesta/)).toHaveAttribute("lang", "es");
+    await act(async () => answer("Ich bleibe weil ich Zeit habe."));
+    expect(screen.getByText("Falta una coma.")).toHaveAttribute("lang", "es");
+    expect(screen.getByRole("alert")).toHaveTextContent("No se pudo guardar un error");
+  });
+
+  it("explains a slip in the capitals in Spanish too", () => {
+    show({ grammar: withDrills(transform("Gut")), l1: "es" });
+    start();
+    answer("gut");
+    expect(screen.getByText("Revisa las mayúsculas y la puntuación.")).toHaveAttribute("lang", "es");
+  });
+
+  it("says in Spanish that there is no point or no drill", () => {
+    const { unmount } = show({ grammar: null, l1: "es" });
+    expect(screen.getByText("Hoy no hay un punto de gramática nuevo.")).toBeInTheDocument();
+    unmount();
+    show({ grammar: withDrills(), l1: "es" });
+    expect(screen.getByRole("alert")).toHaveTextContent("Este punto todavía no tiene ejercicios.");
+  });
+
   it("says so when there is no grammar point today", () => {
     const { onDone } = show({ grammar: null });
     expect(screen.getByText("There is no new grammar point today.")).toBeInTheDocument();

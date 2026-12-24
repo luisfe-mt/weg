@@ -1,12 +1,19 @@
 import { useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
-import type { GrammarPoint } from "@/content/types";
+import type { Explanation as Text, GrammarPoint } from "@/content/types";
 import { drillSet, type DrillCheck } from "@/engine/drills";
 import { DrillForm } from "./grammar/DrillForm";
 import { Explanation } from "./grammar/Explanation";
 import { Feedback } from "./grammar/Feedback";
 import { checkAnswer } from "./grammar/gaps";
 import type { GrammarBlockProps } from "./types";
+
+const NO_POINT: Text = { en: "There is no new grammar point today.", es: "Hoy no hay un punto de gramática nuevo." };
+const NO_DRILLS: Text = { en: "This grammar point has no drills yet.", es: "Este punto todavía no tiene ejercicios." };
+const NOT_SAVED: Text = {
+  en: "A mistake could not be saved, so it is missing from your error list:",
+  es: "No se pudo guardar un error, así que falta en tu lista de errores:",
+};
 
 /** A held Enter key must not press the button that has just appeared under it. */
 function ignoreRepeat(event: KeyboardEvent) {
@@ -32,7 +39,9 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
   if (!grammar) {
     return (
       <div className="flex flex-col items-start gap-4">
-        <p className="text-xl">There is no new grammar point today.</p>
+        <p lang={l1} className="text-xl">
+          {NO_POINT[l1]}
+        </p>
         <Button
           size="lg"
           className="focus-visible:ring-ring"
@@ -71,7 +80,11 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
       {!drill ? (
         <>
           <Explanation grammar={grammar} l1={l1} />
-          {drills.length === 0 && <p role="alert">This grammar point has no drills yet.</p>}
+          {drills.length === 0 && (
+            <p role="alert" lang={l1}>
+              {NO_DRILLS[l1]}
+            </p>
+          )}
           <Button
             size="lg"
             className="focus-visible:ring-ring"
@@ -88,7 +101,7 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
           </p>
           <DrillForm key={index} drill={drill} l1={l1} checked={check !== undefined} onCheck={answer} />
           {/* Always there, so that a screen reader announces what appears in it. */}
-          <div role="status">{check && <Feedback check={check} />}</div>
+          <div role="status">{check && <Feedback check={check} l1={l1} />}</div>
           {check && (
             <Button size="lg" className="focus-visible:ring-ring" autoFocus onKeyDown={ignoreRepeat} onClick={next}>
               {last ? "Finish block" : "Next drill"}
@@ -97,7 +110,9 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
         </>
       )}
       {saveError && (
-        <p role="alert">A mistake could not be saved, so it is missing from your error list: {saveError}</p>
+        <p role="alert" lang={l1}>
+          {NOT_SAVED[l1]} {saveError}
+        </p>
       )}
     </div>
   );

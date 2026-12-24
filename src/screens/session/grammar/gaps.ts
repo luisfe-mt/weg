@@ -18,24 +18,45 @@ function shapeOf(answer: string, gaps: number): { parts: string[]; separator: st
   return undefined;
 }
 
+/** What the content writes right before and after a gap, without a space: "neu___", "___antworten". */
+export function gluedTo(prompt: string, gap: number): { stem: string; tail: string } {
+  const parts = prompt.split(GAP);
+  return { stem: /\p{L}*$/u.exec(parts[gap] ?? "")![0], tail: /^\p{L}*/u.exec(parts[gap + 1] ?? "")![0] };
+}
+
 /**
- * Some gaps are glued to the start of a word ("neu___"). The content lists either the ending
- * ("en") or the whole word ("neuen"). True when only whole words are listed, so the field has to
- * take the place of the word's start too.
+ * In a gap glued to part of a word, the content lists the ending ("en") or the whole word
+ * ("neuen"), and the learner may type either. So each way of reading the field is offered to the
+ * engine, what was typed first.
  */
-export function wantsWholeWord(drill: PointDrill, gap: number, stem: string): boolean {
-  const gaps = drill.prompt.split(GAP).length - 1;
-  const start = stem.toLocaleLowerCase("de");
-  return (
-    stem !== "" &&
-    drill.answers.every((answer) => shapeOf(answer, gaps)?.parts[gap]?.toLocaleLowerCase("de").startsWith(start))
-  );
+function readings(typed: string, stem: string, tail: string): string[] {
+  const whole = stem + typed + tail;
+  const isWhole = typed.length > stem.length + tail.length && typed.startsWith(stem) && typed.endsWith(tail);
+  return isWhole ? [typed, whole, typed.slice(stem.length, typed.length - tail.length)] : [typed, whole];
 }
 
 /** `values` has one entry per field; drills that are not `complete` have one. */
 export function checkAnswer(drill: PointDrill, values: readonly string[], clock: Clock): DrillCheck {
   const typed = values.map((value) => value.trim());
-  const joined = drill.answers.map((answer) => typed.join(shapeOf(answer, typed.length)?.separator ?? " "));
+
+  // A field with only "?" means "I don't know". The engine would overlook it if another field held
+  // the whole answer, so "?" alone is what it is asked about.
+  if (typed.some((value) => !/[\p{L}\p{N}]/u.test(value))) {
+    const unknown = checkDrill(drill, "?", clock);
+    return unknown.verdict === "wrong"
+      ? { ...unknown, error: { ...unknown.error, wrong: typed.join(" ") } }
+      : unknown;
+  }
+
+  let filled: string[][] = [[]];
+  typed.forEach((value, gap) => {
+    const { stem, tail } = drill.type === "complete" ? gluedTo(drill.prompt, gap) : { stem: "", tail: "" };
+    const options = stem || tail ? readings(value, stem, tail) : [value];
+    filled = filled.flatMap((before) => options.map((option) => [...before, option]));
+  });
+  const joined = filled.flatMap((parts) =>
+    drill.answers.map((answer) => parts.join(shapeOf(answer, parts.length)?.separator ?? " ")),
+  );
   const checks = [...new Set(joined)].map((answer) => checkDrill(drill, answer, clock));
   return (
     checks.find((c) => c.verdict === "correct") ?? checks.find((c) => c.verdict === "near") ?? checks[0]!
