@@ -98,7 +98,7 @@ function setUp(answers: Array<{ status: number; body: string } | { rejects: unkn
     list: async () => calls,
   };
   let ms = Date.parse("2026-12-23T10:00:00.000Z");
-  const settings = { get: vi.fn(async (_key: string): Promise<boolean | undefined> => undefined) };
+  const settings = { get: vi.fn<(key: string) => Promise<boolean | undefined>>(async () => undefined) };
   const gateway = createAiGateway({
     callLog,
     settings: settings as never,
@@ -528,7 +528,10 @@ describe("abort", () => {
   ])("while %s is being logged rejects", async (_name, answer) => {
     const { gateway, invoke, callLog } = setUp([answer, reply(replies.coach)]);
     const controller = new AbortController();
-    callLog.add.mockImplementation(async () => controller.abort());
+    callLog.add.mockImplementation(async () => {
+      controller.abort();
+      return undefined;
+    });
     const failure = gateway.complete("coach", inputs.coach, { signal: controller.signal });
     await expect(failure).rejects.toMatchObject({ name: "AbortError" });
     expect(invoke).toHaveBeenCalledTimes(1);
