@@ -220,6 +220,7 @@ describe("ledger store", () => {
   it.each([
     ["an unknown skill", { skill: "chess" }],
     ["a start time that cannot be parsed", { started_at: "yesterday" }],
+    ["a day that does not exist", { started_at: "2026-02-30T10:00:00.000Z" }],
     ["negative seconds", { seconds: -1 }],
     ["more than a day of seconds", { seconds: MAX_ENTRY_SECONDS + 1 }],
   ])("leaves out a row with %s", async (_name, change) => {
@@ -230,6 +231,8 @@ describe("ledger store", () => {
   it.each([
     ["an unknown skill", { skill: "chess" as LedgerEntry["skill"] }],
     ["a start time that cannot be parsed", { startedAt: "yesterday" }],
+    ["a day that does not exist", { startedAt: "2026-02-30T10:00:00.000Z" }],
+    ["a start time not written as toISOString writes it", { startedAt: "2026-01-15T10:00:00+01:00" }],
     ["negative seconds", { seconds: -1 }],
     ["more than a day of seconds", { seconds: MAX_ENTRY_SECONDS + 1 }],
     ["seconds that are no number", { seconds: Number.NaN }],

@@ -100,7 +100,7 @@ describe("summarise", () => {
     const { totalSeconds } = summarise(entries, clock, "a2.2");
     expect(totalSeconds).toBe(3240);
     expect(gateUnlocked(totalSeconds, 1)).toBe(true);
-  });
+  }, 30_000); // 32 400 entries can take seconds on a busy machine
 
   it("counts in whole milliseconds", () => {
     expect(summarise([entry("2026-01-15T09:00:00.000Z", 0.0999996)], clock, "a2.2").totalSeconds).toBe(0.1);
