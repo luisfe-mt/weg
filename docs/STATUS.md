@@ -88,9 +88,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside them either.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside #55 or #124.
 
 ## Open questions for LuisFe
 
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
+- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs on DWDS, a dictionary site that forbids automated access. This was noticed afterwards. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair is confirmed by another source. Details are on the issue.
