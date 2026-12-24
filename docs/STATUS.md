@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #145 (groundwork for lesson 1, PR #147, fixes after the first review) and #92 (Generator request and evals with the rules of the app, PR #144, fixes after the first review). **Next up:** #41 as soon as #147 is merged. #140 comes before the full Generator run. Then #146, #148, #130, #97, #101 and #116.
+**In progress:** #41 (lesson 1 end to end) and #92 (Generator request and evals with the rules of the app, PR #144, second review). **Next up:** #140, which comes before the full Generator run, then #146, #148, #130, #116, #97 and #101.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -37,7 +37,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | done (PR #118) |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | todo |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | in progress; stays open until LuisFe has done one real session |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | in progress |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
@@ -54,7 +54,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #132 | Settings: clearer message for a kept key, and rare save cases | #105 | done (PR #143) |
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | todo |
-| #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | in progress |
+| #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
 | #146 | After lesson 1: closing the app, offline switch and other gaps | #41 | todo |
 | #148 | Time spent keeps its own day after a time zone change | #145 | todo |
 
