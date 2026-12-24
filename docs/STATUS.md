@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #40 (Settings, PR #99, second review), #35 (grammar block), #100 (another right word on a card). **Blocked:** #33 (German voice, licence decision). **Next up:** #39 (Today screen), #91, #92, #96, #97, #101, #102, and the session blocks whose dependencies are closed.
+**In progress:** #35 (grammar block), #100 (another right word on a card). **Blocked:** #33 (German voice, licence decision), #105 (Settings follow-up, privacy wording). **Next up:** #39 (Today screen), #91, #92, #96, #97, #101, #102, and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -34,8 +34,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | todo |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | todo |
-| #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | in progress |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102 | todo |
+| #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | todo |
@@ -43,6 +43,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #100 | Engine: another right word on a vocabulary card | #24 | in progress |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | todo |
+| #105 | Settings: privacy text, empty key message and small fixes | #40 | blocked: LuisFe approves the privacy wording |
 
 ## Speak + write
 
@@ -84,4 +85,5 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 ## Open questions for LuisFe
 
 - **German voice (#33): which one?** Piper voices usually need espeak-ng, which is GPL and not on the allow-list. Suggestion: the CSS10 voice, after LuisFe has listened to sample sentences. All options are on the issue.
+- **Privacy text in Settings (#105): is the new wording right?** It adds that a task can include the list of German words the learner knows, and that LanguageTool also gets the written form of what the learner says. Both languages are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
