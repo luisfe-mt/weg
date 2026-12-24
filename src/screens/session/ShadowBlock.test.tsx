@@ -262,6 +262,26 @@ describe("ShadowBlock, one sound at a time", () => {
     expect(notice()).not.toMatch(/could not play/);
   });
 
+  it("asks for the sound again when the voice has dropped the one it made", async () => {
+    const speech = createFakeSpeech();
+    const { play, synthesize } = speech;
+    // Like the Windows voice: a sound that is no longer kept in memory is refused.
+    const kept = new Set<string>();
+    speech.synthesize = async (text, speed) => {
+      const clip = await synthesize(text, speed);
+      kept.add(clip.path);
+      return clip;
+    };
+    speech.play = (clip, opts) =>
+      kept.has(clip.path) ? play(clip, opts) : Promise.reject(new Error("This sound can no longer be played"));
+    await show({ speech });
+    await press(" ");
+    kept.clear();
+    await press(" ");
+    expect(speech.played).toHaveLength(2);
+    expect(notice()).not.toMatch(/could not play/);
+  });
+
   it("announces nothing while a line plays", async () => {
     const { speech, sounds } = lastingSpeech();
     await show({ speech });
@@ -364,6 +384,11 @@ describe("ShadowBlock when the voice must be downloaded", () => {
     expect(speech.played).toHaveLength(1);
   });
 
+  it("does nothing more while Enter is held on the download button", async () => {
+    await show({ speech: needed() });
+    expect(fireEvent.keyDown(button(/Download voice/), { key: "Enter", repeat: true })).toBe(false);
+  });
+
   it("can be worked through without downloading", async () => {
     const speech = needed();
     const { onDone } = await show({ speech });
@@ -400,7 +425,7 @@ describe("ShadowBlock without lines", () => {
   it.each(["en", "es"] as const)("says so in %s and can be finished", async (l1) => {
     const speech = createFakeSpeech();
     const { onDone } = await show({ speech, lines: [], l1 });
-    const message = screen.getByText(l1 === "en" ? /There is no text today/ : /Hoy no hay texto/);
+    const message = screen.getByText(l1 === "en" ? "There are no lines to repeat today." : "Hoy no hay frases para repetir.");
     expect(message).toHaveAttribute("lang", l1);
     expect(queryButton(/Listen/)).not.toBeInTheDocument();
     const finish = button("Finish block");

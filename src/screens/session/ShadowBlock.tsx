@@ -8,8 +8,8 @@ import type { ShadowBlockProps } from "./types";
 const SLOW = 0.8;
 
 const NO_LINES: Explanation = {
-  en: "There is no text today, so there are no lines to shadow.",
-  es: "Hoy no hay texto, así que no hay frases para repetir.",
+  en: "There are no lines to repeat today.",
+  es: "Hoy no hay frases para repetir.",
 };
 const HOW: Explanation = {
   en: "Listen, then say the line aloud. Weg does not record or check what you say.",
