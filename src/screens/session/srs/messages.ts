@@ -34,6 +34,12 @@ export const TEXT = {
     es: "¿Qué tal la sabías? Pulsa 1 (nada), 2 (con dificultad), 3 (bien) o 4 (con facilidad).",
   },
   rated: { en: "Your rating is noted.", es: "Tu valoración está anotada." },
+  // LuisFe: a right answer is called right, also when the card asks for another word.
+  otherRight: { en: "Correct: your word is right too.", es: "Correcto: tu palabra también vale." },
+  askAgain: {
+    en: "This card asks for another word: type that one.",
+    es: "Pero esta tarjeta pide otra palabra: escribe esa.",
+  },
   correct: { en: "That is the word.", es: "Esa es la palabra." },
   wrong: { en: "That is not the word on this card.", es: "Esa no es la palabra de esta tarjeta." },
   shown: {
@@ -41,17 +47,11 @@ export const TEXT = {
     es: "Esta es la palabra. No se guarda nada de esta tarjeta, así que volverá en otra ocasión.",
   },
   saveFailed: {
-    en: "Your answer could not be saved. Try again, or go on without it: the card then comes back.",
-    es: "No se ha podido guardar tu respuesta. Vuelve a intentarlo o sigue sin guardarla: la tarjeta volverá.",
+    en: "Your answer could not be saved. You can try again, or go on without saving it.",
+    es: "No se ha podido guardar tu respuesta. Puedes volver a intentarlo o seguir sin guardarla.",
   },
   playFailed: { en: "The word could not be played.", es: "No se ha podido reproducir la palabra." },
 } satisfies Record<string, Explanation>;
-
-/** LuisFe: a right answer is called right, also when the card asks for another word. */
-export const otherWord = (typed: string): Explanation => ({
-  en: `Correct: “${typed}” is right too. This card asks for another word: type that one.`,
-  es: `Correcto: «${typed}» también vale. Pero esta tarjeta pide otra palabra: escribe esa.`,
-});
 
 export const REASONS: Record<GradeReason, Explanation> = {
   article: { en: "The article is missing or not right.", es: "Falta el artículo o no es correcto." },

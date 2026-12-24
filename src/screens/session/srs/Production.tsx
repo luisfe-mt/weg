@@ -2,12 +2,12 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import { isPair } from "@/content/word-pairs";
-import { gradeTyped, type GradeReason } from "@/engine/scheduler";
+import { germanForm, gradeTyped, type GradeReason } from "@/engine/scheduler";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./keys";
 import type { Queue } from "./load";
-import { otherWord, REASONS, TEXT } from "./messages";
+import { REASONS, TEXT } from "./messages";
 import { WordDetails } from "./WordDetails";
 
 /** For keyboards without them: the engine does not accept "ae" for "ä". */
@@ -15,7 +15,7 @@ const LETTERS = ["ä", "ö", "ü", "ß"];
 const SHORTCUTS: Record<string, string> = { a: "ä", o: "ö", u: "ü", s: "ß" };
 
 type State =
-  | { step: "asking"; otherWord?: string }
+  | { step: "asking"; otherWord?: VocabularyItem }
   | { step: "graded"; rating: Rating; reasons: GradeReason[] }
   | { step: "shown" };
 
@@ -45,7 +45,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
     if (done.current || !/[\p{L}?]/u.test(typed)) return;
     const grade = gradeTyped(item, typed, queue.others, queue.course, isPair);
     if ("otherWord" in grade) {
-      setState({ step: "asking", otherWord: typed.trim() });
+      setState({ step: "asking", otherWord: grade.otherWord });
       field.current?.select();
       return;
     }
@@ -100,7 +100,15 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
       />
       {/* Always there, so that a screen reader announces what appears in it. */}
       <div role="status" lang={l1} className="flex flex-col gap-1 text-xl">
-        {state.step === "asking" && state.otherWord && <p>{otherWord(state.otherWord)[l1]}</p>}
+        {state.step === "asking" && state.otherWord && (
+          <>
+            <p>{TEXT.otherRight[l1]}</p>
+            <p lang="de" className="text-2xl">
+              {germanForm(state.otherWord)}
+            </p>
+            <p>{TEXT.askAgain[l1]}</p>
+          </>
+        )}
         {state.step === "shown" && <p>{TEXT.shown[l1]}</p>}
         {state.step === "graded" && (
           <>

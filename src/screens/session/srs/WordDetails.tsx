@@ -15,7 +15,7 @@ interface WordDetailsProps {
 export function WordDetails({ item, l1, onPlay }: WordDetailsProps) {
   return (
     <div className="flex flex-col items-start gap-2">
-      <p lang="de" className="text-4xl">
+      <p id="srs-word" lang="de" className="text-4xl">
         {germanForm(item)}
       </p>
       <p lang={l1} className="text-xl">

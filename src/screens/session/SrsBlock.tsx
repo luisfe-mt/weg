@@ -168,6 +168,8 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       variant={variant}
       className="focus-visible:ring-ring"
       data-focus={focus || undefined}
+      // The word on screen is read out with whichever button gets the focus.
+      aria-describedby={focus ? "srs-word" : undefined}
       onKeyDown={ignoreRepeat}
       onClick={onClick}
     >

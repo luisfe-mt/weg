@@ -70,13 +70,14 @@ export function Recognition({ item, l1, paused, onPlay, onAnswer }: RecognitionP
         <p lang={l1} className="text-muted-foreground">
           {TEXT.recall[l1]}
         </p>
-        <p lang="de" className="text-4xl">
+        <p id="srs-word" lang="de" className="text-4xl">
           {germanForm(item)}
         </p>
         <Button
           size="lg"
           className="focus-visible:ring-ring"
           data-focus
+          aria-describedby="srs-word"
           onKeyDown={ignoreRepeat}
           onClick={() => setRevealed(true)}
         >
