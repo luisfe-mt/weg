@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { getSublevel } from "@/content/curriculum";
 import type { BlockKind } from "@/ports/session";
+import { createFixedClock } from "@/test/fakes/clock";
 import { createFakeServices } from "@/test/fakes/services";
 import { Gate } from "./Gate";
 import { Path } from "./Path";
@@ -201,6 +202,52 @@ describe("Session", () => {
     render(<Session services={createFakeServices()} onExit={() => {}} />);
     expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…");
     expect(screen.getByRole("button", { name: "Back to Today" })).toHaveFocus();
+  });
+
+  it("counts the words learned as known as soon as the cards are finished", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    await services.cards.save([
+      {
+        itemId: "v-zollstock",
+        direction: "production",
+        lemma: "Zollstock",
+        state: "review",
+        due: "2026-01-20T09:00:00.000Z",
+        stability: 5,
+        difficulty: 5,
+        scheduledDays: 5,
+        learningSteps: 0,
+        reps: 2,
+        lapses: 0,
+        lastReview: "2026-01-15T09:00:00.000Z",
+        suspended: false,
+      },
+    ]);
+    click("Finish block");
+    await vi.waitFor(async () => expect(await services.known.all()).toContain("Zollstock"));
+  });
+
+  it("saves the lines for shadowing, so that a reopened session still has them", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={services} onExit={() => {}} />);
+    click("Hand over lines");
+    await vi.waitFor(async () =>
+      expect((await services.settings.get("sessionProgress"))?.shadowLines).toEqual(["Ich lerne Deutsch."]),
+    );
+  });
+
+  it("leaves paused time out of the ledger", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    clock.advance(60_000);
+    click("Pause (Esc)");
+    clock.advance(120_000);
+    click("Resume");
+    clock.advance(60_000);
+    click("Finish block");
+    await vi.waitFor(async () => expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([120]));
   });
 
   it("can be left from the pause screen", () => {

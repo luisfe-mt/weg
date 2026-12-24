@@ -180,6 +180,16 @@ describe("Today", () => {
     expect(onRetry).toHaveBeenCalledOnce();
   });
 
+  it("reads the stored progress again when the plan is rebuilt", async () => {
+    const services = await servicesWith(1);
+    const onStart = vi.fn();
+    const view = render(<Today services={services} plan={plan()} sublevel={SUBLEVEL} onStart={onStart} />);
+    await screen.findByRole("button", { name: "Start" });
+    await services.settings.set("sessionProgress", { day: DAY, sublevelId: "A2.2", blockIndex: 1, secondsDone: 0 });
+    view.rerender(<Today services={services} plan={plan()} sublevel={SUBLEVEL} onStart={onStart} />);
+    expect(await screen.findByRole("button", { name: "Resume" })).toBeInTheDocument();
+  });
+
   it("shows a disabled Start button and says why while no services are connected", () => {
     show({ services: undefined });
     expect(screen.getByRole("button", { name: "Start" })).toBeDisabled();

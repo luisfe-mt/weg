@@ -304,6 +304,7 @@ describe.each([
 
     await atBlock("Reading");
     await screen.findByRole("button", { name: "Try again" }, SLOW);
+    expect(document.body).toHaveTextContent("No key for an AI provider is saved, so no new text can be made.");
     await spend(world, 2);
     await press("Finish block");
     await press("Continue");
@@ -313,12 +314,18 @@ describe.each([
     await press("Continue");
     await atBlock("Writing");
     await spend(world, 2);
+    fireEvent.change(screen.getByRole("textbox", { name: "Your text" }), { target: { value: WRITTEN } });
+    await press(/^Submit/);
+    await waitFor(
+      () => expect(document.body).toHaveTextContent("No key is saved for the AI provider. Add it in Settings."),
+      SLOW,
+    );
     await press("Finish block");
     await press("Continue");
     await atBlock("Session done");
     await settled(services);
-    // Nothing is counted for a block that could not do anything, or for a text never written.
-    expect((await services.ledger.list()).map((e) => e.skill)).toEqual(["srs", "grammar"]);
+    // Reading and speaking could do nothing, so no time is counted for them; the written text counts.
+    expect((await services.ledger.list()).map((e) => e.skill)).toEqual(["srs", "grammar", "writing"]);
   });
 
   it("resumes at the same block after leaving and after closing, with the same words", async () => {
