@@ -54,7 +54,12 @@ export const TEXT = {
 } satisfies Record<string, Explanation>;
 
 export const REASONS: Record<GradeReason, Explanation> = {
-  article: { en: "The article is missing or not right.", es: "Falta el artículo o no es correcto." },
+  // The engine also gives this for a wrong ending after the article (der Geflüchtete), so the
+  // message must not say that the article itself is wrong.
+  article: {
+    en: "Check the article and the ending of the noun. The right form is below.",
+    es: "Revisa el artículo y la terminación del sustantivo. Abajo está la forma correcta.",
+  },
   plural: { en: "The plural is missing or not right.", es: "Falta el plural o no es correcto." },
   typo: { en: "There is a small typing mistake.", es: "Hay una pequeña errata." },
 };

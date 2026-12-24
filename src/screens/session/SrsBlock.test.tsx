@@ -204,9 +204,16 @@ describe("SrsBlock, what it shows", () => {
         previousState: "new",
       });
     }
+    // Two more were tapped, and only one of the three waiting words fits into today.
+    await services.cards.save(twelve.slice(10).flatMap((w) => cardsFor(w, createFixedClock(PAST))));
     await show({ words: twelve, services });
-    expect(screen.getByText("wortj")).toBeInTheDocument();
+    expect(screen.getByText("wortk")).toBeInTheDocument();
     expect(page()).toContain("1 of 3");
+  });
+
+  it("introduces words that waited equally long in the order of their frequency", async () => {
+    await show({ words: [kalt, adjective("zahm", 1)] });
+    expect(screen.getByText("zahm")).toBeInTheDocument();
   });
 
   it("finds the words of earlier sublevels, and passes over a card without a word", async () => {
@@ -222,6 +229,14 @@ describe("SrsBlock, what it shows", () => {
     await key("3");
     await click("Next");
     expect(field()).toBeInTheDocument();
+    expect(page()).toContain("2 of 2");
+  });
+
+  it("goes straight to the recognition of a word whose typing was answered", async () => {
+    await show({ words: [kalt], cards: [dueCard(kalt), cardOf(kalt, "recognition")] });
+    await answer("kalt");
+    await click("Next");
+    expect(button("Show meaning (Space)")).toBeInTheDocument();
     expect(page()).toContain("2 of 2");
   });
 
@@ -263,7 +278,7 @@ describe("SrsBlock, typing the German", () => {
   });
 
   it.each([
-    ["der Wohnung, die Wohnungen", "The article is missing or not right."],
+    ["der Wohnung, die Wohnungen", "Check the article and the ending of the noun. The right form is below."],
     ["die Wohnung", "The plural is missing or not right."],
     ["die Wohnug, die Wohnungen", "There is a small typing mistake."],
   ])("says why %s is only Hard", async (typed, why) => {
@@ -340,6 +355,7 @@ describe("SrsBlock, typing the German", () => {
     const input = field();
     fireEvent.change(input, { target: { value: "Mdchen" } });
     input.setSelectionRange(1, 1);
+    button("ä").focus();
     await click("ä");
     expect(input).toHaveValue("Mädchen");
     expect(input).toHaveFocus();
@@ -380,6 +396,8 @@ describe("SrsBlock, recognising", () => {
     expect(await ratings(services)).toEqual([]);
     expect(meaning()).not.toBeInTheDocument();
     expect(await key(" ")).toBe(false);
+    // The answer has the focus, not the page as a whole and not a button.
+    expect(document.activeElement).toHaveAttribute("tabindex", "-1");
     expect(document.activeElement).toContainElement(meaning());
     await key(name);
     // Once rated, another key changes nothing.
@@ -396,6 +414,16 @@ describe("SrsBlock, recognising", () => {
     expect(await ratings(services)).toEqual(["again"]);
     await click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 review, 1 lapse, 0 new");
+  });
+
+  it("takes one rating even when two arrive before the screen changes", async () => {
+    const { services } = await recognising();
+    await click("Show meaning (Space)");
+    await act(async () => {
+      fireEvent.click(button("Good (3)"));
+      fireEvent.click(button("Easy (4)"));
+    });
+    expect(await ratings(services)).toEqual(["good"]);
   });
 
   it("leaves Space to a focused button, and ignores held and modified keys", async () => {
@@ -583,11 +611,11 @@ describe("SrsBlock, when storage fails", () => {
     const services = createFakeServices();
     let release = () => {};
     const gate = new Promise<void>((done) => (release = done));
-    const save = services.cards.save;
-    await save([dueCard(kalt)]);
-    services.cards.save = async (cards) => {
+    const append = services.reviews.append;
+    await services.cards.save([dueCard(kalt)]);
+    services.reviews.append = async (review) => {
       await gate;
-      await save(cards);
+      await append(review);
     };
     const first = await show({ words: [kalt], services });
     await answer("kalt");
@@ -599,6 +627,17 @@ describe("SrsBlock, when storage fails", () => {
     await settle();
     expect(said()).toBe("There are no words to practise now.");
     expect(await ratings(services)).toEqual(["good"]);
+  });
+
+  it("does not speak of an old answer once it is saved", async () => {
+    const services = createFakeServices();
+    const first = await reviewing(kalt, { services });
+    await answer("kalt");
+    first.unmount();
+    services.cards.all = () => Promise.reject(new Error("database is locked"));
+    await show({ words: [kalt], services });
+    expect(screen.getByRole("alert")).toHaveTextContent("Your words could not be loaded.");
+    expect(query("Go on without it")).not.toBeInTheDocument();
   });
 
   it("says when the words cannot be loaded, and can try again", async () => {
