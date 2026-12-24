@@ -1,0 +1,8 @@
+{
+  "schema": "word-pairs",
+  "why": "the file must say that no teacher checked it",
+  "expect": "/notice",
+  "patch": {
+    "notice": "checked by a German teacher"
+  }
+}

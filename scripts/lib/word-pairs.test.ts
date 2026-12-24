@@ -6,11 +6,31 @@ const card = (id: string, en: string[], es: string[], pos = "adverb") => ({ id, 
 const cardsOf = (...cards: ReturnType<typeof card>[]) => new Map(cards.map((c) => [c.id, c]));
 const nothing = { pairs: [], notAccepted: [] };
 
+describe("pairProblems", () => {
+  const cards = cardsOf(card("v-a", [], []), card("v-b", [], []), card("v-c", [], [], "noun"));
+  const pair = (a: string, b: string) => ({ a, b });
+
+  it("finds nothing wrong with two cards of one word class", () => {
+    expect(pairProblems({ pairs: [pair("v-a", "v-b")], notAccepted: [] }, cards)).toEqual([]);
+  });
+
+  it.each([
+    [[pair("v-a", "v-x")], [], "v-x is not in curriculum/"],
+    [[], [pair("v-x", "v-a")], "v-x is not in curriculum/"],
+    [[pair("v-a", "v-a")], [], "paired with itself"],
+    [[pair("v-a", "v-c")], [], "different word classes"],
+    [[pair("v-a", "v-b"), pair("v-b", "v-a")], [], "listed twice"],
+    [[pair("v-a", "v-b")], [pair("v-b", "v-a")], "listed twice"],
+  ])("reports pairs %j and not accepted %j: %s", (pairs, notAccepted, problem) => {
+    expect(pairProblems({ pairs, notAccepted }, cards)).toEqual([expect.stringContaining(problem)]);
+  });
+});
+
 describe("unjudgedPairs", () => {
   const often = card("v-oft", ["often"], ["a menudo"]);
 
   it("reports a new card that could be a pair, in a fixed order", () => {
-    const frequently = card("v-haeufig", ["frequent", "often (formal)"], ["frecuente", "A menudo"]);
+    const frequently = card("v-haeufig", ["frequent", "often (formal)"], ["frecuente", "A  menudo"]);
     expect(unjudgedPairs(nothing, cardsOf(often, frequently))).toEqual(["v-haeufig + v-oft"]);
   });
 
