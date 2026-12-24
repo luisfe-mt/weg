@@ -117,19 +117,6 @@ describe("checkCoverage", () => {
     expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [], names: [] });
   });
 
-  it.each(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj"])(
-    "puts no ending on a known word of class %s",
-    (pos) => {
-      const small = { lemmas: new Map([["ob", lemma(pos)]]), forms: new Map<string, string[]>() };
-      expect(checkCoverage("oben", new Set(["ob"]), small).unknown).toEqual([{ lemma: "oben", count: 1 }]);
-    },
-  );
-
-  it.each(["noun", "verb", "adj"])("still accepts an ending on a known word of class %s", (pos) => {
-    const open = { lemmas: new Map([["Test", lemma(pos)]]), forms: new Map<string, string[]>() };
-    expect(checkCoverage("Tests", new Set(["Test"]), open).knownShare).toBe(1);
-  });
-
   it("leaves names out of the count but not untaught compounds", () => {
     expect(check("ich Krause Semesterticket", "ich")).toEqual({
       knownShare: 0.5,
@@ -195,6 +182,94 @@ describe("parity with scripts/lib/lemma.mjs", () => {
   const knownSets = [0, 100, 1000].map(
     (top) => new Set([...data.lemmas].filter(([, e]) => e.rank <= top).map(([word]) => word)),
   );
+
+  // The words not counted as known (skipped names included), the same in the app and the scripts.
+  const unknownInBoth = (text: string, known: string[], small: CoverageTables) => {
+    const set = new Set(known);
+    const engine = checkCoverage(text, set, small);
+    const unknown = engine.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma));
+    const script = scriptCoverage(text, set, small as unknown as Parameters<typeof scriptCoverage>[2]);
+    expect([...script.unknown].sort()).toEqual([...unknown].sort());
+    expect(script.names).toEqual(engine.names);
+    return [...unknown, ...engine.names];
+  };
+  const table = (lemmas: Record<string, string[]>, forms: Record<string, string[]> = {}): CoverageTables => ({
+    lemmas: new Map(Object.entries(lemmas).map(([word, pos]) => [word, { pos }])),
+    forms: new Map(Object.entries(forms)),
+  });
+
+  it.each(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj"])(
+    "puts no ending on a known word of class %s, in both",
+    (pos) => {
+      expect(unknownInBoth("oben", ["ob"], table({ ob: [pos] }))).toEqual(["oben"]);
+    },
+  );
+
+  it.each(["noun", "verb", "adj"])("still accepts an ending on a known word of class %s, in both", (pos) => {
+    expect(unknownInBoth("Tests", ["Test"], table({ Test: [pos] }))).toEqual([]);
+  });
+
+  it("puts no ending on a word that has a closed and an open class, in both", () => {
+    expect(unknownInBoth("seiner", ["sein"], table({ sein: ["det", "verb"] }))).toEqual(["seiner"]);
+  });
+
+  it("puts no ending on a word the tables file elsewhere, in both", () => {
+    const small = table({ Politik: ["noun"], Politiker: ["noun"] }, { Politikern: ["Politiker"] });
+    expect(unknownInBoth("die Politiker Politikern", ["die", "Politik"], small)).toEqual(["Politiker", "Politiker"]);
+  });
+
+  it("takes a base word for itself, not for the verb it is also a form of, in both", () => {
+    const small = table({ schon: ["adv"], schonen: ["verb"] }, { schon: ["schon", "schonen"], schone: ["schonen"] });
+    expect(unknownInBoth("schone", ["schon"], small)).toEqual(["schonen"]);
+  });
+
+  it("accepts an ending when the tables file both words under one base word, in both", () => {
+    const small = table({ lehren: ["verb"] }, { Lehrer: ["lehren"], Lehrern: ["lehren"] });
+    expect(unknownInBoth("den Lehrern", ["den", "Lehrer"], small)).toEqual([]);
+  });
+
+  it("accepts an ending on a known word the tables file elsewhere if the longer word is in none, in both", () => {
+    const small = table({ lehren: ["verb"] }, { Lehrer: ["lehren"] });
+    expect(unknownInBoth("des Lehrers", ["des", "Lehrer"], small)).toEqual([]);
+  });
+
+  it("puts no ending on a known form if the longer word is filed under another base, in both", () => {
+    const small = table({ jung: ["adj"], Junges: ["noun"] }, { Junge: ["jung"] });
+    expect(unknownInBoth("Junges", ["Junge"], small)).toEqual(["Junges"]);
+  });
+
+  it("accepts an ending on a known word that is nowhere in the tables, in both", () => {
+    const small = table({ Hausaufgaben: ["noun"] });
+    expect(unknownInBoth("Hausaufgaben", ["Hausaufgabe"], small)).toEqual([]);
+  });
+
+  const split = table(
+    { etliche: ["pron"], etlich: ["adj"], leise: ["adj"], leis: ["adj"] },
+    { etlichen: ["etlich"], etliches: ["etlich"], leisen: ["leis"] },
+  );
+
+  it("counts the forms of a determiner or pronoun that are filed without its -e, in both", () => {
+    expect(unknownInBoth("Etlichen und etliches", ["etliche", "und"], split)).toEqual([]);
+  });
+
+  it.each([
+    ["the bare stem", "Etlich", "etliche", "etlich"],
+    ["a form, when the word in -e is no determiner or pronoun", "leisen", "leise", "leis"],
+  ])("does not count %s that way, in both", (_, token, known, unknown) => {
+    expect(unknownInBoth(token, [known], split)).toEqual([unknown]);
+  });
+
+  it("does not take the words of #140 for known ones through an ending, in both", () => {
+    const known = ["Politik", "Besuch", "Bad", "mal", "Wand", "schon", "etwa"];
+    const text = "ich Politiker Besucher Baden malen Wandern schone etwas";
+    expect(unknownInBoth(text, [...known, "ich"], data)).toHaveLength(7);
+  });
+
+  it("knows real forms the tables file under another word, in both", () => {
+    const known = ["Lehrer", "Teilnehmer", "Vorsitzende", "motiviert", "Hausaufgabe", "WG", "etliche"];
+    const text = "Lehrern Lehrers Teilnehmern Vorsitzenden motivierte Hausaufgaben WGs etlichen etliches";
+    expect(unknownInBoth(text, known, data)).toEqual([]);
+  });
 
   it("puts no ending on a closed-class word, in both", () => {
     const known = new Set(["sich", "ob", "weil", "es"]);
