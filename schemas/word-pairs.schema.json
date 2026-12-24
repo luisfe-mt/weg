@@ -25,9 +25,10 @@
         "properties": {
           "a": { "$ref": "#/$defs/cardId" },
           "b": { "$ref": "#/$defs/cardId" },
-          "verdict": { "enum": ["no", "doubtful", "unconfirmed"] }
+          "verdict": { "enum": ["no", "doubtful", "unconfirmed"] },
+          "judged": { "$ref": "#/$defs/fingerprint" }
         },
-        "required": ["a", "b", "verdict"],
+        "required": ["a", "b", "verdict", "judged"],
         "additionalProperties": false
       }
     }
@@ -35,6 +36,7 @@
   "required": ["notice", "licence", "sources", "pairs", "notAccepted"],
   "additionalProperties": false,
   "$defs": {
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{10}$" },
     "cardId": { "type": "string", "pattern": "^v-[a-z0-9]+(-[a-z0-9]+)*$" },
     "source": {
       "type": "object",
@@ -59,13 +61,31 @@
           "format": "uri",
           "pattern": "^https://(www\\.openthesaurus\\.de|de\\.wiktionary\\.org)/"
         },
+        "relation": {
+          "description": "How German Wiktionary relates the two words, where it does not call them synonyms.",
+          "enum": ["side-form", "related-meaning"]
+        },
+        "judged": {
+          "description": "A fingerprint of both cards' translations when the pair was judged (scripts/lib/word-pairs.mjs).",
+          "$ref": "#/$defs/fingerprint"
+        },
         "note": {
           "description": "Where the two words cannot replace each other inside a sentence.",
           "$ref": "common.schema.json#/$defs/text"
         }
       },
-      "required": ["a", "b", "source", "url"],
-      "additionalProperties": false
+      "required": ["a", "b", "source", "url", "judged"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "source": { "const": "openthesaurus" } }, "required": ["source"] },
+          "then": { "properties": { "url": { "pattern": "^https://www\\.openthesaurus\\.de/" }, "relation": false } }
+        },
+        {
+          "if": { "properties": { "source": { "const": "wiktionary" } }, "required": ["source"] },
+          "then": { "properties": { "url": { "pattern": "^https://de\\.wiktionary\\.org/" } } }
+        }
+      ]
     }
   }
 }

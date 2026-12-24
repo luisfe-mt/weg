@@ -9,7 +9,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
-import { pairProblems, unjudgedPairs } from "./lib/word-pairs.mjs";
+import { changedPairs, pairProblems, unjudgedPairs } from "./lib/word-pairs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const schemaDir = path.join(root, "schemas");
@@ -150,6 +150,11 @@ function checkSublevel(spec, file, { isFixture }) {
 
   const themes = new Set(spec.themes.map((t) => t.id));
   for (const v of spec.vocabulary) {
+    // A plural that drops the -r of the lemma (Geflüchteter, Geflüchtete) is an adjective ending.
+    const stem = v.lemma.replace(/r$/, "");
+    if (!v.adjectival && v.lemma.endsWith("er") && (v.plural === stem || v.plural === `${stem}n`)) {
+      fail(file, `vocabulary: ${v.id} is declined like an adjective, so it needs "adjectival": true`);
+    }
     for (const t of v.themes ?? []) if (!themes.has(t)) fail(file, `vocabulary: ${v.id} names unknown theme ${t}`);
   }
   const scenarios = new Set(spec.talkScenarios.map((s) => s.id));
@@ -282,9 +287,11 @@ counts["gold/gates"] = gates.length;
 const pairsFile = process.argv[2] ?? path.join(root, "data", "word-pairs", "pairs.json");
 const wordPairs = readJson(pairsFile);
 let unjudged = [];
+let changed = [];
 if (validate("word-pairs", wordPairs, pairsFile)) {
   checkWordPairs(wordPairs, pairsFile);
   unjudged = unjudgedPairs(wordPairs, cards);
+  changed = changedPairs(wordPairs, cards);
 }
 
 // ---- Report ----------------------------------------------------------------
@@ -299,6 +306,10 @@ console.log(
 if (unjudged.length) {
   console.log(`\n${unjudged.length} word pair(s) not judged yet (see data/word-pairs/README.md):`);
   for (const pair of unjudged) console.log(`  ${pair}`);
+}
+if (changed.length) {
+  console.log(`\n${changed.length} word pair(s) judged with other translations (see data/word-pairs/README.md):`);
+  for (const pair of changed) console.log(`  ${pair}`);
 }
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);

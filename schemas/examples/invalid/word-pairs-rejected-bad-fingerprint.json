@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "a fingerprint is what judgedWith returns",
+  "expect": "/notAccepted/0/judged",
+  "patch": {
+    "notAccepted": [
+      {
+        "a": "v-sein-verb",
+        "b": "v-lauten",
+        "verdict": "no",
+        "judged": "today"
+      }
+    ]
+  }
+}

@@ -117,6 +117,19 @@ describe("checkCoverage", () => {
     expect(check("die Mietvertrags", "der", "Mietvertrag")).toEqual({ knownShare: 1, tokenCount: 2, unknown: [], names: [] });
   });
 
+  it.each(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj"])(
+    "puts no ending on a known word of class %s",
+    (pos) => {
+      const small = { lemmas: new Map([["ob", lemma(pos)]]), forms: new Map<string, string[]>() };
+      expect(checkCoverage("oben", new Set(["ob"]), small).unknown).toEqual([{ lemma: "oben", count: 1 }]);
+    },
+  );
+
+  it.each(["noun", "verb", "adj"])("still accepts an ending on a known word of class %s", (pos) => {
+    const open = { lemmas: new Map([["Test", lemma(pos)]]), forms: new Map<string, string[]>() };
+    expect(checkCoverage("Tests", new Set(["Test"]), open).knownShare).toBe(1);
+  });
+
   it("leaves names out of the count but not untaught compounds", () => {
     expect(check("ich Krause Semesterticket", "ich")).toEqual({
       knownShare: 0.5,
@@ -182,6 +195,22 @@ describe("parity with scripts/lib/lemma.mjs", () => {
   const knownSets = [0, 100, 1000].map(
     (top) => new Set([...data.lemmas].filter(([, e]) => e.rank <= top).map(([word]) => word)),
   );
+
+  it("puts no ending on a closed-class word, in both", () => {
+    const known = new Set(["sich", "ob", "weil", "es"]);
+    const text = "ich sicher oben weile esse";
+
+    expect(checkCoverage(text, known, data)).toMatchObject({ tokenCount: 5, knownShare: 0 });
+    expect(scriptCoverage(text, known, data)).toMatchObject({ tokens: 5, knownTokens: 0 });
+  });
+
+  it("still knows the inflected forms of known nouns, verbs and adjectives, in both", () => {
+    const known = new Set(["Haus", "Frage", "gehen", "arbeiten", "schön", "klein"]);
+    const text = "Häuser Fragen ging gegangen arbeitet schöne kleinen";
+
+    expect(checkCoverage(text, known, data)).toMatchObject({ tokenCount: 7, knownShare: 1 });
+    expect(scriptCoverage(text, known, data)).toMatchObject({ tokens: 7, knownTokens: 7 });
+  });
 
   it("reports the same unknown lemmas on the example texts", () => {
     expect(texts.length).toBeGreaterThan(0);

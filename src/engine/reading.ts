@@ -9,7 +9,8 @@ import type { TextStore } from "../ports/text-store";
 import { checkCoverage, isShowable, type CoverageResult } from "./coverage";
 
 const MAX_TRIES = 3;
-/** A reply with more than this many times the words asked for is refused. */
+// A text shorter or longer than this, in words asked for, is not shown: "Hallo" alone is 100% known.
+const MIN_LENGTH_FACTOR = 0.5;
 const MAX_LENGTH_FACTOR = 2;
 const MAX_SHADOW_LINES = 5;
 const MAX_SHADOW_WORDS = 15;
@@ -27,7 +28,7 @@ export interface ReadingInput {
   /** Lemmas of today's new cards. */
   newLemmas: readonly string[];
   textType: string;
-  /** Length to ask for. */
+  /** Length to ask for. A text under half of it, new or stored, is not shown. */
   words: number;
   signal?: AbortSignal;
 }
@@ -113,6 +114,10 @@ export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Pro
     allowedWordsAre: "every word the learner knows",
     allowedWords: [...known].sort(),
   };
+  const wrongLength = (text: string) => {
+    const length = wordsIn(text);
+    return length < input.words * MIN_LENGTH_FACTOR || length > input.words * MAX_LENGTH_FACTOR;
+  };
   let repair: Pick<GeneratorInput, "draft" | "replaceWords"> = {};
 
   for (let attempt = 0; attempt < MAX_TRIES; attempt++) {
@@ -129,8 +134,8 @@ export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Pro
 
     const { title, text } = reply.output;
     const result = measure(text);
-    const tooLong = wordsIn(text) > input.words * MAX_LENGTH_FACTOR;
-    if (!tooLong && isShowable(result)) {
+    const badLength = wrongLength(text);
+    if (!badLength && isShowable(result)) {
       const stored = await deps.texts.save({
         sublevelId: sublevel.id,
         themeId: theme.id,
@@ -144,15 +149,15 @@ export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Pro
       });
       return show(stored, result, false);
     }
-    // An empty or oversized draft is not worth repairing: start afresh.
+    // A repair keeps the draft's length, so one of the wrong length is not sent back: start afresh.
     repair =
-      tooLong || result.unknown.length === 0 ? {} : { draft: text, replaceWords: result.unknown.map((u) => u.lemma) };
+      badLength || result.unknown.length === 0 ? {} : { draft: text, replaceWords: result.unknown.map((u) => u.lemma) };
   }
 
   for (const stored of await deps.texts.list({ sublevelId: sublevel.id })) {
     // Measured again: the stored share was true for the words known on the day it was made.
     const result = measure(stored.text);
-    if (isShowable(result)) return show(stored, result, true);
+    if (!wrongLength(stored.text) && isShowable(result)) return show(stored, result, true);
   }
   return { kind: "none" };
 }

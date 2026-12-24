@@ -1,0 +1,14 @@
+{
+  "schema": "word-pairs",
+  "why": "a rejected pair records what it was judged with",
+  "expect": "/notAccepted/0 ",
+  "patch": {
+    "notAccepted": [
+      {
+        "a": "v-sein-verb",
+        "b": "v-lauten",
+        "verdict": "no"
+      }
+    ]
+  }
+}

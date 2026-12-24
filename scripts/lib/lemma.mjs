@@ -18,6 +18,9 @@ const SEPARABLE_PREFIXES = new Set([
 ]);
 // Endings tried on a taught word Wiktionary has no table for (a new compound).
 const ENDINGS = ["ern", "en", "es", "er", "se", "e", "n", "s"];
+// Never put an ending on these: it turns a small word into a hard one ("sich" into "sicher",
+// "ob" into "oben"). Their own forms are in the table.
+const CLOSED_CLASS_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj"]);
 
 const lower = (w) => w.toLocaleLowerCase("de");
 const isCapitalised = (w) => w[0] !== lower(w[0]);
@@ -100,7 +103,7 @@ export function coverage(text, known, data) {
         cands.some((c) => known.has(c)) ||
         // "rufe ... an" -> anrufen
         sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && cands.some((c) => known.has(p + c))) ||
-        ENDINGS.some((e) => token.endsWith(e) && known.has(token.slice(0, -e.length)));
+        isKnownWithEnding(token, known, data);
       if (!isKnown && cands.length === 0 && isCapitalised(token) && !endsInNoun(token, data)) {
         result.names.push(token);
         return;
@@ -111,6 +114,14 @@ export function coverage(text, known, data) {
     });
   }
   return result;
+}
+
+function isKnownWithEnding(token, known, data) {
+  return ENDINGS.some((ending) => {
+    const stem = token.slice(0, -ending.length);
+    const closed = data.lemmas.get(stem)?.pos.some((pos) => CLOSED_CLASS_POS.has(pos));
+    return token.endsWith(ending) && known.has(stem) && !closed;
+  });
 }
 
 function endsInNoun(token, data) {

@@ -1,6 +1,8 @@
 // The checks on data/word-pairs/ that a schema cannot express, and the rule that says which
 // cards could be a pair, so that a new one is noticed. See data/word-pairs/README.md.
 
+import { createHash } from "node:crypto";
+
 const key = (a, b) => [a, b].sort().join(" + ");
 
 /** What is wrong with the lists. `cards` maps a card id to its vocabulary item. */
@@ -41,4 +43,18 @@ export function unjudgedPairs(data, cards) {
     }
   }
   return [...found].filter((name) => !judged.has(name)).sort();
+}
+
+/** A fingerprint of the translations of both cards of a pair, in either order. */
+export function judgedWith(x, y) {
+  const seen = [x, y].sort((a, b) => a.id.localeCompare(b.id)).map((c) => [c.translations.en, c.translations.es]);
+  return createHash("sha256").update(JSON.stringify(seen)).digest("hex").slice(0, 10);
+}
+
+/** Listed pairs whose cards were translated differently when they were judged. */
+export function changedPairs(data, cards) {
+  return [...data.pairs, ...data.notAccepted]
+    .filter(({ a, b, judged }) => cards.has(a) && cards.has(b) && judgedWith(cards.get(a), cards.get(b)) !== judged)
+    .map(({ a, b }) => key(a, b))
+    .sort();
 }
