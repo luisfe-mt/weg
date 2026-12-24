@@ -7,7 +7,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeneratorInput } from "../../src/ports/ai-gateway.ts";
 import { RateLimitedClient } from "../lib/client.ts";
-import { loadPrompt, loadSpecs } from "../lib/data.ts";
+import { gold, loadPrompt, loadSpecs } from "../lib/data.ts";
 import { GENERATOR_BAR, runGenerator } from "./generator.ts";
 
 const specs = loadSpecs();
@@ -48,6 +48,20 @@ describe("the Generator eval", () => {
       // Never a gold slug: the app only ever sends a title of the sublevel.
       expect(spec.themes.map((t) => t.title.de)).toContain(input.theme);
     }
+  });
+
+  it("keeps a case's own theme when its sublevel has it", async () => {
+    // Without a usable answer there is one request a case, in the order of the bank.
+    const { calls } = await run(undefined, 0);
+    let own = 0;
+    gold.texts().forEach((text, i) => {
+      const { sublevel, theme } = calls[i]!.input;
+      const title = specs.get(sublevel)!.themes.find((candidate) => candidate.id === text.theme)?.title.de;
+      if (title === undefined) return;
+      own++;
+      expect(theme, text.id).toBe(title);
+    });
+    expect(own).toBeGreaterThan(10);
   });
 
   it("gives up after one unusable answer, as the app does", async () => {
