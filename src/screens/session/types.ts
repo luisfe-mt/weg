@@ -101,6 +101,8 @@ export interface ReadBlockProps extends BlockProps {
 }
 
 export interface ShadowBlockProps extends BlockProps {
-  /** May be empty, when there was no text today. */
+  /** Of today's text, or else examples from the lesson. Empty only when there is neither. */
   lines: string[];
+  /** The lines are examples from the lesson, not from a reading text. */
+  fromExamples?: boolean;
 }

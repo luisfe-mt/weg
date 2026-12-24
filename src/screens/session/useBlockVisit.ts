@@ -18,16 +18,17 @@ interface Visit {
 export function useBlockVisit(
   lesson: Lesson,
   services: Services,
-  state: { index: number; running: boolean; paused: boolean; shadowLines: string[] },
+  /** `shadowLines` are those of today's text, which are saved; `canSpeak` says whether there is any line. */
+  state: { index: number; running: boolean; paused: boolean; shadowLines: string[]; canSpeak: boolean },
 ) {
   const { plan } = lesson;
-  const { index, running, paused, shadowLines } = state;
+  const { index, running, paused, shadowLines, canSpeak } = state;
   const [saveError, setSaveError] = useState<string>();
   const visit = useRef<Visit>(undefined);
   /** Whether the reading block of this visit got its text. */
   const handed = useRef(false);
-  const latest = useRef({ paused, shadowLines });
-  latest.current = { paused, shadowLines };
+  const latest = useRef({ paused, shadowLines, canSpeak });
+  latest.current = { paused, shadowLines, canSpeak };
 
   const report = (e: unknown) => setSaveError(String(e));
 
@@ -83,7 +84,7 @@ export function useBlockVisit(
       // Nothing to show for it: not a block that did anything.
       const idle =
         (block.kind === "input" && !handed.current) ||
-        (block.kind === "speak" && latest.current.shadowLines.length === 0) ||
+        (block.kind === "speak" && !latest.current.canSpeak) ||
         (block.kind === "grammar" && !lesson.grammar);
       record(services, async () => {
         const sublevelId = plan.sublevelId;

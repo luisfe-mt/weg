@@ -37,6 +37,15 @@ const TOOL = ["Ich", "muss", "den", "Bitte"].map((word) => ({
   categoryId: "GRAMMAR",
 }));
 
+/** The first 5 examples of the first grammar point of A2.2. */
+const OFFLINE_LINES = [
+  "Ich gehe zur Bank, weil ich ein Konto brauche.",
+  "Ich rufe die Hausverwaltung an, weil die Heizung nicht funktioniert.",
+  "Ich brauche einen Termin, weil mein Visum bald abläuft.",
+  "Ich kann den Antrag heute nicht abgeben, weil ich meinen Pass vergessen habe.",
+  "Er bleibt zu Hause, weil er ein Paket annehmen muss.",
+];
+
 interface World {
   services: Services;
   clock: FixedClock;
@@ -50,15 +59,16 @@ interface World {
 }
 
 interface Options {
-  /** No key, no connection and no German voice. */
+  /** No key and no connection. */
   offline?: boolean;
+  noVoice?: boolean;
 }
 
-function fakeWorld({ offline = false }: Options = {}): World {
+function fakeWorld({ offline = false, noVoice = false }: Options = {}): World {
   const clock = createFixedClock();
   const asked = { generator: 0, coach: 0 };
   const spoken: string[] = [];
-  const speech = createFakeSpeech(offline ? { state: "no-voice", help: { en: "Add a voice.", es: "Añade una voz." } } : undefined);
+  const speech = createFakeSpeech(noVoice ? { state: "no-voice", help: { en: "Add a voice.", es: "Añade una voz." } } : undefined);
   const synthesize = speech.synthesize;
   speech.synthesize = (text, speed) => {
     spoken.push(text);
@@ -85,7 +95,7 @@ function fakeWorld({ offline = false }: Options = {}): World {
 }
 
 /** The real stores and adapters; only the Rust side and the database file are stood in for. */
-function sqliteWorld({ offline = false }: Options = {}): World {
+function sqliteWorld({ offline = false, noVoice = false }: Options = {}): World {
   const clock = createFixedClock();
   const { db } = createTestDb();
   const asked = { generator: 0, coach: 0 };
@@ -113,7 +123,7 @@ function sqliteWorld({ offline = false }: Options = {}): World {
           })),
         });
       case "voice_status":
-        return offline ? "no_voice" : "ready";
+        return noVoice ? "no_voice" : "ready";
       case "synthesize_speech":
         spoken.push(args.text!);
         return new ArrayBuffer(8);
@@ -296,8 +306,11 @@ describe.each([
     expect([next.plan.lessonIndex, next.grammar?.id]).toEqual([2, "g-subordinate-dass"]);
   });
 
-  it("goes through the session without a key, a connection or a German voice", async () => {
-    const world = build({ offline: true });
+  it.each([
+    ["a German voice", false],
+    ["no German voice", true],
+  ])("goes through day 1 without a key or a connection, with %s", async (_, noVoice) => {
+    const world = build({ offline: true, noVoice });
     const { services } = world;
     open(services);
     await toWriting(world);
@@ -309,8 +322,23 @@ describe.each([
     await press("Finish block");
     await press("Continue");
     await atBlock("Speaking");
+    expect(screen.getByText("Today's lines are example sentences from your lessons.")).toBeInTheDocument();
     await spend(world, 2);
-    await press("Finish block");
+    const heard: (string | null)[] = [];
+    for (let line = 1; line <= 5; line++) {
+      expect(screen.getByText(`Line ${line} of 5`)).toBeInTheDocument();
+      heard.push(document.querySelector('p[lang="de"]')!.textContent);
+      if (noVoice) {
+        await waitFor(() => expect(document.body).toHaveTextContent("There is no model audio."));
+        expect(screen.queryByRole("button", { name: "Listen (Space)" })).not.toBeInTheDocument();
+      } else {
+        await press("Listen (Space)");
+        await waitFor(() => expect(world.spoken).toHaveLength(line));
+      }
+      await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    }
+    expect(heard).toEqual(OFFLINE_LINES);
+    expect(world.spoken).toEqual(noVoice ? [] : OFFLINE_LINES);
     await press("Continue");
     await atBlock("Writing");
     await spend(world, 2);
@@ -324,8 +352,8 @@ describe.each([
     await press("Continue");
     await atBlock("Session done");
     await settled(services);
-    // Reading and speaking could do nothing, so no time is counted for them; the written text counts.
-    expect((await services.ledger.list()).map((e) => e.skill)).toEqual(["srs", "grammar", "writing"]);
+    // Reading could do nothing, so no time is counted for it.
+    expect((await services.ledger.list()).map((e) => e.skill)).toEqual(["srs", "grammar", "speaking", "writing"]);
   });
 
   it("resumes at the same block after leaving and after closing, with the same words", async () => {

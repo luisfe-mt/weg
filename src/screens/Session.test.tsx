@@ -228,6 +228,41 @@ describe("Session", () => {
     await vi.waitFor(async () => expect(await services.known.all()).toContain("Zollstock"));
   });
 
+  it("gives the shadowing block examples of today's point when no text handed any lines", () => {
+    const lesson = fakeLesson(["srs", "grammar", "input"]);
+    render(<Session lesson={lesson} services={createFakeServices()} onExit={() => {}} />);
+    const { lines, fromExamples } = given<ShadowBlockProps>();
+    expect(fromExamples).toBe(true);
+    expect(lines).toEqual(lesson.grammar!.examples.slice(0, 5).map((e) => e.de));
+  });
+
+  it("adds the words reviewed today when the grammar examples are too few", async () => {
+    const services = createFakeServices();
+    const lesson = fakeLesson(["srs", "grammar", "input"]);
+    const word = lesson.sublevel.vocabulary.find((item) => item.example)!;
+    await services.cards.save([
+      {
+        itemId: word.id,
+        direction: "recognition",
+        lemma: word.lemma,
+        state: "learning",
+        due: "2026-01-16T09:00:00.000Z",
+        stability: 1,
+        difficulty: 5,
+        scheduledDays: 0,
+        learningSteps: 1,
+        reps: 1,
+        lapses: 0,
+        lastReview: "2026-01-15T09:00:00.000Z",
+        suspended: false,
+      },
+    ]);
+    const grammar = { ...lesson.grammar!, examples: lesson.grammar!.examples.slice(0, 1) };
+    render(<Session lesson={{ ...lesson, grammar, earlierGrammar: [] }} services={services} onExit={() => {}} />);
+    await screen.findByRole("button", { name: "Finish block" });
+    expect(given<ShadowBlockProps>().lines).toEqual([grammar.examples[0]!.de, word.example!.de]);
+  });
+
   it("saves the lines for shadowing, so that a reopened session still has them", async () => {
     const services = createFakeServices();
     render(<Session lesson={fakeLesson(["srs", "grammar"])} services={services} onExit={() => {}} />);

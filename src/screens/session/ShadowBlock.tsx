@@ -15,6 +15,10 @@ const HOW: Explanation = {
   en: "Listen, then say the line aloud. Weg does not record or check what you say.",
   es: "Escucha y di la frase en voz alta. Weg no graba ni revisa lo que dices.",
 };
+const FROM_EXAMPLES: Explanation = {
+  en: "Today's lines are example sentences from your lessons.",
+  es: "Las frases de hoy son ejemplos de tus lecciones.",
+};
 const CHECKING: Explanation = {
   en: "Checking for a voice. You can already read the line aloud.",
   es: "Buscando una voz. Ya puedes leer la frase en voz alta.",
@@ -84,7 +88,7 @@ function VoiceNotice({ voice, l1 }: { voice: Voice; l1: L1 }) {
  * North star §6, module 4, shadowing: hear a line of today's text and say it aloud. Needs only
  * `services.speech`. The line reached is not stored, so a reopened session starts at the first.
  */
-export function ShadowBlock({ lines, l1, services, paused, onDone }: ShadowBlockProps) {
+export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone }: ShadowBlockProps) {
   const { speech } = services;
   const [voice, setVoice] = useState<Voice>({ state: "checking" });
   const [index, setIndex] = useState(0);
@@ -212,6 +216,7 @@ export function ShadowBlock({ lines, l1, services, paused, onDone }: ShadowBlock
         ) : (
           <p className="text-muted-foreground">Downloading the voice: {Math.round(100 * share)}%</p>
         ))}
+      {fromExamples && <p lang={l1}>{FROM_EXAMPLES[l1]}</p>}
       <p className="text-muted-foreground">
         Line {index + 1} of {lines.length}
       </p>

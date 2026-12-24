@@ -8,6 +8,7 @@ import { SrsBlock } from "./session/SrsBlock";
 import { WriteBlock } from "./session/WriteBlock";
 import { BLOCK_TITLES, type BlockProps, type Lesson, type Services } from "./session/types";
 import { useBlockVisit } from "./session/useBlockVisit";
+import { useShadowLines } from "./session/useShadowLines";
 
 const NOT_SAVED = {
   en: "Your progress could not be saved, so some of this session may be missing:",
@@ -63,7 +64,14 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const block = blocks[index];
   const line = lines[index];
   const running = block !== undefined && line === undefined;
-  const visit = useBlockVisit(lesson, services, { index, running, paused, shadowLines });
+  const speak = useShadowLines(lesson, services, shadowLines, running && block.kind === "speak");
+  const visit = useBlockVisit(lesson, services, {
+    index,
+    running,
+    paused,
+    shadowLines,
+    canSpeak: speak.lines?.length !== 0,
+  });
 
   // The reading block keeps the first function it is given, so this one must not change.
   const textArrived = useRef(visit.textArrived);
@@ -124,7 +132,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
         return <ReadBlock {...shared} grammar={grammar!} onShadowLines={takeLines} />;
       }
       case "speak":
-        return <ShadowBlock {...shared} lines={shadowLines} />;
+        return speak.lines && <ShadowBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
       case "write":
         return <WriteBlock {...shared} />;
     }
