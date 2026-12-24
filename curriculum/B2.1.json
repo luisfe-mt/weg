@@ -5033,6 +5033,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Angehörige",
+      "adjectival": true,
       "themes": [
         "debatte-gesellschaft"
       ],

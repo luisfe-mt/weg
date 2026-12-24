@@ -1,0 +1,17 @@
+{
+  "schema": "word-pairs",
+  "why": "OpenThesaurus only gives synonyms",
+  "expect": "/pairs/0/relation",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-lediglich",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur",
+        "judged": "0123456789",
+        "relation": "side-form"
+      }
+    ]
+  }
+}

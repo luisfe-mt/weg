@@ -40,6 +40,11 @@
       "minLength": 1
     },
     "pluralOnly": { "type": "boolean", "default": false },
+    "adjectival": {
+      "description": "Nouns only. Declined like an adjective (der Geflüchtete, ein Geflüchteter). The lemma may be either form.",
+      "type": "boolean",
+      "default": false
+    },
     "verb": {
       "description": "Verbs only. Enough to build the forms taught up to B1.",
       "type": "object",
@@ -99,7 +104,7 @@
       "if": { "properties": { "pos": { "const": "noun" } }, "required": ["pos"] },
       "then": { "required": ["article", "plural"] },
       "else": {
-        "properties": { "article": false, "plural": false, "pluralOnly": false }
+        "properties": { "article": false, "plural": false, "pluralOnly": false, "adjectival": false }
       }
     },
     {
@@ -110,6 +115,17 @@
     {
       "if": { "properties": { "pluralOnly": { "const": true } }, "required": ["pluralOnly"] },
       "then": { "properties": { "article": { "const": "die" } } }
+    },
+    {
+      "if": { "properties": { "adjectival": { "const": true } }, "required": ["adjectival"] },
+      "then": {
+        "properties": {
+          "lemma": { "pattern": "e(r)?$" },
+          "article": { "enum": ["der", "die"] },
+          "plural": { "type": "string" },
+          "pluralOnly": { "const": false }
+        }
+      }
     }
   ]
 }

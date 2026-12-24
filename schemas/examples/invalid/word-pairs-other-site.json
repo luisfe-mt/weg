@@ -8,7 +8,8 @@
         "a": "v-nur",
         "b": "v-lediglich",
         "source": "openthesaurus",
-        "url": "https://example.org/nur"
+        "url": "https://example.org/nur",
+        "judged": "0123456789"
       }
     ]
   }
