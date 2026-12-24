@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest";
+import type { VocabularyItem } from "@/content/types";
+import type { LemmaTables } from "@/ports/lemma-source";
+import { baseWords, findItems, splitText, type Word } from "./words";
+
+const verb = (lemma: string, separable = false) =>
+  ({ lemma, pos: "verb", verb: { separable } }) as VocabularyItem;
+const vocabulary = [
+  verb("sehen"),
+  verb("ansehen", true),
+  verb("nehmen"),
+  verb("annehmen", true),
+  verb("gehen"),
+  verb("vorgehen", true),
+  verb("sich freuen"),
+  { lemma: "nach", pos: "preposition" },
+  { lemma: "Haus", pos: "noun", plural: "Häuser" },
+  { lemma: "bald", pos: "adverb" },
+] as VocabularyItem[];
+
+const entry = { rank: 1, perMillion: 1, pos: [], genders: [], plurals: [] };
+const tables: LemmaTables = {
+  lemmas: new Map(["sehen", "Essen", "essen", "morgen"].map((l) => [l, entry])),
+  forms: new Map([
+    ["sehe", ["sehen"]],
+    ["nimmt", ["nehmen"]],
+    ["gehe", ["gehen"]],
+    ["freue", ["freuen"]],
+  ]),
+};
+
+const words = (text: string) =>
+  splitText(text)
+    .flat(2)
+    .filter((part): part is Word => typeof part !== "string");
+const find = (text: string, written: string) =>
+  findItems(words(text).find((w) => w.text === written)!, tables, vocabulary).map((v) => v.lemma);
+
+describe("separable verbs", () => {
+  it.each([
+    ["Ich sehe das Haus an der Ecke.", "sehe", ["sehen"]],
+    ["Er nimmt das Buch an der Kasse.", "nimmt", ["nehmen"]],
+    ["Ich sehe das Haus an.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das an, sagt er.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das an und warte.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das an (heute).", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das an – morgen.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das an - morgen.", "sehe", ["sehen", "ansehen"]],
+    ["Ich gehe vor und nach der Arbeit.", "gehe", ["gehen"]],
+    // The prefix of another clause does not belong to this verb.
+    ["Ich sehe, er kommt an.", "sehe", ["sehen"]],
+  ])("%s", (text, written, expected) => {
+    expect(find(text, written)).toEqual(expected);
+  });
+});
+
+describe("findItems", () => {
+  it("finds a capitalised word at the start of a sentence without the tables", () => {
+    expect(find("Bald.", "Bald")).toEqual(["bald"]);
+    expect(find("Komm. Bald.", "Bald")).toEqual(["bald"]);
+    expect(find("Komm Bald", "Bald")).toEqual([]);
+  });
+
+  it("finds a noun by its plural and a reflexive verb without sich", () => {
+    expect(find("Die Häuser.", "Häuser")).toEqual(["Haus"]);
+    expect(find("Ich freue mich.", "freue")).toEqual(["sich freuen"]);
+  });
+});
+
+describe("baseWords", () => {
+  const base = (text: string, written: string) => baseWords(words(text).find((w) => w.text === written)!, tables);
+
+  it("reads the form table, and takes a base word as itself", () => {
+    expect(base("ich sehe", "sehe")).toEqual(["sehen"]);
+    expect(base("ich will sehen", "sehen")).toEqual(["sehen"]);
+    expect(base("Xylofon", "Xylofon")).toEqual([]);
+  });
+
+  it("reads a capital at the start of a sentence both ways, and inside it as written", () => {
+    expect(base("Essen ist gut.", "Essen")).toEqual(["Essen", "essen"]);
+    expect(base("Das Essen.", "Essen")).toEqual(["Essen"]);
+    // A capital inside a sentence that no table has as written.
+    expect(base("Guten Morgen.", "Morgen")).toEqual(["morgen"]);
+  });
+});

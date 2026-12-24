@@ -66,23 +66,23 @@ function fromFsrs(card: FsrsCard, identity: Pick<Card, "itemId" | "direction" | 
   };
 }
 
-/** How many items were answered for the very first time on `day`. */
-function introducedOn(day: string, reviews: readonly Review[]): number {
+/** The items answered for the very first time on `day`. */
+function introducedOn(day: string, reviews: readonly Review[]): string[] {
   const firstDay = new Map<string, string>();
   for (const r of reviews) {
     if (r.previousState !== "new") continue;
     const earliest = firstDay.get(r.itemId);
     if (earliest === undefined || r.day < earliest) firstDay.set(r.itemId, r.day);
   }
-  return [...firstDay.values()].filter((d) => d === day).length;
+  return [...firstDay].filter(([, d]) => d === day).map(([itemId]) => itemId);
 }
 
 const rank = (item: VocabularyItem) => (Number.isFinite(item.frequencyRank) ? item.frequencyRank : Infinity);
 
 /**
  * The cards to add now: two for each new item, most frequent first. Save them before they are
- * answered. A saved card that was never answered is due, so it comes back that way and still
- * counts against the ten. `reviews` is the whole review log.
+ * answered. A saved card that was never answered is due, so it comes back that way (see
+ * `shownNewCards`) and still counts against the ten. `reviews` is the whole review log.
  */
 export function newCardsForToday(
   sublevel: Sublevel,
@@ -94,18 +94,49 @@ export function newCardsForToday(
   const hasCard = new Set(cards.map((c) => c.itemId));
   const answered = new Set(cards.filter((c) => c.state !== "new").map((c) => c.itemId));
   const waiting = new Set(cards.filter((c) => !c.suspended && !answered.has(c.itemId)).map((c) => c.itemId));
-  const room = NEW_ITEMS_PER_DAY - waiting.size - introducedOn(clock.localDay().key, reviews);
+  const room = NEW_ITEMS_PER_DAY - waiting.size - introducedOn(clock.localDay().key, reviews).length;
 
-  const empty = createEmptyCard(clock.now());
   return sublevel.vocabulary
     .filter((item) => !hasCard.has(item.id) && !known.has(item.lemma))
     .sort((a, b) => rank(a) - rank(b) || a.id.localeCompare(b.id))
     .slice(0, Math.max(0, room))
-    .flatMap((item) =>
-      DIRECTIONS.map((direction) =>
-        fromFsrs(empty, { itemId: item.id, direction, lemma: item.lemma, suspended: false }),
-      ),
-    );
+    .flatMap((item) => cardsFor(item, clock));
+}
+
+/** The two cards of an item, not answered yet. The caller checks that it has none. */
+export function cardsFor(item: VocabularyItem, clock: Clock): Card[] {
+  const empty = createEmptyCard(clock.now());
+  return DIRECTIONS.map((direction) =>
+    fromFsrs(empty, { itemId: item.id, direction, lemma: item.lemma, suspended: false }),
+  );
+}
+
+/**
+ * The never-answered cards to show today. More words can be waiting than one day takes, because a
+ * tapped word is always saved: the longest waiting come first, up to ten with those already
+ * started today. The second card of a word that was started always passes. `cards` is every
+ * card and `reviews` the whole review log.
+ */
+export function shownNewCards(cards: readonly Card[], reviews: readonly Review[], clock: Clock): Card[] {
+  const open = cards.filter((c) => !c.suspended && c.state === "new");
+  const started = new Set(cards.filter((c) => c.state !== "new").map((c) => c.itemId));
+  const room = NEW_ITEMS_PER_DAY - introducedOn(clock.localDay().key, reviews).length;
+  const oldestFirst = [...open].sort((a, b) => a.due.localeCompare(b.due) || a.itemId.localeCompare(b.itemId));
+  const fresh = new Set(oldestFirst.filter((c) => !started.has(c.itemId)).map((c) => c.itemId));
+  const shown = new Set([...fresh].slice(0, Math.max(0, room)));
+  return oldestFirst.filter((c) => started.has(c.itemId) || shown.has(c.itemId));
+}
+
+/**
+ * The words the learner meets as new today: those shown as new cards and those already answered
+ * for the first time. A word still waiting for another day is not among them.
+ */
+export function todaysNewLemmas(cards: readonly Card[], reviews: readonly Review[], clock: Clock): string[] {
+  const items = new Set([
+    ...introducedOn(clock.localDay().key, reviews),
+    ...shownNewCards(cards, reviews, clock).map((c) => c.itemId),
+  ]);
+  return [...new Set(cards.filter((c) => !c.suspended && items.has(c.itemId)).map((c) => c.lemma))];
 }
 
 export interface Answer {
