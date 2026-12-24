@@ -16,11 +16,12 @@ import type { Services } from "./types";
 
 const TEXT =
   "Ich gehe heute zum Amt. Ich rufe dich an.\n" +
-  "– <script>alert(1)</script> ist nur Text, und ich gehe heute. Ich gehe heute zum Amt und ich gehe heute. Kaution.";
+  "– <script>alert(1)</script> ist nur Text, und ich gehe heute. Ich gehe heute zum Amt und ich gehe heute. " +
+  "Ich gehe heute zum Amt und ich gehe heute zum Amt und ich gehe. Kaution.";
 // Every word of TEXT is known except "Kaution", which is under 5%, so the engine lets it through.
 // The script tag is one run between spaces but three words.
-const WORDS = 27;
-const BUTTONS = 29;
+const WORDS = 41;
+const BUTTONS = 43;
 
 const entry = (pos: string) => ({ rank: 1, perMillion: 1, pos: [pos], genders: [], plurals: [] });
 const known = ["ich", "gehen", "heute", "zu", "Amt", "rufen", "du", "an", "script", "alert", "sein", "nur", "Text", "und"];
@@ -194,14 +195,14 @@ describe("ReadBlock: the text", () => {
   });
 
   it("counts today's new words as known", async () => {
-    const { services } = setup([reply("Kaution Kaution Kaution")]);
+    const { services } = setup([reply("Kaution ".repeat(40))]);
     await services.cards.save([card("v-kaution", "Kaution")]);
     open(services);
     await titled();
   });
 
   it("counts a word first answered today as known", async () => {
-    const { services } = setup([reply("Kaution Kaution Kaution")]);
+    const { services } = setup([reply("Kaution ".repeat(40))]);
     await services.cards.save([card("v-kaution", "Kaution", "learning")]);
     await services.reviews.append({
       itemId: "v-kaution",
@@ -241,7 +242,7 @@ describe("ReadBlock: the text", () => {
   });
 
   it("hands the engine the earlier sublevels, whose small words count as known", async () => {
-    const { services } = setup([reply("und und und", "Und")]);
+    const { services } = setup([reply("und ".repeat(40), "Und")]);
     services.known = createKnownLemmas();
     services.lemmas = createLemmaSource({ lemmas: new Map([["und", entry("conj")]]), forms: new Map() });
     open(services);
@@ -255,11 +256,11 @@ describe("ReadBlock: the text", () => {
       [...Array.from({ length: 10 }, (_, i) => card(`v-wait-${i}`, `warte${i}`)), card("v-zzz", "Kaution")],
     ],
   ])("does not count %s as known", async (_what, saved) => {
-    const hard = reply("Kaution Kaution Kaution");
+    const hard = reply("Kaution ".repeat(40));
     const { services } = setup([hard, hard, hard]);
     await services.cards.save(saved);
     open(services);
-    await screen.findByText("No new text had enough words you know.");
+    await screen.findByText("No new text passed Weg's check: each was too short, too long or had too many words you do not know.");
   });
 
   it("asks for a new text on request when today's no longer passes", async () => {
@@ -310,10 +311,10 @@ describe("ReadBlock: the text", () => {
   });
 
   it("says there is none, lets the learner retry and finish", async () => {
-    const hard = reply("Xylofon Xylofon");
+    const hard = reply("Xylofon ".repeat(40));
     const { services } = setup([hard, hard, hard, aiError("no-key")]);
     const { onDone, onShadowLines } = open(services, { l1: "es" });
-    await screen.findByText("Ningún texto nuevo tenía suficientes palabras que conozcas.");
+    await screen.findByText("Ningún texto nuevo ha pasado la comprobación de Weg: eran demasiado cortos, demasiado largos o tenían demasiadas palabras que no conoces.");
     expect(screen.getByText(/Hoy no hay ningún texto/)).toBeInTheDocument();
     click("Try again");
     await screen.findByText(/No hay ninguna clave/);

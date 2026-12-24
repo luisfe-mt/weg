@@ -21,7 +21,7 @@ export interface Reading {
   /** The local day the shown text was made, when that was before today. */
   olderDay?: string;
   /**
-   * Why there is no text of today: the AI failed, its drafts were too hard, or the one made
+   * Why there is no text of today: the AI failed, no draft passed its checks, or the one made
    * today no longer passes. Absent when the block kept an earlier text for its unsaved summary.
    */
   why?: AiFailureKind | "too-hard" | "stale";

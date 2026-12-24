@@ -97,8 +97,8 @@ const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
 export const NO_NEW_TEXT: Record<AiFailureKind | "too-hard" | "stale", Record<L1, string>> = {
   ...AI_FAILURES,
   "too-hard": {
-    en: "No new text had enough words you know.",
-    es: "Ningún texto nuevo tenía suficientes palabras que conozcas.",
+    en: "No new text passed Weg's check: each was too short, too long or had too many words you do not know.",
+    es: "Ningún texto nuevo ha pasado la comprobación de Weg: eran demasiado cortos, demasiado largos o tenían demasiadas palabras que no conoces.",
   },
   stale: {
     en: "The text made today no longer has enough words you know.",
