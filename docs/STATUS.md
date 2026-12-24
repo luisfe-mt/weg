@@ -4,7 +4,9 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #36 (reading block, PR #115, in review), #38 (write block), #100 (another right word on a card, PR #109, review fixes). **Blocked:** #33 (German voice, waits for LuisFe). **Next up:** #112 (word pairs), #34 (vocabulary block, after #100), #37 (shadowing), #105, #91, #92, #96, #97, #101, #116.
+**In progress:** #36 (reading block, PR #115, review fixes), #38 (write block, PR #118, review fixes), #37 (shadowing, PR #123, approved; takes in main and two small fixes next), #112 (word pairs: 236 pairs chosen, the data file is next). **Next up:** #34 (vocabulary block, after #36), #119, #105, #91, #92, #96, #97, #101, then #116 (after the session blocks) and #41.
+
+**LuisFe went to sleep on 24 Dec 2026** and asked the orchestrator to keep working until finished and to use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -27,25 +29,27 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | done (PR #86) |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
-| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: LuisFe listens to voice samples first |
+| #33 | Rust: German speech with the voice built into Windows | #19 | done (PR #120) |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | done (PR #106) |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | in progress |
-| #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
+| #37 | Session: shadowing block (model audio, repeat aloud) | #31 | in progress |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | in progress |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112 | todo |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112, #119 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | todo |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
-| #100 | Engine: another right word on a vocabulary card | #24 | in progress |
+| #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
 | #105 | Settings: privacy text, empty key message and small fixes | #40 | todo |
-| #112 | Vocabulary: checked list of words that mean the same | #100 | todo |
+| #112 | Vocabulary: checked list of words that mean the same | #100 | in progress |
 | #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | todo |
+| #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | todo |
+| #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
 
 ## Speak + write
 
@@ -62,7 +66,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | todo |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
 | #52 | Remedial week after a failed gate | #43, #30 | todo |
-| #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo, needs LuisFe's decision |
+| #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo |
 | #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
 
 ## Full path + release
@@ -80,12 +84,14 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
 | #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | todo |
 | #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
+| #124 | Content: verb cards whose example uses a separable verb | none | todo |
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #23 or #55. #4 must not run alongside #55 either.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside #55 or #124.
 
 ## Open questions for LuisFe
 
-- **German voice (#33): is the CSS10 voice good enough, and is its open licence point acceptable?** The samples are ready. Its training was resumed or started from a checkpoint that nothing names, so the terms of all its training data are not known. The other choices are a cleanly licensed Thorsten voice with a pronunciation list (more work) or the German voice built into Windows. Details are on the issue.
+- **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
+- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs on DWDS, a dictionary site that forbids automated access. This was noticed afterwards. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair is confirmed by another source. Details are on the issue.
