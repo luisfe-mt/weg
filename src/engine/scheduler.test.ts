@@ -8,6 +8,7 @@ import {
   germanForm,
   gradeTyped,
   ratingWhenShown,
+  SHOWN_WORD_DUE_DAYS,
   knownLemmas,
   newCardsForToday,
   otherLemmas,
@@ -747,6 +748,72 @@ describe("every word in curriculum/", () => {
     },
     30_000,
   );
+});
+
+describe("a card whose word was shown", () => {
+  const item = { id: "v-Antrag", lemma: "Antrag", pos: "adverb", sublevel: "A2.2" } as VocabularyItem;
+  const shown = { item, answeredBy: "typed" as const, typed: "x", shown: true };
+  const plain = { ...shown, shown: false };
+
+  /** A card after `goods` answers rated Good, each when it was due, and the clock at its next. */
+  function after(goods: number, start = createFixedClock()) {
+    let card = cardsFor(item, start)[0]!;
+    const wait = () => start.advance(Math.max(0, Date.parse(card.due) - start.now().getTime()));
+    for (let i = 0; i < goods; i++) {
+      wait();
+      card = review(card, "good", start, plain).card;
+    }
+    wait();
+    return { card, clock: start };
+  }
+
+  it("has one day as its limit", () => {
+    expect(SHOWN_WORD_DUE_DAYS).toBe(1);
+  });
+
+  it.each([
+    ["a new card", 0, "new"],
+    ["a card in learning", 1, "learning"],
+  ] as const)("keeps the earlier time for %s", (_name, goods, state) => {
+    const { card, clock } = after(goods);
+    expect(card.state).toBe(state);
+    const result = review(card, "hard", clock, shown);
+    expect(result).toEqual({ ...review(card, "hard", clock, plain), card: result.card });
+    expect(result.card).toEqual(review(card, "hard", clock, plain).card);
+    expect(Date.parse(result.card.due) - clock.now().getTime()).toBeLessThan(60 * 60_000);
+  });
+
+  it("brings a card rated Good five times to the start of tomorrow", () => {
+    const { card, clock } = after(5);
+    const today = clock.localDay().key;
+    const unshown = review(card, "hard", clock, plain);
+    expect(unshown.card.scheduledDays).toBeGreaterThan(300);
+
+    const result = review(card, "hard", clock, shown);
+    // Midnight in the learner's time, which is UTC+1 here.
+    const tomorrow = new Date(`${today}T23:00:00.000Z`).toISOString();
+    expect(result.card).toEqual({ ...unshown.card, due: tomorrow, scheduledDays: 1 });
+    expect(clock.localDay(new Date(result.card.due)).key > today).toBe(true);
+    // The log says what the card says: rated Hard, at this time.
+    expect(result.review).toEqual(unshown.review);
+    expect(result.review).toMatchObject({ rating: "hard", at: result.card.lastReview });
+    expect(result.error).toBeUndefined();
+  });
+
+  it("also limits a card shown just before midnight, and on the night the clocks change", () => {
+    const { card } = after(5);
+    const late = createFixedClock("2027-06-01T22:59:00.000Z");
+    expect(review(card, "hard", late, shown).card.due).toBe("2027-06-01T23:00:00.000Z");
+    // Germany goes to summer time at 01:00 UTC on 28 March 2027: that day is 23 hours long.
+    const spring = {
+      now: () => new Date("2027-03-28T10:00:00.000Z"),
+      localDay: (at = new Date("2027-03-28T10:00:00.000Z")) => {
+        const offset = at.getTime() < Date.parse("2027-03-28T01:00:00.000Z") ? 60 : 120;
+        return { key: new Date(at.getTime() + offset * 60_000).toISOString().slice(0, 10), utcOffsetMinutes: offset };
+      },
+    };
+    expect(review(card, "hard", spring, shown).card.due).toBe("2027-03-28T22:00:00.000Z");
+  });
 });
 
 describe("ratingWhenShown", () => {

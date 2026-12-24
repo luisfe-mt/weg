@@ -43,8 +43,8 @@ export const TEXT = {
   correct: { en: "That is the word.", es: "Esa es la palabra." },
   wrong: { en: "That is not the word on this card.", es: "Esa no es la palabra de esta tarjeta." },
   shown: {
-    en: "Here is the word. You knew the meaning, so this card is rated Hard and comes back soon.",
-    es: "Esta es la palabra. Sabías el significado, así que la tarjeta se valora como difícil y volverá pronto.",
+    en: "Here is the word. You knew the meaning, so this card is rated Hard. It is due again tomorrow at the latest.",
+    es: "Esta es la palabra. Sabías el significado, así que la tarjeta se valora como difícil. Volverá a tocar mañana como muy tarde.",
   },
   saveFailed: {
     en: "Your answer could not be saved. You can try again, or go on without saving it.",

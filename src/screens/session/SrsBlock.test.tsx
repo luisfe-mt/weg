@@ -385,16 +385,32 @@ describe("SrsBlock, typing the German", () => {
     expect(query("Show the word")).not.toBeInTheDocument();
     await answer("erhalten");
     await click("Show the word");
-    expect(said()).toContain("so this card is rated Hard and comes back soon.");
+    expect(said()).toContain("so this card is rated Hard. It is due again tomorrow at the latest.");
     expect(screen.getByText("bekommen")).toBeInTheDocument();
     // Typing it afterwards does not answer again.
     await answer("bekommen");
     expect(await services.reviews.list()).toMatchObject([{ rating: "hard", answeredBy: "typed" }]);
-    expect((await services.cards.get(bekommen.id, "production"))!.reps).toBe(3);
+    // The fake clock is UTC+1, so tomorrow starts at 23:00 UTC.
+    expect(await services.cards.get(bekommen.id, "production")).toMatchObject({
+      reps: 3,
+      due: "2026-01-15T23:00:00.000Z",
+    });
     expect(await services.errors.list()).toEqual([]);
     expect(button("Finish block")).toHaveFocus();
     await click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 review, 0 lapses, 0 new");
+  });
+
+  it("saves one answer when Show the word follows an answer before the screen changes", async () => {
+    const { services } = await reviewing(bekommen);
+    await answer("erhalten");
+    const show = button("Show the word");
+    fireEvent.change(field(), { target: { value: "bekommen" } });
+    await act(async () => {
+      fireEvent.submit(field().closest("form")!);
+      fireEvent.click(show);
+    });
+    expect(await ratings(services)).toEqual(["good"]);
   });
 
   it("types the German letters with the buttons and with Alt", async () => {

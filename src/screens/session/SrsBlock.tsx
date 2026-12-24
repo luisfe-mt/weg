@@ -125,12 +125,13 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
 
   const entry = queue?.entries[index];
 
-  function record(rating: Rating, typed?: string) {
+  function record(rating: Rating, typed?: string, shown?: boolean) {
     const { card, item } = entry!;
     const result = review(card!, rating, services.clock, {
       item,
       answeredBy: typed === undefined ? "self" : "typed",
       typed,
+      shown,
     });
     pending.current = {
       save: saveOf(services, result),

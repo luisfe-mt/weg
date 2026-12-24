@@ -33,7 +33,7 @@ interface ProductionProps {
   l1: L1;
   onPlay?: (item: VocabularyItem) => void;
   /** Called once, with the rating to store. */
-  onAnswer(rating: Rating, typed: string): void;
+  onAnswer(rating: Rating, typed: string, shown?: boolean): void;
 }
 
 /** The learner sees the meaning and types the German. */
@@ -160,9 +160,10 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
                 className="focus-visible:ring-ring"
                 onKeyDown={ignoreRepeat}
                 onClick={() => {
+                  if (done.current) return;
                   done.current = true;
                   setState({ step: "shown" });
-                  onAnswer(shownRating, other.typed);
+                  onAnswer(shownRating, other.typed, true);
                 }}
               >
                 Show the word

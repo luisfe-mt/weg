@@ -6,10 +6,18 @@ import type { Card, CardDirection, CardState } from "../ports/card-store";
 import type { Clock } from "../ports/clock";
 import type { ErrorEntry } from "../ports/error-log";
 import type { Rating, Review } from "../ports/review-log";
+import { nextMidnight } from "./local-day";
 import { normaliseAnswer } from "./normalise";
 
 /** North star section 6, module 1: about 10 new a day. An item is one word, so two cards. */
 export const NEW_ITEMS_PER_DAY = 10;
+
+/**
+ * A card whose word had to be shown is due again within this many local days, from the start of
+ * that day, so that a session at any hour finds it (LuisFe). FSRS counts Hard as a success and
+ * would put a well-known card off for months.
+ */
+export const SHOWN_WORD_DUE_DAYS = 1;
 
 const DIRECTIONS: readonly CardDirection[] = ["production", "recognition"];
 
@@ -145,6 +153,8 @@ export interface Answer {
   answeredBy: Review["answeredBy"];
   /** What the learner typed or said; absent when they only rated themselves. */
   typed?: string;
+  /** The card's word was shown to them: see `ratingWhenShown`. */
+  shown?: boolean;
 }
 
 export interface ReviewResult {
@@ -154,11 +164,21 @@ export interface ReviewResult {
   error?: ErrorEntry;
 }
 
+/** Brings a card forward to the limit for a shown word. An earlier time stays. */
+function dueSoon(card: Card, clock: Clock): Card {
+  let latest = clock.now().getTime();
+  for (let day = 0; day < SHOWN_WORD_DUE_DAYS; day++) latest = nextMidnight(latest, clock);
+  if (Date.parse(card.due) <= latest) return card;
+  // FSRS works from `lastReview`, not from this; it only has to agree with `due`.
+  return { ...card, due: new Date(latest).toISOString(), scheduledDays: SHOWN_WORD_DUE_DAYS };
+}
+
 export function review(card: Card, rating: Rating, clock: Clock, answer: Answer): ReviewResult {
   const now = clock.now();
   const at = now.toISOString();
+  const next = fromFsrs(scheduler.next(toFsrs(card), now, GRADES[rating]).card, card);
   const result: ReviewResult = {
-    card: fromFsrs(scheduler.next(toFsrs(card), now, GRADES[rating]).card, card),
+    card: answer.shown ? dueSoon(next, clock) : next,
     review: {
       itemId: card.itemId,
       direction: card.direction,
