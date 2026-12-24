@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { AiFailureKind } from "@/ports/ai-gateway";
+import type { ProviderSettings } from "@/ports/provider-settings";
 import { aiError, createScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
 import { createFakeProviderSettings } from "@/test/fakes/provider-settings";
 import { createFakeServices } from "@/test/fakes/services";
@@ -40,7 +41,7 @@ const chooseCustom = (url: string) => {
   fireEvent.click(screen.getByRole("radio", { name: "Another OpenAI-compatible provider" }));
   type("Base URL", url);
 };
-const useCustom = (url: string) => {
+const saveCustom = (url: string) => {
   chooseCustom(url);
   click("Save provider");
 };
@@ -79,7 +80,7 @@ describe("Settings: provider", () => {
     const set = provider.setProvider;
     provider.setProvider = (url) => set(url.replace(/\/$/, ""));
     const save = vi.spyOn(provider, "saveKey");
-    useCustom(`  ${OTHER}/  `);
+    saveCustom(`  ${OTHER}/  `);
     expect(await screen.findByText(OTHER)).toBeInTheDocument();
     expect(screen.getByLabelText("Base URL")).toHaveValue(OTHER);
     expect(screen.getByText(/No key saved for this address/)).toBeInTheDocument();
@@ -97,7 +98,7 @@ describe("Settings: provider", () => {
   it("says what to do when an address is refused, and keeps the old provider", async () => {
     const { provider } = await setUp({ address: GROQ });
     provider.setProvider = () => Promise.reject(new Error("Use an https:// address."));
-    useCustom("http://ai.example.org");
+    saveCustom("http://ai.example.org");
     await alertText(/The provider was not saved\. Check the address/);
     expect(screen.getByRole("alert")).toHaveTextContent("Use an https:// address.");
     expect(screen.getByText(GROQ)).toBeInTheDocument();
@@ -209,7 +210,7 @@ describe("Settings: key", () => {
   it("offers to delete the old key after a switch, and does not carry a pasted one over", async () => {
     const { provider } = await setUp({ address: GROQ, key: true });
     type(/^API key/, "pasted-for-groq");
-    useCustom(OTHER);
+    saveCustom(OTHER);
     expect(await screen.findByText(/A key for your earlier provider/)).toBeInTheDocument();
     expect(screen.getByText(GROQ)).toBeInTheDocument();
     expect(keyField()).toHaveValue("");
@@ -221,7 +222,7 @@ describe("Settings: key", () => {
 
   it("offers nothing when the earlier provider had no key", async () => {
     await setUp({ address: GROQ });
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(/No key saved for this address/);
     expect(screen.queryByRole("button", { name: "Delete old key" })).not.toBeInTheDocument();
   });
@@ -296,7 +297,7 @@ describe("Settings: checking the key", () => {
     await setUp({ address: GROQ, key: true, coach: [reply] });
     click("Check key");
     await screen.findByText(message);
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(`API key for ${OTHER}`);
     expect(screen.queryByText(message)).not.toBeInTheDocument();
   });
@@ -371,7 +372,7 @@ describe("Settings: a key is only filed under the address the key form shows", (
     const real = provider.setProvider;
     const set = vi.fn((url: string) => slow.promise.then(() => real(url)));
     provider.setProvider = set;
-    useCustom(OTHER);
+    saveCustom(OTHER);
     click("Save provider");
     expect(set).toHaveBeenCalledOnce();
     // Even back on the saved choice: the provider is about to change.
@@ -387,7 +388,7 @@ describe("Settings: a key is only filed under the address the key form shows", (
   it("keeps the key form closed after a failed provider save", async () => {
     const { provider, save } = await groqSaved();
     provider.setProvider = () => Promise.reject(new Error("refused"));
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await alertText(/The provider was not saved/);
     expect(keyField()).toBeDisabled();
     saveKey(KEY);
@@ -400,30 +401,123 @@ describe("Settings: a key is only filed under the address the key form shows", (
   it("shows the new provider even if it cannot be read back", async () => {
     const { provider, save } = await groqSaved();
     provider.getProvider = () => Promise.reject(new Error("no config"));
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(`API key for ${OTHER}`);
     saveKey(KEY);
     await announced(/Your key is saved/);
     expect(save).toHaveBeenCalledExactlyOnceWith(OTHER, KEY);
   });
 
-  it.each([
-    ["succeeds", undefined],
-    ["fails", new Error("locked")],
-  ])("says nothing about a slow key save that %s after a switch", async (_name, error) => {
+  /** Groq's key save is still running when the other provider is saved. */
+  async function switchDuringSave() {
     const { provider } = await groqSaved();
     const slow = later<void>();
-    const save = vi.fn(() => slow.promise);
+    const save = vi.fn<typeof provider.saveKey>(() => slow.promise);
     provider.saveKey = save;
     saveKey(KEY);
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(`API key for ${OTHER}`);
-    if (error) slow.reject(error);
-    else slow.resolve();
+    return { provider, slow, save };
+  }
+  const EARLIER = /The key for your earlier provider was not saved\. To try again, choose that provider/;
+
+  it("says nothing about a slow key save that succeeds after a switch", async () => {
+    const { slow, save } = await switchDuringSave();
+    slow.resolve();
     await settle();
     expect(save).toHaveBeenCalledExactlyOnceWith(GROQ, KEY);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(status()).not.toHaveTextContent(/key saved/i);
+    expect(status()).not.toHaveTextContent(/key saved|key is saved/i);
+  });
+
+  it("reports a key save that fails after a switch, naming the earlier provider", async () => {
+    const { slow } = await switchDuringSave();
+    slow.reject(new Error(`locked ${KEY}`));
+    await alertText(EARLIER);
+    expect(screen.getByRole("alert")).toHaveTextContent(`${GROQ}: locked [key]`);
+    expect(screen.getByRole("alert")).not.toHaveTextContent("paste it here");
+    // Back at that provider it reads as any failed save.
+    chooseGroq();
+    click("Save provider");
+    await screen.findByText(`API key for ${GROQ}`);
+    expect(screen.queryByText(EARLIER)).not.toBeInTheDocument();
+  });
+
+  it("reports a key save that fails while the provider is being switched", async () => {
+    const { provider } = await groqSaved();
+    const key = later<void>();
+    const change = later<void>();
+    const set = provider.setProvider;
+    provider.saveKey = () => key.promise;
+    provider.setProvider = (url) => change.promise.then(() => set(url));
+    saveKey(KEY);
+    saveCustom(OTHER);
+    key.reject(new Error("locked"));
+    await alertText(/The key was not saved/);
+    change.resolve();
+    await alertText(EARLIER);
+  });
+
+  it("drops a seen failure when another provider is saved", async () => {
+    const { provider } = await groqSaved();
+    provider.saveKey = () => Promise.reject(new Error("locked"));
+    saveKey(KEY);
+    await alertText(/The key was not saved/);
+    saveCustom(OTHER);
+    await screen.findByText(`API key for ${OTHER}`);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["the next save", () => saveKey(KEY)],
+    ["deleting the key", () => click("Delete key")],
+  ])("drops a failed save at %s", async (_name, act) => {
+    const { provider } = await groqSaved();
+    const save = provider.saveKey;
+    provider.saveKey = () => Promise.reject(new Error("locked"));
+    saveKey(KEY);
+    await alertText(/The key was not saved/);
+    provider.saveKey = save;
+    act();
+    await settle();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ["is only chosen", () => chooseGroq()],
+    [
+      "is still saving",
+      (provider: ProviderSettings) => {
+        provider.setProvider = () => new Promise<void>(() => {});
+        click("Save provider");
+      },
+    ],
+    [
+      "failed to save",
+      () => {
+        chooseGroq();
+        click("Save provider");
+      },
+    ],
+  ])("keeps the focus on the screen after Delete old key while another provider %s", async (_name, close) => {
+    const { provider } = await setUp({ address: GROQ, key: true });
+    saveCustom(OTHER);
+    await screen.findByRole("button", { name: "Delete old key" });
+    provider.setProvider = () => Promise.reject(new Error("refused"));
+    close(provider);
+    await settle();
+    expect(keyField()).toBeDisabled();
+    button("Delete old key").focus();
+    click("Delete old key");
+    expect(screen.getByRole("heading", { name: "AI provider" })).toHaveFocus();
+  });
+
+  it("puts the focus on the key field after Delete old key when the form is open", async () => {
+    await setUp({ address: GROQ, key: true });
+    saveCustom(OTHER);
+    await screen.findByRole("button", { name: "Delete old key" });
+    click("Delete old key");
+    expect(keyField()).toHaveFocus();
   });
 
   it.each([
@@ -434,7 +528,7 @@ describe("Settings: a key is only filed under the address the key form shows", (
     const slow = later<void>();
     provider.deleteKey = () => slow.promise;
     click("Delete key");
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(`API key for ${OTHER}`);
     if (error) slow.reject(error);
     else slow.resolve();
@@ -448,7 +542,7 @@ describe("Settings: a key is only filed under the address the key form shows", (
     provider.deleteKey = () => Promise.reject(new Error("locked"));
     click("Delete key");
     await alertText(/The key was not deleted/);
-    useCustom(OTHER);
+    saveCustom(OTHER);
     await screen.findByText(`API key for ${OTHER}`);
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
@@ -485,7 +579,72 @@ describe("Settings: messages", () => {
     await screen.findByText("Key saved");
     click("Save key");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(status()).toHaveTextContent("Your key is saved.");
+    expect(status()).toHaveTextContent("Nothing was pasted. The key you saved before is kept.");
+  });
+
+  it("says nothing was pasted and keeps the old key", async () => {
+    const { provider } = await setUp({ address: GROQ, key: true });
+    const save = vi.spyOn(provider, "saveKey");
+    saveKey("  ");
+    await announced(/Nothing was pasted\. The key you saved before is kept\..*Se conserva la clave/);
+    expect(save).not.toHaveBeenCalled();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText("Key saved")).toBeInTheDocument();
+  });
+
+  it.each([
+    ["editing the minutes", () => type("Daily minutes", "90")],
+    ["saving the minutes", () => click("Save minutes")],
+    ["picking a language", () => fireEvent.click(screen.getByRole("radio", { name: "English" }))],
+    ["pressing Save key with nothing pasted", () => click("Save key")],
+  ])("still shows that the key check runs after %s", async (_name, act) => {
+    const { ai } = await setUp({ address: GROQ, key: true });
+    const slow = later<never>();
+    ai.complete = () => slow.promise;
+    click("Check key");
+    act();
+    await settle();
+    expect(status()).toHaveTextContent("Checking…");
+    slow.reject(aiError("http"));
+    await alertText(/refused the request/);
+    expect(status()).not.toHaveTextContent("Checking…");
+  });
+
+  it("keeps a message that arrived during a check that then fails", async () => {
+    const { ai } = await setUp({ address: GROQ, key: true });
+    const slow = later<never>();
+    ai.complete = () => slow.promise;
+    click("Check key");
+    click("Save minutes");
+    await announced(/Saved\./);
+    slow.reject(aiError("http"));
+    await alertText(/refused the request/);
+    expect(status()).toHaveTextContent("Saved.");
+  });
+
+  it("marks edited minutes as not saved until they are", async () => {
+    const services = createFakeServices();
+    await services.settings.set("dailyMinutes", 90);
+    render(<Settings services={services} />);
+    await vi.waitFor(() => expect(screen.getByLabelText("Daily minutes")).toHaveValue(90));
+    const mark = () => screen.queryByText(/Not saved yet\. Press “Save minutes” to keep this value\./);
+    expect(mark()).not.toBeInTheDocument();
+    type("Daily minutes", "60");
+    expect(mark()).toBeInTheDocument();
+    type("Daily minutes", "90");
+    expect(mark()).not.toBeInTheDocument();
+    type("Daily minutes", "60");
+    click("Save minutes");
+    await announced(/Saved\./);
+    expect(mark()).not.toBeInTheDocument();
+  });
+
+  it("replaces the note on the default once the value is edited", async () => {
+    await setUp();
+    await screen.findByText(/75 minutes is only the default/);
+    type("Daily minutes", "90");
+    expect(screen.getByText(/keep this value/)).toBeInTheDocument();
+    expect(screen.queryByText(/75 minutes is only the default/)).not.toBeInTheDocument();
   });
 
   it("uses one status region that is always in the page", async () => {
@@ -512,7 +671,7 @@ describe("Settings: messages", () => {
     const { provider } = await setUp();
     const set = vi.fn(() => Promise.reject(new Error("Use an https:// address.")));
     provider.setProvider = set;
-    useCustom("example.org/v1");
+    saveCustom("example.org/v1");
     await alertText(/it starts with https:\/\//);
     expect(set).toHaveBeenCalledWith("example.org/v1");
   });
@@ -521,14 +680,11 @@ describe("Settings: messages", () => {
 describe("Settings: language, minutes and disclosure", () => {
   it("discloses what is sent in both languages until one is chosen, then in that one", async () => {
     const { services } = await setUp();
-    expect(screen.getByText(/text or audio of one task/)).toHaveTextContent(
-      "to the AI provider you chose, and texts you write to LanguageTool",
+    expect(screen.getByText(/text or audio of one task/).textContent).toBe(
+      "When you are online, Weg sends the text or audio of one task to the AI provider you chose. A task can include the list of German words you already know. Weg also sends the texts you write, and the written form of what you say, to LanguageTool (api.languagetool.org) to check the grammar. Apart from that, your progress and your recordings stay on this computer.",
     );
-    expect(screen.getByText(/text or audio of one task/)).toHaveTextContent(
-      "Apart from that, your progress and your recordings stay on this computer.",
-    );
-    expect(screen.getByText(/texto o el audio de una tarea/)).toHaveTextContent(
-      "Aparte de eso, tu progreso y tus grabaciones se quedan en este ordenador.",
+    expect(screen.getByText(/texto o el audio de una tarea/).textContent).toBe(
+      "Cuando hay conexión, Weg envía el texto o el audio de una tarea al proveedor de IA que hayas elegido. Una tarea puede incluir la lista de palabras alemanas que ya conoces. Weg también envía los textos que escribes, y la versión escrita de lo que dices, a LanguageTool (api.languagetool.org) para revisar la gramática. Aparte de eso, tu progreso y tus grabaciones se quedan en este equipo.",
     );
     expect(screen.getByText(/text or audio of one task/)).toHaveAttribute("lang", "en");
     expect(screen.getByText(/texto o el audio de una tarea/)).toHaveAttribute("lang", "es");
