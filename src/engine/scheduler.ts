@@ -272,22 +272,24 @@ function sameSense(a: string, b: string): boolean {
 }
 
 /**
- * Whether a learner who answers one of these words for the other is right. One shared
- * translation is far too little ("estar" alone would make sein and liegen one word), so in both
- * languages every translation of one word must be a translation of the other, and in one of the
- * two languages the lists must be the same word for word, with notes and capitals ("Estado" is
- * not "estado").
+ * The only place that says which words are a pair, so that either one is a right answer for the
+ * other. Comparing translations is a stopgap that accepts some wrong pairs and misses many
+ * synonyms; #112 replaces it with a checked list before a learner sees it.
+ *
+ * In both languages every translation of one word must be a translation of the other ("estar"
+ * alone would make sein and liegen a pair), and in one of the two the lists must be the same
+ * word for word, with notes and capitals ("Estado" is not "estado").
  */
-export function meansTheSame(a: VocabularyItem, b: VocabularyItem): boolean {
+export function isPair(a: VocabularyItem, b: VocabularyItem): boolean {
   if (a.pos !== b.pos) return false;
   const languages = ["en", "es"] as const;
-  const within = (from: string[], to: string[], same: (x: string, y: string) => boolean) =>
-    from.every((f) => to.some((t) => same(f, t)));
-  const eitherWay = (x: string[], y: string[]) => within(x, y, sameSense) || within(y, x, sameSense);
   const identical = (x: string[], y: string[]) => x.every((t) => y.includes(t)) && y.every((t) => x.includes(t));
+  const within = (x: string[], y: string[]) => x.every((t) => y.some((u) => sameSense(t, u)));
+  const eitherWay = (x: string[], y: string[]) => within(x, y) || within(y, x);
+  // The identical test goes first: it is cheap and rules out almost every pair.
   return (
-    languages.every((l) => eitherWay(a.translations[l], b.translations[l])) &&
-    languages.some((l) => identical(a.translations[l], b.translations[l]))
+    languages.some((l) => identical(a.translations[l], b.translations[l])) &&
+    languages.every((l) => eitherWay(a.translations[l], b.translations[l]))
   );
 }
 
@@ -332,13 +334,16 @@ export function gradeTyped(
   if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
   const reasons =
     item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others, item.pos === "adverb");
-  // The card's own word comes first, so a slip in it stays a slip.
-  if (!reasons) {
+  // A typed word that is exactly another right word is not a slip, even one letter from the
+  // card's. Two spellings of one adverb (gern, gerne) are no other word.
+  const variant = item.pos === "adverb" && isAdverbVariant(fold(typed), fold(expected));
+  if (reasons?.length !== 0 && !variant) {
     const otherWord = course.find(
-      (other) => fold(other.lemma) !== fold(item.lemma) && meansTheSame(item, other) && isWord(whole, other),
+      (other) => fold(other.lemma) !== fold(item.lemma) && isWord(whole, other) && isPair(item, other),
     );
-    return otherWord ? { otherWord } : { rating: TYPED_RATING.wrong, reasons: [] };
+    if (otherWord) return { otherWord };
   }
+  if (!reasons) return { rating: TYPED_RATING.wrong, reasons: [] };
   const [first] = reasons;
   return { rating: TYPED_RATING[first ?? "exact"], reasons };
 }

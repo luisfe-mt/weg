@@ -7,7 +7,7 @@ import {
   germanForm,
   gradeTyped,
   knownLemmas,
-  meansTheSame,
+  isPair,
   newCardsForToday,
   otherLemmas,
   review,
@@ -430,6 +430,13 @@ const SAME_WORD = [
 const ADVERB_PAIRS = [...SAME_WORD, "lange <- lang"].sort();
 
 describe("another right word", () => {
+  const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
+  const vocabulary = Object.values(files).flatMap((file) => file.vocabulary);
+  const real = (lemma: string): VocabularyItem => {
+    const item = vocabulary.find((i) => i.lemma === lemma);
+    if (!item) throw new Error(`no ${lemma} in curriculum/`);
+    return item;
+  };
   const word = (lemma: string, en: string[], es: string[], pos: "adverb" | "adjective" = "adverb"): VocabularyItem => ({
     ...base,
     id: `v-${lemma}`,
@@ -438,69 +445,86 @@ describe("another right word", () => {
     translations: { en, es },
     pos,
   });
-  const thing = (
-    lemma: string,
-    article: "der" | "die" | "das",
-    plural: string | null,
-    pluralOnly?: boolean,
-  ): VocabularyItem => ({ ...noun(lemma, article, plural, pluralOnly), translations: { en: ["company"], es: ["empresa"] } });
-  const verb = (lemma: string, reflexive = false): VocabularyItem => ({
-    ...base,
-    id: `v-${lemma}`,
-    lemma,
-    frequencyRank: 1,
-    translations: { en: ["to complain"], es: ["quejarse"] },
-    pos: "verb",
-    verb: { present3sg: "x", partizip2: "x", auxiliary: "haben", separable: false, reflexive },
+  // Made up, because no pair in curriculum/ is plural-only.
+  const expenses = (lemma: string): VocabularyItem => ({
+    ...noun(lemma, "die", lemma, true),
+    translations: { en: ["expenses"], es: ["gastos"] },
   });
 
-  const always = word("immer", ["always"], ["siempre"]);
-  const ever = word("stets", ["always"], ["siempre"]);
-  const firm = thing("Unternehmen", "das", "Unternehmen");
-  const other = thing("Firma", "die", "Firmen");
-  const people = thing("Leute", "die", "Leute", true);
-  const mass = thing("Gewerbe", "das", null);
-  const complain = verb("klagen");
-  const reflexive = verb("beschweren", true);
-  // Real words of the course that mean something else.
-  const never = word("nie", ["never"], ["nunca"]);
-  const house: VocabularyItem = { ...noun("Haus", "das", "Häuser"), translations: { en: ["house"], es: ["casa"] } };
-  const course = [always, ever, never, firm, other, people, mass, house, complain, reflexive];
+  const immer = real("immer");
+  const stets = real("stets");
+  const rabatt = real("Rabatt");
+  const nachlass = real("Preisnachlass");
+  const fruehjahr = real("Frühjahr");
+  const fruehling = real("Frühling");
+  const applaus = real("Applaus");
+  const beifall = real("Beifall");
+  const website = real("Website");
+  const webseite = real("Webseite");
+  const betragen = real("betragen");
+  const belaufen = real("belaufen");
+  const spesen = expenses("Spesen");
+  const unkosten = expenses("Unkosten");
+  const course = [...vocabulary, spesen, unkosten];
   const grade = (item: VocabularyItem, typed: string) => gradeTyped(item, typed, new Set(), course);
 
   it.each([
-    [always, "stets", ever],
-    [always, " Stets. ", ever],
-    [firm, "die Firma, die Firmen", other],
-    [firm, "die Firma, Firmen", other],
-    [firm, "die Firma", other],
+    [immer, "stets", stets],
+    [immer, " Stets. ", stets],
+    [rabatt, "der Preisnachlass, die Preisnachlässe", nachlass],
+    [rabatt, "der Preisnachlass, Preisnachlässe", nachlass],
+    [rabatt, "der Preisnachlass", nachlass],
     // Nothing is saved for this answer, so a missing article costs nothing to let through.
-    [firm, "Firma", other],
-    [firm, "die firma", other],
-    [firm, "die Leute", people],
-    [firm, "die Leute, die Leute", people],
-    [firm, "das Gewerbe", mass],
-    [complain, "sich beschweren", reflexive],
-    [complain, "beschweren", reflexive],
-    [reflexive, "klagen", complain],
+    [rabatt, "Preisnachlass", nachlass],
+    [rabatt, "der preisnachlass", nachlass],
+    [fruehjahr, "der Frühling", fruehling],
+    [applaus, "der Beifall", beifall],
+    [spesen, "die Unkosten", unkosten],
+    [spesen, "die Unkosten, die Unkosten", unkosten],
+    [betragen, "sich belaufen", belaufen],
+    [betragen, "belaufen", belaufen],
+    [belaufen, "betragen", betragen],
+    // One letter from the card's word, and a word of its own.
+    [website, "die Webseite", webseite],
+    [website, "Webseite", webseite],
+    [website, "die Webseite, die Webseiten", webseite],
+    [webseite, "die Website", website],
   ])("on the card %o, names %s as another word and gives no rating", (item, typed, otherWord) => {
     expect(grade(item, typed)).toEqual({ otherWord });
   });
 
   it.each([
-    [always, "nie"],
-    [firm, "das Haus, die Häuser"],
-    [always, "stetz"],
-    [firm, "der Firma"],
-    [firm, "das Firma, die Firmen"],
-    [firm, "die Firma, die Firmas"],
-    [firm, "die Firmen"],
-    [firm, "die Leute, die Leuten"],
-    [firm, "das Gewerbe, die Gewerbe"],
-    [complain, "sich klagen"],
-    [reflexive, "sich klagen"],
+    [immer, "nie"],
+    [immer, "stetz"],
+    [rabatt, "die Preisnachlass"],
+    [fruehjahr, "das Frühling"],
+    [rabatt, "das Haus, die Häuser"],
+    [rabatt, "der Preisnachlass, die Preisnachlasse"],
+    [rabatt, "die Preisnachlässe"],
+    [applaus, "der Beifall, die Beifälle"],
+    [spesen, "die Unkosten, die Unkostens"],
+    [belaufen, "sich betragen"],
+    // A synonym the rule misses, because the translations differ (#112).
+    [real("Unternehmen"), "die Firma"],
   ])("on the card %o, counts %s as wrong", (item, typed) => {
     expect(grade(item, typed)).toEqual({ rating: "again", reasons: [] });
+  });
+
+  it("still grades a slip as a slip when the other word it is close to has the wrong article", () => {
+    expect(grade(website, "das Webseite")).toEqual({ rating: "hard", reasons: ["article", "typo", "plural"] });
+  });
+
+  it.each([
+    ["gern", "gerne"],
+    ["vorn", "vorne"],
+    ["drin", "darin"],
+  ])("grades the other spelling of %s, %s, as a slip, not as another word", (one, two) => {
+    for (const [card, typed] of [[one, two], [two, one]] as const) {
+      expect(gradeTyped(real(card), typed, new Set([one, two]), vocabulary)).toEqual({
+        rating: "hard",
+        reasons: ["typo"],
+      });
+    }
   });
 
   it("does not take a slip in the card's own word for another word", () => {
@@ -509,29 +533,14 @@ describe("another right word", () => {
     expect(gradeTyped(phrase, "guten morgen", new Set(), [phrase])).toEqual({ rating: "again", reasons: [] });
   });
 
-  it("grades an answer that is both a slip and a right word as the slip", () => {
-    const often = word("gern", ["gladly"], ["con gusto"]);
-    const variant = word("gerne", ["gladly"], ["con gusto"]);
-    expect(gradeTyped(often, "gerne", new Set(["gern", "gerne"]), [often, variant])).toEqual({
-      rating: "hard",
-      reasons: ["typo"],
-    });
-  });
-
-  it("takes a right word one letter away when it is a known word, so not a slip", () => {
-    const one = word("Abc", ["same"], ["igual"]);
-    const two = word("Abd", ["same"], ["igual"]);
-    expect(gradeTyped(one, "Abd", new Set(["Abd"]), [one, two])).toEqual({ otherWord: two });
-  });
-
   it("leaves the rating to the next answer", () => {
     const clock = createFixedClock();
-    const card = newCardsForToday(sublevel([always]), [], new Set(), clock, [])[0]!;
-    const first = grade(always, "stets");
+    const card = newCardsForToday(sublevel([immer]), [], new Set(), clock, [])[0]!;
+    const first = grade(immer, "stets");
     expect(first).not.toHaveProperty("rating");
-    const second = grade(always, "immer");
+    const second = grade(immer, "immer");
     if ("otherWord" in second) throw new Error("the card's word is not another word");
-    const answer = { item: always, answeredBy: "typed" as const, typed: "immer" };
+    const answer = { item: immer, answeredBy: "typed" as const, typed: "immer" };
     expect(review(card, second.rating, clock, answer).review).toMatchObject({ rating: "good", previousState: "new" });
   });
 
@@ -558,11 +567,11 @@ describe("another right word", () => {
     ["main meanings listed by both", ["end", "close"], ["fin"], ["close", "end"], ["fin"], true],
     ["part of a translation", ["to take"], ["tomar"], ["to take part"], ["tomar parte"], false],
   ])("compares %s", (_, en, es, otherEn, otherEs, same) => {
-    expect(meansTheSame(word("a", en, es), word("b", otherEn, otherEs))).toBe(same);
+    expect(isPair(word("a", en, es), word("b", otherEn, otherEs))).toBe(same);
   });
 
   it("needs the same part of speech", () => {
-    expect(meansTheSame(always, word("ständig", ["always"], ["siempre"], "adjective"))).toBe(false);
+    expect(isPair(immer, word("ständig", ["always"], ["siempre"], "adjective"))).toBe(false);
   });
 });
 
@@ -626,19 +635,18 @@ it("lets these adverbs in curriculum/ pass for another lemma", () => {
   expect([...passed].sort()).toEqual(ADVERB_PAIRS);
 }, 30_000);
 
-// Every pair `meansTheSame` finds in curriculum/ today. A change to the curriculum that adds or
-// removes one fails here, so that someone reads it before a learner is told it is right.
-const SAME_MEANING = `
+// Every pair `isPair` finds in curriculum/ today. A change to the curriculum that adds or removes
+// one fails here, so that someone reads it. Being listed first does not make a pair right: these
+// are only the ones nobody has doubted yet, and #112 checks them all.
+const NOT_YET_DOUBTED = `
 Abkommen = Einigung
 Abmachung = Absprache
 Abmachung = Einigung
 Abmachung = Vereinbarung
 Absprache = Vereinbarung
-Abteilung = Fachbereich
 Allianz = Bündnis
 Angestellter = Arbeitnehmer
 Angestellter = Beschäftigter
-Anschluss = Verbindung
 Anwalt = Rechtsanwalt
 Anwender = Benutzer
 Anwender = Nutzer
@@ -663,14 +671,11 @@ Beleg = Beweis
 Benutzer = Nutzer
 Benutzung = Gebrauch
 Benutzung = Nutzung
-Bescheinigung = Zertifikat
 Beteiligung = Teilnahme
 Beweis = Nachweis
 Bewerbungsgespräch = Vorstellungsgespräch
 Beziehung = Verhältnis
 Bezug = Bezugnahme
-Bezug = Referenz
-Bezugnahme = Referenz
 Bildschirm = Display
 Branche = Sektor
 Detail = Einzelheit
@@ -679,9 +684,7 @@ Differenz = Unterschied
 Ding = Sache
 Distanz = Entfernung
 Effekt = Wirkung
-Einführung = Einleitung
 Einigung = Vereinbarung
-Einspruch = Einwand
 Ergebnis = Resultat
 Erkrankung = Krankheit
 Erstattung = Rückerstattung
@@ -697,10 +700,7 @@ Geschäftsführung = Geschäftsleitung
 Gespräch = Unterhaltung
 Grundsatz = Prinzip
 Herkunft = Ursprung
-Homepage = Webseite
 Internetseite = Webseite
-Klang = Ton
-Konkurrenz = Wettbewerb
 Kooperation = Zusammenarbeit
 Krankenwagen = Rettungswagen
 Künstler = Künstlerin
@@ -723,7 +723,6 @@ Veränderung = Änderung
 Volkswirt = Ökonom
 Vorfall = Zwischenfall
 Webseite = Website
-Zugang = Zugriff
 Zuhörer = Zuhörerin
 abdecken = bedecken
 ablehnen = zurückweisen
@@ -732,15 +731,12 @@ allzu = zu
 anbieten = bieten
 anfangen = beginnen
 ankommen = eintreffen
-ankündigen = verkünden
-anrichten = bereiten
 anstatt = statt
 anzweifeln = bezweifeln
 aufladen = laden
 ausbauen = erweitern
 ausgeglichen = ausgewogen
 ausprobieren = testen
-bedrohen = drohen
 beeindruckend = eindrucksvoll
 beenden = enden
 befürchten = fürchten
@@ -778,19 +774,16 @@ folgend = nachfolgend
 fraglich = zweifelhaft
 garantieren = gewährleisten
 geeignet = passend
-gewinnen = siegen
 gucken = schauen
 immer = stets
 immerhin = wenigstens
 immerhin = zumindest
 jetzt = nun
-konstant = stetig
 kostenfrei = kostenlos
 letztendlich = letztlich
 liefern = zustellen
 lokal = örtlich
 machen = tun
-medizinisch = ärztlich
 meist = meistens
 mindestens = wenigstens
 mindestens = zumindest
@@ -806,7 +799,6 @@ reduzieren = verringern
 seitdem = seither
 sofortig = umgehend
 streng = strikt
-stützen = unterstützen
 super = toll
 teils = teilweise
 trauen = vertrauen
@@ -817,11 +809,8 @@ verändern = ändern
 vorn = vorne
 wenigstens = zumindest
 wirtschaftlich = ökonomisch
-wofür = wozu
-worum = worüber
 `;
-// Pairs a reviewer should not trust. Their translations do not tell the two senses apart, so only
-// a note in curriculum/ can.
+// Pairs a learner should not be told are right.
 const DOUBTFUL = [
   "Hauptstadt = Kapital", // wrong: a capital city, and capital as money
   "Interesse = Zins", // wrong: interest in something, and interest on money
@@ -835,16 +824,37 @@ const DOUBTFUL = [
   "Moment = Zeitpunkt", // a moment, and a point in time
   "außen = draußen", // on the outside, and outdoors
   "eigenständig = selbstständig", // the second also means self-employed
+  "worum = worüber", // what it is about, and what one talks about
+  "wofür = wozu", // what something is for, and why
+  "Bezug = Referenz", // a relation to something (or a cover), and a recommendation
+  "Bezugnahme = Referenz", // the act of referring, and a recommendation
+  "anrichten = bereiten", // to do damage or dress a dish, and to give or prepare
+  "ankündigen = verkünden", // to give notice of, and to proclaim
+  "Einführung = Einleitung", // an introduction to a subject or product, and of a text
+  "Abteilung = Fachbereich", // a department of a firm, and a university faculty
+  "konstant = stetig", // unchanging, and steadily continuing
+  "Konkurrenz = Wettbewerb", // rivals, and a contest
+  "Anschluss = Verbindung", // a connection to a network or train, and a link in general
+  "Klang = Ton", // the quality of a sound, and a tone (or clay)
+  "bedrohen = drohen", // to threaten someone (with an object), and to threaten to happen
+  "Zugang = Zugriff", // a way in, and access to data
+  "stützen = unterstützen", // to prop up, and to help
+  "Bescheinigung = Zertifikat", // a written confirmation, and a certificate of a qualification
+  "medizinisch = ärztlich", // to do with medicine, and with a doctor
+  "gewinnen = siegen", // to win something, and to be victorious
+  "Homepage = Webseite", // a start page, and any web page
+  "Einspruch = Einwand", // a formal appeal, and any objection
 ];
 
-it("takes exactly these pairs in curriculum/ for the same word", () => {
+it("finds exactly these pairs in curriculum/", () => {
   const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
   const vocabulary = Object.values(files).flatMap((file) => file.vocabulary);
-  const found = vocabulary.flatMap((a, i) =>
-    vocabulary
-      .slice(i + 1)
-      .filter((b) => meansTheSame(a, b))
-      .map((b) => [a.lemma, b.lemma].sort().join(" = ")),
-  );
-  expect(found.sort()).toEqual([...SAME_MEANING.trim().split("\n"), ...DOUBTFUL].sort());
+  const found: string[] = [];
+  for (let i = 0; i < vocabulary.length; i++) {
+    for (let j = i + 1; j < vocabulary.length; j++) {
+      const [a, b] = [vocabulary[i]!, vocabulary[j]!];
+      if (isPair(a, b)) found.push([a.lemma, b.lemma].sort().join(" = "));
+    }
+  }
+  expect(found.sort()).toEqual([...NOT_YET_DOUBTED.trim().split("\n"), ...DOUBTFUL].sort());
 }, 30_000);
