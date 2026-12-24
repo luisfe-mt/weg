@@ -10,6 +10,11 @@ import { runCoach } from "../../../evals/roles/coach";
 import { runExaminer } from "../../../evals/roles/examiner";
 import { runGenerator } from "../../../evals/roles/generator";
 import { runPartner } from "../../../evals/roles/partner";
+import { loadLemmaData } from "../../../scripts/lib/lemma.mjs";
+import { listSublevels } from "../../content/curriculum";
+import { getTodaysText } from "../../engine/reading";
+import { createFixedClock } from "../../test/fakes/clock";
+import { createKnownLemmas, createLemmaSource, createTextStore } from "../../test/fakes/stores";
 import type { AiCall } from "../../ports/ai-call-log";
 import type { Role, RoleInputs, RoleOutputs } from "../../ports/ai-gateway";
 import allowedModels from "./allowed-models.json";
@@ -277,7 +282,7 @@ describe("the request is the one the evals measured", () => {
   type Body = { messages: Array<{ role: string; content: string }> };
 
   /** The request bodies the eval of a role sends for a few items, on the model that serves the role. */
-  async function evalBodies(role: Role, replyText: string): Promise<Body[]> {
+  async function evalBodies(role: Role, replyText: string, sample?: number): Promise<Body[]> {
     const model = models.find((m) => m.id === served[role].models[0]!.model)!;
     const cache = mkdtempSync(path.join(tmpdir(), "weg-evals-"));
     const bodies: Body[] = [];
@@ -294,7 +299,8 @@ describe("the request is the one the evals measured", () => {
         prompt: evalPrompt(role),
         specs: loadSpecs(),
         // Several for the examiner: only speaking tasks have a scenario.
-        sample: role === "examiner" ? 8 : 1,
+        // A sample of 0 is every case.
+        sample: sample ?? (role === "examiner" ? 8 : 1),
         log: () => {},
       });
     } finally {
@@ -338,6 +344,41 @@ describe("the request is the one the evals measured", () => {
       // The examiner's eval sends a real rubric, which the canned answer does not fit.
       await gateway.complete(role, inputOf(role, body)).catch((e) => expect(e).toBeInstanceOf(InvalidOutput));
       expect(sent()).toEqual(body);
+    }
+  });
+
+  it("is the app's own for every gold case, field by field", { timeout: 60_000 }, async () => {
+    // Unusable answers: the eval asks each case twice and goes on to the next.
+    const evalRequests = await evalBodies("generator", "", 0);
+    const distinct = new Map(evalRequests.map((body) => [body.messages[1]!.content, body]));
+    expect(distinct.size).toBeGreaterThan(80);
+
+    const sublevels = listSublevels();
+    const tables = { ...loadLemmaData(), names: new Set<string>() };
+    for (const [content, body] of distinct) {
+      const sent = JSON.parse(content) as RoleInputs["generator"];
+      const sublevel = sublevels.find((s) => s.id === sent.sublevel)!;
+      const earlierSublevels = sublevels.filter((s) => s.order < sublevel.order);
+      const app = setUp([{ rejects: { kind: "network" } }]);
+      await getTodaysText(
+        {
+          sublevel,
+          earlierSublevels,
+          theme: sublevel.themes.find((theme) => theme.title.de === sent.theme)!,
+          grammar: sublevel.grammar.find((point) => point.id === sent.grammar[0]!.id)!,
+          newLemmas: [],
+        },
+        {
+          ai: { complete: app.gateway.complete, transcribe: () => Promise.reject(new Error("not used")) },
+          lemmas: createLemmaSource(tables),
+          // A learner who knows every word taught up to here.
+          known: createKnownLemmas([...earlierSublevels, sublevel].flatMap((s) => s.vocabulary.map((v) => v.lemma))),
+          texts: createTextStore(),
+          clock: createFixedClock(),
+        },
+      );
+      expect(app.sent(), `${sent.sublevel} ${sent.theme}`).toEqual(body);
+      expect(app.invoke.mock.calls[0]![1].body).toContain(JSON.stringify(content));
     }
   });
 

@@ -1,11 +1,11 @@
 // Generator: share of requests that end in a text the learner would be shown. The request, the word
 // list, the tries and the checks are the app's own (src/engine/text-request.ts).
-// gold/leveled_texts.jsonl gives each case its sublevel, theme and grammar, never its text. Text
-// type and length are the app's, not the gold text's. The bar is 90%.
+// gold/leveled_texts.jsonl gives each case its sublevel and, where the sublevel has them, its theme
+// and grammar; never its text. Text type and length are the app's. The bar is 90%.
 import { parseNames, textRequest, wordsIn, writeText } from "../../src/engine/text-request.ts";
 import { checkCoverage } from "../../src/engine/coverage.ts";
 import { sanitizeAiText } from "../../src/lib/sanitize.ts";
-import { LEVELS, gold, knownThrough, lemmas, root, sample, type GoldText, type Spec } from "../lib/data.ts";
+import { LEVELS, gold, lemmas, root, sample, type GoldText, type Spec } from "../lib/data.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pct } from "./coach.ts";
@@ -25,6 +25,15 @@ function sublevelOf(t: GoldText, specs: Map<string, Spec>): string {
   return LEVELS[Math.max(best, 0)]!;
 }
 
+/**
+ * The vocabulary of every sublevel up to this one: what the app holds for a learner who knows it
+ * all. No more base words than that, or the eval would ask for and accept what the app does not.
+ */
+const taughtThrough = (sublevel: string, specs: Map<string, Spec>): string[] =>
+  LEVELS.slice(0, LEVELS.findIndex((id) => id === sublevel) + 1).flatMap(
+    (id) => specs.get(id)?.vocabulary.map((v) => v.lemma) ?? [],
+  );
+
 export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
   const all = gold.texts();
   const items = sample(all, ctx.sample);
@@ -36,25 +45,23 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
   let passed = 0;
   let invalid = 0;
   let done = 0;
-  const known = new Map<string, Set<string>>();
 
   await Promise.all(
     items.map(async (t) => {
       const sublevel = sublevelOf(t, ctx.specs);
       const spec = ctx.specs.get(sublevel)!;
-      const k = known.get(sublevel) ?? knownThrough(sublevel, ctx.specs);
-      known.set(sublevel, k);
-      // The app asks for one grammar point of the sublevel, by its German title. A case without one
-      // gets it by its place in the whole bank, so that a sample asks what the full run asks and
-      // the full run finds the sample's replies in the cache.
-      const point =
-        spec.grammar.find((g) => t.features.includes(g.id)) ?? spec.grammar[all.indexOf(t) % spec.grammar.length]!;
+      // The app asks for one theme and one grammar point of the sublevel, by their German titles. A
+      // case without one of its own gets it by its place in the whole bank, so that a sample asks
+      // what the full run asks and the full run finds the sample's replies in the cache.
+      const inTurn = <T>(list: T[]) => list[all.indexOf(t) % list.length]!;
+      const theme = spec.themes.find((candidate) => candidate.id === t.theme) ?? inTurn(spec.themes);
+      const point = spec.grammar.find((g) => t.features.includes(g.id)) ?? inTurn(spec.grammar);
       const task = textRequest({
         sublevel,
         cefrLevel: spec.cefrLevel,
-        theme: spec.themes.find((theme) => theme.id === t.theme)?.title.de ?? t.theme,
-        grammar: [{ id: point.id, title: point.title.de ?? point.title.en }],
-        known: k,
+        theme: theme.title.de,
+        grammar: [{ id: point.id, title: point.title.de }],
+        known: taughtThrough(sublevel, ctx.specs),
         sublevelWords: spec.vocabulary.map((v) => v.lemma),
         newLemmas: [],
       });
@@ -69,7 +76,7 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
           ],
           3000,
           // What the app's gateway accepts.
-          (o) => [o.title, o.text].every((value) => typeof value === "string" && value.trim() !== ""),
+          (o) => [o.title, o.text].every((value) => sanitizeAiText(value).trim() !== ""),
           // The app asks the model again even when the request is the same, so the cache must not answer.
           attempt,
         );

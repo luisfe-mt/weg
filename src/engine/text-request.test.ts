@@ -76,6 +76,17 @@ describe("textRequest", () => {
 });
 
 describe("the Generator prompt", () => {
+  it("allows only names the app does not count against the learner", () => {
+    const [, people, places] = /for people ([^;]+); for places ([^.]+)\./.exec(prompt)!;
+    const allowed = `${people}, ${places}`.split(/, | and /);
+    expect(allowed.length).toBeGreaterThan(10);
+    for (const name of allowed) {
+      // At the start of a sentence and inside one.
+      const { result } = measureText(`${name} und ${name}`, { words: 3, known: new Set(["und"]), tables, names });
+      expect(result, name).toMatchObject({ unknown: [], names: [name, name] });
+    }
+  });
+
   it("asks for a length the app shows, at every level", () => {
     const [, more, less] = /no more than "words" plus (\d+) words and no fewer than "words" minus (\d+)/.exec(prompt)!;
     const measure = { known: new Set<string>(), tables, names };

@@ -70,8 +70,8 @@ export interface GateTask {
 export interface Spec {
   id: string;
   cefrLevel: "A1" | "A2" | "B1" | "B2" | "C1";
-  themes: Array<{ id: string; title: Explanation & { de?: string } }>;
-  grammar: Array<{ id: string; title: Explanation & { de?: string } }>;
+  themes: Array<{ id: string; title: Explanation & { de: string } }>;
+  grammar: Array<{ id: string; title: Explanation & { de: string } }>;
   vocabulary: Array<{ lemma: string; themes?: string[] }>;
   talkScenarios: Array<{ id: string; situation: Explanation }>;
   gate: { tasks: GateTask[]; rubrics: Rubric[] };

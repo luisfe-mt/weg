@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeneratorInput } from "../../src/ports/ai-gateway.ts";
 import { RateLimitedClient } from "../lib/client.ts";
 import { loadPrompt, loadSpecs } from "../lib/data.ts";
-import { runGenerator } from "./generator.ts";
+import { GENERATOR_BAR, runGenerator } from "./generator.ts";
 
 const specs = loadSpecs();
 
@@ -40,16 +40,14 @@ describe("the Generator eval", () => {
       allowedWordsAre: "every word the learner knows",
     });
 
-    let titled = 0;
+    expect(calls).toHaveLength(100);
     for (const { input } of calls) {
       const spec = specs.get(input.sublevel)!;
       expect(input.grammar).toHaveLength(1);
       expect(spec.grammar.map((g) => g.id)).toContain(input.grammar[0]!.id);
-      // A gold theme that is a curriculum theme goes as its German title, never as its id.
-      expect(spec.themes.map((t) => t.id)).not.toContain(input.theme);
-      if (spec.themes.some((t) => t.title.de === input.theme)) titled++;
+      // Never a gold slug: the app only ever sends a title of the sublevel.
+      expect(spec.themes.map((t) => t.title.de)).toContain(input.theme);
     }
-    expect(titled).toBeGreaterThan(0);
   });
 
   it("gives up after one unusable answer, as the app does", async () => {
@@ -76,6 +74,30 @@ describe("the Generator eval", () => {
     expect(accept({ title: "T", text: "x" })).toBe(true);
     expect(accept({ text: "x" })).toBe(false);
     expect(accept({ title: "T", text: " " })).toBe(false);
+    // Nothing left once it is cleaned.
+    expect(accept({ title: "\u200B", text: "x" })).toBe(false);
+  });
+});
+
+describe("the bar", () => {
+  it.each([
+    [9, true],
+    [8, false],
+  ])("is 90 percent: %i of 10 cases passing is a pass or not (%s)", async (passing, pass) => {
+    // Passes every case but the first few it is asked about, which stay refused on every try.
+    const refused = new Set<string>();
+    const client = {
+      chatJson: async (messages: Array<{ content: string }>) => {
+        const { sublevel, theme, grammar } = JSON.parse(messages[1]!.content) as GeneratorInput;
+        const key = JSON.stringify([sublevel, theme, grammar]);
+        if (!refused.has(key) && refused.size < 10 - passing) refused.add(key);
+        return { title: "Ich", text: refused.has(key) ? "ich" : "Ich bin in Berlin. ".repeat(16) };
+      },
+    } as unknown as RateLimitedClient;
+    const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample: 10, log: () => {} });
+
+    expect(GENERATOR_BAR).toBe(0.9);
+    expect(result).toMatchObject({ bar: 0.9, score: passing / 10, pass });
   });
 });
 
