@@ -563,6 +563,132 @@ describe("a source that is missing or silent", () => {
     ["only the Coach answered, with nothing", [], undefined],
     ["only LanguageTool answered, with nothing", undefined, []],
   ])("gives empty feedback when %s", (_name, errors, matches) => {
-    expect(merge(apple, errors, matches)).toStrictEqual({ kind: "feedback", shown: [], more: 0, log: [] });
+    expect(merge(apple, errors, matches)).toStrictEqual({ kind: "feedback", shown: [], more: 0, unplaced: 0, log: [] });
+  });
+});
+
+describe("a hint and the answer", () => {
+  const hinted = (hint: string, wrong: string, right: string, tag: CoachError["tag"] = "case") => ({
+    ...coach(wrong, right, tag),
+    hint,
+  });
+  const shownHint = (text: string, error: CoachError, lang: L1 = "en") =>
+    merge(text, [error], [], lang).shown[0]?.hint;
+
+  it.each([
+    ["the corrected phrase", "weil ich muss arbeiten", "weil ich arbeiten muss", "Escribe: weil ich arbeiten muss."],
+    ["it in other capitals and punctuation", "weil ich muss arbeiten", "weil ich arbeiten muss", "Write “Weil ich, arbeiten muss”!"],
+    ["only the new word order", "weil ich muss arbeiten", "weil ich arbeiten muss", "End with arbeiten muss."],
+    ["only the new word", "ein Apfel", "einen Apfel", "You need einen here."],
+    ["only the new word in capitals", "ein Apfel", "einen Apfel", "Not ein: EINEN."],
+    ["an added word", "gehe Kino", "gehe ins Kino", "Something like ins is missing."],
+    ["the phrase left after removing a word", "zu zu gehen", "zu gehen", "Just zu gehen."],
+    ["the new capital letter", "das haus", "das Haus", "Nouns: Haus."],
+    ["the new comma", "Ich weiß dass", "Ich weiß, dass", "Write: ich weiß, dass."],
+    ["a removed comma", "Heute, gehe", "Heute gehe", "Write it as heute gehe."],
+  ])("is replaced when it gives %s", (_name, wrong, right, hint) => {
+    expect(shownHint(wrong + ".", hinted(hint, wrong, right))).toBe("Check the case here.");
+  });
+
+  it.each([
+    ["an article the learner wrote too", "ein Apfl", "ein Apfel", "Look at the noun after ein."],
+    ["the learner's own words", "weil ich muss arbeiten", "weil ich arbeiten muss", "In “weil ich muss arbeiten”, where is the verb?"],
+    ["a doubled word", "sehr sehr", "sehr", "You wrote sehr twice."],
+    ["a doubled article before a noun", "die die Frau", "die Frau", "One die too many, before Frau."],
+    ["a word in the learner's own capitals", "das haus", "das Haus", "Is haus a noun?"],
+    ["the words around a missing comma", "Ich weiß dass", "Ich weiß, dass", "Something is missing in weiß dass."],
+    ["a word that only contains the answer", "ein Ball", "ei Ball", "Think of einen."],
+  ])("is kept when it only has %s", (_name, wrong, right, hint) => {
+    expect(shownHint(wrong + ".", hinted(hint, wrong, right))).toBe(hint);
+  });
+
+  it.each([
+    ["case", "Revisa el caso."],
+    ["gender", "Revisa el género del sustantivo."],
+    ["word-order", "Revisa el orden de las palabras."],
+    ["verb-form", "Revisa la forma del verbo."],
+    ["spelling", "Revisa cómo se escribe."],
+    ["punctuation", "Revisa la puntuación."],
+    ["lexical", "Comprueba si esta es la palabra correcta."],
+  ] as const)("becomes the general %s hint in the learner's language", (tag, general) => {
+    expect(shownHint(apple, hinted("Pon einen.", "ein", "einen", tag), "es")).toBe(general);
+  });
+
+  it("does not give away another item's answer, from either checker", () => {
+    const text = "Am Dienstak habe ich ein Apfel.";
+    const errors = [hinted("Then write Dienstag.", "ein", "einen")];
+    const { shown } = merge(text, errors, [fix(text, "Dienstak", "Dienstag")]);
+    expect(shown.map((c) => c.hint)).toEqual(["Check the case here.", "Check the grammar here."]);
+  });
+
+  it("does not give away another Coach item's answer, shown or not", () => {
+    const text = "a b c d";
+    const errors = [hinted("Also z.", "a", "y"), coach("b", "x"), coach("c", "w"), coach("d", "z")];
+    expect(merge(text, errors, []).shown[0]?.hint).toBe("Check the case here.");
+  });
+
+  it("does not give away what LanguageTool would put there instead", () => {
+    const { shown } = merge(apple, [hinted("Maybe einem?", "ein", "einen")], [fix(apple, "ein", "einem")]);
+    expect(shown[0]).toMatchObject({ hint: "Check the case here.", languageToolSays: [{ right: "einem" }] });
+  });
+});
+
+describe("a remark that cannot be placed", () => {
+  it.each([
+    ["a line break", "Heute ich\ngehe."],
+    ["two spaces", "Heute ich  gehe."],
+  ])("is placed across %s", (_name, text) => {
+    const { shown, unplaced } = merge(text, [coach("ich gehe", "gehe ich")], []);
+    expect(shown).toMatchObject([{ offset: 6, length: text.indexOf(".") - 6, wrong: "ich gehe" }]);
+    expect(unplaced).toBe(0);
+  });
+
+  it("still agrees with LanguageTool across a line break", () => {
+    const text = "Heute ich\ngehe.";
+    const match = on(text, "ich\ngehe", { replacements: ["gehe ich"] });
+    expect(merge(text, [coach("ich gehe", "gehe ich")], [match]).shown[0]?.status).toBe("sure");
+  });
+
+  it("takes the place that has the very same spacing first", () => {
+    const text = "a  b and a b.";
+    const { shown } = merge(text, [coach("a b", "c")], [on(text, "a  b", { replacements: ["c"] })]);
+    expect(shown.find((c) => c.wrong === "a b")).toMatchObject({ offset: 9, length: 3 });
+  });
+
+  it("finds every repetition across spacing, one for each remark", () => {
+    const apart = merge("x\ny x\ny", [coach("x y", "z"), coach("x y", "z")], []);
+    expect(apart.shown.map((c) => c.offset)).toEqual([0, 4]);
+  });
+
+  it("reads what the Coach quoted as words, not as a pattern", () => {
+    const text = "Kosten (ca.\n5 Euro) sind ok?";
+    expect(merge(text, [coach("(ca. 5", "(etwa 5")], []).shown[0]).toMatchObject({ offset: 7 });
+    expect(merge(text, [coach("c. .", "x")], []).unplaced).toBe(1);
+  });
+
+  it("does not join words across a line break", () => {
+    expect(merge("ab\ncd", [coach("abcd", "x")], []).unplaced).toBe(1);
+  });
+
+  it.each([
+    ["words that are not in the text", coach("einem", "einen")],
+    ["words that are only part of a word", coach("pfel", "x")],
+    ["no words at all", coach("  ", "einen")],
+    ["a fix that changes nothing", coach("ein", "ein")],
+  ])("counts a remark with %s", (_name, error) => {
+    const { shown, unplaced, log } = merge(apple, [error, error], undefined);
+    expect(shown).toEqual([]);
+    expect(unplaced).toBe(2);
+    expect(log).toEqual([]);
+  });
+
+  it("counts a second, different fix for words that occur once", () => {
+    const { shown, unplaced } = merge(apple, [coach("ein", "einen"), coach("ein", "einem")], []);
+    expect([shown.length, unplaced]).toEqual([1, 1]);
+  });
+
+  it("does not count the same remark once more, or one that another one includes", () => {
+    const errors = [coach("ein", "einen"), coach("ein", "einen"), coach("ein Apfel", "einen Apfel")];
+    expect(merge(apple, errors, []).unplaced).toBe(0);
   });
 });

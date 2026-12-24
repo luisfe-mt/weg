@@ -38,6 +38,11 @@ export type CorrectionResult =
       shown: Correction[];
       /** How many further corrections there are, for "2 more". */
       more: number;
+      /**
+       * Coach remarks that are not among the corrections because their words are not in the text or
+       * their fix changes nothing. Above 0, the text must not be called free of errors.
+       */
+      unplaced: number;
       /** For every sure correction, shown or not: an unsure one must not steer what is practised. */
       log: ErrorEntry[];
     };
@@ -56,32 +61,38 @@ const SEVERITY: Record<CorrectionTag, number> = {
   punctuation: 7,
 };
 
+// What is shown first when there is nothing better: the hint names the kind of mistake and no German.
+const GENERAL_HINTS: Record<CorrectionTag, Record<L1, string>> = {
+  lexical: { en: "Check whether this is the right word.", es: "Comprueba si esta es la palabra correcta." },
+  "word-order": { en: "Check the order of the words here.", es: "Revisa el orden de las palabras." },
+  "verb-form": { en: "Check the form of the verb.", es: "Revisa la forma del verbo." },
+  case: { en: "Check the case here.", es: "Revisa el caso." },
+  gender: { en: "Check the gender of the noun.", es: "Revisa el género del sustantivo." },
+  grammar: { en: "Check the grammar here.", es: "Revisa la gramática aquí." },
+  spelling: { en: "Check how this is written.", es: "Revisa cómo se escribe." },
+  punctuation: { en: "Check the punctuation here.", es: "Revisa la puntuación." },
+};
+
 // LanguageTool explains in German only, and its message often gives the answer away. So the learner
 // gets these sentences instead. Only the tags LANGUAGETOOL_TAGS can produce are listed.
 type LanguageToolTag = "lexical" | "spelling" | "punctuation" | "grammar";
 
-const LANGUAGETOOL_WORDS: Record<LanguageToolTag, Record<L1, { hint: string; rule: string }>> = {
+const LANGUAGETOOL_RULES: Record<LanguageToolTag, Record<L1, string>> = {
   lexical: {
-    en: { hint: "Check whether this is the right word.", rule: "Word choice: a different word is needed here." },
-    es: { hint: "Comprueba si esta es la palabra correcta.", rule: "Elección de palabra: aquí se necesita otra palabra." },
+    en: "Word choice: a different word is needed here.",
+    es: "Elección de palabra: aquí se necesita otra palabra.",
   },
   spelling: {
-    en: { hint: "Check how this is written.", rule: "Spelling: this includes capital letters and compound words." },
-    es: { hint: "Revisa cómo se escribe.", rule: "Ortografía: incluye las mayúsculas y las palabras compuestas." },
+    en: "Spelling: this includes capital letters and compound words.",
+    es: "Ortografía: incluye las mayúsculas y las palabras compuestas.",
   },
   punctuation: {
-    en: { hint: "Check the punctuation here.", rule: "Punctuation: a mark is missing, extra or wrong." },
-    es: { hint: "Revisa la puntuación.", rule: "Puntuación: falta un signo, sobra o no es el correcto." },
+    en: "Punctuation: a mark is missing, extra or wrong.",
+    es: "Puntuación: falta un signo, sobra o no es el correcto.",
   },
   grammar: {
-    en: {
-      hint: "Check the grammar here.",
-      rule: "Grammar: something here is wrong, missing or not needed, such as a word form, the word order or a comma.",
-    },
-    es: {
-      hint: "Revisa la gramática aquí.",
-      rule: "Gramática: aquí algo está mal, falta o sobra, por ejemplo la forma o el orden de las palabras, o una coma.",
-    },
+    en: "Grammar: something here is wrong, missing or not needed, such as a word form, the word order or a comma.",
+    es: "Gramática: aquí algo está mal, falta o sobra, por ejemplo la forma o el orden de las palabras, o una coma.",
   },
 };
 
@@ -122,14 +133,32 @@ const LETTER_OR_DIGIT = /[\p{L}\p{N}]/u;
 const insideWord = (text: string, at: number) =>
   LETTER_OR_DIGIT.test(text.charAt(at - 1)) && LETTER_OR_DIGIT.test(text.charAt(at));
 
-/** Where `wrong` stands in the text as whole words, so "ein" is never found inside "meinen". */
-function places(text: string, wrong: string): Span[] {
-  const found: Span[] = [];
-  if (wrong === "") return found;
+const escaped = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/**
+ * Where `wrong` stands in the text as whole words, so "ein" is never found inside "meinen". The places
+ * that have it character for character are returned if there are any; only otherwise those that differ
+ * in spacing, because the Coach often quotes a line break or two spaces as one space.
+ */
+function places(text: string, wrong: string, free: (span: Span) => boolean): Span[] {
+  const words = wrong.trim().split(/\s+/);
+  if (words[0] === "") return [];
+  const usable = (span: Span) =>
+    !insideWord(text, span.offset) && !insideWord(text, span.offset + span.length) && free(span);
+  const exact: Span[] = [];
   for (let at = text.indexOf(wrong); at >= 0; at = text.indexOf(wrong, at + 1)) {
-    if (!insideWord(text, at) && !insideWord(text, at + wrong.length)) found.push({ offset: at, length: wrong.length });
+    exact.push({ offset: at, length: wrong.length });
   }
-  return found;
+  const found = exact.filter(usable);
+  if (found.length > 0) return found;
+  const spaced: Span[] = [];
+  // Built from escaped words only, so nothing the Coach wrote acts as a pattern.
+  const pattern = new RegExp(words.map(escaped).join("\\s+"), "gu");
+  for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
+    spaced.push({ offset: match.index, length: match[0].length });
+    pattern.lastIndex = match.index + 1;
+  }
+  return spaced.filter(usable);
 }
 
 // Words and single punctuation marks. Spacing is left out, as LanguageTool's whitespace rules are.
@@ -259,34 +288,79 @@ interface CoachFinding {
   changed: Set<string>;
 }
 
+const wordsOf = (text: string): string[] => text.match(/[\p{L}\p{N}]+/gu) ?? [];
+const lower = (words: string[]) => words.map((word) => word.toLowerCase());
+/** Whether `run` stands in `words`, unbroken and in order. */
+const hasRun = (words: string[], run: string[]) =>
+  words.some((_, at) => run.every((word, i) => words[at + i] === word));
+
+/** What a fix brings in: the words the learner wrote, and what should stand there. */
+interface Answer {
+  wrong: string;
+  right: string;
+}
+
+/**
+ * Whether a hint tells the learner what the fix is. Words the learner already wrote may be quoted, so
+ * that pointing at "ein" or "der" is not mistaken for the answer. What counts is what the fix brings in:
+ * a new word, a new pair of neighbours (word order), the whole corrected phrase, and new capitals or
+ * punctuation.
+ */
+function givesAway(hint: string, { wrong, right }: Answer): boolean {
+  const [said, before, after] = [wordsOf(hint), wordsOf(wrong), wordsOf(right)];
+  const [saidLow, beforeLow, afterLow] = [lower(said), lower(before), lower(after)];
+  const newWord = after.some((word, i) => {
+    const low = afterLow[i]!;
+    if (!beforeLow.includes(low)) return saidLow.includes(low);
+    // Only the capitals are new, so only the very same spelling gives them away.
+    return !before.includes(word) && said.includes(word);
+  });
+  const newNeighbours = afterLow.slice(1).some((next, i) => {
+    const pair = [afterLow[i]!, next];
+    return !hasRun(beforeLow, pair) && hasRun(saidLow, pair);
+  });
+  if (newWord || newNeighbours || afterLow.length < 2) return newWord || newNeighbours;
+  if (afterLow.join(" ") !== beforeLow.join(" ")) return hasRun(saidLow, afterLow);
+  // The words are the same, so the fix is in the punctuation, and the phrase is compared with it.
+  const marked = (text: string): string[] => text.toLowerCase().match(TOKEN) ?? [];
+  return marked(right).join(" ") !== marked(wrong).join(" ") && hasRun(marked(hint), marked(right));
+}
+
 /**
  * Gives each Coach error its place. Of several places, one where LanguageTool proposes the same fix
  * wins, then one it flagged at all. Each place is used once. An error whose words are not in the text,
- * or whose fix changes nothing, is dropped: it cannot be shown or checked.
+ * or whose fix changes nothing, cannot be shown or checked: it is counted as unplaced. The same remark
+ * once more than its words occur is only a repetition.
  */
 function locate(text: string, errors: CoachOutput["errors"], found: readonly LanguageToolFinding[]) {
   const taken = new Set<string>();
   const located: CoachFinding[] = [];
+  let unplaced = 0;
   for (const error of errors) {
-    const free = places(text, error.wrong)
-      .filter((span) => !taken.has(`${span.offset} ${span.length}`))
-      .map((span) => ({ error, span, changed: changes(text, span, error.right) }));
+    const free = places(text, error.wrong, (span) => !taken.has(`${span.offset} ${span.length}`)).map(
+      (span) => ({ error, span, changed: changes(text, span, error.right) }),
+    );
     const best =
       free.find(({ changed }) => found.some((f) => agreeing(f, changed))) ??
       free.find(({ span }) => found.some((f) => overlaps(span, f.match))) ??
       free[0];
-    if (!best || best.changed.size === 0) continue;
+    if (!best || best.changed.size === 0) {
+      const repeated = located.some((l) => l.error.wrong === error.wrong && l.error.right === error.right);
+      if (!repeated) unplaced++;
+      continue;
+    }
     taken.add(`${best.span.offset} ${best.span.length}`);
     located.push(best);
   }
   // One mistake counts once: an error whose changes another one also makes is left out.
-  return located.filter(
+  const kept = located.filter(
     (one, i) =>
       !located.some(
         (other, j) =>
           i !== j && contains(other.changed, one.changed) && (other.changed.size > one.changed.size || j < i),
       ),
   );
+  return { kept, unplaced };
 }
 
 /**
@@ -305,7 +379,8 @@ export function mergeCorrections(
   if (!coachErrors && !ltMatches) return { kind: "no-feedback" };
   const found = (ltMatches ?? []).filter(isError).map((match) => findingOf(text, match));
   const quoted = (match: GrammarMatch) => text.slice(match.offset, match.offset + match.length);
-  const coach = locate(text, coachErrors ?? [], found).map((finding) => {
+  const { kept, unplaced } = locate(text, coachErrors ?? [], found);
+  const coach = kept.map((finding) => {
     const others = found.flatMap((f) => {
       const other = differing(f, finding.changed);
       return other ? [{ wrong: quoted(f.match), right: other.replacement }] : [];
@@ -337,7 +412,8 @@ export function mergeCorrections(
         wrong: quoted(match),
         tag,
         status: "unsure",
-        ...LANGUAGETOOL_WORDS[tag][context.lang],
+        hint: GENERAL_HINTS[tag][context.lang],
+        rule: LANGUAGETOOL_RULES[tag][context.lang],
         right: match.replacements[0],
       };
     });
@@ -348,11 +424,23 @@ export function mergeCorrections(
       Number(a.status === "unsure") - Number(b.status === "unsure") ||
       a.offset - b.offset,
   );
+  // No hint may give away any answer, its own or another item's, whichever checker it is from.
+  const answers: Answer[] = [
+    ...(coachErrors ?? []),
+    ...onlyLanguageTool.flatMap(({ wrong, right }) => (right === undefined ? [] : [{ wrong, right }])),
+    ...fromCoach.flatMap(({ languageToolSays }) => languageToolSays ?? []),
+  ];
+  const shown = ranked.slice(0, MAX_SHOWN).map((correction) =>
+    answers.some((answer) => givesAway(correction.hint, answer))
+      ? { ...correction, hint: GENERAL_HINTS[correction.tag][context.lang] }
+      : correction,
+  );
   const at = context.clock.now().toISOString();
   return {
     kind: "feedback",
-    shown: ranked.slice(0, MAX_SHOWN),
+    shown,
     more: Math.max(0, ranked.length - MAX_SHOWN),
+    unplaced,
     log: coach
       .filter(({ sure }) => sure)
       .map(({ error }) => ({
