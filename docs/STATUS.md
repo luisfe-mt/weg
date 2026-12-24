@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #41 (lesson 1 end to end) and #152 (reading text: at most 900 known words, PR #153). **Paused:** #92 (PR #144), after two failed reviews. **Next up:** #140, #146 (once the PR of #41 is merged), #148, #130, #116, #97 and #101.
+**In progress:** #41 (lesson 1 end to end) and #140 (hard words that count as known). **Next up:** #154, then the third round of #92 (PR #144), then #146 (once the PR of #41 is merged), #148, #130, #116, #97 and #101.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -39,7 +39,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | in progress; stays open until LuisFe has done one real session |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
-| #92 | Generator: same request in app and evals, and a list of real names | #28, #32, #140, #152 | blocked: PR #144 failed review twice; the last comment on the issue says what is missing |
+| #92 | Generator: same request in app and evals, and a list of real names | #28, #32, #140, #152, #154 | paused: PR #144 failed review twice; LuisFe approved a third round on 25 Dec 2026; the comments on the issue say what is missing |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
@@ -53,11 +53,12 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
 | #132 | Settings: clearer message for a kept key, and rare save cases | #105 | done (PR #143) |
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
-| #140 | Coverage check: hard words that count as known through an ending | #91 | todo |
+| #140 | Coverage check: hard words that count as known through an ending | #91 | in progress |
 | #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
 | #146 | After lesson 1: closing the app, offline switch and other gaps | #41 | todo |
 | #148 | Time spent keeps its own day after a time zone change | #145 | todo |
-| #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | in progress |
+| #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | done (PR #153) |
+| #154 | Known words: count the words inside a taught phrase, and two missing reading tests | #145, #152 | todo |
 
 ## Speak + write
 
@@ -102,11 +103,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, but failed review twice and is paused. No tokens were spent. Before a full run of about 3 days, the evals must measure a learner at the start of a sublevel, and #140 and #152 must be merged. #41 does not wait for the run, but its reading block may often find no text until then.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, but failed review twice and is paused. No tokens were spent. Before a full run of about 3 days, the evals must measure a learner at the start of a sublevel, and #140 and #154 must be merged. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
 
 ## Open questions for LuisFe
 
-- **PR #144 (#92): may the orchestrator take it up for a third round?** It failed review twice, and the rule then says to stop. The orchestrator recommends yes, after #140 and #152: without it nobody knows how good the reading texts are.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
 - **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.
