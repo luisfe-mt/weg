@@ -83,6 +83,18 @@ export const TEXT = {
   },
 } satisfies Record<string, Words>;
 
+/** Said instead of "no errors" when the Coach reported something that cannot be shown. */
+export const unplacedRemarks = (n: number): Words =>
+  n === 1
+    ? {
+        en: "One remark from the Coach cannot be shown. There may be an error in your text.",
+        es: "No se puede mostrar una observación del Coach. Puede haber un error en tu texto.",
+      }
+    : {
+        en: `${n} remarks from the Coach cannot be shown. There may be errors in your text.`,
+        es: `No se pueden mostrar ${n} observaciones del Coach. Puede haber errores en tu texto.`,
+      };
+
 export const COACH_FAILURES: Record<CoachFailure, Words> = {
   offline: {
     en: "Offline mode is on, so nothing was sent. Correction needs a connection.",

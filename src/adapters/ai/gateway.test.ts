@@ -98,14 +98,16 @@ function setUp(answers: Array<{ status: number; body: string } | { rejects: unkn
     list: async () => calls,
   };
   let ms = Date.parse("2026-12-23T10:00:00.000Z");
+  const settings = { get: vi.fn<(key: string) => Promise<boolean | undefined>>(async () => undefined) };
   const gateway = createAiGateway({
     callLog,
+    settings: settings as never,
     invoke: invoke as never,
     now: () => new Date((ms += 250)),
     allowed,
   });
   const sent = (n = 0) => JSON.parse(invoke.mock.calls[n]![1].body) as Record<string, unknown>;
-  return { gateway, invoke, callLog, calls, sent };
+  return { gateway, invoke, callLog, calls, sent, settings };
 }
 
 // The only way out is the Rust command: anything that touches the network fails the test.
@@ -121,6 +123,17 @@ afterEach(() => {
   vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
+});
+
+describe("package.json", () => {
+  const json = (file: string) => JSON.parse(readFileSync(path.join(root, file), "utf8")) as { engines: { node: string } };
+  const floor = (range: string) => /\d+\.\d+\.\d+/.exec(range)![0];
+
+  it.each(["openai", "vitest"])("asks for a Node that %s runs on", (name) => {
+    const ours = floor(json("package.json").engines.node);
+    const needed = floor(json(`node_modules/${name}/package.json`).engines.node);
+    expect(ours.localeCompare(needed, "en", { numeric: true })).toBeGreaterThanOrEqual(0);
+  });
 });
 
 describe("a call", () => {
@@ -426,7 +439,104 @@ describe("failures of the Rust command", () => {
   });
 });
 
+describe("a wrong key and an outage", () => {
+  it.each([401, 403, 500, 503])("are told apart by the status %i", async (status) => {
+    const { gateway } = setUp([{ rejects: { kind: "http", status } }]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "http", status });
+  });
+
+  it("has no status for a failure that is not the provider's answer", async () => {
+    const { gateway } = setUp([{ rejects: { kind: "network" } }]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toHaveProperty("status", undefined);
+  });
+});
+
+describe("a reply Rust holds back", () => {
+  const broken = { rejects: { kind: "invalid_json" } };
+
+  it("because the model wrote invalid JSON is asked for once more", async () => {
+    const { gateway, invoke, calls, sent } = setUp([broken, reply(replies.coach)]);
+    await expect(gateway.complete("coach", inputs.coach)).resolves.toMatchObject({ output: replies.coach });
+    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(sent(1)).toEqual(sent(0));
+    expect(calls).toHaveLength(2);
+  });
+
+  it("twice for that is refused as unusable output", async () => {
+    const { gateway, invoke } = setUp([broken]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toBeInstanceOf(InvalidOutput);
+    expect(invoke).toHaveBeenCalledTimes(2);
+  });
+
+  it("because it is too large is refused without asking again", async () => {
+    const { gateway, invoke, calls } = setUp([{ rejects: { kind: "too_large" } }, reply(replies.coach)]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "invalid-output" });
+    expect(invoke).toHaveBeenCalledTimes(1);
+    expect(calls).toHaveLength(1);
+  });
+});
+
+describe("offline mode", () => {
+  it.each(ROLES)("sends nothing for the %s", async (role) => {
+    const { gateway, invoke, calls, settings } = setUp([reply(replies[role])]);
+    settings.get.mockResolvedValue(true);
+    await expect(gateway.complete(role, inputs[role])).rejects.toMatchObject({ kind: "offline" });
+    expect(settings.get).toHaveBeenCalledWith("offlineMode");
+    expect(invoke).not.toHaveBeenCalled();
+    expect(calls).toEqual([]);
+  });
+
+  it("switched on during a call stops the second try", async () => {
+    const { gateway, invoke, settings } = setUp([reply("nonsense")]);
+    settings.get.mockResolvedValueOnce(false).mockResolvedValue(true);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "offline" });
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
+
+  it("that cannot be read sends nothing", async () => {
+    const { gateway, invoke, settings } = setUp([reply(replies.coach)]);
+    settings.get.mockRejectedValue(new Error("database is locked"));
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toThrow("database is locked");
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it("switched off lets the call through", async () => {
+    const { gateway, settings } = setUp([reply(replies.coach)]);
+    settings.get.mockResolvedValue(false);
+    await expect(gateway.complete("coach", inputs.coach)).resolves.toMatchObject({ output: replies.coach });
+  });
+});
+
 describe("abort", () => {
+  it("while the settings are read sends nothing and logs nothing", async () => {
+    const { gateway, invoke, calls, settings } = setUp([reply(replies.coach)]);
+    const controller = new AbortController();
+    settings.get.mockImplementation(async () => {
+      controller.abort();
+      return false;
+    });
+    const failure = gateway.complete("coach", inputs.coach, { signal: controller.signal });
+    await expect(failure).rejects.toMatchObject({ name: "AbortError" });
+    expect(invoke).not.toHaveBeenCalled();
+    expect(calls).toEqual([]);
+  });
+
+  it.each([
+    ["an answer", reply(replies.coach)],
+    ["a failure", { rejects: { kind: "http", status: 500 } }],
+    ["broken JSON", { rejects: { kind: "invalid_json" } }],
+  ])("while %s is being logged rejects", async (_name, answer) => {
+    const { gateway, invoke, callLog } = setUp([answer, reply(replies.coach)]);
+    const controller = new AbortController();
+    callLog.add.mockImplementation(async () => {
+      controller.abort();
+      return undefined;
+    });
+    const failure = gateway.complete("coach", inputs.coach, { signal: controller.signal });
+    await expect(failure).rejects.toMatchObject({ name: "AbortError" });
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
+
   it("before the call makes none", async () => {
     const { gateway, invoke, calls } = setUp([reply(replies.coach)]);
     const failure = gateway.complete("coach", inputs.coach, { signal: AbortSignal.abort() });
@@ -470,6 +580,7 @@ describe("call log", () => {
     const { gateway, callLog } = setUp([reply(replies.coach)]);
     callLog.add.mockRejectedValue(new Error("disk full"));
     await expect(gateway.complete("coach", inputs.coach)).resolves.toMatchObject({ output: replies.coach });
-    expect(warn).toHaveBeenCalledOnce();
+    // Exactly this: anything more could carry the learner's text into the console.
+    expect(warn).toHaveBeenCalledExactlyOnceWith("The AI call could not be written to the log");
   });
 });
