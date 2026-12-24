@@ -1,6 +1,37 @@
 import type { Correction } from "@/engine/correction";
 import type { L1 } from "@/ports/ai-gateway";
-import { languageToolSays, TEXT } from "./messages";
+import { TEXT } from "./messages";
+
+/** LanguageTool names one of possibly several corrections, so it is "for example". */
+function LanguageToolSays({ l1, wrong, right }: { l1: L1; wrong: string; right: string }) {
+  const quoted = (words: string) => (
+    <>
+      {l1 === "es" ? "«" : "“"}
+      <span lang="de">{words}</span>
+      {l1 === "es" ? "»" : "”"}
+    </>
+  );
+  const start =
+    l1 === "es"
+      ? "LanguageTool propone otra cosa, por ejemplo "
+      : "LanguageTool suggests something else, for example ";
+  return (
+    <p lang={l1}>
+      {start}
+      {right ? (
+        <>
+          {quoted(right)}
+          {l1 === "es" ? " en lugar de " : " instead of "}
+        </>
+      ) : l1 === "es" ? (
+        "quitar "
+      ) : (
+        "leaving out "
+      )}
+      {quoted(wrong)}.
+    </p>
+  );
+}
 
 interface CorrectionsProps {
   shown: Correction[];
@@ -44,9 +75,7 @@ export function Corrections({ shown, more, l1, revealed }: CorrectionsProps) {
                 )}
                 <p lang={l1}>{correction.rule}</p>
                 {correction.languageToolSays?.map((other, j) => (
-                  <p key={j} lang={l1}>
-                    {languageToolSays(l1, other.wrong, other.right)}
-                  </p>
+                  <LanguageToolSays key={j} l1={l1} wrong={other.wrong} right={other.right} />
                 ))}
               </>
             )}

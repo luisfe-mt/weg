@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import type { WriteTask } from "@/content/types";
 import type { CorrectionResult } from "@/engine/correction";
@@ -8,6 +9,9 @@ import { checkText, storedFeedback, type Check } from "./check";
 import { Corrections } from "./Corrections";
 import { Editor } from "./Editor";
 import { COACH_FAILURES, TEXT } from "./messages";
+
+/** A save that takes longer than this is reported, so that the block can still be finished. */
+const SAVE_WAIT_MS = 5000;
 
 type Feedback = Check & { text: string; result: Extract<CorrectionResult, { kind: "feedback" }> };
 
@@ -21,7 +25,7 @@ const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`
 const clockFace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 export function TaskForm(props: BlockProps & { task: WriteTask }) {
-  const { task, sublevel, l1, services, paused, secondsDone, onDone } = props;
+  const { task, block, sublevel, l1, services, paused, secondsDone, onDone } = props;
   const [draft, setDraft] = useState("");
   const [gloss, setGloss] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -35,21 +39,35 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   const [checks, setChecks] = useState(0);
   const [revealed, setRevealed] = useState(false);
   const [empty, setEmpty] = useState(false);
+  /** The last text the learner submitted: the summary line is about this one. */
+  const [submitted, setSubmitted] = useState<string>();
+  const [unchanged, setUnchanged] = useState(false);
+  const [savedText, setSavedText] = useState("");
   const [saveFailed, setSaveFailed] = useState(false);
+  const [finishing, setFinishing] = useState(false);
+  /** "Finish block" found the text unsaved and said so; a second press leaves it. */
+  const [refused, setRefused] = useState(false);
   const [logFailed, setLogFailed] = useState(false);
 
   const running = useRef<AbortController>(undefined);
-  const kept = useRef("");
+  const stored = useRef("");
+  const pending = useRef<{ text: string; done: Promise<boolean> }>(undefined);
+  const warned = useRef<string>(undefined);
+  const busy = useRef(false);
+  const pauses = useRef(0);
+  /** Numbers the saves: a slow old one must not speak for a newer text. */
+  const newest = useRef(0);
   const logged = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
-  const toFocus = useRef(false);
+  const status = useRef<HTMLDivElement>(null);
+  const toFocus = useRef<"heading" | "status">(undefined);
 
   const started = feedback !== undefined;
   const done = revealed || checks === 2;
-  const left = Math.max(0, task.minutes * 60 - elapsed);
+  const left = Math.max(0, block.minutes * 60 - elapsed);
 
-  async function save(text: string, stored: Attempt["feedback"]) {
-    kept.current = text;
+  async function save(text: string, checked: Attempt["feedback"]): Promise<boolean> {
+    const number = ++newest.current;
     try {
       await services.attempts.save({
         at: services.clock.now().toISOString(),
@@ -57,26 +75,54 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         kind: "writing",
         taskId: task.id,
         response: text,
-        feedback: stored,
+        feedback: checked,
       });
-      setSaveFailed(false);
     } catch {
-      kept.current = "";
-      setSaveFailed(true);
+      // Feedback that cannot be saved does not matter here if the text itself already is.
+      if (number === newest.current) setSaveFailed(stored.current !== text);
+      return false;
     }
+    stored.current = text;
+    setSavedText(text);
+    if (number === newest.current) setSaveFailed(false);
+    return true;
   }
 
-  /** Saves what has been typed, unless that very text is saved already. */
-  async function keep(text: string) {
-    if (text.trim() && text !== kept.current) await save(text, null);
+  /** Saves what has been typed, unless that very text is saved or being saved. */
+  function keep(text: string): Promise<boolean> {
+    if (text === stored.current) setSaveFailed(false);
+    if (!text.trim() || text === stored.current) return Promise.resolve(true);
+    if (pending.current?.text === text) return pending.current.done;
+    const done = save(text, null).finally(() => {
+      if (pending.current?.done === done) pending.current = undefined;
+    });
+    pending.current = { text, done };
+    return done;
+  }
+
+  function inTime(saving: Promise<boolean>): Promise<boolean> {
+    return new Promise((resolve) => {
+      const late = setTimeout(() => {
+        setSaveFailed(true);
+        resolve(false);
+      }, SAVE_WAIT_MS);
+      void saving.then((ok) => {
+        clearTimeout(late);
+        resolve(ok);
+      });
+    });
   }
 
   // However the block goes away, the text is saved and nothing is waited for any more.
+  const pausing = useRef(() => {});
   const leave = useRef(() => {});
   useEffect(() => {
+    pausing.current = () => void keep(draft.normalize("NFC"));
     leave.current = () => {
       running.current?.abort();
-      void keep(draft.normalize("NFC"));
+      const text = draft.normalize("NFC");
+      // Nobody is left to press anything, so a save that fails is tried once more here.
+      void keep(text).then((ok) => ok || keep(text));
     };
   });
   useEffect(() => () => leave.current(), []);
@@ -99,26 +145,47 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     return () => clearInterval(timer);
   }, [paused]);
 
+  // Saved at a pause, because the window can be closed or the session left from there.
+  useEffect(() => {
+    if (!paused) return;
+    pauses.current++;
+    pausing.current();
+  }, [paused]);
+
   // After a check and after "Show fixes", go to what has appeared.
   useEffect(() => {
-    if (paused || !toFocus.current) return;
-    toFocus.current = false;
-    heading.current?.focus();
+    const target = toFocus.current;
+    if (paused || !target) return;
+    // A moment later: on Resume the session puts the focus back where it was, after this effect.
+    const later = setTimeout(() => {
+      // Something newer may be waiting to appear; its own turn comes with the next render.
+      if (toFocus.current !== target) return;
+      toFocus.current = undefined;
+      (target === "status" ? status : heading).current?.focus();
+    });
+    return () => clearTimeout(later);
   }, [paused, feedback, unchecked, revealed]);
 
   async function submit() {
-    if (running.current || done) return;
+    if (running.current || busy.current || done) return;
     // Once, before anything else: the checkers count positions in this very text.
     const text = draft.normalize("NFC");
     setEmpty(!text.trim());
     if (!text.trim()) return;
+    setDraft(text);
+    setSubmitted(text);
+    setRefused(false);
+    setUnchecked(undefined);
+    // Checking the same text again is only worth it when a checker was missing.
+    const same = feedback?.text === text;
+    const nothingNew = same && !feedback.coachFailure && !feedback.toolFailed;
+    setUnchanged(nothingNew);
+    if (nothingNew) return;
     const abort = new AbortController();
     running.current = abort;
-    setDraft(text);
     setChecking(true);
-    setUnchecked(undefined);
     // Saved first, so that no failure or slow answer after this can lose the text.
-    await keep(text);
+    await inTime(keep(text));
     let check: Check | "broken";
     try {
       check = await checkText(text, { services, sublevel, l1 }, abort.signal);
@@ -128,11 +195,16 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     if (abort.signal.aborted) return;
     running.current = undefined;
     setChecking(false);
-    toFocus.current = true;
-    if (check === "broken" || check.result.kind === "no-feedback") return setUnchecked(check);
+    // With no feedback there is no heading to go to, so the focus goes to the message.
+    if (check === "broken" || check.result.kind === "no-feedback") {
+      toFocus.current = "status";
+      return setUnchecked(check);
+    }
+    toFocus.current = "heading";
     const { result } = check;
     setFeedback({ ...check, result, text });
-    setChecks((n) => n + 1);
+    // Only a changed text uses up the resubmit.
+    if (!same) setChecks((n) => n + 1);
     // A second check finds the same mistakes again, so only one of the two goes into the log.
     if (result.log.length > 0 && !logged.current) {
       logged.current = true;
@@ -141,20 +213,41 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     await save(text, storedFeedback(result));
   }
 
-  function finish() {
-    leave.current();
-    if (!feedback) {
-      const words = countWords(draft);
-      return onDone(words ? `${counted(words, "word")}, not checked` : "No text written");
-    }
-    const { text, result, coachFailure, toolFailed } = feedback;
+  /** The line is about the text submitted last, or what is typed if nothing was. */
+  function summary(): string {
+    const text = submitted ?? draft;
+    const words = countWords(text);
+    if (!words) return "No text written";
+    if (feedback?.text !== text) return `${counted(words, "word")}, not checked`;
+    const { result, coachFailure, toolFailed } = feedback;
     const part = coachFailure || toolFailed ? ", checked in part" : "";
     const corrections = counted(result.shown.length + result.more, "correction");
-    onDone(`${counted(countWords(text), "word")}, ${corrections}${part}`);
+    return `${counted(words, "word")}, ${corrections}${part}`;
+  }
+
+  async function finish() {
+    if (busy.current) return;
+    busy.current = true;
+    running.current?.abort();
+    running.current = undefined;
+    setChecking(false);
+    setFinishing(true);
+    const text = draft.normalize("NFC");
+    const before = pauses.current;
+    const ok = await inTime(keep(text));
+    busy.current = false;
+    setFinishing(false);
+    // The learner paused while it saved: they are not finishing any more.
+    if (pauses.current !== before) return;
+    if (!ok && warned.current !== text) {
+      warned.current = text;
+      return setRefused(true);
+    }
+    onDone(summary());
   }
 
   function reveal() {
-    toFocus.current = true;
+    toFocus.current = "heading";
     setRevealed(true);
   }
 
@@ -167,7 +260,9 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
 
   return (
     <div className="flex flex-col items-start gap-4">
-      <p className="text-muted-foreground">{task.format}</p>
+      <p lang="de" className="text-muted-foreground">
+        {task.format}
+      </p>
       <p id="write-instructions" lang="de" className="text-2xl">
         {task.instructions}
       </p>
@@ -197,9 +292,12 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       <Editor
         value={draft}
         l1={l1}
-        readOnly={checking || done}
+        readOnly={checking || finishing || done}
         describedBy="write-instructions"
-        onChange={setDraft}
+        onChange={(value) => {
+          setDraft(value);
+          setUnchanged(false);
+        }}
         onSubmit={submit}
       />
       <p className="text-muted-foreground">
@@ -207,9 +305,17 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       </p>
 
       {/* Always there, so that a screen reader announces what appears in it. */}
-      <div role="status" lang={l1} className="text-lg">
+      <div
+        ref={status}
+        tabIndex={-1}
+        role="status"
+        lang={l1}
+        className="rounded-sm text-lg focus-visible:outline-2 focus-visible:outline-ring"
+      >
         {empty && !draft.trim() && <p>{TEXT.empty[l1]}</p>}
         {checking && <p>{TEXT.checking[l1]}</p>}
+        {finishing && <p>{TEXT.saving[l1]}</p>}
+        {unchanged && <p>{TEXT.unchanged[l1]}</p>}
         {unchecked && (
           <>
             {unchecked !== "broken" && unchecked.coachFailure && <p>{COACH_FAILURES[unchecked.coachFailure][l1]}</p>}
@@ -219,7 +325,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         )}
       </div>
 
-      {(feedback || unchecked) && (
+      {feedback && (
         <section aria-labelledby="write-feedback" className="flex w-full flex-col items-start gap-4">
           <h2
             id="write-feedback"
@@ -229,21 +335,17 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
           >
             {revealed ? "Fixes" : "Feedback"}
           </h2>
-          {feedback && (
-            <>
-              {feedback.coachFailure && (
-                <div lang={l1}>
-                  <p>{COACH_FAILURES[feedback.coachFailure][l1]}</p>
-                  <p>{TEXT.coachMissing[l1]}</p>
-                </div>
-              )}
-              {feedback.toolFailed && <p lang={l1}>{TEXT.toolMissing[l1]}</p>}
-              <p lang={l1} className="text-lg">
-                {found === 0 ? noneFound[l1] : revealed ? TEXT.fixesShown[l1] : TEXT.hintsFirst[l1]}
-              </p>
-              <Corrections shown={feedback.result.shown} more={feedback.result.more} l1={l1} revealed={revealed} />
-            </>
+          {feedback.coachFailure && (
+            <div lang={l1}>
+              <p>{COACH_FAILURES[feedback.coachFailure][l1]}</p>
+              <p>{TEXT.coachMissing[l1]}</p>
+            </div>
           )}
+          {feedback.toolFailed && <p lang={l1}>{TEXT.toolMissing[l1]}</p>}
+          <p lang={l1} className="text-lg">
+            {found === 0 ? noneFound[l1] : revealed ? TEXT.fixesShown[l1] : TEXT.hintsFirst[l1]}
+          </p>
+          <Corrections shown={feedback.result.shown} more={feedback.result.more} l1={l1} revealed={revealed} />
         </section>
       )}
 
@@ -252,6 +354,21 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
           {TEXT.textNotSaved[l1]}
         </p>
       )}
+      {refused && saveFailed && (
+        <p role="alert" lang={l1}>
+          {TEXT.finishAnyway[l1]}
+        </p>
+      )}
+      {/* The session hides the block while paused, so this is shown outside it. */}
+      {paused &&
+        draft.trim() &&
+        draft.normalize("NFC") !== savedText &&
+        createPortal(
+          <p role="alert" lang={l1} className="fixed inset-x-0 bottom-0 border-t-2 border-destructive bg-background p-4">
+            {(saveFailed ? TEXT.pausedNotSaved : TEXT.pausedSaving)[l1]}
+          </p>,
+          document.body,
+        )}
       {logFailed && (
         <p role="alert" lang={l1}>
           {TEXT.errorsNotSaved[l1]}
@@ -276,7 +393,14 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
             Show fixes
           </Button>
         )}
-        <Button size="lg" variant="outline" className="focus-visible:ring-ring" onKeyDown={ignoreRepeat} onClick={finish}>
+        <Button
+          size="lg"
+          variant="outline"
+          className="focus-visible:ring-ring"
+          aria-disabled={finishing}
+          onKeyDown={ignoreRepeat}
+          onClick={finish}
+        >
           Finish block
         </Button>
       </div>

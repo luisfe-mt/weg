@@ -60,6 +60,23 @@ export const TEXT = {
     en: "Your text could not be saved. Copy it before you leave Weg.",
     es: "No se ha podido guardar tu texto. Cópialo antes de salir de Weg.",
   },
+  saving: { en: "Saving your text…", es: "Guardando tu texto…" },
+  pausedSaving: {
+    en: "Your text is not saved yet. Wait a moment before you leave.",
+    es: "Tu texto todavía no está guardado. Espera un momento antes de salir.",
+  },
+  finishAnyway: {
+    en: "Your text is not saved. Press “Finish block” again to finish without it.",
+    es: "Tu texto no está guardado. Pulsa «Finish block» otra vez para terminar sin él.",
+  },
+  pausedNotSaved: {
+    en: "Your text could not be saved. Press “Resume” and copy it before you leave.",
+    es: "No se ha podido guardar tu texto. Pulsa «Resume» y cópialo antes de salir.",
+  },
+  unchanged: {
+    en: "Your text has not changed. Change it, then submit again.",
+    es: "Tu texto no ha cambiado. Cámbialo y vuelve a enviarlo.",
+  },
   errorsNotSaved: {
     en: "Your mistakes could not be added to your error list.",
     es: "No se han podido añadir tus errores a tu lista de errores.",
@@ -105,13 +122,3 @@ export const COACH_FAILURES: Record<CoachFailure, Words> = {
   },
   failed: { en: "The Coach could not be used.", es: "No se ha podido usar el Coach." },
 };
-
-/** LanguageTool names one of possibly several corrections, so it is "for example". */
-export function languageToolSays(l1: L1, wrong: string, right: string): string {
-  if (l1 === "es") {
-    const what = right ? `«${right}» en lugar de «${wrong}»` : `quitar «${wrong}»`;
-    return `LanguageTool propone otra cosa, por ejemplo ${what}.`;
-  }
-  const what = right ? `“${right}” instead of “${wrong}”` : `leaving out “${wrong}”`;
-  return `LanguageTool suggests something else, for example ${what}.`;
-}
