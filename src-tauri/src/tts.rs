@@ -6,13 +6,16 @@
 use serde::Serialize;
 use tauri::{async_runtime::spawn_blocking, ipc::Response};
 use windows::{
-    Media::SpeechSynthesis::{SpeechSynthesizer, VoiceInformation},
+    Media::SpeechSynthesis::{SpeechSynthesisStream, SpeechSynthesizer, VoiceInformation},
     Storage::Streams::DataReader,
     core::HSTRING,
 };
 
-/// Enough for a long reading text. More would make minutes of sound and tens of megabytes.
-const MAX_CHARS: usize = 5000;
+/// A text of lesson 1 has at most 125 words, about 700 letters.
+const MAX_CHARS: usize = 2000;
+/// Letters alone do not bound the sound: digits are read as long numbers. Windows makes 32 kB a
+/// second, and 132 words at half speed came to 3.2 MB.
+const MAX_WAV_BYTES: u64 = 16 * 1024 * 1024;
 const MIN_SPEED: f64 = 0.5;
 const MAX_SPEED: f64 = 2.0;
 
@@ -69,7 +72,25 @@ fn status(engine: &dyn Engine) -> Result<Status, SpeechError> {
     })
 }
 
+/// Without control characters: Windows drops everything after a NUL. Line breaks and tabs stay
+/// word breaks.
+fn spoken_text(text: &str) -> String {
+    text.chars()
+        .map(|c| if c.is_whitespace() { ' ' } else { c })
+        .filter(|c| !c.is_control())
+        .collect()
+}
+
+/// How many bytes to copy out of Windows, checked before any memory is taken for them.
+fn readable_size(size: u64) -> Result<u32, SpeechError> {
+    u32::try_from(size)
+        .ok()
+        .filter(|_| size <= MAX_WAV_BYTES)
+        .ok_or(SpeechError::TooLong)
+}
+
 fn synthesize(engine: &dyn Engine, text: &str, speed: f64) -> Result<Vec<u8>, SpeechError> {
+    let text = spoken_text(text);
     if text.trim().is_empty() || !(MIN_SPEED..=MAX_SPEED).contains(&speed) {
         return Err(SpeechError::BadRequest);
     }
@@ -77,28 +98,42 @@ fn synthesize(engine: &dyn Engine, text: &str, speed: f64) -> Result<Vec<u8>, Sp
         return Err(SpeechError::TooLong);
     }
     let voice = german_voice(engine.voices()?).ok_or(SpeechError::NoVoice)?;
-    engine.speak(&voice.id, text, speed)
+    engine.speak(&voice.id, &text, speed)
 }
 
 struct Windows;
 
 fn installed() -> windows::core::Result<Vec<VoiceInformation>> {
-    Ok(SpeechSynthesizer::AllVoices()?.into_iter().collect())
+    let all = SpeechSynthesizer::AllVoices()?;
+    // Not `into_iter()`: it unwraps inside, and a panic ends a release build.
+    (0..all.Size()?).map(|i| all.GetAt(i)).collect()
 }
 
-fn wav(voice: &VoiceInformation, text: &str, speed: f64) -> windows::core::Result<Vec<u8>> {
+fn speech_stream(
+    voice: &VoiceInformation,
+    text: &str,
+    speed: f64,
+) -> windows::core::Result<SpeechSynthesisStream> {
     let synthesizer = SpeechSynthesizer::new()?;
     synthesizer.SetVoice(voice)?;
     synthesizer.Options()?.SetSpeakingRate(speed)?;
-    let stream = synthesizer
+    synthesizer
         .SynthesizeTextToStreamAsync(&HSTRING::from(text))?
-        .join()?;
+        .join()
+}
+
+fn read(stream: &SpeechSynthesisStream, size: u32) -> windows::core::Result<Vec<u8>> {
     let reader = DataReader::CreateDataReader(&stream.GetInputStreamAt(0)?)?;
-    // A size that does not fit reads nothing, and the player then reports a broken file.
-    let size = u32::try_from(stream.Size()?).unwrap_or(0);
     let mut bytes = vec![0; reader.LoadAsync(size)?.join()? as usize];
     reader.ReadBytes(&mut bytes)?;
     Ok(bytes)
+}
+
+fn wav(voice: &VoiceInformation, text: &str, speed: f64) -> Result<Vec<u8>, SpeechError> {
+    let failed = |_: windows::core::Error| SpeechError::Failed;
+    let stream = speech_stream(voice, text, speed).map_err(failed)?;
+    let size = readable_size(stream.Size().map_err(failed)?)?;
+    read(&stream, size).map_err(failed)
 }
 
 impl Engine for Windows {
@@ -121,7 +156,7 @@ impl Engine for Windows {
             .iter()
             .find(|v| v.Id().is_ok_and(|found| found == id))
             .ok_or(SpeechError::Failed)?;
-        wav(voice, text, speed).map_err(|_| SpeechError::Failed)
+        wav(voice, text, speed)
     }
 }
 
@@ -251,7 +286,7 @@ mod tests {
         let engine = Fake::new(&[HEDDA]);
         // Two bytes each: the limit counts letters.
         let longest = "ü".repeat(MAX_CHARS);
-        assert_eq!(MAX_CHARS, 5000);
+        assert_eq!(MAX_CHARS, 2000);
         synthesize(&engine, &longest, MIN_SPEED).unwrap();
         synthesize(&engine, "a", MAX_SPEED).unwrap();
         assert_eq!(
@@ -272,6 +307,26 @@ mod tests {
             );
         }
         assert_eq!(engine.spoken.borrow().len(), 2);
+    }
+
+    #[test]
+    fn control_characters_never_reach_the_voice() {
+        let engine = Fake::new(&[HEDDA]);
+        synthesize(&engine, "Ein\0s\u{7}\r\nzwei\tdrei\u{9f}.", 1.0).unwrap();
+        assert_eq!(engine.spoken.borrow()[0].1, "Eins  zwei drei.");
+        assert_eq!(
+            synthesize(&engine, "\0\u{1b}", 1.0),
+            Err(SpeechError::BadRequest)
+        );
+    }
+
+    #[test]
+    fn a_sound_over_16_mb_is_not_read() {
+        assert_eq!(MAX_WAV_BYTES, 16_777_216);
+        assert_eq!(readable_size(MAX_WAV_BYTES), Ok(16_777_216));
+        for size in [MAX_WAV_BYTES + 1, u64::from(u32::MAX) + 1] {
+            assert_eq!(readable_size(size), Err(SpeechError::TooLong));
+        }
     }
 
     #[test]

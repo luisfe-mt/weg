@@ -8,6 +8,8 @@ const ADD_GERMAN_VOICE = {
 
 /** Enough to replay the lines of one block; older sound is dropped to free memory. */
 const CLIPS_KEPT = 20;
+/** Also a limit on their size. Rust refuses a sound over 16 MB, so two of the largest fit. */
+const BYTES_KEPT = 32 * 1024 * 1024;
 
 /**
  * Speech with the voice built into Windows. Rust makes the sound and keeps no file; it is held
@@ -16,6 +18,7 @@ const CLIPS_KEPT = 20;
 export function createWindowsSpeech(invoke: typeof tauriInvoke = tauriInvoke): SpeechOutput {
   const clips = new Map<string, Blob>();
   let made = 0;
+  let bytes = 0;
   let stop = () => {};
 
   return {
@@ -39,15 +42,22 @@ export function createWindowsSpeech(invoke: typeof tauriInvoke = tauriInvoke): S
       if (!(wav instanceof ArrayBuffer)) throw new Error("Speech failed: no sound");
       const path = `speech:${++made}`;
       clips.set(path, new Blob([wav], { type: "audio/wav" }));
-      clips.delete(`speech:${made - CLIPS_KEPT}`);
+      bytes += wav.byteLength;
+      // A Map lists the oldest first.
+      for (const [old, sound] of clips) {
+        if (clips.size <= CLIPS_KEPT && bytes <= BYTES_KEPT) break;
+        clips.delete(old);
+        bytes -= sound.size;
+      }
       return { path };
     },
 
     play: async (clip, { signal } = {}) => {
-      stop();
+      // A request that is cancelled or cannot run must not cut off the sound playing now.
+      if (signal?.aborted) return;
       const wav = clips.get(clip.path);
       if (!wav) throw new Error("This sound can no longer be played");
-      if (signal?.aborted) return;
+      stop();
       const url = URL.createObjectURL(wav);
       const audio = new Audio(url);
       let finish = () => {};
