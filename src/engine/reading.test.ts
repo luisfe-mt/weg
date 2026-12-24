@@ -82,6 +82,17 @@ describe("getTodaysText", () => {
     ]);
   });
 
+  it("lists the sublevel's words and today's new ones when the learner knows too many", async () => {
+    const { deps, asked } = setup([aiError("offline")]);
+    deps.known = createKnownLemmas(Array.from({ length: 900 }, (_, i) => `w${i}`));
+    await getTodaysText(input, deps);
+
+    expect(asked()[0]).toMatchObject({
+      allowedWordsAre: "this sublevel's theme words only",
+      allowedWords: ["dort", "neu", "weil"],
+    });
+  });
+
   it("counts today's new words and the closed-class words as known", async () => {
     const { deps } = setup([reply("Die neu weil ich. ".repeat(12))]);
     expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", coverage: 1, unknown: [] });

@@ -1,0 +1,102 @@
+// @vitest-environment node
+// The Generator eval measures what a learner gets: these tests hold it to the app's rules.
+// No model is called: the client is a fake.
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import type { GeneratorInput } from "../../src/ports/ai-gateway.ts";
+import { RateLimitedClient } from "../lib/client.ts";
+import { loadPrompt, loadSpecs } from "../lib/data.ts";
+import { runGenerator } from "./generator.ts";
+
+const specs = loadSpecs();
+
+/** Runs gold cases, by default the first, an A1 one, against a model that always gives `reply`. */
+async function run(reply: Record<string, string> | undefined, sample: number | undefined = 1) {
+  const calls: Array<{ input: GeneratorInput; turn: number; accept: (o: Record<string, unknown>) => boolean }> = [];
+  const client = {
+    chatJson: async (
+      messages: Array<{ content: string }>,
+      _maxTokens: number,
+      accept: (o: Record<string, unknown>) => boolean,
+      turn: number,
+    ) => {
+      calls.push({ input: JSON.parse(messages[1]!.content) as GeneratorInput, turn, accept });
+      return reply;
+    },
+  } as unknown as RateLimitedClient;
+  const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample, log: () => {} });
+  return { result, calls };
+}
+
+describe("the Generator eval", () => {
+  it("asks as the app does: its length and text type, one grammar point, the theme in German", async () => {
+    // A sample of 0 is every gold case: run() would take undefined for the default of 1.
+    const { calls } = await run(undefined, 0);
+    expect(calls[0]!.input).toMatchObject({
+      words: 50,
+      textType: "description",
+      allowedWordsAre: "every word the learner knows",
+    });
+
+    let titled = 0;
+    for (const { input } of calls) {
+      const spec = specs.get(input.sublevel)!;
+      expect(input.grammar).toHaveLength(1);
+      expect(spec.grammar.map((g) => g.id)).toContain(input.grammar[0]!.id);
+      // A gold theme that is a curriculum theme goes as its German title, never as its id.
+      expect(spec.themes.map((t) => t.id)).not.toContain(input.theme);
+      if (spec.themes.some((t) => t.title.de === input.theme)) titled++;
+    }
+    expect(titled).toBeGreaterThan(0);
+  });
+
+  it("gives up after one unusable answer, as the app does", async () => {
+    const { result, calls } = await run(undefined);
+    expect(calls).toHaveLength(1);
+    expect(result).toMatchObject({ score: 0, invalid: 1 });
+  });
+
+  it("tries 3 times and fails a text more than twice as long as asked", async () => {
+    const { result, calls } = await run({ title: "Ich", text: "ich ".repeat(101) });
+    expect(calls.map((call) => call.turn)).toEqual([0, 1, 2]);
+    expect(result).toMatchObject({ score: 0, invalid: 0 });
+  });
+
+  it("passes a text the app would show: cleaned, and with a listed name", async () => {
+    // The zero-width space goes when the text is cleaned, as the app cleans it.
+    const { result, calls } = await run({ title: "Berlin", text: "I\u200Bch bin in Berlin. ".repeat(8) });
+    expect(calls).toHaveLength(1);
+    expect(result.score).toBe(1);
+  });
+
+  it("accepts a reply only with a title and a text, as the app does", async () => {
+    const { accept } = (await run(undefined)).calls[0]!;
+    expect(accept({ title: "T", text: "x" })).toBe(true);
+    expect(accept({ text: "x" })).toBe(false);
+    expect(accept({ title: "T", text: " " })).toBe(false);
+  });
+});
+
+describe("the eval's reply cache", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("answers the same request again only for the same turn", async () => {
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    vi.stubGlobal("fetch", fetch);
+    const cache = mkdtempSync(path.join(tmpdir(), "weg-evals-"));
+    const model = { id: "m", provider: "p", baseUrl: "https://x.invalid", free: true, tokensPerMinute: 1e12 };
+    const client = new RateLimitedClient(model, "not-a-key", cache);
+    const ask = (turn: number) => client.chatJson([{ role: "user", content: "x" }], 10, () => true, turn);
+    try {
+      await ask(0);
+      await ask(0);
+      expect(fetch).toHaveBeenCalledTimes(1);
+      await ask(1);
+      expect(fetch).toHaveBeenCalledTimes(2);
+    } finally {
+      rmSync(cache, { recursive: true, force: true });
+    }
+  });
+});
