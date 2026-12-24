@@ -8,7 +8,8 @@
         "a": "v-nur",
         "b": "v-gibt-es-nicht",
         "source": "openthesaurus",
-        "url": "https://www.openthesaurus.de/synonyme/nur"
+        "url": "https://www.openthesaurus.de/synonyme/nur",
+        "judged": "0123456789"
       }
     ]
   }

@@ -7250,6 +7250,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Toten",
+      "adjectival": true,
       "themes": [
         "medien-nachrichten"
       ],
@@ -8002,6 +8003,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Angeklagten",
+      "adjectival": true,
       "themes": [
         "medien-nachrichten"
       ],
@@ -8380,6 +8382,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Beschäftigten",
+      "adjectival": true,
       "themes": [
         "arbeit-praktikum"
       ],
@@ -8995,6 +8998,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Betroffenen",
+      "adjectival": true,
       "themes": [
         "medien-nachrichten"
       ],
@@ -12627,6 +12631,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Bekannten",
+      "adjectival": true,
       "themes": [
         "leben-im-ausland"
       ],
@@ -12652,6 +12657,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Verwandten",
+      "adjectival": true,
       "themes": [
         "leben-im-ausland"
       ],
@@ -12677,6 +12683,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Erwachsenen",
+      "adjectival": true,
       "themes": [
         "gesundheit-lebensstil"
       ],
@@ -12829,6 +12836,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Vorgesetzten",
+      "adjectival": true,
       "themes": [
         "arbeit-praktikum"
       ],
@@ -12856,6 +12864,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Arbeitslosen",
+      "adjectival": true,
       "themes": [
         "medien-nachrichten"
       ],

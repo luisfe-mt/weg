@@ -8,13 +8,15 @@
         "a": "v-nur",
         "b": "v-lediglich",
         "source": "openthesaurus",
-        "url": "https://www.openthesaurus.de/synonyme/nur"
+        "url": "https://www.openthesaurus.de/synonyme/nur",
+        "judged": "0123456789"
       },
       {
         "a": "v-lediglich",
         "b": "v-nur",
         "source": "openthesaurus",
-        "url": "https://www.openthesaurus.de/synonyme/nur"
+        "url": "https://www.openthesaurus.de/synonyme/nur",
+        "judged": "0123456789"
       }
     ]
   }

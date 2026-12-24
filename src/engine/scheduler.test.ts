@@ -588,12 +588,11 @@ describe("another right word", () => {
     ["gern", "gerne"],
     ["vorn", "vorne"],
     ["drin", "darin"],
-  ])("grades the other spelling of %s, %s, as a slip, not as another word", (one, two) => {
+  ])("takes the other spelling of %s, %s, for a right word only when the list names it", (one, two) => {
     for (const [card, typed] of [[one, two], [two, one]] as const) {
-      expect(gradeTyped(real(card), typed, new Set([one, two]), vocabulary, () => true)).toEqual({
-        rating: "hard",
-        reasons: ["typo"],
-      });
+      const others = new Set([one, two]);
+      expect(gradeTyped(real(card), typed, others, vocabulary, () => true)).toEqual({ otherWord: real(typed) });
+      expect(gradeTyped(real(card), typed, others, vocabulary, noPairs)).toEqual({ rating: "hard", reasons: ["typo"] });
     }
   });
 
@@ -620,6 +619,106 @@ describe("another right word", () => {
   });
 });
 
+describe("a noun declined like an adjective", () => {
+  const declined = (lemma: string, plural: string): VocabularyItem => ({
+    ...base,
+    id: `v-${lemma}`,
+    lemma,
+    frequencyRank: 1,
+    pos: "noun",
+    article: "der",
+    plural,
+    adjectival: true,
+  });
+  // The two ways curriculum/ writes such a card: the lemma with -r, or without.
+  const refugee = declined("Geflüchteter", "Geflüchtete");
+  const chair = declined("Vorsitzende", "Vorsitzenden");
+  const flight = noun("Flüchtling", "der", "Flüchtlinge");
+  const course = [refugee, chair, flight];
+  const others = new Set(["Geflüchteter", "Vorsitzende", "Flüchtling"]);
+  const grade = (item: VocabularyItem, typed: string) => gradeTyped(item, typed, others, course, () => true);
+
+  it.each([
+    "der Geflüchtete, die Geflüchteten",
+    "die Geflüchtete, die Geflüchteten",
+    "Der Geflüchtete, Die Geflüchteten",
+    "ein Geflüchteter, die Geflüchteten",
+    "eine Geflüchtete, die Geflüchteten",
+    "der Geflüchtete, Geflüchtete",
+    "der Geflüchtete, Geflüchteten",
+  ])("rates %s good", (typed) => {
+    expect(grade(refugee, typed)).toEqual({ rating: "good", reasons: [] });
+  });
+
+  it.each([
+    ["der Geflüchteter, die Geflüchteten", ["article"]],
+    ["die Geflüchteter, die Geflüchteten", ["article"]],
+    ["ein Geflüchtete, die Geflüchteten", ["article"]],
+    ["eine Geflüchteter, die Geflüchteten", ["article"]],
+    ["das Geflüchtete, die Geflüchteten", ["article"]],
+    // Without an article, as for any noun.
+    ["Geflüchteter, die Geflüchteten", ["article"]],
+    ["Geflüchtete, die Geflüchteten", ["article"]],
+    // Without the plural, as for any noun.
+    ["der Geflüchtete", ["plural"]],
+    ["ein Geflüchteter", ["plural"]],
+    ["der Geflüchtete die", ["plural"]],
+    ["Geflüchteter", ["article", "plural"]],
+    ["der Geflüchtete, die Geflüchtete", ["plural"]],
+    ["der Geflüchtete, die Geflüchteter", ["plural"]],
+    ["der Geflüchtet, die Geflüchteten", ["typo"]],
+    ["der geflüchtete, die Geflüchteten", ["typo"]],
+    ["Geflüchtet, die Geflüchteten", ["article", "typo"]],
+    ["Geflüchtetet, die Geflüchteten", ["article", "typo"]],
+    ["das Geflüchtet, die Geflüchteten", ["article", "typo"]],
+  ])("rates %s hard", (typed, reasons) => {
+    expect(grade(refugee, typed)).toEqual({ rating: "hard", reasons });
+  });
+
+  // The last one is two letters from the form that goes with "ein".
+  it.each(["die Geflüchteten", "der Student", "", "ein Geflüchtet, die Geflüchteten"])("rates %o wrong", (typed) => {
+    expect(grade(refugee, typed)).toEqual({ rating: "again", reasons: [] });
+  });
+
+  it("reads a card written without the -r the same way", () => {
+    for (const typed of ["der Vorsitzende", "die Vorsitzende", "ein Vorsitzender", "eine Vorsitzende"]) {
+      expect(grade(chair, `${typed}, die Vorsitzenden`)).toEqual({ rating: "good", reasons: [] });
+    }
+    expect(grade(chair, "der Vorsitzender, die Vorsitzenden")).toEqual({ rating: "hard", reasons: ["article"] });
+  });
+
+  it("never shows the wrong form as the answer", () => {
+    expect([refugee, chair].map(germanForm)).toEqual([
+      "der Geflüchtete, die Geflüchteten",
+      "der Vorsitzende, die Vorsitzenden",
+    ]);
+  });
+
+  it.each([
+    "der Geflüchtete",
+    "die Geflüchtete",
+    "ein Geflüchteter",
+    "Geflüchteter",
+    "Geflüchtete",
+    "der geflüchtete",
+    "der Geflüchtete, die Geflüchteten",
+  ])("takes %s for another right word on a paired card", (typed) => {
+    expect(grade(flight, typed)).toEqual({ otherWord: refugee });
+  });
+
+  it.each([
+    "der Geflüchteter",
+    "ein Geflüchtete",
+    "das Geflüchtete",
+    "die Geflüchteten",
+    "der Geflüchtete, die Geflüchtete",
+    "der Geflüchtete die",
+    "der Geflüchtet",
+  ])("does not take %s for another right word", (typed) => {
+    expect(grade(flight, typed)).toEqual({ rating: "again", reasons: [] });
+  });
+});
+
 describe("every word in curriculum/", () => {
   const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
 
@@ -636,7 +735,8 @@ describe("every word in curriculum/", () => {
           if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
       // Two letters apart in length is never a slip; skipping those keeps the test quick.
       if (Math.abs(other.length - item.lemma.length) > 1) continue;
-          const typed = own.replace(item.lemma, () => other);
+          const shown = item.pos === "noun" && item.adjectival ? item.lemma.replace(/r$/, "") : item.lemma;
+          const typed = own.replace(shown, () => other);
           if (item.pos === "adverb" && ADVERB_PAIRS.includes(`${item.lemma} <- ${other}`)) continue;
           if (rated(item, typed, lemmas, [], noPairs).reasons.includes("typo")) wrong.push(`${item.id} takes ${typed}`);
         }

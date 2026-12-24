@@ -7,7 +7,8 @@
       {
         "a": "v-sein-verb",
         "b": "v-lauten",
-        "verdict": "same"
+        "verdict": "same",
+        "judged": "0123456789"
       }
     ]
   }

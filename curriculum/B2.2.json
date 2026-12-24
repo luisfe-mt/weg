@@ -3313,6 +3313,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Angestellte",
+      "adjectival": true,
       "themes": [
         "arbeitsmarkt-berufswege"
       ],
@@ -10650,6 +10651,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Befragte",
+      "adjectival": true,
       "themes": [
         "zahlen-grafiken"
       ],
@@ -12952,6 +12954,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Freiwillige",
+      "adjectival": true,
       "themes": [
         "arbeitsmarkt-berufswege"
       ],

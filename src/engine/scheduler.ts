@@ -185,10 +185,49 @@ export function review(card: Card, rating: Rating, clock: Clock, answer: Answer)
 
 const withoutSich = (text: string) => text.replace(/^sich /i, "");
 
+/** "Geflüchtete", as after der and die. The lemma is that, or the form after ein, with -r. */
+const weakForm = (item: VocabularyItem) => item.lemma.replace(/r$/, "");
+
+/**
+ * An answer for a noun declined like an adjective (der Geflüchtete, ein Geflüchteter, die
+ * Geflüchteten), whose ending goes with the article before it.
+ */
+function readAdjectival(typed: string, item: VocabularyItem) {
+  const words = typed.split(/[\s,;/]+/).filter(Boolean);
+  const first = words[0]?.toLowerCase() ?? "";
+  const article = ["der", "die", "das", "ein", "eine"].includes(first) ? first : "";
+  if (article) words.shift();
+  const noun = words.shift() ?? "";
+  const die = words[0]?.toLowerCase() === "die";
+  if (die) words.shift();
+  const plural = words.join(" ");
+  const weak = weakForm(item);
+  const strong = `${weak}r`;
+  const expected = article === "" || article === "ein" ? strong : weak;
+  // "die" needs the -n; "zwei Geflüchtete" is a plural too.
+  const pluralRight = die ? plural === `${weak}n` : plural === weak || plural === `${weak}n`;
+  const pluralLeftOut = !die && plural === "";
+  return { article, noun, weak, strong, expected, pluralRight, pluralLeftOut };
+}
+
+function compareAdjectival(typed: string, item: VocabularyItem, others: ReadonlySet<string>): GradeReason[] | null {
+  const { article, noun, weak, strong, expected, pluralRight } = readAdjectival(typed, item);
+  // Both endings are the card's word; the wrong one for this article is an article mistake.
+  const own = noun === weak || noun === strong;
+  // The plural alone is not the singular.
+  const real = [...others, `${weak}n`];
+  // Without an article there is no telling which ending was meant, so a slip in either counts.
+  const reasons = own ? [] : (compareWord(noun, expected, real) ?? (article ? null : compareWord(noun, weak, real)));
+  if (!reasons) return null;
+  const fits = article !== "" && article !== "das" && (!own || noun === expected);
+  return [...(fits ? [] : (["article"] as const)), ...reasons, ...(pluralRight ? [] : (["plural"] as const))];
+}
+
 /** What the learner is asked to type: a noun with its article and, where it has one, plural. */
 export function germanForm(item: VocabularyItem): string {
   if (item.pos === "verb" && item.verb.reflexive) return `sich ${withoutSich(item.lemma)}`;
   if (item.pos !== "noun") return item.lemma;
+  if (item.adjectival) return `${item.article} ${weakForm(item)}, die ${weakForm(item)}n`;
   const singular = `${item.article} ${item.lemma}`;
   return item.plural === null || item.pluralOnly ? singular : `${singular}, die ${item.plural}`;
 }
@@ -292,6 +331,15 @@ function isWord(typed: string, item: VocabularyItem): boolean {
   const same = (a: string, b: string) => fold(a) === fold(b);
   if (item.pos === "verb" && item.verb.reflexive) return same(withoutSich(typed), withoutSich(item.lemma));
   if (item.pos !== "noun") return same(typed, item.lemma);
+  if (item.adjectival) {
+    const { article, noun, weak, expected, pluralRight, pluralLeftOut } = readAdjectival(typed, item);
+    // As for other nouns, a missing article or plural is let through; a wrong ending is not.
+    return (
+      (pluralRight || pluralLeftOut) &&
+      article !== "das" &&
+      (same(noun, expected) || (article === "" && same(noun, weak)))
+    );
+  }
   const { article, noun, plural } = readNoun(typed, item);
   // A plural-only noun is its own plural.
   const expected = item.pluralOnly ? item.lemma : item.plural;
@@ -334,11 +382,14 @@ export function gradeTyped(
   // "sich" is optional, whether or not the content writes it in the lemma.
   if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
   const reasons =
-    item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others, item.pos === "adverb");
+    item.pos !== "noun"
+      ? compareWord(typed, expected, others, item.pos === "adverb")
+      : item.adjectival
+        ? compareAdjectival(typed, item, others)
+        : compareNoun(typed, item, others);
   // A typed word that is exactly another right word is not a slip, even one letter from the
-  // card's. Two spellings of one adverb (gern, gerne) are no other word.
-  const variant = item.pos === "adverb" && isAdverbVariant(fold(typed), fold(expected));
-  if (reasons?.length !== 0 && !variant) {
+  // card's: that holds for a second spelling too (gern, gerne) when the list names it.
+  if (reasons?.length !== 0) {
     const otherWord = course.find(
       (other) => fold(other.lemma) !== fold(item.lemma) && isWord(whole, other) && isPair(item, other),
     );

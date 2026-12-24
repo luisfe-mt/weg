@@ -1,0 +1,43 @@
+{
+  "schema": "sublevel",
+  "why": "only nouns are declined like adjectives",
+  "expect": "/vocabulary/0/adjectival",
+  "patch": {
+    "vocabulary": [
+      {
+        "id": "v-anrufen",
+        "lemma": "anrufen",
+        "pos": "verb",
+        "verb": {
+          "present3sg": "ruft an",
+          "praeteritum3sg": "rief an",
+          "partizip2": "angerufen",
+          "auxiliary": "haben",
+          "separable": true,
+          "governs": "Akk"
+        },
+        "frequencyRank": 1100,
+        "sublevel": "A2.2",
+        "translations": {
+          "en": [
+            "to call",
+            "to phone"
+          ],
+          "es": [
+            "llamar por teléfono"
+          ]
+        },
+        "example": {
+          "de": "Ich habe gestern den Vermieter angerufen.",
+          "en": "I called the landlord yesterday.",
+          "es": "Ayer llamé al casero."
+        },
+        "notes": {
+          "en": "Takes the accusative, with no preposition: 'Ich rufe dich an', not 'zu dir'.",
+          "es": "Va con acusativo y sin preposición: 'Ich rufe dich an', no 'zu dir'."
+        },
+        "adjectival": true
+      }
+    ]
+  }
+}

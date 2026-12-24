@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #34 (vocabulary block), #134 (card answers, merges before #34), #96 (AI gateway errors and offline mode, PR #135, in review). **Next up:** #91, #92, #130, #132, #97, #101, then #116 (after #34) and #41.
+**In progress:** #134 (card answers, PR #137, second review; merges before #34), #34 (vocabulary block, PR #138, in review), #92 (Generator request and evals with the rules of the app), #132 (clearer messages for a refused key or an outage). **Next up:** #130, #140, #97, #101, then #116 (after #34) and #41.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -38,9 +38,9 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112, #119, #134 | todo |
-| #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
-| #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
-| #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | in progress |
+| #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
+| #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | in progress |
+| #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
@@ -51,8 +51,9 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | done (PR #131) |
 | #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
 | #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
-| #132 | Settings: clearer message for a kept key, and rare save cases | #105 | todo |
+| #132 | Settings: clearer message for a kept key, and rare save cases | #105 | in progress |
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | in progress |
+| #140 | Coverage check: hard words that count as known through an ending | #91 | todo |
 
 ## Speak + write
 
@@ -88,10 +89,15 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | todo |
 | #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
 | #124 | Content: verb cards whose example uses a separable verb | none | todo |
+| #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | todo |
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside #55 or #124.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55, #124 or #141. #4 must not run alongside #55, #124 or #141.
+
+## Known problem
+
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 measures it and fixes the request if the score stays below the bar.
 
 ## Open questions for LuisFe
 

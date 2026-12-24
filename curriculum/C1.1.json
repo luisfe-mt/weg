@@ -9972,6 +9972,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Vorsitzenden",
+      "adjectival": true,
       "themes": [
         "besprechungen-leiten"
       ],
@@ -13286,6 +13287,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Vortragenden",
+      "adjectival": true,
       "themes": [
         "vortrag-fachgespraech"
       ],

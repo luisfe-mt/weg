@@ -20,21 +20,32 @@
       "a": "v-nur",
       "b": "v-lediglich",
       "source": "openthesaurus",
-      "url": "https://www.openthesaurus.de/synonyme/nur"
+      "url": "https://www.openthesaurus.de/synonyme/nur",
+      "judged": "0123456789"
     },
     {
       "a": "v-nun",
       "b": "v-jetzt",
       "source": "openthesaurus",
       "url": "https://www.openthesaurus.de/synonyme/nun",
-      "note": "an example note"
+      "note": "an example note",
+      "judged": "0123456789"
+    },
+    {
+      "a": "v-darin",
+      "b": "v-drin",
+      "source": "wiktionary",
+      "url": "https://de.wiktionary.org/wiki/darin",
+      "relation": "side-form",
+      "judged": "0123456789"
     }
   ],
   "notAccepted": [
     {
       "a": "v-sein-verb",
       "b": "v-lauten",
-      "verdict": "no"
+      "verdict": "no",
+      "judged": "0123456789"
     }
   ]
 }
