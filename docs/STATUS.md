@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #35 (grammar block, PR #106, review fixes), #100 (another right word on a card, PR #109, in review), #102 (corrections that disagree). **Blocked:** #33 (German voice, waits for LuisFe to listen to samples). **Next up:** #105, #91, #92, #96, #97, #101, and the session blocks whose dependencies are closed.
+**In progress:** #35 (grammar block, PR #106, review fixes), #36 (reading block), #100 (another right word on a card, PR #109, review fixes). **Blocked:** #33 (German voice, waits for LuisFe to listen to samples). **Next up:** #112 (word pairs), #38 (write block), #105, #91, #92, #96, #97, #101, and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -30,20 +30,21 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: LuisFe listens to voice samples first |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | in progress |
-| #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | todo |
+| #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | in progress |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | todo |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105 | todo |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | todo |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | in progress |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
-| #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | in progress |
+| #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
 | #105 | Settings: privacy text, empty key message and small fixes | #40 | todo |
+| #112 | Vocabulary: checked list of words that mean the same | #100 | todo |
 
 ## Speak + write
 
@@ -60,6 +61,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | todo |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
 | #52 | Remedial week after a failed gate | #43, #30 | todo |
+| #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo, needs LuisFe's decision |
 | #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
 
 ## Full path + release
@@ -84,5 +86,5 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Open questions for LuisFe
 
-- **German voice (#33): does the CSS10 voice sound good enough?** Piper voices usually need espeak-ng, which is GPL and not on the allow-list. LuisFe agreed to samples of the CSS10 voice, made outside the repository. The choice comes after listening. All options are on the issue.
+- **German voice (#33): is the CSS10 voice good enough, and is its open licence point acceptable?** The samples are ready. Its training was resumed or started from a checkpoint that nothing names, so the terms of all its training data are not known. The other choices are a cleanly licensed Thorsten voice with a pronunciation list (more work) or the German voice built into Windows. Details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
