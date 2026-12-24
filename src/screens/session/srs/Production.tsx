@@ -2,7 +2,7 @@ import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import { isPair } from "@/content/word-pairs";
-import { germanForm, gradeTyped, type GradeReason } from "@/engine/scheduler";
+import { germanForm, gradeTyped, ratingWhenShown, type GradeReason, type TypedGrade } from "@/engine/scheduler";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./keys";
@@ -14,8 +14,16 @@ import { WordDetails } from "./WordDetails";
 const LETTERS = ["ä", "ö", "ü", "ß"];
 const SHORTCUTS: Record<string, string> = { a: "ä", o: "ö", u: "ü", s: "ß" };
 
+/** The last right word that was not the card's. */
+interface Other {
+  grade: Extract<TypedGrade, { otherWord: VocabularyItem }>;
+  typed: string;
+  /** Counts them, so that the same word typed again is announced again. */
+  times: number;
+}
+
 type State =
-  | { step: "asking"; otherWord?: VocabularyItem }
+  | { step: "asking"; other?: Other }
   | { step: "graded"; rating: Rating; reasons: GradeReason[] }
   | { step: "shown" };
 
@@ -26,18 +34,18 @@ interface ProductionProps {
   onPlay?: (item: VocabularyItem) => void;
   /** Called once, with the rating to store. */
   onAnswer(rating: Rating, typed: string): void;
-  /** The word was shown instead of answered: nothing is stored. */
-  onShown(): void;
 }
 
 /** The learner sees the meaning and types the German. */
-export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: ProductionProps) {
+export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProps) {
   const [typed, setTyped] = useState("");
   const [state, setState] = useState<State>({ step: "asking" });
   const field = useRef<HTMLInputElement>(null);
   /** Set at once, so that two quick presses of Enter cannot answer twice. */
   const done = useRef(false);
   const asking = state.step === "asking";
+  const other = state.step === "asking" ? state.other : undefined;
+  const shownRating = other && ratingWhenShown(other.grade);
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -45,7 +53,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
     if (done.current || !/[\p{L}?]/u.test(typed)) return;
     const grade = gradeTyped(item, typed, queue.others, queue.course, isPair);
     if ("otherWord" in grade) {
-      setState({ step: "asking", otherWord: grade.otherWord });
+      setState({ step: "asking", other: { grade, typed: typed.trim(), times: (other?.times ?? 0) + 1 } });
       field.current?.select();
       return;
     }
@@ -78,14 +86,14 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
       <p id="srs-instruction" lang={l1} className="text-muted-foreground">
         {TEXT.produce[l1]}
       </p>
-      <p id="srs-meaning" lang={l1} className="text-3xl">
+      <p id="srs-question" lang={l1} className="text-3xl">
         {item.translations[l1].join(", ")}
       </p>
       <input
         ref={field}
         lang="de"
         aria-label="The German word"
-        aria-describedby="srs-instruction srs-meaning"
+        aria-describedby="srs-instruction srs-question"
         data-focus={asking || undefined}
         className="w-full rounded-md border border-muted-foreground bg-background px-3 py-2 text-3xl focus-visible:outline-2 focus-visible:outline-ring"
         readOnly={!asking}
@@ -100,14 +108,14 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
       />
       {/* Always there, so that a screen reader announces what appears in it. */}
       <div role="status" lang={l1} className="flex flex-col gap-1 text-xl">
-        {state.step === "asking" && state.otherWord && (
-          <>
+        {other && (
+          <div key={other.times} className="flex flex-col gap-1">
             <p>{TEXT.otherRight[l1]}</p>
             <p lang="de" className="text-2xl">
-              {germanForm(state.otherWord)}
+              {germanForm(other.grade.otherWord)}
             </p>
             <p>{TEXT.askAgain[l1]}</p>
-          </>
+          </div>
         )}
         {state.step === "shown" && <p>{TEXT.shown[l1]}</p>}
         {state.step === "graded" && (
@@ -143,7 +151,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
             <Button type="submit" size="lg" className="focus-visible:ring-ring" onKeyDown={ignoreRepeat}>
               Check (Enter)
             </Button>
-            {state.otherWord && (
+            {other && shownRating && (
               // The way on for a learner who cannot think of the card's word.
               <Button
                 type="button"
@@ -154,7 +162,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer, onShown }: Produ
                 onClick={() => {
                   done.current = true;
                   setState({ step: "shown" });
-                  onShown();
+                  onAnswer(shownRating, other.typed);
                 }}
               >
                 Show the word

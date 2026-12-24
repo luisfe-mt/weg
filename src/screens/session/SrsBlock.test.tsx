@@ -127,7 +127,7 @@ describe("SrsBlock, what it shows", () => {
     expect(screen.getByText("Beispiel.")).toHaveClass("text-2xl");
     expect(screen.getByText("Example.")).toBeInTheDocument();
     expect(button("Next")).toHaveFocus();
-    expect(button("Next")).toHaveAccessibleDescription("kalt");
+    expect(button("Next")).toHaveAccessibleDescription("kalt kalt in English");
     await click("Play");
     expect(speech.played).toEqual([{ path: "tts/1/kalt. Beispiel." }]);
     await click("Next");
@@ -240,6 +240,20 @@ describe("SrsBlock, what it shows", () => {
     expect(page()).toContain("2 of 2");
   });
 
+  it("does not let cards without a word take the places of new words", async () => {
+    const gone = twelve.slice(0, 10).flatMap((w) => cardsFor(w, createFixedClock(PAST)));
+    const { services } = await show({ words: [kalt], cards: gone });
+    expect(screen.getByText("kalt")).toBeInTheDocument();
+    expect((await services.cards.all()).some((card) => card.itemId === kalt.id)).toBe(true);
+  });
+
+  it("makes no card for a word the learner already knows", async () => {
+    const services = { ...createFakeServices(), known: createKnownLemmas(["kalt"]) };
+    await show({ words: [kalt, laut], services });
+    expect(screen.getByText("laut")).toBeInTheDocument();
+    expect((await services.cards.all()).map((card) => card.itemId)).toEqual([laut.id, laut.id]);
+  });
+
   it("says so when nothing is due and nothing is new", async () => {
     const { onDone } = await show({ words: [] });
     expect(said()).toBe("There are no words to practise now.");
@@ -272,7 +286,7 @@ describe("SrsBlock, typing the German", () => {
     await answer("die Wohnung, die Wohnungen");
     expect(await ratings(services)).toEqual(["good"]);
     expect(button("Finish block")).toHaveFocus();
-    expect(button("Finish block")).toHaveAccessibleDescription("die Wohnung, die Wohnungen");
+    expect(button("Finish block")).toHaveAccessibleDescription("die Wohnung, die Wohnungen flat, apartment");
     await click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 review, 0 lapses, 0 new");
   });
@@ -335,19 +349,52 @@ describe("SrsBlock, typing the German", () => {
     expect(screen.getByText(germanForm(word("v-unternehmen")))).toHaveAttribute("lang", "de");
   });
 
-  it("shows the card's word to a learner who cannot find it, and saves nothing", async () => {
+  it("announces the same other word again when it is typed twice", async () => {
+    await reviewing(bekommen);
+    await answer("erhalten");
+    const first = screen.getByText("erhalten");
+    await answer("erhalten");
+    expect(screen.getByText("erhalten")).not.toBe(first);
+  });
+
+  it("takes gern on the card for gerne as another right word", async () => {
+    const { services } = await reviewing(word("v-gerne"));
+    await answer("gern");
+    expect(said()).toContain("your word is right too.");
+    expect(screen.getByText("gern")).toBeInTheDocument();
+    expect(await ratings(services)).toEqual([]);
+  });
+
+  it("accepts a noun declined like an adjective with ein, and shows its form with der", async () => {
+    const { services } = await reviewing(word("v-jugendlicher"));
+    await answer("ein Jugendlicher, die Jugendlichen");
+    expect(said()).toBe("That is the word.");
+    expect(screen.getByText("der Jugendliche, die Jugendlichen")).toHaveAttribute("lang", "de");
+    expect(await ratings(services)).toEqual(["good"]);
+  });
+
+  it("says to check the ending after the article of such a noun", async () => {
+    await reviewing(word("v-jugendlicher"));
+    await answer("der Jugendlicher, die Jugendlichen");
+    expect(said()).toContain("Check the article and the ending");
+    expect(screen.getByText("der Jugendliche, die Jugendlichen")).toBeInTheDocument();
+  });
+
+  it("rates the card Hard when its word is shown after another right word", async () => {
     const { services, onDone } = await reviewing(bekommen);
     expect(query("Show the word")).not.toBeInTheDocument();
     await answer("erhalten");
     await click("Show the word");
-    expect(said()).toContain("Nothing is saved for this card");
+    expect(said()).toContain("so this card is rated Hard and comes back soon.");
     expect(screen.getByText("bekommen")).toBeInTheDocument();
+    // Typing it afterwards does not answer again.
     await answer("bekommen");
-    expect(await ratings(services)).toEqual([]);
+    expect(await services.reviews.list()).toMatchObject([{ rating: "hard", answeredBy: "typed" }]);
+    expect((await services.cards.get(bekommen.id, "production"))!.reps).toBe(3);
     expect(await services.errors.list()).toEqual([]);
     expect(button("Finish block")).toHaveFocus();
     await click("Finish block");
-    expect(onDone).toHaveBeenCalledWith("0 reviews, 0 lapses, 0 new");
+    expect(onDone).toHaveBeenCalledWith("1 review, 0 lapses, 0 new");
   });
 
   it("types the German letters with the buttons and with Alt", async () => {
@@ -523,12 +570,13 @@ function failing(step: "cards" | "reviews" | "errors") {
 
 describe("SrsBlock, when storage fails", () => {
   it.each(["cards", "reviews", "errors"] as const)("says that %s failed, and saves each step once", async (step) => {
+    const said = step === "cards" ? "Your answer could not be saved." : "Your answer is only partly saved.";
     const store = failing(step);
     const { services, onDone } = await reviewing(wohnung, { services: store.services });
     store.calls.cards = 0;
     store.start();
     await answer("das Haus");
-    expect(screen.getByRole("alert")).toHaveTextContent("Your answer could not be saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent(said);
     expect(screen.getByRole("alert")).toHaveTextContent(`${step} is locked`);
     expect(button("Try again")).toHaveFocus();
     expect(query("Finish block")).not.toBeInTheDocument();
@@ -561,6 +609,42 @@ describe("SrsBlock, when storage fails", () => {
     unmount();
     await show({ words: [kalt], services: store.services });
     expect(await ratings(store.services)).toEqual(["good"]);
+  });
+
+  it.each(["reviews", "errors"] as const)("counts an answer of which something is saved before %s failed", async (step) => {
+    const store = failing(step);
+    const { onDone } = await reviewing(wohnung, { services: store.services });
+    store.start();
+    await answer("das Haus");
+    expect(query("Go on without saving")).not.toBeInTheDocument();
+    await click("Go on without the rest");
+    expect(onDone).toHaveBeenCalledWith("1 review, 1 lapse, 0 new");
+  });
+
+  it("does not count an answer of which nothing is saved", async () => {
+    const store = failing("cards");
+    const { onDone } = await reviewing(wohnung, { services: store.services });
+    store.start();
+    await answer("das Haus");
+    expect(query("Go on without the rest")).not.toBeInTheDocument();
+    await click("Go on without saving");
+    expect(onDone).toHaveBeenCalledWith("0 reviews, 0 lapses, 0 new");
+  });
+
+  it("keeps the shown word's rating through a pause, a failed save and leaving", async () => {
+    const store = failing("reviews");
+    const first = await reviewing(bekommen, { services: store.services });
+    await answer("erhalten");
+    first.pause(true);
+    first.pause(false);
+    store.start();
+    await click("Show the word");
+    expect(screen.getByRole("alert")).toHaveTextContent("partly saved");
+    first.unmount();
+    store.mend();
+    await show({ words: [bekommen], services: store.services });
+    expect(await ratings(store.services)).toEqual(["hard"]);
+    expect(said()).toBe("There are no words to practise now.");
   });
 
   it("forgets an answer that was given up at once", async () => {
@@ -598,7 +682,7 @@ describe("SrsBlock, when storage fails", () => {
     await answer("kalt");
     first.unmount();
     await show({ words: [kalt, laut], services: store.services });
-    expect(screen.getByRole("alert")).toHaveTextContent("An answer you gave before is still not saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("An answer you gave before is still not completely saved.");
     expect(button("Try again")).toHaveFocus();
     await click("Try again");
     expect(screen.getByRole("alert")).toBeInTheDocument();

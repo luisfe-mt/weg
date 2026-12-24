@@ -7,6 +7,8 @@ import type { Services } from "../types";
 export interface Save {
   /** Resolves when everything is stored. A call while one is running waits for that one. */
   run(): Promise<void>;
+  /** Whether a step is stored already. Such an answer counts, even if the rest never follows. */
+  started(): boolean;
 }
 
 const waiting = new WeakMap<Services, Save>();
@@ -17,6 +19,7 @@ export function saveOf(services: Services, { card, review, error }: ReviewResult
     () => services.reviews.append(review),
     ...(error ? [() => services.errors.add([error])] : []),
   ];
+  const total = steps.length;
   let running: Promise<void> | undefined;
   async function store() {
     while (steps[0]) {
@@ -27,6 +30,7 @@ export function saveOf(services: Services, { card, review, error }: ReviewResult
   }
   const save: Save = {
     run: () => (running ??= store().finally(() => (running = undefined))),
+    started: () => steps.length < total,
   };
   waiting.set(services, save);
   return save;

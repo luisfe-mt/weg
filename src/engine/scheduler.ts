@@ -366,6 +366,15 @@ export type TypedGrade =
 export type IsPair = (a: VocabularyItem, b: VocabularyItem) => boolean;
 
 /**
+ * The rating of a card whose word the learner has shown after typing another right word: the
+ * meaning was known, so it is no failure, but the card's own word should come back soon (LuisFe).
+ * After any other answer there is no such rating, and the word is not offered.
+ */
+export function ratingWhenShown(last: TypedGrade): Rating | undefined {
+  return "otherWord" in last ? "hard" : undefined;
+}
+
+/**
  * `others` is required: without it "kein" would pass for "ein". Build it with `otherLemmas`.
  * `course` is the vocabulary of every sublevel, where another right word is looked up.
  */

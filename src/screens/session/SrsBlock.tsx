@@ -41,7 +41,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   const [index, setIndex] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   /** Where the answer to the card on screen stands; undefined while there is none. */
-  const [answer, setAnswer] = useState<"saving" | "saved" | "failed" | "shown">();
+  const [answer, setAnswer] = useState<"saving" | "saved" | "failed" | "partly">();
   const [saveError, setSaveError] = useState<string>();
   const [voice, setVoice] = useState(false);
   const [playFailed, setPlayFailed] = useState(false);
@@ -115,7 +115,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       await current.save.run();
     } catch (e) {
       setSaveError(String(e));
-      setAnswer("failed");
+      setAnswer(current.save.started() ? "partly" : "failed");
       return;
     }
     current.counted();
@@ -168,8 +168,8 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       variant={variant}
       className="focus-visible:ring-ring"
       data-focus={focus || undefined}
-      // The word on screen is read out with whichever button gets the focus.
-      aria-describedby={focus ? "srs-word" : undefined}
+      // The word on screen and its meaning are read out with whichever button gets the focus.
+      aria-describedby={focus ? "srs-word srs-meaning" : undefined}
       onKeyDown={ignoreRepeat}
       onClick={onClick}
     >
@@ -243,14 +243,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
           {!card ? (
             <WordDetails item={item} l1={l1} onPlay={onPlay} />
           ) : card.direction === "production" ? (
-            <Production
-              item={item}
-              queue={queue}
-              l1={l1}
-              onPlay={onPlay}
-              onAnswer={record}
-              onShown={() => setAnswer("shown")}
-            />
+            <Production item={item} queue={queue} l1={l1} onPlay={onPlay} onAnswer={record} />
           ) : (
             <Recognition item={item} l1={l1} paused={paused} onPlay={onPlay} onAnswer={record} />
           )}
@@ -260,17 +253,19 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
             {TEXT.playFailed[l1]}
           </p>
         )}
-        {answer === "failed" ? (
+        {answer === "failed" || answer === "partly" ? (
           <>
             <div role="alert">
-              <p lang={l1}>{TEXT.saveFailed[l1]}</p>
+              <p lang={l1}>{(answer === "partly" ? TEXT.partlySaved : TEXT.saveFailed)[l1]}</p>
               <p className="text-sm text-muted-foreground">{saveError}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               {button("Try again", () => void store(), true)}
               {button(
-                "Go on without saving",
+                answer === "partly" ? "Go on without the rest" : "Go on without saving",
                 () => {
+                  // What is stored happened, so the summary counts it.
+                  if (answer === "partly") pending.current!.counted();
                   giveUp(services);
                   next();
                 },
@@ -280,7 +275,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
             </div>
           </>
         ) : (
-          (!card || answer === "saved" || answer === "shown") && button(onward, next, true)
+          (!card || answer === "saved") && button(onward, next, true)
         )}
       </>
     );

@@ -7,6 +7,7 @@ import {
   cardsFor,
   germanForm,
   gradeTyped,
+  ratingWhenShown,
   knownLemmas,
   newCardsForToday,
   otherLemmas,
@@ -746,6 +747,20 @@ describe("every word in curriculum/", () => {
     },
     30_000,
   );
+});
+
+describe("ratingWhenShown", () => {
+  const item = { id: "v-x" } as VocabularyItem;
+
+  it("rates a word shown after another right word Hard", () => {
+    expect(ratingWhenShown({ otherWord: item })).toBe("hard");
+  });
+
+  it("has no rating for a word asked for after anything else", () => {
+    for (const rating of ["again", "hard", "good"] as const) {
+      expect(ratingWhenShown({ rating, reasons: [] })).toBeUndefined();
+    }
+  });
 });
 
 describe("knownLemmas", () => {

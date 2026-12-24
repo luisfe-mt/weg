@@ -18,7 +18,7 @@ export function WordDetails({ item, l1, onPlay }: WordDetailsProps) {
       <p id="srs-word" lang="de" className="text-4xl">
         {germanForm(item)}
       </p>
-      <p lang={l1} className="text-xl">
+      <p id="srs-meaning" lang={l1} className="text-xl">
         {item.translations[l1].join(", ")}
       </p>
       <p lang="de" className="text-2xl">

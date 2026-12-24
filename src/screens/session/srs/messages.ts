@@ -9,8 +9,8 @@ export const TEXT = {
     es: "No se han podido cargar tus palabras. Puedes volver a intentarlo o terminar este bloque y seguir.",
   },
   oldUnsaved: {
-    en: "An answer you gave before is still not saved. You can try again, or go on without it.",
-    es: "Una respuesta que diste antes sigue sin guardarse. Puedes volver a intentarlo o seguir sin ella.",
+    en: "An answer you gave before is still not completely saved. You can try again, or go on and leave it as it is.",
+    es: "Una respuesta que diste antes aún no se ha guardado del todo. Puedes volver a intentarlo o seguir y dejarla como está.",
   },
   none: { en: "There are no words to practise now.", es: "Ahora no hay palabras que practicar." },
   timeUp: {
@@ -43,12 +43,16 @@ export const TEXT = {
   correct: { en: "That is the word.", es: "Esa es la palabra." },
   wrong: { en: "That is not the word on this card.", es: "Esa no es la palabra de esta tarjeta." },
   shown: {
-    en: "Here is the word. Nothing is saved for this card, so it comes back another time.",
-    es: "Esta es la palabra. No se guarda nada de esta tarjeta, así que volverá en otra ocasión.",
+    en: "Here is the word. You knew the meaning, so this card is rated Hard and comes back soon.",
+    es: "Esta es la palabra. Sabías el significado, así que la tarjeta se valora como difícil y volverá pronto.",
   },
   saveFailed: {
     en: "Your answer could not be saved. You can try again, or go on without saving it.",
     es: "No se ha podido guardar tu respuesta. Puedes volver a intentarlo o seguir sin guardarla.",
+  },
+  partlySaved: {
+    en: "Your answer is only partly saved. You can try again, or go on without saving the rest.",
+    es: "Tu respuesta solo se ha guardado en parte. Puedes volver a intentarlo o seguir sin guardar el resto.",
   },
   playFailed: { en: "The word could not be played.", es: "No se ha podido reproducir la palabra." },
 } satisfies Record<string, Explanation>;
