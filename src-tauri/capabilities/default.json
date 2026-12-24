@@ -14,6 +14,8 @@
     "allow-set-provider",
     "allow-get-provider",
     "allow-ai-request",
-    "allow-grammar-check"
+    "allow-grammar-check",
+    "allow-voice-status",
+    "allow-synthesize-speech"
   ]
 }
