@@ -43,6 +43,16 @@ describe("engine lint rules", { timeout: 30_000 }, () => {
     expect(await ruleIds(code)).toContain("no-restricted-syntax");
   });
 
+  it.each(["export const a = process.env;", 'export const a = Buffer.from("x");'])(
+    "rejects %s outside tests, in the engine and elsewhere",
+    async (code) => {
+      for (const file of ["src/engine/probe.ts", "src/adapters/probe.ts", "src/screens/probe.tsx"]) {
+        expect(await ruleIds(code, file), file).toContain("no-restricted-globals");
+      }
+      expect(await ruleIds(code, "src/adapters/probe.test.ts")).toEqual([]);
+    },
+  );
+
   it('rejects fetch("x")', async () => {
     expect(await ruleIds('export const a = fetch("x");')).toContain("no-restricted-globals");
   });

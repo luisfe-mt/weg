@@ -23,8 +23,8 @@ const RECENT_WRITES = 4;
 export interface PlanInput {
   sublevel: Sublevel;
   /**
-   * 1 for the first lesson of the sublevel. The session's composition root works it out (#41); it
-   * must stay the same for the whole day.
+   * 1 for the first lesson of the sublevel; ./lesson works it out. It must stay the same for the
+   * whole day.
    */
   lessonIndex: number;
   /** The learner's setting; kept between 45 and 120. */

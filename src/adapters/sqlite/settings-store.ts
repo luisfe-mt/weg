@@ -19,7 +19,19 @@ const DECODERS: { [K in keyof Settings]: (r: Reader) => Settings[K] } = {
   },
   sessionProgress: (r) => {
     const p = readRow("app_meta", r.values.sessionProgress);
-    return { day: p.text("day"), blockIndex: p.integer("blockIndex"), secondsDone: p.number("secondsDone") };
+    const progress: Settings["sessionProgress"] = {
+      day: p.text("day"),
+      sublevelId: p.text("sublevelId"),
+      blockIndex: p.integer("blockIndex"),
+      secondsDone: p.number("secondsDone"),
+    };
+    if (p.values.shadowLines !== undefined) {
+      progress.shadowLines = p.list("shadowLines").map((line) => {
+        if (typeof line !== "string") throw p.fail("shadowLines", "a list of text");
+        return line;
+      });
+    }
+    return progress;
   },
   specVersionsSeen: (r) => {
     const seen = readRow("app_meta", r.values.specVersionsSeen);

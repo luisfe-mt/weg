@@ -135,7 +135,7 @@ describe("Session", () => {
   it("tells a resumed block how long it has already run, and no other block", () => {
     const lesson: Lesson = {
       ...fakeLesson(["srs"]),
-      progress: { day: "2026-01-15", blockIndex: 1, secondsDone: 240 },
+      progress: { day: "2026-01-15", sublevelId: "A2.2", blockIndex: 1, secondsDone: 240 },
     };
     render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
     expect(given().secondsDone).toBe(240);
@@ -144,7 +144,7 @@ describe("Session", () => {
   });
 
   it("ignores progress saved on another day", () => {
-    const lesson: Lesson = { ...fakeLesson(), progress: { day: "2026-01-14", blockIndex: 0, secondsDone: 240 } };
+    const lesson: Lesson = { ...fakeLesson(), progress: { day: "2026-01-14", sublevelId: "A2.2", blockIndex: 0, secondsDone: 240 } };
     render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
     expect(given().secondsDone).toBe(0);
   });

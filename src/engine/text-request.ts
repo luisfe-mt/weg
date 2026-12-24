@@ -1,72 +1,114 @@
 // What the Generator is asked for and which reply may be shown, shared by the app (reading.ts)
 // and its eval (evals/roles/generator.ts), so that the score is what a learner gets.
 // Node runs the eval without a build step, hence the file extensions on the imports.
-import type { CefrLevel } from "../content/types.ts";
+import type { CefrLevel, GrammarPoint, Sublevel, Theme, VocabularyItem } from "../content/types.ts";
 import type { GeneratorInput, GeneratorOutput } from "../ports/ai-gateway.ts";
+import type { LemmaTables } from "../ports/lemma-source.ts";
 import { checkCoverage, isShowable, type CoverageResult, type CoverageTables } from "./coverage.ts";
+import { wordsTaughtBy } from "./phrases.ts";
 
 /** About the middle length of the texts the gold bank holds, per level. */
 export const TEXT_WORDS: Record<CefrLevel, number> = { A1: 50, A2: 80, B1: 110, B2: 120, C1: 125 };
 export const TEXT_TYPE = "description";
+/** A longer list is not sent: it would not fit, with the answer, in a free tier's minute of tokens. */
+export const MAX_LISTED_WORDS = 900;
 const MAX_TRIES = 3;
 // A text shorter or longer than this, in words asked for, is not shown: "Hallo" alone is 100% known.
 const MIN_LENGTH_FACTOR = 0.5;
 const MAX_LENGTH_FACTOR = 2;
-/**
- * A longer list is not sent: at about 9 characters a word it would not fit, with the answer, in
- * a free tier's 8,000 tokens a minute. The eval has always sent up to this many.
- */
-export const MAX_LISTED_WORDS = 900;
+
+// The little words that hold a sentence together. A learner has no card for every "der" or
+// "und" before reading it, so those the curriculum teaches up to today count as known.
+const CLOSED_CLASS = new Set(["article", "pronoun", "preposition", "conjunction", "particle"]);
 
 export const wordsIn = (text: string) => text.split(/\s+/).filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 
 /** The names in data/names/de-names.tsv: a header line, then one name per line. */
 export const parseNames = (tsv: string): ReadonlySet<string> => new Set(tsv.split(/\r?\n/).slice(1).filter(Boolean));
 
-export interface TextTask {
-  sublevel: string;
-  cefrLevel: CefrLevel;
-  /** The theme's German title. */
-  theme: string;
-  grammar: GeneratorInput["grammar"];
-  /** Every lemma the learner knows, today's new ones included. A phrase counts as its words. */
-  known: Iterable<string>;
-  /** The vocabulary of the sublevel: what is listed when `known` is too long. */
-  sublevelWords: readonly string[];
-  /** Lemmas of today's new cards, listed either way. */
+export interface ListedWordsInput {
+  /** Every word the learner knows today, today's new ones included. */
+  known: ReadonlySet<string>;
+  /** Lemmas of today's new cards. */
   newLemmas: readonly string[];
+  sublevel: Sublevel;
+  earlierSublevels: readonly Sublevel[];
+  /** Ranks the known words that no sublevel up to today teaches. */
+  lemmas: LemmaTables["lemmas"];
 }
 
-const eachWord = (lemmas: Iterable<string>) => new Set([...lemmas].flatMap((lemma) => lemma.split(/\s+/)));
+/**
+ * At most 900 of the known words, in alphabetical order. Today's new words come first, then this
+ * sublevel's, then all others; within each group the most frequent first.
+ */
+export function listedWords({ known, newLemmas, sublevel, earlierSublevels, lemmas }: ListedWordsInput): string[] {
+  const rank = new Map<string, number>();
+  const note = (item: VocabularyItem) =>
+    rank.set(item.lemma, Math.min(item.frequencyRank, rank.get(item.lemma) ?? Infinity));
+  [...earlierSublevels, sublevel].flatMap((s) => s.vocabulary).forEach(note);
+  const rankOf = (word: string) => rank.get(word) ?? lemmas.get(word)?.rank ?? Infinity;
 
-/** The request for a text, and the words it is measured against. */
-export function textRequest(task: TextTask): { request: GeneratorInput; known: ReadonlySet<string> } {
-  const known = eachWord(task.known);
-  const all = known.size <= MAX_LISTED_WORDS;
+  const today = new Set(newLemmas);
+  const here = new Set(sublevel.vocabulary.map((item) => item.lemma));
+  const group = (word: string) => (today.has(word) ? 0 : here.has(word) ? 1 : 2);
+
+  return (
+    [...known]
+      // Two words without a rank give NaN here, which `||` passes on to the spelling.
+      .sort((a, b) => group(a) - group(b) || rankOf(a) - rankOf(b) || (a < b ? -1 : 1))
+      .slice(0, MAX_LISTED_WORDS)
+      .sort()
+  );
+}
+
+export interface TextTask {
+  /** Today's sublevel, and every one before it on the path. */
+  sublevel: Sublevel;
+  earlierSublevels: readonly Sublevel[];
+  theme: Theme;
+  grammar: GrammarPoint;
+  /** The stored known words. */
+  learned: Iterable<string>;
+  /** Lemmas of today's new cards. */
+  newLemmas: readonly string[];
+  tables: Pick<LemmaTables, "lemmas" | "forms">;
+}
+
+/**
+ * The request for a text, and the words the text is measured against. The model is offered whole
+ * lemmas, a phrase as it is taught; the measure also reads the words inside a phrase.
+ */
+export function textRequest(task: TextTask): { request: GeneratorInput; readable: ReadonlySet<string> } {
+  const { sublevel, earlierSublevels, theme, grammar, newLemmas, tables } = task;
+  const closedClass = [...earlierSublevels, sublevel]
+    .flatMap((s) => s.vocabulary)
+    .filter((item) => CLOSED_CLASS.has(item.pos))
+    .map((item) => item.lemma);
+  const known = new Set([...task.learned, ...newLemmas, ...closedClass]);
   return {
-    known,
+    readable: new Set([...known].flatMap((lemma) => [lemma, ...wordsTaughtBy(lemma, tables)])),
     request: {
-      sublevel: task.sublevel,
+      sublevel: sublevel.id,
       textType: TEXT_TYPE,
-      theme: task.theme,
-      grammar: task.grammar,
-      words: TEXT_WORDS[task.cefrLevel],
-      allowedWordsAre: all ? "every word the learner knows" : "this sublevel's theme words only",
-      allowedWords: [...(all ? known : eachWord([...task.sublevelWords, ...task.newLemmas]))].sort(),
+      theme: theme.title.de,
+      grammar: [{ id: grammar.id, title: grammar.title.de }],
+      words: TEXT_WORDS[sublevel.cefrLevel],
+      allowedWordsAre: "every word the learner knows",
+      allowedWords: listedWords({ known, newLemmas, sublevel, earlierSublevels, lemmas: tables.lemmas }),
     },
   };
 }
 
 export interface Measure {
   words: number;
-  known: ReadonlySet<string>;
+  readable: ReadonlySet<string>;
   tables: CoverageTables;
   names: ReadonlySet<string>;
 }
 
 /** Whether `text` may be shown. A name must be listed: the Generator's reply declares none. */
-export function measureText(text: string, { words, known, tables, names }: Measure) {
-  const result = checkCoverage(text, known, tables, names);
+export function measureText(text: string, { words, readable, tables, names }: Measure) {
+  const result = checkCoverage(text, readable, tables, names);
   const length = wordsIn(text);
   const badLength = length < words * MIN_LENGTH_FACTOR || length > words * MAX_LENGTH_FACTOR;
   return { result, length, badLength, showable: !badLength && isShowable(result) };

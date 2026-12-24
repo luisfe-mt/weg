@@ -12,10 +12,6 @@ import { measureText, textRequest, wordsIn, writeText } from "./text-request";
 const MAX_SHADOW_LINES = 5;
 const MAX_SHADOW_WORDS = 15;
 
-// The little words that hold a sentence together. A learner has no card for every "der" or
-// "und" before reading it, so those the curriculum teaches up to today count as known.
-const CLOSED_CLASS = new Set(["article", "pronoun", "preposition", "conjunction", "particle"]);
-
 export interface ReadingInput {
   /** Today's sublevel, and every one before it on the path. */
   sublevel: Sublevel;
@@ -72,20 +68,16 @@ export function shadowLines(text: string): string[] {
 export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Promise<TodaysText> {
   const { sublevel, theme, grammar, signal } = input;
   const [tables, learned] = await Promise.all([deps.lemmas.load(), deps.known.all()]);
-  const closedClass = [...input.earlierSublevels, sublevel]
-    .flatMap((s) => s.vocabulary)
-    .filter((item) => CLOSED_CLASS.has(item.pos))
-    .map((item) => item.lemma);
-  const { request, known } = textRequest({
-    sublevel: sublevel.id,
-    cefrLevel: sublevel.cefrLevel,
-    theme: theme.title.de,
-    grammar: [{ id: grammar.id, title: grammar.title.de }],
-    known: [...learned, ...input.newLemmas, ...closedClass],
-    sublevelWords: sublevel.vocabulary.map((item) => item.lemma),
+  const { request, readable } = textRequest({
+    sublevel,
+    earlierSublevels: input.earlierSublevels,
+    theme,
+    grammar,
+    learned,
     newLemmas: input.newLemmas,
+    tables,
   });
-  const measure = { known, tables, names: tables.names ?? new Set<string>() };
+  const measure = { readable, tables, names: tables.names ?? new Set<string>() };
 
   const show = (
     stored: { id: string; title: string; text: string; model: string; promptVersion: string },

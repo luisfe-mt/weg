@@ -30,7 +30,7 @@ const allowed = Object.fromEntries(
   ROLES.map((role) => {
     const version = promptVersion(role);
     const passed = (id) =>
-      runs.some((r) => r.role === role && r.model === id && r.promptVersion === version && r.sample === null && r.pass === true);
+      runs.some((r) => r.role === role && r.model === id && r.promptVersion === version && r.sample === null && !r.learnerAtEnd && r.pass === true);
     const admitted = models.filter((m) => passed(m.id)).map((m) => ({ model: m.id, params: m.params ?? {} }));
     return [role, { promptVersion: version, models: admitted }];
   }),

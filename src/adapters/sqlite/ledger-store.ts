@@ -20,7 +20,9 @@ const SKILLS: Record<Skill, true> = {
 /** Why an entry must not be counted, or null. The hour totals trust whatever `list` returns. */
 function problemWith(skill: unknown, startedAt: unknown, seconds: unknown): string | null {
   if (typeof skill !== "string" || !Object.hasOwn(SKILLS, skill)) return "unknown skill";
-  if (typeof startedAt !== "string" || Number.isNaN(Date.parse(startedAt))) return "unreadable start time";
+  // Exactly as toISOString() writes it: Date.parse reads 30 February as 2 March.
+  const time = typeof startedAt === "string" ? Date.parse(startedAt) : Number.NaN;
+  if (Number.isNaN(time) || new Date(time).toISOString() !== startedAt) return "unreadable start time";
   if (typeof seconds !== "number" || !(seconds >= 0 && seconds <= MAX_ENTRY_SECONDS)) {
     return `seconds must be 0 to ${MAX_ENTRY_SECONDS}`;
   }

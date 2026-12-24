@@ -5,6 +5,7 @@
 //   node evals/run.ts --role coach --model openai/gpt-oss-20b
 //   node evals/run.ts --role partner,generator,coach,examiner --in-order   the nightly run: roles in priority order
 //   node evals/run.ts --role coach --sample 40          quick sample: shown on the scoreboard as a sample, never admits a model
+//   node evals/run.ts --role generator --learner-at-end  the learner who has finished the sublevel; information, never admits
 //
 // The key comes from GROQ_API_KEY (environment or the git-ignored .env). It is never printed or written.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -43,12 +44,18 @@ const config = JSON.parse(readFileSync(path.join(root, "evals", "models.json"), 
 const wantModels = arg("model")?.split(",");
 const wantRoles = arg("role")?.split(",") ?? Object.keys(ROLES);
 const sampleSize = arg("sample") ? Number(arg("sample")) : undefined;
+const learnerAtEnd = process.argv.includes("--learner-at-end");
+if (learnerAtEnd && wantRoles.join() !== "generator") {
+  console.error("--learner-at-end goes with --role generator only.");
+  process.exit(1);
+}
 const models = config.models.filter((m) => !wantModels || wantModels.includes(m.id));
 for (const r of wantRoles) if (!ROLES[r]) throw new Error(`unknown role ${r}`);
 if (!models.length) throw new Error(`no model matches ${wantModels?.join(",")}`);
 
 const specs = loadSpecs();
-const resultsDir = path.join(root, "evals", "results", sampleSize ? "samples" : "");
+// Only what may admit a model lies in results/ itself.
+const resultsDir = path.join(root, "evals", "results", sampleSize || learnerAtEnd ? "samples" : "");
 mkdirSync(resultsDir, { recursive: true });
 const today = new Date().toISOString().slice(0, 10);
 const slug = (s: string) => s.replace(/[^a-z0-9.]+/gi, "-");
@@ -64,13 +71,14 @@ const runs = models.map(async (model) => {
     const log = (line: string) => console.log(`[${model.id}] ${line}`);
     const started = Date.now();
     try {
-      const result = await ROLES[role]!({ client, prompt, specs, sample: sampleSize, log });
+      const result = await ROLES[role]!({ client, prompt, specs, sample: sampleSize, learnerAtEnd, log });
       const summary: Summary = {
         role,
         model: model.id,
         promptVersion: prompt.version,
         date: today,
         sample: sampleSize ?? null,
+        learnerAtEnd: result.learnerAtEnd,
         metric: result.metric,
         score: result.score,
         bar: result.bar,
@@ -81,7 +89,7 @@ const runs = models.map(async (model) => {
         extra: result.extra,
         failures: result.failures,
       };
-      const file = path.join(resultsDir, `${role}__${slug(model.id)}__v${prompt.version}${sampleSize ? `__n${sampleSize}` : ""}.json`);
+      const file = path.join(resultsDir, `${role}__${slug(model.id)}__v${prompt.version}${sampleSize ? `__n${sampleSize}` : ""}${learnerAtEnd ? "__end" : ""}.json`);
       writeFileSync(file, JSON.stringify({ ...summary, records: result.records }, null, 2) + "\n");
       log(`${role}: ${result.metric} ${(result.score * 100).toFixed(1)}% (bar ${(result.bar * 100).toFixed(0)}%) ${result.pass ? "PASS" : "FAIL"} · ${result.items} items, ${result.invalid} invalid · ${Math.round((Date.now() - started) / 1000)} s · ${client.requests} calls, ${client.tokens} tokens, ${client.cached} from cache (model total)`);
       for (const [k, v] of Object.entries(result.extra)) log(`  ${k}: ${v}`);

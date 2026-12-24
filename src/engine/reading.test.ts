@@ -16,6 +16,7 @@ const tables: LemmaTables = {
 
 const a22 = getSublevel("A2.2");
 const word = (lemma: string, pos: string) => ({ lemma, pos }) as VocabularyItem;
+const item = (lemma: string, frequencyRank: number) => ({ lemma, frequencyRank, pos: "noun" }) as VocabularyItem;
 const sublevel: Sublevel = { ...a22, vocabulary: [word("weil", "conjunction"), word("dort", "adverb")] };
 const earlier: Sublevel = { ...a22, id: "A1.1", vocabulary: [word("der", "article")] };
 const theme = a22.themes[0]!;
@@ -82,20 +83,43 @@ describe("getTodaysText", () => {
     ]);
   });
 
-  it("lists the sublevel's words and today's new ones when the learner knows too many", async () => {
-    const { deps, asked } = setup([aiError("offline")]);
-    deps.known = createKnownLemmas(Array.from({ length: 900 }, (_, i) => `w${i}`));
-    await getTodaysText(input, deps);
-
-    expect(asked()[0]).toMatchObject({
-      allowedWordsAre: "this sublevel's theme words only",
-      allowedWords: ["dort", "neu", "weil"],
-    });
-  });
-
   it("counts today's new words and the closed-class words as known", async () => {
     const { deps } = setup([reply("Die neu weil ich. ".repeat(12))]);
     expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
+  });
+
+  it("does not count the words of a phrase the learner has not met", async () => {
+    const draft = `${mix(17, 0)}${" Reise".repeat(8)}`;
+    const { deps, asked } = setup([reply(draft), reply(mix(20, 0))]);
+    const vocabulary = [...sublevel.vocabulary, word("gute Reise", "phrase")];
+    await getTodaysText({ ...input, sublevel: { ...sublevel, vocabulary } }, deps);
+
+    expect(asked()[1]).toMatchObject({ replaceWords: ["Reise"] });
+  });
+
+  it("counts the words of a known phrase, and still offers the phrase whole", async () => {
+    const { deps, asked } = setup([reply(`${mix(17, 0)} Dank Woche Zug`)]);
+    await deps.known.add(["Vielen Dank"]);
+
+    const result = await getTodaysText({ ...input, newLemmas: ["nächste Woche", "der Zug"] }, deps);
+    expect(result).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
+    expect(asked()).toHaveLength(1);
+    expect(asked()[0]!.allowedWords).toEqual(["Vielen Dank", "der", "der Zug", "ich", "nächste Woche", "weil"]);
+  });
+
+  it("passes a text with a known word outside the 900 listed, without a repair", async () => {
+    const rare = item("Zebra", 9000);
+    const common = Array.from({ length: 900 }, (_, i) => item(`w${i}`, i + 1));
+    const { deps, asked } = setup([reply(`${mix(19, 0)} Zebra`)]);
+    await deps.known.add([...common.map((v) => v.lemma), rare.lemma]);
+
+    const result = await getTodaysText(
+      { ...input, earlierSublevels: [{ ...earlier, vocabulary: [...common, rare] }] },
+      deps,
+    );
+    expect(asked()[0]!.allowedWords).not.toContain("Zebra");
+    expect(result).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
+    expect(asked()).toHaveLength(1);
   });
 
   it("returns and stores a passing text with what produced it", async () => {

@@ -1,5 +1,5 @@
 // Days where the learner is, for every engine module that needs to know where one ends.
-import type { Clock } from "../ports/clock";
+import type { Clock } from "../ports/clock.ts";
 
 const LONGEST_DAY_MS = 25 * 60 * 60 * 1000; // the day the clocks go back, so this far is always tomorrow
 

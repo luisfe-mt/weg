@@ -29,7 +29,8 @@ const SEPARABLE_PREFIXES = new Set([
   "um", "vor", "weg", "weiter", "zu", "zurück", "zusammen", "vorbei", "heraus", "herein", "hinaus",
   "hinein", "herunter", "hinunter", "kennen", "spazieren", "fern", "frei", "hoch", "rein", "raus",
 ]);
-// Endings tried on a taught word Wiktionary has no table for (a new compound).
+// Endings tried on a taught word Wiktionary has no table for (a new compound). When the tables do
+// know the longer word, see isKnownWithEnding.
 const ENDINGS = ["ern", "en", "es", "er", "se", "e", "n", "s"];
 // Never put an ending on these: it turns a small word into a hard one ("sich" into "sicher",
 // "ob" into "oben"). Their own forms are in the table.
@@ -63,12 +64,38 @@ function endsInNoun(token: string, tables: CoverageTables): boolean {
   return false;
 }
 
-/** Whether `token` is `known` word plus ending, as a taught word the tables lack would be. */
-function isKnownWithEnding(token: string, known: ReadonlySet<string>, tables: CoverageTables): boolean {
+const isClosedClass = (word: string, tables: CoverageTables) =>
+  tables.lemmas.get(word)?.pos.some((pos) => CLOSED_CLASS_POS.has(pos)) ?? false;
+
+/** The tables file "etlichen" under "etlich", not under the taught pronoun "etliche". */
+function isFormOfClosedWord(
+  token: string,
+  lemmas: readonly string[],
+  known: ReadonlySet<string>,
+  tables: CoverageTables,
+): boolean {
+  // Not the bare stem itself: "einig" (agreed) is not the pronoun "einige".
+  return lemmas.some((l) => l !== lower(token) && known.has(`${l}e`) && isClosedClass(`${l}e`, tables));
+}
+
+/**
+ * Whether `token` is a `known` word plus ending, as a taught word the tables lack would be.
+ * A token the tables know under `lemmas` must also be filed with the known word: "Lehrern" and
+ * "Lehrer" are both under "lehren", but "Politiker" is not under "Politik". A known word that is
+ * nowhere in the tables ("Hausaufgabe") cannot be compared, so the ending counts.
+ */
+function isKnownWithEnding(
+  token: string,
+  lemmas: readonly string[],
+  known: ReadonlySet<string>,
+  tables: CoverageTables,
+): boolean {
   return ENDINGS.some((ending) => {
     const stem = token.slice(0, -ending.length);
-    const closed = tables.lemmas.get(stem)?.pos.some((pos) => CLOSED_CLASS_POS.has(pos));
-    return token.endsWith(ending) && known.has(stem) && !closed;
+    if (!token.endsWith(ending) || !known.has(stem) || isClosedClass(stem, tables)) return false;
+    // A base word stands for itself only: "schon" is also listed as a form of the verb "schonen".
+    const bases = tables.lemmas.has(stem) ? [stem] : (tables.forms.get(stem) ?? []);
+    return lemmas.length === 0 || bases.length === 0 || lemmas.some((l) => bases.includes(l));
   });
 }
 
@@ -102,7 +129,8 @@ export function checkCoverage(
         lemmas.some((lemma) => known.has(lemma)) ||
         // "rufe ... an" -> anrufen
         sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
-        isKnownWithEnding(token, known, tables);
+        isFormOfClosedWord(token, lemmas, known, tables) ||
+        isKnownWithEnding(token, lemmas, known, tables);
       const mayBeName = !isKnown && lemmas.length === 0 && isCapitalised(token);
       const isName = declaredNames
         ? declaredNames.has(token) || (token.endsWith("s") && declaredNames.has(token.slice(0, -1)))

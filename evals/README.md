@@ -5,7 +5,7 @@
 | Role | Input from the gold bank | Metric | Bar |
 | --- | --- | --- | --- |
 | Coach | `gold/corrections.jsonl`, one learner sentence per call | Precision of flags: a flag is true when it points at a gold error; any flag on a correct sentence or a `mustNotFlag` phrase is false. Recall is reported too. | Precision 75% |
-| Generator | `gold/leveled_texts.jsonl`: sublevel, theme and grammar of each case, never the text. Text type and length are the app's | Share of cases that end in a text the app would show: the app's own request, word list, 3 tries and checks (`src/engine/text-request.ts`): 95% known words, names from `data/names/` apart, half to twice the length asked for. | 90% of cases |
+| Generator | `gold/leveled_texts.jsonl`: sublevel, theme and grammar of each case, never the text. Text type and length are the app's. The learner is on the first day of the sublevel: earlier sublevels, the first 10 new words, the closed-class words | Share of cases that end in a text the app would show: the app's own request, word list, 3 tries and checks (`src/engine/text-request.ts`): 95% known words, names from `data/names/` apart, half to twice the length asked for. | 90% of cases |
 | Examiner | Gate anchors in `curriculum/*.json` (the human-scored sample answers) | Overall band (weighted mean of criterion bands) within one band of the anchor; false passes: failing anchors scored as a pass without a low-confidence mark | 80% of samples, and false passes 5% or less |
 | Partner | `gold/talk_scenarios.jsonl`: the scripted learner lines are played one by one | Share of partner turns that fit: within the word limit, 90% known words, in German, no correction of the learner | 90% of turns |
 
@@ -19,6 +19,7 @@ The key comes from `GROQ_API_KEY`, from the environment or the git-ignored `.env
 node evals/run.ts                                    full run: every role on every model; updates results/ and scoreboard.md
 node evals/run.ts --role coach --model openai/gpt-oss-20b
 node evals/run.ts --role coach,partner --sample 30    quick check while changing a prompt: shown as a sample, never admits a model
+node evals/run.ts --role generator --learner-at-end   Generator for a learner who has finished the sublevel: information only, never admits a model
 ```
 
 Groq's free tier allows, per model, about 8000 tokens a minute, 1000 requests a day and **200,000 tokens a day**. The daily tokens are the real limit: a full run of the gold bank is roughly 300k tokens for the Coach, 1.4M for the Examiner, 0.5M for the Generator and 0.3M for the Partner, so a full run of one role on one model takes one to seven days of free quota.

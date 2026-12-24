@@ -19,6 +19,9 @@ const pureTime = "The engine is pure: take time from a Clock and randomness from
 // src/lib/db is listed because it loads the Tauri SQL plugin.
 const impureModules = "^react(-dom)?(/|$)|^@tauri-apps/|^openai(/|$)|(^|/)adapters(/|$)|(^|/)lib/db(\\.[jt]s)?$";
 
+const nodeOnly = "Node is not there when the app runs.";
+const nodeGlobals = ["process", "Buffer"].map((name) => ({ name, message: nodeOnly }));
+
 export default tseslint.config(
   // .claude holds agent worktrees: whole copies of the repo, checked from their own root.
   { ignores: ["dist", "src-tauri", "node_modules", "coverage", ".claude"] },
@@ -36,11 +39,17 @@ export default tseslint.config(
       "no-implied-eval": "error",
     },
   },
+  // The app runs in the WebView. Some tests use Node, whose types would let these pass the type check.
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/test/**"],
+    rules: { "no-restricted-globals": ["error", ...nodeGlobals] },
+  },
   {
     files: ["src/engine/**/*.{ts,tsx}"],
     rules: {
       "no-restricted-imports": ["error", { patterns: [{ regex: impureModules, message: pureImports }] }],
-      "no-restricted-globals": ["error", { name: "fetch", message: pureIo }],
+      "no-restricted-globals": ["error", { name: "fetch", message: pureIo }, ...nodeGlobals],
       // A later rule entry replaces the earlier one, so the HTML selectors are repeated here.
       "no-restricted-syntax": [
         "error",

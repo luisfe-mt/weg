@@ -1,5 +1,5 @@
-import type { CardDirection, CardState } from "./card-store";
-import type { IsoTime } from "./clock";
+import type { CardDirection, CardState } from "./card-store.ts";
+import type { IsoTime } from "./clock.ts";
 
 export type Rating = "again" | "hard" | "good" | "easy";
 

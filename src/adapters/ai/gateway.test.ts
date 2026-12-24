@@ -12,9 +12,11 @@ import { runGenerator } from "../../../evals/roles/generator";
 import { runPartner } from "../../../evals/roles/partner";
 import { loadLemmaData } from "../../../scripts/lib/lemma.mjs";
 import { listSublevels } from "../../content/curriculum";
+import { updateKnownWords } from "../../engine/known";
 import { getTodaysText } from "../../engine/reading";
+import { newCardsForToday, todaysNewLemmas } from "../../engine/scheduler";
 import { createFixedClock } from "../../test/fakes/clock";
-import { createKnownLemmas, createLemmaSource, createTextStore } from "../../test/fakes/stores";
+import { createCardStore, createKnownLemmas, createLemmaSource, createTextStore } from "../../test/fakes/stores";
 import type { AiCall } from "../../ports/ai-call-log";
 import type { Role, RoleInputs, RoleOutputs } from "../../ports/ai-gateway";
 import allowedModels from "./allowed-models.json";
@@ -360,21 +362,28 @@ describe("the request is the one the evals measured", () => {
       const sublevel = sublevels.find((s) => s.id === sent.sublevel)!;
       const earlierSublevels = sublevels.filter((s) => s.order < sublevel.order);
       const app = setUp([{ rejects: { kind: "network" } }]);
+      // A learner on the first day of the sublevel, by the app's own steps.
+      const known = createKnownLemmas();
+      const cards = createCardStore();
+      const clock = createFixedClock();
+      await updateKnownWords(sublevel, sublevels, { known, cards });
+      await cards.save(newCardsForToday(sublevel, [], await known.all(), clock, []));
+      const newLemmas = todaysNewLemmas(await cards.all(), [], clock);
+      expect(newLemmas).toHaveLength(10);
       await getTodaysText(
         {
           sublevel,
           earlierSublevels,
           theme: sublevel.themes.find((theme) => theme.title.de === sent.theme)!,
           grammar: sublevel.grammar.find((point) => point.id === sent.grammar[0]!.id)!,
-          newLemmas: [],
+          newLemmas,
         },
         {
           ai: { complete: app.gateway.complete, transcribe: () => Promise.reject(new Error("not used")) },
           lemmas: createLemmaSource(tables),
-          // A learner who knows every word taught up to here.
-          known: createKnownLemmas([...earlierSublevels, sublevel].flatMap((s) => s.vocabulary.map((v) => v.lemma))),
+          known,
           texts: createTextStore(),
-          clock: createFixedClock(),
+          clock,
         },
       );
       expect(app.sent(), `${sent.sublevel} ${sent.theme}`).toEqual(body);

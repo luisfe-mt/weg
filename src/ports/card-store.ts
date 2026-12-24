@@ -1,4 +1,4 @@
-import type { IsoTime } from "./clock";
+import type { IsoTime } from "./clock.ts";
 
 /** production: the learner produces the German. recognition: the German is shown. */
 export type CardDirection = "production" | "recognition";

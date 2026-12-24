@@ -1,11 +1,17 @@
 // Generator: share of requests that end in a text the learner would be shown. The request, the word
 // list, the tries and the checks are the app's own (src/engine/text-request.ts).
+// The learner is on the first day of the sublevel, where a text is hardest to write: they know the
+// earlier sublevels, meet their first new words today and have the closed-class words.
 // gold/leveled_texts.jsonl gives each case its sublevel and, where the sublevel has them, its theme
 // and grammar; never its text. Text type and length are the app's. The bar is 90%.
+import type { Sublevel } from "../../src/content/types.ts";
+import { wordsBefore } from "../../src/engine/known.ts";
+import { newCardsForToday, todaysNewLemmas } from "../../src/engine/scheduler.ts";
 import { parseNames, textRequest, wordsIn, writeText } from "../../src/engine/text-request.ts";
+import type { Clock } from "../../src/ports/clock.ts";
 import { checkCoverage } from "../../src/engine/coverage.ts";
 import { sanitizeAiText } from "../../src/lib/sanitize.ts";
-import { LEVELS, gold, lemmas, root, sample, type GoldText, type Spec } from "../lib/data.ts";
+import { LEVELS, curriculum, gold, lemmas, root, sample, type GoldText, type Spec } from "../lib/data.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { pct } from "./coach.ts";
@@ -25,19 +31,29 @@ function sublevelOf(t: GoldText, specs: Map<string, Spec>): string {
   return LEVELS[Math.max(best, 0)]!;
 }
 
+// A new card takes its due date from the clock; nothing of it reaches the request.
+const clock: Clock = {
+  now: () => new Date("2026-01-15T09:00:00.000Z"),
+  localDay: () => ({ key: "2026-01-15", utcOffsetMinutes: 60 }),
+};
+
 /**
- * The vocabulary of every sublevel up to this one: what the app holds for a learner who knows it
- * all. No more base words than that, or the eval would ask for and accept what the app does not.
+ * The words the app would hold for this learner, and today's new ones, picked by the app's own code.
+ * At the end of the sublevel, asked for information only, every word of it is learned.
  */
-const taughtThrough = (sublevel: string, specs: Map<string, Spec>): string[] =>
-  LEVELS.slice(0, LEVELS.findIndex((id) => id === sublevel) + 1).flatMap(
-    (id) => specs.get(id)?.vocabulary.map((v) => v.lemma) ?? [],
-  );
+function learnerIn(sublevel: Sublevel, sublevels: readonly Sublevel[], atEnd: boolean) {
+  const before = wordsBefore(sublevel, sublevels);
+  if (atEnd) return { learned: [...before, ...sublevel.vocabulary.map((v) => v.lemma)], newLemmas: [] };
+  const cards = newCardsForToday(sublevel, [], new Set(before), clock, []);
+  return { learned: before, newLemmas: todaysNewLemmas(cards, [], clock) };
+}
 
 export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
   const all = gold.texts();
   const items = sample(all, ctx.sample);
   const data = lemmas();
+  const sublevels = curriculum(ctx.specs);
+  const atEnd = ctx.learnerAtEnd ?? false;
   const names = parseNames(readFileSync(path.join(root, "data", "names", "de-names.tsv"), "utf8"));
   const records: unknown[] = [];
   const failures: string[] = [];
@@ -48,26 +64,25 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
 
   await Promise.all(
     items.map(async (t) => {
-      const sublevel = sublevelOf(t, ctx.specs);
-      const spec = ctx.specs.get(sublevel)!;
+      const id = sublevelOf(t, ctx.specs);
+      const sublevel = sublevels.find((s) => s.id === id)!;
       // The app asks for one theme and one grammar point of the sublevel, by their German titles. A
       // case without one of its own gets it by its place in the whole bank, so that a sample asks
       // what the full run asks and the full run finds the sample's replies in the cache.
       const inTurn = <T>(list: T[]) => list[all.indexOf(t) % list.length]!;
-      const theme = spec.themes.find((candidate) => candidate.id === t.theme) ?? inTurn(spec.themes);
-      const point = spec.grammar.find((g) => t.features.includes(g.id)) ?? inTurn(spec.grammar);
+      const theme = sublevel.themes.find((candidate) => candidate.id === t.theme) ?? inTurn(sublevel.themes);
+      const point = sublevel.grammar.find((g) => t.features.includes(g.id)) ?? inTurn(sublevel.grammar);
       const task = textRequest({
         sublevel,
-        cefrLevel: spec.cefrLevel,
-        theme: theme.title.de,
-        grammar: [{ id: point.id, title: point.title.de }],
-        known: taughtThrough(sublevel, ctx.specs),
-        sublevelWords: spec.vocabulary.map((v) => v.lemma),
-        newLemmas: [],
+        earlierSublevels: sublevels.filter((s) => s.order < sublevel.order),
+        theme,
+        grammar: point,
+        ...learnerIn(sublevel, sublevels, atEnd),
+        tables: data,
       });
 
       const drafts: Array<{ share: number; length: number; unknown: string[]; text: string }> = [];
-      const measure = { known: task.known, tables: data, names };
+      const measure = { readable: task.readable, tables: data, names };
       const written = await writeText(task.request, measure, async (request, attempt) => {
         const reply = await ctx.client.chatJson(
           [
@@ -82,7 +97,7 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
         );
         if (!reply) return undefined;
         const output = { title: sanitizeAiText(reply.title), text: sanitizeAiText(reply.text) };
-        const result = checkCoverage(output.text, task.known, data, names);
+        const result = checkCoverage(output.text, task.readable, data, names);
         drafts.push({ share: result.knownShare, length: wordsIn(output.text), unknown: result.unknown.map((u) => u.lemma), text: output.text });
         return { output };
       });
@@ -92,9 +107,9 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
         if (drafts.length === 1) passFirst++;
       } else {
         const tries = drafts.map((d) => `${pct(d.share)} of ${d.length} words`).join(", ") || "no text";
-        failures.push(`${t.id} (${sublevel}, asked ${task.request.words}): ${tries}; unknown: ${drafts.at(-1)?.unknown.slice(0, 8).join(", ") ?? ""}`);
+        failures.push(`${t.id} (${id}, asked ${task.request.words}): ${tries}; unknown: ${drafts.at(-1)?.unknown.slice(0, 8).join(", ") ?? ""}`);
       }
-      records.push({ id: t.id, sublevel, pass: !!written, tries: drafts });
+      records.push({ id: t.id, sublevel: id, pass: !!written, tries: drafts });
       if (++done % 10 === 0) ctx.log(`generator ${done}/${items.length}`);
     }),
   );
@@ -109,6 +124,7 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
     items: items.length,
     invalid,
     extra: { "first attempt": pct(passFirst / items.length) },
+    ...(atEnd && { learnerAtEnd: true }),
     failures: failures.sort().slice(0, 10),
     records: records.sort((a, b) => String((a as { id: string }).id).localeCompare(String((b as { id: string }).id))),
   };
