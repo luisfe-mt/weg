@@ -4,10 +4,11 @@ import { listSublevels } from "@/content/curriculum";
 import type { CefrLevel, GrammarPoint, Sublevel, VocabularyItem } from "@/content/types";
 import { getTodaysText, type TodaysText } from "@/engine/reading";
 import { todaysNewLemmas } from "@/engine/scheduler";
-import type { AiError, AiFailureKind, AiGateway } from "@/ports/ai-gateway";
+import type { AiGateway } from "@/ports/ai-gateway";
 import type { LemmaTables } from "@/ports/lemma-source";
 import type { SessionPlan } from "@/ports/session";
 import type { Services } from "../types";
+import { failureOf, type Failure } from "../../provider-problem";
 
 /** About the middle length of the texts the Generator's eval score was measured on, per level. */
 export const TEXT_WORDS: Record<CefrLevel, number> = { A1: 50, A2: 80, B1: 110, B2: 120, C1: 125 };
@@ -24,7 +25,7 @@ export interface Reading {
    * Why there is no text of today: the AI failed, no draft passed its checks, or the one made
    * today no longer passes. Absent when the block kept an earlier text for its unsaved summary.
    */
-  why?: AiFailureKind | "too-hard" | "stale";
+  why?: Failure | "too-hard" | "stale";
 }
 
 export interface ReadingRequest {
@@ -60,7 +61,7 @@ export async function loadReading(
   ]);
   const dayOf = (createdAt: string) => services.clock.localDay(new Date(createdAt)).key;
 
-  let failure: AiFailureKind | undefined;
+  let failure: Failure | undefined;
   let asked = false;
   const read = (ask: boolean) => {
     const ai: AiGateway = {
@@ -73,7 +74,7 @@ export async function loadReading(
           if (offline) throw Object.assign(new Error("offline mode is on"), { kind: "offline" });
           return await services.ai.complete(role, input, opts);
         } catch (error) {
-          failure = (error as Partial<AiError>).kind ?? "network";
+          failure = failureOf(error) ?? "provider-fault";
           throw error;
         }
       },

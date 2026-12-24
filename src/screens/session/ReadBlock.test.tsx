@@ -219,7 +219,7 @@ describe("ReadBlock: the text", () => {
 
   it.each([
     ["no-key", "No key for an AI provider is saved"],
-    ["network", "needs a connection"],
+    ["network", "cannot be reached or has a fault"],
     ["rate-limited", "provider is busy"],
   ] as const)("shows an earlier text and says why (%s)", async (kind, message) => {
     const { services } = setup([aiError(kind)]);
@@ -229,6 +229,18 @@ describe("ReadBlock: the text", () => {
     expect(olderNotice()).toHaveTextContent("made on 2026-01-14.");
     expect(olderNotice()).toHaveTextContent(message);
     expect(onShadowLines).toHaveBeenCalled();
+  });
+
+  it.each([
+    [401, "The AI provider refused your key. Check the key in Settings."],
+    [500, "The AI provider cannot be reached or has a fault."],
+    [400, "The AI provider refused the request."],
+  ])("says what HTTP status %i means", async (status, message) => {
+    const { services } = setup([Object.assign(aiError("http"), { status })]);
+    await cache(services, YESTERDAY, "Von gestern");
+    open(services);
+    await titled("Von gestern");
+    expect(olderNotice()).toHaveTextContent(message);
   });
 
   it("sends nothing in offline mode", async () => {
