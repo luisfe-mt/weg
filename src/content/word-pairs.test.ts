@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import data from "../../data/word-pairs/pairs.json";
+import { germanForm, gradeTyped } from "../engine/scheduler";
 import { listSublevels } from "./curriculum";
 import type { VocabularyItem } from "./types";
 import { isPair, pairCheck } from "./word-pairs";
@@ -43,6 +44,39 @@ describe("the word pairs", () => {
     expect(isPair(card("lediglich"), card("bloß"))).toBe(true);
     expect(isPair(card("nur"), card("bloß"))).toBe(false);
   });
+
+  it.each([
+    ["oft", "häufig"],
+    ["Firma", "das Unternehmen"],
+    ["anfangen", "beginnen"],
+  ])("lets gradeTyped call the right word on the %s card right: %s", (lemma, typed) => {
+    const grade = gradeTyped(card(lemma), typed, new Set(), vocabulary, isPair);
+    expect(grade).toHaveProperty("otherWord");
+    expect(grade).not.toHaveProperty("rating");
+  });
+
+  it("leaves gradeTyped no other way to take two words for the same", () => {
+    // Same translations in curriculum/, but the list does not hold them.
+    expect(gradeTyped(card("Interesse"), "der Zins", new Set(), vocabulary, isPair)).toEqual({
+      rating: "again",
+      reasons: [],
+    });
+  });
+
+  it("has every listed pair accepted by gradeTyped, both ways, but for two spellings of one adverb", () => {
+    const byId = new Map(vocabulary.map((v) => [v.id, v]));
+    const notTaken = data.pairs
+      .flatMap(({ a, b }) => [
+        [a, b],
+        [b, a],
+      ])
+      .filter(([own, other]) => {
+        const grade = gradeTyped(byId.get(own!)!, germanForm(byId.get(other!)!), new Set(), vocabulary, isPair);
+        return !("otherWord" in grade && grade.otherWord.id === other);
+      });
+    // These stay "nearly right" (a typo), as two spellings of one word.
+    expect(notTaken.map(([own]) => own).sort()).toEqual(["v-darin", "v-drin", "v-gern", "v-gerne", "v-vorn", "v-vorne"]);
+  }, 30_000);
 
   it("goes by card, not by word", () => {
     const check = pairCheck([{ a: "v-nur", b: "v-lediglich" }]);

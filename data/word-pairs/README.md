@@ -22,7 +22,7 @@ A `note` on a pair says where the two words cannot replace each other inside a s
 
 ## When `npm run validate` reports a new pair
 
-A new or changed card made a candidate that nobody has judged. It does not fail the build, and the app does not accept the pair until it is checked and added to `pairs` or `notAccepted`.
+A new or changed card, or a line taken out of the list, left a candidate that nobody has judged. It does not fail the build, and the app does not accept the pair until it is checked and added to `pairs` or `notAccepted`.
 
 ## Licence and attribution
 

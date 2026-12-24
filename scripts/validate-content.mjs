@@ -278,7 +278,8 @@ for (const file of gates) {
 }
 counts["gold/gates"] = gates.length;
 
-const pairsFile = path.join(root, "data", "word-pairs", "pairs.json");
+// Its test hands in a changed copy of the list, to see that a gap in it is reported.
+const pairsFile = process.argv[2] ?? path.join(root, "data", "word-pairs", "pairs.json");
 const wordPairs = readJson(pairsFile);
 let unjudged = [];
 if (validate("word-pairs", wordPairs, pairsFile)) {

@@ -21,7 +21,7 @@ describe("a final -e or dar- in a word that is not an adverb", () => {
   ] as const)("reports %s and %s as two words, both ways round", (one, two, pos) => {
     for (const [own, typed] of [[one, two], [two, one]] as const) {
       const [item, other] = [word(own, pos), word(typed, pos)];
-      expect(gradeTyped(item, typed, new Set(), [item, other])).toEqual({ otherWord: other });
+      expect(gradeTyped(item, typed, new Set(), [item, other], () => true)).toEqual({ otherWord: other });
     }
   });
 });
