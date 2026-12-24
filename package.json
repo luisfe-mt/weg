@@ -59,6 +59,6 @@
   "license": "MIT",
   "description": "Weg: German from A1.1 to C1.2",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12.0"
   }
 }
