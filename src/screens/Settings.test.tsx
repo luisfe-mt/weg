@@ -6,6 +6,7 @@ import { aiError, createScriptedAiGateway, type Script } from "@/test/fakes/ai-g
 import { createFakeProviderSettings } from "@/test/fakes/provider-settings";
 import { createFakeServices } from "@/test/fakes/services";
 import { Settings } from "./Settings";
+import source from "./Settings.tsx?raw";
 
 const GROQ = "https://api.groq.com/openai/v1";
 const OTHER = "https://ai.example.org/v1";
@@ -692,6 +693,11 @@ describe("Settings: language, minutes and disclosure", () => {
     await vi.waitFor(() => expect(screen.queryByText(/text or audio of one task/)).not.toBeInTheDocument());
     expect(screen.getByText(/texto o el audio de una tarea/)).toBeInTheDocument();
     expect(await services.settings.get("explanationLanguage")).toBe("es");
+  });
+
+  it("says equipo, never ordenador, for the computer", () => {
+    // The source, because no single state of the screen shows every message.
+    expect(source).not.toMatch(/ordenador/i);
   });
 
   it("shows the saved language and minutes", async () => {
