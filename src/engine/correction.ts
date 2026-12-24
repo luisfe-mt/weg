@@ -39,8 +39,8 @@ export type CorrectionResult =
       /** How many further corrections there are, for "2 more". */
       more: number;
       /**
-       * Coach remarks that are not among the corrections because their words are not in the text or
-       * their fix changes nothing. Above 0, the text must not be called free of errors.
+       * Coach remarks that cannot be shown: their words are not in the text, or their fix changes
+       * nothing. Above 0, the text must not be called free of errors.
        */
       unplaced: number;
       /** For every sure correction, shown or not: an unsure one must not steer what is practised. */
@@ -151,14 +151,14 @@ function places(text: string, wrong: string, free: (span: Span) => boolean): Spa
   }
   const found = exact.filter(usable);
   if (found.length > 0) return found;
-  const spaced: Span[] = [];
-  // Built from escaped words only, so nothing the Coach wrote acts as a pattern.
-  const pattern = new RegExp(words.map(escaped).join("\\s+"), "gu");
-  for (let match = pattern.exec(text); match; match = pattern.exec(text)) {
-    spaced.push({ offset: match.index, length: match[0].length });
-    pattern.lastIndex = match.index + 1;
-  }
-  return spaced.filter(usable);
+  // Built from escaped words only, so nothing the Coach wrote acts as a pattern. The lookahead finds
+  // places that overlap, and leaves it to matchAll to move on: stepping by hand into the middle of an
+  // emoji finds the same place for ever.
+  const pattern = new RegExp(`(?=(${words.map(escaped).join("\\s+")}))`, "gu");
+  return Array.from(text.matchAll(pattern), (match) => ({
+    offset: match.index,
+    length: (match[1] ?? "").length,
+  })).filter(usable);
 }
 
 // Words and single punctuation marks. Spacing is left out, as LanguageTool's whitespace rules are.
@@ -329,7 +329,7 @@ function givesAway(hint: string, { wrong, right }: Answer): boolean {
 /**
  * Gives each Coach error its place. Of several places, one where LanguageTool proposes the same fix
  * wins, then one it flagged at all. Each place is used once. An error whose words are not in the text,
- * or whose fix changes nothing, cannot be shown or checked: it is counted as unplaced. The same remark
+ * or whose fix changes nothing, cannot be shown or checked: it is counted in `unplaced`. The same remark
  * once more than its words occur is only a repetition.
  */
 function locate(text: string, errors: CoachOutput["errors"], found: readonly LanguageToolFinding[]) {

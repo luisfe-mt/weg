@@ -222,7 +222,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     const { result, coachFailure, toolFailed } = feedback;
     const part = coachFailure || toolFailed ? ", checked in part" : "";
     const corrections = counted(result.shown.length + result.more, "correction");
-    const hidden = result.unplaced ? `, ${counted(result.unplaced, "remark")} not placed` : "";
+    const hidden = result.unplaced ? `, ${counted(result.unplaced, "remark")} not shown` : "";
     return `${counted(words, "word")}, ${corrections}${hidden}${part}`;
   }
 

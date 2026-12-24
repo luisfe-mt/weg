@@ -87,12 +87,12 @@ export const TEXT = {
 export const unplacedRemarks = (n: number): Words =>
   n === 1
     ? {
-        en: "One remark from the Coach could not be placed in your text, so it is not shown. There may be an error.",
-        es: "No se ha podido situar en tu texto una observación del Coach, así que no se muestra. Puede haber un error.",
+        en: "One remark from the Coach cannot be shown. There may be an error in your text.",
+        es: "No se puede mostrar una observación del Coach. Puede haber un error en tu texto.",
       }
     : {
-        en: `${n} remarks from the Coach could not be placed in your text, so they are not shown. There may be errors.`,
-        es: `No se han podido situar en tu texto ${n} observaciones del Coach, así que no se muestran. Puede haber errores.`,
+        en: `${n} remarks from the Coach cannot be shown. There may be errors in your text.`,
+        es: `No se pueden mostrar ${n} observaciones del Coach. Puede haber errores en tu texto.`,
       };
 
 export const COACH_FAILURES: Record<CoachFailure, Words> = {

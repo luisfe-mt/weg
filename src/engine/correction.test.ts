@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { CoachOutput, L1 } from "../ports/ai-gateway";
 import type { GrammarMatch } from "../ports/grammar-check";
 import { mergeCorrections } from "./correction";
@@ -631,6 +631,73 @@ describe("a hint and the answer", () => {
   it("does not give away what LanguageTool would put there instead", () => {
     const { shown } = merge(apple, [hinted("Maybe einem?", "ein", "einen")], [fix(apple, "ein", "einem")]);
     expect(shown[0]).toMatchObject({ hint: "Check the case here.", languageToolSays: [{ right: "einem" }] });
+  });
+});
+
+/**
+ * A search that goes round in circles never returns, so no test time limit can stop it: it fills the
+ * memory instead. This stops it after far more regular expression calls than a short text can need.
+ */
+function withoutLooping<T>(run: () => T): T {
+  const exec = RegExp.prototype.exec;
+  let calls = 0;
+  const spy = vi.spyOn(RegExp.prototype, "exec").mockImplementation(function (this: RegExp, text: string) {
+    if (++calls > 10_000) throw new Error("the search goes round in circles");
+    return exec.call(this, text);
+  });
+  try {
+    return run();
+  } finally {
+    spy.mockRestore();
+  }
+}
+
+describe("a remark on a character of two UTF-16 units", () => {
+  it("is found across a difference in spaces", () => {
+    const text = "Hi 😀  du";
+    const { shown, unplaced } = withoutLooping(() => merge(text, [coach("😀 du", "😀 dir")], []));
+    expect(shown).toMatchObject([{ offset: 3, length: 6 }]);
+    expect(unplaced).toBe(0);
+  });
+
+  it("is counted as a repetition when it is sent twice", () => {
+    const twice = [coach("😀", "🙂"), coach("😀", "🙂")];
+    const { shown, unplaced } = withoutLooping(() => merge("Hi 😀 du", twice, []));
+    expect(shown).toHaveLength(1);
+    expect(unplaced).toBe(0);
+  });
+
+  it("does not place half an emoji inside a whole one", () => {
+    expect(merge("Hi 😀  du", [coach("\uDE00 du", "x")], []).unplaced).toBe(1);
+  });
+
+  it("gets through random text with emoji, combining marks, line breaks and repeated words", () => {
+    // A fixed seed, so every run makes the same texts.
+    let seed = 131;
+    const next = (below: number) => (seed = (seed * 48271) % 2147483647) % below;
+    const pieces = ["😀", "👍🏽", "𝐀", "q\u0308", "é", "du", "du", "ein", ".", " ", "  ", "\n", "\u00a0", "\t"];
+    const some = (most: number) => Array.from({ length: 1 + next(most) }, () => pieces[next(pieces.length)]!);
+    let placed = 0;
+    for (let round = 0; round < 400; round++) {
+      const parts = some(9);
+      const text = parts.join("").normalize("NFC");
+      const from = next(parts.length);
+      // Quoted as the Coach might: from the text, sometimes with other spacing.
+      const quote = parts.slice(from, from + 1 + next(4)).join("").normalize("NFC");
+      const wrong = next(2) ? quote : quote.replace(/\s+/g, " ");
+      const errors = [coach(wrong, `${wrong}x`), coach(wrong, `${wrong}x`), coach(some(2).join(""), "y")];
+      const match = lt(0, text.length, { replacements: [some(3).join("")] });
+      for (const item of withoutLooping(() => merge(text, errors, [match])).shown) {
+        expect(item.offset + item.length).toBeLessThanOrEqual(text.length);
+        const there = text.slice(item.offset, item.offset + item.length);
+        expect(there).not.toMatch(/\p{Surrogate}/u);
+        if (item.hint.startsWith("hint for")) {
+          expect(there.replace(/\s+/g, " ").trim()).toBe(item.wrong.replace(/\s+/g, " ").trim());
+          placed++;
+        }
+      }
+    }
+    expect(placed).toBeGreaterThan(200);
   });
 });
 

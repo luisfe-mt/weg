@@ -673,26 +673,41 @@ describe("WriteBlock: feedback", () => {
   const LOST = { ...ORDER, wrong: "nicht im Text" };
 
   it.each([
-    ["es", "No se ha podido situar en tu texto una observación del Coach, así que no se muestra. Puede haber un error."],
-    ["en", "One remark from the Coach could not be placed in your text, so it is not shown. There may be an error."],
+    ["es", "No se puede mostrar una observación del Coach. Puede haber un error en tu texto."],
+    ["en", "One remark from the Coach cannot be shown. There may be an error in your text."],
   ] as const)("never says in %s that there are no errors when a remark could not be placed", async (l1, message) => {
     const { onDone } = setup({ ai: coach([LOST]), grammarCheck: createFakeGrammarCheck([]) }, { l1 });
     await submit(TEXT);
     expect(screen.getByText(message)).toBeInTheDocument();
     expect(page()).not.toMatch(/no errors|no han encontrado errores|no ha encontrado errores/);
     await press("Finish block");
-    expect(onDone).toHaveBeenCalledWith("10 words, 0 corrections, 1 remark not placed");
+    expect(onDone).toHaveBeenCalledWith("10 words, 0 corrections, 1 remark not shown");
   });
 
   it.each([
-    ["es", "No se han podido situar en tu texto 2 observaciones del Coach, así que no se muestran. Puede haber errores."],
-    ["en", "2 remarks from the Coach could not be placed in your text, so they are not shown. There may be errors."],
+    ["es", "No se pueden mostrar 2 observaciones del Coach. Puede haber errores en tu texto."],
+    ["en", "2 remarks from the Coach cannot be shown. There may be errors in your text."],
   ] as const)("says in %s how many remarks are missing beside the corrections", async (l1, message) => {
-    setup({ ai: coach([LOST, LOST]) }, { l1 });
+    const { services } = setup({ ai: coach([LOST, LOST]) }, { l1 });
     await submit(TEXT);
+    // What can be shown is still stored.
+    expect((await attempts(services)).at(-1)?.feedback?.corrections).toHaveLength(2);
     expect(screen.getByText(message)).toBeInTheDocument();
     expect(items()).toHaveLength(2);
     expect(screen.getByRole("button", { name: "Show fixes" })).toBeInTheDocument();
+  });
+
+  it("stores no feedback, not an empty list, when nothing can be shown of what was reported", async () => {
+    const { services } = setup({ ai: coach([LOST]), grammarCheck: createFakeGrammarCheck([]) });
+    await submit(TEXT);
+    // An empty list means "nothing wrong" to whoever reads the attempt later.
+    expect((await attempts(services)).at(-1)?.feedback).toBeNull();
+  });
+
+  it("stores an empty list when both found nothing", async () => {
+    const { services } = setup({ ai: coach([]), grammarCheck: createFakeGrammarCheck([]) });
+    await submit(TEXT);
+    expect((await attempts(services)).at(-1)?.feedback).toEqual({ corrections: [], moreCount: 0 });
   });
 
   it("says nothing about unplaced remarks when every one is placed", async () => {
