@@ -1,0 +1,1029 @@
+import { StrictMode } from "react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { getSublevel } from "@/content/curriculum";
+import type { AiGateway, AiFailureKind, CoachOutput } from "@/ports/ai-gateway";
+import type { GrammarMatch } from "@/ports/grammar-check";
+import { aiError, createScriptedAiGateway, type ScriptedAiGateway } from "@/test/fakes/ai-gateway";
+import { createFakeGrammarCheck } from "@/test/fakes/grammar-check";
+import { createFakeServices } from "@/test/fakes/services";
+import { createSettingsStore } from "@/test/fakes/stores";
+import { Session } from "../Session";
+import type { BlockProps, Lesson, Services } from "./types";
+import { WriteBlock } from "./WriteBlock";
+
+const sublevel = getSublevel("A2.2");
+const task = sublevel.writeTasks![0]!;
+
+const TEXT = "Am Dienstak kann ich nicht kommen, weil ich muss arbeiten.";
+const ORDER: CoachOutput["errors"][number] = {
+  wrong: "weil ich muss arbeiten",
+  right: "weil ich arbeiten muss",
+  tag: "word-order",
+  hint: "Mira dónde está el verbo.",
+  rule: "En una frase con weil el verbo va al final.",
+};
+
+/** A LanguageTool match on the first place of `wrong` in `text`. */
+function match(text: string, wrong: string, replacement: string, categoryId = "GRAMMAR"): GrammarMatch {
+  const offset = text.indexOf(wrong);
+  return { offset, length: wrong.length, message: "m", replacements: [replacement], ruleId: "R", categoryId };
+}
+/** Agrees with the Coach on the word order, and alone finds the spelling mistake. */
+const MATCHES = [
+  match(TEXT, "ich muss arbeiten", "ich arbeiten muss"),
+  match(TEXT, "Dienstak", "Dienstag", "TYPOS"),
+];
+
+const coach = (...replies: Array<CoachOutput["errors"] | Error>) =>
+  createScriptedAiGateway({ coach: replies.map((r) => (r instanceof Error ? r : { errors: r })) });
+
+function setup(over: Partial<Services> = {}, props: Partial<BlockProps> = {}) {
+  const services: Services = {
+    ...createFakeServices(),
+    ai: coach([ORDER]),
+    grammarCheck: createFakeGrammarCheck(MATCHES),
+    ...over,
+  };
+  const onDone = vi.fn();
+  const all: BlockProps = {
+    block: { kind: "write", minutes: 10, done: false },
+    plan: {
+      day: "2026-01-15",
+      sublevelId: "A2.2",
+      lessonIndex: 1,
+      themeId: task.theme,
+      writeTaskId: task.id,
+      blocks: [],
+    },
+    sublevel,
+    l1: "es",
+    services,
+    paused: false,
+    secondsDone: 0,
+    onDone,
+    ...props,
+  };
+  const view = render(<WriteBlock {...all} />);
+  return { ...view, services, onDone, props: all };
+}
+
+const field = () => screen.getByRole<HTMLTextAreaElement>("textbox", { name: "Your text" });
+const type = (value: string) => fireEvent.change(field(), { target: { value } });
+const press = (name: string | RegExp) => act(async () => void fireEvent.click(screen.getByRole("button", { name })));
+const submit = async (value?: string) => {
+  if (value !== undefined) type(value);
+  await press(/Ctrl\+Enter/);
+};
+const items = () => within(screen.getByRole("list", { name: "Corrections" })).getAllByRole("listitem");
+const attempts = (services: Services) => services.attempts.list();
+/** Everything in the page, shown or not, with every attribute. */
+const page = () => new XMLSerializer().serializeToString(document.body);
+
+/** The focus moves a moment after the render, once the session has done its part. */
+const soon = () => act(() => new Promise<void>((resolve) => setTimeout(resolve)));
+const wait = (ms: number) => act(async () => void (await vi.advanceTimersByTimeAsync(ms)));
+
+/** A store whose saves fail the first `failures` times, or wait until `release` is called. */
+function store({ failures = 0, slow = false } = {}) {
+  const real = createFakeServices().attempts;
+  let left = failures;
+  const held: Array<() => void> = [];
+  const attempts: Services["attempts"] = {
+    ...real,
+    save: async (attempt) => {
+      if (slow) await new Promise<void>((resolve) => held.push(resolve));
+      if (left-- > 0) throw new Error("disk full");
+      return real.save(attempt);
+    },
+  };
+  const release = () => act(async () => held.splice(0).forEach((resolve) => resolve()));
+  return { attempts, release, texts: async () => (await real.list()).map((a) => a.response) };
+}
+
+const pressKey = (key: string) => act(async () => void fireEvent.keyDown(document.activeElement!, { key }));
+
+/** The block inside the real session, which hides it while paused and unmounts it on leaving. */
+function inSession(over: Partial<Services> = {}) {
+  const services: Services = {
+    ...createFakeServices(),
+    ai: coach([ORDER]),
+    grammarCheck: createFakeGrammarCheck(MATCHES),
+    ...over,
+  };
+  const lesson: Lesson = {
+    plan: {
+      day: "2026-01-15",
+      sublevelId: "A2.2",
+      lessonIndex: 1,
+      themeId: task.theme,
+      writeTaskId: task.id,
+      blocks: [{ kind: "write", minutes: 10, done: false }],
+    },
+    sublevel,
+    grammar: sublevel.grammar[0]!,
+    earlierGrammar: [],
+    seed: 1,
+    l1: "es",
+    shadowLines: [],
+  };
+  const onExit = vi.fn();
+  const view = render(<Session lesson={lesson} services={services} onExit={onExit} />);
+  // The real App takes the session off the screen.
+  onExit.mockImplementation(() => view.unmount());
+  return { ...view, services, onExit };
+}
+
+const NOT_SAVED = /No se ha podido guardar tu texto/;
+const FINISH_ANYWAY = /Pulsa «Finish block» otra vez/;
+
+describe("WriteBlock: the ways out, when saving goes wrong", () => {
+  it.each(["typed", "edited after a check"])("Finish waits for a slow save of a text %s", async (how) => {
+    const slow = store({ slow: true });
+    const { onDone } = setup({ attempts: slow.attempts, ai: coach([ORDER]) });
+    if (how === "edited after a check") {
+      await submit(TEXT);
+      await slow.release();
+      await slow.release();
+    }
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(screen.getByText("Guardando tu texto…")).toBeInTheDocument();
+    expect(field()).toHaveAttribute("readonly");
+    await press("Finish block");
+    expect(onDone).not.toHaveBeenCalled();
+    await slow.release();
+    expect(onDone).toHaveBeenCalledTimes(1);
+    expect((await slow.texts()).at(-1)).toBe(`${TEXT} Neu.`);
+  });
+
+  it.each(["typed", "edited after a check"])("Finish stays when a text %s cannot be saved", async (how) => {
+    const failing = store();
+    let broken = false;
+    const save = failing.attempts.save;
+    failing.attempts.save = (a) => (broken ? Promise.reject(new Error("full")) : save(a));
+    const { onDone } = setup({ attempts: failing.attempts });
+    if (how === "edited after a check") await submit(TEXT);
+    broken = true;
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(onDone).not.toHaveBeenCalled();
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+    expect(field()).not.toHaveAttribute("readonly");
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("warns again, not finishing, when the text changed after the warning", async () => {
+    const { onDone } = setup({ attempts: store({ failures: 9 }).attempts });
+    type(TEXT);
+    await press("Finish block");
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(onDone).not.toHaveBeenCalled();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries a failed save again, and then finishes without a warning", async () => {
+    const once = store({ failures: 1 });
+    const { onDone } = setup({ attempts: once.attempts, ai: coach() , settings: createSettingsStore({ offlineMode: true }) });
+    await submit(TEXT);
+    expect(screen.getByRole("alert")).toHaveTextContent(NOT_SAVED);
+    await press("Finish block");
+    expect(await once.texts()).toEqual([TEXT]);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("still checks a text it cannot save, and says so", async () => {
+    setup({ attempts: store({ failures: 9 }).attempts });
+    await submit(TEXT);
+    expect(screen.getByRole("alert")).toHaveTextContent(NOT_SAVED);
+    expect(items()).toHaveLength(2);
+  });
+
+  it("does not claim the text is unsaved when only the feedback could not be saved", async () => {
+    const real = createFakeServices().attempts;
+    setup({ attempts: { ...real, save: (a) => (a.feedback ? Promise.reject(new Error("full")) : real.save(a)) } });
+    await submit(TEXT);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("goes on after a while when a save never answers, saying the text is not saved", async () => {
+    vi.useFakeTimers();
+    const hung = store({ slow: true });
+    const { onDone } = setup({ attempts: hung.attempts });
+    await submit(TEXT);
+    await wait(4999);
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+    await wait(1);
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    expect(items()).toHaveLength(2);
+
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    await wait(5000);
+    expect(onDone).not.toHaveBeenCalled();
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+    await press("Finish block");
+    await wait(5000);
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not finish when the session was paused while saving", async () => {
+    const slow = store({ slow: true });
+    const { onDone, rerender, props } = setup({ attempts: slow.attempts });
+    type(TEXT);
+    await press("Finish block");
+    rerender(<WriteBlock {...props} paused />);
+    rerender(<WriteBlock {...props} />);
+    await slow.release();
+    expect(onDone).not.toHaveBeenCalled();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("asks the store only once for a text it is already saving", async () => {
+    const slow = store({ slow: true });
+    const save = vi.spyOn(slow.attempts, "save");
+    const { rerender, props, unmount } = setup({ attempts: slow.attempts });
+    type(TEXT);
+    rerender(<WriteBlock {...props} paused />);
+    await act(async () => void unmount());
+    expect(save).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the warning when an older save succeeds after a newer one failed", async () => {
+    vi.useFakeTimers();
+    const real = createFakeServices().attempts;
+    let release = () => {};
+    const attempts: Services["attempts"] = {
+      ...real,
+      // The first text hangs; anything newer fails; feedback is saved.
+      save: async (a) => {
+        if (a.feedback) return real.save(a);
+        if (a.response !== TEXT) throw new Error("full");
+        await new Promise<void>((resolve) => (release = resolve));
+        return real.save(a);
+      },
+    };
+    setup({ attempts, ai: coach(aiError("network")), grammarCheck: createFakeGrammarCheck(new Error("down")) });
+    await submit(TEXT);
+    await wait(5000);
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+    await act(async () => release());
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+  });
+
+  it("does not warn when an older save fails after a newer text was saved", async () => {
+    vi.useFakeTimers();
+    const real = createFakeServices().attempts;
+    let fail = () => {};
+    const attempts: Services["attempts"] = {
+      ...real,
+      save: async (a) => {
+        if (!a.feedback && a.response === TEXT) {
+          await new Promise<void>((_resolve, reject) => (fail = () => reject(new Error("busy"))));
+        }
+        return real.save(a);
+      },
+    };
+    const { onDone } = setup({ attempts, ai: coach(aiError("network")), grammarCheck: createFakeGrammarCheck(new Error("down")) });
+    await submit(TEXT);
+    await wait(5000);
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledTimes(1);
+    await act(async () => fail());
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("drops the warning when the text is again one that is saved", async () => {
+    const real = createFakeServices().attempts;
+    let broken = false;
+    const attempts: Services["attempts"] = {
+      ...real,
+      save: (a) => (broken ? Promise.reject(new Error("full")) : real.save(a)),
+    };
+    const { onDone } = setup({ attempts });
+    await submit(TEXT);
+    broken = true;
+    type(`${TEXT} Neu.`);
+    await press("Finish block");
+    type(TEXT);
+    await press("Finish block");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(onDone).toHaveBeenCalledTimes(1);
+  });
+
+  it("saves a text whose slow save fails after the session was left", async () => {
+    const real = createFakeServices().attempts;
+    let fail = () => {};
+    let calls = 0;
+    const attempts: Services["attempts"] = {
+      ...real,
+      save: async (a) => {
+        if (++calls === 1) await new Promise<void>((_resolve, reject) => (fail = () => reject(new Error("busy"))));
+        return real.save(a);
+      },
+    };
+    inSession({ attempts });
+    type(TEXT);
+    await pressKey("Escape");
+    await press("Leave session");
+    await act(async () => fail());
+    expect((await real.list()).map((a) => a.response)).toEqual([TEXT]);
+  });
+
+  it.each(["pause and resume", "pause, resume and pause"])("warns before finishing after a failed save and %s", async (order) => {
+    const { onExit } = inSession({ attempts: store({ failures: 99 }).attempts });
+    type(TEXT);
+    await press("Finish block");
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+    await pressKey("Escape");
+    expect(screen.getByText(/Pulsa «Resume» y cópialo/)).toBeVisible();
+    await press("Resume");
+    if (order === "pause, resume and pause") {
+      await pressKey("Escape");
+      expect(screen.getByText(/Pulsa «Resume» y cópialo/)).toBeVisible();
+      await press("Leave session");
+      expect(onExit).toHaveBeenCalled();
+    } else {
+      expect(field()).toHaveValue(TEXT);
+      expect(screen.getByText(NOT_SAVED)).toBeVisible();
+      await press("Finish block");
+      expect(screen.getByRole("button", { name: "Continue" })).toBeInTheDocument();
+    }
+  });
+
+  it("is saved at a pause, and Leave session adds nothing", async () => {
+    const { services } = inSession();
+    type("Tu\u0308r");
+    await pressKey("Escape");
+    expect((await attempts(services)).map((a) => a.response)).toEqual(["T\u00fcr"]);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    await press("Leave session");
+    expect(await attempts(services)).toHaveLength(1);
+  });
+
+  it("says on the pause screen that a text is still being saved, until it is", async () => {
+    const slow = store({ slow: true });
+    inSession({ attempts: slow.attempts });
+    type(TEXT);
+    await pressKey("Escape");
+    expect(screen.getByRole("alert")).toHaveTextContent("Tu texto todavía no está guardado.");
+    expect(screen.getByRole("alert")).toBeVisible();
+    await slow.release();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(await slow.texts()).toEqual([TEXT]);
+  });
+
+  it("says on the pause screen that the text could not be saved, and tries again on leaving", async () => {
+    const once = store({ failures: 1 });
+    inSession({ attempts: once.attempts });
+    type(TEXT);
+    await pressKey("Escape");
+    expect(screen.getByRole("alert")).toHaveTextContent(/Pulsa «Resume» y cópialo/);
+    expect(screen.getByRole("alert")).toBeVisible();
+    await press("Leave session");
+    expect(await once.texts()).toEqual([TEXT]);
+  });
+
+  it("keeps saying so on the pause screen when the store always fails", async () => {
+    inSession({ attempts: store({ failures: 9 }).attempts });
+    type(TEXT);
+    await pressKey("Escape");
+    expect(screen.getByRole("alert")).toHaveTextContent(/Pulsa «Resume» y cópialo/);
+    await press("Resume");
+    expect(field()).toHaveValue(TEXT);
+    expect(screen.getByRole("alert")).toHaveTextContent(NOT_SAVED);
+  });
+
+  it("finishes inside the session only once the text is saved", async () => {
+    const failing = store({ failures: 1 });
+    inSession({ attempts: failing.attempts });
+    type(TEXT);
+    await press("Finish block");
+    expect(screen.queryByRole("button", { name: "Continue" })).not.toBeInTheDocument();
+    await press("Finish block");
+    expect(screen.getByRole("button", { name: "Continue" })).toBeInTheDocument();
+    expect(await failing.texts()).toEqual([TEXT]);
+  });
+
+  it("takes the focus to the message on Resume when nothing answered", async () => {
+    let fail = () => {};
+    const ai = {
+      ...createScriptedAiGateway(),
+      complete: () => new Promise((_resolve, reject) => (fail = () => reject(aiError("network")))),
+    } as unknown as AiGateway;
+    inSession({ ai, grammarCheck: createFakeGrammarCheck(new Error("down")) });
+    await submit(TEXT);
+    field().focus();
+    await pressKey("Escape");
+    await act(async () => fail());
+    await soon();
+    await press("Resume");
+    await soon();
+    expect(screen.getByText(/Tu texto no se ha revisado/).closest('[role="status"]')).toHaveFocus();
+  });
+
+  it.each(["before", "after"])("takes the focus to the feedback on Resume, answered %s it", async (when) => {
+    const slow = slowCoach();
+    inSession({ ai: slow.ai });
+    await submit(TEXT);
+    field().focus();
+    await pressKey("Escape");
+    if (when === "before") await slow.answer([ORDER]);
+    await soon();
+    await press("Resume");
+    if (when === "after") await slow.answer([ORDER]);
+    await soon();
+    expect(screen.getByRole("heading", { name: "Feedback" })).toHaveFocus();
+  });
+});
+
+/** A Coach that answers only when the test says so. */
+function slowCoach() {
+  let answer: (errors: CoachOutput["errors"]) => void = () => {};
+  const signals: AbortSignal[] = [];
+  const reply = new Promise<CoachOutput["errors"]>((resolve) => (answer = resolve));
+  const ai = {
+    ...createScriptedAiGateway(),
+    complete: async (_role: unknown, _input: unknown, opts?: { signal?: AbortSignal }) => {
+      signals.push(opts!.signal!);
+      return { output: { errors: await reply }, model: "m", promptVersion: "1" };
+    },
+  } as unknown as AiGateway;
+  return { ai, signals, answer: (errors: CoachOutput["errors"]) => act(async () => answer(errors)) };
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+});
+
+describe("WriteBlock: the task", () => {
+  it("shows the instructions in German, the gloss on a toggle and a word counter", () => {
+    setup();
+    expect(screen.getByText(task.instructions)).toHaveAttribute("lang", "de");
+    expect(field()).toHaveFocus();
+    expect(field()).toHaveAccessibleDescription(task.instructions);
+
+    expect(screen.queryByText(task.instructionsGloss.es)).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Show translation" }));
+    expect(screen.getByText(task.instructionsGloss.es)).toHaveAttribute("lang", "es");
+    fireEvent.click(screen.getByRole("button", { name: "Hide translation" }));
+    expect(screen.queryByText(task.instructionsGloss.es)).not.toBeInTheDocument();
+
+    expect(screen.getByText("0 words (aim: 60 to 80)")).toBeInTheDocument();
+    type("Hallo — ich   komme\n um 9.");
+    expect(screen.getByText("5 words (aim: 60 to 80)")).toBeInTheDocument();
+  });
+
+  it("takes its time from the block, not from the task", () => {
+    expect(task.minutes).toBe(10);
+    setup({}, { block: { kind: "write", minutes: 16, done: false } });
+    expect(screen.getByRole("timer")).toHaveTextContent("Time left: 16:00");
+  });
+
+  it("shows German in large type and leaves the learner's spelling alone", async () => {
+    setup();
+    expect(screen.getByText(task.format)).toHaveAttribute("lang", "de");
+    expect(screen.getByText(task.instructions)).toHaveClass("text-2xl");
+    expect(field()).toHaveAttribute("lang", "de");
+    expect(field()).toHaveClass("text-2xl");
+    expect(field()).toHaveAttribute("spellcheck", "false");
+    await submit(TEXT);
+    for (const quoted of [ORDER.wrong, "Dienstak"]) {
+      expect(screen.getByText(quoted)).toHaveAttribute("lang", "de");
+      expect(screen.getByText(quoted)).toHaveClass("text-2xl");
+    }
+  });
+
+  it("counts the task's time down from what was already spent, stops while paused, and never blocks", async () => {
+    vi.useFakeTimers();
+    const { rerender, props } = setup({}, { secondsDone: 597 });
+    const timer = () => screen.getByRole("timer");
+    expect(timer()).toHaveTextContent("Time left: 0:03");
+    act(() => void vi.advanceTimersByTime(1000));
+    expect(timer()).toHaveTextContent("Time left: 0:02");
+    rerender(<WriteBlock {...props} paused />);
+    act(() => void vi.advanceTimersByTime(5000));
+    rerender(<WriteBlock {...props} />);
+    expect(timer()).toHaveTextContent("Time left: 0:02");
+    act(() => void vi.advanceTimersByTime(9000));
+    expect(timer()).toHaveTextContent("Time is up");
+    expect(screen.getByText(/Se ha acabado el tiempo/)).toBeInTheDocument();
+
+    await submit(TEXT);
+    expect(items()).toHaveLength(2);
+    expect(screen.queryByRole("timer")).not.toBeInTheDocument();
+  });
+
+  it("types German letters with the buttons and with Alt", () => {
+    setup();
+    const letters = within(screen.getByRole("group", { name: /German letters/ }));
+    fireEvent.click(letters.getByRole("button", { name: "ö" }));
+    fireEvent.click(letters.getByRole("button", { name: "ü" }), { shiftKey: true });
+    fireEvent.keyDown(field(), { key: "a", altKey: true });
+    fireEvent.keyDown(field(), { key: "O", altKey: true, shiftKey: true });
+    fireEvent.keyDown(field(), { key: "s", altKey: true, shiftKey: true });
+    // AltGr is Ctrl with Alt, and types its own letters.
+    fireEvent.keyDown(field(), { key: "u", altKey: true, ctrlKey: true });
+    expect(field()).toHaveValue("öÜäÖß");
+  });
+
+  it("asks for a text instead of checking an empty one", async () => {
+    const ai = coach();
+    const { services } = setup({ ai });
+    await submit("  \n ");
+    expect(screen.getByText("Primero escribe algo.")).toBeInTheDocument();
+    expect(ai.calls).toHaveLength(0);
+    expect(await attempts(services)).toEqual([]);
+  });
+
+  it("can be finished without writing", async () => {
+    const { onDone } = setup();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("No text written");
+  });
+
+  it("says when there is no task, and can be finished", () => {
+    const { onDone } = setup({}, { plan: { day: "d", sublevelId: "A2.2", lessonIndex: 1, themeId: "t", blocks: [] } });
+    expect(screen.getByText("Hoy no hay ninguna tarea de escritura.")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Finish block" })).toHaveFocus();
+    fireEvent.click(screen.getByRole("button", { name: "Finish block" }));
+    expect(onDone).toHaveBeenCalledWith("No writing task today");
+  });
+});
+
+describe("WriteBlock: feedback", () => {
+  it("sends the same NFC text to both checkers at once, and saves it first", async () => {
+    const slow = slowCoach();
+    const checked: string[] = [];
+    const { services } = setup({
+      ai: slow.ai,
+      grammarCheck: {
+        check: async (text) => {
+          checked.push(text);
+          return [];
+        },
+      },
+    });
+    const spy = vi.spyOn(slow.ai, "complete");
+    await submit("Die Tu\u0308r ist zu.");
+    // LanguageTool was asked while the Coach had not answered.
+    expect(checked).toEqual(["Die T\u00fcr ist zu."]);
+    expect(spy).toHaveBeenCalledWith(
+      "coach",
+      { level: "A2", sublevel: "A2.2", l1: "es", lang: "es", text: "Die T\u00fcr ist zu." },
+      { signal: expect.any(AbortSignal) },
+    );
+    expect(field()).toHaveValue("Die T\u00fcr ist zu.");
+    expect(await attempts(services)).toEqual([
+      {
+        id: "attempt-1",
+        at: "2026-01-15T09:00:00.000Z",
+        sublevelId: "A2.2",
+        kind: "writing",
+        taskId: task.id,
+        response: "Die T\u00fcr ist zu.",
+        feedback: null,
+      },
+    ]);
+    expect(screen.getByText("Revisando tu texto…")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Show fixes" })).not.toBeInTheDocument();
+    expect(field()).toHaveAttribute("readonly");
+  });
+
+  it("shows hints first, with no answer anywhere in the page, and then the fixes", async () => {
+    const other = match(TEXT, "nicht kommen", "keinesfalls kommen");
+    const ai = coach([ORDER, { ...ORDER, wrong: "nicht kommen", right: "nie kommen", tag: "lexical", hint: "Otra pista." }]);
+    const { services } = setup({ ai, grammarCheck: createFakeGrammarCheck([...MATCHES, other]) });
+    await submit(TEXT);
+
+    await soon();
+    expect(screen.getByRole("heading", { name: "Feedback" })).toHaveFocus();
+    expect(screen.getByText(ORDER.hint)).toBeInTheDocument();
+    for (const answer of ["weil ich arbeiten muss", "nie kommen", "keinesfalls kommen", "Dienstag", ORDER.rule, "Fix:"]) {
+      expect(page()).not.toContain(answer);
+    }
+
+    // As a real click or Enter would, take the focus to the button first.
+    screen.getByRole("button", { name: "Show fixes" }).focus();
+    await press("Show fixes");
+    await soon();
+    expect(screen.getByRole("heading", { name: "Fixes" })).toHaveFocus();
+    expect(screen.getByText("weil ich arbeiten muss")).toHaveAttribute("lang", "de");
+    expect(screen.getByText("Dienstag")).toHaveAttribute("lang", "de");
+    expect(screen.getAllByText(ORDER.rule).length).toBeGreaterThan(0);
+    expect(screen.getByText("keinesfalls kommen")).toHaveAttribute("lang", "de");
+    expect(screen.getByText("keinesfalls kommen").closest("p")).toHaveTextContent(
+      "LanguageTool propone otra cosa, por ejemplo «keinesfalls kommen» en lugar de «nicht kommen».",
+    );
+    // The answers are on screen now, so there is no resubmit.
+    expect(screen.queryByRole("button", { name: /Ctrl\+Enter/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Show fixes" })).not.toBeInTheDocument();
+    expect(field()).toHaveAttribute("readonly");
+    expect((await attempts(services)).at(-1)?.feedback?.corrections).toHaveLength(3);
+  });
+
+  it("marks what only one checker found grey and in words", async () => {
+    const { services } = setup();
+    await submit(TEXT);
+    expect(screen.getByText(/«unsure» \(dudoso\)/)).toBeInTheDocument();
+    const [sure, unsure] = items();
+    expect(sure).toHaveTextContent("weil ich muss arbeiten");
+    expect(sure).not.toHaveTextContent("unsure");
+    expect(sure).not.toHaveClass("text-muted-foreground");
+    expect(unsure).toHaveTextContent("unsure");
+    expect(unsure).toHaveTextContent("Dienstak");
+    expect(unsure).toHaveClass("text-muted-foreground");
+    expect((await attempts(services)).at(-1)?.feedback).toEqual({
+      corrections: [
+        { wrong: ORDER.wrong, right: ORDER.right, hint: ORDER.hint, rule: ORDER.rule, tag: "word-order", sure: true },
+        expect.objectContaining({ wrong: "Dienstak", right: "Dienstag", tag: "spelling", sure: false }),
+      ],
+      moreCount: 0,
+    });
+  });
+
+  it("shows at most three and says how many more", async () => {
+    const text = "aa bb cc dd ee";
+    const grammarCheck = createFakeGrammarCheck(text.split(" ").map((w) => match(text, w, `${w}x`, "TYPOS")));
+    const { onDone } = setup({ ai: coach([]), grammarCheck });
+    await submit(text);
+    expect(items()).toHaveLength(3);
+    expect(screen.getByText("2 more")).toBeInTheDocument();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("5 words, 5 corrections");
+  });
+
+  it("shows markup in a hint, a rule and a fix as text", async () => {
+    const markup = '<img src=x onerror="alert(1)">';
+    const { container } = setup({ ai: coach([{ ...ORDER, hint: markup, rule: `<b>${markup}`, right: `<i>x</i>` }]) });
+    await submit(TEXT);
+    expect(screen.getByText(markup)).toBeInTheDocument();
+    await press("Show fixes");
+    expect(screen.getByText(`<b>${markup}`)).toBeInTheDocument();
+    expect(screen.getByText("<i>x</i>")).toBeInTheDocument();
+    expect(container.querySelector("img, b, i")).toBeNull();
+  });
+
+  it("words a fix that leaves words out, and a match with no fix", async () => {
+    const text = "Ich bin sehr sehr müde hier.";
+    const grammarCheck = createFakeGrammarCheck([{ ...match(text, "hier", ""), replacements: [] }]);
+    const { services } = setup({ ai: coach([{ ...ORDER, wrong: "sehr sehr", right: "" }]), grammarCheck });
+    await submit(text);
+    // The store needs a fix: without one the words are kept as they are.
+    expect((await attempts(services)).at(-1)?.feedback?.corrections.map((c) => c.right)).toContain("hier");
+    await press("Show fixes");
+    expect(screen.getByText("Quita estas palabras.")).toBeInTheDocument();
+    expect(screen.getByText("No se propone ninguna solución.")).toBeInTheDocument();
+  });
+
+  it("lets the learner resubmit once, and logs the errors of one of the two checks only", async () => {
+    const ai = coach([ORDER], [ORDER]);
+    const { services, onDone } = setup({ ai });
+    const add = vi.spyOn(services.errors, "add");
+    await submit(TEXT);
+    expect(field()).not.toHaveAttribute("readonly");
+    await submit(`${TEXT} Danke.`);
+
+    expect((ai as ScriptedAiGateway).calls).toHaveLength(2);
+    expect(add).toHaveBeenCalledTimes(1);
+    expect(await services.errors.list()).toEqual([
+      expect.objectContaining({ source: "coach", wrong: ORDER.wrong, right: ORDER.right }),
+    ]);
+    expect((await attempts(services)).map((a) => [a.response, a.feedback === null])).toEqual([
+      [TEXT, true],
+      [TEXT, false],
+      [`${TEXT} Danke.`, true],
+      [`${TEXT} Danke.`, false],
+    ]);
+    expect(screen.queryByRole("button", { name: /Ctrl\+Enter/ })).not.toBeInTheDocument();
+    await act(async () => void fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true }));
+    expect(ai.calls).toHaveLength(2);
+    expect(await attempts(services)).toHaveLength(4);
+
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("11 words, 2 corrections");
+  });
+
+  it("sends nothing once the fixes are shown, even for a text edited before that", async () => {
+    const ai = coach([ORDER]);
+    setup({ ai });
+    await submit(TEXT);
+    type(`${TEXT} Neu.`);
+    await press("Show fixes");
+    await act(async () => void fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true }));
+    expect(ai.calls).toHaveLength(1);
+  });
+
+  it("logs from the second check when the first had nothing sure to log", async () => {
+    const { services } = setup({ ai: coach(aiError("network"), [ORDER]) });
+    await submit(TEXT);
+    await submit(TEXT);
+    expect(await services.errors.list()).toHaveLength(1);
+  });
+
+  it("submits with Ctrl+Enter, but not with a held key", async () => {
+    const ai = coach([ORDER]);
+    setup({ ai });
+    type(TEXT);
+    await act(async () => void fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true, repeat: true }));
+    expect(ai.calls).toHaveLength(0);
+    await act(async () => void fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true }));
+    expect(ai.calls).toHaveLength(1);
+  });
+
+  it("does not let a held Enter key press the buttons", async () => {
+    setup();
+    await submit(TEXT);
+    for (const button of ["Submit again (Ctrl+Enter)", "Show fixes", "Finish block"]) {
+      // false: the default action, which is the click, was prevented.
+      expect(fireEvent.keyDown(screen.getByRole("button", { name: button }), { key: "Enter", repeat: true })).toBe(false);
+    }
+  });
+
+  it("sends one check at a time", async () => {
+    const slow = slowCoach();
+    setup({ ai: slow.ai });
+    await submit(TEXT);
+    await submit();
+    expect(slow.signals).toHaveLength(1);
+  });
+
+  it("takes the focus to the feedback only once the session is resumed", async () => {
+    const slow = slowCoach();
+    const { rerender, props } = setup({ ai: slow.ai });
+    await submit(TEXT);
+    rerender(<WriteBlock {...props} paused />);
+    await slow.answer([ORDER]);
+    await soon();
+    expect(screen.getByRole("heading", { name: "Feedback" })).not.toHaveFocus();
+    rerender(<WriteBlock {...props} />);
+    await soon();
+    expect(screen.getByRole("heading", { name: "Feedback" })).toHaveFocus();
+  });
+
+  it("hides Show fixes while the resubmitted text is checked", async () => {
+    const answers: Array<(errors: CoachOutput["errors"]) => void> = [];
+    const ai = {
+      ...createScriptedAiGateway(),
+      complete: () =>
+        new Promise((resolve) => answers.push((errors) => resolve({ output: { errors }, model: "m", promptVersion: "1" }))),
+    } as unknown as AiGateway;
+    setup({ ai });
+    await submit(TEXT);
+    await act(async () => answers[0]!([ORDER]));
+    expect(screen.getByRole("button", { name: "Show fixes" })).toBeInTheDocument();
+    await submit(`${TEXT} Neu.`);
+    expect(screen.queryByRole("button", { name: "Show fixes" })).not.toBeInTheDocument();
+  });
+
+  it("does not use up the resubmit on an unchanged text", async () => {
+    const ai = coach([ORDER], [ORDER]);
+    const { services } = setup({ ai });
+    await submit(TEXT);
+    await submit();
+    expect(screen.getByText("Tu texto no ha cambiado. Cámbialo y vuelve a enviarlo.")).toBeInTheDocument();
+    expect(ai.calls).toHaveLength(1);
+    expect(await attempts(services)).toHaveLength(2);
+    type(`${TEXT} Neu.`);
+    expect(screen.queryByText(/Tu texto no ha cambiado/)).not.toBeInTheDocument();
+    await submit();
+    expect(ai.calls).toHaveLength(2);
+  });
+
+  it("checks an unchanged text again when a checker was missing, without using up the resubmit", async () => {
+    const ai = coach(aiError("network"), [ORDER]);
+    setup({ ai });
+    await submit(TEXT);
+    await submit();
+    expect(ai.calls).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Submit again (Ctrl+Enter)" })).toBeInTheDocument();
+  });
+
+  it("says that nothing was found only when both looked", async () => {
+    const { onDone } = setup({ ai: coach([]), grammarCheck: createFakeGrammarCheck() });
+    await submit("Alles gut.");
+    expect(screen.getByText("El Coach y LanguageTool no han encontrado errores.")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Show fixes" })).not.toBeInTheDocument();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("2 words, 0 corrections");
+  });
+});
+
+describe("WriteBlock: when a checker is missing", () => {
+  it.each<[AiFailureKind, RegExp]>([
+    ["no-key", /No hay ninguna clave guardada/],
+    ["rate-limited", /está limitando las peticiones/],
+    ["network", /No se ha podido conectar/],
+    ["http", /ha rechazado la petición/],
+    ["invalid-output", /no se ha podido usar/],
+    ["role-blocked", /aprobado para corregir/],
+    ["budget-exceeded", /límite de hoy/],
+    ["offline", /modo sin conexión está activado/],
+  ])("Coach unavailable (%s): shows what LanguageTool found, unsure", async (kind, message) => {
+    const { services, onDone } = setup({ ai: coach(aiError(kind)) });
+    await submit(TEXT);
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(screen.getByText("El Coach no ha revisado tu texto. Solo lo ha hecho LanguageTool.")).toBeInTheDocument();
+    for (const item of items()) expect(item).toHaveTextContent("unsure");
+    expect((await attempts(services)).at(-1)?.feedback?.corrections).toHaveLength(2);
+    expect(await services.errors.list()).toEqual([]);
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("10 words, 2 corrections, checked in part");
+  });
+
+  it("says the Coach could not be used when its failure has no kind", async () => {
+    setup({ ai: coach(new Error("boom")) });
+    await submit(TEXT);
+    expect(screen.getByText("No se ha podido usar el Coach.")).toBeInTheDocument();
+  });
+
+  it("keeps the text and claims nothing when the two answers cannot be merged", async () => {
+    const broken = { ...match(TEXT, "Am", "An"), replacements: undefined as unknown as string[] };
+    const { services, onDone } = setup({ grammarCheck: createFakeGrammarCheck([broken]) });
+    await submit(TEXT);
+    expect(screen.getByText(/Tu texto no se ha revisado/)).toBeInTheDocument();
+    expect(await attempts(services)).toHaveLength(1);
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("10 words, not checked");
+  });
+
+  it("LanguageTool unavailable: shows the Coach's corrections, unsure", async () => {
+    const { services } = setup({ grammarCheck: createFakeGrammarCheck(new Error("down")) });
+    await submit(TEXT);
+    expect(screen.getByText(/LanguageTool no ha podido revisar/)).toBeInTheDocument();
+    expect(items()).toHaveLength(1);
+    expect(items()[0]).toHaveTextContent("unsure");
+    expect((await attempts(services)).at(-1)?.feedback?.corrections).toHaveLength(1);
+  });
+
+  it.each([
+    ["Coach", { ai: coach(aiError("network")), grammarCheck: createFakeGrammarCheck() }, "LanguageTool no ha encontrado errores."],
+    ["LanguageTool", { ai: coach([]), grammarCheck: createFakeGrammarCheck(new Error("down")) }, "El Coach no ha encontrado errores."],
+  ])("does not claim more than was checked without the %s", async (_missing, over, found) => {
+    setup(over);
+    await submit(TEXT);
+    expect(screen.getByText(found)).toBeInTheDocument();
+    expect(screen.queryByText(/El Coach y LanguageTool no han/)).not.toBeInTheDocument();
+  });
+
+  it("both unavailable: keeps the text, claims nothing, allows another try and finishing", async () => {
+    const ai = coach(aiError("network"), aiError("rate-limited"), [ORDER], [ORDER]);
+    let down = true;
+    const grammarCheck = {
+      check: async () => {
+        if (down) throw new Error("down");
+        return [];
+      },
+    };
+    const { services, onDone } = setup({ ai, grammarCheck });
+    await submit(TEXT);
+    await soon();
+    expect(screen.queryByRole("heading", { name: "Feedback" })).not.toBeInTheDocument();
+    expect(screen.getByText(/No se ha podido conectar/).closest('[role="status"]')).toHaveFocus();
+    expect(screen.getByText(/No se ha podido conectar/)).toBeInTheDocument();
+    expect(screen.getByText(/Tu texto no se ha revisado/)).toBeInTheDocument();
+    expect(page()).not.toContain("no han encontrado errores");
+    expect(screen.queryByRole("list")).not.toBeInTheDocument();
+    expect(await attempts(services)).toEqual([expect.objectContaining({ response: TEXT, feedback: null })]);
+    await press("Finish block");
+    expect(onDone).toHaveBeenLastCalledWith("10 words, not checked");
+
+    // A failed try does not use up the one resubmit.
+    await press("Try again (Ctrl+Enter)");
+    down = false;
+    await press("Try again (Ctrl+Enter)");
+    expect(items()).toHaveLength(1);
+    await submit(`${TEXT} Neu.`);
+    expect(ai.calls).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: /Ctrl\+Enter/ })).not.toBeInTheDocument();
+  });
+
+  it("keeps the first hints when the resubmitted text cannot be checked", async () => {
+    let down = false;
+    const grammarCheck = {
+      check: async () => {
+        if (down) throw new Error("down");
+        return [];
+      },
+    };
+    const { onDone } = setup({ ai: coach([ORDER], aiError("network")), grammarCheck });
+    await submit(TEXT);
+    down = true;
+    await submit(`${TEXT} Danke.`);
+    expect(screen.getByText(/sobre el texto que enviaste antes/)).toBeInTheDocument();
+    expect(screen.getByText(ORDER.hint)).toBeInTheDocument();
+    await soon();
+    expect(screen.getByText(/sobre el texto que enviaste antes/).closest('[role="status"]')).toHaveFocus();
+    await press("Show fixes");
+    await soon();
+    expect(screen.getByRole("heading", { name: "Fixes" })).toHaveFocus();
+    await press("Finish block");
+    // The line is about the text submitted last, which was not checked.
+    expect(onDone).toHaveBeenCalledWith("11 words, not checked");
+  });
+
+  it.each([
+    ["on", createSettingsStore({ offlineMode: true }), /no se ha enviado nada. La corrección/],
+    ["unreadable", { ...createSettingsStore(), get: () => Promise.reject(new Error("x")) }, /leer tus ajustes/],
+  ])("sends nothing when offline mode is %s, and still keeps the text", async (_name, settings, message) => {
+    const ai = coach();
+    const check = vi.fn(async () => []);
+    const { services } = setup({ ai, grammarCheck: { check }, settings });
+    await submit(TEXT);
+    expect(ai.calls).toHaveLength(0);
+    expect(check).not.toHaveBeenCalled();
+    expect(screen.getByText(message)).toBeInTheDocument();
+    expect(await attempts(services)).toEqual([expect.objectContaining({ response: TEXT, feedback: null })]);
+  });
+
+  it("says before writing that offline mode will not check the text", async () => {
+    await act(async () => void setup({ settings: createSettingsStore({ offlineMode: true }) }));
+    const notice = /La corrección necesita conexión, así que tu texto se guardaría/;
+    expect(screen.getByText(notice)).toBeInTheDocument();
+    // Once submitted, the message about the submit takes its place.
+    await submit(TEXT);
+    expect(screen.queryByText(notice)).not.toBeInTheDocument();
+  });
+
+  it("says when the mistakes cannot be logged", async () => {
+    const services = createFakeServices();
+    setup({ errors: { ...services.errors, add: () => Promise.reject(new Error("full")) } });
+    await submit(TEXT);
+    expect(screen.getByRole("alert")).toHaveTextContent("lista de errores");
+  });
+});
+
+describe("WriteBlock: a typed text is never lost", () => {
+  it("is saved in NFC when the block is left before submitting, once", async () => {
+    const { services, unmount } = setup();
+    type("Tu\u0308r");
+    await act(async () => void unmount());
+    expect(await attempts(services)).toEqual([expect.objectContaining({ response: "T\u00fcr", feedback: null })]);
+  });
+
+  it("is saved when the block is finished without submitting, once", async () => {
+    const { services, unmount } = setup();
+    type(TEXT);
+    await press("Finish block");
+    await act(async () => void unmount());
+    expect(await attempts(services)).toHaveLength(1);
+  });
+
+  it("is saved again when it was edited after the check", async () => {
+    const { services, unmount } = setup();
+    await submit(TEXT);
+    type(`${TEXT} Neu.`);
+    await act(async () => void unmount());
+    expect((await attempts(services)).at(-1)).toMatchObject({ response: `${TEXT} Neu.`, feedback: null });
+  });
+
+  it.each(["left", "finished"])("stops waiting when the block is %s during a slow check", async (how) => {
+    const slow = slowCoach();
+    const { services, unmount, onDone } = setup({ ai: slow.ai });
+    const add = vi.spyOn(services.errors, "add");
+    await submit(TEXT);
+    if (how === "finished") await press("Finish block");
+    else await act(async () => void unmount());
+    expect(slow.signals[0]?.aborted).toBe(true);
+    await slow.answer([ORDER]);
+    expect(add).not.toHaveBeenCalled();
+    expect(await attempts(services)).toEqual([expect.objectContaining({ response: TEXT, feedback: null })]);
+    if (how === "finished") expect(onDone).toHaveBeenCalledWith("10 words, not checked");
+  });
+
+  it("sends nothing when the block is left while the settings are read", async () => {
+    let read: (on: boolean) => void = () => {};
+    const slow = new Promise<boolean>((resolve) => (read = resolve));
+    const ai = coach();
+    const check = vi.fn(async () => []);
+    const settings = { ...createSettingsStore(), get: () => slow } as unknown as Services["settings"];
+    const { unmount } = setup({ ai, grammarCheck: { check }, settings });
+    await submit(TEXT);
+    await act(async () => void unmount());
+    await act(async () => read(false));
+    expect(ai.calls).toHaveLength(0);
+    expect(check).not.toHaveBeenCalled();
+  });
+
+  it("works in StrictMode, which mounts the block twice", async () => {
+    const { props, unmount } = setup();
+    unmount();
+    render(
+      <StrictMode>
+        <WriteBlock {...props} />
+      </StrictMode>,
+    );
+    await submit(TEXT);
+    expect(items()).toHaveLength(2);
+  });
+});
