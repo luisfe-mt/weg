@@ -39,7 +39,9 @@ impl Default for Net {
 pub enum NetError {
     NoKey,
     RateLimited,
-    Http { status: u16 },
+    Http {
+        status: u16,
+    },
     Network,
     /// What was to be sent is too long.
     TooLong,
@@ -489,7 +491,9 @@ mod tests {
 
         let (server, _mock) = server_replying(200, &format!("{largest}a"));
         let (dir, keys) = set_up("too-large", &format!("{}/v1", server.url()));
-        assert_eq!(ask(&Net::default(), &keys, &dir), Err(NetError::TooLarge));
+        // Only the length is compared, so that a failure does not print megabytes.
+        let length = ask(&Net::default(), &keys, &dir).map(|reply| reply.body.len());
+        assert_eq!(length, Err(NetError::TooLarge));
     }
 
     /// Sends no length and never ends, so only counting what arrives can stop it.
@@ -507,10 +511,8 @@ mod tests {
             timeout: Duration::from_secs(20),
             ..languagetool_at(url)
         };
-        assert_eq!(
-            block_on(check_grammar(&net, "Hallo")),
-            Err(NetError::TooLarge)
-        );
+        let length = block_on(check_grammar(&net, "Hallo")).map(|body| body.len());
+        assert_eq!(length, Err(NetError::TooLarge));
     }
 
     #[test]
