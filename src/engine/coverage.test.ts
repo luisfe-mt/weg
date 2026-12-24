@@ -152,6 +152,12 @@ describe("checkCoverage", () => {
     });
   });
 
+  it("takes a declared name for one even when it ends in a noun, also in the genitive", () => {
+    const result = checkCoverage("ich Annas Semesterticket", new Set(["ich"]), tables, new Set(["Anna", "Semesterticket"]));
+    expect(result).toMatchObject({ tokenCount: 1, names: ["Annas", "Semesterticket"] });
+    expect(checkCoverage("ich Annax", new Set(["ich"]), tables, new Set(["Anna"])).unknown).toHaveLength(1);
+  });
+
   it.each([
     ["Uniticket", 1], // 3 letters before the noun
     ["Exticket", 0], // 2 letters before it

@@ -10,7 +10,9 @@ const FREQUENCY = [
 ].join("\r\n");
 const FORMS = ["form\tlemmas", "die\tder", "gehört\tgehören|hören", ""].join("\n");
 
-const fixture = () => vi.fn(async () => ({ frequency: FREQUENCY, forms: FORMS }));
+const NAMES = ["name", "Anna", "Berlin", ""].join("\r\n");
+
+const fixture = () => vi.fn(async () => ({ frequency: FREQUENCY, forms: FORMS, names: NAMES }));
 
 describe("lemma tables", () => {
   it("parses both tables, leaving out the header and empty lines", async () => {
@@ -23,6 +25,10 @@ describe("lemma tables", () => {
       ["die", ["der"]],
       ["gehört", ["gehören", "hören"]],
     ]);
+  });
+
+  it("reads the name list, leaving out its header", async () => {
+    expect([...(await createLemmaSource(fixture()).load()).names!]).toEqual(["Anna", "Berlin"]);
   });
 
   it("reads the files only when first asked, and only once", async () => {
@@ -43,8 +49,8 @@ describe("lemma tables", () => {
   });
 
   it.each([
-    ["a missing column", { frequency: FREQUENCY, forms: "form\tlemmas\ndie" }, "de-forms.tsv"],
-    ["a rank that is no number", { frequency: "header\nx\tder\t1\tpron\t\t", forms: FORMS }, "de-frequency.tsv"],
+    ["a missing column", { frequency: FREQUENCY, forms: "form\tlemmas\ndie", names: NAMES }, "de-forms.tsv"],
+    ["a rank that is no number", { frequency: "header\nx\tder\t1\tpron\t\t", forms: FORMS, names: NAMES }, "de-frequency.tsv"],
   ])("rejects %s", async (_name, files, file) => {
     await expect(createLemmaSource(async () => files).load()).rejects.toThrow(file);
   });
@@ -54,5 +60,7 @@ describe("lemma tables", () => {
     const scripts = loadLemmaData();
     expect(tables.lemmas).toEqual(scripts.lemmas);
     expect(tables.forms).toEqual(scripts.forms);
+    expect(tables.names).toContain("Anna");
+    expect(tables.names!.size).toBeGreaterThan(5000);
   });
 });

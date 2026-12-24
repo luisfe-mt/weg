@@ -78,8 +78,9 @@ function isKnownWithEnding(token: string, known: ReadonlySet<string>, tables: Co
  * free pass: they must be in `known` like any other word.
  *
  * A capitalised word no table knows cannot be told apart from a name. Without
- * `declaredNames` it is taken for one, as in scripts/lib/lemma.mjs. With it (for a
- * generated text) only the declared words are, and any other one counts as unknown.
+ * `declaredNames` it is taken for one unless it ends in a noun, as in scripts/lib/lemma.mjs.
+ * With it (for a generated text) only the declared words are, also with a genitive "s", and
+ * any other one counts as unknown.
  */
 export function checkCoverage(
   text: string,
@@ -102,8 +103,11 @@ export function checkCoverage(
         // "rufe ... an" -> anrufen
         sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
         isKnownWithEnding(token, known, tables);
-      const looksLikeName = !isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables);
-      if (looksLikeName && (declaredNames?.has(token) ?? true)) {
+      const mayBeName = !isKnown && lemmas.length === 0 && isCapitalised(token);
+      const isName = declaredNames
+        ? declaredNames.has(token) || (token.endsWith("s") && declaredNames.has(token.slice(0, -1)))
+        : !endsInNoun(token, tables);
+      if (mayBeName && isName) {
         names.push(token);
         return;
       }

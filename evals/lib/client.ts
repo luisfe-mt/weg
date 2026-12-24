@@ -75,9 +75,15 @@ export class RateLimitedClient {
    * A call whose reply must be a JSON object the caller accepts. Like the app gateway (ARCHITECTURE.md),
    * an invalid reply is retried once; a second invalid reply is returned as undefined and counts as a failure.
    */
-  async chatJson(messages: Message[], maxTokens: number, accept: (o: Record<string, unknown>) => boolean = () => true): Promise<Record<string, unknown> | undefined> {
+  async chatJson(
+    messages: Message[],
+    maxTokens: number,
+    accept: (o: Record<string, unknown>) => boolean = () => true,
+    // Which time these messages are asked anew: a cached reply answers only the same time.
+    turn = 0,
+  ): Promise<Record<string, unknown> | undefined> {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const parsed = parseJsonObject((await this.chat(messages, maxTokens, attempt)).content);
+      const parsed = parseJsonObject((await this.chat(messages, maxTokens, turn * 2 + attempt)).content);
       if (parsed && accept(parsed)) return parsed;
     }
     return undefined;

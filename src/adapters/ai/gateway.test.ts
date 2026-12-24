@@ -271,7 +271,8 @@ describe("the request is the one the evals measured", () => {
       say: "Ja.",
       errors: [],
       title: "T",
-      text: "Die Quantenchromodynamik fasziniert.",
+      // Long enough to be worth a repair.
+      text: "Die Quantenchromodynamik fasziniert. ".repeat(20),
       criteria: [],
     });
     vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {

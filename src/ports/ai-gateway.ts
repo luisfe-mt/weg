@@ -1,7 +1,8 @@
 // Field names follow the `input` and `output` front matter of prompts/*.md. A change there is a
 // change here. Every output string has already passed sanitizeAiText in the adapter.
-import type { ErrorTag } from "./error-log";
-import type { Recording } from "./speech";
+// The extensions are for evals/, which Node runs without a build step.
+import type { ErrorTag } from "./error-log.ts";
+import type { Recording } from "./speech.ts";
 
 export type Role = "partner" | "coach" | "generator" | "examiner";
 

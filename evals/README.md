@@ -5,7 +5,7 @@
 | Role | Input from the gold bank | Metric | Bar |
 | --- | --- | --- | --- |
 | Coach | `gold/corrections.jsonl`, one learner sentence per call | Precision of flags: a flag is true when it points at a gold error; any flag on a correct sentence or a `mustNotFlag` phrase is false. Recall is reported too. | Precision 75% |
-| Generator | `gold/leveled_texts.jsonl`: sublevel, text type, theme, grammar and length of each text, never the text | Share of texts at 95% known words or more, by the same coverage code as CI (`scripts/lib/lemma.mjs`), with one repair that sends the draft back with its unknown words. The app's code check rejects the rest. | 90% of texts |
+| Generator | `gold/leveled_texts.jsonl`: sublevel, theme and grammar of each case, never the text. Text type and length are the app's | Share of cases that end in a text the app would show: the app's own request, word list, 3 tries and checks (`src/engine/text-request.ts`): 95% known words, names from `data/names/` apart, half to twice the length asked for. | 90% of cases |
 | Examiner | Gate anchors in `curriculum/*.json` (the human-scored sample answers) | Overall band (weighted mean of criterion bands) within one band of the anchor; false passes: failing anchors scored as a pass without a low-confidence mark | 80% of samples, and false passes 5% or less |
 | Partner | `gold/talk_scenarios.jsonl`: the scripted learner lines are played one by one | Share of partner turns that fit: within the word limit, 90% known words, in German, no correction of the learner | 90% of turns |
 

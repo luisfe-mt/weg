@@ -1,4 +1,4 @@
-import type { L1 } from "./ai-gateway";
+import type { L1 } from "./ai-gateway.ts";
 
 /** Speech made by `synthesize`. `path` means something only to the voice that made it. */
 export interface AudioClip {

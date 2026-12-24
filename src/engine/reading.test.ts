@@ -27,12 +27,13 @@ const input: ReadingInput = {
   theme,
   grammar,
   newLemmas: ["neu"],
-  textType: "E-Mail",
-  words: 20,
 };
 
-/** A text of `known` words the learner knows and `unknown` ones ("da") they do not. */
-const mix = (known: number, unknown: number) => `${"ich ".repeat(known)}${"da ".repeat(unknown)}`.trim();
+/**
+ * A text of `known` words the learner knows and `unknown` ones ("da") they do not, four times
+ * each: at A2.2 80 words are asked for, so 40 to 160 may be shown.
+ */
+const mix = (known: number, unknown: number) => `${"ich ".repeat(4 * known)}${"da ".repeat(4 * unknown)}`.trim();
 const reply = (text: string, title = "Titel") => ({ title, text });
 
 function setup(generator: NonNullable<Script["generator"]> = []) {
@@ -70,10 +71,10 @@ describe("getTodaysText", () => {
     expect(asked()).toEqual([
       {
         sublevel: "A2.2",
-        textType: "E-Mail",
+        textType: "description",
         theme: theme.title.de,
         grammar: [{ id: grammar.id, title: grammar.title.de }],
-        words: 20,
+        words: 80,
         allowedWordsAre: "every word the learner knows",
         // "dort" is taught in this sublevel but is an adverb the learner has no card for.
         allowedWords: ["der", "ich", "neu", "weil"],
@@ -82,12 +83,12 @@ describe("getTodaysText", () => {
   });
 
   it("counts today's new words and the closed-class words as known", async () => {
-    const { deps } = setup([reply("Die neu weil ich. ".repeat(3))]);
+    const { deps } = setup([reply("Die neu weil ich. ".repeat(12))]);
     expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
   });
 
   it("returns and stores a passing text with what produced it", async () => {
-    const text = `${mix(19, 0)}. Da!`;
+    const text = `${mix(19, 0)}. Da! Da da da.`;
     const { deps, texts } = setup([reply(text, "Hallo")]);
 
     expect(await getTodaysText(input, deps)).toEqual({
@@ -99,8 +100,8 @@ describe("getTodaysText", () => {
       coverage: 0.95,
       model: "fake-model",
       promptVersion: "0.0.0",
-      unknown: [{ lemma: "da", count: 1 }],
-      shadowLines: ["Da!"],
+      unknown: [{ lemma: "da", count: 4 }],
+      shadowLines: ["Da!", "Da da da."],
     });
     expect(await texts.list({ sublevelId: "A2.2" })).toEqual([
       {
@@ -141,11 +142,19 @@ describe("getTodaysText", () => {
   });
 
   it("counts an unknown capitalised word as unknown and asks for it to be replaced", async () => {
-    const draft = `${mix(9, 0)} Mensaamt`;
+    const draft = `${mix(10, 0)}${" Mensaamt".repeat(4)}`;
     const { deps, asked } = setup([reply(draft), reply(mix(20, 0))]);
     await getTodaysText(input, deps);
 
     expect(asked()[1]).toMatchObject({ draft, replaceWords: ["Mensaamt"] });
+  });
+
+  it("does not count a name on the list, and still counts a word that is on none", async () => {
+    const { deps, asked } = setup([reply(`${mix(10, 0)} ${"Mensaamt ".repeat(4)}`), reply(`${mix(10, 0)} ${"Anna ".repeat(4)}`)]);
+    deps.lemmas = createLemmaSource({ ...tables, names: new Set(["Anna"]) });
+
+    expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
+    expect(asked()[1]).toMatchObject({ replaceWords: ["Mensaamt"] });
   });
 
   it.each([
@@ -154,7 +163,7 @@ describe("getTodaysText", () => {
     ["an oversized text with unknown words", mix(40, 5)],
     ["a text under half the length asked for", mix(9, 0)],
     ["a short text with unknown words", mix(8, 1)],
-    ["numbers with no word to judge", "1 ".repeat(20)],
+    ["numbers with no word to judge", "1 ".repeat(80)],
   ])("refuses %s, stores nothing of it and asks afresh", async (_, bad) => {
     const { deps, texts, asked } = setup([reply(bad), reply(mix(40, 0))]);
 
@@ -198,7 +207,7 @@ describe("getTodaysText", () => {
         coverage: 0.95,
         model: "old-model",
         promptVersion: "0.9.0",
-        unknown: [{ lemma: "da", count: 1 }],
+        unknown: [{ lemma: "da", count: 4 }],
         shadowLines: [],
       });
       expect(asked()).toHaveLength(1);
@@ -226,7 +235,7 @@ describe("getTodaysText", () => {
   it("returns none when the gateway fails and no cached text passes", async () => {
     const { deps, texts } = setup([aiError("offline")]);
     await cache(texts, mix(9, 1), "2026-01-10T09:00:00.000Z");
-    await cache(texts, `${mix(9, 0)} Mensaamt`, "2026-01-11T09:00:00.000Z");
+    await cache(texts, `${mix(10, 0)}${" Mensaamt".repeat(4)}`, "2026-01-11T09:00:00.000Z");
 
     expect(await getTodaysText(input, deps)).toEqual({ kind: "none" });
   });

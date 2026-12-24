@@ -13,6 +13,8 @@ export interface LemmaTables {
   lemmas: ReadonlyMap<string, LemmaEntry>;
   /** Word form to every lemma it may belong to. */
   forms: ReadonlyMap<string, readonly string[]>;
+  /** data/names/: words that are only a name. Without it, a generated text has no names. */
+  names?: ReadonlySet<string>;
 }
 
 export interface LemmaSource {

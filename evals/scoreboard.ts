@@ -60,7 +60,7 @@ export function renderScoreboard(summaries: Summary[], currentVersions: Record<s
   const bars: Record<string, string> = {
     partner: "90% of partner turns fit the level",
     coach: "precision 75% or more",
-    generator: "90% of texts at 95% known words after one repair",
+    generator: "90% of requests end in a text the app would show (95% known words, half to twice the length, 3 tries)",
     examiner: "80% of anchors within one band, and 5% or fewer confident passes of failing anchors",
   };
   for (const role of ROLE_ORDER) {
