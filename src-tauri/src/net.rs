@@ -5,7 +5,7 @@
 
 use std::{fs, path::Path, time::Duration};
 
-use reqwest::{Client, RequestBuilder, redirect};
+use reqwest::{Client, RequestBuilder, Response, redirect};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager, State};
 use url::Url;
@@ -15,6 +15,8 @@ use crate::keys::{KeyStore, Keys};
 const LANGUAGETOOL_URL: &str = "https://api.languagetool.org/v2/check";
 const TIMEOUT: Duration = Duration::from_secs(60);
 const MAX_GRAMMAR_BYTES: usize = 20 * 1024;
+/// Far above any real answer of either service; it only stops one that would fill the memory.
+const MAX_REPLY_BYTES: usize = 5 * 1024 * 1024;
 const PROVIDER_FILE: &str = "provider.json";
 
 /// Fixed in the app; tests point it at a local server.
@@ -37,9 +39,17 @@ impl Default for Net {
 pub enum NetError {
     NoKey,
     RateLimited,
-    Http { status: u16 },
+    Http {
+        status: u16,
+    },
     Network,
+    /// What was to be sent is too long.
     TooLong,
+    /// What came back is too large.
+    TooLarge,
+    /// Groq refused the answer of its own model because it was not JSON. Carries nothing: the
+    /// reply that says so also holds what the model wrote.
+    InvalidJson,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -105,11 +115,35 @@ fn client(timeout: Duration) -> Result<Client, NetError> {
         .map_err(|_| NetError::Network)
 }
 
+/// Read piece by piece, so that the limit holds whatever length the server announces.
+async fn read_body(mut response: Response) -> Result<String, NetError> {
+    let mut body = Vec::new();
+    while let Some(chunk) = response.chunk().await.map_err(|_| NetError::Network)? {
+        if body.len() + chunk.len() > MAX_REPLY_BYTES {
+            return Err(NetError::TooLarge);
+        }
+        body.extend_from_slice(&chunk);
+    }
+    Ok(String::from_utf8_lossy(&body).into_owned())
+}
+
+/// Only the error's code is looked at; the rest of the body is dropped here.
+fn is_invalid_json(body: &str) -> bool {
+    serde_json::from_str::<serde_json::Value>(body)
+        .is_ok_and(|body| body["error"]["code"] == "json_validate_failed")
+}
+
 async fn send(request: RequestBuilder) -> Result<Reply, NetError> {
     let response = request.send().await.map_err(|_| NetError::Network)?;
     let status = response.status();
     if status.as_u16() == 429 {
         return Err(NetError::RateLimited);
+    }
+    if status.as_u16() == 400 {
+        return Err(match read_body(response).await {
+            Ok(body) if is_invalid_json(&body) => NetError::InvalidJson,
+            _ => NetError::Http { status: 400 },
+        });
     }
     if !status.is_success() {
         return Err(NetError::Http {
@@ -118,7 +152,7 @@ async fn send(request: RequestBuilder) -> Result<Reply, NetError> {
     }
     Ok(Reply {
         status: status.as_u16(),
-        body: response.text().await.map_err(|_| NetError::Network)?,
+        body: read_body(response).await?,
     })
 }
 
@@ -403,6 +437,82 @@ mod tests {
         );
         assert_eq!(json(NetError::Network), r#"{"kind":"network"}"#);
         assert_eq!(json(NetError::TooLong), r#"{"kind":"too_long"}"#);
+        assert_eq!(json(NetError::TooLarge), r#"{"kind":"too_large"}"#);
+        assert_eq!(json(NetError::InvalidJson), r#"{"kind":"invalid_json"}"#);
+    }
+
+    #[test]
+    fn invalid_json_from_the_model_is_its_own_error_and_keeps_nothing_of_the_body() {
+        // What Groq sends back holds the model's text, and here also the key.
+        let body = format!(
+            r#"{{"error":{{"message":"bad {KEY}","code":"json_validate_failed","failed_generation":"Ich habe Hunger"}}}}"#
+        );
+        let (server, _mock) = server_replying(400, &body);
+        let (dir, keys) = set_up("invalid-json", &format!("{}/v1", server.url()));
+        let error = ask(&Net::default(), &keys, &dir).unwrap_err();
+        assert_eq!(error, NetError::InvalidJson);
+        for shown in [format!("{error:?}"), serde_json::to_string(&error).unwrap()] {
+            assert!(!shown.contains(KEY) && !shown.contains("Hunger"), "{shown}");
+        }
+    }
+
+    #[test]
+    fn every_other_400_and_the_same_code_elsewhere_stay_a_status() {
+        let code = r#"{"error":{"code":"json_validate_failed"}}"#;
+        for (status, body) in [
+            (400, r#"{"error":{"code":"model_not_found"}}"#),
+            (400, r#"{"error":{"message":"json_validate_failed"}}"#),
+            (400, "json_validate_failed"),
+            (401, code),
+            (500, code),
+        ] {
+            let (server, _mock) = server_replying(status, body);
+            let (dir, keys) = set_up("other-400", &format!("{}/v1", server.url()));
+            assert_eq!(
+                ask(&Net::default(), &keys, &dir),
+                Err(NetError::Http {
+                    status: status as u16
+                }),
+                "{status} {body}"
+            );
+        }
+    }
+
+    #[test]
+    fn a_reply_over_the_limit_is_refused() {
+        assert_eq!(MAX_REPLY_BYTES, 5 * 1024 * 1024);
+        let largest = "a".repeat(MAX_REPLY_BYTES);
+        let (server, _mock) = server_replying(200, &largest);
+        let (dir, keys) = set_up("largest", &format!("{}/v1", server.url()));
+        assert_eq!(
+            ask(&Net::default(), &keys, &dir).unwrap().body.len(),
+            MAX_REPLY_BYTES
+        );
+
+        let (server, _mock) = server_replying(200, &format!("{largest}a"));
+        let (dir, keys) = set_up("too-large", &format!("{}/v1", server.url()));
+        // Only the length is compared, so that a failure does not print megabytes.
+        let length = ask(&Net::default(), &keys, &dir).map(|reply| reply.body.len());
+        assert_eq!(length, Err(NetError::TooLarge));
+    }
+
+    /// Sends no length and never ends, so only counting what arrives can stop it.
+    #[test]
+    fn a_reply_without_end_is_refused_while_it_arrives() {
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let url = format!("http://{}/v2/check", listener.local_addr().unwrap());
+        thread::spawn(move || {
+            let (mut stream, _) = listener.accept().unwrap();
+            let _ = stream.read(&mut [0; 4096]);
+            let _ = stream.write_all(b"HTTP/1.1 200 OK\r\nconnection: close\r\n\r\n");
+            while stream.write_all(&[b'a'; 65536]).is_ok() {}
+        });
+        let net = Net {
+            timeout: Duration::from_secs(20),
+            ..languagetool_at(url)
+        };
+        let length = block_on(check_grammar(&net, "Hallo")).map(|body| body.len());
+        assert_eq!(length, Err(NetError::TooLarge));
     }
 
     #[test]

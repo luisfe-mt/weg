@@ -5,6 +5,7 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import OpenAI, { APIConnectionError } from "openai";
 import type { AiCallLog } from "../../ports/ai-call-log";
 import type { AiError, AiFailureKind, AiGateway, Role } from "../../ports/ai-gateway";
+import type { SettingsStore } from "../../ports/settings-store";
 import allowedModels from "./allowed-models.json";
 import { loadPrompt, MAX_TOKENS, messagesFor } from "./prompts";
 import { readOutput } from "./schemas";
@@ -12,10 +13,12 @@ import { readOutput } from "./schemas";
 export class AiGatewayError extends Error implements AiError {
   override name = "AiGatewayError";
   readonly kind: AiFailureKind;
+  readonly status?: number;
 
-  constructor(kind: AiFailureKind, message: string = `AI request failed: ${kind}`) {
+  constructor(kind: AiFailureKind, message: string = `AI request failed: ${kind}`, status?: number) {
     super(message);
     this.kind = kind;
+    this.status = status;
   }
 }
 
@@ -47,6 +50,8 @@ const RUST_KINDS: Record<string, AiFailureKind> = {
   rate_limited: "rate-limited",
   http: "http",
   network: "network",
+  // A reply too big to be an answer. Not asked for again: it would only be downloaded twice.
+  too_large: "invalid-output",
 };
 
 /** The only way out: `fetch` for the `openai` client that passes the body to Rust. */
@@ -57,8 +62,15 @@ function rustFetch(invoke: typeof tauriInvoke) {
     const request = invoke<{ status: number; body: string }>("ai_request", {
       body: String(init?.body),
     }).catch((reason: unknown) => {
-      const kind = (reason as { kind?: unknown } | null)?.kind;
-      throw new AiGatewayError(RUST_KINDS[String(kind)] ?? "network");
+      const { kind, status } = (reason ?? {}) as { kind?: unknown; status?: unknown };
+      // The model wrote broken JSON and the provider kept it back. That is an unusable answer
+      // like any other, so it goes the same way: asked for once more, as the evals did.
+      if (kind === "invalid_json") return { status: 200, body: "{}" };
+      throw new AiGatewayError(
+        RUST_KINDS[String(kind)] ?? "network",
+        undefined,
+        typeof status === "number" ? status : undefined,
+      );
     });
     // A command cannot be cancelled, so an abort only stops the waiting.
     const aborted = new Promise<never>((_resolve, reject) => {
@@ -76,11 +88,13 @@ const count = (value: unknown) => (typeof value === "number" && value >= 0 ? Mat
 
 export function createAiGateway(deps: {
   callLog: AiCallLog;
+  /** Read before every send, for offline mode. */
+  settings: Pick<SettingsStore, "get">;
   invoke?: typeof tauriInvoke;
   now?: () => Date;
   allowed?: AllowedModels;
 }): Pick<AiGateway, "complete"> {
-  const { callLog, now = () => new Date() } = deps;
+  const { callLog, settings, now = () => new Date() } = deps;
   const allowed: AllowedModels = deps.allowed ?? allowedModels;
 
   const client = new OpenAI({
@@ -116,6 +130,11 @@ export function createAiGateway(deps: {
 
       // An unusable answer is asked for once more, then reported. It is never returned.
       for (let attempt = 0; attempt < 2; attempt++) {
+        // Here, next to the send, so that switching it on also stops the second try. If the
+        // setting cannot be read, its error ends the call: when in doubt, nothing is sent.
+        if (await settings.get("offlineMode")) {
+          throw new AiGatewayError("offline", "Offline mode is on, so nothing was sent");
+        }
         signal?.throwIfAborted();
         const at = now();
         const log = async (usage?: OpenAI.CompletionUsage) => {
