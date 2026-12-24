@@ -4,7 +4,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { candidates, loadLemmaData, tokenize, type LemmaData } from "../../scripts/lib/lemma.mjs";
+import { loadLemmaData, type LemmaData } from "../../scripts/lib/lemma.mjs";
+import { wordsTaughtBy } from "../../src/engine/phrases.ts";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 export const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "B2.3", "C1.1", "C1.2"] as const;
@@ -112,7 +113,7 @@ export const lemmas = (): LemmaData => (lemmaData ??= loadLemmaData());
 
 /**
  * The lemmas a learner knows at the end of a sublevel: every vocabulary item up to it, and the words
- * inside taught phrases. The same rule as scripts/check-coverage.mjs, so the evals and CI agree.
+ * inside taught phrases, by the same rule as the app.
  */
 export function knownThrough(sublevel: string, specs: Map<string, Spec>): Set<string> {
   const known = new Set<string>();
@@ -120,8 +121,7 @@ export function knownThrough(sublevel: string, specs: Map<string, Spec>): Set<st
   for (const id of LEVELS) {
     const spec = specs.get(id);
     for (const v of spec?.vocabulary ?? []) {
-      if (!/\s/.test(v.lemma)) known.add(v.lemma);
-      else for (const s of tokenize(v.lemma)) for (const w of s) for (const c of [w, ...candidates(w, data, { sentenceInitial: true })]) known.add(c);
+      for (const word of wordsTaughtBy(v.lemma, data)) known.add(word);
     }
     if (id === sublevel) break;
   }
