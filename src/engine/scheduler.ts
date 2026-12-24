@@ -284,11 +284,12 @@ const fold = (word: string) => normaliseAnswer(word).toLowerCase();
 /**
  * Many adverbs have two correct spellings: with or without a final -e (gern, gerne), and dar- or
  * dr- (darin, drin). Both may be lemmas, and writing the other one is not another word. A final -s
- * is deliberately not one of them: it mostly changes the meaning (nicht, nichts).
+ * is deliberately not one of them: it mostly changes the meaning (nicht, nichts). Nor is -e after
+ * "st": there it makes an adjective (erst "only", erste "first"; meist, meiste).
  */
 function isAdverbVariant(a: string, b: string): boolean {
   const [short, long] = a.length < b.length ? [a, b] : [b, a];
-  return long === `${short}e` || long.replace(/^dar/, "dr") === short;
+  return (long === `${short}e` && !short.endsWith("st")) || long.replace(/^dar/, "dr") === short;
 }
 
 /** null when the word is a different one, not a slip. */

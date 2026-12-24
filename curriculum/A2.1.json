@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 3,
   "cefrLevel": "A2",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -11925,6 +11925,26 @@
         "de": "Ich war krank, deshalb bin ich zu Hause geblieben.",
         "en": "I was ill, so I stayed at home.",
         "es": "Estaba enfermo, por eso me quedé en casa."
+      }
+    },
+    {
+      "id": "v-erste",
+      "lemma": "erste",
+      "pos": "adjective",
+      "frequencyRank": 73,
+      "sublevel": "A2.1",
+      "translations": {
+        "en": [
+          "first (1st)"
+        ],
+        "es": [
+          "primero (1.º)"
+        ]
+      },
+      "example": {
+        "de": "Morgen ist schon der erste Oktober.",
+        "en": "Tomorrow is already the first of October.",
+        "es": "Mañana ya es primero de octubre."
       }
     },
     {

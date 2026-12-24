@@ -539,6 +539,14 @@ describe("another right word", () => {
   const isPair: IsPair = (a, b) => listed.some(([x, y]) => (a === x && b === y) || (a === y && b === x));
   const grade = (item: VocabularyItem, typed: string) => gradeTyped(item, typed, new Set(), course, isPair);
 
+  // "erste" is "erst" plus -e, like gern and gerne, but it is the adjective "first" (#158).
+  it.each([
+    ["erst", "erste"],
+    ["erste", "erst"],
+  ])("rates the card %s typed as %s again", (lemma, typed) => {
+    expect(rated(real(lemma), typed, new Set([lemma, typed]), course, isPair)).toEqual({ rating: "again", reasons: [] });
+  });
+
   it.each([
     [immer, "stets", stets],
     [immer, " Stets. ", stets],
