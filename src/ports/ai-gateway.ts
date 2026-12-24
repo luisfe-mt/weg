@@ -120,6 +120,11 @@ export type AiFailureKind =
 /** What a rejected gateway call throws. */
 export interface AiError extends Error {
   kind: AiFailureKind;
+  /**
+   * The provider's HTTP status, set with kind "http": 401 or 403 means the key was refused, 500
+   * or more that the provider has a fault of its own.
+   */
+  status?: number;
 }
 
 export interface AiGateway {
