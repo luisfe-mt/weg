@@ -7,6 +7,7 @@ import type { KnownLemmas } from "../ports/known-lemmas";
 import type { LemmaSource } from "../ports/lemma-source";
 import type { TextStore } from "../ports/text-store";
 import { checkCoverage, isShowable, type CoverageResult } from "./coverage";
+import { listedWords } from "./text-request";
 
 const MAX_TRIES = 3;
 // A text shorter or longer than this, in words asked for, is not shown: "Hallo" alone is 100% known.
@@ -112,7 +113,13 @@ export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Pro
     grammar: [{ id: grammar.id, title: grammar.title.de }],
     words: input.words,
     allowedWordsAre: "every word the learner knows",
-    allowedWords: [...known].sort(),
+    allowedWords: listedWords({
+      known,
+      newLemmas: input.newLemmas,
+      sublevel,
+      earlierSublevels: input.earlierSublevels,
+      lemmas: tables.lemmas,
+    }),
   };
   const wrongLength = (text: string) => {
     const length = wordsIn(text);
