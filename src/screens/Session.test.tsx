@@ -128,6 +128,7 @@ describe("Session", () => {
     click("Hand over lines");
     finishAndContinue();
     expect(given<ShadowBlockProps>().lines).toEqual(["Ich lerne Deutsch."]);
+    expect(given<ShadowBlockProps>().fromExamples).toBe(false);
   });
 
   it("starts at the first block the plan has not marked done", () => {
