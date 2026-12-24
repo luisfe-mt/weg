@@ -31,6 +31,9 @@ const SEPARABLE_PREFIXES = new Set([
 ]);
 // Endings tried on a taught word Wiktionary has no table for (a new compound).
 const ENDINGS = ["ern", "en", "es", "er", "se", "e", "n", "s"];
+// Never put an ending on these: it turns a small word into a hard one ("sich" into "sicher",
+// "ob" into "oben"). Their own forms are in the table.
+const CLOSED_CLASS_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj"]);
 
 const lower = (word: string) => word.toLocaleLowerCase("de");
 const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0));
@@ -58,6 +61,15 @@ function endsInNoun(token: string, tables: CoverageTables): boolean {
     if (tables.lemmas.get(tail)?.pos.includes("noun")) return true;
   }
   return false;
+}
+
+/** Whether `token` is `known` word plus ending, as a taught word the tables lack would be. */
+function isKnownWithEnding(token: string, known: ReadonlySet<string>, tables: CoverageTables): boolean {
+  return ENDINGS.some((ending) => {
+    const stem = token.slice(0, -ending.length);
+    const closed = tables.lemmas.get(stem)?.pos.some((pos) => CLOSED_CLASS_POS.has(pos));
+    return token.endsWith(ending) && known.has(stem) && !closed;
+  });
 }
 
 /**
@@ -89,7 +101,7 @@ export function checkCoverage(
         lemmas.some((lemma) => known.has(lemma)) ||
         // "rufe ... an" -> anrufen
         sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
-        ENDINGS.some((e) => token.endsWith(e) && known.has(token.slice(0, -e.length)));
+        isKnownWithEnding(token, known, tables);
       const looksLikeName = !isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables);
       if (looksLikeName && (declaredNames?.has(token) ?? true)) {
         names.push(token);

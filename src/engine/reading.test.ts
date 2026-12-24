@@ -28,7 +28,7 @@ const input: ReadingInput = {
   grammar,
   newLemmas: ["neu"],
   textType: "E-Mail",
-  words: 40,
+  words: 20,
 };
 
 /** A text of `known` words the learner knows and `unknown` ones ("da") they do not. */
@@ -73,7 +73,7 @@ describe("getTodaysText", () => {
         textType: "E-Mail",
         theme: theme.title.de,
         grammar: [{ id: grammar.id, title: grammar.title.de }],
-        words: 40,
+        words: 20,
         allowedWordsAre: "every word the learner knows",
         // "dort" is taught in this sublevel but is an adverb the learner has no card for.
         allowedWords: ["der", "ich", "neu", "weil"],
@@ -82,7 +82,7 @@ describe("getTodaysText", () => {
   });
 
   it("counts today's new words and the closed-class words as known", async () => {
-    const { deps } = setup([reply("Die neu weil ich.")]);
+    const { deps } = setup([reply("Die neu weil ich. ".repeat(3))]);
     expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
   });
 
@@ -150,13 +150,37 @@ describe("getTodaysText", () => {
 
   it.each([
     ["an empty text", ""],
-    ["a text far longer than asked for", mix(81, 0)],
-    ["an oversized text with unknown words", mix(80, 10)],
-  ])("refuses %s and asks afresh", async (_, bad) => {
-    const { deps, asked } = setup([reply(bad), reply(mix(80, 0))]);
+    ["a text far longer than asked for", mix(41, 0)],
+    ["an oversized text with unknown words", mix(40, 5)],
+    ["a text under half the length asked for", mix(9, 0)],
+    ["a short text with unknown words", mix(8, 1)],
+    ["numbers with no word to judge", "1 ".repeat(20)],
+  ])("refuses %s, stores nothing of it and asks afresh", async (_, bad) => {
+    const { deps, texts, asked } = setup([reply(bad), reply(mix(40, 0))]);
 
-    expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", text: mix(80, 0) });
+    expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", text: mix(40, 0) });
     expect(asked()[1]).toEqual(asked()[0]);
+    expect((await texts.list({ sublevelId: "A2.2" })).map((t) => t.text)).toEqual([mix(40, 0)]);
+  });
+
+  it("shows a text of exactly half the length asked for", async () => {
+    const { deps } = setup([reply(mix(10, 0))]);
+    expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", text: mix(10, 0) });
+  });
+
+  it("counts a short text as a failed try", async () => {
+    const { deps, asked } = setup([reply("ich"), reply("ich"), reply("ich"), reply(mix(20, 0))]);
+
+    expect(await getTodaysText(input, deps)).toEqual({ kind: "none" });
+    expect(asked()).toHaveLength(3);
+  });
+
+  it("skips a cached text that is too short for an older full one", async () => {
+    const { deps, texts } = setup([aiError("offline")]);
+    await cache(texts, mix(10, 0), "2026-01-10T09:00:00.000Z");
+    await cache(texts, mix(9, 0), "2026-01-11T09:00:00.000Z");
+
+    expect(await getTodaysText(input, deps)).toMatchObject({ fromCache: true, text: mix(10, 0) });
   });
 
   it.each(["offline", "role-blocked", "invalid-output"] as const)(
