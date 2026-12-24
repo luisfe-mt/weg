@@ -5,7 +5,7 @@ import type { LedgerEntry, Skill } from "../ports/ledger-store";
 import type { SessionProgress } from "../ports/session";
 import { createFixedClock } from "../test/fakes/clock";
 import { createSettingsStore } from "../test/fakes/stores";
-import { currentSublevel, DEFAULT_SUBLEVEL_ID, todaysLesson, type LessonInput } from "./lesson";
+import { currentSublevel, DEFAULT_SUBLEVEL_ID, MIN_GRAMMAR_SECONDS, todaysLesson, type LessonInput } from "./lesson";
 import { planSession } from "./planner";
 
 const a22 = getSublevel("A2.2");
@@ -15,9 +15,9 @@ const clock = createFixedClock();
 const TODAY = "2026-01-15";
 
 const ago = (days: number) => new Date(clock.now().getTime() - days * DAY_MS).toISOString();
-const entry = (days: number, skill: Skill = "grammar", sublevelId = "A2.2"): LedgerEntry => ({
+const entry = (days: number, skill: Skill = "grammar", sublevelId = "A2.2", seconds = 600): LedgerEntry => ({
   startedAt: ago(days),
-  seconds: 600,
+  seconds,
   sublevelId,
   skill,
 });
@@ -68,6 +68,28 @@ describe("lessonIndex", () => {
     expect(index([entry(2), entry(1, "srs"), entry(1, "writing")])).toBe(2);
   });
 
+  const short = (days: number, seconds: number) => entry(days, "grammar", "A2.2", seconds);
+
+  it("counts a day only from the minimum of grammar time", () => {
+    expect(MIN_GRAMMAR_SECONDS).toBe(180);
+    expect(index([short(1, 1)])).toBe(1);
+    expect(index([short(1, 179)])).toBe(1);
+    expect(index([short(1, 180)])).toBe(2);
+  });
+
+  it("adds up the visits of one day, not of several", () => {
+    expect(index([short(1, 60), short(1, 60), short(1, 60)])).toBe(2);
+    expect(index([short(3, 60), short(2, 60), short(1, 60)])).toBe(1);
+  });
+
+  it("can be reached in the shortest daily session, with and without a write block", () => {
+    const written = [1, 2, 3, 4].map((n) => entry(n, "writing", "A2.1"));
+    for (const ledger of [[], written]) {
+      const block = lesson({ ledger, dailyMinutes: 1 }).plan.blocks.find((b) => b.kind === "grammar")!;
+      expect(block.minutes * 60).toBeGreaterThanOrEqual(MIN_GRAMMAR_SECONDS);
+    }
+  });
+
   it("goes by the local day", () => {
     // 23:30 UTC yesterday is already today in Germany.
     const late = { ...entry(1), startedAt: "2026-01-14T23:30:00.000Z" };
@@ -84,6 +106,12 @@ describe("lessonIndex", () => {
     expect(index(after("srs"))).toBe(all + 2);
     expect(index(after("gate"))).toBe(all + 1);
     expect(index(after("mensch"))).toBe(all + 1);
+  });
+
+  it("still teaches the last point after a day of review only", () => {
+    const before = points.length - 1;
+    const ledger = [...studied(before).map((e, i) => ({ ...e, startedAt: ago(i + 2) })), entry(1, "srs")];
+    expect(lesson({ ledger }).grammar?.id).toBe(points[before]);
   });
 
   it("reads the ledger in date order", () => {

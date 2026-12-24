@@ -4,7 +4,7 @@ import type { LedgerEntry, LedgerStore, Skill } from "../ports/ledger-store";
 import { createFixedClock } from "../test/fakes/clock";
 import * as ledger from "./ledger";
 
-const { GATE_UNLOCK_PERCENT, blockEntry, gateUnlocked, hoursLabel, summarise } = ledger;
+const { GATE_UNLOCK_PERCENT, gateUnlocked, hoursLabel, summarise } = ledger;
 type BlockTime = ledger.BlockTime;
 
 const HOUR = 3600;
@@ -170,8 +170,21 @@ describe("blockEntry", () => {
     stretches: [{ from: at(0), to: at(5) }],
     needsConnection: false,
     attempts: [],
+    plannedMinutes: 10,
+    ledger: [],
     ...over,
   });
+  // 09:00 UTC is 10:00 in Germany.
+  const clock = createFixedClock();
+  const blockEntry = (b: BlockTime) => ledger.blockEntry(b, clock);
+  const booked = (seconds: number, over: Partial<LedgerEntry> = {}): LedgerEntry => ({
+    startedAt: at(0),
+    seconds,
+    sublevelId: "A2.2",
+    skill: "srs",
+    ...over,
+  });
+  const hoursAsleep = (hours: number) => [{ from: at(0), to: new Date(Date.parse(at(0)) + hours * 3_600_000).toISOString() }];
   const written = (time: string, kind: "writing" | "retell" = "writing", sublevelId = "A2.2") => ({
     at: time,
     kind,
@@ -228,5 +241,34 @@ describe("blockEntry", () => {
     expect(write([written("2026-01-15T08:59:59.000Z")])).toBeUndefined();
     expect(write([written(at(1), "retell")])).toBeUndefined();
     expect(write([written(at(1), "writing", "A2.1")])).toBeUndefined();
+  });
+  it("books at most twice the planned minutes of a block, however long the laptop slept", () => {
+    expect(blockEntry(block({ stretches: hoursAsleep(8) }))?.seconds).toBe(1200);
+    expect(blockEntry(block({ stretches: hoursAsleep(40) }))?.seconds).toBe(1200);
+  });
+
+  it("holds the limit for the day, so reopening the block does not start it again", () => {
+    const ledger = [booked(700), booked(200)];
+    expect(blockEntry(block({ ledger, stretches: hoursAsleep(1) }))?.seconds).toBe(300);
+    expect(blockEntry(block({ ledger, stretches: [{ from: at(0), to: at(1) }] }))?.seconds).toBe(60);
+  });
+
+  it("returns nothing once the day is at the limit", () => {
+    expect(blockEntry(block({ ledger: [booked(1200)] }))).toBeUndefined();
+    expect(blockEntry(block({ ledger: [booked(5000)] }))).toBeUndefined();
+  });
+
+  it.each([
+    ["another block", { skill: "grammar" as const }],
+    ["another sublevel", { sublevelId: "A2.1" }],
+    ["the day before", { startedAt: "2026-01-14T09:00:00.000Z" }],
+  ])("does not count the time of %s towards the limit", (_name, over) => {
+    expect(blockEntry(block({ ledger: [booked(1200, over)] }))?.seconds).toBe(300);
+  });
+
+  it("takes the local day of the moment the block was opened", () => {
+    // 23:30 UTC on the 14th is the 15th in Germany.
+    const late = [booked(1200, { startedAt: "2026-01-14T23:30:00.000Z" })];
+    expect(blockEntry(block({ ledger: late }))).toBeUndefined();
   });
 });

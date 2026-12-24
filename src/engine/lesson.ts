@@ -23,23 +23,34 @@ export function currentSublevel(sublevels: readonly Sublevel[], storedId: string
 const SESSION_SKILLS: ReadonlySet<Skill> = new Set(["srs", "grammar", "input", "speaking", "writing"]);
 
 /**
+ * Grammar time on one day that counts as a lesson: less is a look at the block, and the point comes
+ * again. Kept well under the shortest block (7 minutes), because the block ends with its drills, and
+ * a quick learner who did them all must not get the same point for ever.
+ */
+export const MIN_GRAMMAR_SECONDS = 3 * 60;
+
+/**
  * 1, plus one for each earlier day on which a lesson of this sublevel was done. A day counts when
- * its grammar block was reached, so that no grammar point is passed over; once every point is
+ * its grammar time reaches the minimum, so that no grammar point is passed over; once every point is
  * taught, any block counts. Today is left out, so the number holds for the whole day.
  */
 function lessonIndexOf(sublevel: Sublevel, ledger: readonly LedgerEntry[], clock: Clock): number {
   const today = clock.localDay().key;
-  const days = new Map<string, Set<Skill>>();
+  const days = new Map<string, { skills: Set<Skill>; grammarSeconds: number }>();
   for (const entry of ledger) {
     const day = clock.localDay(new Date(entry.startedAt)).key;
     if (entry.sublevelId !== sublevel.id || day >= today) continue;
-    days.set(day, (days.get(day) ?? new Set()).add(entry.skill));
+    const done = days.get(day) ?? { skills: new Set<Skill>(), grammarSeconds: 0 };
+    done.skills.add(entry.skill);
+    if (entry.skill === "grammar") done.grammarSeconds += entry.seconds;
+    days.set(day, done);
   }
   let lesson = 1;
   for (const day of [...days.keys()].sort()) {
-    const skills = days.get(day)!;
+    const { skills, grammarSeconds } = days.get(day)!;
     const allTaught = lesson > sublevel.grammar.length;
-    if (skills.has("grammar") || (allTaught && [...skills].some((skill) => SESSION_SKILLS.has(skill)))) lesson++;
+    const reviewed = allTaught && [...skills].some((skill) => SESSION_SKILLS.has(skill));
+    if (grammarSeconds >= MIN_GRAMMAR_SECONDS || reviewed) lesson++;
   }
   return lesson;
 }

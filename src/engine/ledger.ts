@@ -84,6 +84,12 @@ const BLOCK_SKILLS: Record<BlockKind, Skill> = {
   write: "writing",
 };
 
+/**
+ * A block counts for at most this many times its planned minutes on one day, so that a laptop left
+ * asleep on it does not fill the hours that unlock the gate.
+ */
+const MAX_BLOCK_TIME_FACTOR = 2;
+
 export interface BlockTime {
   kind: BlockKind;
   sublevelId: string;
@@ -93,20 +99,32 @@ export interface BlockTime {
   needsConnection: boolean;
   /** Stored attempts, read after the block was closed. Only the write block looks at them. */
   attempts: readonly Pick<Attempt, "at" | "kind" | "sublevelId">[];
+  /** The block's minutes in today's plan. */
+  plannedMinutes: number;
+  /** The ledger as stored, to see what this block already counted today. */
+  ledger: readonly LedgerEntry[];
 }
 
 /**
- * The entry for one visit to a block: the time really spent, never the planned minutes. undefined
- * when nothing counts. Writing counts only if something written was saved since the block opened.
+ * The entry for one visit to a block: the time really spent, never the planned minutes, up to the
+ * day's limit for the block. undefined when nothing counts, also once the limit is reached: then
+ * there is nothing to append. Writing counts only if something written was saved since the block
+ * opened.
  */
-export function blockEntry(block: BlockTime): LedgerEntry | undefined {
-  const { kind, sublevelId, stretches } = block;
+export function blockEntry(block: BlockTime, clock: Clock): LedgerEntry | undefined {
+  const { kind, sublevelId, stretches, plannedMinutes, ledger } = block;
   const openedAt = stretches[0]?.from;
   if (openedAt === undefined || block.needsConnection) return undefined;
   const wrote = block.attempts.some((a) => a.kind === "writing" && a.sublevelId === sublevelId && a.at >= openedAt);
   if (kind === "write" && !wrote) return undefined;
   // A clock set back while the block was open must not take time from the other stretches.
   const ms = stretches.reduce((sum, { from, to }) => sum + Math.max(0, Date.parse(to) - Date.parse(from)), 0);
-  const seconds = Math.round(ms / 1000);
-  return seconds > 0 ? { startedAt: openedAt, seconds, sublevelId, skill: BLOCK_SKILLS[kind] } : undefined;
+  const skill = BLOCK_SKILLS[kind];
+  const day = clock.localDay(new Date(openedAt)).key;
+  const booked = ledger
+    .filter((e) => e.skill === skill && e.sublevelId === sublevelId)
+    .filter((e) => clock.localDay(new Date(e.startedAt)).key === day)
+    .reduce((sum, e) => sum + e.seconds, 0);
+  const seconds = Math.min(Math.round(ms / 1000), MAX_BLOCK_TIME_FACTOR * plannedMinutes * 60 - booked);
+  return seconds > 0 ? { startedAt: openedAt, seconds, sublevelId, skill } : undefined;
 }

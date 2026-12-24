@@ -30,11 +30,12 @@ const card = (itemId: string, lemma: string, state: Card["state"]): Card => ({
 const stores = () => ({ known: createKnownLemmas(), cards: createCardStore() });
 const lemmasOf = (...ids: string[]) => ids.flatMap((id) => getSublevel(id as "A1.1").vocabulary.map((v) => v.lemma));
 
-// Written for this test, about a morning in a student flat.
-const TEXT = `Ich wohne in einer kleinen Wohnung in der Stadt. Am Morgen stehe ich früh auf und trinke
-einen Kaffee. Dann fahre ich mit dem Bus zur Universität. Dort lerne ich Deutsch, weil ich hier
-arbeiten möchte. Am Abend koche ich mit meinem Freund und wir essen zusammen. Am Wochenende kaufe
-ich Brot, Käse und Äpfel im Supermarkt.`;
+// Written for this test. It needs words that are first taught in A1.2 (doctor, flat) and in A2.1
+// (university, travel).
+const TEXT = `Ich wohne im Wohnheim. Meine Küche ist klein, aber ich habe einen Balkon. Heute habe ich
+Fieber und Halsschmerzen. Ich rufe in der Praxis an und bekomme einen Termin beim Arzt. Dann gehe ich
+in die Apotheke. Morgen schreibe ich eine Klausur an der Universität, und der Dozent wartet. Im Urlaub
+packe ich meinen Koffer und fahre ans Meer.`;
 
 describe("updateKnownWords", () => {
   it("knows the vocabulary of every earlier sublevel, and none of its own or a later one", async () => {
@@ -43,15 +44,20 @@ describe("updateKnownWords", () => {
     expect(await deps.known.all()).toEqual(new Set(lemmasOf("A1.1", "A1.2", "A2.1")));
   });
 
-  it("lets a new A2.2 learner read a normal text", async () => {
+  it("lets a new A2.2 learner read a text that needs A1.2 and A2.1 words", async () => {
     const deps = stores();
     const tables = loadLemmaData();
-    const measure = async () => checkCoverage(TEXT, await deps.known.all(), tables, new Set());
-    expect(isShowable(await measure())).toBe(false);
     await updateKnownWords(a22, sublevels, deps);
-    const result = await measure();
+    const known = await deps.known.all();
+    const result = checkCoverage(TEXT, known, tables, new Set());
     expect(result.tokenCount).toBeGreaterThanOrEqual(40);
     expect(isShowable(result), JSON.stringify(result.unknown)).toBe(true);
+    // Without the words either sublevel adds, the text is too hard.
+    for (const level of ["A1.2", "A2.1"]) {
+      const others = ["A1.1", "A1.2", "A2.1"].filter((id) => id !== level);
+      const without = new Set(lemmasOf(...others));
+      expect(isShowable(checkCoverage(TEXT, without, tables, new Set())), level).toBe(false);
+    }
   });
 
   it("adds the words whose cards are in review", async () => {
