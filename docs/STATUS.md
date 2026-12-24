@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #145 (groundwork for lesson 1, PR #147, fixes after the first review) and #92 (Generator request and evals with the rules of the app, PR #144, first review). **Next up:** #41 as soon as #147 is merged. Then #146, #148, #130, #140, #97, #101 and #116.
+**In progress:** #145 (groundwork for lesson 1, PR #147, fixes after the first review) and #92 (Generator request and evals with the rules of the app, PR #144, fixes after the first review). **Next up:** #41 as soon as #147 is merged. Then #146, #148, #130, #140, #97, #101 and #116.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -101,7 +101,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 fixes the request and the scoring. Its plan: review PR #144, run a sample of 30 texts on qwen3.8-27b and gpt-oss-120b, then a full run of about 3 days inside the free daily limit. PR #144 merges only after a full run that passes the bar. #41 does not wait for it.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 fixes the request and the scoring. Its plan: finish the review of PR #144, run a sample of 30 texts on qwen3.8-27b and gpt-oss-120b, then a full run of about 3 days inside the free daily limit. PR #144 merges only after a full run that passes the bar. #41 does not wait for it.
 
 ## Open questions for LuisFe
 
