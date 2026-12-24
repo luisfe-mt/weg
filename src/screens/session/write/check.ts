@@ -52,9 +52,12 @@ export async function checkText(
   };
 }
 
-/** What the attempt store keeps of a check: null when neither checker answered. */
+/**
+ * What the attempt store keeps of a check: null when neither checker answered, and when the only thing
+ * reported cannot be shown, because an empty list means "nothing wrong" there.
+ */
 export function storedFeedback(result: CorrectionResult): Attempt["feedback"] {
-  if (result.kind === "no-feedback") return null;
+  if (result.kind === "no-feedback" || (result.shown.length === 0 && result.unplaced > 0)) return null;
   return {
     corrections: result.shown.map(({ wrong, right, hint, rule, tag, status }: Correction) => ({
       wrong,

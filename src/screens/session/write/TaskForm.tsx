@@ -8,7 +8,7 @@ import type { BlockProps } from "../types";
 import { checkText, storedFeedback, type Check } from "./check";
 import { Corrections } from "./Corrections";
 import { Editor } from "./Editor";
-import { COACH_FAILURES, TEXT } from "./messages";
+import { COACH_FAILURES, TEXT, unplacedRemarks } from "./messages";
 
 /** A save that takes longer than this is reported, so that the block can still be finished. */
 const SAVE_WAIT_MS = 5000;
@@ -222,7 +222,8 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     const { result, coachFailure, toolFailed } = feedback;
     const part = coachFailure || toolFailed ? ", checked in part" : "";
     const corrections = counted(result.shown.length + result.more, "correction");
-    return `${counted(words, "word")}, ${corrections}${part}`;
+    const hidden = result.unplaced ? `, ${counted(result.unplaced, "remark")} not shown` : "";
+    return `${counted(words, "word")}, ${corrections}${hidden}${part}`;
   }
 
   async function finish() {
@@ -252,6 +253,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   }
 
   const found = feedback?.result.shown.length ?? 0;
+  const unplaced = feedback?.result.unplaced ?? 0;
   const noneFound = feedback?.coachFailure
     ? TEXT.toolFoundNone
     : feedback?.toolFailed
@@ -342,9 +344,16 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
             </div>
           )}
           {feedback.toolFailed && <p lang={l1}>{TEXT.toolMissing[l1]}</p>}
-          <p lang={l1} className="text-lg">
-            {found === 0 ? noneFound[l1] : revealed ? TEXT.fixesShown[l1] : TEXT.hintsFirst[l1]}
-          </p>
+          {(found > 0 || unplaced === 0) && (
+            <p lang={l1} className="text-lg">
+              {found === 0 ? noneFound[l1] : revealed ? TEXT.fixesShown[l1] : TEXT.hintsFirst[l1]}
+            </p>
+          )}
+          {unplaced > 0 && (
+            <p lang={l1} className="text-lg">
+              {unplacedRemarks(unplaced)[l1]}
+            </p>
+          )}
           <Corrections shown={feedback.result.shown} more={feedback.result.more} l1={l1} revealed={revealed} />
         </section>
       )}
