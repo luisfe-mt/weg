@@ -386,7 +386,7 @@ describe("resume", () => {
   const progress = (blockIndex: number, day = "2026-01-15") => ({
     ledger: [],
     written: [],
-    progress: { day, blockIndex, secondsDone: 120 },
+    progress: { day, sublevelId: "A2.2", blockIndex, secondsDone: 120 },
   });
 
   it("marks the blocks before the saved one as done", () => {

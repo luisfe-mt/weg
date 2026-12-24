@@ -350,7 +350,7 @@ describe("settings store", () => {
     dailyMinutes: 45,
     offlineMode: true,
     placement: { sublevelId: "A2.2", completedAt: AT },
-    sessionProgress: { day: "2026-01-15", blockIndex: 2, secondsDone: 90 },
+    sessionProgress: { day: "2026-01-15", sublevelId: "A2.2", blockIndex: 2, secondsDone: 90, shadowLines: [NASTY] },
     specVersionsSeen: { "A2.2": 3 },
   };
 
@@ -376,7 +376,9 @@ describe("settings store", () => {
     ["offlineMode", "1"],
     ["placement", "null"],
     ["placement", '{"sublevelId":"A2.2","completedAt":"soon"}'],
-    ["sessionProgress", '{"day":"2026-01-15","blockIndex":1.5,"secondsDone":0}'],
+    ["sessionProgress", '{"day":"2026-01-15","sublevelId":"A2.2","blockIndex":1.5,"secondsDone":0}'],
+    ["sessionProgress", '{"day":"2026-01-15","blockIndex":1,"secondsDone":0}'],
+    ["sessionProgress", '{"day":"2026-01-15","sublevelId":"A2.2","blockIndex":1,"secondsDone":0,"shadowLines":[1]}'],
     ["specVersionsSeen", '{"A2.2":"3"}'],
     ["specVersionsSeen", "[1]"],
   ])("rejects a malformed %s: %s", async (key, value) => {

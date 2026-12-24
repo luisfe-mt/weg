@@ -76,8 +76,8 @@ describe("Today", () => {
   });
 
   it.each([
-    ["inside block 1", 0, { day: DAY, blockIndex: 0, secondsDone: 30 }],
-    ["at the start of block 2", 0, { day: DAY, blockIndex: 1, secondsDone: 0 }],
+    ["inside block 1", 0, { day: DAY, sublevelId: "A2.2", blockIndex: 0, secondsDone: 30 }],
+    ["at the start of block 2", 0, { day: DAY, sublevelId: "A2.2", blockIndex: 1, secondsDone: 0 }],
     ["with a block marked done in the plan", 1, undefined],
   ])("offers Resume to a learner who stopped %s", async (_, done, progress) => {
     const services = await servicesWith(1);
@@ -92,8 +92,8 @@ describe("Today", () => {
   });
 
   it.each([
-    ["from another day", { day: "2026-01-14", blockIndex: 2, secondsDone: 60 }],
-    ["with no time spent", { day: DAY, blockIndex: 0, secondsDone: 0 }],
+    ["from another day", { day: "2026-01-14", sublevelId: "A2.2", blockIndex: 2, secondsDone: 60 }],
+    ["with no time spent", { day: DAY, sublevelId: "A2.2", blockIndex: 0, secondsDone: 0 }],
   ])("offers Start when the saved progress is %s", async (_, progress) => {
     const services = await servicesWith(1);
     await services.settings.set("sessionProgress", progress);

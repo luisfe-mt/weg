@@ -22,9 +22,13 @@ export interface SessionPlan {
 /** Enough to resume a session that was closed part way. */
 export interface SessionProgress {
   day: string;
+  /** Progress counts only for the sublevel it was made in. */
+  sublevelId: string;
   blockIndex: number;
   /** Time already spent in that block. */
   secondsDone: number;
+  /** Lines of the text read in this session, so that the same ones are shadowed after reopening. */
+  shadowLines?: string[];
 }
 
 export interface BlockSummary {
