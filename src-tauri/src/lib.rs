@@ -1,5 +1,6 @@
 mod keys;
 mod net;
+mod tts;
 
 use tauri_plugin_sql::{Migration, MigrationKind};
 
@@ -31,6 +32,8 @@ pub fn run() {
             net::get_provider,
             net::ai_request,
             net::grammar_check,
+            tts::voice_status,
+            tts::synthesize_speech,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
@@ -60,6 +63,8 @@ mod tests {
             "get_provider",
             "ai_request",
             "grammar_check",
+            "voice_status",
+            "synthesize_speech",
             // A plugin's, to see that the app's list did not replace the others.
             "plugin:sql|execute",
         ] {

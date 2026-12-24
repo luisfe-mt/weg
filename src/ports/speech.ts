@@ -1,4 +1,6 @@
-/** A sound file the Rust core wrote. The path is relative to the app data folder. */
+import type { L1 } from "./ai-gateway";
+
+/** Speech made by `synthesize`. `path` means something only to the voice that made it. */
 export interface AudioClip {
   path: string;
 }
@@ -13,6 +15,8 @@ export type RecordingKind = "shadow" | "retell" | "talk" | "gate" | "mensch";
 export type VoiceStatus =
   | { state: "ready" }
   | { state: "needs-download"; sizeMb: number }
+  /** The computer has no German voice. `help` says how the learner adds one. */
+  | { state: "no-voice"; help: Record<L1, string> }
   | { state: "unavailable" };
 
 export interface SpeechOutput {

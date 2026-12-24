@@ -4,9 +4,9 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #33 (Windows German voice, PR #120, in review), #36 (reading block, PR #115, review fixes next), #37 (shadowing), #38 (write block, PR #118, review fixes), #112 (word pairs, being judged). **Next up:** #34 (vocabulary block, after #36), #119, #105, #91, #92, #96, #97, #101, then #116 (after the session blocks) and #41.
+**In progress:** #36 (reading block, PR #115, review fixes), #38 (write block, PR #118, review fixes), #37 (shadowing, PR #123, approved; takes in main and two small fixes next), #112 (word pairs: 236 pairs chosen, the data file is next). **Next up:** #34 (vocabulary block, after #36), #119, #105, #91, #92, #96, #97, #101, then #116 (after the session blocks) and #41.
 
-**LuisFe is away (since 24 Dec 2026)** and asked the orchestrator to keep working and to use the option it recommends for open questions. Such decisions are recorded on their issues. Spending money, LuisFe's accounts and keys, releases and licence exceptions still wait for LuisFe.
+**LuisFe went to sleep on 24 Dec 2026** and asked the orchestrator to keep working until finished and to use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -29,7 +29,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | done (PR #86) |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
-| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | in progress |
+| #33 | Rust: German speech with the voice built into Windows | #19 | done (PR #120) |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | done (PR #106) |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | in progress |
@@ -49,6 +49,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #112 | Vocabulary: checked list of words that mean the same | #100 | in progress |
 | #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | todo |
 | #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | todo |
+| #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
 
 ## Speak + write
 
@@ -83,12 +84,14 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
 | #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | todo |
 | #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
+| #124 | Content: verb cards whose example uses a separable verb | none | todo |
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #23 or #55. #4 must not run alongside #55 either.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside #55 or #124.
 
 ## Open questions for LuisFe
 
-- **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was away, because it needs no licence exception. This computer has no German voice installed yet: add German speech in the Windows settings to hear it. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
+- **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
+- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs on DWDS, a dictionary site that forbids automated access. This was noticed afterwards. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair is confirmed by another source. Details are on the issue.

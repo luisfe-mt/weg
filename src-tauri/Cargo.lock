@@ -5504,6 +5504,7 @@ dependencies = [
  "tauri-plugin-opener",
  "tauri-plugin-sql",
  "url",
+ "windows",
 ]
 
 [[package]]
