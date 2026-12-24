@@ -16,6 +16,9 @@ const BIDI = /[\u202A-\u202E\u2066-\u2069]/g;
 // Zero-width characters and the byte-order mark.
 const ZERO_WIDTH = /[\u200B-\u200D\u2060\uFEFF]/g;
 /* eslint-enable no-control-regex */
+// Half of a surrogate pair: not text, and a row holding one cannot be read back. With the u flag a
+// whole pair is one character and does not match.
+const LONE_SURROGATE = /\p{Surrogate}/gu;
 
 export const MAX_AI_TEXT_LENGTH = 20_000;
 
@@ -23,6 +26,8 @@ export function sanitizeAiText(input: unknown, maxLength: number = MAX_AI_TEXT_L
   if (typeof input !== "string") return "";
   const clean = input
     .replace(/\r\n?/g, "\n")
+    // First, so that removing other characters cannot join two halves into a pair.
+    .replace(LONE_SURROGATE, "")
     .replace(CONTROL, "")
     .replace(BIDI, "")
     .replace(ZERO_WIDTH, "")

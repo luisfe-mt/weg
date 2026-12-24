@@ -27,6 +27,12 @@ describe("sanitizeAiText", () => {
     expect(sanitizeAiText({ text: "x" })).toBe("");
   });
 
+  it("removes half a surrogate pair and keeps a whole one", () => {
+    expect(sanitizeAiText("a\uD83Db\uDE00c😀")).toBe("abc😀");
+    // Halves with an invisible character between them must not end up as a pair.
+    expect(sanitizeAiText("a\uD83D\u200B\uDE00b")).toBe("ab");
+  });
+
   it("truncates without splitting a surrogate pair", () => {
     expect(sanitizeAiText("ab😀cd", 3)).toBe("ab😀");
   });
