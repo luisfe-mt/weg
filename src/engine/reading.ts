@@ -7,6 +7,7 @@ import type { KnownLemmas } from "../ports/known-lemmas";
 import type { LemmaSource } from "../ports/lemma-source";
 import type { TextStore } from "../ports/text-store";
 import { checkCoverage, isShowable, type CoverageResult } from "./coverage";
+import { wordsTaughtBy } from "./phrases";
 import { listedWords } from "./text-request";
 
 const MAX_TRIES = 3;
@@ -87,8 +88,11 @@ export async function getTodaysText(input: ReadingInput, deps: ReadingDeps): Pro
     .map((item) => item.lemma);
   const known = new Set([...learned, ...input.newLemmas, ...closedClass]);
 
+  // Coverage reads single words. The model is still offered a phrase whole, as it is taught.
+  const readable = new Set([...known].flatMap((lemma) => [lemma, ...wordsTaughtBy(lemma, tables)]));
+
   // The Generator's reply has no list of names, so no skipped word is a declared one.
-  const measure = (text: string) => checkCoverage(text, known, tables, new Set());
+  const measure = (text: string) => checkCoverage(text, readable, tables, new Set());
   const show = (
     stored: { id: string; title: string; text: string; model: string; promptVersion: string },
     result: CoverageResult,

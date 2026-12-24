@@ -39,15 +39,15 @@ const card = (lemma: string): Card => ({
 });
 
 /** The words #145 counts as known, and what the app then sends to the Generator. */
-async function ask(sublevel: Sublevel, learned: readonly string[], newLemmas: readonly string[]) {
+async function ask(sublevel: Sublevel, learned: readonly string[], newLemmas: readonly string[], text = "ich") {
   const earlierSublevels = sublevels.filter((s) => s.order < sublevel.order);
   const known = createKnownLemmas();
   const cards = createCardStore();
   await cards.save(learned.map(card));
   await updateKnownWords(sublevel, sublevels, { known, cards });
 
-  const ai = createScriptedAiGateway({ generator: [{ title: "Titel", text: "ich" }] });
-  await getTodaysText(
+  const ai = createScriptedAiGateway({ generator: [{ title: "Titel", text }] });
+  const shown = await getTodaysText(
     {
       sublevel,
       earlierSublevels,
@@ -65,7 +65,7 @@ async function ask(sublevel: Sublevel, learned: readonly string[], newLemmas: re
     .flatMap((s) => s.vocabulary)
     .filter((v) => CLOSED_CLASS.includes(v.pos))
     .map((v) => v.lemma);
-  return { request, knows: new Set([...(await known.all()), ...newLemmas, ...closedClass]), earlierSublevels };
+  return { shown, request, knows: new Set([...(await known.all()), ...newLemmas, ...closedClass]), earlierSublevels };
 }
 
 describe("listedWords", () => {
@@ -96,6 +96,24 @@ describe("listedWords", () => {
     expect(listed).toContain("oft");
     expect(listed).not.toContain("nie");
     expect(listed).not.toContain("w897");
+  });
+
+  it("breaks a tie in rank by the spelling", () => {
+    const tied = teaching(...Array.from({ length: MAX_LISTED_WORDS + 1 }, (_, i) => item(`t${1000 + i}`, 7)));
+    const words = lemmasOf(tied);
+    // Given backwards, so that the order they arrive in cannot decide.
+    const listed = list({ known: new Set([...words].reverse()), sublevel: teaching(), earlierSublevels: [tied] });
+    expect(listed).toEqual(words.slice(0, MAX_LISTED_WORDS));
+  });
+
+  it.each([
+    ["before", [1, 9000]],
+    ["after", [9000, 1]],
+  ])("takes the better rank of a word taught twice, the better one %s", (_, [first, second]) => {
+    const twice = [teaching(item("Bank", first!)), earlier, teaching(item("Bank", second!))];
+    const listed = list({ known: new Set([...known, "Bank"]), sublevel: teaching(), earlierSublevels: twice });
+    expect(listed).toContain("Bank");
+    expect(listed).not.toContain("w899");
   });
 });
 
@@ -135,6 +153,21 @@ describe("the Generator's word list", () => {
 
     // About 3,000 tokens. A list that outgrew this would no longer fit a free-tier minute.
     expect(JSON.stringify(request).length).toBeLessThan(12_000);
+  });
+
+  // A word tapped in a text, or a card carried over, can come from any sublevel.
+  it("always lists a new word from another sublevel", async () => {
+    const tapped = lemmasOf(getSublevel("C1.2")).slice(-NEW_PER_DAY);
+    const { request, knows } = await ask(getSublevel("B2.1"), [], tapped);
+
+    expect(knows.size).toBeGreaterThan(MAX_LISTED_WORDS);
+    expect(tapped.filter((w) => !request.allowedWords.includes(w))).toEqual([]);
+  });
+
+  it("lets a new A2.2 learner read a letter's greetings", async () => {
+    const letter = "Vielen Dank und bis nächste Woche! Liebe Grüße ".repeat(6);
+    const { shown } = await ask(getSublevel("A2.2"), [], [], letter);
+    expect(shown).toMatchObject({ kind: "text", coverage: 1, unknown: [] });
   });
 
   it.each(["A1.1", "A2.2"] as const)("holds only known words when %s cards are from other sublevels", async (id) => {
