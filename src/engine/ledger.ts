@@ -2,12 +2,12 @@
 // only ever added (LedgerStore has no update or delete); this module just reads them.
 import type { Clock } from "../ports/clock";
 import type { LedgerEntry, Skill } from "../ports/ledger-store";
+import { nextMidnight } from "./local-day";
 
 /** North star section 6, module 6: the gate unlocks when the sublevel's hours are 90% done. */
 export const GATE_UNLOCK_PERCENT = 90;
 
 const HOUR_SECONDS = 3600;
-const LONGEST_DAY_MS = 25 * HOUR_SECONDS * 1000; // the day the clocks go back, so this far is always tomorrow
 
 export interface DaySeconds {
   /** Local day, YYYY-MM-DD. */
@@ -19,22 +19,6 @@ export interface LedgerSummary {
   /** Only days with time on them, oldest first. */
   days: DaySeconds[];
   totalSeconds: number;
-}
-
-/**
- * The first millisecond of the local day after the one `from` is in. It searches for the point where
- * the day key changes, so days of 23 or 25 hours need no special case.
- */
-function nextMidnight(from: number, clock: Clock): number {
-  const today = clock.localDay(new Date(from)).key;
-  let before = from;
-  let after = from + LONGEST_DAY_MS;
-  while (after - before > 1) {
-    const middle = Math.floor((before + after) / 2);
-    if (clock.localDay(new Date(middle)).key === today) before = middle;
-    else after = middle;
-  }
-  return after;
 }
 
 const noTime = (): Record<Skill, number> => ({
