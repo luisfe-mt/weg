@@ -239,10 +239,24 @@ describe("Settings: checking the key", () => {
     expect(ai.calls).toMatchObject([{ role: "coach", input: { text: "Ich lerne Deutsch." } }]);
   });
 
+  it.each<[number | undefined, RegExp]>([
+    [401, /refused your key\. Check the key in Settings\..*Revisa la clave en Settings/],
+    [403, /refused your key/],
+    [500, /cannot be reached or has a fault.*No se puede contactar/],
+    [503, /cannot be reached or has a fault/],
+    [400, /refused the request\. Try again later/],
+    [404, /refused the request/],
+    [undefined, /refused the request/],
+  ])("tells what a refusal with status %s means", async (status, message) => {
+    await setUp({ address: GROQ, key: true, coach: [Object.assign(aiError("http"), { status })] });
+    click("Check key");
+    await alertText(message);
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+  });
+
   it.each<[string, AiFailureKind, RegExp]>([
     ["no key", "no-key", /No key was found.*save it/],
-    ["a wrong key", "http", /The key may be wrong, or the provider may have a problem\. Copy the key again/],
-    ["no connection", "network", /could not be reached\. Check your internet connection/],
+    ["no connection", "network", /cannot be reached or has a fault\. Check your internet connection/],
     ["offline mode", "offline", /Offline mode is on.*Turn it off/],
     ["a rate limit", "rate-limited", /Wait a minute/],
     ["a blocked role", "role-blocked", /could not be checked/],
@@ -282,6 +296,26 @@ describe("Settings: checking the key", () => {
     await settle();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.queryByText("Checking…")).not.toBeInTheDocument();
+  });
+
+  it("goes on checking the current key while an old one is deleted", async () => {
+    const { provider, ai } = await setUp({ address: GROQ, key: true });
+    await provider.saveKey(OTHER, KEY);
+    // Visit the other provider so that its old key is offered, then come back.
+    saveCustom(OTHER);
+    await screen.findByText(`API key for ${OTHER}`);
+    await screen.findByText("Key saved");
+    chooseGroq();
+    click("Save provider");
+    await screen.findByRole("button", { name: "Check key" });
+    const slow = later<never>();
+    ai.complete = () => slow.promise;
+    click("Check key");
+    click("Delete old key");
+    await announced(/Key deleted/);
+    expect(status()).toHaveTextContent("Checking…");
+    slow.reject(aiError("network"));
+    await alertText(/cannot be reached/);
   });
 
   it.each([OTHER, "http://localhost:11434/v1"])("offers no check for %s, only for Groq", async (address) => {
@@ -459,6 +493,51 @@ describe("Settings: a key is only filed under the address the key form shows", (
     await alertText(EARLIER);
   });
 
+  /** Groq's replacement key and the other provider's first key both fail to save. */
+  async function twoFailedSaves() {
+    const { provider, slow } = await switchDuringSave();
+    const second = later<void>();
+    provider.saveKey = () => second.promise;
+    saveKey("the-other-key");
+    slow.reject(new Error("first failure"));
+    second.reject(new Error("second failure"));
+    await vi.waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(2));
+    return { provider };
+  }
+
+  it("reports two failed key saves for two providers", async () => {
+    await twoFailedSaves();
+    const [first, second] = screen.getAllByRole("alert");
+    expect(first).toHaveTextContent(EARLIER);
+    expect(first).toHaveTextContent(`${GROQ}: first failure`);
+    expect(second).toHaveTextContent(/The key was not saved\. Copy it again/);
+    expect(second).toHaveTextContent("second failure");
+  });
+
+  it("removes only the failure of the address whose old key is deleted", async () => {
+    await twoFailedSaves();
+    click("Delete old key");
+    await announced(/Key deleted/);
+    expect(screen.getAllByRole("alert")).toHaveLength(1);
+    expect(screen.getByRole("alert")).toHaveTextContent("second failure");
+  });
+
+  it("still answers an empty Save key while another provider's save hangs", async () => {
+    await switchDuringSave();
+    click("Save key");
+    await alertText(/Paste a key first/);
+  });
+
+  it("keeps the alert of a failed key save when the same provider is saved again", async () => {
+    const { provider } = await groqSaved();
+    provider.saveKey = () => Promise.reject(new Error("locked"));
+    saveKey(KEY);
+    await alertText(/The key was not saved/);
+    click("Save provider");
+    await announced(/Provider saved/);
+    expect(screen.getByRole("alert")).toHaveTextContent("The key was not saved");
+  });
+
   it("drops a seen failure when another provider is saved", async () => {
     const { provider } = await groqSaved();
     provider.saveKey = () => Promise.reject(new Error("locked"));
@@ -580,14 +659,14 @@ describe("Settings: messages", () => {
     await screen.findByText("Key saved");
     click("Save key");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(status()).toHaveTextContent("Nothing was pasted. The key you saved before is kept.");
+    expect(status()).toHaveTextContent("Nothing was pasted, so your saved key has not changed.");
   });
 
   it("says nothing was pasted and keeps the old key", async () => {
     const { provider } = await setUp({ address: GROQ, key: true });
     const save = vi.spyOn(provider, "saveKey");
     saveKey("  ");
-    await announced(/Nothing was pasted\. The key you saved before is kept\..*Se conserva la clave/);
+    await announced(/Nothing was pasted, so your saved key has not changed\..*tu clave guardada no ha cambiado/);
     expect(save).not.toHaveBeenCalled();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(screen.getByText("Key saved")).toBeInTheDocument();
@@ -737,6 +816,24 @@ describe("Settings: language, minutes and disclosure", () => {
       expect(screen.queryByText(/Not saved yet/)).not.toBeInTheDocument();
       expect(await services.settings.get("dailyMinutes")).toBe(minutes);
     }
+  });
+
+  it.each(["44", "121", "60.5", ""])("does not ask to keep %j minutes", async (minutes) => {
+    await setUp();
+    await vi.waitFor(() => expect(screen.getByLabelText("Daily minutes")).toBeEnabled());
+    type("Daily minutes", minutes);
+    const notes = () => screen.queryByText(/keep this value|only the default/);
+    expect(notes()).not.toBeInTheDocument();
+    click("Save minutes");
+    await alertText(/Enter a whole number/);
+    expect(notes()).not.toBeInTheDocument();
+  });
+
+  it.each(["45", "120"])("asks to keep %s minutes, the edge of the range", async (minutes) => {
+    await setUp();
+    await vi.waitFor(() => expect(screen.getByLabelText("Daily minutes")).toBeEnabled());
+    type("Daily minutes", minutes);
+    expect(screen.getByText(/keep this value/)).toBeInTheDocument();
   });
 
   it.each(["44", "121", "60.5", ""])("does not save %j minutes", async (minutes) => {

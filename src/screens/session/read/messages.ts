@@ -1,5 +1,6 @@
 // Every explanation and message of the reading block. Headings and buttons stay English.
-import type { AiFailureKind, L1 } from "@/ports/ai-gateway";
+import type { L1 } from "@/ports/ai-gateway";
+import { PROVIDER_PROBLEMS, type Failure } from "../../provider-problem";
 
 export const TEXT = {
   loading: {
@@ -61,7 +62,8 @@ export const TEXT = {
 } satisfies Record<string, Record<L1, string>>;
 
 /** Why no new text was made, when the AI did not reply. */
-const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
+const AI_FAILURES: Record<Failure, Record<L1, string>> = {
+  ...PROVIDER_PROBLEMS,
   offline: {
     en: "Offline mode is on, so no new text can be made.",
     es: "El modo sin conexión está activado, así que no se puede crear un texto nuevo.",
@@ -69,10 +71,6 @@ const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
   "no-key": {
     en: "No key for an AI provider is saved, so no new text can be made.",
     es: "No hay ninguna clave de un proveedor de IA guardada, así que no se puede crear un texto nuevo.",
-  },
-  network: {
-    en: "The AI provider could not be reached. A new text needs a connection.",
-    es: "No se ha podido contactar con el proveedor de IA. Para un texto nuevo hace falta conexión.",
   },
   "rate-limited": {
     en: "The AI provider is busy. Try again in a few minutes.",
@@ -90,11 +88,10 @@ const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
     en: "The AI provider did not give a usable answer.",
     es: "El proveedor de IA no ha dado una respuesta válida.",
   },
-  http: { en: "The AI provider answered with an error.", es: "El proveedor de IA ha respondido con un error." },
 };
 
 /** Why there is no text of today, also when the AI did reply or was not asked. */
-export const NO_NEW_TEXT: Record<AiFailureKind | "too-hard" | "stale", Record<L1, string>> = {
+export const NO_NEW_TEXT: Record<Failure | "too-hard" | "stale", Record<L1, string>> = {
   ...AI_FAILURES,
   "too-hard": {
     en: "No new text passed Weg's check: each was too short, too long or had too many words you do not know.",

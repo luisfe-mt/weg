@@ -876,7 +876,7 @@ describe("WriteBlock: when a checker is missing", () => {
   it.each<[AiFailureKind, RegExp]>([
     ["no-key", /No hay ninguna clave guardada/],
     ["rate-limited", /está limitando las peticiones/],
-    ["network", /No se ha podido conectar/],
+    ["network", /No se puede contactar con el proveedor de IA, o tiene un fallo/],
     ["http", /ha rechazado la petición/],
     ["invalid-output", /no se ha podido usar/],
     ["role-blocked", /aprobado para corregir/],
@@ -892,6 +892,17 @@ describe("WriteBlock: when a checker is missing", () => {
     expect(await services.errors.list()).toEqual([]);
     await press("Finish block");
     expect(onDone).toHaveBeenCalledWith("10 words, 2 corrections, checked in part");
+  });
+
+  it.each<[number, RegExp]>([
+    [401, /ha rechazado tu clave\. Revisa la clave en Settings/],
+    [403, /ha rechazado tu clave/],
+    [502, /o tiene un fallo\. .*inténtalo más tarde/],
+    [422, /ha rechazado la petición\. Inténtalo más tarde/],
+  ])("tells what HTTP status %i from the Coach means", async (status, message) => {
+    setup({ ai: coach(Object.assign(aiError("http"), { status })) });
+    await submit(TEXT);
+    expect(screen.getByText(message)).toBeInTheDocument();
   });
 
   it("says the Coach could not be used when its failure has no kind", async () => {
@@ -942,8 +953,8 @@ describe("WriteBlock: when a checker is missing", () => {
     await submit(TEXT);
     await soon();
     expect(screen.queryByRole("heading", { name: "Feedback" })).not.toBeInTheDocument();
-    expect(screen.getByText(/No se ha podido conectar/).closest('[role="status"]')).toHaveFocus();
-    expect(screen.getByText(/No se ha podido conectar/)).toBeInTheDocument();
+    expect(screen.getByText(/No se puede contactar/).closest('[role="status"]')).toHaveFocus();
+    expect(screen.getByText(/No se puede contactar/)).toBeInTheDocument();
     expect(screen.getByText(/Tu texto no se ha revisado/)).toBeInTheDocument();
     expect(page()).not.toContain("no han encontrado errores");
     expect(screen.queryByRole("list")).not.toBeInTheDocument();
