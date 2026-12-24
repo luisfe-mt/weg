@@ -219,26 +219,31 @@ function compareWord(
   return ["typo"];
 }
 
-/** For a noun the answer is read as: article, noun, then the plural with or without "die". */
-function compareNoun(
-  typed: string,
-  item: VocabularyItem & { pos: "noun" },
-  others: ReadonlySet<string>,
-): GradeReason[] | null {
+/** A noun answer is read as: article, noun, then the plural with or without "die". */
+function readNoun(typed: string, item: VocabularyItem & { pos: "noun" }) {
   const words = typed.split(/[\s,;/]+/).filter(Boolean);
   // A capital on the article only says the learner started the line with one.
   const first = words[0]?.toLowerCase() ?? "";
   const article = ["der", "die", "das"].includes(first) ? first : "";
   if (article) words.shift();
   const length = item.lemma.split(" ").length;
-  // The plural in the singular's place is a real word too (die Wochen for die Woche).
-  const real = item.plural === null ? others : [...others, item.plural];
-  const reasons = compareWord(words.slice(0, length).join(" "), item.lemma, real);
-  if (!reasons) return null;
-
+  const noun = words.slice(0, length).join(" ");
   const rest = words.slice(length);
   if (rest[0]?.toLowerCase() === "die") rest.shift();
-  const plural = rest.join(" ");
+  return { article, noun, plural: rest.join(" ") };
+}
+
+function compareNoun(
+  typed: string,
+  item: VocabularyItem & { pos: "noun" },
+  others: ReadonlySet<string>,
+): GradeReason[] | null {
+  const { article, noun, plural } = readNoun(typed, item);
+  // The plural in the singular's place is a real word too (die Wochen for die Woche).
+  const real = item.plural === null ? others : [...others, item.plural];
+  const reasons = compareWord(noun, item.lemma, real);
+  if (!reasons) return null;
+
   // A plural-only noun is its own plural, so typing it once is enough.
   const pluralRight = item.pluralOnly
     ? plural === "" || plural === item.lemma
@@ -251,20 +256,93 @@ function compareNoun(
   ];
 }
 
-export interface TypedGrade {
-  rating: Rating;
-  /** Why a Hard answer is not Good; empty otherwise. */
-  reasons: GradeReason[];
+/** A translation is compared as a whole; the note in brackets is kept apart. */
+function sense(translation: string) {
+  const note = /\([^()]*\)/g;
+  return {
+    word: translation.replace(note, "").replace(/\s+/g, " ").trim().toLowerCase(),
+    note: (translation.match(note) ?? []).join("").toLowerCase(),
+  };
 }
 
-/** `others` is required: without it "kein" would pass for "ein". Build it with `otherLemmas`. */
-export function gradeTyped(item: VocabularyItem, answer: string, others: ReadonlySet<string>): TypedGrade {
-  let typed = normaliseAnswer(answer);
+/** Two different notes mark two senses: "bank (money)" is not "bank (river)". */
+function sameSense(a: string, b: string): boolean {
+  const [x, y] = [sense(a), sense(b)];
+  return x.word === y.word && (!x.note || !y.note || x.note === y.note);
+}
+
+/**
+ * The only place that says which words are a pair, so that either one is a right answer for the
+ * other. Comparing translations is a stopgap that accepts some wrong pairs and misses many
+ * synonyms; #112 replaces it with a checked list before a learner sees it.
+ *
+ * In both languages every translation of one word must be a translation of the other ("estar"
+ * alone would make sein and liegen a pair), and in one of the two the lists must be the same
+ * word for word, with notes and capitals ("Estado" is not "estado").
+ */
+export function isPair(a: VocabularyItem, b: VocabularyItem): boolean {
+  if (a.pos !== b.pos) return false;
+  const languages = ["en", "es"] as const;
+  const identical = (x: string[], y: string[]) => x.every((t) => y.includes(t)) && y.every((t) => x.includes(t));
+  const within = (x: string[], y: string[]) => x.every((t) => y.some((u) => sameSense(t, u)));
+  const eitherWay = (x: string[], y: string[]) => within(x, y) || within(y, x);
+  // The identical test goes first: it is cheap and rules out almost every pair.
+  return (
+    languages.some((l) => identical(a.translations[l], b.translations[l])) &&
+    languages.every((l) => eitherWay(a.translations[l], b.translations[l]))
+  );
+}
+
+/** Whether `typed` is this word, with no slip. A noun may come without article and plural. */
+function isWord(typed: string, item: VocabularyItem): boolean {
+  const same = (a: string, b: string) => fold(a) === fold(b);
+  if (item.pos === "verb" && item.verb.reflexive) return same(withoutSich(typed), withoutSich(item.lemma));
+  if (item.pos !== "noun") return same(typed, item.lemma);
+  const { article, noun, plural } = readNoun(typed, item);
+  // A plural-only noun is its own plural.
+  const expected = item.pluralOnly ? item.lemma : item.plural;
+  return (
+    (article === "" || article === item.article) &&
+    same(noun, item.lemma) &&
+    (plural === "" || (expected !== null && same(plural, expected)))
+  );
+}
+
+/** Either a rating, or another right word: then there is nothing to save, so ask again. */
+export type TypedGrade =
+  | {
+      rating: Rating;
+      /** Why a Hard answer is not Good; empty otherwise. */
+      reasons: GradeReason[];
+    }
+  | { otherWord: VocabularyItem };
+
+/**
+ * `others` is required: without it "kein" would pass for "ein". Build it with `otherLemmas`.
+ * `course` is the vocabulary of every sublevel, where another right word is looked up.
+ */
+export function gradeTyped(
+  item: VocabularyItem,
+  answer: string,
+  others: ReadonlySet<string>,
+  course: readonly VocabularyItem[],
+): TypedGrade {
+  const whole = normaliseAnswer(answer);
+  let typed = whole;
   let expected = normaliseAnswer(item.lemma);
   // "sich" is optional, whether or not the content writes it in the lemma.
   if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
   const reasons =
     item.pos === "noun" ? compareNoun(typed, item, others) : compareWord(typed, expected, others, item.pos === "adverb");
+  // A typed word that is exactly another right word is not a slip, even one letter from the
+  // card's. Two spellings of one adverb (gern, gerne) are no other word.
+  const variant = item.pos === "adverb" && isAdverbVariant(fold(typed), fold(expected));
+  if (reasons?.length !== 0 && !variant) {
+    const otherWord = course.find(
+      (other) => fold(other.lemma) !== fold(item.lemma) && isWord(whole, other) && isPair(item, other),
+    );
+    if (otherWord) return { otherWord };
+  }
   if (!reasons) return { rating: TYPED_RATING.wrong, reasons: [] };
   const [first] = reasons;
   return { rating: TYPED_RATING[first ?? "exact"], reasons };
