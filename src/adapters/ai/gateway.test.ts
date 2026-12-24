@@ -256,6 +256,7 @@ describe("admitted models", () => {
   it.each([
     ["a failed run", { pass: false }],
     ["a sample run", { sample: 30 }],
+    ["a run for a learner at the end of the sublevel", { learnerAtEnd: true }],
     ["another prompt version", { promptVersion: "1.0.0" }],
     ["a model that is not listed", { model: "unknown" }],
   ])("does not admit %s", (_name, change) => {

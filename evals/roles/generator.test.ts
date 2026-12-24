@@ -8,12 +8,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeneratorInput } from "../../src/ports/ai-gateway.ts";
 import { RateLimitedClient } from "../lib/client.ts";
 import { gold, loadPrompt, loadSpecs } from "../lib/data.ts";
+import { renderScoreboard, servingModel, type Summary } from "../scoreboard.ts";
 import { GENERATOR_BAR, runGenerator } from "./generator.ts";
 
 const specs = loadSpecs();
 
 /** Runs gold cases, by default the first, an A1 one, against a model that always gives `reply`. */
-async function run(reply: Record<string, string> | undefined, sample: number | undefined = 1) {
+async function run(reply: Record<string, string> | undefined, sample: number | undefined = 1, learnerAtEnd?: boolean) {
   const calls: Array<{ input: GeneratorInput; turn: number; accept: (o: Record<string, unknown>) => boolean }> = [];
   const client = {
     chatJson: async (
@@ -26,7 +27,7 @@ async function run(reply: Record<string, string> | undefined, sample: number | u
       return reply;
     },
   } as unknown as RateLimitedClient;
-  const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample, log: () => {} });
+  const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample, learnerAtEnd, log: () => {} });
   return { result, calls };
 }
 
@@ -90,6 +91,52 @@ describe("the Generator eval", () => {
     expect(accept({ title: "T", text: " " })).toBe(false);
     // Nothing left once it is cleaned.
     expect(accept({ title: "\u200B", text: "x" })).toBe(false);
+  });
+});
+
+describe("the learner", () => {
+  it("is on the first day of the sublevel: at A1.1, the closed-class words and 10 new ones", async () => {
+    const { result, calls } = await run(undefined);
+    const listed = calls[0]!.input.allowedWords;
+
+    expect(listed).toHaveLength(56);
+    expect(listed).toEqual(expect.arrayContaining(["haben", "sein", "und"]));
+    expect(listed).not.toContain("Familie");
+    expect(result.learnerAtEnd).toBeUndefined();
+  });
+
+  it("can be the one at the end of the sublevel, and the result says so", async () => {
+    const { result, calls } = await run(undefined, 1, true);
+
+    expect(calls[0]!.input.allowedWords).toContain("Familie");
+    expect(result.learnerAtEnd).toBe(true);
+  });
+
+  it("at the end never admits a model, and is marked on the scoreboard", () => {
+    const summary: Summary = {
+      role: "generator",
+      model: "m",
+      promptVersion: "9.0.0",
+      date: "2026-01-15",
+      sample: null,
+      learnerAtEnd: true,
+      metric: "texts",
+      score: 1,
+      bar: 0.9,
+      pass: true,
+      items: 100,
+      invalid: 0,
+      extra: {},
+      failures: [],
+    };
+    const serving = (s: Summary) => servingModel([s], "generator", "9.0.0", ["m"]);
+
+    expect(serving(summary)).toBeUndefined();
+    expect(serving({ ...summary, learnerAtEnd: undefined })).toBe("m");
+    const board = renderScoreboard([summary], { generator: "9.0.0" }, ["m"]);
+    expect(board).toContain("| full, learner at the end |");
+    expect(board).toContain("| for information |");
+    expect(board).toContain("**none passes: role blocked**");
   });
 });
 
