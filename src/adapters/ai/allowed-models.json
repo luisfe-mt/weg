@@ -24,19 +24,8 @@
     ]
   },
   "generator": {
-    "promptVersion": "1.1.0",
-    "models": [
-      {
-        "model": "qwen/qwen3.8-27b",
-        "params": {}
-      },
-      {
-        "model": "openai/gpt-oss-120b",
-        "params": {
-          "reasoning_effort": "low"
-        }
-      }
-    ]
+    "promptVersion": "1.2.0",
+    "models": []
   },
   "examiner": {
     "promptVersion": "1.1.0",

@@ -83,8 +83,23 @@ const reply = (content: unknown) => ({
   }),
 });
 
+// What the gateway does with an admitted model, whichever it is: a role whose new prompt version
+// has no full eval run yet gets one here. That every role really has one is checked under
+// "admitted models".
+const served = Object.fromEntries(
+  ROLES.map((role) => [
+    role,
+    {
+      promptVersion: evalPrompt(role).version,
+      models: allowedModels[role].models.length
+        ? allowedModels[role].models
+        : [{ model: "qwen/qwen3.8-27b", params: {} }],
+    },
+  ]),
+) as AllowedModels;
+
 /** A gateway whose Rust command answers in turn; an answer marked `rejects` is a Rust error. */
-function setUp(answers: Array<{ status: number; body: string } | { rejects: unknown }>, allowed?: AllowedModels) {
+function setUp(answers: Array<{ status: number; body: string } | { rejects: unknown }>, allowed = served) {
   const calls: AiCall[] = [];
   let i = 0;
   type Invoke = (command: string, args: { body: string }) => Promise<{ status: number; body: string }>;
@@ -139,7 +154,7 @@ describe("package.json", () => {
 describe("a call", () => {
   it.each(ROLES)("returns the checked %s answer with its model and prompt version", async (role) => {
     const { gateway, invoke, sent } = setUp([reply(replies[role])]);
-    const [admitted] = allowedModels[role].models;
+    const [admitted] = served[role].models;
     await expect(gateway.complete(role, inputs[role])).resolves.toEqual({
       output: replies[role],
       model: admitted!.model,
@@ -171,8 +186,8 @@ describe("a call", () => {
 
 describe("admitted models", () => {
   const withEntry = (role: Role, change: Partial<AllowedModels[Role]>): AllowedModels => ({
-    ...allowedModels,
-    [role]: { ...allowedModels[role], ...change },
+    ...served,
+    [role]: { ...served[role], ...change },
   });
 
   it.each([
@@ -262,19 +277,12 @@ describe("the request is the one the evals measured", () => {
   type Body = { messages: Array<{ role: string; content: string }> };
 
   /** The request bodies the eval of a role sends for a few items, on the model that serves the role. */
-  async function evalBodies(role: Role): Promise<Body[]> {
-    const model = models.find((m) => m.id === allowedModels[role].models[0]!.model)!;
+  async function evalBodies(role: Role, replyText: string): Promise<Body[]> {
+    const model = models.find((m) => m.id === served[role].models[0]!.model)!;
     const cache = mkdtempSync(path.join(tmpdir(), "weg-evals-"));
     const bodies: Body[] = [];
     // A reply each role accepts, with words no learner knows so that the generator asks for a repair.
-    const content = JSON.stringify({
-      say: "Ja.",
-      errors: [],
-      title: "T",
-      // Long enough to be worth a repair.
-      text: "Die Quantenchromodynamik fasziniert. ".repeat(20),
-      criteria: [],
-    });
+    const content = JSON.stringify({ say: "Ja.", errors: [], title: "T", text: replyText, criteria: [] });
     vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
       bodies.push(JSON.parse(init.body) as Body);
       return new Response(JSON.stringify({ choices: [{ message: { content } }] }));
@@ -311,9 +319,17 @@ describe("the request is the one the evals measured", () => {
     return { card: JSON.parse(card) as RoleInputs["partner"]["card"], history };
   }
 
+  // Long enough to be worth a repair of its words.
+  const LONG_ENOUGH = "Die Quantenchromodynamik fasziniert. ".repeat(20);
+
   // Longer than usual: the evals read the gold bank, the curriculum and the lemma tables.
-  it.each(ROLES)("%s", { timeout: 30_000 }, async (role) => {
-    const bodies = await evalBodies(role);
+  it.each([
+    ...ROLES.map((role) => [role, role, LONG_ENOUGH, undefined] as const),
+    ["generator, a repair", "generator", LONG_ENOUGH, "replaceWords"] as const,
+    ["generator, after a wrong length", "generator", "Hallo.", "lengthProblem"] as const,
+  ])("%s", { timeout: 30_000 }, async (_name, role, replyText, sentBack) => {
+    const bodies = await evalBodies(role, replyText);
+    if (sentBack) expect(bodies.at(-1)!.messages[1]!.content).toContain(sentBack);
     // The generator's second request is its repair; the partner's last one has the longest history.
     expect(bodies.length).toBeGreaterThan(role === "coach" || role === "examiner" ? 0 : 1);
     if (role === "examiner") expect(JSON.stringify(bodies)).toContain("scenario");

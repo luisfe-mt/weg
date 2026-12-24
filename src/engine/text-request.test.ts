@@ -75,6 +75,18 @@ describe("textRequest", () => {
   });
 });
 
+describe("the Generator prompt", () => {
+  it("asks for a length the app shows, at every level", () => {
+    const [, more, less] = /no more than "words" plus (\d+) words and no fewer than "words" minus (\d+)/.exec(prompt)!;
+    const measure = { known: new Set<string>(), tables, names };
+    for (const words of Object.values(TEXT_WORDS)) {
+      for (const length of [words - Number(less), words + Number(more)]) {
+        expect(measureText("Amt ".repeat(length), { ...measure, words }).badLength, `${length} of ${words}`).toBe(false);
+      }
+    }
+  });
+});
+
 describe("the name list", () => {
   const known = new Set(["in", "wohnen"]);
   const measure = (text: string) => measureText(text, { words: 2, known, tables, names }).result;

@@ -53,6 +53,8 @@ export interface GeneratorInput {
   // Both set, or neither: a repair of a draft that used unknown words.
   draft?: string;
   replaceWords?: string[];
+  /** Instead of a repair: the last draft was refused for its length. No text of it goes back. */
+  lengthProblem?: { problem: "too long" | "too short"; had: number; wanted: number };
 }
 
 export interface GeneratorOutput {

@@ -26,7 +26,8 @@ function sublevelOf(t: GoldText, specs: Map<string, Spec>): string {
 }
 
 export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
-  const items = sample(gold.texts(), ctx.sample);
+  const all = gold.texts();
+  const items = sample(all, ctx.sample);
   const data = lemmas();
   const names = parseNames(readFileSync(path.join(root, "data", "names", "de-names.tsv"), "utf8"));
   const records: unknown[] = [];
@@ -38,13 +39,16 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
   const known = new Map<string, Set<string>>();
 
   await Promise.all(
-    items.map(async (t, index) => {
+    items.map(async (t) => {
       const sublevel = sublevelOf(t, ctx.specs);
       const spec = ctx.specs.get(sublevel)!;
       const k = known.get(sublevel) ?? knownThrough(sublevel, ctx.specs);
       known.set(sublevel, k);
-      // The app asks for one grammar point of the sublevel, by its German title.
-      const point = spec.grammar.find((g) => t.features.includes(g.id)) ?? spec.grammar[index % spec.grammar.length]!;
+      // The app asks for one grammar point of the sublevel, by its German title. A case without one
+      // gets it by its place in the whole bank, so that a sample asks what the full run asks and
+      // the full run finds the sample's replies in the cache.
+      const point =
+        spec.grammar.find((g) => t.features.includes(g.id)) ?? spec.grammar[all.indexOf(t) % spec.grammar.length]!;
       const task = textRequest({
         sublevel,
         cefrLevel: spec.cefrLevel,

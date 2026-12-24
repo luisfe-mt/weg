@@ -69,28 +69,33 @@ export function measureText(text: string, { words, known, tables, names }: Measu
   const result = checkCoverage(text, known, tables, names);
   const length = wordsIn(text);
   const badLength = length < words * MIN_LENGTH_FACTOR || length > words * MAX_LENGTH_FACTOR;
-  return { result, badLength, showable: !badLength && isShowable(result) };
+  return { result, length, badLength, showable: !badLength && isShowable(result) };
 }
 
 /**
- * Asks up to 3 times, naming the unknown words of the last draft, and returns the first reply that
- * may be shown. `ask` returns undefined to give up early. `attempt` counts from 0.
+ * Asks up to 3 times, saying what was wrong with the last draft (its unknown words or its length),
+ * and returns the first reply that may be shown. `ask` returns undefined to give up early. `attempt` counts from 0.
  */
 export async function writeText<Reply extends { output: GeneratorOutput }>(
   request: GeneratorInput,
   measure: Omit<Measure, "words">,
   ask: (input: GeneratorInput, attempt: number) => Promise<Reply | undefined>,
 ): Promise<{ reply: Reply; result: CoverageResult } | undefined> {
-  let repair: Pick<GeneratorInput, "draft" | "replaceWords"> = {};
+  let repair: Pick<GeneratorInput, "draft" | "replaceWords" | "lengthProblem"> = {};
   for (let attempt = 0; attempt < MAX_TRIES; attempt++) {
     const reply = await ask({ ...request, ...repair }, attempt);
     if (!reply) return undefined;
     const { text } = reply.output;
-    const { result, badLength, showable } = measureText(text, { ...measure, words: request.words });
+    const { result, length, badLength, showable } = measureText(text, { ...measure, words: request.words });
     if (showable) return { reply, result };
-    // A repair keeps the draft's length, so one of the wrong length is not sent back: start afresh.
-    repair =
-      badLength || result.unknown.length === 0 ? {} : { draft: text, replaceWords: result.unknown.map((u) => u.lemma) };
+    if (badLength) {
+      // A repair keeps the draft's length, so such a draft is not sent back. The numbers are:
+      // the same request again would get the same answer from the model.
+      const problem = length > request.words ? "too long" : "too short";
+      repair = { lengthProblem: { problem, had: length, wanted: request.words } };
+    } else {
+      repair = result.unknown.length === 0 ? {} : { draft: text, replaceWords: result.unknown.map((u) => u.lemma) };
+    }
   }
   return undefined;
 }

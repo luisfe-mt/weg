@@ -169,18 +169,33 @@ describe("getTodaysText", () => {
   });
 
   it.each([
-    ["an empty text", ""],
-    ["a text far longer than asked for", mix(41, 0)],
-    ["an oversized text with unknown words", mix(40, 5)],
-    ["a text under half the length asked for", mix(9, 0)],
-    ["a short text with unknown words", mix(8, 1)],
-    ["numbers with no word to judge", "1 ".repeat(80)],
-  ])("refuses %s, stores nothing of it and asks afresh", async (_, bad) => {
+    ["an empty text", "", "too short", 0],
+    ["a text far longer than asked for", mix(41, 0), "too long", 164],
+    ["an oversized text with unknown words", mix(40, 5), "too long", 180],
+    ["a text under half the length asked for", mix(9, 0), "too short", 36],
+    ["a short text with unknown words", mix(8, 1), "too short", 36],
+  ])("refuses %s, stores nothing of it and says what was wrong", async (_, bad, problem, had) => {
     const { deps, texts, asked } = setup([reply(bad), reply(mix(40, 0))]);
 
     expect(await getTodaysText(input, deps)).toMatchObject({ kind: "text", text: mix(40, 0) });
-    expect(asked()[1]).toEqual(asked()[0]);
+    // The first request and the numbers: nothing the model wrote goes back.
+    expect(asked()[1]).toEqual({ ...asked()[0], lengthProblem: { problem, had, wanted: 80 } });
     expect((await texts.list({ sublevelId: "A2.2" })).map((t) => t.text)).toEqual([mix(40, 0)]);
+  });
+
+  it("asks afresh after a draft with no word to judge", async () => {
+    const { deps, asked } = setup([reply("1 ".repeat(80)), reply(mix(40, 0))]);
+    await getTodaysText(input, deps);
+
+    expect(asked()[1]).toEqual(asked()[0]);
+  });
+
+  it("repairs the words of the next draft once its length is right", async () => {
+    const draft = mix(18, 2);
+    const { deps, asked } = setup([reply(mix(41, 0)), reply(draft), reply(mix(40, 0))]);
+    await getTodaysText(input, deps);
+
+    expect(asked()[2]).toEqual({ ...asked()[0], draft, replaceWords: ["da"] });
   });
 
   it("shows a text of exactly half the length asked for", async () => {

@@ -79,6 +79,20 @@ describe("the Generator eval", () => {
   });
 });
 
+describe("a sample", () => {
+  it("is the same cases every time, from every level, asked exactly as in a full run", async () => {
+    const firstRequests = async (sample: number) =>
+      (await run(undefined, sample)).calls.map((call) => JSON.stringify(call.input)).sort();
+    const [full, part, again] = [await firstRequests(0), await firstRequests(30), await firstRequests(30)];
+
+    expect(part).toHaveLength(30);
+    expect(again).toEqual(part);
+    expect(full).toEqual(expect.arrayContaining(part));
+    const levels = new Set(part.map((request) => (JSON.parse(request) as GeneratorInput).sublevel.slice(0, 2)));
+    expect([...levels].sort()).toEqual(["A1", "A2", "B1", "B2", "C1"]);
+  });
+});
+
 describe("the eval's reply cache", () => {
   afterEach(() => vi.unstubAllGlobals());
 
