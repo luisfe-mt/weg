@@ -204,9 +204,10 @@ function readAdjectival(typed: string, item: VocabularyItem) {
   const weak = weakForm(item);
   const strong = `${weak}r`;
   const expected = article === "" || article === "ein" ? strong : weak;
-  // The plural follows from the singular, so it is not asked for. "die" needs the -n.
-  const pluralRight = die ? plural === `${weak}n` : [``, weak, `${weak}n`].includes(plural);
-  return { article, noun, weak, strong, expected, pluralRight };
+  // "die" needs the -n; "zwei Geflüchtete" is a plural too.
+  const pluralRight = die ? plural === `${weak}n` : plural === weak || plural === `${weak}n`;
+  const pluralLeftOut = !die && plural === "";
+  return { article, noun, weak, strong, expected, pluralRight, pluralLeftOut };
 }
 
 function compareAdjectival(typed: string, item: VocabularyItem, others: ReadonlySet<string>): GradeReason[] | null {
@@ -214,9 +215,11 @@ function compareAdjectival(typed: string, item: VocabularyItem, others: Readonly
   // Both endings are the card's word; the wrong one for this article is an article mistake.
   const own = noun === weak || noun === strong;
   // The plural alone is not the singular.
-  const reasons = own ? [] : compareWord(noun, expected, [...others, `${weak}n`]);
+  const real = [...others, `${weak}n`];
+  // Without an article there is no telling which ending was meant, so a slip in either counts.
+  const reasons = own ? [] : (compareWord(noun, expected, real) ?? (article ? null : compareWord(noun, weak, real)));
   if (!reasons) return null;
-  const fits = article !== "das" && (!own || noun === expected);
+  const fits = article !== "" && article !== "das" && (!own || noun === expected);
   return [...(fits ? [] : (["article"] as const)), ...reasons, ...(pluralRight ? [] : (["plural"] as const))];
 }
 
@@ -329,9 +332,13 @@ function isWord(typed: string, item: VocabularyItem): boolean {
   if (item.pos === "verb" && item.verb.reflexive) return same(withoutSich(typed), withoutSich(item.lemma));
   if (item.pos !== "noun") return same(typed, item.lemma);
   if (item.adjectival) {
-    const { article, noun, weak, expected, pluralRight } = readAdjectival(typed, item);
-    // As for other nouns, a missing article is let through; a wrong ending is not.
-    return pluralRight && article !== "das" && (same(noun, expected) || (article === "" && same(noun, weak)));
+    const { article, noun, weak, expected, pluralRight, pluralLeftOut } = readAdjectival(typed, item);
+    // As for other nouns, a missing article or plural is let through; a wrong ending is not.
+    return (
+      (pluralRight || pluralLeftOut) &&
+      article !== "das" &&
+      (same(noun, expected) || (article === "" && same(noun, weak)))
+    );
   }
   const { article, noun, plural } = readNoun(typed, item);
   // A plural-only noun is its own plural.

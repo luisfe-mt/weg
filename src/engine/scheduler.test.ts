@@ -639,45 +639,52 @@ describe("a noun declined like an adjective", () => {
   const grade = (item: VocabularyItem, typed: string) => gradeTyped(item, typed, others, course, () => true);
 
   it.each([
-    "der Geflüchtete",
-    "die Geflüchtete",
-    "Der Geflüchtete",
-    "ein Geflüchteter",
-    "Geflüchteter",
-    "eine Geflüchtete",
     "der Geflüchtete, die Geflüchteten",
+    "die Geflüchtete, die Geflüchteten",
+    "Der Geflüchtete, Die Geflüchteten",
+    "ein Geflüchteter, die Geflüchteten",
+    "eine Geflüchtete, die Geflüchteten",
     "der Geflüchtete, Geflüchtete",
     "der Geflüchtete, Geflüchteten",
-    "ein Geflüchteter, die Geflüchteten",
   ])("rates %s good", (typed) => {
     expect(grade(refugee, typed)).toEqual({ rating: "good", reasons: [] });
   });
 
   it.each([
-    ["der Geflüchteter", ["article"]],
-    ["die Geflüchteter", ["article"]],
-    ["ein Geflüchtete", ["article"]],
-    ["eine Geflüchteter", ["article"]],
-    ["das Geflüchtete", ["article"]],
-    ["Geflüchtete", ["article"]],
+    ["der Geflüchteter, die Geflüchteten", ["article"]],
+    ["die Geflüchteter, die Geflüchteten", ["article"]],
+    ["ein Geflüchtete, die Geflüchteten", ["article"]],
+    ["eine Geflüchteter, die Geflüchteten", ["article"]],
+    ["das Geflüchtete, die Geflüchteten", ["article"]],
+    // Without an article, as for any noun.
+    ["Geflüchteter, die Geflüchteten", ["article"]],
+    ["Geflüchtete, die Geflüchteten", ["article"]],
+    // Without the plural, as for any noun.
+    ["der Geflüchtete", ["plural"]],
+    ["ein Geflüchteter", ["plural"]],
+    ["der Geflüchtete die", ["plural"]],
+    ["Geflüchteter", ["article", "plural"]],
     ["der Geflüchtete, die Geflüchtete", ["plural"]],
     ["der Geflüchtete, die Geflüchteter", ["plural"]],
-    ["der Geflüchtet", ["typo"]],
-    ["der geflüchtete", ["typo"]],
-    ["das Geflüchtet", ["article", "typo"]],
+    ["der Geflüchtet, die Geflüchteten", ["typo"]],
+    ["der geflüchtete, die Geflüchteten", ["typo"]],
+    ["Geflüchtet, die Geflüchteten", ["article", "typo"]],
+    ["Geflüchtetet, die Geflüchteten", ["article", "typo"]],
+    ["das Geflüchtet, die Geflüchteten", ["article", "typo"]],
   ])("rates %s hard", (typed, reasons) => {
     expect(grade(refugee, typed)).toEqual({ rating: "hard", reasons });
   });
 
-  it.each(["die Geflüchteten", "der Student", ""])("rates %o wrong", (typed) => {
+  // The last one is two letters from the form that goes with "ein".
+  it.each(["die Geflüchteten", "der Student", "", "ein Geflüchtet, die Geflüchteten"])("rates %o wrong", (typed) => {
     expect(grade(refugee, typed)).toEqual({ rating: "again", reasons: [] });
   });
 
   it("reads a card written without the -r the same way", () => {
     for (const typed of ["der Vorsitzende", "die Vorsitzende", "ein Vorsitzender", "eine Vorsitzende"]) {
-      expect(grade(chair, typed)).toEqual({ rating: "good", reasons: [] });
+      expect(grade(chair, `${typed}, die Vorsitzenden`)).toEqual({ rating: "good", reasons: [] });
     }
-    expect(grade(chair, "der Vorsitzender")).toEqual({ rating: "hard", reasons: ["article"] });
+    expect(grade(chair, "der Vorsitzender, die Vorsitzenden")).toEqual({ rating: "hard", reasons: ["article"] });
   });
 
   it("never shows the wrong form as the answer", () => {
@@ -705,6 +712,7 @@ describe("a noun declined like an adjective", () => {
     "das Geflüchtete",
     "die Geflüchteten",
     "der Geflüchtete, die Geflüchtete",
+    "der Geflüchtete die",
     "der Geflüchtet",
   ])("does not take %s for another right word", (typed) => {
     expect(grade(flight, typed)).toEqual({ rating: "again", reasons: [] });

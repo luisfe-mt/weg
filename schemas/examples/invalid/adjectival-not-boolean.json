@@ -1,0 +1,35 @@
+{
+  "schema": "sublevel",
+  "why": "the flag is true or false",
+  "expect": "/vocabulary/0/adjectival",
+  "patch": {
+    "vocabulary": [
+      {
+        "id": "v-reisender",
+        "lemma": "Reisender",
+        "pos": "noun",
+        "article": "der",
+        "plural": "Reisende",
+        "frequencyRank": 4200,
+        "sublevel": "A2.2",
+        "themes": [
+          "wohnen-und-vermieter"
+        ],
+        "translations": {
+          "en": [
+            "traveller"
+          ],
+          "es": [
+            "viajero"
+          ]
+        },
+        "example": {
+          "de": "Ein Reisender wartet.",
+          "en": "A traveller is waiting.",
+          "es": "Un viajero espera."
+        },
+        "adjectival": "yes"
+      }
+    ]
+  }
+}

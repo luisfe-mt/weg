@@ -151,8 +151,8 @@ function checkSublevel(spec, file, { isFixture }) {
   const themes = new Set(spec.themes.map((t) => t.id));
   for (const v of spec.vocabulary) {
     // A plural that drops the -r of the lemma (Geflüchteter, Geflüchtete) is an adjective ending.
-    const stem = v.lemma.endsWith("er") ? v.lemma.slice(0, -1) : null;
-    if (stem && v.pos === "noun" && !v.adjectival && (v.plural === stem || v.plural === `${stem}n`)) {
+    const stem = v.lemma.replace(/r$/, "");
+    if (!v.adjectival && v.lemma.endsWith("er") && (v.plural === stem || v.plural === `${stem}n`)) {
       fail(file, `vocabulary: ${v.id} is declined like an adjective, so it needs "adjectival": true`);
     }
     for (const t of v.themes ?? []) if (!themes.has(t)) fail(file, `vocabulary: ${v.id} names unknown theme ${t}`);
