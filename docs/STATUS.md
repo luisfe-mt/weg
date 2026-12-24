@@ -93,11 +93,11 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55 or #124. #4 must not run alongside #55 or #124.
+#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55, #124 or #141. #4 must not run alongside #55, #124 or #141.
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 78 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 measures it and fixes the request if the score stays below the bar.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 measures it and fixes the request if the score stays below the bar.
 
 ## Open questions for LuisFe
 
