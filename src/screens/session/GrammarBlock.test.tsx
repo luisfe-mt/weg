@@ -275,6 +275,20 @@ describe("GrammarBlock, gaps in the sentence", () => {
     }
   });
 
+  it("does not cut letters off an answer that is not the whole word", () => {
+    const clock = createFakeServices().clock;
+    const verdict = (drill: Drill, ...values: string[]) =>
+      checkAnswer({ ...drill, grammarPointId: weil.id, sublevelId: "A2.2", errorTags: [] }, values, clock).verdict;
+    // Cutting as many letters as the stem or the tail has would leave the right ending.
+    expect(verdict(complete("Die neu___ Kollegin.", "e"), "xxxe")).toBe("wrong");
+    expect(verdict(complete("Gern ___antworten.", "be"), "bexxxxxxxxx")).toBe("wrong");
+    // A field with only the stem holds no ending, even if the other field holds everything.
+    const two = complete("Bei dies___ heiß___ Wetter.", "diesem heißen");
+    expect(verdict(two, "dies", "diesem heißen")).toBe("wrong");
+    // Only a gap has a stem: the last word of another drill's prompt is not one.
+    expect(verdict({ type: "transform", prompt: "Steigern Sie: neu", answers: ["neuer"] }, "er")).toBe("wrong");
+  });
+
   it.each([".", ",", " - ", "!"])("does not check a gap that holds only %j", async (mark) => {
     const { services } = show({ grammar: withDrills(complete("Es ist ___ ___.", "am größten")) });
     start();
