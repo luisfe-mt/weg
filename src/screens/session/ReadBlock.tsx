@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
+import type { VoiceStatus } from "@/ports/speech";
 import { addCard } from "./read/addCard";
 import { draftsOf } from "./read/drafts";
 import { loadReading, type Reading, type ReadingRequest } from "./read/load";
@@ -50,7 +51,7 @@ export function ReadBlock(props: ReadBlockProps) {
   const [saveError, setSaveError] = useState<string>();
   const [leaving, setLeaving] = useState(false);
 
-  const [canPlay, setCanPlay] = useState(false);
+  const [voice, setVoice] = useState<VoiceStatus>();
   const [playing, setPlaying] = useState<AbortController>();
   const [playFailed, setPlayFailed] = useState(false);
 
@@ -79,9 +80,9 @@ export function ReadBlock(props: ReadBlockProps) {
 
   useEffect(() => {
     let left = false;
-    // Without a voice the block says nothing about listening.
+    // Listening is offered with a voice, and a missing German voice is explained. Else: silence.
     request.services.speech.status().then(
-      (status) => !left && setCanPlay(status.state === "ready"),
+      (status) => !left && setVoice(status),
       () => {},
     );
     return () => {
@@ -183,6 +184,7 @@ export function ReadBlock(props: ReadBlockProps) {
     // At once, also while the sound is still being made.
     abort.signal.addEventListener("abort", done);
     const { speech } = services;
+    // Asked for every time: a voice keeps only its latest sounds.
     speech
       .synthesize(text.text)
       .then((clip) => (abort.signal.aborted ? undefined : speech.play(clip, { signal: abort.signal })))
@@ -282,7 +284,13 @@ export function ReadBlock(props: ReadBlockProps) {
           <p lang={l1} className="text-muted-foreground">
             {TEXT.howToRead[l1]}
           </p>
-          {canPlay && button(playing ? "Stop" : "Listen", playing ? () => playing.abort() : listen, "outline")}
+          {voice?.state === "ready" &&
+            button(playing ? "Stop" : "Listen", playing ? () => playing.abort() : listen, "outline")}
+          {voice?.state === "no-voice" && (
+            <p lang={l1} className="text-muted-foreground">
+              {voice.help[l1]}
+            </p>
+          )}
           {playFailed && (
             <p role="alert" lang={l1}>
               {TEXT.playFailed[l1]}

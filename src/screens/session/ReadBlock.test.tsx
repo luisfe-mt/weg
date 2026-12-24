@@ -903,6 +903,29 @@ describe("ReadBlock: audio", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("explains how to add a missing German voice, in the learner's language", async () => {
+    const { services } = setup();
+    services.speech = createFakeSpeech({ state: "no-voice", help: { en: "Add a voice.", es: "Añade una voz." } });
+    open(services, { l1: "es" });
+    await titled();
+    expect(await screen.findByText("Añade una voz.")).toHaveAttribute("lang", "es");
+    expect(screen.queryByRole("button", { name: "Listen" })).not.toBeInTheDocument();
+  });
+
+  it("asks for the sound again on every Listen, as an earlier one may be gone", async () => {
+    const { services } = setup();
+    const speech = createFakeSpeech();
+    const synthesize = vi.fn(speech.synthesize);
+    services.speech = { ...speech, synthesize };
+    open(services);
+    await titled();
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(speech.played).toHaveLength(1));
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(speech.played).toHaveLength(2));
+    expect(synthesize).toHaveBeenCalledTimes(2);
+  });
+
   it("says when the text cannot be played", async () => {
     const { services } = setup();
     services.speech = {
