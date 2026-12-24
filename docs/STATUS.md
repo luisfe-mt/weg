@@ -4,9 +4,9 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #36 (reading block, PR #115, review fixes), #38 (write block, PR #118, review fixes), #37 (shadowing, PR #123, approved; takes in main and two small fixes next), #112 (word pairs: 236 pairs chosen, the data file is next). **Next up:** #34 (vocabulary block, after #36), #119, #105, #91, #92, #96, #97, #101, then #116 (after the session blocks) and #41.
+**In progress:** #112 (word pairs, PR #127, in review), #119 (hints that give the answer away, PR #131, review fixes), #96 (AI gateway errors and offline mode). **Next up:** #34 (vocabulary block, after #112), #91, #92, #130, #132, #97, #101, then #116 (after #34) and #41.
 
-**LuisFe went to sleep on 24 Dec 2026** and asked the orchestrator to keep working until finished and to use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
+**LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -30,26 +30,28 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
 | #33 | Rust: German speech with the voice built into Windows | #19 | done (PR #120) |
-| #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
+| #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100, #112 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | done (PR #106) |
-| #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | in progress |
-| #37 | Session: shadowing block (model audio, repeat aloud) | #31 | in progress |
-| #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | in progress |
+| #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | done (PR #115) |
+| #37 | Session: shadowing block (model audio, repeat aloud) | #31 | done (PR #123) |
+| #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | done (PR #118) |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112, #119 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | todo |
-| #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | todo |
+| #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | in progress |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
-| #105 | Settings: privacy text, empty key message and small fixes | #40 | todo |
+| #105 | Settings: privacy text, empty key message and small fixes | #40 | done (PR #129) |
 | #112 | Vocabulary: checked list of words that mean the same | #100 | in progress |
 | #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | todo |
-| #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | todo |
+| #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | in progress |
 | #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
+| #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
+| #132 | Settings: clearer message for a kept key, and rare save cases | #105 | todo |
 
 ## Speak + write
 
@@ -94,4 +96,4 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
-- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs on DWDS, a dictionary site that forbids automated access. This was noticed afterwards. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair is confirmed by another source. Details are on the issue.
+- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair is confirmed by another source. Details are on the issue.

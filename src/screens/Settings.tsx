@@ -17,15 +17,15 @@ const TEXT = {
     en: "Nothing can be saved yet: storage is not connected.",
     es: "Todavía no se puede guardar nada: el almacenamiento no está conectado.",
   },
-  // North star P7. Audio of a task can be a recording, so "apart from that" comes last.
+  // Approved word for word by LuisFe on 24 Dec 2026 (#105). Change it only with a new approval.
   sent: {
-    en: "When you are online, Weg sends the text or audio of one task to the AI provider you chose, and texts you write to LanguageTool (api.languagetool.org) to check the grammar. Apart from that, your progress and your recordings stay on this computer.",
-    es: "Cuando hay conexión, Weg envía el texto o el audio de una tarea al proveedor de IA que hayas elegido, y los textos que escribes a LanguageTool (api.languagetool.org) para revisar la gramática. Aparte de eso, tu progreso y tus grabaciones se quedan en este ordenador.",
+    en: "When you are online, Weg sends the text or audio of one task to the AI provider you chose. A task can include the list of German words you already know. Weg also sends the texts you write, and the written form of what you say, to LanguageTool (api.languagetool.org) to check the grammar. Apart from that, your progress and your recordings stay on this computer.",
+    es: "Cuando hay conexión, Weg envía el texto o el audio de una tarea al proveedor de IA que hayas elegido. Una tarea puede incluir la lista de palabras alemanas que ya conoces. Weg también envía los textos que escribes, y la versión escrita de lo que dices, a LanguageTool (api.languagetool.org) para revisar la gramática. Aparte de eso, tu progreso y tus grabaciones se quedan en este equipo.",
   },
   providerSaved: { en: "Provider saved.", es: "Proveedor guardado." },
   providerNotSaved: {
     en: "The provider was not saved. Check the address: it starts with https://, or with http://localhost or http://127.0.0.1 for a server on this computer.",
-    es: "No se ha guardado el proveedor. Revisa la dirección: empieza por https://, o por http://localhost o http://127.0.0.1 si el servidor está en este ordenador.",
+    es: "No se ha guardado el proveedor. Revisa la dirección: empieza por https://, o por http://localhost o http://127.0.0.1 si el servidor está en este equipo.",
   },
   providerUnreadable: {
     en: "The saved provider could not be read. Restart Weg, or save the provider again.",
@@ -34,7 +34,7 @@ const TEXT = {
   providerFirst: { en: "Save the provider first.", es: "Primero guarda el proveedor." },
   localKey: {
     en: "A server on this computer needs no real key, but Weg needs one of at least 8 characters. Type any, for example local-server.",
-    es: "Un servidor en este ordenador no necesita una clave real, pero Weg pide una de al menos 8 caracteres. Escribe cualquiera, por ejemplo local-server.",
+    es: "Un servidor en este equipo no necesita una clave real, pero Weg pide una de al menos 8 caracteres. Escribe cualquiera, por ejemplo local-server.",
   },
   noGroqKey: {
     en: "No key saved. Create a free key at console.groq.com, paste it below and save it.",
@@ -51,13 +51,21 @@ const TEXT = {
   },
   keyDeleted: { en: "Key deleted.", es: "Clave borrada." },
   keyEmpty: { en: "Paste a key first.", es: "Primero pega una clave." },
+  keyKept: {
+    en: "Nothing was pasted. The key you saved before is kept.",
+    es: "No se ha pegado nada. Se conserva la clave que guardaste antes.",
+  },
+  keyNotSavedEarlier: {
+    en: "The key for your earlier provider was not saved. To try again, choose that provider, save it and paste the key again.",
+    es: "No se ha guardado la clave de tu proveedor anterior. Para volver a intentarlo, elige ese proveedor, guárdalo y pega la clave otra vez.",
+  },
   keyNotSaved: {
     en: "The key was not saved. Copy it again, all of it and without spaces, and paste it here. If it still fails, restart Weg.",
     es: "No se ha guardado la clave. Cópiala otra vez, entera y sin espacios, y pégala aquí. Si sigue fallando, reinicia Weg.",
   },
   keyStoreUnavailable: {
     en: "The Windows Credential Manager could not be used, so Weg cannot tell whether a key is saved. Restart Weg, or restart the computer.",
-    es: "No se ha podido usar el Administrador de credenciales de Windows, así que Weg no sabe si hay una clave guardada. Reinicia Weg o el ordenador.",
+    es: "No se ha podido usar el Administrador de credenciales de Windows, así que Weg no sabe si hay una clave guardada. Reinicia Weg o el equipo.",
   },
   keyNotDeleted: {
     en: "The key was not deleted. Restart Weg and try again.",
@@ -65,7 +73,7 @@ const TEXT = {
   },
   oldKey: {
     en: "A key for your earlier provider is still stored on this computer. If you no longer need it, delete it.",
-    es: "La clave de tu proveedor anterior sigue guardada en este ordenador. Si ya no la necesitas, bórrala.",
+    es: "La clave de tu proveedor anterior sigue guardada en este equipo. Si ya no la necesitas, bórrala.",
   },
   checkSends: {
     en: "“Check key” sends a short test request to your provider.",
@@ -112,6 +120,10 @@ const TEXT = {
   minutesDefault: {
     en: "Not saved yet: 75 minutes is only the default. Press “Save minutes” to keep it.",
     es: "Todavía sin guardar: 75 minutos es solo el valor inicial. Pulsa «Save minutes» para guardarlo.",
+  },
+  minutesEdited: {
+    en: "Not saved yet. Press “Save minutes” to keep this value.",
+    es: "Todavía sin guardar. Pulsa «Save minutes» para guardar este valor.",
   },
   minutesInvalid: {
     en: "Not saved. Enter a whole number from 45 to 120.",
@@ -178,7 +190,17 @@ function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
 }
 
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
-function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: Say }) {
+function AiProvider({
+  services,
+  l1,
+  say,
+  setCheckRunning,
+}: {
+  services?: Services;
+  l1?: L1;
+  say: Say;
+  setCheckRunning: (running: boolean) => void;
+}) {
   const provider = services?.provider;
   const [loading, setLoading] = useState(true);
   const [saved, setSaved] = useState<string>();
@@ -190,6 +212,9 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
   const [providerAlert, setProviderAlert] = useState<Notice>();
   const [keyAlert, setKeyAlert] = useState<Notice>();
   const [checkAlert, setCheckAlert] = useState<Notice>();
+  // Kept with its address: the answer can arrive after the learner has moved to another provider.
+  const [failedSave, setFailedSave] = useState<{ address: string; detail: string }>();
+  const heading = useRef<HTMLHeadingElement>(null);
   // Uncontrolled on purpose: the key is never React state or a DOM attribute.
   const keyField = useRef<HTMLInputElement>(null);
   // `saved` for code that runs after waiting: its message may be about an earlier provider.
@@ -231,6 +256,7 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
     latestCheck.current++;
     checking.current = false;
     setCheckAlert(undefined);
+    setCheckRunning(false);
     say(undefined);
   }
 
@@ -240,6 +266,8 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
     const wanted = custom ? url : GROQ_URL;
     setSavingProvider(true);
     setProviderAlert(undefined);
+    // Seen by now. A failure that arrives during this save is set again, and stays.
+    setFailedSave(undefined);
     say(undefined);
     try {
       await provider.setProvider(wanted);
@@ -271,18 +299,21 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
     field.focus();
     if (!key) {
       // A second press of the button finds the field already empty.
-      if (hasKey !== true && !savingKey.current) setKeyAlert({ id: "keyEmpty" });
+      if (savingKey.current) return;
+      if (hasKey === true) say("keyKept");
+      else setKeyAlert({ id: "keyEmpty" });
       return;
     }
     forgetCheck();
     setKeyAlert(undefined);
+    setFailedSave(undefined);
     const replaces = hasKey === true;
     savingKey.current = true;
     try {
       await provider.saveKey(saved, key);
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
-      if (current.current === saved) setKeyAlert({ id: "keyNotSaved", detail: errorText(e, key) });
+      setFailedSave({ address: saved, detail: errorText(e, key) });
     }
     await readKey(saved);
     savingKey.current = false;
@@ -290,10 +321,11 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
 
   async function deleteKey(address: string) {
     if (!provider) return;
-    // The button pressed is about to disappear.
-    keyField.current?.focus();
+    // The button pressed is about to disappear, and a closed key field cannot take the focus.
+    (unsaved || savingProvider ? heading : keyField).current?.focus();
     forgetCheck();
     setKeyAlert(undefined);
+    setFailedSave((failed) => (failed?.address === address ? undefined : failed));
     const shown = current.current;
     try {
       await provider.deleteKey(address);
@@ -309,7 +341,8 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
     checking.current = true;
     const run = ++latestCheck.current;
     setCheckAlert(undefined);
-    say("checking");
+    say(undefined);
+    setCheckRunning(true);
     let failure: Notice | undefined;
     try {
       const lang = l1 ?? "en";
@@ -320,8 +353,9 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
     }
     if (run !== latestCheck.current) return;
     checking.current = false;
+    setCheckRunning(false);
     setCheckAlert(failure);
-    say(failure ? undefined : "checkWorks");
+    if (!failure) say("checkWorks");
   }
 
   const hasKey = saved ? keys[saved] : undefined;
@@ -334,7 +368,7 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
 
   return (
     <section aria-labelledby="ai-heading" className="flex flex-col gap-4">
-      <h2 id="ai-heading" className="text-xl font-semibold">
+      <h2 id="ai-heading" ref={heading} tabIndex={-1} className="text-xl font-semibold">
         AI provider
       </h2>
       <Explain id="sent" l1={l1} />
@@ -407,6 +441,16 @@ function AiProvider({ services, l1, say }: { services?: Services; l1?: L1; say: 
         </fieldset>
       </form>
       <Alert notice={keyAlert} l1={l1} />
+      {failedSave && (
+        <Alert
+          notice={
+            failedSave.address === saved
+              ? { id: "keyNotSaved", detail: failedSave.detail }
+              : { id: "keyNotSavedEarlier", detail: `${failedSave.address}: ${failedSave.detail}` }
+          }
+          l1={l1}
+        />
+      )}
       {canCheck && <Explain id="checkSends" l1={l1} />}
       <Alert notice={checkAlert} l1={l1} />
 
@@ -428,6 +472,8 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
   const [minutes, setMinutes] = useState<string>();
   // True while the number shown is only the default.
   const [unset, setUnset] = useState(false);
+  // What the field held when it was read or last saved.
+  const [kept, setKept] = useState<string>();
   const [alert, setAlert] = useState<Notice>();
 
   useEffect(() => {
@@ -435,9 +481,11 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
       (saved) => {
         setUnset(saved === undefined);
         setMinutes(String(saved ?? DEFAULT_MINUTES));
+        setKept(String(saved ?? DEFAULT_MINUTES));
       },
       (e: unknown) => {
         setMinutes(String(DEFAULT_MINUTES));
+        setKept(String(DEFAULT_MINUTES));
         setAlert({ id: "settingsUnreadable", detail: errorText(e) });
       },
     );
@@ -455,6 +503,7 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
     settings?.set("dailyMinutes", value).then(
       () => {
         setUnset(false);
+        setKept(minutes);
         say("saved");
       },
       (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
@@ -491,7 +540,11 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
           </Button>
         </fieldset>
       </form>
-      {unset && <Explain id="minutesDefault" l1={l1} />}
+      {minutes !== kept ? (
+        <Explain id="minutesEdited" l1={l1} />
+      ) : (
+        unset && <Explain id="minutesDefault" l1={l1} />
+      )}
       <Alert notice={alert} l1={l1} />
     </section>
   );
@@ -502,6 +555,8 @@ export function Settings({ services }: { services?: Services }) {
   const [l1, setL1] = useState<L1>();
   const [languageAlert, setLanguageAlert] = useState<Notice>();
   const [status, say] = useState<TextId>();
+  // Apart from `status`, so that saving something else does not hide a running key check.
+  const [checkRunning, setCheckRunning] = useState(false);
 
   useEffect(() => {
     settings?.get("explanationLanguage").then(
@@ -547,10 +602,11 @@ export function Settings({ services }: { services?: Services }) {
       </section>
 
       <DailyMinutes services={services} l1={l1} say={say} />
-      <AiProvider services={services} l1={l1} say={say} />
+      <AiProvider services={services} l1={l1} say={say} setCheckRunning={setCheckRunning} />
 
       {/* Always in the page, so that screen readers announce what is put in it. */}
       <div role="status" className="sticky bottom-0 bg-background py-2 font-medium">
+        {checkRunning && <Explain id="checking" l1={l1} />}
         {status && <Explain id={status} l1={l1} />}
       </div>
     </main>
