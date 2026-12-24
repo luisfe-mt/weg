@@ -86,5 +86,5 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Open questions for LuisFe
 
-- **German voice (#33): is the CSS10 voice good enough, and is its open licence point acceptable?** The samples are ready. The voice was trained on top of an earlier checkpoint that nobody names, so the terms of all its training data are not known. The other choice is the German voice built into Windows. Details are on the issue.
+- **German voice (#33): is the CSS10 voice good enough, and is its open licence point acceptable?** The samples are ready. Its training was resumed or started from a checkpoint that nothing names, so the terms of all its training data are not known. The other choices are a cleanly licensed Thorsten voice with a pronunciation list (more work) or the German voice built into Windows. Details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
