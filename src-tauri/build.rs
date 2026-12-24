@@ -10,6 +10,8 @@ const COMMANDS: &[&str] = &[
     "get_provider",
     "ai_request",
     "grammar_check",
+    "voice_status",
+    "synthesize_speech",
 ];
 
 fn main() {

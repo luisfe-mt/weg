@@ -29,6 +29,8 @@ keyring = { version = "3.6", features = ["windows-native"] }
 # Outbound calls. TLS is SChannel, the one Windows has, which also checks the certificates.
 reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
 url = "2"
+# The German voice built into Windows (MIT or Apache-2.0). Tauri already builds this version.
+windows = { version = "0.62", features = ["Media_Core", "Media_SpeechSynthesis", "Storage_Streams"] }
 
 [dev-dependencies]
 # Runs the migrations on an in-memory SQLite in tests (MIT). 0.32 is the version that
