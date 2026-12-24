@@ -596,6 +596,7 @@ describe("a hint and the answer", () => {
     ["a doubled word", "sehr sehr", "sehr", "You wrote sehr twice."],
     ["a doubled article before a noun", "die die Frau", "die Frau", "One die too many, before Frau."],
     ["a word in the learner's own capitals", "das haus", "das Haus", "Is haus a noun?"],
+    ["the learner's words before a capital letter", "das haus", "das Haus", "Is das haus right?"],
     ["the words around a missing comma", "Ich weiß dass", "Ich weiß, dass", "Something is missing in weiß dass."],
     ["a word that only contains the answer", "ein Ball", "ei Ball", "Think of einen."],
   ])("is kept when it only has %s", (_name, wrong, right, hint) => {
@@ -666,8 +667,14 @@ describe("a remark that cannot be placed", () => {
     expect(merge(text, [coach("c. .", "x")], []).unplaced).toBe(1);
   });
 
-  it("does not join words across a line break", () => {
+  it("does not join or split words", () => {
     expect(merge("ab\ncd", [coach("abcd", "x")], []).unplaced).toBe(1);
+    expect(merge("Ich gehe heutein Kino.", [coach("heute in", "heute ins")], []).unplaced).toBe(1);
+  });
+
+  it("finds repetitions that overlap", () => {
+    const { shown } = merge("na  na  na", [coach("na na", "nein"), coach("na na", "doch")], []);
+    expect(shown.map((c) => c.offset)).toEqual([0, 4]);
   });
 
   it.each([
