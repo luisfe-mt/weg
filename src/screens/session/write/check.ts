@@ -1,9 +1,10 @@
 // Sends one text to both checkers and hands their answers to the engine. Nothing about what is
 // shown or logged is decided here: that is mergeCorrections.
 import { mergeCorrections, type Correction, type CorrectionResult } from "@/engine/correction";
-import type { AiError, L1 } from "@/ports/ai-gateway";
+import type { L1 } from "@/ports/ai-gateway";
 import type { Attempt } from "@/ports/attempt-store";
 import type { Sublevel } from "@/content/types";
+import { failureOf } from "../../provider-problem";
 import type { Services } from "../types";
 import type { CoachFailure } from "./messages";
 
@@ -25,7 +26,8 @@ export async function checkText(
     coachFailure,
     toolFailed: true,
   });
-  // The gateway does not know about offline mode. When in doubt, nothing leaves the laptop.
+  // The gateway refuses in offline mode too, but the grammar check does not read the setting.
+  // When in doubt, nothing leaves the laptop.
   let offline: boolean | undefined;
   try {
     offline = await services.settings.get("offlineMode");
@@ -47,7 +49,7 @@ export async function checkText(
       tool.status === "fulfilled" ? tool.value : undefined,
       { lang: l1, sublevelId: sublevel.id, clock: services.clock },
     ),
-    ...(coach.status === "rejected" && { coachFailure: (coach.reason as Partial<AiError>).kind ?? "failed" }),
+    ...(coach.status === "rejected" && { coachFailure: failureOf(coach.reason) ?? "failed" }),
     toolFailed: tool.status === "rejected",
   };
 }
