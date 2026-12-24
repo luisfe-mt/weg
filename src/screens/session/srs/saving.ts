@@ -1,0 +1,37 @@
+// One answer is saved in up to three steps. A step that succeeded is not repeated, so trying again
+// cannot log a review twice. What is not saved yet is remembered outside the block, so that leaving
+// the session does not drop it: the next word block saves it before it looks for cards.
+import type { ReviewResult } from "@/engine/scheduler";
+import type { Services } from "../types";
+
+export interface Save {
+  /** Resolves when everything is stored. A call while one is running waits for that one. */
+  run(): Promise<void>;
+}
+
+const waiting = new WeakMap<Services, Save>();
+
+export function saveOf(services: Services, { card, review, error }: ReviewResult): Save {
+  const steps = [
+    () => services.cards.save([card]),
+    () => services.reviews.append(review),
+    ...(error ? [() => services.errors.add([error])] : []),
+  ];
+  let running: Promise<void> | undefined;
+  async function store() {
+    while (steps[0]) {
+      await steps[0]();
+      steps.shift();
+    }
+    if (waiting.get(services) === save) waiting.delete(services);
+  }
+  const save: Save = {
+    run: () => (running ??= store().finally(() => (running = undefined))),
+  };
+  waiting.set(services, save);
+  return save;
+}
+
+export const unsaved = (services: Services): Save | undefined => waiting.get(services);
+
+export const giveUp = (services: Services): void => void waiting.delete(services);
