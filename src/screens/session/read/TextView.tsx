@@ -1,8 +1,11 @@
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type KeyboardEvent } from "react";
+import type { L1 } from "@/ports/ai-gateway";
+import { TEXT } from "./messages";
 import type { Chunk, Word } from "./words";
 
 interface TextViewProps {
   lines: Chunk[][];
+  l1: L1;
   /** Index of the word whose card is open. */
   open?: number;
   isNew(word: Word): boolean;
@@ -13,9 +16,10 @@ interface TextViewProps {
  * The text with every word as a button. Only one of them is in the Tab order (the last one used),
  * so Tab passes the text in one step; the arrow keys, Home and End move between the words.
  */
-export function TextView({ lines, open, isNew, onOpen }: TextViewProps) {
+export function TextView({ lines, l1, open, isNew, onOpen }: TextViewProps) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [current, setCurrent] = useState(open ?? 0);
+  const newNote = useId();
 
   function move(event: KeyboardEvent) {
     const last = buttons.current.length - 1;
@@ -27,6 +31,10 @@ export function TextView({ lines, open, isNew, onOpen }: TextViewProps) {
 
   return (
     <div lang="de" className="flex flex-col gap-3 text-2xl leading-loose" onKeyDown={move}>
+      {/* The underline, in words: read with each underlined word. */}
+      <span id={newNote} lang={l1} hidden>
+        {TEXT.newWord[l1]}
+      </span>
       {lines.map((chunks, i) => (
         <p key={i}>
           {chunks.map((chunk, j) => (
@@ -45,6 +53,7 @@ export function TextView({ lines, open, isNew, onOpen }: TextViewProps) {
                       }}
                       tabIndex={part.index === current ? 0 : -1}
                       aria-expanded={part.index === open}
+                      aria-describedby={isNew(part) ? newNote : undefined}
                       data-new={isNew(part) || undefined}
                       className={
                         "cursor-pointer rounded-sm decoration-dotted underline-offset-8 hover:bg-accent " +

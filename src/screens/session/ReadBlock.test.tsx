@@ -125,6 +125,14 @@ const click = (name: string) => fireEvent.click(button(name));
 const word = (name: string, nth = 0) => screen.getAllByRole("button", { name })[nth]!;
 const openWord = (name: string) => fireEvent.click(word(name));
 const panel = () => screen.getByRole("region", { name: "Word" });
+const olderNotice = () => screen.getByText(/This is an earlier text, made on/);
+const noPanel = () => expect(screen.queryByRole("region", { name: "Word" })).not.toBeInTheDocument();
+/** A promise the test settles when it likes, for a slow store, voice or provider. */
+function held<T = void>() {
+  let release!: (value: T) => void;
+  const promise = new Promise<T>((resolve) => (release = resolve));
+  return { promise, release };
+}
 const cards = async (services: Services) => (await services.cards.all()).map((c) => `${c.itemId} ${c.direction}`);
 
 const card = (itemId: string, lemma: string, state: Card["state"] = "new"): Card => ({
@@ -217,8 +225,8 @@ describe("ReadBlock: the text", () => {
     await cache(services, YESTERDAY, "Von gestern");
     const { onShadowLines } = open(services);
     await titled("Von gestern");
-    expect(screen.getByRole("status")).toHaveTextContent("This is an earlier text, made on 2026-01-14.");
-    expect(screen.getByRole("status")).toHaveTextContent(message);
+    expect(olderNotice()).toHaveTextContent("made on 2026-01-14.");
+    expect(olderNotice()).toHaveTextContent(message);
     expect(onShadowLines).toHaveBeenCalled();
   });
 
@@ -228,8 +236,68 @@ describe("ReadBlock: the text", () => {
     await cache(services, YESTERDAY, "Von gestern");
     open(services);
     await titled("Von gestern");
-    expect(screen.getByRole("status")).toHaveTextContent("Offline mode is on");
+    expect(olderNotice()).toHaveTextContent("Offline mode is on");
     expect(ai.calls).toHaveLength(0);
+  });
+
+  it("hands the engine the earlier sublevels, whose small words count as known", async () => {
+    const { services } = setup([reply("und und und", "Und")]);
+    services.known = createKnownLemmas();
+    services.lemmas = createLemmaSource({ lemmas: new Map([["und", entry("conj")]]), forms: new Map() });
+    open(services);
+    await titled("Und");
+  });
+
+  it.each([
+    ["a suspended card", [{ ...card("v-kaution", "Kaution"), suspended: true }]],
+    [
+      "a word waiting for another day",
+      [...Array.from({ length: 10 }, (_, i) => card(`v-wait-${i}`, `warte${i}`)), card("v-zzz", "Kaution")],
+    ],
+  ])("does not count %s as known", async (_what, saved) => {
+    const hard = reply("Kaution Kaution Kaution");
+    const { services } = setup([hard, hard, hard]);
+    await services.cards.save(saved);
+    open(services);
+    await screen.findByText("No new text had enough words you know.");
+  });
+
+  it("asks for a new text on request when today's no longer passes", async () => {
+    const { services, ai } = setup([reply(TEXT, "Ein neuer")]);
+    await cache(services, YESTERDAY, "Von gestern");
+    await cache(services, "2026-01-15T06:00:00.000Z", "Zu schwer", "Xylofon Xylofon");
+    open(services);
+    await titled("Von gestern");
+    expect(ai.calls).toHaveLength(0);
+    expect(screen.getByText(/made today no longer has enough words/)).toBeInTheDocument();
+    click("Try for a new text");
+    await titled("Ein neuer");
+    expect(ai.calls).toHaveLength(1);
+  });
+
+  it("asks on request when today's text fails and there is no other", async () => {
+    const { services } = setup([reply(TEXT, "Ein neuer")]);
+    await cache(services, "2026-01-15T06:00:00.000Z", "Zu schwer", "Xylofon Xylofon");
+    open(services);
+    await screen.findByText(/made today no longer has enough words/);
+    click("Try again");
+    await titled("Ein neuer");
+  });
+
+  it("takes the focus back after a text that arrived during a pause", async () => {
+    const { services } = setup();
+    const gate = held();
+    const complete = services.ai.complete;
+    services.ai = { ...services.ai, complete: async (role, input) => (await gate.promise, complete(role, input)) };
+    const view = open(services);
+    view.pause(true);
+    // In the app the hidden block cannot hold the focus.
+    (document.activeElement as HTMLElement).blur();
+    await act(async () => gate.release());
+    const heading = await titled();
+    (document.activeElement as HTMLElement | null)?.blur();
+    view.pause(false);
+    expect(heading).toHaveFocus();
   });
 
   it("can try for a new text after showing an earlier one", async () => {
@@ -326,7 +394,7 @@ describe("ReadBlock: words", () => {
     expect(panel()).toHaveTextContent("das Amt, die Ämter");
     expect(panel()).toHaveTextContent("oficina");
     click("Add card");
-    await screen.findByText(/Tarjeta añadida/);
+    await screen.findByText(/Tarjeta guardada. Estará entre las primeras/);
     expect(word("Amt")).toHaveFocus();
     expect(await cards(services)).toEqual(["v-amt production", "v-amt recognition"]);
     expect(screen.queryByRole("button", { name: "Add card" })).not.toBeInTheDocument();
@@ -347,33 +415,78 @@ describe("ReadBlock: words", () => {
     expect(await services.cards.all()).toEqual([mine]);
   });
 
-  it("adds no card when today's new words are used up", async () => {
+  it("saves a tapped word even when today's new words are used up", async () => {
     const { services } = setup();
     await introduce(services, 10);
-    const { onDone } = open(services);
+    open(services);
     await titled();
     openWord("Amt");
     click("Add card");
-    await screen.findByText(/today's new words are full/);
-    expect(await cards(services)).not.toContain("v-amt production");
-    click("Finish without summary");
-    expect(onDone).toHaveBeenCalledWith(`${WORDS} words, 0 new cards`);
+    await screen.findByText(/It will be among the first new words in your next word session/);
+    expect(await cards(services)).toEqual(expect.arrayContaining(["v-amt production", "v-amt recognition"]));
   });
 
-  it("adds one card at a time, so two quick clicks cannot pass the limit", async () => {
+  it("saves both of two quick clicks on different words, and leaves the focus where it is", async () => {
     const { services } = setup();
-    await introduce(services, 9);
-    const save = vi.spyOn(services.cards, "save");
-    save.mockClear();
-    open(services);
+    const gate = held();
+    const save = services.cards.save;
+    services.cards.save = async (all) => {
+      await gate.promise;
+      await save(all);
+    };
+    const { onDone } = open(services);
     await titled();
     openWord("Amt");
     click("Add card");
     openWord("Kaution");
     click("Add card");
-    await waitFor(() => expect(screen.getByRole("button", { name: "Add card" })).toBeInTheDocument());
-    await act(async () => {});
+    act(() => button("Close (Esc)").focus());
+    await act(async () => gate.release());
+    await waitFor(async () => expect(await cards(services)).toHaveLength(4));
+    expect(button("Close (Esc)")).toHaveFocus();
+    click("Finish without summary");
+    expect(onDone).toHaveBeenCalledWith(`${WORDS} words, 2 new cards`);
+  });
+
+  it("saves once for two quick clicks on the same word", async () => {
+    const { services } = setup();
+    const gate = held();
+    const save = vi.fn(services.cards.save);
+    services.cards.save = async (all) => {
+      await gate.promise;
+      await save(all);
+    };
+    open(services);
+    await titled();
+    openWord("Amt");
+    click("Add card");
+    click("Add card");
+    await act(async () => gate.release());
+    await screen.findByText(/Card saved/);
     expect(save).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText(/already have a card/)).not.toBeInTheDocument();
+  });
+
+  it("gives the focus back to the word when the focused Add button goes away", async () => {
+    const { services } = setup();
+    open(services);
+    await titled();
+    openWord("Amt");
+    act(() => button("Add card").focus());
+    click("Add card");
+    await screen.findByText(/Card saved/);
+    expect(word("Amt")).toHaveFocus();
+  });
+
+  it("gives the meaning of a word of an earlier sublevel, and can save it", async () => {
+    const { services } = setup();
+    open(services);
+    await titled();
+    openWord("ist");
+    expect(panel()).toHaveTextContent("to be");
+    fireEvent.click(screen.getByRole("button", { name: /^Add card/ }));
+    await screen.findByText(/Card saved/);
+    expect(await cards(services)).toEqual([expect.stringMatching(/ production$/), expect.stringMatching(/ recognition$/)]);
   });
 
   it("says when a card could not be saved, and can try again", async () => {
@@ -385,7 +498,7 @@ describe("ReadBlock: words", () => {
     click("Add card");
     await screen.findByText(/card could not be saved/);
     click("Add card");
-    await screen.findByText(/Card added/);
+    await screen.findByText(/Card saved/);
   });
 
   it("finds a separable verb by its two parts", async () => {
@@ -401,10 +514,20 @@ describe("ReadBlock: words", () => {
     const { services } = setup();
     open(services);
     await titled();
-    openWord("ist");
-    expect(panel()).toHaveTextContent("sein");
-    expect(panel()).toHaveTextContent("no translation for this word");
-    expect(screen.queryByRole("button", { name: "Add card" })).not.toBeInTheDocument();
+    openWord("alert");
+    expect(panel()).toHaveTextContent("alert");
+    expect(panel()).toHaveTextContent("not in the vocabulary up to your sublevel");
+    expect(screen.queryByRole("button", { name: /^Add card/ })).not.toBeInTheDocument();
+  });
+
+  it("has the live region in place before the first word is opened", async () => {
+    const { services } = setup();
+    open(services);
+    await titled();
+    const region = screen.getByRole("status");
+    expect(region).toBeEmptyDOMElement();
+    openWord("Amt");
+    expect(region).toHaveTextContent("das Amt");
   });
 
   it("underlines the words the engine counts as unknown", async () => {
@@ -413,6 +536,8 @@ describe("ReadBlock: words", () => {
     await titled();
     expect(word("Kaution")).toHaveAttribute("data-new");
     expect(word("Amt")).not.toHaveAttribute("data-new");
+    expect(word("Kaution")).toHaveAccessibleDescription("This word may be new to you.");
+    expect(word("Amt")).not.toHaveAccessibleDescription();
     openWord("Kaution");
     expect(panel()).toHaveTextContent("may be new to you");
   });
@@ -424,7 +549,7 @@ describe("ReadBlock: words", () => {
     openWord("Amt");
     // false: the event was cancelled, which is what tells the session to leave it alone.
     expect(fireEvent.keyDown(button("Add card"), { key: "Escape" })).toBe(false);
-    expect(screen.queryByRole("region", { name: "Word" })).not.toBeInTheDocument();
+    noPanel();
     expect(word("Amt")).toHaveFocus();
     expect(fireEvent.keyDown(word("Amt"), { key: "Escape" })).toBe(true);
   });
@@ -501,6 +626,188 @@ describe("ReadBlock: retell", () => {
     expect(await services.attempts.list()).toHaveLength(1);
   });
 
+  const pendingSave = (services: Services) => {
+    const gate = held();
+    const save = vi.fn(services.attempts.save);
+    services.attempts.save = async (attempt) => {
+      await gate.promise;
+      return save(attempt);
+    };
+    return { save, finish: () => act(async () => gate.release()) };
+  };
+
+  it("saves once however often it is asked to, and not for a held Ctrl+Enter", async () => {
+    const { services } = setup();
+    const { save: saved, finish } = pendingSave(services);
+    await retell(services);
+    type("Ich gehe.");
+    fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true, repeat: true });
+    await act(async () => {});
+    fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true });
+    fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true });
+    save();
+    await finish();
+    expect(saved).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not save on a held Ctrl+Enter alone", async () => {
+    const { services } = setup();
+    await retell(services);
+    type("Ich gehe.");
+    fireEvent.keyDown(field(), { key: "Enter", ctrlKey: true, repeat: true });
+    await act(async () => {});
+    expect(await services.attempts.list()).toEqual([]);
+  });
+
+  it("stores the summary in the composed form of the umlauts", async () => {
+    const { services } = setup();
+    await retell(services);
+    type("fru\u0308h");
+    save();
+    await screen.findByText(/Your summary is saved/);
+    expect((await services.attempts.list())[0]?.response).toBe("fr\u00fch");
+  });
+
+  it("keeps what is typed while a save runs, and says it is not saved", async () => {
+    const { services } = setup();
+    const { finish } = pendingSave(services);
+    const { onDone } = await retell(services);
+    type("Ich gehe.");
+    save();
+    type("Ich gehe. Heute.");
+    await finish();
+    expect(await screen.findByText(/What you typed since is not saved yet/)).toBeInTheDocument();
+    expect(field()).toHaveValue("Ich gehe. Heute.");
+    click("Finish without summary");
+    expect(onDone).not.toHaveBeenCalled();
+    click("Keep my summary");
+    save();
+    await finish();
+    await screen.findByText(/Your summary is saved/);
+    expect((await services.attempts.list()).map((a) => a.response)).toEqual(["Ich gehe.", "Ich gehe. Heute."]);
+  });
+
+  it("asks before finishing with a summary that is not saved", async () => {
+    const { services } = setup();
+    const { onDone } = await retell(services);
+    type("Ich gehe");
+    click("Back to the text");
+    click("Finish without summary");
+    expect(screen.getByRole("alert")).toHaveTextContent("not saved");
+    expect(onDone).not.toHaveBeenCalled();
+    click("Keep my summary");
+    expect(field()).toHaveValue("Ich gehe");
+    click("Finish without summary");
+    click("Discard and finish");
+    expect(onDone).toHaveBeenCalledWith(`${WORDS} words, 0 new cards`);
+    expect(await services.attempts.list()).toEqual([]);
+  });
+
+  it("brings back the draft when the session was left and opened again", async () => {
+    const { services } = setup();
+    const first = await retell(services);
+    type("Ich gehe");
+    first.pause(true);
+    first.unmount();
+    await retell(services);
+    expect(field()).toHaveValue("Ich gehe");
+  });
+
+  it.each(["saved", "discarded"])("does not bring back a draft that was %s", async (how) => {
+    const { services } = setup();
+    const first = await retell(services);
+    type("Ich gehe");
+    if (how === "saved") {
+      save();
+      await screen.findByText(/Your summary is saved/);
+    } else {
+      click("Finish without summary");
+      click("Discard and finish");
+    }
+    first.unmount();
+    await retell(services);
+    expect(field()).toHaveValue("");
+  });
+
+  it("keeps a newer draft when a save from before leaving ends late", async () => {
+    const { services } = setup();
+    const { finish } = pendingSave(services);
+    const first = await retell(services);
+    type("Ich gehe.");
+    save();
+    first.unmount();
+    const second = await retell(services);
+    type("Ich gehe. Heute.");
+    await finish();
+    second.unmount();
+    await retell(services);
+    expect(field()).toHaveValue("Ich gehe. Heute.");
+  });
+
+  it("forgets the notices about one text when another is shown", async () => {
+    const { services } = setup([aiError("network"), reply(TEXT, "Ein neuer")]);
+    await cache(services, YESTERDAY, "Von gestern");
+    const { finish } = pendingSave(services);
+    open(services);
+    await titled("Von gestern");
+    click("Retell the text");
+    type("Ich gehe.");
+    save();
+    type("Ich gehe. Heute.");
+    await finish();
+    await screen.findByText(/What you typed since/);
+    type("");
+    click("Back to the text");
+    click("Try for a new text");
+    await titled("Ein neuer");
+    click("Retell the text");
+    expect(screen.queryByText(/What you typed since/)).not.toBeInTheDocument();
+  });
+
+  it("shows the saved summary when the save ends while the session is paused", async () => {
+    const { services } = setup();
+    const { finish } = pendingSave(services);
+    const view = await retell(services);
+    type("Ich gehe.");
+    save();
+    view.pause(true);
+    await finish();
+    view.pause(false);
+    expect(screen.getByText(/Your summary is saved/)).toBeInTheDocument();
+    expect(button("Finish block")).toBeInTheDocument();
+  });
+
+  it("keeps the text of an unsaved summary, also an older one", async () => {
+    const { services, ai } = setup([aiError("network"), reply(TEXT, "Ein neuer")]);
+    await cache(services, YESTERDAY, "Von gestern");
+    const first = open(services);
+    await titled("Von gestern");
+    click("Retell the text");
+    type("Ich gehe");
+    click("Back to the text");
+    expect(screen.queryByRole("button", { name: "Try for a new text" })).not.toBeInTheDocument();
+    first.unmount();
+
+    open(services);
+    await titled("Von gestern");
+    expect(ai.calls).toHaveLength(1);
+    expect(olderNotice()).toHaveTextContent("made on 2026-01-14.");
+    click("Retell the text");
+    expect(field()).toHaveValue("Ich gehe");
+    type("");
+    click("Back to the text");
+    click("Try for a new text");
+    await titled("Ein neuer");
+  });
+
+  it("shows the hint about capitals in the learner's language", async () => {
+    const { services } = setup();
+    open(services, { l1: "es" });
+    await titled();
+    click("Retell the text");
+    expect(screen.getByRole("group")).toHaveAccessibleDescription(/tecla Mayús/);
+  });
+
   it("types German letters at the cursor", async () => {
     const { services } = setup();
     await retell(services);
@@ -545,6 +852,55 @@ describe("ReadBlock: audio", () => {
     await waitFor(() => expect(signal?.aborted).toBe(false));
     pause(true);
     expect(signal?.aborted).toBe(true);
+  });
+
+  it.each([
+    ["the retell starts", () => click("Retell the text")],
+    ["the block is finished", () => click("Finish without summary")],
+    ["the block is taken away", undefined],
+  ])("stops when %s", async (_when, stop) => {
+    const { services } = setup();
+    let signal: AbortSignal | undefined;
+    services.speech = {
+      ...createFakeSpeech(),
+      play: (_clip, opts) => {
+        signal = opts?.signal;
+        return new Promise(() => {});
+      },
+    };
+    const { unmount } = open(services);
+    await titled();
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(signal).toBeDefined());
+    if (stop) stop();
+    else unmount();
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it.each(["Stop", "Retell the text"])("never plays a sound that was stopped while it was made (%s)", async (name) => {
+    const { services } = setup();
+    const made = held<{ path: string }>();
+    const play = vi.fn(async () => {});
+    services.speech = { ...createFakeSpeech(), synthesize: () => made.promise, play };
+    open(services);
+    await titled();
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    click(name);
+    if (name === "Stop") expect(button("Listen")).toBeInTheDocument();
+    await act(async () => made.release({ path: "tts/x" }));
+    expect(play).not.toHaveBeenCalled();
+  });
+
+  it("does not report a failure of a sound that was stopped", async () => {
+    const { services } = setup();
+    let fail!: (reason: Error) => void;
+    services.speech = { ...createFakeSpeech(), synthesize: () => new Promise((_ok, reject) => (fail = reject)) };
+    open(services);
+    await titled();
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    click("Stop");
+    await act(async () => fail(new Error("stopped")));
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("says when the text cannot be played", async () => {

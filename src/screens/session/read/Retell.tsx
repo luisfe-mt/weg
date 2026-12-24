@@ -59,20 +59,22 @@ export function Retell({ value, l1, saving, onChange, onSave }: RetellProps) {
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={keyDown}
       />
-      <div role="group" aria-label="German letters (Shift for a capital)" className="flex gap-2">
+      <div role="group" aria-label="German letters" aria-describedby="retell-shift" className="flex gap-2">
         {LETTERS.map((letter) => (
           <Button
             key={letter}
             type="button"
             variant="outline"
             className="text-lg focus-visible:ring-ring"
-            title="Hold Shift for a capital"
             onClick={(event) => insert(letter, event)}
           >
             {letter}
           </Button>
         ))}
       </div>
+      <p id="retell-shift" lang={l1} className="text-muted-foreground">
+        {TEXT.shift[l1]}
+      </p>
       <Button type="submit" size="lg" className="focus-visible:ring-ring" aria-disabled={saving}>
         Save summary (Ctrl+Enter)
       </Button>

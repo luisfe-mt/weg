@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react"
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import { addCard } from "./read/addCard";
+import { draftsOf } from "./read/drafts";
 import { loadReading, type Reading, type ReadingRequest } from "./read/load";
-import { AI_FAILURES, TEXT, TOO_HARD } from "./read/messages";
+import { NO_NEW_TEXT, TEXT } from "./read/messages";
 import { Retell } from "./read/Retell";
 import { TextView } from "./read/TextView";
 import { WordCard, type CardStatus } from "./read/WordCard";
@@ -37,12 +38,17 @@ export function ReadBlock(props: ReadBlockProps) {
   const [openWord, setOpenWord] = useState<Word>();
   const [statuses, setStatuses] = useState<Record<string, CardStatus>>({});
   const [newCards, setNewCards] = useState(0);
-  const saving = useRef(false);
+  /** Items whose card is being saved. */
+  const adding = useRef(new Set<string>());
 
   const [step, setStep] = useState<"read" | "retell" | "saved">("read");
   const [summary, setSummary] = useState("");
+  /** The field as it is now, for a save that comes back after more was typed. */
+  const typed = useRef("");
   const [savingSummary, setSavingSummary] = useState(false);
+  const [savedPart, setSavedPart] = useState(false);
   const [saveError, setSaveError] = useState<string>();
+  const [leaving, setLeaving] = useState(false);
 
   const [canPlay, setCanPlay] = useState(false);
   const [playing, setPlaying] = useState<AbortController>();
@@ -53,11 +59,16 @@ export function ReadBlock(props: ReadBlockProps) {
 
   useEffect(() => {
     const abort = new AbortController();
-    loadReading(request, abort.signal).then(
+    const drafts = draftsOf(request.services);
+    const options = { fresh: attempt > 0, hasDraft: (textId: string) => !!drafts.get(textId)?.trim() };
+    loadReading(request, options, abort.signal).then(
       (loaded) => {
         if (abort.signal.aborted) return;
         setReading(loaded);
-        if (loaded.result.kind === "text") request.onShadowLines(loaded.result.shadowLines);
+        if (loaded.result.kind !== "text") return;
+        typed.current = drafts.get(loaded.result.textId) ?? "";
+        setSummary(typed.current);
+        request.onShadowLines(loaded.result.shadowLines);
       },
       (e: unknown) => {
         if (!abort.signal.aborted) setLoadError(String(e));
@@ -78,15 +89,16 @@ export function ReadBlock(props: ReadBlockProps) {
     };
   }, [request]);
 
+  // Audio ends with the block, with a pause and when the learner starts to retell.
   useEffect(() => () => playing?.abort(), [playing]);
   useEffect(() => {
-    if (paused) playing?.abort();
-  }, [paused, playing]);
+    if (paused || step === "retell") playing?.abort();
+  }, [paused, step, playing]);
 
   // What was focused may have gone with the last state: take the focus back to the title.
   useEffect(() => {
     if (!paused && document.activeElement === document.body) heading.current?.focus();
-  }, [reading, loadError, step, paused]);
+  }, [reading, loadError, step, paused, leaving]);
 
   const text = reading?.result.kind === "text" ? reading.result : undefined;
   const lines = useMemo(() => (text ? splitText(text.text) : []), [text]);
@@ -98,6 +110,8 @@ export function ReadBlock(props: ReadBlockProps) {
     setReading(undefined);
     setLoadError(undefined);
     setOpenWord(undefined);
+    setSaveError(undefined);
+    setSavedPart(false);
     setAttempt((n) => n + 1);
   }
 
@@ -109,37 +123,51 @@ export function ReadBlock(props: ReadBlockProps) {
   }
 
   async function add(item: VocabularyItem) {
-    // One at a time, so that two quick clicks cannot both pass the daily limit.
-    if (saving.current) return;
-    saving.current = true;
+    if (adding.current.has(item.id)) return;
+    adding.current.add(item.id);
     setStatuses((all) => ({ ...all, [item.id]: "saving" }));
     let status: CardStatus;
     try {
-      status = await addCard(item, sublevel, services);
+      status = await addCard(item, services);
     } catch {
       status = "addFailed";
     }
-    saving.current = false;
+    adding.current.delete(item.id);
     if (status === "added") setNewCards((n) => n + 1);
     // The button goes away with this status, and the focus must not go with it.
-    if (status !== "addFailed") focusWord();
+    const focused = (document.activeElement as HTMLElement | null)?.dataset.item;
+    if (status !== "addFailed" && focused === item.id) focusWord();
     setStatuses((all) => ({ ...all, [item.id]: status }));
+  }
+
+  function type(value: string) {
+    typed.current = value;
+    setSummary(value);
+    if (text) draftsOf(services).set(text.textId, value);
   }
 
   async function saveSummary() {
     if (!text || savingSummary) return;
     setSavingSummary(true);
     setSaveError(undefined);
+    setSavedPart(false);
+    const sent = summary;
     try {
       await services.attempts.save({
         at: services.clock.now().toISOString(),
         sublevelId: sublevel.id,
         kind: "retell",
         taskId: text.textId,
-        response: summary.normalize("NFC").trim(),
+        response: sent.normalize("NFC").trim(),
         feedback: null,
       });
-      setStep("saved");
+      // Not the draft of a block opened since, if more was typed there.
+      const drafts = draftsOf(services);
+      if (drafts.get(text.textId) === sent) drafts.delete(text.textId);
+      if (typed.current === sent) {
+        setLeaving(false);
+        setStep("saved");
+      } else setSavedPart(true);
     } catch (e) {
       setSaveError(String(e));
     }
@@ -151,15 +179,26 @@ export function ReadBlock(props: ReadBlockProps) {
     const abort = new AbortController();
     setPlaying(abort);
     setPlayFailed(false);
+    const done = () => setPlaying((now) => (now === abort ? undefined : now));
+    // At once, also while the sound is still being made.
+    abort.signal.addEventListener("abort", done);
     const { speech } = services;
     speech
       .synthesize(text.text)
-      .then((clip) => speech.play(clip, { signal: abort.signal }))
-      .catch(() => setPlayFailed(true))
-      .finally(() => setPlaying((now) => (now === abort ? undefined : now)));
+      .then((clip) => (abort.signal.aborted ? undefined : speech.play(clip, { signal: abort.signal })))
+      .catch(() => !abort.signal.aborted && setPlayFailed(true))
+      .finally(done);
+  }
+
+  /** A summary that was typed and not saved is not thrown away without asking. */
+  function askToFinish() {
+    if (summary.trim()) setLeaving(true);
+    else finish();
   }
 
   function finish() {
+    playing?.abort();
+    if (text) draftsOf(services).delete(text.textId);
     if (!text) return onDone(reading || loadError ? "No text today" : "Reading skipped");
     const words = countWords(text.text);
     onDone(`${words} ${words === 1 ? "word" : "words"}, ${newCards} new ${newCards === 1 ? "card" : "cards"}`);
@@ -201,7 +240,7 @@ export function ReadBlock(props: ReadBlockProps) {
           <div role="status" lang={l1} className="text-lg">
             {reading ? (
               <>
-                <p>{(reading.failure ? AI_FAILURES[reading.failure] : TOO_HARD)[l1]}</p>
+                {reading.why && <p>{NO_NEW_TEXT[reading.why][l1]}</p>}
                 <p>{TEXT.none[l1]}</p>
               </>
             ) : (
@@ -234,10 +273,10 @@ export function ReadBlock(props: ReadBlockProps) {
           {reading?.olderDay && (
             <div className="flex flex-col items-start gap-2">
               <p role="status" lang={l1}>
-                {TEXT.older[l1]} {reading.olderDay}.{" "}
-                {(reading.failure ? AI_FAILURES[reading.failure] : TOO_HARD)[l1]}
+                {TEXT.older[l1]} {reading.olderDay}. {reading.why && NO_NEW_TEXT[reading.why][l1]}
               </p>
-              {step === "read" && button("Try for a new text", retry, "outline")}
+              {/* A summary belongs to one text, so the text stays once one is begun. */}
+              {step === "read" && !summary.trim() && button("Try for a new text", retry, "outline")}
             </div>
           )}
           <p lang={l1} className="text-muted-foreground">
@@ -249,23 +288,31 @@ export function ReadBlock(props: ReadBlockProps) {
               {TEXT.playFailed[l1]}
             </p>
           )}
-          <TextView key={text.textId} lines={lines} open={openWord?.index} isNew={isNew} onOpen={setOpenWord} />
-          {openWord && reading && (
-            <WordCard
-              written={openWord.text}
-              bases={baseWords(openWord, reading.tables)}
-              items={findItems(openWord, reading.tables, sublevel)}
-              isNew={isNew(openWord)}
-              statuses={statuses}
-              l1={l1}
-              onAdd={add}
-              onClose={closeWord}
-            />
-          )}
+          <TextView key={text.textId} lines={lines} l1={l1} open={openWord?.index} isNew={isNew} onOpen={setOpenWord} />
+          <WordCard
+            word={
+              openWord &&
+              reading && {
+                written: openWord.text,
+                bases: baseWords(openWord, reading.tables),
+                items: findItems(openWord, reading.tables, reading.vocabulary),
+                isNew: isNew(openWord),
+              }
+            }
+            statuses={statuses}
+            l1={l1}
+            onAdd={add}
+            onClose={closeWord}
+          />
         </>
       )}
       {step === "retell" && (
-        <Retell value={summary} l1={l1} saving={savingSummary} onChange={setSummary} onSave={saveSummary} />
+        <Retell value={summary} l1={l1} saving={savingSummary} onChange={type} onSave={saveSummary} />
+      )}
+      {savedPart && step === "retell" && (
+        <p role="status" lang={l1}>
+          {TEXT.savedPart[l1]}
+        </p>
       )}
       {saveError && step === "retell" && (
         <div role="alert">
@@ -285,12 +332,33 @@ export function ReadBlock(props: ReadBlockProps) {
             Finish block
           </Button>
         </>
+      ) : leaving ? (
+        <div className="flex flex-col items-start gap-3">
+          <p role="alert" lang={l1}>
+            {TEXT.unsaved[l1]}
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              size="lg"
+              className="focus-visible:ring-ring"
+              autoFocus
+              onKeyDown={ignoreRepeat}
+              onClick={() => {
+                setLeaving(false);
+                setStep("retell");
+              }}
+            >
+              Keep my summary
+            </Button>
+            {button("Discard and finish", finish, "outline")}
+          </div>
+        </div>
       ) : (
         <div className="flex flex-wrap gap-3">
           {step === "read"
             ? button("Retell the text", () => setStep("retell"))
             : button("Back to the text", () => setStep("read"), "outline")}
-          {button("Finish without summary", finish, "outline")}
+          {button("Finish without summary", askToFinish, "outline")}
         </div>
       )}
     </div>

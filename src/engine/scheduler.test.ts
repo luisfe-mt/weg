@@ -4,6 +4,7 @@ import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
 import {
+  cardsFor,
   germanForm,
   gradeTyped,
   knownLemmas,
@@ -11,6 +12,8 @@ import {
   newCardsForToday,
   otherLemmas,
   review,
+  shownNewCards,
+  todaysNewLemmas,
   type TypedGrade,
 } from "./scheduler";
 
@@ -139,6 +142,67 @@ describe("newCardsForToday", () => {
       previousState: "review",
     };
     expect(lemmasOf(newCardsForToday(course, [], none, clock, [old]))).toHaveLength(10);
+  });
+});
+
+describe("new cards waiting to be shown", () => {
+  const clock = createFixedClock();
+  const word = (n: number) => words.find((w) => w.lemma === `w${String(n).padStart(2, "0")}`)!;
+  const waiting = (n: number, due: string) => cardsFor(word(n), clock).map((c) => ({ ...c, due }));
+  const started = (n: number, day = "2026-01-15"): Review => ({
+    itemId: word(n).id,
+    direction: "production",
+    rating: "good",
+    at: `${day}T08:00:00.000Z`,
+    day,
+    answeredBy: "self",
+    previousState: "new",
+  });
+  // Twelve tapped words, the higher the number the longer it has waited.
+  const twelve = Array.from({ length: 12 }, (_, i) =>
+    waiting(i + 1, `2026-01-14T${String(23 - i).padStart(2, "0")}:00:00.000Z`),
+  ).flat();
+
+  it("makes two unanswered cards for one item", () => {
+    expect(cardsFor(word(1), clock).map((c) => [c.itemId, c.direction, c.state, c.due])).toEqual([
+      ["v-w01", "production", "new", "2026-01-15T09:00:00.000Z"],
+      ["v-w01", "recognition", "new", "2026-01-15T09:00:00.000Z"],
+    ]);
+  });
+
+  it("shows ten words, the longest waiting first", () => {
+    expect(lemmasOf(shownNewCards(twelve, [], clock))).toEqual(numbered(3, 12).reverse());
+    expect(todaysNewLemmas(twelve, [], clock).sort()).toEqual(numbered(3, 12));
+  });
+
+  it("takes off the words already started today, and not those of another day", () => {
+    const log = [started(20), started(21), started(22, "2026-01-14")];
+    expect(lemmasOf(shownNewCards(twelve, log, clock))).toHaveLength(8);
+    const enough = Array.from({ length: 11 }, (_, i) => started(13 + i));
+    expect(shownNewCards(twelve, enough, clock)).toEqual([]);
+  });
+
+  it("always shows the second card of a started word, outside the ten", () => {
+    // Waiting longest of all, so it would take one of the ten places if it were counted.
+    const [first, second] = waiting(20, "2026-01-13T08:00:00.000Z");
+    const cards = [...twelve, { ...first!, state: "learning" as const }, second!];
+    const shown = shownNewCards(cards, [], clock);
+    expect(shown).toContainEqual(second);
+    expect(lemmasOf(shown)).toHaveLength(11);
+  });
+
+  it("leaves out suspended and answered cards", () => {
+    const [production, recognition] = waiting(1, "2026-01-14T09:00:00.000Z");
+    const cards = [{ ...production!, suspended: true }, { ...recognition!, suspended: true }];
+    expect(shownNewCards(cards, [], clock)).toEqual([]);
+    expect(todaysNewLemmas(cards, [started(1)], clock)).toEqual([]);
+    expect(shownNewCards([{ ...production!, state: "review" }], [], clock)).toEqual([]);
+  });
+
+  it("counts a word first answered today as new today, and an old one not", () => {
+    const answered = waiting(1, "2026-01-14T09:00:00.000Z").map((c) => ({ ...c, state: "learning" as const }));
+    expect(todaysNewLemmas(answered, [started(1)], clock)).toEqual(["w01"]);
+    expect(todaysNewLemmas(answered, [started(1, "2026-01-14")], clock)).toEqual([]);
   });
 });
 

@@ -25,18 +25,14 @@ export const TEXT = {
   },
   newWord: { en: "This word may be new to you.", es: "Puede que esta palabra sea nueva para ti." },
   noMeaning: {
-    en: "This sublevel has no translation for this word, so Weg cannot make a card of it.",
-    es: "Este subnivel no tiene traducción para esta palabra, así que Weg no puede crear una tarjeta.",
+    en: "This word is not in the vocabulary up to your sublevel, so Weg cannot make a card of it.",
+    es: "Esta palabra no está en el vocabulario hasta tu subnivel, así que Weg no puede crear una tarjeta.",
   },
   added: {
-    en: "Card added. It comes up in your next word reviews.",
-    es: "Tarjeta añadida. Aparecerá en tu próximo repaso de palabras.",
+    en: "Card saved. It will be among the first new words in your next word session.",
+    es: "Tarjeta guardada. Estará entre las primeras palabras nuevas de tu próximo repaso.",
   },
   exists: { en: "You already have a card for this word.", es: "Ya tienes una tarjeta de esta palabra." },
-  limit: {
-    en: "No card added: today's new words are full. You can add it on another day.",
-    es: "No se ha añadido la tarjeta: el cupo de palabras nuevas de hoy está completo. Puedes añadirla otro día.",
-  },
   addFailed: {
     en: "The card could not be saved. You can try again.",
     es: "No se ha podido guardar la tarjeta. Puedes volver a intentarlo.",
@@ -49,6 +45,15 @@ export const TEXT = {
     en: "Your summary could not be saved. It is still here: try again. If it keeps failing, copy it before you finish.",
     es: "No se ha podido guardar tu resumen. Sigue aquí: vuelve a intentarlo. Si sigue fallando, cópialo antes de terminar.",
   },
+  shift: { en: "Hold Shift for a capital.", es: "Mantén pulsada la tecla Mayús para una mayúscula." },
+  savedPart: {
+    en: "What you had written is saved. What you typed since is not saved yet.",
+    es: "Lo que habías escrito está guardado. Lo que has escrito después todavía no.",
+  },
+  unsaved: {
+    en: "Your summary is not saved. If you finish now, it is discarded.",
+    es: "Tu resumen no está guardado. Si terminas ahora, se descarta.",
+  },
   saved: {
     en: "Your summary is saved. Weg does not check or score it: compare it with the text yourself.",
     es: "Tu resumen está guardado. Weg no lo corrige ni lo puntúa: compáralo tú con el texto.",
@@ -56,7 +61,7 @@ export const TEXT = {
 } satisfies Record<string, Record<L1, string>>;
 
 /** Why no new text was made, when the AI did not reply. */
-export const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
+const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
   offline: {
     en: "Offline mode is on, so no new text can be made.",
     es: "El modo sin conexión está activado, así que no se puede crear un texto nuevo.",
@@ -88,8 +93,15 @@ export const AI_FAILURES: Record<AiFailureKind, Record<L1, string>> = {
   http: { en: "The AI provider answered with an error.", es: "El proveedor de IA ha respondido con un error." },
 };
 
-/** When the AI replied, but no draft had enough known words. */
-export const TOO_HARD: Record<L1, string> = {
-  en: "No new text had enough words you know.",
-  es: "Ningún texto nuevo tenía suficientes palabras que conozcas.",
+/** Why there is no text of today, also when the AI did reply or was not asked. */
+export const NO_NEW_TEXT: Record<AiFailureKind | "too-hard" | "stale", Record<L1, string>> = {
+  ...AI_FAILURES,
+  "too-hard": {
+    en: "No new text had enough words you know.",
+    es: "Ningún texto nuevo tenía suficientes palabras que conozcas.",
+  },
+  stale: {
+    en: "The text made today no longer has enough words you know.",
+    es: "El texto creado hoy ya no tiene suficientes palabras que conozcas.",
+  },
 };
