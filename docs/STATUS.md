@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #35 (grammar block), #100 (another right word on a card). **Blocked:** #33 (German voice, licence decision), #105 (Settings follow-up, privacy wording). **Next up:** #39 (Today screen), #91, #92, #96, #97, #101, #102, and the session blocks whose dependencies are closed.
+**In progress:** #35 (grammar block, PR #106, review fixes), #100 (another right word on a card, PR #109, in review), #102 (corrections that disagree). **Blocked:** #33 (German voice, waits for LuisFe to listen to samples). **Next up:** #105, #91, #92, #96, #97, #101, and the session blocks whose dependencies are closed.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -27,13 +27,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #30 | Engine: session planner (today's five blocks) | #18, #19, #23 | done (PR #86) |
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
-| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: licence decision on the voice, see the issue |
+| #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: LuisFe listens to voice samples first |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | in progress |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | todo |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | todo |
-| #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | todo |
+| #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | todo |
@@ -42,8 +42,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | in progress |
 | #101 | Word lookup: sentence set checked against published sources | #28 | todo |
-| #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | todo |
-| #105 | Settings: privacy text, empty key message and small fixes | #40 | blocked: LuisFe approves the privacy wording |
+| #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | in progress |
+| #105 | Settings: privacy text, empty key message and small fixes | #40 | todo |
 
 ## Speak + write
 
@@ -84,6 +84,5 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Open questions for LuisFe
 
-- **German voice (#33): which one?** Piper voices usually need espeak-ng, which is GPL and not on the allow-list. Suggestion: the CSS10 voice, after LuisFe has listened to sample sentences. All options are on the issue.
-- **Privacy text in Settings (#105): is the new wording right?** It adds that a task can include the list of German words the learner knows, and that LanguageTool also gets the written form of what the learner says. Both languages are on the issue.
+- **German voice (#33): does the CSS10 voice sound good enough?** Piper voices usually need espeak-ng, which is GPL and not on the allow-list. LuisFe agreed to samples of the CSS10 voice, made outside the repository. The choice comes after listening. All options are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.

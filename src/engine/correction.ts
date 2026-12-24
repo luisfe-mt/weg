@@ -17,13 +17,18 @@ export interface Correction {
   length: number;
   wrong: string;
   tag: CorrectionTag;
-  /** `sure` only when LanguageTool's fixes give the same German as the Coach's. */
+  /** `sure` only when LanguageTool proposes the Coach's fix and no other for the same words. */
   status: "sure" | "unsure";
   /** Shown first, so the learner can correct it alone. */
   hint: string;
   /** Absent when LanguageTool offers no replacement; "" means the words must go. */
   right?: string;
   rule: string;
+  /**
+   * Set when LanguageTool would change the same words differently from the Coach's `right`: what it
+   * quoted and what it would put there. Show both; the item is one mistake and is `unsure`.
+   */
+  languageToolSays?: Array<{ wrong: string; right: string }>;
 }
 
 export type CorrectionResult =
@@ -69,8 +74,14 @@ const LANGUAGETOOL_WORDS: Record<LanguageToolTag, Record<L1, { hint: string; rul
     es: { hint: "Revisa la puntuación.", rule: "Puntuación: falta un signo, sobra o no es el correcto." },
   },
   grammar: {
-    en: { hint: "Check the grammar here.", rule: "Grammar: a word form or the word order is wrong." },
-    es: { hint: "Revisa la gramática aquí.", rule: "Gramática: la forma de una palabra o su orden es incorrecto." },
+    en: {
+      hint: "Check the grammar here.",
+      rule: "Grammar: something here is wrong, missing or not needed, such as a word form, the word order or a comma.",
+    },
+    es: {
+      hint: "Revisa la gramática aquí.",
+      rule: "Gramática: aquí algo está mal, falta o sobra, por ejemplo la forma o el orden de las palabras, o una coma.",
+    },
   },
 };
 
@@ -90,7 +101,11 @@ const LANGUAGETOOL_TAGS: Record<string, LanguageToolTag> = {
   COMPOUNDING: "spelling",
   CONFUSED_WORDS: "lexical",
   PUNCTUATION: "punctuation",
+  // LanguageTool keeps a second category for comma rules.
+  HILFESTELLUNG_KOMMASETZUNG: "punctuation",
 };
+
+const tagOf = (match: GrammarMatch) => LANGUAGETOOL_TAGS[match.categoryId] ?? "grammar";
 
 // Some whitespace rules sit in other categories, so they are recognised by their id.
 const isError = (match: GrammarMatch) => !NOT_ERRORS.has(match.categoryId) && !match.ruleId.includes("WHITESPACE");
@@ -132,8 +147,8 @@ const replaceCost = (a: string, b: string) => {
 };
 
 /**
- * What a fix changes, word by word: "3=einen" replaces the fourth word, "3-" removes it, "3+nicht"
- * adds a word before it. Fixes are compared by these, so it does not matter how much of the text
+ * What a fix changes, word by word: "3=einen" replaces the fourth word, "3-" removes it, "3+0=nicht"
+ * and "3+1=mehr" add two words before it, in that order. Fixes are compared by these, so it does not matter how much of the text
  * around a mistake each source quoted. Two fixes that give the same German give the same set.
  */
 function changes(text: string, span: Span, replacement: string): Set<string> {
@@ -161,17 +176,19 @@ function changes(text: string, span: Span, replacement: string): Set<string> {
   }
 
   const changed = new Set<string>();
-  for (let i = 0, j = 0; i < a.length || j < b.length; ) {
+  for (let i = 0, j = 0, added = 0; i < a.length || j < b.length; ) {
     const { replace, remove } = step(i, j);
     if (replace === cost[i]![j]) {
       if (a[i] !== b[j]) changed.add(`${start + i}=${b[j]}`);
       i++;
       j++;
+      added = 0;
     } else if (remove === cost[i]![j]) {
+      // No reset here: a removal is always read before the words added at its place.
       changed.add(`${start + i}-`);
       i++;
     } else {
-      changed.add(`${start + i}+${b[j]}`);
+      changed.add(`${start + i}+${added++}=${b[j]}`);
       j++;
     }
   }
@@ -180,15 +197,61 @@ function changes(text: string, span: Span, replacement: string): Set<string> {
 
 const contains = (all: Set<string>, part: Set<string>) => [...part].every((change) => all.has(change));
 
-interface LanguageToolFinding {
-  match: GrammarMatch;
-  /** One set of changes for each replacement that changes anything. */
-  fixes: Set<string>[];
+/** The place a change is made: "3" is the fourth word, "3+" the gap before it. */
+const position = (change: string) => /^\d+\+?/.exec(change)![0];
+const positions = (changed: Set<string>) => new Set([...changed].map(position));
+
+/** Whether a fix does part of what the Coach's does: at every place it touches, exactly the same. */
+function isPartOf(fix: Set<string>, coach: Set<string>) {
+  const touched = positions(fix);
+  return contains(coach, fix) && [...coach].every((change) => fix.has(change) || !touched.has(position(change)));
 }
 
-/** The replacement of this match that makes the most of these changes and no others, if any does. */
+interface LanguageToolFinding {
+  match: GrammarMatch;
+  /** One for each replacement that changes anything. */
+  fixes: Array<{ replacement: string; changed: Set<string> }>;
+  /**
+   * Whether it proposes one thing. For a grammar mistake LanguageTool lists every form that would be
+   * correct German ("dem Mann", "den Mann", "des Mannes"), so one of several matching the Coach says
+   * nothing. Spelling and other suggestions are different words, and any of them can match.
+   */
+  decided: boolean;
+}
+
+function findingOf(text: string, match: GrammarMatch): LanguageToolFinding {
+  const fixes = match.replacements
+    .map((replacement) => ({ replacement, changed: changes(text, match, replacement) }))
+    .filter(({ changed }) => changed.size > 0);
+  const different = new Set(fixes.map(({ changed }) => [...changed].join(" ")));
+  return { match, fixes, decided: tagOf(match) !== "grammar" || different.size === 1 };
+}
+
+/** The changes of the replacement that does the most of the Coach's fix and nothing else, if any does. */
 const agreeing = (finding: LanguageToolFinding, coach: Set<string>) =>
-  finding.fixes.filter((fix) => contains(coach, fix)).sort((a, b) => b.size - a.size)[0];
+  finding.fixes
+    .map(({ changed }) => changed)
+    .filter((fix) => isPartOf(fix, coach))
+    .sort((a, b) => b.size - a.size)[0];
+
+/** The replacement that changes only places the Coach changes, but differently, if the match has no agreeing one. */
+function differing(finding: LanguageToolFinding, coach: Set<string>) {
+  if (agreeing(finding, coach)) return undefined;
+  const places = positions(coach);
+  return finding.fixes.find(({ changed }) => [...positions(changed)].every((place) => places.has(place)));
+}
+
+/**
+ * Whether these parts of the Coach's fix give all of it: one alone, or several that share no change.
+ * LanguageTool may need several matches to say what the Coach said in one, but two that both add the
+ * same word would add it twice.
+ */
+function giveAll(parts: Set<string>[], coach: Set<string>) {
+  const distinct = [...new Map(parts.map((part) => [[...part].join(" "), part])).values()];
+  if (distinct.some((part) => part.size === coach.size)) return true;
+  const together = new Set(distinct.flatMap((part) => [...part]));
+  return together.size === coach.size && distinct.reduce((sum, part) => sum + part.size, 0) === coach.size;
+}
 
 interface CoachFinding {
   error: CoachError;
@@ -240,17 +303,18 @@ export function mergeCorrections(
 ): CorrectionResult {
   if (text !== text.normalize("NFC")) throw new Error("mergeCorrections needs text in Unicode NFC");
   if (!coachErrors && !ltMatches) return { kind: "no-feedback" };
-  const found: LanguageToolFinding[] = (ltMatches ?? []).filter(isError).map((match) => ({
-    match,
-    fixes: match.replacements.map((r) => changes(text, match, r)).filter((fix) => fix.size > 0),
-  }));
+  const found = (ltMatches ?? []).filter(isError).map((match) => findingOf(text, match));
+  const quoted = (match: GrammarMatch) => text.slice(match.offset, match.offset + match.length);
   const coach = locate(text, coachErrors ?? [], found).map((finding) => {
-    // LanguageTool may need several matches to say what the Coach said in one.
-    const confirmed = new Set(found.flatMap((f) => [...(agreeing(f, finding.changed) ?? [])]));
-    return { ...finding, sure: contains(confirmed, finding.changed) };
+    const others = found.flatMap((f) => {
+      const other = differing(f, finding.changed);
+      return other ? [{ wrong: quoted(f.match), right: other.replacement }] : [];
+    });
+    const parts = found.filter((f) => f.decided).flatMap((f) => agreeing(f, finding.changed) ?? []);
+    return { ...finding, others, sure: others.length === 0 && giveAll(parts, finding.changed) };
   });
 
-  const fromCoach: Correction[] = coach.map(({ error, span, sure }) => ({
+  const fromCoach: Correction[] = coach.map(({ error, span, sure, others }) => ({
     ...span,
     wrong: error.wrong,
     tag: error.tag,
@@ -258,17 +322,19 @@ export function mergeCorrections(
     hint: error.hint,
     right: error.right,
     rule: error.rule,
+    ...(others.length > 0 && { languageToolSays: others }),
   }));
-  // A match is left out only when a Coach fix already does what it proposes. One that proposes
-  // something else, or nothing, stays: it may be about a mistake the Coach missed.
+  // A match is left out only when a Coach item already covers it: its fix does what the match proposes,
+  // or the two change the same words differently and the item names both. One that changes other words,
+  // or nothing, stays: it may be about a mistake the Coach missed.
   const onlyLanguageTool: Correction[] = found
-    .filter((f) => !coach.some(({ changed }) => agreeing(f, changed)))
+    .filter((f) => !coach.some(({ changed }) => agreeing(f, changed) || differing(f, changed)))
     .map(({ match }) => {
-      const tag = LANGUAGETOOL_TAGS[match.categoryId] ?? "grammar";
+      const tag = tagOf(match);
       return {
         offset: match.offset,
         length: match.length,
-        wrong: text.slice(match.offset, match.offset + match.length),
+        wrong: quoted(match),
         tag,
         status: "unsure",
         ...LANGUAGETOOL_WORDS[tag][context.lang],

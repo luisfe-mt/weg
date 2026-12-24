@@ -1,58 +1,195 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
-import { getInstalledAt } from "@/lib/db";
+import type { Sublevel } from "@/content/types";
+import { GATE_UNLOCK_PERCENT, gateUnlocked, hoursLabel, summarise } from "@/engine/ledger";
+import type { L1 } from "@/ports/ai-gateway";
+import type { LedgerEntry } from "@/ports/ledger-store";
+import type { BlockKind, SessionPlan, SessionProgress } from "@/ports/session";
+import type { Services } from "./session/types";
 
-type DbStatus = { state: "checking" } | { state: "ready" } | { state: "error"; message: string };
+// The same names as the headings in Session.tsx.
+const TITLES: Record<BlockKind, string> = {
+  srs: "Words",
+  grammar: "Grammar",
+  input: "Reading",
+  speak: "Speaking",
+  write: "Writing",
+};
 
-/**
- * Scaffold of the Today screen (north star, section 5). The session planner and
- * the hours ledger are not built yet, so nothing here shows learner data.
- */
-export function Today() {
-  const [db, setDb] = useState<DbStatus>({ state: "checking" });
+/** Every explanation and message on this screen. Headings and buttons stay English. */
+const TEXT = {
+  notConnected: {
+    en: "No session can be started yet: storage is not connected.",
+    es: "Todavía no se puede empezar ninguna sesión: el almacenamiento no está conectado.",
+  },
+  loading: { en: "Loading today's session…", es: "Cargando la sesión de hoy…" },
+  noPlan: { en: "Today's session could not be built.", es: "No se ha podido preparar la sesión de hoy." },
+  unreadable: {
+    en: "Your progress could not be read. Restart Weg.",
+    es: "No se ha podido leer tu progreso. Reinicia Weg.",
+  },
+  finished: { en: "Today's session is done.", es: "La sesión de hoy está hecha." },
+  gateUnlocked: {
+    en: `You have done ${GATE_UNLOCK_PERCENT}% of the hours, so the gate of this sublevel is unlocked. The gate test itself is not built yet.`,
+    es: `Has hecho el ${GATE_UNLOCK_PERCENT}% de las horas, así que la prueba final de este subnivel está desbloqueada. La prueba todavía no está disponible.`,
+  },
+} satisfies Record<string, Record<L1, string>>;
+
+/** Both languages until the learner has chosen one. */
+function Explain({ id, l1 }: { id: keyof typeof TEXT; l1?: L1 }) {
+  return (l1 ? [l1] : (["en", "es"] as const)).map((lang) => (
+    <p key={lang} lang={lang}>
+      {TEXT[id][lang]}
+    </p>
+  ));
+}
+
+interface Stored {
+  entries: LedgerEntry[];
+  progress?: SessionProgress;
+  l1?: L1;
+}
+
+interface TodayProps {
+  services?: Services;
+  /** Today's plan, made with the progress saved so far. Missing while it is being built. */
+  plan?: SessionPlan;
+  /** The sublevel of the plan. */
+  sublevel?: Pick<Sublevel, "id" | "hoursBudget">;
+  /** Why today's session could not be built. */
+  error?: string;
+  onStart(): void;
+}
+
+/** The home screen (north star, section 5): one action, and nothing that competes with it. */
+export function Today({ services, plan, sublevel, error, onStart }: TodayProps) {
+  const [stored, setStored] = useState<Stored>();
+  const [readError, setReadError] = useState<string>();
 
   useEffect(() => {
+    if (!services) return;
     let cancelled = false;
-    getInstalledAt().then(
-      () => {
-        if (!cancelled) setDb({ state: "ready" });
+    Promise.all([
+      services.ledger.list(),
+      services.settings.get("sessionProgress"),
+      services.settings.get("explanationLanguage"),
+    ]).then(
+      ([entries, progress, l1]) => {
+        if (!cancelled) setStored({ entries, progress, l1 });
       },
       (e: unknown) => {
-        if (!cancelled) setDb({ state: "error", message: String(e) });
+        if (!cancelled) setReadError(String(e));
       },
     );
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [services]);
+
+  const l1 = stored?.l1;
+
+  if (error) return <Page alert={{ id: "noPlan", detail: error }} l1={l1} />;
+  if (readError) return <Page alert={{ id: "unreadable", detail: readError }} />;
+  if (!services) {
+    return (
+      <Page>
+        <Explain id="notConnected" />
+        <Button size="lg" disabled>
+          Start
+        </Button>
+      </Page>
+    );
+  }
+  if (!stored || !plan || !sublevel) {
+    return (
+      <Page>
+        <div role="status">
+          <Explain id="loading" l1={l1} />
+        </div>
+      </Page>
+    );
+  }
+
+  const { totalSeconds } = summarise(stored.entries, services.clock, sublevel.id);
+  const hours = hoursLabel(totalSeconds, sublevel.hoursBudget);
+  const percent = Math.min(100, (100 * totalSeconds) / (sublevel.hoursBudget * 3600));
+  const finished = plan.blocks.every((block) => block.done);
+  // A learner who stopped inside block 1 has no finished block yet, only saved progress.
+  const { progress } = stored;
+  const started =
+    plan.blocks.some((block) => block.done) ||
+    (progress?.day === plan.day && (progress.blockIndex > 0 || progress.secondsDone > 0));
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col justify-center gap-6 p-8">
-      <header>
-        <h1 className="text-4xl font-semibold tracking-tight">Weg</h1>
-        <p className="text-muted-foreground">German, A1.1 to C1.2. One step at a time.</p>
-      </header>
-
+    <Page>
       <Card>
         <CardHeader>
-          <CardTitle>Today</CardTitle>
-          <CardDescription>No session yet: the session planner is not built.</CardDescription>
+          <CardTitle>
+            <h2>Sublevel {sublevel.id}</h2>
+          </CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          <Progress value={0} aria-label="Hours done in this sublevel" />
-          <Button size="lg" disabled>
-            Start
-          </Button>
+          <div className="flex flex-col gap-2">
+            <p className="text-lg">{hours}</p>
+            <Progress
+              value={percent}
+              aria-label="Hours done in this sublevel"
+              aria-valuenow={Math.floor(percent)}
+              aria-valuetext={hours}
+              className="*:transition-none"
+            />
+          </div>
+          {gateUnlocked(totalSeconds, sublevel.hoursBudget) && (
+            <div>
+              <Explain id="gateUnlocked" l1={l1} />
+            </div>
+          )}
+          <ol aria-label="Today's blocks" className="flex flex-col gap-1 text-lg">
+            {plan.blocks.map((block) => (
+              <li key={block.kind} className="flex justify-between gap-4">
+                <span>{TITLES[block.kind]}</span>
+                <span className="text-muted-foreground">{`${block.minutes} min${block.done ? ", done" : ""}`}</span>
+              </li>
+            ))}
+          </ol>
+          {finished ? (
+            <div role="status" className="text-lg">
+              <Explain id="finished" l1={l1} />
+            </div>
+          ) : (
+            // Focused when it appears, so Enter starts the session.
+            <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={onStart}>
+              {started ? "Resume" : "Start"}
+            </Button>
+          )}
         </CardContent>
       </Card>
+    </Page>
+  );
+}
 
-      <p className="text-sm text-muted-foreground" role="status">
-        {db.state === "checking" && "Checking local database…"}
-        {db.state === "ready" && "Local database ready."}
-        {db.state === "error" && `Local database failed: ${db.message}`}
-      </p>
+/** The frame every state of this screen shares. */
+function Page({
+  children,
+  alert,
+  l1,
+}: {
+  children?: ReactNode;
+  alert?: { id: keyof typeof TEXT; detail: string };
+  l1?: L1;
+}) {
+  return (
+    <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col justify-center gap-6 p-8">
+      <h1 className="text-4xl font-semibold tracking-tight">Today</h1>
+      {alert && (
+        <div role="alert">
+          <Explain id={alert.id} l1={l1} />
+          <p className="text-sm text-muted-foreground">{alert.detail}</p>
+        </div>
+      )}
+      {children}
     </main>
   );
 }
