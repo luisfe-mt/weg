@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "only the two licensed sources are linked",
+  "expect": "must match pattern",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-lediglich",
+        "source": "openthesaurus",
+        "url": "https://example.org/nur"
+      }
+    ]
+  }
+}

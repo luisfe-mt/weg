@@ -1,0 +1,21 @@
+{
+  "schema": "word-pairs",
+  "why": "no pair twice, in either order",
+  "expect": "listed twice",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-lediglich",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      },
+      {
+        "a": "v-lediglich",
+        "b": "v-nur",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "notice": "checked against published sources by agents, not by a German teacher",
+  "licence": "CC-BY-SA-4.0",
+  "sources": {
+    "openthesaurus": {
+      "name": "OpenThesaurus",
+      "url": "https://www.openthesaurus.de/",
+      "licence": "CC-BY-SA-4.0",
+      "attribution": "Synonym groups from openthesaurus.de (https://www.openthesaurus.de/), used under CC BY-SA 4.0. Only whether two words share a group was taken."
+    },
+    "wiktionary": {
+      "name": "German Wiktionary",
+      "url": "https://de.wiktionary.org/",
+      "licence": "CC-BY-SA-4.0",
+      "attribution": "German Wiktionary contributors (https://de.wiktionary.org/), CC BY-SA 4.0. Only whether two words are given as synonyms was taken."
+    }
+  },
+  "pairs": [
+    {
+      "a": "v-nur",
+      "b": "v-lediglich",
+      "source": "openthesaurus",
+      "url": "https://www.openthesaurus.de/synonyme/nur"
+    },
+    {
+      "a": "v-nun",
+      "b": "v-jetzt",
+      "source": "openthesaurus",
+      "url": "https://www.openthesaurus.de/synonyme/nun",
+      "note": "an example note"
+    }
+  ],
+  "notAccepted": [
+    {
+      "a": "v-sein-verb",
+      "b": "v-lauten",
+      "verdict": "no"
+    }
+  ]
+}

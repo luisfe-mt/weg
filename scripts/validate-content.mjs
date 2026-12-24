@@ -9,6 +9,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { pairProblems, unjudgedPairs } from "./lib/word-pairs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const schemaDir = path.join(root, "schemas");
@@ -205,12 +206,20 @@ function validateJsonl(name, file, check) {
   return rows.length;
 }
 
+// Cards of every sublevel, which the word pairs name. A broken file is reported in section 4.
+const cards = new Map(
+  list(path.join(root, "curriculum"), ".json").flatMap((file) => (readJson(file).vocabulary ?? []).map((v) => [v.id, v])),
+);
+const checkWordPairs = (data, file) => pairProblems(data, cards).forEach((p) => fail(file, p));
+
 // ---- 3. Fixtures: valid ones pass, invalid ones fail ----------------------
 const exampleDir = path.join(schemaDir, "examples");
 for (const file of list(exampleDir, ".valid.json")) {
   const name = path.basename(file, ".valid.json");
   const data = readJson(file);
-  if (validate(name, data, file) && name === "sublevel") checkSublevel(data, file, { isFixture: true });
+  if (!validate(name, data, file)) continue;
+  if (name === "sublevel") checkSublevel(data, file, { isFixture: true });
+  if (name === "word-pairs") checkWordPairs(data, file);
 }
 for (const file of list(exampleDir, ".valid.jsonl")) {
   const name = path.basename(file, ".valid.jsonl");
@@ -234,6 +243,7 @@ for (const file of list(path.join(exampleDir, "invalid"), ".json")) {
   else {
     // Rules a schema cannot express are checked in code: what it reports counts as rejection.
     if (schema === "sublevel") checkSublevel(doc, file, { isFixture: true });
+    if (schema === "word-pairs") checkWordPairs(doc, file);
     reasons = errors.splice(before);
   }
   if (!reasons.length) fail(file, `should be rejected (${why}) but validates`);
@@ -268,6 +278,15 @@ for (const file of gates) {
 }
 counts["gold/gates"] = gates.length;
 
+// Its test hands in a changed copy of the list, to see that a gap in it is reported.
+const pairsFile = process.argv[2] ?? path.join(root, "data", "word-pairs", "pairs.json");
+const wordPairs = readJson(pairsFile);
+let unjudged = [];
+if (validate("word-pairs", wordPairs, pairsFile)) {
+  checkWordPairs(wordPairs, pairsFile);
+  unjudged = unjudgedPairs(wordPairs, cards);
+}
+
 // ---- Report ----------------------------------------------------------------
 console.log(`Schemas: ${schemaFiles.length}. Checks run: ${checked}.`);
 console.log(
@@ -275,6 +294,12 @@ console.log(
     `${counts["leveled_texts.jsonl"]} leveled texts, ${counts["talk_scenarios.jsonl"]} talk scenarios, ` +
     `${counts["gold/gates"]} standalone gates.`,
 );
+// A report, not a failure: a new card must not wait for the list, and until then the app does
+// not accept the pair.
+if (unjudged.length) {
+  console.log(`\n${unjudged.length} word pair(s) not judged yet (see data/word-pairs/README.md):`);
+  for (const pair of unjudged) console.log(`  ${pair}`);
+}
 if (errors.length) {
   console.error(`\n${errors.length} problem(s):`);
   for (const e of errors) console.error(`  ${e}`);

@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "both cards of the same word class",
+  "expect": "different word classes",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-sein-verb",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      }
+    ]
+  }
+}

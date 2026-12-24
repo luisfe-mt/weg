@@ -1,0 +1,14 @@
+{
+  "schema": "word-pairs",
+  "why": "a candidate that is not accepted says why",
+  "expect": "/notAccepted/0/verdict",
+  "patch": {
+    "notAccepted": [
+      {
+        "a": "v-sein-verb",
+        "b": "v-lauten",
+        "verdict": "same"
+      }
+    ]
+  }
+}

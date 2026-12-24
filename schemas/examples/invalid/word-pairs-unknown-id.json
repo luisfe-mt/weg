@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "a card that is not in curriculum/",
+  "expect": "v-gibt-es-nicht is not in curriculum",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-gibt-es-nicht",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "word-pairs",
+  "why": "a pair cannot also be not accepted",
+  "expect": "listed twice",
+  "patch": {
+    "notAccepted": [
+      {
+        "a": "v-lediglich",
+        "b": "v-nur",
+        "verdict": "no"
+      }
+    ]
+  }
+}

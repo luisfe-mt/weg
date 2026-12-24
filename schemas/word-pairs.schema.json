@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luisfe-mt/weg/schemas/word-pairs.schema.json",
+  "title": "Weg word pairs",
+  "description": "data/word-pairs/pairs.json: vocabulary cards for which either word is a right answer. A pair is not transitive.",
+  "type": "object",
+  "properties": {
+    "notice": { "const": "checked against published sources by agents, not by a German teacher" },
+    "licence": { "const": "CC-BY-SA-4.0" },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "openthesaurus": { "$ref": "#/$defs/source" },
+        "wiktionary": { "$ref": "#/$defs/source" }
+      },
+      "required": ["openthesaurus", "wiktionary"],
+      "additionalProperties": false
+    },
+    "pairs": { "type": "array", "items": { "$ref": "#/$defs/pair" } },
+    "notAccepted": {
+      "description": "Candidates that were judged and are not pairs, so that only new ones are reported.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "a": { "$ref": "#/$defs/cardId" },
+          "b": { "$ref": "#/$defs/cardId" },
+          "verdict": { "enum": ["no", "doubtful", "unconfirmed"] }
+        },
+        "required": ["a", "b", "verdict"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["notice", "licence", "sources", "pairs", "notAccepted"],
+  "additionalProperties": false,
+  "$defs": {
+    "cardId": { "type": "string", "pattern": "^v-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "source": {
+      "type": "object",
+      "properties": {
+        "name": { "$ref": "common.schema.json#/$defs/text" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "licence": { "const": "CC-BY-SA-4.0" },
+        "attribution": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "required": ["name", "url", "licence", "attribution"],
+      "additionalProperties": false
+    },
+    "pair": {
+      "type": "object",
+      "properties": {
+        "a": { "$ref": "#/$defs/cardId" },
+        "b": { "$ref": "#/$defs/cardId" },
+        "source": { "enum": ["openthesaurus", "wiktionary"] },
+        "url": {
+          "description": "The page that confirms the pair. Only these two sites may be named.",
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://(www\\.openthesaurus\\.de|de\\.wiktionary\\.org)/"
+        },
+        "note": {
+          "description": "Where the two words cannot replace each other inside a sentence.",
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      },
+      "required": ["a", "b", "source", "url"],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "word-pairs",
+  "why": "the data is CC BY-SA 4.0",
+  "expect": "/licence",
+  "patch": {
+    "licence": "original"
+  }
+}

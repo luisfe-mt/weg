@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "no word paired with itself",
+  "expect": "paired with itself",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-nur",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      }
+    ]
+  }
+}

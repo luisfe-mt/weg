@@ -287,43 +287,6 @@ function compareNoun(
   ];
 }
 
-/** A translation is compared as a whole; the note in brackets is kept apart. */
-function sense(translation: string) {
-  const note = /\([^()]*\)/g;
-  return {
-    word: translation.replace(note, "").replace(/\s+/g, " ").trim().toLowerCase(),
-    note: (translation.match(note) ?? []).join("").toLowerCase(),
-  };
-}
-
-/** Two different notes mark two senses: "bank (money)" is not "bank (river)". */
-function sameSense(a: string, b: string): boolean {
-  const [x, y] = [sense(a), sense(b)];
-  return x.word === y.word && (!x.note || !y.note || x.note === y.note);
-}
-
-/**
- * The only place that says which words are a pair, so that either one is a right answer for the
- * other. Comparing translations is a stopgap that accepts some wrong pairs and misses many
- * synonyms; #112 replaces it with a checked list before a learner sees it.
- *
- * In both languages every translation of one word must be a translation of the other ("estar"
- * alone would make sein and liegen a pair), and in one of the two the lists must be the same
- * word for word, with notes and capitals ("Estado" is not "estado").
- */
-export function isPair(a: VocabularyItem, b: VocabularyItem): boolean {
-  if (a.pos !== b.pos) return false;
-  const languages = ["en", "es"] as const;
-  const identical = (x: string[], y: string[]) => x.every((t) => y.includes(t)) && y.every((t) => x.includes(t));
-  const within = (x: string[], y: string[]) => x.every((t) => y.some((u) => sameSense(t, u)));
-  const eitherWay = (x: string[], y: string[]) => within(x, y) || within(y, x);
-  // The identical test goes first: it is cheap and rules out almost every pair.
-  return (
-    languages.some((l) => identical(a.translations[l], b.translations[l])) &&
-    languages.every((l) => eitherWay(a.translations[l], b.translations[l]))
-  );
-}
-
 /** Whether `typed` is this word, with no slip. A noun may come without article and plural. */
 function isWord(typed: string, item: VocabularyItem): boolean {
   const same = (a: string, b: string) => fold(a) === fold(b);
@@ -349,6 +312,12 @@ export type TypedGrade =
   | { otherWord: VocabularyItem };
 
 /**
+ * Whether either card's word is a right answer to the other card. The engine does not judge this
+ * itself: the app passes the checked list (src/content/word-pairs.ts).
+ */
+export type IsPair = (a: VocabularyItem, b: VocabularyItem) => boolean;
+
+/**
  * `others` is required: without it "kein" would pass for "ein". Build it with `otherLemmas`.
  * `course` is the vocabulary of every sublevel, where another right word is looked up.
  */
@@ -357,6 +326,7 @@ export function gradeTyped(
   answer: string,
   others: ReadonlySet<string>,
   course: readonly VocabularyItem[],
+  isPair: IsPair,
 ): TypedGrade {
   const whole = normaliseAnswer(answer);
   let typed = whole;
