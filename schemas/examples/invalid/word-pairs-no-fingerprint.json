@@ -1,0 +1,15 @@
+{
+  "schema": "word-pairs",
+  "why": "a pair records what it was judged with",
+  "expect": "judged",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-lediglich",
+        "source": "openthesaurus",
+        "url": "https://www.openthesaurus.de/synonyme/nur"
+      }
+    ]
+  }
+}

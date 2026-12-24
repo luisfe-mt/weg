@@ -1,0 +1,17 @@
+{
+  "schema": "word-pairs",
+  "why": "only the two other relations are named; synonyms have no field",
+  "expect": "/pairs/0/relation",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-darin",
+        "b": "v-drin",
+        "source": "wiktionary",
+        "url": "https://de.wiktionary.org/wiki/darin",
+        "relation": "synonym",
+        "judged": "0123456789"
+      }
+    ]
+  }
+}

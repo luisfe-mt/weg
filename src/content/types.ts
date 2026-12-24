@@ -98,7 +98,7 @@ interface VocabularyBase {
 // `pos` decides which other fields exist.
 export type VocabularyItem = VocabularyBase &
   (
-    | { pos: "noun"; article: "der" | "die" | "das"; plural: string | null; pluralOnly?: boolean }
+    | { pos: "noun"; article: "der" | "die" | "das"; plural: string | null; pluralOnly?: boolean; adjectival?: boolean }
     | { pos: "verb"; verb: VerbForms }
     | {
         pos:

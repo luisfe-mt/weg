@@ -63,7 +63,7 @@ describe("the word pairs", () => {
     });
   });
 
-  it("has every listed pair accepted by gradeTyped, both ways, but for two spellings of one adverb", () => {
+  it("has every listed pair accepted by gradeTyped, both ways, listed spellings included", () => {
     const byId = new Map(vocabulary.map((v) => [v.id, v]));
     const notTaken = data.pairs
       .flatMap(({ a, b }) => [
@@ -74,9 +74,34 @@ describe("the word pairs", () => {
         const grade = gradeTyped(byId.get(own!)!, germanForm(byId.get(other!)!), new Set(), vocabulary, isPair);
         return !("otherWord" in grade && grade.otherWord.id === other);
       });
-    // These stay "nearly right" (a typo), as two spellings of one word.
-    expect(notTaken.map(([own]) => own).sort()).toEqual(["v-darin", "v-drin", "v-gern", "v-gerne", "v-vorn", "v-vorne"]);
+    expect(notTaken).toEqual([]);
   }, 30_000);
+
+  it.each([
+    ["gern", "gerne"],
+    ["vorn", "vorne"],
+    ["darin", "drin"],
+  ])("counts %s and %s as right on each other's card", (one, two) => {
+    for (const [own, typed] of [[one, two], [two, one]] as const) {
+      const others = new Set([one, two]);
+      expect(gradeTyped(card(own), typed, others, vocabulary, isPair)).toEqual({ otherWord: card(typed) });
+    }
+  });
+
+  it("says where German Wiktionary does not call the two words synonyms", () => {
+    const related = data.pairs.flatMap((p) => ("relation" in p ? [[p.a, p.b, p.relation]] : []));
+    expect(related).toEqual([
+      ["v-darin", "v-drin", "side-form"],
+      ["v-genehmigen", "v-bewilligen", "related-meaning"],
+    ]);
+    expect(data.sources.wiktionary.attribution).toContain("relation");
+  });
+
+  it("knows every noun declined like an adjective", () => {
+    const flagged = vocabulary.filter((v) => v.pos === "noun" && v.adjectival).map((v) => v.lemma);
+    expect(flagged).toHaveLength(23);
+    expect(flagged).toEqual(expect.arrayContaining(["Geflüchteter", "Vorgesetzter", "Arbeitsloser", "Vortragende"]));
+  });
 
   it("goes by card, not by word", () => {
     const check = pairCheck([{ a: "v-nur", b: "v-lediglich" }]);

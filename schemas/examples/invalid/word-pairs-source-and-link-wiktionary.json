@@ -1,0 +1,16 @@
+{
+  "schema": "word-pairs",
+  "why": "the link is on the source's own site",
+  "expect": "/pairs/0/url",
+  "patch": {
+    "pairs": [
+      {
+        "a": "v-nur",
+        "b": "v-lediglich",
+        "source": "wiktionary",
+        "url": "https://www.openthesaurus.de/synonyme/nur",
+        "judged": "0123456789"
+      }
+    ]
+  }
+}

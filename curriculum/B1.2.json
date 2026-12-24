@@ -10711,6 +10711,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Verletzte",
+      "adjectival": true,
       "themes": [
         "mobilitaet"
       ],
@@ -10763,6 +10764,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Abgeordnete",
+      "adjectival": true,
       "themes": [
         "ehrenamt-gesellschaft"
       ],
@@ -11144,6 +11146,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Auszubildende",
+      "adjectival": true,
       "themes": [
         "arbeitsalltag"
       ],
@@ -12436,6 +12439,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Geflüchtete",
+      "adjectival": true,
       "themes": [
         "ehrenamt-gesellschaft"
       ],
@@ -13292,6 +13296,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Studierende",
+      "adjectival": true,
       "themes": [
         "studium-forschung"
       ],
@@ -14216,6 +14221,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Reisende",
+      "adjectival": true,
       "themes": [
         "mobilitaet"
       ],

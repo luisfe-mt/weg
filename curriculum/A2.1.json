@@ -5663,6 +5663,7 @@
       "pos": "noun",
       "article": "der",
       "plural": "Jugendliche",
+      "adjectival": true,
       "translations": {
         "en": [
           "young person",
