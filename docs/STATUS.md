@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #41 (lesson 1 end to end) and #152 (reading text: only words the learner knows). **Paused:** #92 (PR #144), after two failed reviews. **Next up:** #140, #146 (once the PR of #41 is merged), #148, #130, #116, #97 and #101.
+**In progress:** #41 (lesson 1 end to end) and #152 (reading text: at most 900 known words, PR #153). **Paused:** #92 (PR #144), after two failed reviews. **Next up:** #140, #146 (once the PR of #41 is merged), #148, #130, #116, #97 and #101.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -57,7 +57,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
 | #146 | After lesson 1: closing the app, offline switch and other gaps | #41 | todo |
 | #148 | Time spent keeps its own day after a time zone change | #145 | todo |
-| #152 | Reading text: offer the model only words the learner knows | #145 | in progress |
+| #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | in progress |
 
 ## Speak + write
 
@@ -102,7 +102,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. On `main` the request offers 404 words of A2.2, and on day 1 the learner does not know 391 of them. In the stored replies, 0 of 10 A2.2 texts per model would pass for that learner. #152 fixes the word list. PR #144 (#92) corrects the request and the scoring of the evals, but failed review twice and is paused. No tokens were spent. Before a full run of about 3 days, the evals must measure a learner at the start of a sublevel, and #140 and #152 must be merged.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, but failed review twice and is paused. No tokens were spent. Before a full run of about 3 days, the evals must measure a learner at the start of a sublevel, and #140 and #152 must be merged. #41 does not wait for the run, but its reading block may often find no text until then.
 
 ## Open questions for LuisFe
 
