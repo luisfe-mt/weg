@@ -413,6 +413,13 @@ describe("SrsBlock, typing the German", () => {
     expect(await ratings(services)).toEqual(["good"]);
   });
 
+  it("says in Spanish when a shown word comes back", async () => {
+    await reviewing(bekommen, { l1: "es" });
+    await answer("erhalten");
+    await click("Show the word");
+    expect(said()).toContain("Volverá a tocar mañana como muy tarde.");
+  });
+
   it("types the German letters with the buttons and with Alt", async () => {
     await reviewing(kalt);
     const input = field();
