@@ -1,21 +1,23 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import type { BlockKind } from "@/ports/session";
 import { GrammarBlock } from "./session/GrammarBlock";
 import { ReadBlock } from "./session/ReadBlock";
 import { ShadowBlock } from "./session/ShadowBlock";
 import { SrsBlock } from "./session/SrsBlock";
 import { WriteBlock } from "./session/WriteBlock";
-import type { BlockProps, Lesson, Services } from "./session/types";
+import { BLOCK_TITLES, type BlockProps, type Lesson, type Services } from "./session/types";
+import { useBlockVisit } from "./session/useBlockVisit";
 
-const TITLES: Record<BlockKind, string> = {
-  srs: "Words",
-  grammar: "Grammar",
-  input: "Reading",
-  speak: "Speaking",
-  write: "Writing",
+const NOT_SAVED = {
+  en: "Your progress could not be saved, so some of this session may be missing:",
+  es: "No se ha podido guardar tu progreso, así que puede faltar parte de esta sesión:",
 };
+
+/** A held Enter key must not press the button that has just appeared under it. */
+function ignoreRepeat(event: ReactKeyboardEvent) {
+  if (event.repeat) event.preventDefault();
+}
 
 interface SessionProps {
   lesson?: Lesson;
@@ -33,8 +35,10 @@ export function Session({ lesson, services, error, onExit }: SessionProps) {
       <h1 className="text-3xl font-semibold tracking-tight">Session</h1>
       {error ? (
         <p role="alert">Today's session could not be built: {error}</p>
+      ) : services ? (
+        <p role="status">Loading today's session…</p>
       ) : (
-        <p>No session is planned yet. The session planner is not connected.</p>
+        <p>No session is planned yet: storage is not connected.</p>
       )}
       <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={onExit}>
         Back to Today
@@ -59,6 +63,15 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const block = blocks[index];
   const line = lines[index];
   const running = block !== undefined && line === undefined;
+  const visit = useBlockVisit(lesson, services, { index, running, paused, shadowLines });
+
+  // The reading block keeps the first function it is given, so this one must not change.
+  const textArrived = useRef(visit.textArrived);
+  textArrived.current = visit.textArrived;
+  const takeLines = useCallback((handed: string[]) => {
+    textArrived.current();
+    setShadowLines(handed);
+  }, []);
 
   function pause() {
     focusBeforePause.current = document.activeElement as HTMLElement | null;
@@ -91,7 +104,10 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     services,
     paused,
     secondsDone: resumed && resumed.blockIndex === index ? resumed.secondsDone : 0,
-    onDone: (summary) => setLines((all) => ({ ...all, [index]: summary })),
+    onDone: (summary) => {
+      visit.done();
+      setLines((all) => ({ ...all, [index]: summary }));
+    },
   };
 
   function renderBlock(shared: BlockProps) {
@@ -102,8 +118,11 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
         return (
           <GrammarBlock {...shared} grammar={lesson.grammar} earlierGrammar={lesson.earlierGrammar} seed={lesson.seed} />
         );
-      case "input":
-        return <ReadBlock {...shared} grammar={lesson.grammar} onShadowLines={setShadowLines} />;
+      case "input": {
+        // With every point taught, the text goes on using the last one.
+        const grammar = lesson.grammar ?? lesson.earlierGrammar.at(-1);
+        return <ReadBlock {...shared} grammar={grammar!} onShadowLines={takeLines} />;
+      }
       case "speak":
         return <ShadowBlock {...shared} lines={shadowLines} />;
       case "write":
@@ -123,14 +142,21 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
           <>
             <header className="flex items-start justify-between gap-4">
               <div>
-                <h1 className="text-3xl font-semibold tracking-tight">{TITLES[block.kind]}</h1>
+                <h1 className="text-3xl font-semibold tracking-tight">{BLOCK_TITLES[block.kind]}</h1>
                 <p className="text-muted-foreground">
                   Block {index + 1} of {blocks.length}, {block.minutes} min
                 </p>
               </div>
               {/* Hidden, not removed, so Resume can give the focus back to it. */}
               {running && (
-                <Button variant="outline" className="focus-visible:ring-ring" hidden={paused} onClick={pause}>
+                <Button
+                  variant="outline"
+                  className="focus-visible:ring-ring"
+                  hidden={paused}
+                  // A click leaves the focus in the block, so that Resume puts it back there.
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={pause}
+                >
                   Pause (Esc)
                 </Button>
               )}
@@ -157,7 +183,13 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
                 <p role="status" className="text-xl">
                   {line}
                 </p>
-                <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={() => setIndex(index + 1)}>
+                <Button
+                  size="lg"
+                  className="focus-visible:ring-ring"
+                  autoFocus
+                  onKeyDown={ignoreRepeat}
+                  onClick={() => setIndex(index + 1)}
+                >
                   Continue
                 </Button>
               </div>
@@ -167,12 +199,24 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
           <>
             <h1 className="text-3xl font-semibold tracking-tight">Session done</h1>
             <ul className="flex flex-col gap-2 text-lg">
-              {blocks.map((b, i) => lines[i] !== undefined && <li key={i}>{`${TITLES[b.kind]}: ${lines[i]}`}</li>)}
+              {blocks.map((b, i) => lines[i] !== undefined && <li key={i}>{`${BLOCK_TITLES[b.kind]}: ${lines[i]}`}</li>)}
             </ul>
-            <Button size="lg" className="self-start focus-visible:ring-ring" autoFocus onClick={onExit}>
+            <Button
+              size="lg"
+              className="self-start focus-visible:ring-ring"
+              autoFocus
+              onKeyDown={ignoreRepeat}
+              onClick={onExit}
+            >
               Back to Today
             </Button>
           </>
+        )}
+        {visit.saveError && (
+          <div role="alert">
+            <p lang={lesson.l1}>{NOT_SAVED[lesson.l1]}</p>
+            <p className="text-sm text-muted-foreground">{visit.saveError}</p>
+          </div>
         )}
       </main>
     </div>

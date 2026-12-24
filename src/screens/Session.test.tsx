@@ -15,7 +15,9 @@ import { Talk } from "./Talk";
 import { Write } from "./Write";
 
 // Today reads the database, which only exists inside the app window.
-vi.mock("./Today", () => ({ Today: () => null }));
+vi.mock("./Today", () => ({
+  Today: ({ onStart }: { onStart(): void }) => <button onClick={onStart}>Start</button>,
+}));
 
 // The real blocks are written by later tickets. These fakes test what the frame promises any block,
 // and keep what they were last given in `seen`.
@@ -181,6 +183,26 @@ describe("Session", () => {
     expect(screen.getByRole("button", { name: "Pause (Esc)" })).toHaveFocus();
   });
 
+  it("does not let a held Enter key press the buttons between blocks", () => {
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={() => {}} />);
+    click("Finish block");
+    const next = screen.getByRole("button", { name: "Continue" });
+    // false: the key's default action, which is the click, was cancelled.
+    expect(fireEvent.keyDown(next, { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(next, { key: "Enter" })).toBe(true);
+  });
+
+  it("leaves the focus in the block when Pause is clicked with the mouse", () => {
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={() => {}} />);
+    expect(fireEvent.mouseDown(screen.getByRole("button", { name: "Pause (Esc)" }))).toBe(false);
+  });
+
+  it("says it is loading until the lesson is built", () => {
+    render(<Session services={createFakeServices()} onExit={() => {}} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…");
+    expect(screen.getByRole("button", { name: "Back to Today" })).toHaveFocus();
+  });
+
   it("can be left from the pause screen", () => {
     const onExit = vi.fn();
     render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={onExit} />);
@@ -215,12 +237,14 @@ describe("screens", () => {
 describe("App", () => {
   it("switches screens from the menu, and hides the menu in a session", () => {
     render(<App />);
+    // The session is started from Today, not from the menu.
+    expect(screen.queryByRole("button", { name: "Session" })).not.toBeInTheDocument();
     for (const name of ["Path", "Talk", "Write", "Progress", "Gate", "Placement", "Settings", "Today"]) {
       click(name);
       expect(screen.getByRole("button", { name })).toHaveAttribute("aria-current", "page");
     }
 
-    click("Session");
+    click("Start");
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     click("Back to Today");
     expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-current", "page");

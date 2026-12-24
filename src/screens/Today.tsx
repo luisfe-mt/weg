@@ -6,17 +6,8 @@ import type { Sublevel } from "@/content/types";
 import { GATE_UNLOCK_PERCENT, gateUnlocked, hoursLabel, summarise } from "@/engine/ledger";
 import type { L1 } from "@/ports/ai-gateway";
 import type { LedgerEntry } from "@/ports/ledger-store";
-import type { BlockKind, SessionPlan, SessionProgress } from "@/ports/session";
-import type { Services } from "./session/types";
-
-// The same names as the headings in Session.tsx.
-const TITLES: Record<BlockKind, string> = {
-  srs: "Words",
-  grammar: "Grammar",
-  input: "Reading",
-  speak: "Speaking",
-  write: "Writing",
-};
+import type { SessionPlan, SessionProgress } from "@/ports/session";
+import { BLOCK_TITLES, type Services } from "./session/types";
 
 /** Every explanation and message on this screen. Headings and buttons stay English. */
 const TEXT = {
@@ -61,10 +52,12 @@ interface TodayProps {
   /** Why today's session could not be built. */
   error?: string;
   onStart(): void;
+  /** Builds the plan again after an error. */
+  onRetry?(): void;
 }
 
 /** The home screen (north star, section 5): one action, and nothing that competes with it. */
-export function Today({ services, plan, sublevel, error, onStart }: TodayProps) {
+export function Today({ services, plan, sublevel, error, onStart, onRetry }: TodayProps) {
   const [stored, setStored] = useState<Stored>();
   const [readError, setReadError] = useState<string>();
 
@@ -86,11 +79,22 @@ export function Today({ services, plan, sublevel, error, onStart }: TodayProps) 
     return () => {
       cancelled = true;
     };
-  }, [services]);
+    // A new plan means something was written since, so it is read again.
+  }, [services, plan]);
 
   const l1 = stored?.l1;
 
-  if (error) return <Page alert={{ id: "noPlan", detail: error }} l1={l1} />;
+  if (error) {
+    return (
+      <Page alert={{ id: "noPlan", detail: error }} l1={l1}>
+        {onRetry && (
+          <Button size="lg" className="self-start focus-visible:ring-ring" autoFocus onClick={onRetry}>
+            Try again
+          </Button>
+        )}
+      </Page>
+    );
+  }
   if (readError) return <Page alert={{ id: "unreadable", detail: readError }} />;
   if (!services) {
     return (
@@ -120,7 +124,9 @@ export function Today({ services, plan, sublevel, error, onStart }: TodayProps) 
   const { progress } = stored;
   const started =
     plan.blocks.some((block) => block.done) ||
-    (progress?.day === plan.day && (progress.blockIndex > 0 || progress.secondsDone > 0));
+    (progress?.day === plan.day &&
+      progress.sublevelId === plan.sublevelId &&
+      (progress.blockIndex > 0 || progress.secondsDone > 0));
 
   return (
     <Page>
@@ -149,7 +155,7 @@ export function Today({ services, plan, sublevel, error, onStart }: TodayProps) 
           <ol aria-label="Today's blocks" className="flex flex-col gap-1 text-lg">
             {plan.blocks.map((block) => (
               <li key={block.kind} className="flex justify-between gap-4">
-                <span>{TITLES[block.kind]}</span>
+                <span>{BLOCK_TITLES[block.kind]}</span>
                 <span className="text-muted-foreground">{`${block.minutes} min${block.done ? ", done" : ""}`}</span>
               </li>
             ))}
