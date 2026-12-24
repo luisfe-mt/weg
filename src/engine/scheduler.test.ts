@@ -1,9 +1,18 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type { Sublevel, VocabularyItem } from "../content/types";
 import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
-import { germanForm, gradeTyped, knownLemmas, newCardsForToday, otherLemmas, review } from "./scheduler";
+import {
+  germanForm,
+  gradeTyped,
+  knownLemmas,
+  meansTheSame,
+  newCardsForToday,
+  otherLemmas,
+  review,
+  type TypedGrade,
+} from "./scheduler";
 
 const base = {
   sublevel: "A2.2" as const,
@@ -251,6 +260,13 @@ describe("review", () => {
   });
 });
 
+/** For answers that must not count as another word. */
+function rated(...args: Parameters<typeof gradeTyped>) {
+  const grade = gradeTyped(...args);
+  if ("otherWord" in grade) throw new Error(`took ${grade.otherWord.lemma} as another word`);
+  return grade;
+}
+
 describe("gradeTyped", () => {
   const study = noun("Studie", "die", "Studien");
   const application = noun("Antrag", "der", "Anträge");
@@ -283,7 +299,7 @@ describe("gradeTyped", () => {
     [verb, "sich erinnern"],
     [phrase, "Guten  Morgen"],
   ])("rates %o typed as %s good", (item, typed) => {
-    expect(gradeTyped(item, typed, others)).toEqual({ rating: "good", reasons: [] });
+    expect(gradeTyped(item, typed, others, [item])).toEqual({ rating: "good", reasons: [] });
   });
 
   it.each([
@@ -301,7 +317,7 @@ describe("gradeTyped", () => {
     [verb, "errinnern", ["typo"]],
     [phrase, "Guten morgen", ["typo"]],
   ])("rates %o typed as %s hard, with the reason", (item, typed, reasons) => {
-    expect(gradeTyped(item, typed, others)).toEqual({ rating: "hard", reasons });
+    expect(gradeTyped(item, typed, others, [item])).toEqual({ rating: "hard", reasons });
   });
 
   it.each([
@@ -315,7 +331,7 @@ describe("gradeTyped", () => {
     // "sich" is only optional for a reflexive verb.
     [{ ...verb, verb: { ...verb.verb, reflexive: false } }, "sich erinnern"],
   ])("rates %o typed as %s again", (item, typed) => {
-    expect(gradeTyped(item, typed, others)).toEqual({ rating: "again", reasons: [] });
+    expect(gradeTyped(item, typed, others, [item])).toEqual({ rating: "again", reasons: [] });
   });
 
   it("gives the form to show after an answer", () => {
@@ -332,7 +348,7 @@ describe("gradeTyped", () => {
     expect(germanForm(written)).toBe("sich erinnern");
     expect(germanForm({ ...verb, verb: { ...verb.verb, reflexive: false } })).toBe("erinnern");
     for (const typed of ["sich erinnern", "erinnern"]) {
-      expect(gradeTyped(written, typed, others)).toEqual({ rating: "good", reasons: [] });
+      expect(gradeTyped(written, typed, others, [written])).toEqual({ rating: "good", reasons: [] });
     }
   });
 
@@ -353,7 +369,7 @@ describe("gradeTyped", () => {
       [week, "die wochen, die Wochen"],
       [year, "das Jahre, die Jahre"],
     ])("rates %o typed as %s again", (item, typed) => {
-      expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "again", reasons: [] });
+      expect(gradeTyped(item, typed, lemmas, [item])).toEqual({ rating: "again", reasons: [] });
     });
 
     it.each([
@@ -362,7 +378,7 @@ describe("gradeTyped", () => {
       // Only the capital is wrong, although the small word is a lemma too.
       [food, "das essen"],
     ])("rates %o typed as %s hard", (item, typed) => {
-      expect(gradeTyped(item, typed, lemmas)).toEqual({ rating: "hard", reasons: ["typo"] });
+      expect(gradeTyped(item, typed, lemmas, [item])).toEqual({ rating: "hard", reasons: ["typo"] });
     });
 
     // Both spellings of an adverb that has two: a final -e, or dar- shortened to dr-.
@@ -375,11 +391,11 @@ describe("gradeTyped", () => {
     const adverb = (lemma: string): VocabularyItem => ({ ...base, id: `v-${lemma}`, lemma, frequencyRank: 1, pos: "adverb" });
 
     it.each(variants)("rates the adverb %s typed as %s hard, although both are lemmas", (lemma, typed) => {
-      expect(gradeTyped(adverb(lemma), typed, new Set([lemma, typed]))).toEqual({ rating: "hard", reasons: ["typo"] });
+      expect(gradeTyped(adverb(lemma), typed, new Set([lemma, typed]), [])).toEqual({ rating: "hard", reasons: ["typo"] });
     });
 
     it.each(variants)("rates %s typed as %s again when it is not an adverb", (lemma, typed) => {
-      expect(gradeTyped(adjective(lemma, 1), typed, new Set([lemma, typed]))).toEqual({ rating: "again", reasons: [] });
+      expect(gradeTyped(adjective(lemma, 1), typed, new Set([lemma, typed]), [])).toEqual({ rating: "again", reasons: [] });
     });
 
     it.each([
@@ -396,7 +412,7 @@ describe("gradeTyped", () => {
       // "dr" for "dar" counts only at the start of the word.
       ["sodar", "sodr"],
     ])("rates the adverb %s typed as %s again", (lemma, typed) => {
-      expect(gradeTyped(adverb(lemma), typed, new Set([lemma, typed])).rating).toBe("again");
+      expect(rated(adverb(lemma), typed, new Set([lemma, typed]), []).rating).toBe("again");
     });
 
     it("collects the lemmas of the sublevel and the ones already known", () => {
@@ -413,6 +429,143 @@ const SAME_WORD = [
 // This fits the -e pattern although "lang" is mostly the adjective; close enough in meaning to keep.
 const ADVERB_PAIRS = [...SAME_WORD, "lange <- lang"].sort();
 
+describe("another right word", () => {
+  const word = (lemma: string, en: string[], es: string[], pos: "adverb" | "adjective" = "adverb"): VocabularyItem => ({
+    ...base,
+    id: `v-${lemma}`,
+    lemma,
+    frequencyRank: 1,
+    translations: { en, es },
+    pos,
+  });
+  const thing = (
+    lemma: string,
+    article: "der" | "die" | "das",
+    plural: string | null,
+    pluralOnly?: boolean,
+  ): VocabularyItem => ({ ...noun(lemma, article, plural, pluralOnly), translations: { en: ["company"], es: ["empresa"] } });
+  const verb = (lemma: string, reflexive = false): VocabularyItem => ({
+    ...base,
+    id: `v-${lemma}`,
+    lemma,
+    frequencyRank: 1,
+    translations: { en: ["to complain"], es: ["quejarse"] },
+    pos: "verb",
+    verb: { present3sg: "x", partizip2: "x", auxiliary: "haben", separable: false, reflexive },
+  });
+
+  const always = word("immer", ["always"], ["siempre"]);
+  const ever = word("stets", ["always"], ["siempre"]);
+  const firm = thing("Unternehmen", "das", "Unternehmen");
+  const other = thing("Firma", "die", "Firmen");
+  const people = thing("Leute", "die", "Leute", true);
+  const mass = thing("Gewerbe", "das", null);
+  const complain = verb("klagen");
+  const reflexive = verb("beschweren", true);
+  // Real words of the course that mean something else.
+  const never = word("nie", ["never"], ["nunca"]);
+  const house: VocabularyItem = { ...noun("Haus", "das", "Häuser"), translations: { en: ["house"], es: ["casa"] } };
+  const course = [always, ever, never, firm, other, people, mass, house, complain, reflexive];
+  const grade = (item: VocabularyItem, typed: string) => gradeTyped(item, typed, new Set(), course);
+
+  it.each([
+    [always, "stets", ever],
+    [always, " Stets. ", ever],
+    [firm, "die Firma, die Firmen", other],
+    [firm, "die Firma, Firmen", other],
+    [firm, "die Firma", other],
+    // Nothing is saved for this answer, so a missing article costs nothing to let through.
+    [firm, "Firma", other],
+    [firm, "die firma", other],
+    [firm, "die Leute", people],
+    [firm, "die Leute, die Leute", people],
+    [firm, "das Gewerbe", mass],
+    [complain, "sich beschweren", reflexive],
+    [complain, "beschweren", reflexive],
+    [reflexive, "klagen", complain],
+  ])("on the card %o, names %s as another word and gives no rating", (item, typed, otherWord) => {
+    expect(grade(item, typed)).toEqual({ otherWord });
+  });
+
+  it.each([
+    [always, "nie"],
+    [firm, "das Haus, die Häuser"],
+    [always, "stetz"],
+    [firm, "der Firma"],
+    [firm, "das Firma, die Firmen"],
+    [firm, "die Firma, die Firmas"],
+    [firm, "die Firmen"],
+    [firm, "die Leute, die Leuten"],
+    [firm, "das Gewerbe, die Gewerbe"],
+    [complain, "sich klagen"],
+    [reflexive, "sich klagen"],
+  ])("on the card %o, counts %s as wrong", (item, typed) => {
+    expect(grade(item, typed)).toEqual({ rating: "again", reasons: [] });
+  });
+
+  it("does not take a slip in the card's own word for another word", () => {
+    const phrase: VocabularyItem = { ...base, id: "v-gm", lemma: "Guten Morgen", frequencyRank: 1, pos: "phrase" };
+    // Two capitals wrong is past a typo, and the card itself is not "another" word.
+    expect(gradeTyped(phrase, "guten morgen", new Set(), [phrase])).toEqual({ rating: "again", reasons: [] });
+  });
+
+  it("grades an answer that is both a slip and a right word as the slip", () => {
+    const often = word("gern", ["gladly"], ["con gusto"]);
+    const variant = word("gerne", ["gladly"], ["con gusto"]);
+    expect(gradeTyped(often, "gerne", new Set(["gern", "gerne"]), [often, variant])).toEqual({
+      rating: "hard",
+      reasons: ["typo"],
+    });
+  });
+
+  it("takes a right word one letter away when it is a known word, so not a slip", () => {
+    const one = word("Abc", ["same"], ["igual"]);
+    const two = word("Abd", ["same"], ["igual"]);
+    expect(gradeTyped(one, "Abd", new Set(["Abd"]), [one, two])).toEqual({ otherWord: two });
+  });
+
+  it("leaves the rating to the next answer", () => {
+    const clock = createFixedClock();
+    const card = newCardsForToday(sublevel([always]), [], new Set(), clock, [])[0]!;
+    const first = grade(always, "stets");
+    expect(first).not.toHaveProperty("rating");
+    const second = grade(always, "immer");
+    if ("otherWord" in second) throw new Error("the card's word is not another word");
+    const answer = { item: always, answeredBy: "typed" as const, typed: "immer" };
+    expect(review(card, second.rating, clock, answer).review).toMatchObject({ rating: "good", previousState: "new" });
+  });
+
+  it("cannot be saved as a rating without looking at it first", () => {
+    // Checked by the typecheck: a rating on every grade would let a caller save it unasked.
+    expectTypeOf<TypedGrade>().not.toHaveProperty("rating");
+  });
+
+  it.each([
+    ["the same translations", ["bank"], ["banco"], ["bank"], ["banco"], true],
+    ["capitals and spaces aside", ["Bank "], ["banco"], ["bank"], ["banco"], true],
+    ["a note on one side of one language", ["bank (money)"], ["banco"], ["bank"], ["banco"], true],
+    ["different notes", ["bank (money)"], ["banco"], ["bank (river)"], ["banco"], false],
+    ["a note on one side of both languages", ["in (a language)"], ["en (un idioma)"], ["in"], ["en"], false],
+    ["the same note in both", ["live (somewhere)"], ["vivir (en)"], ["live (somewhere)"], ["vivir"], true],
+    ["a note word for word in neither", ["yes (no)"], ["sí (no)"], ["yes"], ["sí"], false],
+    ["only English", ["state"], ["estado"], ["state"], ["afirmar"], false],
+    ["only Spanish", ["to be"], ["estar"], ["to lie"], ["estar"], false],
+    ["more translations of one word", ["to begin"], ["empezar"], ["to begin"], ["empezar", "comenzar"], true],
+    ["more translations of each", ["end", "finish"], ["fin"], ["end", "close"], ["fin"], false],
+    ["a capital that changes the sense", ["state"], ["Estado"], ["condition", "state"], ["estado"], false],
+    ["only a side meaning of one", ["state"], ["estado"], ["constitution", "state"], ["constitución", "estado"], false],
+    ["only a side meaning, the other way round", ["constitution", "state"], ["constitución", "estado"], ["state"], ["estado"], false],
+    ["main meanings listed by both", ["end", "close"], ["fin"], ["close", "end"], ["fin"], true],
+    ["part of a translation", ["to take"], ["tomar"], ["to take part"], ["tomar parte"], false],
+  ])("compares %s", (_, en, es, otherEn, otherEs, same) => {
+    expect(meansTheSame(word("a", en, es), word("b", otherEn, otherEs))).toBe(same);
+  });
+
+  it("needs the same part of speech", () => {
+    expect(meansTheSame(always, word("ständig", ["always"], ["siempre"], "adjective"))).toBe(false);
+  });
+});
+
 describe("every word in curriculum/", () => {
   const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
 
@@ -423,7 +576,7 @@ describe("every word in curriculum/", () => {
       const wrong: string[] = [];
       for (const item of file.vocabulary) {
         const own = germanForm(item);
-        if (gradeTyped(item, own, lemmas).rating !== "good") wrong.push(`${item.id} rejects ${own}`);
+        if (rated(item, own, lemmas, file.vocabulary).rating !== "good") wrong.push(`${item.id} rejects ${own}`);
         for (const other of lemmas) {
           // A lemma that differs only in capitals (Essen, essen) is a slip of the same word.
           if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
@@ -431,7 +584,7 @@ describe("every word in curriculum/", () => {
       if (Math.abs(other.length - item.lemma.length) > 1) continue;
           const typed = own.replace(item.lemma, () => other);
           if (item.pos === "adverb" && ADVERB_PAIRS.includes(`${item.lemma} <- ${other}`)) continue;
-          if (gradeTyped(item, typed, lemmas).reasons.includes("typo")) wrong.push(`${item.id} takes ${typed}`);
+          if (rated(item, typed, lemmas, []).reasons.includes("typo")) wrong.push(`${item.id} takes ${typed}`);
         }
       }
       expect(Object.keys(files)).toHaveLength(11);
@@ -467,8 +620,231 @@ it("lets these adverbs in curriculum/ pass for another lemma", () => {
       if (other.toLowerCase() === item.lemma.toLowerCase()) continue;
       // Two letters apart in length is never a slip; skipping those keeps the test quick.
       if (Math.abs(other.length - item.lemma.length) > 1) continue;
-      if (gradeTyped(item, other, lemmas).reasons.includes("typo")) passed.add(`${item.lemma} <- ${other}`);
+      if (rated(item, other, lemmas, []).reasons.includes("typo")) passed.add(`${item.lemma} <- ${other}`);
     }
   }
   expect([...passed].sort()).toEqual(ADVERB_PAIRS);
+}, 30_000);
+
+// Every pair `meansTheSame` finds in curriculum/ today. A change to the curriculum that adds or
+// removes one fails here, so that someone reads it before a learner is told it is right.
+const SAME_MEANING = `
+Abkommen = Einigung
+Abmachung = Absprache
+Abmachung = Einigung
+Abmachung = Vereinbarung
+Absprache = Vereinbarung
+Abteilung = Fachbereich
+Allianz = Bündnis
+Angestellter = Arbeitnehmer
+Angestellter = Beschäftigter
+Anschluss = Verbindung
+Anwalt = Rechtsanwalt
+Anwender = Benutzer
+Anwender = Nutzer
+Appell = Aufruf
+Applaus = Beifall
+Arbeitnehmer = Beschäftigter
+Arbeitnehmer = Mitarbeiter
+Aufstieg = Beförderung
+Auftritt = Performance
+Augenblick = Moment
+Ausbau = Ausweitung
+Ausbau = Erweiterung
+Ausbildung = Berufsausbildung
+Auskunft = Information
+Aussage = Statement
+Ausweitung = Erweiterung
+Autor = Verfasser
+Autorin = Verfasserin
+Bedrohung = Drohung
+Beginn = Start
+Beleg = Beweis
+Benutzer = Nutzer
+Benutzung = Gebrauch
+Benutzung = Nutzung
+Bescheinigung = Zertifikat
+Beteiligung = Teilnahme
+Beweis = Nachweis
+Bewerbungsgespräch = Vorstellungsgespräch
+Beziehung = Verhältnis
+Bezug = Bezugnahme
+Bezug = Referenz
+Bezugnahme = Referenz
+Bildschirm = Display
+Branche = Sektor
+Detail = Einzelheit
+Dienstleistung = Service
+Differenz = Unterschied
+Ding = Sache
+Distanz = Entfernung
+Effekt = Wirkung
+Einführung = Einleitung
+Einigung = Vereinbarung
+Einspruch = Einwand
+Ergebnis = Resultat
+Erkrankung = Krankheit
+Erstattung = Rückerstattung
+Etage = Stock
+Etappe = Phase
+Fakt = Tatsache
+Flüchtling = Geflüchteter
+Forschungsfrage = Fragestellung
+Frucht = Obst
+Frühjahr = Frühling
+Gebrauch = Nutzung
+Geschäftsführung = Geschäftsleitung
+Gespräch = Unterhaltung
+Grundsatz = Prinzip
+Herkunft = Ursprung
+Homepage = Webseite
+Internetseite = Webseite
+Klang = Ton
+Konkurrenz = Wettbewerb
+Kooperation = Zusammenarbeit
+Krankenwagen = Rettungswagen
+Künstler = Künstlerin
+Lastkraftwagen = Lastwagen
+Lied = Song
+Magazin = Zeitschrift
+Mannschaft = Team
+Mittelpunkt = Zentrum
+Organisator = Veranstalter
+Preisnachlass = Rabatt
+Realität = Wirklichkeit
+Redebeitrag = Wortbeitrag
+Referent = Referentin
+Teilnehmer = Teilnehmerin
+Tendenz = Trend
+Tool = Werkzeug
+Unterbringung = Unterkunft
+Verspätung = Verzögerung
+Veränderung = Änderung
+Volkswirt = Ökonom
+Vorfall = Zwischenfall
+Webseite = Website
+Zugang = Zugriff
+Zuhörer = Zuhörerin
+abdecken = bedecken
+ablehnen = zurückweisen
+abschicken = verschicken
+allzu = zu
+anbieten = bieten
+anfangen = beginnen
+ankommen = eintreffen
+ankündigen = verkünden
+anrichten = bereiten
+anstatt = statt
+anzweifeln = bezweifeln
+aufladen = laden
+ausbauen = erweitern
+ausgeglichen = ausgewogen
+ausprobieren = testen
+bedrohen = drohen
+beeindruckend = eindrucksvoll
+beenden = enden
+befürchten = fürchten
+beinahe = fast
+beinahe = nahezu
+beinhalten = enthalten
+belaufen = betragen
+benutzen = verwenden
+benötigen = brauchen
+bereits = schon
+beschließen = entscheiden
+beschränken = einschränken
+beträchtlich = erheblich
+bevor = ehe
+bezahlen = zahlen
+binnen = innerhalb
+buchen = reservieren
+darin = drin
+dennoch = trotzdem
+derzeitig = jetzig
+deshalb = deswegen
+durchführen = realisieren
+effektiv = wirksam
+eigenständig = unabhängig
+einschließlich = inklusive
+empfangen = erhalten
+erfassen = registrieren
+erneut = nochmal
+erneut = wieder
+eventuell = womöglich
+fair = gerecht
+fast = nahezu
+fliehen = flüchten
+folgend = nachfolgend
+fraglich = zweifelhaft
+garantieren = gewährleisten
+geeignet = passend
+gewinnen = siegen
+gucken = schauen
+immer = stets
+immerhin = wenigstens
+immerhin = zumindest
+jetzt = nun
+konstant = stetig
+kostenfrei = kostenlos
+letztendlich = letztlich
+liefern = zustellen
+lokal = örtlich
+machen = tun
+medizinisch = ärztlich
+meist = meistens
+mindestens = wenigstens
+mindestens = zumindest
+möglicherweise = womöglich
+nie = niemals
+notwendig = nötig
+oft = oftmals
+ohnehin = sowieso
+organisieren = veranstalten
+prompt = umgehend
+putzen = reinigen
+reduzieren = verringern
+seitdem = seither
+sofortig = umgehend
+streng = strikt
+stützen = unterstützen
+super = toll
+teils = teilweise
+trauen = vertrauen
+unterschiedlich = verschieden
+unterschreiben = unterzeichnen
+vernichten = zerstören
+verändern = ändern
+vorn = vorne
+wenigstens = zumindest
+wirtschaftlich = ökonomisch
+wofür = wozu
+worum = worüber
+`;
+// Pairs a reviewer should not trust. Their translations do not tell the two senses apart, so only
+// a note in curriculum/ can.
+const DOUBTFUL = [
+  "Hauptstadt = Kapital", // wrong: a capital city, and capital as money
+  "Interesse = Zins", // wrong: interest in something, and interest on money
+  "Veränderung = Wechsel", // a change, and a switch
+  "wechseln = ändern", // to switch, and to alter
+  "Werkstatt = Workshop", // a garage or craft shop, and mostly a training event
+  "anerkennen = erkennen", // to acknowledge, and to identify
+  "fortsetzen = weitergehen", // to continue something, and to go on
+  "heraus = hinaus", // out towards the speaker, and out away from them
+  "Hitze = Wärme", // heat, and warmth
+  "Moment = Zeitpunkt", // a moment, and a point in time
+  "außen = draußen", // on the outside, and outdoors
+  "eigenständig = selbstständig", // the second also means self-employed
+];
+
+it("takes exactly these pairs in curriculum/ for the same word", () => {
+  const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
+  const vocabulary = Object.values(files).flatMap((file) => file.vocabulary);
+  const found = vocabulary.flatMap((a, i) =>
+    vocabulary
+      .slice(i + 1)
+      .filter((b) => meansTheSame(a, b))
+      .map((b) => [a.lemma, b.lemma].sort().join(" = ")),
+  );
+  expect(found.sort()).toEqual([...SAME_MEANING.trim().split("\n"), ...DOUBTFUL].sort());
 }, 30_000);
