@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #134 (card answers, PR #137, second review; merges before #34), #34 (vocabulary block, PR #138, in review), #92 (Generator request and evals with the rules of the app), #132 (clearer messages for a refused key or an outage). **Next up:** #130, #140, #97, #101, then #116 (after #34) and #41.
+**In progress:** #145 (groundwork for lesson 1, PR #147, fixes after the first review) and #92 (Generator request and evals with the rules of the app, PR #144, first review). **Next up:** #41 as soon as #147 is merged. Then #146, #148, #130, #140, #97, #101 and #116.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -30,14 +30,14 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #31 | App shell: navigation, Session frame and screen placeholders | #19 | done (PR #74) |
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
 | #33 | Rust: German speech with the voice built into Windows | #19 | done (PR #120) |
-| #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100, #112, #134 | in progress |
+| #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100, #112, #134 | done (PR #138) |
 | #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | done (PR #106) |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | done (PR #115) |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | done (PR #123) |
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | done (PR #118) |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112, #119, #134 | todo |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | todo |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32 | in progress |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
@@ -51,9 +51,12 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | done (PR #131) |
 | #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
 | #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
-| #132 | Settings: clearer message for a kept key, and rare save cases | #105 | in progress |
-| #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | in progress |
+| #132 | Settings: clearer message for a kept key, and rare save cases | #105 | done (PR #143) |
+| #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | todo |
+| #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | in progress |
+| #146 | After lesson 1: closing the app, offline switch and other gaps | #41 | todo |
+| #148 | Time spent keeps its own day after a time zone change | #145 | todo |
 
 ## Speak + write
 
@@ -90,6 +93,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
 | #124 | Content: verb cards whose example uses a separable verb | none | todo |
 | #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | todo |
+| #149 | Known words follow a corrected sublevel | #59, #145 | todo |
 
 ## Without a milestone
 
@@ -97,10 +101,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 measures it and fixes the request if the score stays below the bar.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. #92 fixes the request and the scoring. Its plan: review PR #144, run a sample of 30 texts on qwen3.8-27b and gpt-oss-120b, then a full run of about 3 days inside the free daily limit. PR #144 merges only after a full run that passes the bar. #41 does not wait for it.
 
 ## Open questions for LuisFe
 
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
-- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than the pairs file says; #134 fixes that. Details are on the issue.
+- **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.
