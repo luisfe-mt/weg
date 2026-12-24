@@ -1,0 +1,39 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { pairProblems, unjudgedPairs } from "./word-pairs.mjs";
+
+const card = (id: string, en: string[], es: string[], pos = "adverb") => ({ id, pos, translations: { en, es } });
+const cardsOf = (...cards: ReturnType<typeof card>[]) => new Map(cards.map((c) => [c.id, c]));
+const nothing = { pairs: [], notAccepted: [] };
+
+describe("unjudgedPairs", () => {
+  const often = card("v-oft", ["often"], ["a menudo"]);
+
+  it("reports a new card that could be a pair, in a fixed order", () => {
+    const frequently = card("v-haeufig", ["frequent", "often (formal)"], ["frecuente", "A menudo"]);
+    expect(unjudgedPairs(nothing, cardsOf(often, frequently))).toEqual(["v-haeufig + v-oft"]);
+  });
+
+  it.each(["pairs", "notAccepted"])("does not report one that is in %s, in either order", (list) => {
+    const data = { ...nothing, [list]: [{ a: "v-oft", b: "v-haeufig" }] };
+    expect(unjudgedPairs(data, cardsOf(often, card("v-haeufig", ["often"], ["a menudo"])))).toEqual([]);
+  });
+
+  it.each([
+    ["only English", card("v-x", ["often"], ["mucho"])],
+    ["only Spanish", card("v-x", ["much"], ["a menudo"])],
+    ["another word class", card("v-x", ["often"], ["a menudo"], "adjective")],
+  ])("does not report a card that shares %s", (_, other) => {
+    expect(unjudgedPairs(nothing, cardsOf(often, other))).toEqual([]);
+  });
+
+  it("finds nothing unjudged in today's curriculum", () => {
+    const vocabulary = readdirSync("curriculum").flatMap(
+      (file) => JSON.parse(readFileSync(`curriculum/${file}`, "utf8")).vocabulary,
+    );
+    const cards = new Map(vocabulary.map((c) => [c.id, c]));
+    const data = JSON.parse(readFileSync("data/word-pairs/pairs.json", "utf8"));
+    expect(unjudgedPairs(data, cards)).toEqual([]);
+    expect(pairProblems(data, cards)).toEqual([]);
+  });
+});
