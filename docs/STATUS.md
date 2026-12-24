@@ -4,7 +4,7 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
 
-**In progress:** #35 (grammar block, PR #106, review fixes), #36 (reading block), #100 (another right word on a card, PR #109, review fixes). **Blocked:** #33 (German voice, waits for LuisFe to listen to samples). **Next up:** #112 (word pairs), #38 (write block), #105, #91, #92, #96, #97, #101, and the session blocks whose dependencies are closed.
+**In progress:** #36 (reading block, PR #115, in review), #38 (write block), #100 (another right word on a card, PR #109, review fixes). **Blocked:** #33 (German voice, waits for LuisFe). **Next up:** #112 (word pairs), #34 (vocabulary block, after #100), #37 (shadowing), #105, #91, #92, #96, #97, #101, #116.
 
 States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts as in progress whatever its row says on `main`.
 
@@ -29,10 +29,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #32 | Adapter: AI gateway (roles, prompts, validation, sanitising, call log) | #19, #26, #27 | done (PR #93) |
 | #33 | Rust: German Piper TTS through sherpa-onnx, with verified model download | #19 | blocked: LuisFe listens to voice samples first |
 | #34 | Session: SRS block (type the German, self-rate the meaning) | #24, #31, #100 | todo |
-| #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | in progress |
+| #35 | Session: grammar block (explanation, examples, drills) | #25, #31 | done (PR #106) |
 | #36 | Session: reading block with tap-to-card and a typed retell | #28, #31 | in progress |
 | #37 | Session: shadowing block (model audio, repeat aloud) | #31 | todo |
-| #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | todo |
+| #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | in progress |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #92, #100, #102, #105, #112 | todo |
@@ -45,6 +45,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
 | #105 | Settings: privacy text, empty key message and small fixes | #40 | todo |
 | #112 | Vocabulary: checked list of words that mean the same | #100 | todo |
+| #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | todo |
 
 ## Speak + write
 
