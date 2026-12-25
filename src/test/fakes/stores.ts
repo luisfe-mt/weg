@@ -114,6 +114,9 @@ export function createKnownLemmas(initial: Iterable<string> = []): KnownLemmas {
     add: async (lemmas) => {
       for (const l of lemmas) known.add(l);
     },
+    remove: async (lemmas) => {
+      for (const l of lemmas) known.delete(l);
+    },
   };
 }
 

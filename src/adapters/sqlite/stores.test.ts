@@ -343,6 +343,8 @@ describe("known lemmas", () => {
     await known.add(["gehen", NASTY, "gehen"]);
     await known.add(new Set(["gehen", "Haus"]));
     expect(await known.all()).toEqual(new Set(["gehen", NASTY, "Haus"]));
+    await known.remove([NASTY, "Haus", "nicht da"]);
+    expect(await known.all()).toEqual(new Set(["gehen"]));
     expect(t.calls[0]).toMatchObject({ method: "execute", params: [JSON.stringify(["gehen", NASTY, "gehen"])] });
     expect(t.calls[0]?.sql).toBe(
       "INSERT INTO known_lemmas (lemma) SELECT value FROM json_each($1) WHERE true ON CONFLICT (lemma) DO NOTHING",

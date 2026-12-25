@@ -21,5 +21,10 @@ export function createKnownLemmas(db: GetDb = getDb): KnownLemmas {
         [JSON.stringify([...lemmas])],
       );
     },
+    remove: async (lemmas) => {
+      await (await db()).execute("DELETE FROM known_lemmas WHERE lemma IN (SELECT value FROM json_each($1))", [
+        JSON.stringify([...lemmas]),
+      ]);
+    },
   };
 }
