@@ -17,6 +17,7 @@
     "allow-grammar-check",
     "allow-transcribe",
     "allow-save-recording",
+    "allow-save-export",
     "allow-voice-status",
     "allow-synthesize-speech"
   ]

@@ -4,11 +4,11 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #169 (split separable verbs, PR #191, being corrected after its first review) and #47 (Talk screen: PR #194 connects the recording, the screen itself follows). In review or waiting for a small correction: #187 (PR #193) and #189 (PR #192). At most two builders at a time.
+**In progress:** #57 (export in PR #203, approved, waiting for a conflict with `main` to be resolved; delete all data in PR #204, approved, held for five small points) and #170 (PR #206, being corrected after its first review). At most two builders at a time.
 
-**Stopped by the two-strikes rule:** #45 (PR #172) and #54 (PR #173, three items left). What is left is short and listed on each issue; a third round needs LuisFe's yes.
+**Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left) and #50 (PR #205, part 1 of three: mostly a button to remove). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
-**Next up:** #170, #130 (after #169, they share a rule), #160 and #97. #160 and #97 share files with PR #144. In Speak + write, #49, #195 and #50 come after #47; #48 waits for #45.
+**Next up:** #202 (small points of Talk and Write), then #160 and #97, which share files with PR #144. #48 waits for #45, #53 for #48, and #113 comes before the error loop. In Full path + release, #61 can start; #207, #124 and #141 edit curriculum files and go one at a time.
 
 **Working on this computer:** the repo is on a slow hard disk (F:). Builders run only the test files, lint and validation that concern their change, and CI runs the full check for every push. Nothing is merged without it. On 25 Dec 2026 `main` failed its type check for a while: #180 was merged on a CI result from before #182, and the two did not fit together. PR #190 fixed it. Since then a branch is brought up to date with `main` and checked again before every merge.
 
@@ -58,7 +58,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | done (PR #181) |
 | #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | done (PR #131) |
 | #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
-| #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
+| #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | done (PR #200) |
 | #132 | Settings: clearer message for a kept key, and rare save cases | #105 | done (PR #143) |
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | done (PR #156) |
@@ -70,10 +70,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #158 | Content: erste is missing beside zweite and dritte | none | done (PR #161) |
 | #160 | Curriculum coverage check: same rule for known words as the app | #154 | todo |
 | #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | done (PR #165) |
-| #169 | Word lookup: a split separable verb counts as the bare verb | #101 | in progress |
-| #170 | Word lookup: a form with several base words counts as known through any of them | #101 | todo; after #169 |
-| #187 | Write block and corrections: small points left from #116 | #116, #146 | in progress: PR #193 |
-| #189 | CI: build Rust with --locked | #44 | in progress: PR #192 |
+| #169 | Word lookup: a split separable verb counts as the bare verb | #101 | done (PR #191) |
+| #170 | Word lookup: a form with several base words counts as known through any of them | #101 | in progress: PR #206, changes requested |
+| #187 | Write block and corrections: small points left from #116 | #116, #146 | done (PR #193) |
+| #189 | CI: build Rust with --locked | #44 | done (PR #192) |
 
 ## Speak + write
 
@@ -84,13 +84,14 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #44 | Rust + adapters: microphone recordings and Whisper transcription | #27, #32 | done (PR #183) |
 | #45 | Content: sound hints for Spanish and English speakers | none | blocked: PR #172 failed review twice, waits for LuisFe's yes to a third round |
 | #46 | Engine: Talk turn rules (level check, short turns, feedback after the turn) | #19, #21 | done (PR #178) |
-| #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | in progress: PR #194 is the first of two parts |
-| #195 | Transcription: say how sure the recogniser is, so a gate never judges a guess | #44 | todo |
+| #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | done (PRs #194 and #196); not tried with a real microphone |
+| #195 | Transcription: say how sure the recogniser is, so a gate never judges a guess | #44 | done (PR #201) |
+| #202 | Talk and Write: missing tests and small points from the reviews | #47, #49 | todo |
 | #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | todo |
-| #49 | Write screen: exam-format practice and gate writing tasks | #38 | todo |
-| #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | todo |
+| #49 | Write screen: exam-format practice and gate writing tasks | #38 | done (PR #199) |
+| #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | blocked: PR #205 (part 1 of 3) failed review twice, waits for LuisFe's yes to a third round |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
-| #52 | Remedial week after a failed gate | #43, #30 | todo |
+| #52 | Remedial week after a failed gate | #43, #30 | blocked: PR #198 failed review twice, waits for LuisFe's yes to a third round |
 | #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo |
 | #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
 | #184 | Gate: should an off-topic answer be able to pass? | #43 | blocked: waits for LuisFe's decision |
@@ -102,9 +103,10 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #54 | Content: placement test items A1.1 to C1.2 | none | blocked: PR #173 failed review twice, waits for LuisFe's yes to a third round |
 | #55 | Content: writing tasks for the other ten sublevels | #23 | done (PR #179) |
 | #56 | Path screen and path engine | #22, #42 | done (PR #175) |
-| #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | todo |
+| #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | in progress: PRs #203 and #204 |
 | #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | done (PR #174) |
 | #59 | Placement test | #54, #56 | todo |
+| #207 | Content: damit, dafür, darauf and other da-/wo- words are not taught | none | todo |
 | #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | todo |
 | #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | todo |
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
@@ -134,6 +136,8 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **Reading texts (#92): prepared in advance instead of written live?** The orchestrator recommends texts written and checked by agents in advance; the app picks one that fits the words the learner knows. Start with about 10 for A2.2 for LuisFe to read; all sublevels need about 66 to 110. A1.1 gets very short prepared texts. This changes two lines of the north star (the reading module and the Generator row). The other way is to keep live texts and look for a better model, which might cost money; then it must also be decided whether the app may repair a text once, as the north star says, or twice, as it does now.
 - **Sound hints (#45): a third round?** Two reviews asked for changes. About a dozen words still get a wrong hint, and one test is missing. The orchestrator recommends yes.
 - **Placement items (#54): a third round?** Two reviews asked for changes; three items are left, with proposals on the issue. The orchestrator recommends yes. The placement test (#59) waits for it.
+- **Remedial week after a failed gate (#52): a third round?** Two reviews asked for changes; one function is left, and the reviewer had missed the problem in the first round. The orchestrator recommends yes.
+- **Gate screen, part 1 (#50): a third round?** The first problems are fixed. The button for a new sitting, which the orchestrator had asked for, can be misused and deletes answers; it should go. The orchestrator recommends yes.
 - **Off-topic answers in a gate (#184).** With the rules as written, an off-topic answer with good German can pass. The orchestrator recommends that it cannot.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
