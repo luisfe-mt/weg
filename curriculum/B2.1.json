@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 7,
   "cefrLevel": "B2",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15945,30 +15945,6 @@
       },
       "sublevel": "B2.1",
       "frequencyRank": 526
-    },
-    {
-      "id": "v-wegen",
-      "lemma": "wegen",
-      "pos": "preposition",
-      "themes": [
-        "arbeits-emails"
-      ],
-      "translations": {
-        "en": [
-          "because of"
-        ],
-        "es": [
-          "a causa de",
-          "por"
-        ]
-      },
-      "example": {
-        "de": "Wegen des Umbaus ist die Bibliothek geschlossen.",
-        "en": "Because of the renovation the library is closed.",
-        "es": "A causa de las obras la biblioteca está cerrada."
-      },
-      "sublevel": "B2.1",
-      "frequencyRank": 161
     },
     {
       "id": "v-entsprechend",
