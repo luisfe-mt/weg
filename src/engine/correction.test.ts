@@ -131,7 +131,7 @@ describe("aligning the Coach with LanguageTool", () => {
     expect(shown.map((c) => c.status)).toEqual(["sure"]);
   });
 
-  it.each(["TYPOS", "CASING", "COMPOUNDING", "CONFUSED_WORDS", "PUNCTUATION"])(
+  it.each(["TYPOS", "MULTITOKEN_SPELLING", "CASING", "COMPOUNDING", "CONFUSED_WORDS", "PUNCTUATION"])(
     "is sure when any one of several %s replacements is the Coach's",
     (categoryId) => {
       const match = on(apple, "ein", { categoryId, replacements: ["eine", "einen", "einem"] });
@@ -816,5 +816,13 @@ describe("placeOf", () => {
     expect(placeOf(text, 0)).toEqual({ words: 0, after: "" });
     expect(placeOf(text, text.indexOf("komme"))).toEqual({ words: 2, after: "Hallo ich" });
     expect(placeOf(text, text.indexOf("nicht"))).toEqual({ words: 4, after: "komme heute" });
+  });
+});
+
+describe("LanguageTool's spelling categories", () => {
+  it("shows a mistake in a name of several words as spelling", () => {
+    const match = lt(0, 3, { categoryId: "MULTITOKEN_SPELLING" });
+    const result = mergeCorrections("Nju York ist groß.", [], [match], { lang: "en", sublevelId: "A1.1", clock });
+    expect(result.kind === "feedback" && result.shown.map((c) => c.tag)).toEqual(["spelling"]);
   });
 });
