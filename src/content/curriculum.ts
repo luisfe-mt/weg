@@ -50,11 +50,15 @@ function load(key: string): Sublevel {
   return parseSublevel(key.replace("../../", ""), files[key]);
 }
 
+let all: Sublevel[] | undefined;
+
 /** All sublevels in path order. Throws ContentError if any file is invalid. */
 export function listSublevels(): Sublevel[] {
-  return Object.keys(files)
+  // Checked once: checking all the files takes long enough to notice.
+  all ??= Object.keys(files)
     .map(load)
     .sort((a, b) => a.order - b.order);
+  return [...all];
 }
 
 /** One sublevel. Throws ContentError if its file is missing or invalid. */

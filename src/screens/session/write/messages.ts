@@ -22,6 +22,10 @@ export const TEXT = {
     en: "Time is up. You can still finish your text and submit it.",
     es: "Se ha acabado el tiempo. Puedes terminar tu texto y enviarlo igualmente.",
   },
+  draftUnread: {
+    en: "The text you wrote earlier could not be loaded. It is still saved.",
+    es: "No se ha podido cargar el texto que escribiste antes. Sigue guardado.",
+  },
   empty: { en: "Write something first.", es: "Primero escribe algo." },
   checking: { en: "Checking your text…", es: "Revisando tu texto…" },
   nothingChecked: {

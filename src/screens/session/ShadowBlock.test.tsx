@@ -26,9 +26,10 @@ interface Options {
   speech?: FakeSpeech;
   lines?: string[];
   l1?: L1;
+  fromExamples?: boolean;
 }
 
-async function show({ speech = createFakeSpeech(), lines = LINES, l1 = "en" }: Options = {}) {
+async function show({ speech = createFakeSpeech(), lines = LINES, l1 = "en", fromExamples }: Options = {}) {
   const onDone = vi.fn();
   const services = { ...createFakeServices(), speech };
   const block = (paused: boolean) => (
@@ -42,6 +43,7 @@ async function show({ speech = createFakeSpeech(), lines = LINES, l1 = "en" }: O
       secondsDone={0}
       onDone={onDone}
       lines={lines}
+      fromExamples={fromExamples}
     />
   );
   const view = render(block(false));
@@ -87,6 +89,17 @@ describe("ShadowBlock with a voice", () => {
     expect(screen.getByText("Line 1 of 5")).toBeInTheDocument();
     expect(screen.queryByText(LINES[1]!)).not.toBeInTheDocument();
     expect(speech.played).toEqual([]);
+  });
+
+  it.each([
+    ["en", "Today's lines are example sentences from your lessons."],
+    ["es", "Las frases de hoy son ejemplos de tus lecciones."],
+  ] as const)("says in %s that the lines are examples, only when they are", async (l1, sentence) => {
+    const { unmount } = await show({ l1, fromExamples: true });
+    expect(screen.getByText(sentence)).toBeInTheDocument();
+    unmount();
+    await show({ l1 });
+    expect(screen.queryByText(sentence)).not.toBeInTheDocument();
   });
 
   it.each(["en", "es"] as const)("says in %s what to do and that nothing is checked", async (l1) => {
