@@ -1,16 +1,23 @@
-//! The two outbound calls: the learner's AI provider and LanguageTool.
+//! The outbound calls: the learner's AI provider (chat and transcription) and LanguageTool.
 //!
 //! The WebView chooses neither a URL nor a header, and errors carry no text from the request,
 //! so nothing here can hand it a key.
 
 use std::{fs, path::Path, time::Duration};
 
-use reqwest::{Client, RequestBuilder, Response, redirect};
+use reqwest::{
+    Client, RequestBuilder, Response,
+    multipart::{Form, Part},
+    redirect,
+};
 use serde::{Deserialize, Serialize};
 use tauri::{AppHandle, Manager, State};
 use url::Url;
 
-use crate::keys::{KeyStore, Keys};
+use crate::{
+    audio::{AudioError, read_recording},
+    keys::{KeyStore, Keys},
+};
 
 const LANGUAGETOOL_URL: &str = "https://api.languagetool.org/v2/check";
 const TIMEOUT: Duration = Duration::from_secs(60);
@@ -18,6 +25,8 @@ const MAX_GRAMMAR_BYTES: usize = 20 * 1024;
 /// Far above any real answer of either service; it only stops one that would fill the memory.
 const MAX_REPLY_BYTES: usize = 5 * 1024 * 1024;
 const PROVIDER_FILE: &str = "provider.json";
+/// Also written to the call log by src/adapters/ai/transcribe.ts.
+const TRANSCRIBE_MODEL: &str = "whisper-large-v3-turbo";
 
 /// Fixed in the app; tests point it at a local server.
 pub struct Net {
@@ -50,6 +59,8 @@ pub enum NetError {
     /// Groq refused the answer of its own model because it was not JSON. Carries nothing: the
     /// reply that says so also holds what the model wrote.
     InvalidJson,
+    /// The path does not name a recording that can be read.
+    BadRecording,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
@@ -174,6 +185,39 @@ async fn chat(
     Ok(reply)
 }
 
+/// Sends one recording, and nothing else of the learner's, to be written down as German.
+async fn transcribe_recording(
+    net: &Net,
+    keys: &dyn KeyStore,
+    config_dir: &Path,
+    data_dir: &Path,
+    path: &str,
+) -> Result<Reply, NetError> {
+    let base = load_provider(config_dir).ok_or(NetError::NoKey)?;
+    let key = keys.get(&base).ok().flatten().ok_or(NetError::NoKey)?;
+    let audio = read_recording(data_dir, path).map_err(|error| match error {
+        AudioError::TooLong => NetError::TooLong,
+        AudioError::BadRequest | AudioError::Failed => NetError::BadRecording,
+    })?;
+    // A fixed file name: the provider learns nothing from it.
+    let file = Part::bytes(audio)
+        .file_name("recording.webm")
+        .mime_str("audio/webm")
+        .map_err(|_| NetError::Network)?;
+    let form = Form::new()
+        .part("file", file)
+        .text("model", TRANSCRIBE_MODEL)
+        .text("language", "de")
+        .text("response_format", "json");
+    let request = client(net.timeout)?
+        .post(format!("{base}/audio/transcriptions"))
+        .bearer_auth(&key)
+        .multipart(form);
+    let mut reply = send(request).await?;
+    reply.body = reply.body.replace(&key, "[key]");
+    Ok(reply)
+}
+
 async fn check_grammar(net: &Net, text: &str) -> Result<String, NetError> {
     if text.len() > MAX_GRAMMAR_BYTES {
         return Err(NetError::TooLong);
@@ -214,6 +258,21 @@ pub async fn ai_request(
     // Without a config folder there is no saved provider, and so no key to use.
     let dir = app.path().app_config_dir().map_err(|_| NetError::NoKey)?;
     chat(&net, keys.as_ref(), &dir, body).await
+}
+
+#[tauri::command]
+pub async fn transcribe(
+    app: AppHandle,
+    net: State<'_, Net>,
+    keys: State<'_, Keys>,
+    path: String,
+) -> Result<Reply, NetError> {
+    let config_dir = app.path().app_config_dir().map_err(|_| NetError::NoKey)?;
+    let data_dir = app
+        .path()
+        .app_data_dir()
+        .map_err(|_| NetError::BadRecording)?;
+    transcribe_recording(&net, keys.as_ref(), &config_dir, &data_dir, &path).await
 }
 
 #[tauri::command]
@@ -439,6 +498,93 @@ mod tests {
         assert_eq!(json(NetError::TooLong), r#"{"kind":"too_long"}"#);
         assert_eq!(json(NetError::TooLarge), r#"{"kind":"too_large"}"#);
         assert_eq!(json(NetError::InvalidJson), r#"{"kind":"invalid_json"}"#);
+        assert_eq!(json(NetError::BadRecording), r#"{"kind":"bad_recording"}"#);
+    }
+
+    const RECORDING: &str = "recordings/2026-12-25/0f8fad5b-d9cb-469f-a165-70867728950e.webm";
+
+    fn record(dir: &Dir, bytes: &[u8]) {
+        let file = dir.0.join(RECORDING);
+        fs::create_dir_all(file.parent().unwrap()).unwrap();
+        fs::write(file, bytes).unwrap();
+    }
+
+    fn hear(keys: &FakeKeys, dir: &Dir, path: &str) -> Result<Reply, NetError> {
+        block_on(transcribe_recording(
+            &Net::default(),
+            keys,
+            &dir.0,
+            &dir.0,
+            path,
+        ))
+    }
+
+    #[test]
+    fn sends_the_recording_as_german_to_the_providers_transcriptions() {
+        let field = |name: &str, value: &str| {
+            Matcher::Regex(format!(r#"name="{name}"\r\n\r\n{value}\r\n"#))
+        };
+        let mut server = Server::new();
+        let mock = server
+            .mock("POST", "/v1/audio/transcriptions")
+            .match_header("authorization", format!("Bearer {KEY}").as_str())
+            .match_header(
+                "content-type",
+                Matcher::Regex("^multipart/form-data; boundary=".into()),
+            )
+            .match_body(Matcher::AllOf(vec![
+                field("model", "whisper-large-v3-turbo"),
+                field("language", "de"),
+                field("response_format", "json"),
+                Matcher::Regex(r#"name="file"; filename="recording.webm""#.into()),
+                Matcher::Regex("the-sound".into()),
+            ]))
+            .with_body(format!(r#"{{"text":"Hallo {KEY}"}}"#))
+            .create();
+        let (dir, keys) = set_up("transcribe", &format!("{}/v1", server.url()));
+        record(&dir, b"the-sound");
+
+        let reply = hear(&keys, &dir, RECORDING).unwrap();
+        assert_eq!(reply.body, r#"{"text":"Hallo [key]"}"#);
+        mock.assert();
+    }
+
+    #[test]
+    fn nothing_is_sent_for_a_bad_path_a_big_file_or_without_a_key() {
+        let mut server = Server::new();
+        let mock = server.mock("POST", Matcher::Any).expect(0).create();
+        let (dir, keys) = set_up("transcribe-refused", &format!("{}/v1", server.url()));
+        record(&dir, b"sound");
+
+        assert_eq!(
+            hear(&keys, &dir, "recordings/../provider.json"),
+            Err(NetError::BadRecording)
+        );
+        assert_eq!(
+            hear(&FakeKeys::default(), &dir, RECORDING),
+            Err(NetError::NoKey)
+        );
+        record(&dir, &vec![0; crate::audio::MAX_RECORDING_BYTES + 1]);
+        assert_eq!(hear(&keys, &dir, RECORDING), Err(NetError::TooLong));
+        mock.assert();
+    }
+
+    #[test]
+    fn a_failed_transcription_is_typed_and_drops_the_body() {
+        for (status, expected) in [
+            (429, NetError::RateLimited),
+            (401, NetError::Http { status: 401 }),
+        ] {
+            let mut server = Server::new();
+            let _mock = server
+                .mock("POST", "/v1/audio/transcriptions")
+                .with_status(status)
+                .with_body(format!("bad key {KEY}"))
+                .create();
+            let (dir, keys) = set_up("transcribe-status", &format!("{}/v1", server.url()));
+            record(&dir, b"sound");
+            assert_eq!(hear(&keys, &dir, RECORDING), Err(expected));
+        }
     }
 
     #[test]

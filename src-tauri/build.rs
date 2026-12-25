@@ -10,6 +10,8 @@ const COMMANDS: &[&str] = &[
     "get_provider",
     "ai_request",
     "grammar_check",
+    "transcribe",
+    "save_recording",
     "voice_status",
     "synthesize_speech",
 ];
