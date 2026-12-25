@@ -56,13 +56,45 @@ describe("Path", () => {
     render(<Path services={services} />);
 
     await screen.findByRole("list", { name: "Sublevels" });
-    expect(row("A1.2")).toHaveTextContent("✓ Passed, practice score 72%, 2025-09-01");
-    expect(row("A2.1")).toHaveTextContent("✓ Passed, practice score 64%, 2025-12-20");
-    expect(row("A1.1")).toHaveTextContent("Before your start");
-    expect(row("A2.2")).toHaveTextContent("You are here");
-    expect(row("B1.1")).toHaveTextContent("Not open yet");
-    expect(screen.getByText(/la prueba final de A2\.2, que está desbloqueada/)).toBeInTheDocument();
+    expect(row("A1.2")).toHaveTextContent("✓ Superado, puntuación de práctica 72%, 2025-09-01");
+    expect(row("A2.1")).toHaveTextContent("✓ Superado, puntuación de práctica 64%, 2025-12-20");
+    expect(row("A1.1")).toHaveTextContent("Anterior a tu comienzo");
+    expect(row("A2.2")).toHaveTextContent("Estás aquí");
+    expect(row("B1.1")).toHaveTextContent("Todavía no está abierto");
+    expect(row("B1.1")).not.toHaveTextContent("Not open yet");
+    expect(screen.getByText(/La prueba final todavía no está en la aplicación/)).toBeInTheDocument();
     expect(within(canDos("A2.2")).queryByText(/I can explain a problem/)).not.toBeInTheDocument();
+  });
+
+  it("names the states in both languages until one is chosen", async () => {
+    render(<Path services={createFakeServices()} />);
+
+    await screen.findByRole("list", { name: "Sublevels" });
+    expect(within(row("A2.2")).getByText("You are here")).toHaveAttribute("lang", "en");
+    expect(within(row("A2.2")).getByText("Estás aquí")).toHaveAttribute("lang", "es");
+  });
+
+  it("says after a failed attempt that the test is not in the app, without asking for a retake", async () => {
+    const services = createFakeServices();
+    await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: 90 * 3600, sublevelId: "A2.2", skill: "srs" });
+    services.gates = gates([{ ...sitting("A2.2", 40, "2026-01-12T10:00:00.000Z"), outcome: "fail" }]);
+    render(<Path services={services} />);
+
+    await screen.findByRole("list", { name: "Sublevels" });
+    expect(screen.getByText(/The gate test is not in the app yet, so you cannot take it/)).toBeInTheDocument();
+    expect(screen.queryByText(/Next step|retake|remedial/i)).not.toBeInTheDocument();
+  });
+
+  it("says so when stored entries could not be read, since hours or a pass may be missing", async () => {
+    const services = createFakeServices();
+    services.damaged = () => ["gate_results", "ledger"];
+    render(<Path services={services} />);
+
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Some stored entries could not be read");
+    expect(alert).toHaveTextContent("No se han podido leer algunos datos guardados");
+    expect(alert).toHaveTextContent("gate_results, ledger");
+    expect(screen.getByRole("list", { name: "Sublevels" })).toBeInTheDocument();
   });
 
   it("says that the path could not be read and reads again on request", async () => {

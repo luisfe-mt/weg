@@ -69,6 +69,13 @@ describe("learningPath", () => {
     expect(steps[3]!.passed).toBeUndefined();
   });
 
+  it("keeps a pass when a later sitting of the same gate fails", () => {
+    const failed: GateSitting = { ...pass("A2.2", "2026-02-01T09:00:00.000Z", 40), outcome: "fail" };
+    const { current, steps } = path({ results: [pass("A2.2"), failed] });
+    expect(current?.id).toBe("B1.1");
+    expect(steps[3]!).toMatchObject({ state: "done", passed: { percent: 70 } });
+  });
+
   it("counts the hours left of the current sublevel only, in full hours done", () => {
     const next = path({ ledger: [hours(42.9), hours(30, "A2.1")] }).next;
     expect(next).toEqual({ kind: "sessions", sublevelId: "A2.2", hoursLeft: 58 });

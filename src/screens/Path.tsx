@@ -21,6 +21,10 @@ const TEXT = {
     en: "Your path could not be read. Try again, or restart Weg.",
     es: "No se ha podido leer tu camino. Inténtalo otra vez o reinicia Weg.",
   },
+  damaged: {
+    en: "Some stored entries could not be read, so Weg goes on without them. Nothing was deleted. Before anything else, close Weg and copy the folder io.github.luisfe-mt.weg (press Windows+R and type %APPDATA%), then report this.",
+    es: "No se han podido leer algunos datos guardados, así que Weg sigue sin ellos. No se ha borrado nada. Antes de nada, cierra Weg y copia la carpeta io.github.luisfe-mt.weg (pulsa Windows+R y escribe %APPDATA%); después avisa del problema.",
+  },
   about: {
     en: "Open a sublevel to read what it teaches. A score here is a practice score, not a certificate.",
     es: "Abre un subnivel para leer lo que enseña. La puntuación que aparece aquí es de práctica, no un certificado.",
@@ -34,9 +38,9 @@ const NEXT: Record<PathState["next"]["kind"], Record<L1, (id: string, hours: num
   },
   gate: {
     en: (id, hours) =>
-      `Next step: the gate test of ${id}, which is unlocked. The test itself is not built yet. Hours left in ${id}: ${hours}.`,
+      `You have done 90% of the hours of ${id}. The gate test is not in the app yet, so you cannot take it. Hours left in ${id}: ${hours}.`,
     es: (id, hours) =>
-      `Siguiente paso: la prueba final de ${id}, que está desbloqueada. La prueba todavía no está disponible. Horas que quedan en ${id}: ${hours}.`,
+      `Has hecho el 90% de las horas de ${id}. La prueba final todavía no está en la aplicación, así que no puedes hacerla. Horas que quedan en ${id}: ${hours}.`,
   },
   finished: {
     en: () => "You have passed the last gate. The path is complete.",
@@ -126,8 +130,16 @@ export function Path({ services }: { services?: Services }) {
 
   const { path, l1 } = shown;
   const { next } = path;
+  // Entries left out of a read can hide hours or a passed gate, so it has to be said.
+  const damaged = services.damaged?.() ?? [];
   return (
     <Page>
+      {damaged.length > 0 && (
+        <div role="alert">
+          <Explain id="damaged" l1={l1} />
+          <p className="text-sm text-muted-foreground">{damaged.join(", ")}</p>
+        </div>
+      )}
       <div className="text-lg">
         {languages(l1).map((lang) => (
           <p key={lang} lang={lang}>
@@ -147,12 +159,21 @@ export function Path({ services }: { services?: Services }) {
   );
 }
 
-function label({ state, passed }: PathStep, clock: Clock): string {
-  if (passed) {
-    // Rounded down, so that a score is never shown higher than it was.
-    return `✓ Passed, practice score ${Math.floor(passed.percent)}%, ${clock.localDay(new Date(passed.at)).key}`;
-  }
-  return { done: "", before: "Before your start", current: "You are here", ahead: "Not open yet" }[state];
+const STATES: Record<Exclude<PathStep["state"], "done">, Record<L1, string>> = {
+  before: { en: "Before your start", es: "Anterior a tu comienzo" },
+  current: { en: "You are here", es: "Estás aquí" },
+  ahead: { en: "Not open yet", es: "Todavía no está abierto" },
+};
+
+function label({ state, passed }: PathStep, lang: L1, clock: Clock): string {
+  if (state !== "done") return STATES[state][lang];
+  if (!passed) return "";
+  // Rounded down, so that a score is never shown higher than it was.
+  const percent = Math.floor(passed.percent);
+  const day = clock.localDay(new Date(passed.at)).key;
+  return lang === "en"
+    ? `✓ Passed, practice score ${percent}%, ${day}`
+    : `✓ Superado, puntuación de práctica ${percent}%, ${day}`;
 }
 
 function Step({ step, l1, clock }: { step: PathStep; l1?: L1; clock: Clock }) {
@@ -169,7 +190,11 @@ function Step({ step, l1, clock }: { step: PathStep; l1?: L1; clock: Clock }) {
       <details open={current}>
         <summary className="cursor-pointer rounded-sm focus-visible:ring-2 focus-visible:ring-ring">
           <h2 className="inline text-xl font-semibold">{sublevel.id}</h2>{" "}
-          <span className="text-muted-foreground">{label(step, clock)}</span>
+          {languages(l1).map((lang) => (
+            <span key={lang} lang={lang} className="block text-muted-foreground">
+              {label(step, lang, clock)}
+            </span>
+          ))}
         </summary>
         <ul aria-label={`What you can do after ${sublevel.id}`} className="mt-2 list-disc space-y-2 pl-5">
           {sublevel.canDo.map((canDo) => (
