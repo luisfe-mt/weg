@@ -18,11 +18,17 @@ const vocabulary = [
   { lemma: "bald", pos: "adverb" },
 ] as VocabularyItem[];
 
-const entry = { rank: 1, perMillion: 1, pos: [], genders: [], plurals: [] };
+const entry = { rank: 1, perMillion: 1, pos: [] as string[], genders: [], plurals: [] };
 const tables: LemmaTables = {
-  lemmas: new Map(["sehen", "Essen", "essen", "morgen"].map((l) => [l, entry])),
+  lemmas: new Map([
+    ...["sehen", "nehmen", "gehen", "kommen"].map((l) => [l, { ...entry, pos: ["verb"] as string[] }] as const),
+    ...["Essen", "essen", "morgen"].map((l) => [l, entry] as const),
+    ...["nach", "vor", "an"].map((l) => [l, { ...entry, pos: ["prep"] as string[] }] as const),
+  ]),
   forms: new Map([
     ["sehe", ["sehen"]],
+    ["kommt", ["kommen"]],
+    ["geht", ["gehen"]],
     ["nimmt", ["nehmen"]],
     ["gehe", ["gehen"]],
     ["freue", ["freuen"]],
@@ -40,13 +46,17 @@ describe("separable verbs", () => {
   it.each([
     ["Ich sehe das Haus an der Ecke.", "sehe", ["sehen"]],
     ["Er nimmt das Buch an der Kasse.", "nimmt", ["nehmen"]],
-    ["Ich sehe das Haus an.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an, sagt er.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an und warte.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an (heute).", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an – morgen.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an - morgen.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das Haus an.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das an, sagt er.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das an und warte.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das an (heute).", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das an – morgen.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das an - morgen.", "sehe", ["ansehen", "sehen"]],
     ["Ich gehe vor und nach der Arbeit.", "gehe", ["gehen"]],
+    // The guards of the coverage check hold on a tap too.
+    ["Ich sehe das von hier an.", "sehe", ["sehen"]],
+    ["Ich sehe das und er an.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das und er geht an.", "sehe", ["sehen"]],
     // The prefix of another clause does not belong to this verb.
     ["Ich sehe, er kommt an.", "sehe", ["sehen"]],
   ])("%s", (text, written, expected) => {
