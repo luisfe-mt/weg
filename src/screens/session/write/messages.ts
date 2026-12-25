@@ -14,10 +14,6 @@ export const TEXT = {
     en: "Offline mode is on. Correction needs a connection, so your text would be saved but not checked.",
     es: "El modo sin conexión está activado. La corrección necesita conexión, así que tu texto se guardaría sin revisar.",
   },
-  letters: {
-    en: "For ä, ö, ü and ß press Alt with a, o, u or s; add Shift for a capital.",
-    es: "Para ä, ö, ü y ß pulsa Alt con a, o, u o s; añade Shift para la mayúscula.",
-  },
   timeUp: {
     en: "Time is up. You can still finish your text and submit it.",
     es: "Se ha acabado el tiempo. Puedes terminar tu texto y enviarlo igualmente.",
