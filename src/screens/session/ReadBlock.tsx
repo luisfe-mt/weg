@@ -9,7 +9,7 @@ import { NO_NEW_TEXT, TEXT } from "./read/messages";
 import { Retell } from "./read/Retell";
 import { TextView } from "./read/TextView";
 import { WordCard, type CardStatus } from "./read/WordCard";
-import { baseWords, countWords, findItems, splitText, type Word } from "./read/words";
+import { baseWords, countWords, findItems, splitLemmas, splitText, type Word } from "./read/words";
 import type { ReadBlockProps } from "./types";
 
 /** A held Enter key must not press the button that has just appeared under it. */
@@ -104,8 +104,13 @@ export function ReadBlock(props: ReadBlockProps) {
   const text = reading?.result.kind === "text" ? reading.result : undefined;
   const lines = useMemo(() => (text ? splitText(text.text) : []), [text]);
   const unknown = useMemo(() => new Set(text?.unknown.map((u) => u.lemma)), [text]);
+  /** The base words of the word as it stands: the joined verb, for the verb of a split verb. */
+  const basesOf = (word: Word, { tables, vocabulary }: Reading) => {
+    const split = splitLemmas(word, tables, vocabulary);
+    return split.length ? split : baseWords(word, tables);
+  };
   const isNew = (word: Word) =>
-    !!reading && [word.text, ...baseWords(word, reading.tables)].some((lemma) => unknown.has(lemma));
+    !!reading && [word.text, ...basesOf(word, reading)].some((lemma) => unknown.has(lemma));
 
   function retry() {
     setReading(undefined);
@@ -302,7 +307,7 @@ export function ReadBlock(props: ReadBlockProps) {
               openWord &&
               reading && {
                 written: openWord.text,
-                bases: baseWords(openWord, reading.tables),
+                bases: basesOf(openWord, reading),
                 items: findItems(openWord, reading.tables, reading.vocabulary),
                 isNew: isNew(openWord),
               }

@@ -19,6 +19,14 @@ const tables: CoverageTables = {
     ["gehören", lemma("verb")],
     ["rufen", lemma("verb")],
     ["an", lemma("prep")],
+    ["anrufen", lemma("verb")],
+    ["ansein", lemma("verb")],
+    ["auf", lemma("prep")],
+    ["aufstehen", lemma("verb")],
+    ["stehen", lemma("verb")],
+    ["auseinandersetzen", lemma("verb")],
+    ["setzen", lemma("verb")],
+    ["zumachen", lemma("verb")],
     ["da", lemma("adv")],
     ["Ticket", lemma("noun")],
     ["Arm", lemma("noun")],
@@ -35,6 +43,7 @@ const tables: CoverageTables = {
     ["ist", ["sein"]],
     ["ging", ["gehen"]],
     ["rufe", ["rufen"]],
+    ["stehe", ["stehen"]],
     ["gehört", ["gehören", "hören"]],
     ["Sie", ["Sie"]],
     ["Arme", ["Arm"]],
@@ -91,13 +100,56 @@ describe("checkCoverage", () => {
 
   it("joins a separable verb with a prefix later in the same sentence only", () => {
     const known = ["ich", "der", "anrufen"];
-    expect(check("Ich rufe die an.", ...known).unknown).toEqual([{ lemma: "an", count: 1 }]);
+    expect(check("Ich rufe die an.", ...known)).toMatchObject({ knownShare: 1, tokenCount: 3 });
     expect(check("Ich rufe die. An!", ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
   });
 
   it.each([".", "!", "?", ":", ";", "…", "\n", " __ "])("does not join a verb to a prefix across %j", (end) => {
     const known = ["ich", "der", "da", "anrufen"];
     expect(check(`Ich rufe die${end} da an`, ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
+  });
+
+  const unknownOf = (text: string, ...known: string[]) => check(text, ...known).unknown.map((u) => u.lemma);
+
+  it("counts a split verb once, as the joined verb, not the bare one", () => {
+    expect(check("Ich rufe die an.", "ich", "der", "rufen", "an")).toMatchObject({
+      tokenCount: 3,
+      unknown: [{ lemma: "anrufen", count: 1 }],
+    });
+  });
+
+  it.each([
+    "Ich stehe auf und gehe.",
+    "Ich stehe da auf, da ging ich.",
+    "Ich stehe auf als Arm.",
+    "da und ich stehe auf",
+  ])("finds the prefix at the end of its clause in %j", (text) => {
+    expect(unknownOf(text, "ich", "stehen", "auf")).toContain("aufstehen");
+  });
+
+  it.each([
+    ["Ich stehe auf da.", "a word after it"],
+    ["Ich stehe, ich ging auf.", "another clause"],
+    ["Ich stehe und ging auf.", "another clause without a comma"],
+    ["Ich stehe auf und auf da.", "two joined prepositions"],
+    ["da Stehe ich auf", "a capital inside the sentence"],
+  ])("creates no split verb in %j: %s", (text) => {
+    expect(unknownOf(text, "ich", "stehen", "auf", "gehen", "da")).not.toContain("aufstehen");
+  });
+
+  it("joins a verb the tables lack when the learner knows it", () => {
+    expect(check("Ich rufe weg", "ich", "wegrufen").knownShare).toBe(1);
+  });
+
+  it("does not take the possessive for a verb", () => {
+    expect(unknownOf("Sein rufe an", "sein", "an")).toEqual(["anrufen"]);
+  });
+
+  it("knows auseinander as a prefix and zu inside a verb", () => {
+    expect(unknownOf("Ich setzen auseinander", "ich")).toEqual(["auseinandersetzen"]);
+    expect(unknownOf("zuzumachen")).toEqual(["zumachen"]);
+    expect(unknownOf("zuzustehen")).toEqual(["zustehen"]);
+    expect(unknownOf("zuzublau")).toEqual(["zuzublau"]);
   });
 
   it("does not join a verb to a prefix that stands before it", () => {
@@ -298,6 +350,77 @@ describe("parity with scripts/lib/lemma.mjs", () => {
         expect(engine.tokenCount, id).toBe(script.tokens);
         expect(engine.names, id).toEqual(script.names);
       }
+    }
+  });
+});
+
+// Classes of sentences for the split-verb rule, on the real tables. Each runs through both copies.
+// Sentences for testing only, not checked by a teacher.
+const SPLIT: [string, string][] = [
+  // Two base words for one form.
+  ["Wir legen den Bericht vor.", "vorlegen"],
+  ["Wir stellen einen Tisch auf.", "aufstellen"],
+  ["Sie führt den Plan aus.", "ausführen"],
+  ["Sie führt darauf zurück.", "zurückführen"],
+  // Over und, oder and commas.
+  ["Ich räume die Küche und das Bad auf.", "aufräumen"],
+  ["Er lädt Anna und Paul ein.", "einladen"],
+  ["Er lädt Freunde, Nachbarn und Kollegen ein.", "einladen"],
+  ["Ich rufe dich und deine Mutter an.", "anrufen"],
+  ["Sie steht um sechs oder sieben auf.", "aufstehen"],
+  ["Ruf doch Mama und Papa an.", "anrufen"],
+  ["Er kocht und räumt auf.", "aufräumen"],
+  ["Er steht, wie er sagt, früh auf.", "aufstehen"],
+  ["Ich rufe den Mann, der dort wohnt, an.", "anrufen"],
+  ["Ich stehe früh auf und gehe.", "aufstehen"],
+  ["Er sieht besser aus als ich.", "aussehen"],
+  ["Der See fror zu.", "zufrieren"],
+];
+// The verb that must not come out of these.
+const NOT_SPLIT: [string, string][] = [
+  ["Ich komme, weil er anruft.", "ankommen"],
+  ["Ich gehe vor und nach der Arbeit.", "vorgehen"],
+  ["Ich rufe dich, er ist auf.", "aufrufen"],
+  ["Ich rufe dich und er schläft auf.", "aufrufen"],
+  ["Ich rufe an und Paul auf.", "aufrufen"],
+  ["Die Bilder sehen gut aus.", "ausbilden"],
+  ["Ich sehe das von hier aus.", "aussehen"],
+  ["Er kommt von der Uni aus.", "auskommen"],
+  ["Er arbeitet von zu Hause aus.", "ausarbeiten"],
+  ["Es geht nach wie vor.", "vorgehen"],
+  ["Er geht ab und zu.", "zugehen"],
+  ["Ich rufe dich an um acht.", "anrufen"],
+  ["Ich rufe an, er ist auf.", "aufrufen"],
+  ["Ich rufe und du gehst an.", "anrufen"],
+  ["Sein Hund ist an.", "ansein"],
+  ["Er kocht und räumt schnell das Bad auf.", "aufkochen"],
+  ["Er bessert das und räumt auf.", "aufbessern"],
+];
+
+describe("split verbs on the real tables", () => {
+  const data = loadLemmaData();
+  const unknownOf = (text: string, known: string[]) => checkCoverage(text, new Set(known), data);
+
+  it.each(SPLIT)("reads %j as %s", (text, verb) => {
+    // Unknown, it is listed as that verb, or as its other reading; known, it is not listed.
+    const all: string[] = [];
+    checkCoverage(text, new Set([verb]), data, undefined, (w) => w.known && all.push(w.lemma!));
+    expect(all).toContain(verb);
+  });
+
+  it.each(NOT_SPLIT)("does not read %j as %s", (text, verb) => {
+    const seen: string[] = [];
+    checkCoverage(text, new Set([verb]), data, undefined, (w) => w.lemma && seen.push(w.lemma));
+    expect(seen).not.toContain(verb);
+  });
+
+  it.each([...SPLIT, ...NOT_SPLIT])("gives the same result in both copies for %j", (text, verb) => {
+    const bareKnown = [...text.matchAll(/\p{L}+/gu)].flatMap(([w]) => data.forms.get(w.toLowerCase()) ?? [w]);
+    for (const known of [[], [verb], bareKnown]) {
+      const app = unknownOf(text, known);
+      const script = scriptCoverage(text, new Set(known), data);
+      expect(app.tokenCount).toBe(script.tokens);
+      expect(app.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma)).sort()).toEqual([...script.unknown].sort());
     }
   });
 });

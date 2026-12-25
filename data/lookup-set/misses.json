@@ -1,17 +1,8 @@
 {
   "causes": [
-    { "cause": "A form the tables do not hold: zu inside a separable verb.", "results": [
-      "s17:5 zuzumachen missed",
-      "s17:5 zuzumachen named wrongly"
-    ] },
     { "cause": "A compound the tables lack, in a plural with umlaut: no ending leads back to the singular, so it is taken for a name and not counted.", "results": [
       "s44:5 Zugvögel missed",
       "s44:5 Zugvögel named wrongly"
-    ] },
-    { "cause": "auseinander is not in the lookup's list of separable prefixes.", "results": [
-      "s51:1 setzte missed",
-      "s51:1 setzte named wrongly",
-      "s51:1 setzte wrongly known"
     ] },
     { "cause": "A capitalised word no table holds is taken for a name and left out of the count.", "results": [
       "s27:8 Ostsee named wrongly",
@@ -22,29 +13,9 @@
     { "cause": "A compound the tables lack: the lookup can only name the form itself.", "results": [
       "s47:9 Urlaubsreisen named wrongly"
     ] },
-    { "cause": "A split separable verb: the bare verb counts, and is the one named.", "results": [
-      "s01:1 stehe named wrongly",
-      "s01:1 stehe wrongly known",
-      "s06:0 Rufst named wrongly",
-      "s06:0 Rufst wrongly known",
-      "s13:2 fährt named wrongly",
-      "s13:2 fährt wrongly known",
-      "s21:1 zieht named wrongly",
-      "s21:1 zieht wrongly known",
-      "s31:1 füllen named wrongly",
-      "s31:1 füllen wrongly known",
-      "s32:2 lädt named wrongly",
-      "s32:2 lädt wrongly known",
-      "s37:5 traten named wrongly",
-      "s37:5 traten wrongly known",
-      "s38:2 weist named wrongly",
-      "s38:2 weist wrongly known",
-      "s43:2 stellt named wrongly",
-      "s43:2 stellt wrongly known",
+    { "cause": "A split verb the tables lack (zufrieren): the bare verb counts, and is the one named.", "results": [
       "s46:3 fror named wrongly",
-      "s46:3 fror wrongly known",
-      "s54:2 wies named wrongly",
-      "s54:2 wies wrongly known"
+      "s46:3 fror wrongly known"
     ] },
     { "cause": "The word as written, with either capital, is a base word of its own (ich and Ich, Essen and essen, einen, aufgeräumt), and either counts; the other one may be named.", "results": [
       "s01:0 Ich named wrongly",
@@ -106,16 +77,6 @@
       "s57:5 Abkommen wrongly known",
       "s57:6 das wrongly known",
       "s58:3 erhoben wrongly known"
-    ] },
-    { "cause": "A later word of the sentence spelled like a separable prefix (aus, ein, zu, hin, vor and the rest of the list), whatever its job there, is joined to any earlier word, so a base word the text does not have counts: kommt and aus, auf and hin, die and vor.", "results": [
-      "s04:1 kommt wrongly known",
-      "s07:1 liest wrongly known",
-      "s10:2 fährt wrongly known",
-      "s18:1 ging wrongly known",
-      "s38:3 auf wrongly known",
-      "s42:3 die wrongly known",
-      "s49:3 greifen wrongly known",
-      "s52:2 sah wrongly known"
     ] },
     { "cause": "The tables file the form under a second base word too, and any one of them counts; the first one listed is named.", "results": [
       "s03:0 Am named wrongly",
