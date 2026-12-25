@@ -1,6 +1,6 @@
 // The words of a text, and what the app can say about one of them.
 import type { VocabularyItem } from "@/content/types";
-import { endsClause } from "@/engine/separable";
+import { CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "@/engine/separable";
 import type { LemmaTables } from "@/ports/lemma-source";
 
 export interface Word {
@@ -9,15 +9,15 @@ export interface Word {
   /** Position among all words of the text. */
   index: number;
   sentenceStart: boolean;
-  /** The words after it in the same clause, where a separable prefix would be. */
-  rest: string[];
+  /** The words of its sentence, clause by clause, and its place among them. */
+  clauses: string[][];
+  at: number;
 }
 
 /** A run without spaces: its punctuation stays on the same line as its word. */
 export type Chunk = Array<string | Word>;
 
 const SENTENCE_END = /[.!?:;…]/;
-const CLAUSE_END = /[.!?:;…,()–—]|^-$/;
 
 /** Lines of the text (a dialogue has one turn per line), each split at its spaces. */
 export function splitText(text: string): Chunk[][] {
@@ -26,7 +26,8 @@ export function splitText(text: string): Chunk[][] {
     .split(/\n+/)
     .filter((line) => line.trim())
     .map((line) => {
-      let clause: Word[] = [];
+      let clauses: string[][] = [[]];
+      let at = 0;
       let sentenceStart = true;
       return line
         .trim()
@@ -36,13 +37,17 @@ export function splitText(text: string): Chunk[][] {
           const chunk: Chunk = run.split(/(\p{L}+(?:-\p{L}+)*)/u).map((part, i) => {
             if (i % 2 === 0) {
               if (SENTENCE_END.test(part)) sentenceStart = true;
-              if (CLAUSE_END.test(part)) clause = [];
+              // A dash alone between two spaces ends a clause too.
+              if (CLAUSE_PUNCTUATION.test(part) || part === "-") clauses.push([]);
               return part;
             }
-            const word: Word = { text: part, index: index++, sentenceStart, rest: [] };
+            if (sentenceStart) {
+              clauses = [[]];
+              at = 0;
+            }
+            const word: Word = { text: part, index: index++, sentenceStart, clauses, at: at++ };
             sentenceStart = false;
-            for (const earlier of clause) earlier.rest.push(part);
-            clause.push(word);
+            clauses.at(-1)!.push(part);
             return word;
           });
           return chunk;
@@ -62,26 +67,30 @@ export function baseWords(word: Word, tables: LemmaTables): string[] {
   const lookUp = (form: string) => tables.forms.get(form) ?? (tables.lemmas.has(form) ? [form] : []);
   const found = spellings(word).flatMap(lookUp);
   // A capitalised word inside a sentence that no table has as written.
-  return [...new Set(found.length ? found : lookUp(lower(word.text)))];
+  const bases = found.length ? found : lookUp(lower(word.text));
+  const withZu = bases.length ? undefined : verbWithZu(lower(word.text), tables);
+  return [...new Set(withZu ? [withZu] : bases)];
+}
+
+const bare = (lemma: string) => lemma.replace(/^sich /, "");
+
+/** The joined verbs, when the word is the verb of a split verb: the same rule as the coverage check. */
+export function splitLemmas(word: Word, tables: LemmaTables, vocabulary: readonly VocabularyItem[]): string[] {
+  const lemmasOf = (text: string, first: boolean) =>
+    baseWords({ ...word, text, sentenceStart: first }, tables);
+  const taught = new Set(vocabulary.map((v) => bare(v.lemma)));
+  return splitVerbs(word.clauses, lemmasOf, taught, tables).find((s) => s.verb === word.at)?.lemmas ?? [];
 }
 
 /** The vocabulary this word may be: only those have a meaning and can be a card. */
 export function findItems(word: Word, tables: LemmaTables, vocabulary: readonly VocabularyItem[]): VocabularyItem[] {
   const forms = new Set([...spellings(word), ...baseWords(word, tables)]);
-  const prepositions = new Set(vocabulary.filter((v) => v.pos === "preposition").map((v) => v.lemma));
-  const ends = word.rest.filter((_, i) => endsClause(word.rest, i, (w) => prepositions.has(w)));
-  const split: VocabularyItem[] = [];
-  const found = vocabulary.filter((item) => {
-    const lemma = item.lemma.replace(/^sich /, "");
-    if (forms.has(lemma) || (item.pos === "noun" && item.plural === word.text)) return true;
-    // "Ich rufe dich an." is anrufen: the prefix closes the clause.
-    const joined =
-      item.pos === "verb" &&
-      item.verb.separable &&
-      ends.some((prefix) => lemma.startsWith(prefix) && forms.has(lemma.slice(prefix.length)));
-    if (joined) split.push(item);
-    return joined;
-  });
-  // A card made from a split verb is for the joined verb, not for the bare one.
-  return split.length ? split : found;
+  const split = splitLemmas(word, tables, vocabulary);
+  const joined = vocabulary.filter((v) => v.pos === "verb" && v.verb.separable && split.includes(bare(v.lemma)));
+  const written = vocabulary.filter(
+    (item) =>
+      !joined.includes(item) && (forms.has(bare(item.lemma)) || (item.pos === "noun" && item.plural === word.text)),
+  );
+  // The joined verb first. The bare one stays, so that a wrong join never hides the right card.
+  return [...joined, ...written];
 }

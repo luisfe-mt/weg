@@ -59,9 +59,20 @@ export function loadLemmaData(dir = dataDir) {
   };
 }
 
-// The split-verb rule repeats src/engine/separable.ts.
+// The split-verb rule repeats src/engine/separable.ts, which explains it.
 const JOINERS = new Set(["und", "oder", "aber", "sondern", "denn"]);
 const COMPARISONS = new Set(["als", "wie"]);
+const SUBORDINATORS = new Set([
+  "dass", "weil", "wenn", "ob", "als", "wie", "obwohl", "damit", "nachdem", "bevor", "ehe", "während", "bis", "seit",
+  "seitdem", "sobald", "solange", "falls", "indem", "sodass", "da", "was", "wer", "wo", "wann", "warum", "welche",
+  "welcher", "welches", "der", "die", "das", "den", "dem", "dessen", "deren", "denen", "ohne", "um", "anstatt", "statt",
+]);
+const SEIN = new Set(["ist", "bin", "bist", "sind", "seid", "war", "warst", "waren", "wart", "sei", "wäre", "wären"]);
+const NOT_VERB_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj", "num", "adj", "adv"]);
+const PHRASES = [
+  "nach wie vor", "von klein auf", "ab und zu", "ab und an", "nach und nach", "auf und ab", "hin und her",
+  "hin und wieder", "ein und aus", "an und aus", "vor und zurück", "durch und durch",
+].map((phrase) => ` ${phrase} `);
 const hasPos = (lemma, pos, data) => data.lemmas.get(lemma)?.pos.includes(pos) ?? false;
 
 /** Splits German text into sentences of clauses of word tokens. Digits and punctuation are dropped. */
@@ -82,33 +93,59 @@ export function tokenize(text) {
   return clausesOf(text).map((s) => s.flat());
 }
 
-/** Position of each split verb in the sentence and of its prefix. */
+/** Position of each split verb in the sentence, and of the prefixes it took. */
 function splitVerbs(clauses, known, data) {
-  const joined = new Map();
-  const prefixes = new Set();
+  const words = clauses.flat();
+  const lemmas = words.map((word, i) => candidates(word, data, { sentenceInitial: i === 0 }));
+  const mayBeVerb = (i) =>
+    (i === 0 || words[i] === lower(words[i])) &&
+    !lemmas[i].some((l) => data.lemmas.get(l)?.pos.some((pos) => NOT_VERB_POS.has(pos)));
+  const isVerbForm = (i) =>
+    SEIN.has(lower(words[i])) || (mayBeVerb(i) && lemmas[i].some((l) => hasPos(l, "verb", data)));
+  const isVerb = (l) => hasPos(l, "verb", data) || (!data.lemmas.has(l) && known.has(l));
+
+  const segments = [];
+  const found = [];
   let start = 0;
   for (const clause of clauses) {
-    let from = 0;
     clause.forEach((word, i) => {
-      if (JOINERS.has(word)) from = i + 1;
+      if (i === 0 || JOINERS.has(word)) segments.push({ from: start + i, to: start + i + 1 });
+      else segments.at(-1).to = start + i + 1;
+      const around = [clause.slice(Math.max(0, i - 2), i + 1), clause.slice(i, i + 3)].map((w) => ` ${w.join(" ")} `);
       const next = clause[i + 1];
       const ends =
-        next === undefined || COMPARISONS.has(next) || (JOINERS.has(next) && !hasPos(clause[i + 2] ?? "", "prep", data));
-      if (!SEPARABLE_PREFIXES.has(word) || !ends) return;
-      for (let v = from; v < i; v++) {
-        const written = clause[v];
-        if (written !== lower(written) && start + v !== 0) continue;
-        const cands = candidates(written, data, { sentenceInitial: start + v === 0 });
-        if (cands.some((c) => isClosedClass(c, data))) continue;
-        const verb = cands.map((c) => word + c).find((c) => hasPos(c, "verb", data) || (!data.lemmas.has(c) && known.has(c)));
-        if (verb) {
-          joined.set(start + v, verb);
-          prefixes.add(start + i);
-          return;
-        }
-      }
+        !PHRASES.some((phrase) => around.includes(phrase)) &&
+        !((word === "aus" || word === "an") && clause.slice(0, i).some((w) => lower(w) === "von")) &&
+        (next === undefined || COMPARISONS.has(next) || (JOINERS.has(next) && !hasPos(clause[i + 2] ?? "", "prep", data)));
+      if (SEPARABLE_PREFIXES.has(word) && ends) found.push({ at: start + i, segment: segments.length - 1 });
     });
     start += clause.length;
+  }
+
+  const joined = new Map();
+  const prefixes = new Set();
+  for (const { at, segment } of found) {
+    for (let s = segment; s >= 0; s--) {
+      const { from } = segments[s];
+      const to = s === segment ? at : segments[s].to;
+      if (s !== segment) {
+        if (found.some((p) => p.segment === s)) break;
+        const opener = [from, from + 1].some((i) => i < to && SUBORDINATORS.has(lower(words[i])));
+        if (s > 0 && opener && isVerbForm(to - 1)) continue;
+      }
+      let verbHere = false;
+      for (let v = from; v < to; v++) {
+        verbHere ||= isVerbForm(v);
+        if (!mayBeVerb(v)) continue;
+        const verbs = lemmas[v].map((l) => words[at] + l).filter(isVerb);
+        if (verbs.length === 0) continue;
+        joined.set(v, verbs);
+        prefixes.add(at);
+        verbHere = true;
+        break;
+      }
+      if (verbHere) break;
+    }
   }
   return { joined, prefixes };
 }
@@ -152,10 +189,10 @@ export function coverage(text, known, data) {
     clauses.flat().forEach((token, i) => {
       if (prefixes.has(i)) return;
       const verb = joined.get(i);
-      const cands = verb ? [verb] : candidates(token, data, { sentenceInitial: i === 0 });
+      const cands = verb ?? candidates(token, data, { sentenceInitial: i === 0 });
       const low = lower(token);
       const isKnown = verb
-        ? known.has(verb)
+        ? verb.some((c) => known.has(c))
         : known.has(token) ||
           known.has(low) ||
           cands.some((c) => known.has(c)) ||

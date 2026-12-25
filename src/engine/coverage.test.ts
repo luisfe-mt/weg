@@ -353,3 +353,74 @@ describe("parity with scripts/lib/lemma.mjs", () => {
     }
   });
 });
+
+// Classes of sentences for the split-verb rule, on the real tables. Each runs through both copies.
+// Sentences for testing only, not checked by a teacher.
+const SPLIT: [string, string][] = [
+  // Two base words for one form.
+  ["Wir legen den Bericht vor.", "vorlegen"],
+  ["Wir stellen einen Tisch auf.", "aufstellen"],
+  ["Sie führt den Plan aus.", "ausführen"],
+  ["Sie führt darauf zurück.", "zurückführen"],
+  // Over und, oder and commas.
+  ["Ich räume die Küche und das Bad auf.", "aufräumen"],
+  ["Er lädt Anna und Paul ein.", "einladen"],
+  ["Er lädt Freunde, Nachbarn und Kollegen ein.", "einladen"],
+  ["Ich rufe dich und deine Mutter an.", "anrufen"],
+  ["Sie steht um sechs oder sieben auf.", "aufstehen"],
+  ["Ruf doch Mama und Papa an.", "anrufen"],
+  ["Er kocht und räumt auf.", "aufräumen"],
+  ["Er steht, wie er sagt, früh auf.", "aufstehen"],
+  ["Ich rufe den Mann, der dort wohnt, an.", "anrufen"],
+  ["Ich stehe früh auf und gehe.", "aufstehen"],
+  ["Er sieht besser aus als ich.", "aussehen"],
+  ["Der See fror zu.", "zufrieren"],
+];
+// The verb that must not come out of these.
+const NOT_SPLIT: [string, string][] = [
+  ["Ich komme, weil er anruft.", "ankommen"],
+  ["Ich gehe vor und nach der Arbeit.", "vorgehen"],
+  ["Ich rufe dich, er ist auf.", "aufrufen"],
+  ["Ich rufe dich und er schläft auf.", "aufrufen"],
+  ["Ich rufe an und Paul auf.", "aufrufen"],
+  ["Die Bilder sehen gut aus.", "ausbilden"],
+  ["Ich sehe das von hier aus.", "aussehen"],
+  ["Er kommt von der Uni aus.", "auskommen"],
+  ["Er arbeitet von zu Hause aus.", "ausarbeiten"],
+  ["Es geht nach wie vor.", "vorgehen"],
+  ["Er geht ab und zu.", "zugehen"],
+  ["Ich rufe dich an um acht.", "anrufen"],
+  ["Ich rufe an, er ist auf.", "aufrufen"],
+  ["Ich rufe und du gehst an.", "anrufen"],
+  ["Sein Hund ist an.", "ansein"],
+  ["Er kocht und räumt schnell das Bad auf.", "aufkochen"],
+  ["Er bessert das und räumt auf.", "aufbessern"],
+];
+
+describe("split verbs on the real tables", () => {
+  const data = loadLemmaData();
+  const unknownOf = (text: string, known: string[]) => checkCoverage(text, new Set(known), data);
+
+  it.each(SPLIT)("reads %j as %s", (text, verb) => {
+    // Unknown, it is listed as that verb, or as its other reading; known, it is not listed.
+    const all: string[] = [];
+    checkCoverage(text, new Set([verb]), data, undefined, (w) => w.known && all.push(w.lemma!));
+    expect(all).toContain(verb);
+  });
+
+  it.each(NOT_SPLIT)("does not read %j as %s", (text, verb) => {
+    const seen: string[] = [];
+    checkCoverage(text, new Set([verb]), data, undefined, (w) => w.lemma && seen.push(w.lemma));
+    expect(seen).not.toContain(verb);
+  });
+
+  it.each([...SPLIT, ...NOT_SPLIT])("gives the same result in both copies for %j", (text, verb) => {
+    const bareKnown = [...text.matchAll(/\p{L}+/gu)].flatMap(([w]) => data.forms.get(w.toLowerCase()) ?? [w]);
+    for (const known of [[], [verb], bareKnown]) {
+      const app = unknownOf(text, known);
+      const script = scriptCoverage(text, new Set(known), data);
+      expect(app.tokenCount).toBe(script.tokens);
+      expect(app.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma)).sort()).toEqual([...script.unknown].sort());
+    }
+  });
+});

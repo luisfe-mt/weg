@@ -16,14 +16,35 @@ const JOINERS = new Set(["und", "oder", "aber", "sondern", "denn"]);
 /** No preposition stands right before these, so "sieht besser aus als ich" has a prefix. */
 const COMPARISONS = new Set(["als", "wie"]);
 
+/** After these a verb at the end belongs to a subordinate clause, which takes no split prefix. */
+const SUBORDINATORS = new Set([
+  "dass", "weil", "wenn", "ob", "als", "wie", "obwohl", "damit", "nachdem", "bevor", "ehe", "während", "bis", "seit",
+  "seitdem", "sobald", "solange", "falls", "indem", "sodass", "da", "was", "wer", "wo", "wann", "warum", "welche",
+  "welcher", "welches", "der", "die", "das", "den", "dem", "dessen", "deren", "denen", "ohne", "um", "anstatt", "statt",
+]);
+/** Forms of "sein": a finite verb, though the tables file them with the possessive too. */
+const SEIN = new Set(["ist", "bin", "bist", "sind", "seid", "war", "warst", "waren", "wart", "sei", "wäre", "wären"]);
+// A word filed with one of these is never guessed to be a verb ("sein", "sieben", "schnell").
+const NOT_VERB_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj", "num", "adj", "adv"]);
+/** Set phrases whose last or first word looks like a prefix. */
+const PHRASES = [
+  "nach wie vor", "von klein auf", "ab und zu", "ab und an", "nach und nach", "auf und ab", "hin und her",
+  "hin und wieder", "ein und aus", "an und aus", "vor und zurück", "durch und durch",
+].map((phrase) => ` ${phrase} `);
+
 const lower = (word: string) => word.toLocaleLowerCase("de");
 
 /**
  * Whether the word at `i` of a clause stands where a split prefix does: at its end, before "als"
  * or "wie", or before "und" and the like. Not where two prepositions are joined ("vor und nach
- * der Arbeit"). Anything else after it ("an um acht") leaves it unsure, so it is not a prefix.
+ * der Arbeit"), not in a set phrase, and not the "aus" or "an" that closes a "von". Anything else
+ * after it ("an um acht") leaves it unsure, so it is not a prefix.
  */
-export function endsClause(clause: readonly string[], i: number, isPreposition: (word: string) => boolean): boolean {
+function endsClause(clause: readonly string[], i: number, isPreposition: (word: string) => boolean): boolean {
+  const word = clause[i]!;
+  const around = [clause.slice(Math.max(0, i - 2), i + 1), clause.slice(i, i + 3)].map((w) => ` ${w.join(" ")} `);
+  if (PHRASES.some((phrase) => around.includes(phrase))) return false;
+  if ((word === "aus" || word === "an") && clause.slice(0, i).some((w) => lower(w) === "von")) return false;
   const next = clause[i + 1];
   if (next === undefined || COMPARISONS.has(next)) return true;
   return JOINERS.has(next) && !isPreposition(clause[i + 2] ?? "");
@@ -32,45 +53,75 @@ export function endsClause(clause: readonly string[], i: number, isPreposition: 
 const hasPos = (lemma: string, pos: string, tables: CoverageTables) => tables.lemmas.get(lemma)?.pos.includes(pos) ?? false;
 
 export interface SplitVerb {
-  /** Positions in the clause. */
+  /** Positions among the words of the sentence. */
   verb: number;
   prefix: number;
-  lemma: string;
+  /** Every joined verb the word may be, at least one. */
+  lemmas: string[];
 }
 
 /**
- * The split verbs of one clause. The verb is the first word before the prefix that the prefix
- * makes a verb of the tables with. A capital inside a sentence marks a noun, and a word that may
- * be "sein" the possessive or another small word is passed over: neither is guessed to be a verb.
+ * The split verbs of a sentence, given as its clauses between commas, brackets and dashes.
+ *
+ * The verb is looked for in the words before the prefix, back to the last "und", comma and the
+ * like. Only where those hold no verb does the search go further back, over subordinate clauses,
+ * so "Er lädt Anna und Paul ein" is einladen and "Er kocht und räumt auf" is aufräumen.
  */
 export function splitVerbs(
-  clause: readonly string[],
-  lemmasOf: (i: number) => readonly string[],
-  startsSentence: boolean,
-  isClosedClass: (lemma: string) => boolean,
+  clauses: readonly (readonly string[])[],
+  lemmasOf: (word: string, startsSentence: boolean) => readonly string[],
   /** A verb the learner knows counts even where the tables lack it (zufrieren). */
   known: ReadonlySet<string>,
   tables: CoverageTables,
 ): SplitVerb[] {
-  const found: SplitVerb[] = [];
-  let from = 0;
-  clause.forEach((word, i) => {
-    if (JOINERS.has(word)) from = i + 1;
-    if (!SEPARABLE_PREFIXES.has(word) || !endsClause(clause, i, (w) => hasPos(w, "prep", tables))) return;
-    for (let v = from; v < i; v++) {
-      const written = clause[v]!;
-      if (written !== lower(written) && !(v === 0 && startsSentence)) continue;
-      const lemmas = lemmasOf(v);
-      if (lemmas.some(isClosedClass)) continue;
-      const lemma = lemmas.map((l) => word + l).find(
-        (joined) => hasPos(joined, "verb", tables) || (!tables.lemmas.has(joined) && known.has(joined)),
-      );
-      if (lemma) {
-        found.push({ verb: v, prefix: i, lemma });
-        return;
+  const words = clauses.flat();
+  const lemmas = words.map((word, i) => lemmasOf(word, i === 0));
+  // A capital inside a sentence marks a noun.
+  const mayBeVerb = (i: number) =>
+    (i === 0 || words[i] === lower(words[i]!)) &&
+    !lemmas[i]!.some((l) => tables.lemmas.get(l)?.pos.some((pos) => NOT_VERB_POS.has(pos)));
+  const isVerbForm = (i: number) =>
+    SEIN.has(lower(words[i]!)) || (mayBeVerb(i) && lemmas[i]!.some((l) => hasPos(l, "verb", tables)));
+  const isVerb = (l: string) => hasPos(l, "verb", tables) || (!tables.lemmas.has(l) && known.has(l));
+
+  const segments: { from: number; to: number }[] = [];
+  const prefixes: { at: number; segment: number }[] = [];
+  let start = 0;
+  for (const clause of clauses) {
+    clause.forEach((word, i) => {
+      if (i === 0 || JOINERS.has(word)) segments.push({ from: start + i, to: start + i + 1 });
+      else segments.at(-1)!.to = start + i + 1;
+      if (SEPARABLE_PREFIXES.has(word) && endsClause(clause, i, (w) => hasPos(w, "prep", tables))) {
+        prefixes.push({ at: start + i, segment: segments.length - 1 });
       }
+    });
+    start += clause.length;
+  }
+
+  const found: SplitVerb[] = [];
+  for (const { at, segment } of prefixes) {
+    for (let s = segment; s >= 0; s--) {
+      const { from } = segments[s]!;
+      const to = s === segment ? at : segments[s]!.to;
+      if (s !== segment) {
+        // An earlier part that has its own prefix is done with.
+        if (prefixes.some((p) => p.segment === s)) break;
+        const opener = [from, from + 1].some((i) => i < to && SUBORDINATORS.has(lower(words[i]!)));
+        if (s > 0 && opener && isVerbForm(to - 1)) continue;
+      }
+      let verbHere = false;
+      for (let v = from; v < to; v++) {
+        verbHere ||= isVerbForm(v);
+        if (!mayBeVerb(v)) continue;
+        const joined = lemmas[v]!.map((l) => words[at] + l).filter(isVerb);
+        if (joined.length === 0) continue;
+        found.push({ verb: v, prefix: at, lemmas: joined });
+        verbHere = true;
+        break;
+      }
+      if (verbHere) break;
     }
-  });
+  }
   return found;
 }
 

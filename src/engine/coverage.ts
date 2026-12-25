@@ -130,24 +130,12 @@ export function checkCoverage(
   let position = 0;
   for (const clauses of tokenize(text)) {
     const sentence = clauses.flat();
-    // Positions in the sentence: of a split verb, the joined verb; of its prefix, that verb.
-    const joined = new Map<number, string>();
+    // Positions in the sentence: of a split verb, the joined verbs; of its prefix, that verb.
+    const joined = new Map<number, string[]>();
     const prefixOf = new Map<number, number>();
-    let start = 0;
-    for (const clause of clauses) {
-      const found = splitVerbs(
-        clause,
-        (i) => candidates(clause[i]!, tables, start + i === 0),
-        start === 0,
-        (lemma) => isClosedClass(lemma, tables),
-        known,
-        tables,
-      );
-      for (const split of found) {
-        joined.set(start + split.verb, split.lemma);
-        prefixOf.set(start + split.prefix, position + start + split.verb);
-      }
-      start += clause.length;
+    for (const split of splitVerbs(clauses, (word, first) => candidates(word, tables, first), known, tables)) {
+      joined.set(split.verb, split.lemmas);
+      prefixOf.set(split.prefix, position + split.verb);
     }
     position += sentence.length;
 
@@ -158,9 +146,9 @@ export function checkCoverage(
         return;
       }
       const verb = joined.get(i);
-      const lemmas = verb ? [verb] : candidates(token, tables, i === 0);
+      const lemmas = verb ?? candidates(token, tables, i === 0);
       const isKnown = verb
-        ? known.has(verb)
+        ? verb.some((lemma) => known.has(lemma))
         : known.has(token) ||
           known.has(lower(token)) ||
           lemmas.some((lemma) => known.has(lemma)) ||
@@ -174,7 +162,7 @@ export function checkCoverage(
       }
 
       tokenCount++;
-      onWord?.({ known: isKnown, lemma: lemmas[0] ?? token, counted: true });
+      onWord?.({ known: isKnown, lemma: lemmas.find((l) => known.has(l)) ?? lemmas[0] ?? token, counted: true });
       if (isKnown) {
         knownCount++;
         return;
