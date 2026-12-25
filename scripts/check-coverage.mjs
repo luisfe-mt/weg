@@ -17,7 +17,7 @@ import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { bandFloor, pluralAccepted } from "./lib/checks.mjs";
-import { candidates, coverage, loadLemmaData, rankOf, tokenize, UNRANKED } from "./lib/lemma.mjs";
+import { candidates, coverage, loadLemmaData, rankOf, tokenize, UNRANKED, otherSeparableVerbs } from "./lib/lemma.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "B2.3", "C1.1", "C1.2"];
@@ -64,6 +64,9 @@ function germanStrings(spec) {
   return out;
 }
 
+// Verb cards whose example only looks as if it split a longer verb: id -> reason.
+const OWN_VERB_EXCEPTIONS = {};
+
 const known = new Set(); // lemmas taught so far, plus the words inside taught phrases
 const assume = args.indexOf("--assume-below");
 if (assume >= 0) for (const [lemma, e] of data.lemmas) if (e.rank < Number(args[assume + 1])) known.add(lemma);
@@ -83,6 +86,12 @@ for (const id of LEVELS) {
     else taught.set(key, id);
     if (vocabIds.has(v.id) && vocabIds.get(v.id) !== id) fail(id, `${v.id} is already an id in ${vocabIds.get(v.id)}; add the part of speech (${v.id}-${v.pos})`);
     else vocabIds.set(v.id, id);
+
+    // The card teaches the simple verb, so its example must not split a longer one.
+    if (v.verb?.separable === false && !Object.hasOwn(OWN_VERB_EXCEPTIONS, v.id)) {
+      const other = otherSeparableVerbs(v.example.de, v.lemma.replace(/^sich /, ""), data);
+      if (other.length) fail(id, `${v.id}: the example uses ${other.join("/")}, not ${v.lemma}. Reword it, or, if the last word is only an adverb ("Die Musik spielt weiter."), add the id and the reason to OWN_VERB_EXCEPTIONS in scripts/check-coverage.mjs`);
+    }
 
     const words = v.lemma.split(/\s+/);
     if (words.length === 1) {
