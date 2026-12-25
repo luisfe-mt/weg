@@ -1,6 +1,7 @@
 // The 95% rule (north star P3) as pure code. The word rules repeat scripts/lib/lemma.mjs,
 // which checks the curriculum; the parity test keeps the two from drifting apart (ADR 0007).
-import { CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "./separable";
+import { BLANK, CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "./separable";
+import { INNER_STOP } from "./stops";
 
 /** North star section 2, P3: a generated text has 95% or more words the learner knows. */
 export const MIN_KNOWN_SHARE = 0.95;
@@ -37,11 +38,12 @@ const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0))
 /** Sentences of clauses of word tokens. Digits and punctuation are dropped. */
 function tokenize(text: string): string[][][] {
   return text
-    .split(/[.!?:;…\n]+|_{2,}/u)
+    .replace(INNER_STOP, " ")
+    .split(/[.!?:;…\n]+/u)
     .map((sentence) =>
       sentence
         .split(CLAUSE_PUNCTUATION)
-        .map((clause): string[] => clause.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+        .map((clause): string[] => (clause.match(/_{2,}|\p{L}+(?:-\p{L}+)*/gu) ?? []).map((w) => (w.startsWith("_") ? BLANK : w)))
         .filter((clause) => clause.length > 0),
     )
     .filter((sentence) => sentence.length > 0);
@@ -140,6 +142,7 @@ export function checkCoverage(
     position += sentence.length;
 
     sentence.forEach((token, i) => {
+      if (token === BLANK) return;
       const joinedTo = prefixOf.get(i);
       if (joinedTo !== undefined) {
         onWord?.({ known: false, counted: false, joinedTo });

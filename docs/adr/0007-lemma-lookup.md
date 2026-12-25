@@ -65,6 +65,9 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
   - Capitalised words inside a sentence, and words filed as a small word, a number, an adjective or an adverb, are not taken for the verb.
   - A form with two base words gives every joined verb (`legt … vor` is `vorliegen` or `vorlegen`); any known one counts, as for other words.
   - `zuzumachen` is filed under `zumachen`.
+  - A blank (`___`) stands for a word, so no prefix ends before it.
+  - A full stop in a time or date (`6.30`, `3. Mai`) or after a common abbreviation (`Dr.`, `z. B.`) ends no sentence (`src/engine/stops.ts`); any other stop after a number does. The reading block's shadow lines use the same rule.
+  - "Licht aus!" after a comma is a call, not `ausgehen`. A form that is itself a verb (`stellen`) is not also read as another verb (`stehen`).
 - **Accuracy is measured on a sentence set**, see below. The set was checked against published sources by agents, not by a German teacher.
 - **Updating** means downloading the three archives into `.cache/`, running `npm run build:lemma`, reviewing the diff of the tables, and updating the checksums. A changed rank changes `frequencyRank` values in `curriculum/`, so an update is its own pull request.
 - The engine port that serves these tables to the WebView is a later ticket; the files and the three reading rules above are its contract.

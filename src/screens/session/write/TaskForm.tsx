@@ -26,7 +26,16 @@ function ignoreRepeat(event: KeyboardEvent) {
 const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 const clockFace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-export function TaskForm(props: BlockProps & { task: WriteTask }) {
+interface TaskFormProps extends BlockProps {
+  task: WriteTask;
+  /** Where the state of this visit is kept. */
+  stateKey?: "writing" | "practiceWriting";
+  /** Outside the session: no block to finish, and nothing about another day. */
+  practice?: boolean;
+}
+
+export function TaskForm(props: TaskFormProps) {
+  const { stateKey = "writing", practice = false } = props;
   const { task, plan, block, sublevel, l1, services, paused, secondsDone, onDone } = props;
   const [draft, setDraft] = useState("");
   const [gloss, setGloss] = useState(false);
@@ -180,7 +189,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   useEffect(() => {
     let gone = false;
     restoring.current = Promise.allSettled([
-      services.settings.get("writing"),
+      services.settings.get(stateKey),
       services.attempts.list({ sublevelId: sublevel.id, kind: "writing" }),
     ]).then(([kept, listed]) => {
       if (gone) return;
@@ -216,7 +225,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     return () => {
       gone = true;
     };
-  }, [services, sublevel.id, task.id, plan.day]);
+  }, [services, sublevel.id, task.id, plan.day, stateKey]);
 
   // Kept as it changes, because closing the window runs no code.
   useEffect(() => {
@@ -242,7 +251,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         },
       }),
     };
-    record(services, () => services.settings.set("writing", state), "writing").then(
+    record(services, () => services.settings.set(stateKey, state), stateKey).then(
       () => setDraftNotKept(false),
       () => setDraftNotKept(true),
     );
@@ -338,7 +347,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     if (feedback?.text !== text) {
       const line = `${counted(words, "word")}, not checked`;
       // A short text that was never checked does not use up its task, and the learner is told.
-      const comesBack = !feedback && !written.current && countWords(draft) < MIN_WRITTEN_WORDS;
+      const comesBack = !practice && !feedback && !written.current && countWords(draft) < MIN_WRITTEN_WORDS;
       return comesBack ? `${line}. ${TEXT.comesBack[l1]}` : line;
     }
     const { result, coachFailure, toolFailed } = feedback;
@@ -493,7 +502,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       )}
       {refused && saveFailed && (
         <p role="alert" lang={l1}>
-          {TEXT.finishAnyway[l1]}
+          {(practice ? TEXT.finishPracticeAnyway : TEXT.finishAnyway)[l1]}
         </p>
       )}
       {/* The session hides the block while paused, so this is shown outside it. */}
@@ -543,7 +552,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
           onKeyDown={ignoreRepeat}
           onClick={finish}
         >
-          Finish block
+          {practice ? "Finish practice" : "Finish block"}
         </Button>
       </div>
     </div>

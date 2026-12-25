@@ -84,6 +84,10 @@ export const TEXT = {
     en: "Your text is not saved. Press “Finish block” again to finish without it.",
     es: "Tu texto no está guardado. Pulsa «Finish block» otra vez para terminar sin él.",
   },
+  finishPracticeAnyway: {
+    en: "Your text is not saved. Press “Finish practice” again to finish without it.",
+    es: "Tu texto no está guardado. Pulsa «Finish practice» otra vez para terminar sin él.",
+  },
   pausedNotSaved: {
     en: "Your text could not be saved. Press “Resume” and copy it before you leave.",
     es: "No se ha podido guardar tu texto. Pulsa «Resume» y cópialo antes de salir.",
