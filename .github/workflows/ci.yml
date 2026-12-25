@@ -47,7 +47,7 @@ jobs:
           workspaces: src-tauri
       - run: npm ci
       # The Rust build embeds dist/, so the front end is built first.
-      - run: npx vite build # TEMPORARY
+      - run: npm run build
       # --locked: a Cargo.lock that does not match Cargo.toml fails the job instead of being rewritten.
       - run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
       - run: cargo test --locked --manifest-path src-tauri/Cargo.toml
