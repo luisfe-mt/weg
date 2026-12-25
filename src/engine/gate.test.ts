@@ -179,6 +179,13 @@ describe("the A2.2 pass limits", () => {
     expect(result.errorTags).not.toContain("case");
   });
 
+  it("returns no tags until the result is a fail", () => {
+    const given = answers(gate, 0, 0);
+    const speaking = given[firstRubricTask(gate).id] as { examiner: ExaminerOutput };
+    speaking.examiner.confidence = "low";
+    expect(scoreGate(gate, given)).toMatchObject({ status: "needs-review", errorTags: [] });
+  });
+
   it("counts a keyed answer despite spacing, capitals and a final full stop, and nothing else", () => {
     const given = answers(gate, 3, 1);
     const reading = gate.tasks.find((t) => t.skill === "reading")!;
