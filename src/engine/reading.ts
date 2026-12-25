@@ -8,6 +8,7 @@ import type { LemmaSource } from "../ports/lemma-source";
 import type { TextStore } from "../ports/text-store";
 import { checkCoverage, isShowable, type CoverageResult } from "./coverage";
 import { wordsTaughtBy } from "./phrases";
+import { INNER_STOP } from "./stops";
 import { listedWords } from "./text-request";
 
 const MAX_TRIES = 3;
@@ -62,12 +63,16 @@ export type TodaysText =
 
 const wordsIn = (text: string) => text.split(/\s+/).filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 
+/** Stands for a full stop that ends no sentence, while the text is split. */
+const HELD_STOP = "\u0001";
+
 /** The first 5 sentences of 15 words or fewer, as written, without a dialogue turn's dash. */
 export function shadowLines(text: string): string[] {
   return (
     text
-      // A full stop after a number or a single letter ("am 3. Mai", "z. B.") ends no sentence.
-      .split(/(?<!\d\.|(?<!\p{L})\p{L}\.)(?<=[.!?…]["“”«»]?)\s+|\n+/u)
+      .replace(INNER_STOP, HELD_STOP)
+      .split(/(?<=[.!?…]["“”«»]?)\s+|\n+/u)
+      .map((sentence) => sentence.replaceAll(HELD_STOP, "."))
       .map((sentence) => sentence.replace(/^\s*[–—-]\s*/u, "").trim())
       .filter((sentence) => wordsIn(sentence) > 0 && wordsIn(sentence) <= MAX_SHADOW_WORDS)
       .slice(0, MAX_SHADOW_LINES)
