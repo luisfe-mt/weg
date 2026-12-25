@@ -3,8 +3,8 @@ import { blockEntry } from "@/engine/ledger";
 import type { Services } from "./types";
 
 /** A text that was typed and never stored becomes an attempt, like one saved on leaving. */
-async function keepDraft({ settings, attempts }: Services) {
-  const writing = await settings.get("writing");
+async function keepDraft({ settings, attempts }: Services, key: "writing" | "practiceWriting") {
+  const writing = await settings.get(key);
   if (!writing?.draft.trim()) return;
   const { sublevelId, taskId, draft, at } = writing;
   const stored = await attempts.list({ sublevelId, kind: "writing" });
@@ -36,6 +36,7 @@ async function bookVisit({ settings, attempts, ledger, clock }: Services) {
 /** Never rejects: what cannot be put right now is tried again on the next start. */
 export async function recover(services: Services): Promise<void> {
   // The text first: the writing time counts only when something was stored.
-  await keepDraft(services).catch(() => {});
+  await keepDraft(services, "writing").catch(() => {});
+  await keepDraft(services, "practiceWriting").catch(() => {});
   await bookVisit(services).catch(() => {});
 }

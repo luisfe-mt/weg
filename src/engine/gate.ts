@@ -1,7 +1,7 @@
 // North star section 6, module 6, and hard rule 4: code, not the Examiner, decides whether a gate is
 // passed. A result is a practice score; nothing here names a level.
 import type { GateTask, GateTest, Rubric, Sublevel } from "../content/types";
-import type { ExaminerOutput } from "../ports/ai-gateway";
+import type { ExaminerOutput, TranscriptConfidence } from "../ports/ai-gateway";
 import type { Clock, IsoTime } from "../ports/clock";
 import type { ErrorTag } from "../ports/error-log";
 import type { LedgerEntry } from "../ports/ledger-store";
@@ -46,8 +46,13 @@ export function secondsLeft(task: Pick<GateTask, "minutes">, startedAt: IsoTime,
   return Number.isFinite(left) ? Math.min(limit, Math.max(0, left)) : 0;
 }
 
-/** What one task produced: the Examiner's reply, or the learner's answer per item id. */
-export type TaskAnswers = { examiner: ExaminerOutput } | { keyed: Readonly<Record<string, string>> };
+/**
+ * What one task produced: the Examiner's reply, or the learner's answer per item id. A speaking
+ * task also says how sure the recogniser was of what the Examiner read; left out, it is unknown.
+ */
+export type TaskAnswers =
+  | { examiner: ExaminerOutput; transcript?: TranscriptConfidence }
+  | { keyed: Readonly<Record<string, string>> };
 
 export interface ReviewReason {
   taskId: string;
@@ -113,14 +118,14 @@ interface Scored {
 }
 
 /** Weighted bands out of the top band. A criterion without a usable band wins nothing. */
-function scoreRubric(rubric: Rubric | undefined, output: ExaminerOutput | undefined): Scored {
+function scoreRubric(rubric: Rubric | undefined, output: ExaminerOutput | undefined, heard: boolean): Scored {
   const result: Scored = { score: ZERO, criteria: [], problems: [], tags: [] };
   if (!rubric || !output) {
     result.problems.push({ reason: "missing-score" });
     return result;
   }
-  // Anything but a clear "high" is a guess.
-  if (output.confidence !== "high") result.problems.push({ reason: "low-confidence" });
+  // Anything but a clear "high" is a guess, and so is a score for words that may not have been said.
+  if (output.confidence !== "high" || !heard) result.problems.push({ reason: "low-confidence" });
   if (output.criteria.some((given) => !rubric.criteria.some((c) => c.id === given.id))) {
     result.problems.push({ reason: "invalid-score" });
   }
@@ -157,7 +162,10 @@ const comparable = (text: string) =>
 function scoreTask(gate: GateTest, task: GateTask, answers: TaskAnswers | undefined): Scored {
   if (task.skill === "speaking" || task.skill === "writing") {
     const rubric = gate.rubrics.find((r) => r.id === task.rubricId);
-    return scoreRubric(rubric, answers && "examiner" in answers ? answers.examiner : undefined);
+    const examined = answers && "examiner" in answers ? answers : undefined;
+    // Written answers were typed by the learner: there was nothing to mishear.
+    const heard = task.skill === "writing" || examined?.transcript === "sure";
+    return scoreRubric(rubric, examined?.examiner, heard);
   }
   // No paper at all means the task was never done, unlike a blank one: that is not for code to score.
   if (!answers || !("keyed" in answers)) {
