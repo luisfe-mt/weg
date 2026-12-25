@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 11,
   "cefrLevel": "C1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15254,5 +15254,140 @@
       }
     ],
     "sublevel": "C1.2"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-c12-wortwahl-profil",
+      "theme": "karriere-fuehrungsposition",
+      "grammar": [
+        "g-word-choice-synonyms-collocations",
+        "g-verbs-fixed-prepositions-c1"
+      ],
+      "format": "E-Mail an die Personalabteilung",
+      "instructions": "Sie möchten in Ihrem Betrieb die Leitung eines kleinen Teams übernehmen. Schreiben Sie an die Personalabteilung. Legen Sie dar, worin Ihre Erfahrung besteht, wofür Sie bereits Verantwortung getragen haben, welche Ziele Sie verfolgen und worüber Sie sprechen möchten. Schreiben Sie 170 bis 200 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You would like to take over the leadership of a small team at your company. Write to the human resources department. Explain what your experience consists of, what you have already been responsible for, which goals you are pursuing and what you would like to discuss. Write 170 to 200 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Quieres asumir la dirección de un pequeño equipo en tu empresa. Escribe a recursos humanos. Expón en qué consiste tu experiencia, de qué has sido ya responsable, qué objetivos persigues y de qué te gustaría hablar. Escribe entre 170 y 200 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-sachlich-umschreiben",
+      "theme": "bericht-gutachten-essay",
+      "grammar": [
+        "g-register-factual-personal"
+      ],
+      "format": "Sachlicher Bericht",
+      "instructions": "Ein Teammitglied hat Ihnen geschrieben: „Das neue Buchungssystem ist eine Katastrophe, ständig stürzt alles ab und keiner fühlt sich zuständig!“ Schreiben Sie daraus einen sachlichen Bericht an die Leitung: Problem, Folgen, bisherige Schritte und Empfehlung. Die Einzelheiten dürfen Sie erfinden. Schreiben Sie 170 bis 200 Wörter.",
+      "instructionsGloss": {
+        "en": "A team member wrote to you that the new booking system is a disaster, that everything keeps crashing and nobody feels responsible. Turn this into a factual report to management: the problem, its consequences, steps taken so far and a recommendation. You may invent the details. Write 170 to 200 words.",
+        "es": "Alguien del equipo te ha escrito que el nuevo sistema de reservas es una catástrofe, que todo se cae a cada rato y que nadie se hace cargo. Conviértelo en un informe objetivo para la dirección: problema, consecuencias, medidas tomadas y recomendación. Puedes inventar los detalles. Escribe entre 170 y 200 palabras."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-drei-quellen",
+      "theme": "quellen-zusammenfassen-vermitteln",
+      "grammar": [
+        "g-paraphrasing-summarising"
+      ],
+      "format": "Zusammenfassung für eine Gruppe",
+      "instructions": "Drei erfundene Stimmen zur Frage, ob Studierende Prüfungen online schreiben sollten: Die erste nennt die Flexibilität, die zweite fürchtet Täuschungen, die dritte hält die Technik für unzuverlässig, befürwortet aber Probeläufe. Fassen Sie die Positionen für Ihre Arbeitsgruppe zusammen und zeigen Sie, wo sie sich widersprechen. Schreiben Sie 170 bis 200 Wörter.",
+      "instructionsGloss": {
+        "en": "Three fictional voices on whether students should take exams online: the first points to flexibility, the second fears cheating, the third considers the technology unreliable but supports trial runs. Summarise the positions for your working group and show where they contradict each other. Write 170 to 200 words.",
+        "es": "Tres voces inventadas sobre si los estudiantes deberían hacer los exámenes en línea: la primera destaca la flexibilidad, la segunda teme las trampas y la tercera considera poco fiable la técnica, pero apoya hacer pruebas previas. Resume las posturas para tu grupo de trabajo y muestra dónde se contradicen. Escribe entre 170 y 200 palabras."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-konzept-gutachten",
+      "theme": "bericht-gutachten-essay",
+      "grammar": [
+        "g-emphasis-cleft-es-ist",
+        "g-extraposition-nachfeld"
+      ],
+      "format": "Kurzes Gutachten",
+      "instructions": "Ihr Institut will Sprechstunden nur noch mit Online-Buchung anbieten (erfunden). Verfassen Sie ein kurzes Gutachten. Was leistet das Konzept, was nicht? Wen könnte es benachteiligen? Heben Sie hervor, worauf es ankommt, und schließen Sie mit einer Empfehlung. Schreiben Sie 170 bis 200 Wörter.",
+      "instructionsGloss": {
+        "en": "Your institute wants to offer office hours by online booking only (fictional). Write a short expert opinion. What does the concept achieve and what does it not? Whom might it disadvantage? Emphasise what really matters and close with a recommendation. Write 170 to 200 words.",
+        "es": "Tu instituto quiere ofrecer las tutorías solo con reserva en línea (inventado). Redacta un breve dictamen. ¿Qué consigue la propuesta y qué no? ¿A quién podría perjudicar? Destaca lo que de verdad importa y termina con una recomendación. Escribe entre 170 y 200 palabras."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-kritik-kollegin",
+      "theme": "positionen-vertreten-kritik",
+      "grammar": [
+        "g-concessive-restrictive-c1",
+        "g-konjunktiv2-criticism-hypothesis"
+      ],
+      "format": "Kritische Rückmeldung",
+      "instructions": "Eine Kollegin, Frau Neumann, hat einen Projektplan vorgelegt, der zwar ehrgeizig ist, aber keine Zeit für Tests vorsieht. Schreiben Sie ihr. Würdigen Sie die Stärken, üben Sie höflich, aber klar Kritik, sagen Sie, was man hätte berücksichtigen sollen, und machen Sie einen Gegenvorschlag. Schreiben Sie 170 bis 200 Wörter. Beginnen Sie mit „Liebe Frau Neumann“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "A colleague, Ms Neumann, has presented a project plan which is ambitious but allows no time for testing. Write to her. Acknowledge the strengths, criticise politely but clearly, say what should have been taken into account and make a counter-proposal. Write 170 to 200 words. Begin with 'Liebe Frau Neumann' and end with 'Viele Grüße'.",
+        "es": "Una compañera, la señora Neumann, ha presentado un plan de proyecto ambicioso, pero que no prevé tiempo para pruebas. Escríbele. Reconoce los puntos fuertes, critica con cortesía pero con claridad, di qué se debería haber tenido en cuenta y haz una contrapropuesta. Escribe entre 170 y 200 palabras. Empieza con «Liebe Frau Neumann» y termina con «Viele Grüße»."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-fachbegriffe-erklaeren",
+      "theme": "quellen-zusammenfassen-vermitteln",
+      "grammar": [
+        "g-word-formation-technical-terms",
+        "g-passive-alternatives-style"
+      ],
+      "format": "Erklärung für Fachfremde",
+      "instructions": "Erklären Sie einer neuen Kollegin aus einem anderen Fach zwei Fachbegriffe aus Ihrem Studium. Zerlegen Sie die Begriffe, wenn es sich anbietet, geben Sie je ein Beispiel und sagen Sie, welche Missverständnisse sich leicht vermeiden lassen. Schreiben Sie 170 bis 200 Wörter.",
+      "instructionsGloss": {
+        "en": "Explain two technical terms from your studies to a new colleague from another field. Break the terms down where it makes sense, give an example of each and say which misunderstandings can easily be avoided. Write 170 to 200 words.",
+        "es": "Explica a una compañera nueva de otra disciplina dos tecnicismos de tu carrera. Descompón los términos cuando tenga sentido, da un ejemplo de cada uno y di qué malentendidos se pueden evitar fácilmente. Escribe entre 170 y 200 palabras."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-ironische-mail",
+      "theme": "ironie-medien-arbeitsplatz",
+      "grammar": [
+        "g-irony-understatement-implicit"
+      ],
+      "format": "Antwort auf eine ironische Nachricht",
+      "instructions": "Ihr Vorgesetzter, Herr Winkler, schreibt: „Wie schön, dass der Bericht diesmal schon am Tag nach der Frist da war.“ Antworten Sie ihm. Zeigen Sie, dass Sie die Kritik verstanden haben, erklären Sie die Verspätung ohne Ausflüchte, bleiben Sie selbstbewusst und sagen Sie, was sich ändert. Schreiben Sie 170 bis 200 Wörter. Beginnen Sie mit „Sehr geehrter Herr Winkler“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "Your manager, Mr Winkler, writes: how nice that this time the report arrived only one day after the deadline. Answer him. Show that you have understood the criticism, explain the delay without excuses, stay self-assured and say what will change. Write 170 to 200 words. Begin with 'Sehr geehrter Herr Winkler' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tu superior, el señor Winkler, escribe con ironía que qué bien que esta vez el informe llegara ya al día siguiente del plazo. Contéstale. Demuestra que has entendido la crítica, explica el retraso sin pretextos, mantén la seguridad en ti mismo y di qué va a cambiar. Escribe entre 170 y 200 palabras. Empieza con «Sehr geehrter Herr Winkler» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c12-essay-fehlerkultur",
+      "theme": "bericht-gutachten-essay",
+      "grammar": [
+        "g-error-review-c1",
+        "g-concessive-restrictive-c1"
+      ],
+      "format": "Kurzer Essay",
+      "instructions": "Schreiben Sie einen kurzen Essay zur These: „Wer in einer Fremdsprache arbeitet, darf Fehler machen.“ Stellen Sie die These vor, räumen Sie eine Gegenposition ein, beziehen Sie Stellung und ziehen Sie einen Schluss. Überarbeiten Sie den Text am Ende. Schreiben Sie 170 bis 200 Wörter.",
+      "instructionsGloss": {
+        "en": "Write a short essay on the claim that people who work in a foreign language are allowed to make mistakes. Present the claim, concede a counter-position, take a stand and draw a conclusion. Revise the text at the end. Write 170 to 200 words.",
+        "es": "Escribe un ensayo breve sobre la tesis de que quien trabaja en un idioma extranjero puede cometer errores. Presenta la tesis, admite una postura contraria, toma partido y saca una conclusión. Al final, revisa el texto. Escribe entre 170 y 200 palabras."
+      },
+      "minWords": 170,
+      "maxWords": 200,
+      "minutes": 25
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 7,
   "cefrLevel": "B2",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -18624,5 +18624,141 @@
       }
     ],
     "sublevel": "B2.1"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-b21-absage-nachfragen",
+      "theme": "stellensuche-lebenslauf",
+      "grammar": [
+        "g-konjunktiv2-past"
+      ],
+      "format": "E-Mail nach einer Absage",
+      "instructions": "Sie haben sich um eine Werkstudentenstelle beworben und eine Absage bekommen. Schreiben Sie an Frau Roth von der Personalabteilung. Bedanken Sie sich, fragen Sie, was Sie hätten besser machen können, und bekunden Sie Ihr Interesse an späteren Stellen. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Sehr geehrte Frau Roth“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You applied for a working-student position and were turned down. Write to Ms Roth in the human resources department. Thank her, ask what you could have done better, and express your interest in future positions. Write 120 to 150 words. Begin with 'Sehr geehrte Frau Roth' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Solicitaste un puesto de estudiante en prácticas remuneradas y te lo han denegado. Escribe a la señora Roth, de recursos humanos. Dale las gracias, pregunta qué podrías haber hecho mejor y muestra tu interés por futuros puestos. Escribe entre 120 y 150 palabras. Empieza con «Sehr geehrte Frau Roth» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-besprechung-weitergeben",
+      "theme": "besprechung-protokoll",
+      "grammar": [
+        "g-konjunktiv1-forms",
+        "g-reported-speech"
+      ],
+      "format": "Zusammenfassung an einen Kollegen",
+      "instructions": "Ihr Kollege Emre war bei der Teambesprechung nicht dabei. Die Chefin hat gesagt, dass der Umzug ins neue Büro verschoben wird und dass alle ihre Unterlagen bis Ende des Monats sortieren sollen. Geben Sie das in indirekter Rede weiter und ergänzen Sie, was Emre jetzt tun muss. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Hallo Emre“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your colleague Emre was not at the team meeting. The boss said that the move to the new office is being postponed and that everyone should sort their documents by the end of the month. Pass this on in reported speech and add what Emre has to do now. Write 120 to 150 words. Begin with 'Hallo Emre' and end with 'Viele Grüße'.",
+        "es": "Tu compañero Emre no estuvo en la reunión de equipo. La jefa dijo que la mudanza a la nueva oficina se aplaza y que todos deben ordenar sus documentos antes de fin de mes. Transmítelo en estilo indirecto y añade qué tiene que hacer Emre ahora. Escribe entre 120 y 150 palabras. Empieza con «Hallo Emre» y termina con «Viele Grüße»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-pruefungsordnung-frage",
+      "theme": "texte-betrieb-uni",
+      "grammar": [
+        "g-passive-alternatives",
+        "g-zustandspassiv"
+      ],
+      "format": "E-Mail an das Prüfungsamt",
+      "instructions": "Sie verstehen eine Regel zur Verlängerung der Abgabefrist von Hausarbeiten nicht. Schreiben Sie an das Prüfungsamt. Beschreiben Sie Ihre Situation und fragen Sie, ob die Frist verlängert werden kann, welche Nachweise nötig sind und bis wann der Antrag gestellt sein muss. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You do not understand a rule about extending the deadline for term papers. Write to the examinations office. Describe your situation and ask whether the deadline can be extended, which proof is needed and by when the application must have been submitted. Write 120 to 150 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "No entiendes una norma sobre la ampliación del plazo de entrega de los trabajos. Escribe a la oficina de exámenes. Describe tu situación y pregunta si se puede ampliar el plazo, qué justificantes hacen falta y para cuándo debe estar presentada la solicitud. Escribe entre 120 y 150 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-kundin-verzoegerung",
+      "theme": "arbeits-emails",
+      "grammar": [
+        "g-connectors-consequence",
+        "g-connectors-condition"
+      ],
+      "format": "E-Mail an eine Kundin",
+      "instructions": "Sie arbeiten in einer Druckerei (erfunden). Die bestellten Flyer von Frau Kraus werden drei Tage später fertig, weil eine Maschine ausgefallen ist. Informieren Sie die Kundin, entschuldigen Sie sich und bieten Sie eine Lösung an, falls sie die Flyer früher braucht. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Sehr geehrte Frau Kraus“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You work at a print shop (fictional). Ms Kraus's flyers will be ready three days late because a machine broke down. Inform the customer, apologise and offer a solution in case she needs the flyers sooner. Write 120 to 150 words. Begin with 'Sehr geehrte Frau Kraus' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Trabajas en una imprenta (inventada). Los folletos de la señora Kraus estarán listos tres días más tarde porque se ha averiado una máquina. Informa a la clienta, pide disculpas y ofrece una solución en caso de que los necesite antes. Escribe entre 120 y 150 palabras. Empieza con «Sehr geehrte Frau Kraus» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-vier-tage-woche",
+      "theme": "arbeitswelt-wandel",
+      "grammar": [
+        "g-connectors-contrast",
+        "g-connectors-concession"
+      ],
+      "format": "Stellungnahme für eine Betriebszeitung",
+      "instructions": "Die Betriebszeitung fragt: Wäre eine Viertagewoche sinnvoll? Schreiben Sie eine Stellungnahme. Nennen Sie ein Argument dafür und eines dagegen, nehmen Sie Stellung und gehen Sie auf einen möglichen Einwand ein. Schreiben Sie 120 bis 150 Wörter.",
+      "instructionsGloss": {
+        "en": "The company newsletter asks whether a four-day week would make sense. Write a statement of your view. Give one argument for and one against, take a position and respond to a possible objection. Write 120 to 150 words.",
+        "es": "El boletín de la empresa pregunta si tendría sentido una semana de cuatro días. Escribe tu postura. Da un argumento a favor y otro en contra, toma partido y responde a una posible objeción. Escribe entre 120 y 150 palabras."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-vortragsthema",
+      "theme": "kurzvortrag-argumentation",
+      "grammar": [
+        "g-correlates-da",
+        "g-es-placeholder"
+      ],
+      "format": "E-Mail an die Dozentin",
+      "instructions": "Sie sollen im Seminar einen Kurzvortrag halten. Schlagen Sie Ihrer Dozentin, Frau Dr. Lang, ein Thema vor. Erklären Sie, warum es Ihnen wichtig ist, worum es Ihnen dabei geht und wie Sie den Vortrag aufbauen wollen. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Sehr geehrte Frau Dr. Lang“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You are to give a short talk in a seminar. Propose a topic to your lecturer, Dr Lang. Explain why it matters to you, what you are aiming at and how you want to structure the talk. Write 120 to 150 words. Begin with 'Sehr geehrte Frau Dr. Lang' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tienes que hacer una breve exposición en un seminario. Propón un tema a tu profesora, la doctora Lang. Explica por qué te parece importante, qué pretendes con él y cómo quieres estructurar la exposición. Escribe entre 120 y 150 palabras. Empieza con «Sehr geehrte Frau Dr. Lang» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-leserbrief-wohnen",
+      "theme": "debatte-gesellschaft",
+      "grammar": [
+        "g-relative-was-wo",
+        "g-relative-wer"
+      ],
+      "format": "Leserbrief",
+      "instructions": "Eine Zeitung berichtet, dass in Ihrer Stadt günstige Zimmer für Studierende fehlen. Schreiben Sie einen Leserbrief. Beschreiben Sie, was Sie erlebt oder beobachtet haben, wer darunter leidet, und schlagen Sie eine Maßnahme vor. Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "A newspaper reports that your town lacks affordable rooms for students. Write a letter to the editor. Describe what you have experienced or observed and who suffers from it, and propose one measure. Write 120 to 150 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Un periódico informa de que en tu ciudad faltan habitaciones asequibles para estudiantes. Escribe una carta al director. Describe lo que has vivido u observado y quién lo sufre, y propón una medida. Escribe entre 120 y 150 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b21-tutorium-anfrage",
+      "theme": "vorlesung-seminar",
+      "grammar": [
+        "g-relative-dessen-deren"
+      ],
+      "format": "E-Mail an einen Tutor",
+      "instructions": "Sie können einer Vorlesung nur schwer folgen. Schreiben Sie an den Tutor, dessen Tutorium Sie besuchen möchten. Was bereitet Ihnen Probleme? Was haben Sie schon versucht? Worum bitten Sie ihn? Schreiben Sie 120 bis 150 Wörter. Beginnen Sie mit „Lieber Herr Arslan“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You find a lecture hard to follow. Write to the tutor whose tutorial you would like to attend. What is causing you problems? What have you already tried? What are you asking him for? Write 120 to 150 words. Begin with 'Lieber Herr Arslan' and end with 'Viele Grüße'.",
+        "es": "Te cuesta seguir una asignatura. Escribe al tutor a cuya tutoría quieres asistir. ¿Qué te causa problemas? ¿Qué has intentado ya? ¿Qué le pides? Escribe entre 120 y 150 palabras. Empieza con «Lieber Herr Arslan» y termina con «Viele Grüße»."
+      },
+      "minWords": 120,
+      "maxWords": 150,
+      "minutes": 20
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 9,
   "cefrLevel": "B2",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15576,5 +15576,142 @@
       }
     ],
     "sublevel": "B2.3"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-b23-zwei-nachrichten",
+      "theme": "register-nachrichten-mails",
+      "grammar": [
+        "g-register-address-and-greeting",
+        "g-register-written-spoken"
+      ],
+      "format": "Chat-Nachricht und förmliche E-Mail",
+      "instructions": "Sie kommen morgen wegen eines Termins beim Amt erst um elf Uhr zur Arbeit. Schreiben Sie zwei Texte: eine lockere Chat-Nachricht an Ihr Team und eine förmliche E-Mail an den Abteilungsleiter, Herrn Pohl. Achten Sie auf Anrede, Ton und Gruß. Die Wortzahl gilt für beide Texte zusammen. Schreiben Sie 140 bis 180 Wörter.",
+      "instructionsGloss": {
+        "en": "Because of an appointment at a government office you will not get to work until eleven tomorrow. Write two texts: a casual chat message to your team and a formal email to the head of department, Mr Pohl. Pay attention to the greeting, tone and sign-off. The word count covers both texts together. Write 140 to 180 words.",
+        "es": "Por una cita en una oficina pública, mañana no llegarás al trabajo hasta las once. Escribe dos textos: un mensaje informal de chat a tu equipo y un correo formal al jefe de departamento, el señor Pohl. Cuida el saludo, el tono y la despedida. El número de palabras vale para los dos textos juntos. Escribe entre 140 y 180 palabras."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-anleitung-kasse",
+      "theme": "anleitung-arbeitsablauf",
+      "grammar": [
+        "g-word-formation-verbs",
+        "g-register-written-spoken"
+      ],
+      "format": "Kurze Arbeitsanleitung",
+      "instructions": "Eine neue Aushilfe übernimmt ab nächster Woche den Ladenschluss. Schreiben Sie eine kurze, sachliche Anleitung: Was muss in welcher Reihenfolge erledigt werden? Was darf man auf keinen Fall vergessen? An wen wendet man sich bei Problemen? Schreiben Sie 140 bis 180 Wörter.",
+      "instructionsGloss": {
+        "en": "A new temporary worker will take over closing the shop from next week. Write short, factual instructions: what has to be done, and in which order? What must on no account be forgotten? Whom do you turn to if there are problems? Write 140 to 180 words.",
+        "es": "A partir de la semana que viene, una persona nueva se encargará de cerrar la tienda. Escribe unas instrucciones breves y objetivas: ¿qué hay que hacer y en qué orden? ¿Qué no se puede olvidar de ninguna manera? ¿A quién se acude si hay problemas? Escribe entre 140 y 180 palabras."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-rueckruf-protokoll",
+      "theme": "telefon-kundenkontakt",
+      "grammar": [
+        "g-word-formation-nouns",
+        "g-modal-subjective-deepened"
+      ],
+      "format": "Telefonnotiz an eine Kollegin",
+      "instructions": "Ein Kunde, Herr Albrecht, hat angerufen: Seine Rechnung soll doppelt abgebucht worden sein, und er will heute noch zurückgerufen werden. Sie müssen weg. Schreiben Sie Ihrer Kollegin Marta eine Notiz. Trennen Sie, was sicher ist, von dem, was der Kunde nur behauptet, und sagen Sie, was zu tun ist. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Liebe Marta“ und schreiben Sie am Ende „Danke und viele Grüße“.",
+      "instructionsGloss": {
+        "en": "A customer, Mr Albrecht, has called: he says his bill was debited twice and he wants a call back today. You have to leave. Write your colleague Marta a note. Separate what is certain from what the customer merely claims, and say what needs to be done. Write 140 to 180 words. Begin with 'Liebe Marta' and end with 'Danke und viele Grüße'.",
+        "es": "Ha llamado un cliente, el señor Albrecht: dice que le han cobrado dos veces la factura y quiere que le devuelvan la llamada hoy. Tienes que irte. Escribe una nota a tu compañera Marta. Separa lo que es seguro de lo que el cliente solo afirma y di qué hay que hacer. Escribe entre 140 y 180 palabras. Empieza con «Liebe Marta» y termina con «Danke und viele Grüße»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-bitte-um-hilfe-kollege",
+      "theme": "konflikt-im-team",
+      "grammar": [
+        "g-modal-particles-doch-ja-mal",
+        "g-intensifiers-and-softeners"
+      ],
+      "format": "Persönliche Nachricht an einen Kollegen",
+      "instructions": "Ihr Kollege Finn lässt nach der Spätschicht oft die Küche unaufgeräumt, und Sie räumen morgens auf. Schreiben Sie ihm eine Nachricht. Sprechen Sie das Problem freundlich, aber deutlich an, zeigen Sie Verständnis und schlagen Sie eine Absprache vor. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Hallo Finn“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your colleague Finn often leaves the kitchen untidy after the late shift, and you clear up in the morning. Write him a message. Raise the problem in a friendly but clear way, show understanding and propose an agreement. Write 140 to 180 words. Begin with 'Hallo Finn' and end with 'Viele Grüße'.",
+        "es": "Tu compañero Finn suele dejar la cocina desordenada tras el turno de tarde y tú la recoges por la mañana. Escríbele un mensaje. Plantea el problema de forma amable pero clara, muestra comprensión y propón un acuerdo. Escribe entre 140 y 180 palabras. Empieza con «Hallo Finn» y termina con «Viele Grüße»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-gast-antwort",
+      "theme": "beschwerde-bearbeitung",
+      "grammar": [
+        "g-intensifiers-and-softeners",
+        "g-register-address-and-greeting"
+      ],
+      "format": "Antwort auf eine Beschwerde",
+      "instructions": "Sie helfen im Büro eines Restaurants (erfunden). Ein Gast, Herr Seidel, beschwert sich schriftlich, dass er trotz Reservierung vierzig Minuten auf seinen Tisch warten musste. Antworten Sie ihm: Zeigen Sie Verständnis, erklären Sie die Ursache, ohne sich herauszureden, und machen Sie ein Angebot. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Sehr geehrter Herr Seidel“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You help out in the office of a restaurant (fictional). A guest, Mr Seidel, complains in writing that despite a reservation he had to wait forty minutes for his table. Answer him: show understanding, explain the cause without making excuses and make an offer. Write 140 to 180 words. Begin with 'Sehr geehrter Herr Seidel' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Ayudas en la oficina de un restaurante (inventado). Un cliente, el señor Seidel, se queja por escrito de que, pese a tener reserva, tuvo que esperar cuarenta minutos por su mesa. Contéstale: muestra comprensión, explica la causa sin excusarte y hazle una oferta. Escribe entre 140 y 180 palabras. Empieza con «Sehr geehrter Herr Seidel» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-absprachen-festhalten",
+      "theme": "besprechung-absprachen",
+      "grammar": [
+        "g-error-review-case-after-prepositions",
+        "g-register-written-spoken"
+      ],
+      "format": "E-Mail mit Absprachen",
+      "instructions": "Ihre Referatsgruppe hat sich getroffen. Halten Sie in einer E-Mail an alle fest, was vereinbart wurde: Wer übernimmt welchen Teil, bis wann werden die Folien fertig, und wann wird geübt? Bitten Sie um Widerspruch, falls etwas nicht stimmt. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Hallo zusammen“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your presentation group has met. Set down in an email to everyone what was agreed: who takes which part, by when will the slides be ready and when will you practise? Ask people to object if anything is wrong. Write 140 to 180 words. Begin with 'Hallo zusammen' and end with 'Viele Grüße'.",
+        "es": "Tu grupo de exposición se ha reunido. Deja por escrito en un correo para todos lo acordado: ¿quién se encarga de cada parte, para cuándo estarán las diapositivas y cuándo vais a ensayar? Pide que avisen si algo no es correcto. Escribe entre 140 y 180 palabras. Empieza con «Hallo zusammen» y termina con «Viele Grüße»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-montagsmeldung",
+      "theme": "kurzbericht-statusmeldung",
+      "grammar": [
+        "g-word-formation-nouns",
+        "g-error-review-verb-final"
+      ],
+      "format": "Statusmeldung",
+      "instructions": "Schreiben Sie Ihrer Teamleiterin, Frau Franke, eine Statusmeldung zu einer Website, die Ihr Team überarbeitet. Was ist fertig? Was verzögert sich, und woran liegt das? Was brauchen Sie von ihr, und bis wann? Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Liebe Frau Franke“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Write your team leader, Ms Franke, a status report on a website that your team is revising. What is finished? What is delayed, and what is the reason? What do you need from her, and by when? Write 140 to 180 words. Begin with 'Liebe Frau Franke' and end with 'Viele Grüße'.",
+        "es": "Escribe a tu responsable de equipo, la señora Franke, un informe de estado sobre una web que tu equipo está renovando. ¿Qué está terminado? ¿Qué se retrasa y por qué? ¿Qué necesitas de ella y para cuándo? Escribe entre 140 y 180 palabras. Empieza con «Liebe Frau Franke» y termina con «Viele Grüße»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b23-pruefungsplan",
+      "theme": "pruefung-b2",
+      "grammar": [
+        "g-error-review-revising-texts"
+      ],
+      "format": "E-Mail an eine Lernpartnerin",
+      "instructions": "Ihre Lernpartnerin Hanna hat Angst vor dem Schreibteil einer Deutschprüfung. Schreiben Sie ihr. Wie teilen Sie selbst die Zeit ein? Worauf achten Sie beim Überarbeiten? Schlagen Sie eine gemeinsame Übung vor. Überarbeiten Sie Ihren Text danach. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Liebe Hanna“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your study partner Hanna is worried about the writing part of a German exam. Write to her. How do you divide up your time? What do you look for when revising? Suggest an exercise to do together. Revise your text afterwards. Write 140 to 180 words. Begin with 'Liebe Hanna' and end with 'Viele Grüße'.",
+        "es": "Tu compañera de estudio Hanna tiene miedo de la parte escrita de un examen de alemán. Escríbele. ¿Cómo distribuyes tú el tiempo? ¿En qué te fijas al revisar? Propón un ejercicio para hacer juntas. Después, revisa tu texto. Escribe entre 140 y 180 palabras. Empieza con «Liebe Hanna» y termina con «Viele Grüße»."
+      },
+      "minWords": 140,
+      "maxWords": 180,
+      "minutes": 20
+    }
+  ]
 }

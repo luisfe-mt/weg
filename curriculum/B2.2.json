@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 8,
   "cefrLevel": "B2",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -14901,5 +14901,139 @@
       }
     ],
     "sublevel": "B2.2"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-b22-dankesmail-gespraech",
+      "theme": "vorstellungsgespraech-b2",
+      "grammar": [
+        "g-nominal-style-clause-to-noun-phrase"
+      ],
+      "format": "E-Mail nach einem Vorstellungsgespräch",
+      "instructions": "Gestern hatten Sie ein Vorstellungsgespräch für eine Werkstudentenstelle bei Herrn Busch. Schreiben Sie ihm eine Dankes-Mail. Nennen Sie etwas aus dem Gespräch, das Sie überzeugt hat, ergänzen Sie eine Erfahrung, die Sie vergessen hatten, und fragen Sie nach dem weiteren Ablauf. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Sehr geehrter Herr Busch“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "Yesterday you had an interview with Mr Busch for a working-student position. Write him a thank-you email. Mention something from the interview that convinced you, add an experience that you had forgotten to mention, and ask about the next steps. Write 130 to 170 words. Begin with 'Sehr geehrter Herr Busch' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Ayer tuviste una entrevista con el señor Busch para un puesto de estudiante. Escríbele un correo de agradecimiento. Menciona algo de la entrevista que te convenció, añade una experiencia que se te olvidó contar y pregunta por los siguientes pasos. Escribe entre 130 y 170 palabras. Empieza con «Sehr geehrter Herr Busch» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-stunden-aendern",
+      "theme": "verhandeln-arbeit",
+      "grammar": [
+        "g-prepositions-cause-concession-condition"
+      ],
+      "format": "E-Mail an die Teamleiterin",
+      "instructions": "Sie möchten in der Prüfungszeit weniger Stunden arbeiten. Schreiben Sie an Ihre Teamleiterin, Frau Vogel. Begründen Sie den Wunsch, machen Sie einen Vorschlag, wie die Arbeit trotzdem erledigt wird, und bitten Sie um ein Gespräch. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Liebe Frau Vogel“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You want to work fewer hours during the exam period. Write to your team leader, Ms Vogel. Give reasons for your wish, propose how the work will still get done and ask for a meeting. Write 130 to 170 words. Begin with 'Liebe Frau Vogel' and end with 'Viele Grüße'.",
+        "es": "Quieres trabajar menos horas en época de exámenes. Escribe a tu responsable de equipo, la señora Vogel. Justifica tu petición, propón cómo se hará el trabajo de todos modos y pide una reunión. Escribe entre 130 y 170 palabras. Empieza con «Liebe Frau Vogel» y termina con «Viele Grüße»."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-frist-bericht",
+      "theme": "bericht-protokoll",
+      "grammar": [
+        "g-prepositions-time-means-purpose-reference"
+      ],
+      "format": "E-Mail zur Klärung",
+      "instructions": "In zwei Dokumenten stehen verschiedene Abgabefristen für denselben Projektbericht. Schreiben Sie an Ihren Kollegen Herrn Yilmaz. Beschreiben Sie den Widerspruch, fragen Sie, welche Frist gilt, und erklären Sie, wie Sie bis dahin weiterarbeiten. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Lieber Herr Yilmaz“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Two documents give different deadlines for the same project report. Write to your colleague Mr Yilmaz. Describe the contradiction, ask which deadline applies and explain how you will carry on working until then. Write 130 to 170 words. Begin with 'Lieber Herr Yilmaz' and end with 'Viele Grüße'.",
+        "es": "En dos documentos aparecen plazos de entrega distintos para el mismo informe de proyecto. Escribe a tu compañero, el señor Yilmaz. Describe la contradicción, pregunta qué plazo vale y explica cómo seguirás trabajando hasta entonces. Escribe entre 130 y 170 palabras. Empieza con «Lieber Herr Yilmaz» y termina con «Viele Grüße»."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-richtlinie-nachfrage",
+      "theme": "interne-texte",
+      "grammar": [
+        "g-support-verb-constructions",
+        "g-attributes-after-the-noun"
+      ],
+      "format": "Anfrage an die IT-Abteilung",
+      "instructions": "Eine neue Richtlinie zur Nutzung der Dienstgeräte (erfunden) ist an einer Stelle unklar: Darf man das Diensthandy auch privat verwenden? Schreiben Sie an die IT-Abteilung. Nennen Sie die unklare Stelle, schildern Sie einen Beispielfall und bitten Sie um eine schriftliche Auskunft. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "A new guideline on using company devices (fictional) is unclear on one point: may you also use the work phone privately? Write to the IT department. Name the unclear point, describe an example case and ask for a written answer. Write 130 to 170 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Una nueva norma sobre el uso de los equipos de empresa (inventada) no es clara en un punto: ¿se puede usar el móvil del trabajo para asuntos privados? Escribe al departamento de informática. Indica el punto dudoso, describe un caso de ejemplo y pide una respuesta por escrito. Escribe entre 130 y 170 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-zwischenstand-projekt",
+      "theme": "projektarbeit",
+      "grammar": [
+        "g-extended-participle-present",
+        "g-extended-participle-past"
+      ],
+      "format": "Zwischenbericht",
+      "instructions": "Ihr Seminarprojekt liegt eine Woche hinter dem Plan. Schreiben Sie einen kurzen Zwischenbericht an die Betreuerin. Was ist erledigt? Was verzögert sich und warum? Welche Risiken gibt es, und wie sieht der neue Zeitplan aus? Schreiben Sie 130 bis 170 Wörter.",
+      "instructionsGloss": {
+        "en": "Your seminar project is a week behind schedule. Write a short interim report to your supervisor. What has been done? What is delayed and why? What risks are there, and what does the new timetable look like? Write 130 to 170 words.",
+        "es": "Vuestro proyecto de seminario lleva una semana de retraso. Escribe un breve informe intermedio a la tutora. ¿Qué está hecho? ¿Qué se retrasa y por qué? ¿Qué riesgos hay y cómo queda el nuevo calendario? Escribe entre 130 y 170 palabras."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-weiterbildung-anfrage",
+      "theme": "arbeitsmarkt-berufswege",
+      "grammar": [
+        "g-als-ob-unreal-comparison",
+        "g-adjective-endings-quantifiers"
+      ],
+      "format": "Anfrage zu einer Weiterbildung",
+      "instructions": "Eine Anzeige für eine Weiterbildung (erfunden) klingt, als ob man danach sofort eine Stelle bekäme. Schreiben Sie an den Anbieter. Stellen Sie sich vor, fragen Sie nach einigen wichtigen Einzelheiten (Inhalte, Kosten, Abschluss) und bitten Sie um belegbare Angaben zu den Berufschancen. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "An advertisement for a training course (fictional) sounds as if you would get a job immediately afterwards. Write to the provider. Introduce yourself, ask about some important details (content, cost, qualification) and request verifiable information on job prospects. Write 130 to 170 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Un anuncio de un curso de formación (inventado) suena como si después se consiguiera trabajo de inmediato. Escribe a la entidad que lo ofrece. Preséntate, pregunta por algunos detalles importantes (contenidos, coste, título) y pide datos comprobables sobre las salidas laborales. Escribe entre 130 y 170 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-praktikumsbericht-fazit",
+      "theme": "uni-bericht",
+      "grammar": [
+        "g-modal-participle",
+        "g-double-infinitive-subordinate"
+      ],
+      "format": "Fazit eines Praktikumsberichts",
+      "instructions": "Schreiben Sie den Schlussteil Ihres Praktikumsberichts. Welche Aufgaben waren besonders schwer zu bewältigen? Was haben Sie dabei gelernt? Was hätten Sie anders machen sollen, und was empfehlen Sie künftigen Praktikanten? Schreiben Sie 130 bis 170 Wörter.",
+      "instructionsGloss": {
+        "en": "Write the concluding section of your internship report. Which tasks were particularly hard to cope with? What did you learn from them? What should you have done differently, and what do you recommend to future interns? Write 130 to 170 words.",
+        "es": "Escribe la parte final de tu memoria de prácticas. ¿Qué tareas fueron especialmente difíciles de sacar adelante? ¿Qué aprendiste con ellas? ¿Qué deberías haber hecho de otra manera y qué recomiendas a quienes vengan después? Escribe entre 130 y 170 palabras."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    },
+    {
+      "id": "wt-b22-diagramm-studierende",
+      "theme": "zahlen-grafiken",
+      "grammar": [
+        "g-describing-figures"
+      ],
+      "format": "Beschreibung von Zahlen",
+      "instructions": "Für ein Referat beschreiben Sie erfundene Zahlen: An einer Hochschule arbeiteten 2021 neben dem Studium 40 Prozent der Studierenden, 2023 waren es 52 Prozent und 2025 schließlich 61 Prozent. Beschreiben Sie die Entwicklung, vermuten Sie zwei Gründe und ziehen Sie ein Fazit. Schreiben Sie 130 bis 170 Wörter.",
+      "instructionsGloss": {
+        "en": "For a presentation you describe fictional figures: at one university 40 percent of students had a job alongside their studies in 2021, 52 percent in 2023 and finally 61 percent in 2025. Describe the development, suggest two reasons and draw a conclusion. Write 130 to 170 words.",
+        "es": "Para una exposición describes unas cifras inventadas: en una universidad, el 40 por ciento de los estudiantes trabajaba además de estudiar en 2021, el 52 por ciento en 2023 y por último el 61 por ciento en 2025. Describe la evolución, apunta dos posibles causas y saca una conclusión. Escribe entre 130 y 170 palabras."
+      },
+      "minWords": 130,
+      "maxWords": 170,
+      "minutes": 20
+    }
+  ]
 }
