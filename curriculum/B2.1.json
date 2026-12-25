@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 7,
   "cefrLevel": "B2",
-  "specVersion": 3,
+  "specVersion": 4,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15898,53 +15898,6 @@
       },
       "sublevel": "B2.1",
       "frequencyRank": 659
-    },
-    {
-      "id": "v-innerhalb",
-      "lemma": "innerhalb",
-      "pos": "preposition",
-      "themes": [
-        "arbeits-emails"
-      ],
-      "translations": {
-        "en": [
-          "within"
-        ],
-        "es": [
-          "dentro de"
-        ]
-      },
-      "example": {
-        "de": "Bitte antworten Sie innerhalb einer Woche.",
-        "en": "Please reply within a week.",
-        "es": "Por favor, conteste en el plazo de una semana."
-      },
-      "sublevel": "B2.1",
-      "frequencyRank": 570
-    },
-    {
-      "id": "v-aufgrund",
-      "lemma": "aufgrund",
-      "pos": "preposition",
-      "themes": [
-        "arbeits-emails"
-      ],
-      "translations": {
-        "en": [
-          "because of",
-          "due to"
-        ],
-        "es": [
-          "debido a"
-        ]
-      },
-      "example": {
-        "de": "Aufgrund einer Krankheit fällt die Sitzung aus.",
-        "en": "Due to an illness the meeting is cancelled.",
-        "es": "Debido a una enfermedad se cancela la reunión."
-      },
-      "sublevel": "B2.1",
-      "frequencyRank": 526
     },
     {
       "id": "v-entsprechend",

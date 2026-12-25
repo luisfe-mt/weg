@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 6,
   "cefrLevel": "B1",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -264,7 +264,7 @@
     }
   ],
   "gaps": [
-    "Vocabulary band holds the core 448 lemmas; about 352 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds the core 450 lemmas; about 350 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened for this spec, so no chapter could be matched to these grammar points. All grammar explanations are original.",
     "Frequency window 1401-1800: 313 lemmas are taught here and 53 by earlier sublevels (366 of 400, 91.5%). Left out: 34 that are no learner words or news vocabulary above B1 (mutmaßlich, R, E, K, P, F, Er, Wenn, Nein, Zweiter, Ganzes, Nachrichten, Linke, Einsatzkraft, derweil, genannt, bergen, alarmieren, werten, Truppe, tätigen, Index, Ermittler, Leiche, Schuss, Klub, Anschlag, Frankfurter, militärisch, Wolf, Flamme, Hesse, Jürgen, bedürfen).",
     "B1.1 handed Beruf, Fest and vermissen to this sublevel, but A1.1 (Beruf) and A2.1 (Fest, vermissen) already teach them, so they are not repeated here. The other hand-offs (Heimat, Traum, Lebensmittel, zunehmen, Ansicht, zustimmen, Eintritt, Journalist, streng, total, Süden) are included.",
@@ -14464,6 +14464,48 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 2247
+    },
+    {
+      "id": "v-innerhalb",
+      "lemma": "innerhalb",
+      "pos": "preposition",
+      "frequencyRank": 570,
+      "sublevel": "B1.2",
+      "translations": {
+        "en": [
+          "within"
+        ],
+        "es": [
+          "dentro de",
+          "en el plazo de"
+        ]
+      },
+      "example": {
+        "de": "Sie bekommen innerhalb einer Woche eine Antwort.",
+        "en": "You will get an answer within a week.",
+        "es": "Recibirá una respuesta en el plazo de una semana."
+      }
+    },
+    {
+      "id": "v-aufgrund",
+      "lemma": "aufgrund",
+      "pos": "preposition",
+      "frequencyRank": 526,
+      "sublevel": "B1.2",
+      "translations": {
+        "en": [
+          "because of",
+          "due to"
+        ],
+        "es": [
+          "debido a"
+        ]
+      },
+      "example": {
+        "de": "Aufgrund des Regens fällt der Ausflug aus.",
+        "en": "Due to the rain the trip is cancelled.",
+        "es": "Debido a la lluvia se cancela la excursión."
+      }
     },
     {
       "id": "v-dienstags",

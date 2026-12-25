@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 10,
   "cefrLevel": "C1",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15039,6 +15039,90 @@
       },
       "sublevel": "C1.1",
       "frequencyRank": 15001
+    },
+    {
+      "id": "v-ungeachtet",
+      "lemma": "ungeachtet",
+      "pos": "preposition",
+      "frequencyRank": 10034,
+      "sublevel": "C1.1",
+      "translations": {
+        "en": [
+          "regardless of",
+          "notwithstanding"
+        ],
+        "es": [
+          "a pesar de",
+          "sin tener en cuenta"
+        ]
+      },
+      "example": {
+        "de": "Ungeachtet der Kritik bleibt der Ausschuss bei seinem Vorschlag.",
+        "en": "Regardless of the criticism, the committee is standing by its proposal.",
+        "es": "A pesar de las críticas, la comisión mantiene su propuesta."
+      }
+    },
+    {
+      "id": "v-anstelle",
+      "lemma": "anstelle",
+      "pos": "preposition",
+      "frequencyRank": 5698,
+      "sublevel": "C1.1",
+      "translations": {
+        "en": [
+          "instead of",
+          "in place of"
+        ],
+        "es": [
+          "en lugar de",
+          "en vez de"
+        ]
+      },
+      "example": {
+        "de": "Anstelle einer Klausur schreiben wir in diesem Semester eine Hausarbeit.",
+        "en": "Instead of an exam, we are writing a term paper this semester.",
+        "es": "En lugar de un examen, este semestre escribimos un trabajo."
+      }
+    },
+    {
+      "id": "v-oberhalb",
+      "lemma": "oberhalb",
+      "pos": "preposition",
+      "frequencyRank": 4574,
+      "sublevel": "C1.1",
+      "translations": {
+        "en": [
+          "above"
+        ],
+        "es": [
+          "por encima de"
+        ]
+      },
+      "example": {
+        "de": "Oberhalb dieser Grenze steigen die Gebühren deutlich.",
+        "en": "Above this limit the fees rise considerably.",
+        "es": "Por encima de este límite las tasas suben considerablemente."
+      }
+    },
+    {
+      "id": "v-geschweige",
+      "lemma": "geschweige",
+      "pos": "conjunction",
+      "frequencyRank": 14906,
+      "sublevel": "C1.1",
+      "translations": {
+        "en": [
+          "let alone (geschweige denn)"
+        ],
+        "es": [
+          "y mucho menos (geschweige denn)"
+        ]
+      },
+      "example": {
+        "de": "Ich habe die Gliederung noch nicht fertig, geschweige denn den Text.",
+        "en": "I have not finished the outline yet, let alone the text.",
+        "es": "Todavía no he terminado el esquema, y mucho menos el texto."
+      }
     },
     {
       "id": "v-pro-und-kontra",
