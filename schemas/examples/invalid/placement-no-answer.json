@@ -1,0 +1,147 @@
+{
+  "schema": "placement",
+  "why": "an item needs an accepted answer",
+  "expect": "/answers",
+  "patch": {
+    "items": [
+      {
+        "id": "pl-a1-1-01",
+        "sublevel": "A1.1",
+        "skill": "grammar",
+        "tests": "g-pronouns-sein",
+        "prompt": "Ich ___ Studentin. (sein)",
+        "answers": [],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-02",
+        "sublevel": "A1.1",
+        "skill": "grammar",
+        "tests": "g-present-regular",
+        "prompt": "Du ___ in Köln. (wohnen)",
+        "answers": [
+          "wohnst"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-03",
+        "sublevel": "A1.1",
+        "skill": "grammar",
+        "tests": "g-accusative-indefinite",
+        "prompt": "Ich brauche ___ Stift. (ein)",
+        "answers": [
+          "einen"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-04",
+        "sublevel": "A1.1",
+        "skill": "vocabulary",
+        "tests": "v-baeckerei",
+        "prompt": "Ich kaufe Brötchen in der ___.",
+        "options": [
+          "Bäckerei",
+          "Vorlesung",
+          "Bibliothek"
+        ],
+        "answers": [
+          "Bäckerei"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-05",
+        "sublevel": "A1.1",
+        "skill": "vocabulary",
+        "tests": "v-unterschrift",
+        "prompt": "Hier ist das Formular. Wir brauchen noch Ihre ___.",
+        "options": [
+          "Flasche",
+          "Suppe",
+          "Unterschrift"
+        ],
+        "answers": [
+          "Unterschrift"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-06",
+        "sublevel": "A1.1",
+        "skill": "reading",
+        "tests": "v-miete",
+        "prompt": "Wie hoch ist die Miete?",
+        "text": "Das Zimmer ist klein, aber schön. Die Miete ist 400 Euro.",
+        "options": [
+          "300 Euro",
+          "400 Euro",
+          "500 Euro"
+        ],
+        "answers": [
+          "400 Euro"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-07",
+        "sublevel": "A1.1",
+        "skill": "reading",
+        "tests": "v-mensa",
+        "prompt": "Wo ist Ana heute Mittag?",
+        "text": "Hallo Paul! Ich bin heute Mittag in der Mensa. Viele Grüße, Ana",
+        "options": [
+          "zu Hause",
+          "in der Mensa",
+          "in der Bibliothek"
+        ],
+        "answers": [
+          "in der Mensa"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      },
+      {
+        "id": "pl-a1-1-08",
+        "sublevel": "A1.1",
+        "skill": "listening",
+        "tests": "g-time-expressions-inversion",
+        "prompt": "Wann beginnt der Kurs?",
+        "script": "Guten Morgen! Heute beginnt der Kurs um neun Uhr, nicht um acht Uhr.",
+        "options": [
+          "um neun Uhr",
+          "um zehn Uhr",
+          "um acht Uhr"
+        ],
+        "answers": [
+          "um neun Uhr"
+        ],
+        "source": {
+          "name": "Weg",
+          "licence": "original"
+        }
+      }
+    ]
+  }
+}

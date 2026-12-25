@@ -6,6 +6,9 @@
 //   2. No gate anchor copies a practice script: an anchor sample shares no run of 6 or more words with a
 //      learner line or useful phrase of a talk scenario that a session practises (one no gate task uses).
 //
+// 3. No placement item (curriculum/placement/) holds a gold sentence, or a sentence of 5 words or more
+//      from a gate task or an anchor.
+//
 // Reviewed fixed formulas (greetings, letter formulas) are exempt through data/leak-allow.json.
 //
 //   node scripts/check-leaks.mjs
@@ -91,6 +94,27 @@ for (const { file, spec } of specs) {
       });
     }
   }
+}
+
+// ---- 3. Placement items ---------------------------------------------------
+// Its test hands in a changed copy of the file, to see that a copied sentence is rejected.
+const placementFile = process.argv[2] ?? path.join(root, "curriculum", "placement", "placement.json");
+const placement = JSON.parse(readFileSync(placementFile, "utf8"));
+const gateTexts = specs.flatMap(({ spec }) =>
+  spec.gate.tasks.flatMap((t) =>
+    [
+      t.material?.text,
+      ...(t.items ?? []).flatMap((i) => [i.question, ...(i.options ?? [])]),
+      ...(t.anchors ?? []).flatMap((a) => a.samples.map((s) => s.response)),
+    ]
+      .filter(Boolean)
+      .map((text) => ({ id: t.id, text })),
+  ),
+);
+const gateIndex = goldIndex(gateTexts, GOLD_MIN_WORDS);
+for (const { where, text } of strings(placement, "")) {
+  for (const hit of goldCopies(text, index)) errors.push(`curriculum/placement/placement.json: ${where} uses gold ${hit.id}: "${hit.sentence}"`);
+  for (const hit of goldCopies(text, gateIndex)) errors.push(`curriculum/placement/placement.json: ${where} copies gate task ${hit.id}: "${hit.sentence}"`);
 }
 
 console.log(`Leak check: ${index.size} gold sentences against ${files.length} specs; ${practiceLines.length} practice lines against gate anchors.`);

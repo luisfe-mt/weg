@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luisfe-mt/weg/schemas/placement.schema.json",
+  "title": "Placement test items",
+  "description": "curriculum/placement/placement.json: the items of the one test that puts a new learner on a sublevel. Every item has one right answer; answers lists each accepted spelling of it.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "notice": { "const": "checked by agents, not by a German teacher" },
+    "items": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/item" } }
+  },
+  "required": ["notice", "items"],
+  "additionalProperties": false,
+  "$defs": {
+    "item": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "pattern": "^pl-[abc][12]-[123]-[0-9]{2}$" },
+        "sublevel": { "$ref": "common.schema.json#/$defs/sublevelId" },
+        "skill": { "enum": ["reading", "grammar", "vocabulary", "listening"] },
+        "tests": {
+          "description": "The grammar point id or vocabulary id of the item's sublevel that it tests.",
+          "type": "string",
+          "pattern": "^[gv]-[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "prompt": { "description": "A sentence with a gap (___), or a question.", "$ref": "common.schema.json#/$defs/text" },
+        "text": { "description": "The passage of a reading item.", "$ref": "common.schema.json#/$defs/text" },
+        "script": { "description": "What a listening item reads aloud.", "$ref": "common.schema.json#/$defs/text" },
+        "options": {
+          "description": "Choices to show. Without them the learner types the answer.",
+          "type": "array",
+          "items": { "$ref": "common.schema.json#/$defs/text" },
+          "minItems": 3,
+          "maxItems": 4,
+          "uniqueItems": true
+        },
+        "answers": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/text" }, "minItems": 1, "uniqueItems": true },
+        "source": { "$ref": "common.schema.json#/$defs/source" }
+      },
+      "required": ["id", "sublevel", "skill", "tests", "prompt", "answers", "source"],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "skill": { "const": "reading" } }, "required": ["skill"] },
+          "then": { "required": ["text", "options"] },
+          "else": { "properties": { "text": false } }
+        },
+        {
+          "if": { "properties": { "skill": { "const": "listening" } }, "required": ["skill"] },
+          "then": { "required": ["script", "options"] },
+          "else": { "properties": { "script": false } }
+        }
+      ]
+    }
+  }
+}
