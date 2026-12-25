@@ -2,6 +2,7 @@ import { useContext, useEffect, useState, type ComponentType } from "react";
 import { ServicesContext } from "@/app/ServicesContext";
 import { Button } from "@/components/ui/button";
 import { Gate } from "@/screens/Gate";
+import { KeyNotSaved } from "@/screens/KeyNotSaved";
 import { Path } from "@/screens/Path";
 import { Placement } from "@/screens/Placement";
 import { Progress } from "@/screens/Progress";
@@ -103,6 +104,7 @@ export default function App() {
           </Button>
         ))}
       </nav>
+      {screen !== "Settings" && <KeyNotSaved services={services} />}
       {/* Today asks for a full window of height; here it gets what the menu leaves. */}
       <div className="grid flex-1 *:min-h-0">
         {Current ? (

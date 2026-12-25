@@ -240,7 +240,7 @@ describe("Settings: checking the key", () => {
   });
 
   it.each<[number | undefined, RegExp]>([
-    [401, /refused your key\. Check the key in Settings\..*Revisa la clave en Settings/],
+    [401, /refused your key\. Paste it again below and save it\..*Pégala otra vez abajo/],
     [403, /refused your key/],
     [500, /cannot be reached or has a fault.*No se puede contactar/],
     [503, /cannot be reached or has a fault/],
@@ -860,7 +860,7 @@ describe("Settings: language, minutes and disclosure", () => {
     const services = createFakeServices();
     services.settings.get = () => Promise.reject(new Error("corrupt"));
     render(<Settings services={services} />);
-    await vi.waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(2));
+    await vi.waitFor(() => expect(screen.getAllByRole("alert")).toHaveLength(3));
     expect(screen.getAllByRole("alert")[0]).toHaveTextContent("Restart Weg");
   });
 

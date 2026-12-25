@@ -252,7 +252,9 @@ describe("WriteBlock: what was written on an earlier visit today", () => {
     expect(field().value).toBe("Zweiter Entwurf");
     await press("Finish block");
     unmount();
-    expect(onDone).toHaveBeenCalledWith("2 words, not checked");
+    expect(onDone).toHaveBeenCalledWith(
+      "2 words, not checked. Esta tarea volverá a aparecer otro día, porque el texto tiene menos de 10 palabras.",
+    );
     expect(await attempts.list()).toHaveLength(2);
   });
 

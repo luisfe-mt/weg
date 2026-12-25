@@ -90,7 +90,8 @@ const rank = (item: VocabularyItem) => (Number.isFinite(item.frequencyRank) ? it
 /**
  * The cards to add now: two for each new item, most frequent first. Save them before they are
  * answered. A saved card that was never answered is due, so it comes back that way (see
- * `shownNewCards`) and still counts against the ten. `reviews` is the whole review log.
+ * `shownNewCards`) and still counts against the ten. `reviews` is the log, or at least the first
+ * answers of every item that had one today (`list({ introducedOn })`).
  */
 export function newCardsForToday(
   sublevel: Sublevel,
@@ -123,7 +124,7 @@ export function cardsFor(item: VocabularyItem, clock: Clock): Card[] {
  * The never-answered cards to show today. More words can be waiting than one day takes, because a
  * tapped word is always saved: the longest waiting come first, up to ten with those already
  * started today. The second card of a word that was started always passes. `cards` is every
- * card and `reviews` the whole review log.
+ * card and `reviews` as for `newCardsForToday`.
  */
 export function shownNewCards(cards: readonly Card[], reviews: readonly Review[], clock: Clock): Card[] {
   const open = cards.filter((c) => !c.suspended && c.state === "new");

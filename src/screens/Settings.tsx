@@ -3,6 +3,7 @@ import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sanitizeAiText } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
+import { useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import type { Services } from "./session/types";
 
@@ -87,6 +88,19 @@ const TEXT = {
     es: "No se ha encontrado ninguna clave para este proveedor. Pega tu clave y guárdala.",
   },
   ...PROVIDER_PROBLEMS,
+  // On this screen the key can be said to be below.
+  "key-refused": {
+    en: "The AI provider refused your key. Paste it again below and save it.",
+    es: "El proveedor de IA ha rechazado tu clave. Pégala otra vez abajo y guárdala.",
+  },
+  offlineHelp: {
+    en: "While offline mode is on, Weg sends nothing to the AI provider or to LanguageTool. Words, grammar, shadowing and a reading text you already have still work; what you write is saved but not checked.",
+    es: "Con el modo sin conexión, Weg no envía nada al proveedor de IA ni a LanguageTool. Las palabras, la gramática, la repetición en voz alta y un texto de lectura que ya tengas siguen funcionando; lo que escribes se guarda sin revisar.",
+  },
+  offlineUnreadable: {
+    en: "The offline setting could not be read, so nothing is sent. Set it again here.",
+    es: "No se ha podido leer el ajuste del modo sin conexión, así que no se envía nada. Vuelve a elegirlo aquí.",
+  },
   checkUnclear: {
     en: "The provider answered, but not in a usable way, so Weg cannot tell whether the key works. Try again later.",
     es: "El proveedor ha respondido, pero la respuesta no sirve, así que Weg no sabe si la clave funciona. Inténtalo más tarde.",
@@ -218,8 +232,7 @@ function AiProvider({
   const [providerAlert, setProviderAlert] = useState<Notice>();
   const [keyAlert, setKeyAlert] = useState<Notice>();
   const [checkAlert, setCheckAlert] = useState<Notice>();
-  // By address: an answer can arrive after the learner has moved to another provider.
-  const [failedSaves, setFailedSaves] = useState<Record<string, { detail: string }>>({});
+  const [failedSaves, setFailedSaves] = useKeyFailures(provider);
   const heading = useRef<HTMLHeadingElement>(null);
   // Uncontrolled on purpose: the key is never React state or a DOM attribute.
   const keyField = useRef<HTMLInputElement>(null);
@@ -227,6 +240,8 @@ function AiProvider({
   const current = useRef<string>(undefined);
   // The addresses a key is being saved for.
   const savingKeys = useRef(new Set<string>());
+  // Numbers the saves of each address: a slow old one must not speak for a newer key.
+  const newestSave = useRef<Record<string, number>>({});
   // Counts checks, so that an answer about an earlier key or provider is dropped.
   const latestCheck = useRef(0);
   const checking = useRef(false);
@@ -317,12 +332,13 @@ function AiProvider({
     setFailedSaves((all) => without(all, (address) => address === saved));
     const replaces = hasKey === true;
     savingKeys.current.add(saved);
+    const number = (newestSave.current[saved] = (newestSave.current[saved] ?? 0) + 1);
     try {
       await provider.saveKey(saved, key);
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
       const failed = { detail: errorText(e, key) };
-      setFailedSaves((all) => ({ ...all, [saved]: failed }));
+      if (number === newestSave.current[saved]) setFailedSaves((all) => ({ ...all, [saved]: failed }));
     }
     await readKey(saved);
     savingKeys.current.delete(saved);
@@ -561,6 +577,49 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
   );
 }
 
+function OfflineMode({ services, l1, say }: { services?: Services; l1?: L1; say: Say }) {
+  const settings = services?.settings;
+  const [on, setOn] = useState<boolean>();
+  const [alert, setAlert] = useState<Notice>();
+
+  useEffect(() => {
+    settings?.get("offlineMode").then(
+      (saved) => setOn(saved === true),
+      (e: unknown) => {
+        // Unread, nothing is sent, so the box shows that.
+        setOn(true);
+        setAlert({ id: "offlineUnreadable", detail: errorText(e) });
+      },
+    );
+  }, [settings]);
+
+  function change(wanted: boolean) {
+    say(undefined);
+    settings?.set("offlineMode", wanted).then(
+      () => {
+        setOn(wanted);
+        setAlert(undefined);
+        say("saved");
+      },
+      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+    );
+  }
+
+  return (
+    <section aria-labelledby="offline-heading" className="flex flex-col gap-4">
+      <h2 id="offline-heading" className="text-xl font-semibold">
+        Connection
+      </h2>
+      <label className="flex items-center gap-2">
+        <input type="checkbox" disabled={on === undefined} checked={on ?? false} onChange={(e) => change(e.target.checked)} />
+        Offline mode
+      </label>
+      <Explain id="offlineHelp" l1={l1} />
+      <Alert notice={alert} l1={l1} />
+    </section>
+  );
+}
+
 export function Settings({ services }: { services?: Services }) {
   const settings = services?.settings;
   const [l1, setL1] = useState<L1>();
@@ -613,6 +672,7 @@ export function Settings({ services }: { services?: Services }) {
       </section>
 
       <DailyMinutes services={services} l1={l1} say={say} />
+      <OfflineMode services={services} l1={l1} say={say} />
       <AiProvider services={services} l1={l1} say={say} setCheckRunning={setCheckRunning} />
 
       {/* Always in the page, so that screen readers announce what is put in it. */}

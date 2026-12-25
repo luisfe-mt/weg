@@ -24,6 +24,25 @@ export const ERROR_TAGS: Record<ErrorTag, true> = {
   style: true,
 };
 
+/** Told the table of a stored entry that cannot be read. */
+export type OnDamaged = (table: string) => void;
+
+/**
+ * With `onDamaged`, a row that cannot be read is left out, and left where it is, so that one bad
+ * row does not stop the app. Without it, the first one is an error.
+ */
+export function readRows<T>(rows: unknown[], read: (row: unknown) => T, onDamaged?: OnDamaged): T[] {
+  return rows.flatMap((row) => {
+    try {
+      return [read(row)];
+    } catch (e) {
+      if (!onDamaged || !(e instanceof MalformedRowError)) throw e;
+      onDamaged(e.table);
+      return [];
+    }
+  });
+}
+
 export type Reader = ReturnType<typeof readRow>;
 
 /** Typed access to one row, or to one object parsed from a JSON column. */

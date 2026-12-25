@@ -30,6 +30,10 @@ export const TEXT = {
     en: "What you type cannot be saved right now. Copy your text somewhere before closing Weg.",
     es: "Ahora no se puede guardar lo que escribes. Copia tu texto en otro sitio antes de cerrar Weg.",
   },
+  comesBack: {
+    en: "This task will be offered again another day, because the text has fewer than 10 words.",
+    es: "Esta tarea volverá a aparecer otro día, porque el texto tiene menos de 10 palabras.",
+  },
   empty: { en: "Write something first.", es: "Primero escribe algo." },
   checking: { en: "Checking your text…", es: "Revisando tu texto…" },
   nothingChecked: {
