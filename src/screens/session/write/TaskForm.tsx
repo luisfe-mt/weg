@@ -33,6 +33,8 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   const [offline, setOffline] = useState(false);
   const [elapsed, setElapsed] = useState(secondsDone);
   const [checking, setChecking] = useState(false);
+  /** "Finish block" ended a running check, and the block stayed. */
+  const [stopped, setStopped] = useState(false);
   /** The last check that gave feedback. */
   const [feedback, setFeedback] = useState<Feedback>();
   /** The last submit, when neither checker answered it. */
@@ -74,6 +76,9 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   const pauses = useRef(0);
   /** Numbers the saves: a slow old one must not speak for a newer text. */
   const newest = useRef(0);
+  /** The text of the newest save, and the number of the one `stored` came from. */
+  const latest = useRef("");
+  const storedNumber = useRef(0);
   const logged = useRef(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const status = useRef<HTMLDivElement>(null);
@@ -85,6 +90,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
 
   async function save(text: string, checked: Attempt["feedback"]): Promise<boolean> {
     const number = ++newest.current;
+    latest.current = text;
     try {
       await services.attempts.save({
         at: services.clock.now().toISOString(),
@@ -99,10 +105,15 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       if (number === newest.current) setSaveFailed(stored.current !== text);
       return false;
     }
-    stored.current = text;
     written.current ||= isWritten({ response: text, feedback: checked } as Attempt);
-    setSavedText(text);
-    if (number === newest.current) setSaveFailed(false);
+    // An older save that answers late does not replace what a newer one stored.
+    if (number > storedNumber.current) {
+      storedNumber.current = number;
+      stored.current = text;
+      setSavedText(text);
+    }
+    // Also an older save of the newest text: that text is stored now.
+    if (text === latest.current) setSaveFailed(false);
     return true;
   }
 
@@ -281,6 +292,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     setSubmitted(text);
     setRefused(false);
     setUnchecked(undefined);
+    setStopped(false);
     // Checking the same text again is only worth it when a checker was missing.
     const same = feedback?.text === text;
     const nothingNew = same && !feedback.coachFailure && !feedback.toolFailed;
@@ -339,6 +351,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   async function finish() {
     if (busy.current) return;
     busy.current = true;
+    if (running.current) setStopped(true);
     running.current?.abort();
     running.current = undefined;
     setChecking(false);
@@ -430,6 +443,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         {draftUnread && <p>{TEXT.draftUnread[l1]}</p>}
         {empty && !draft.trim() && <p>{TEXT.empty[l1]}</p>}
         {checking && <p>{TEXT.checking[l1]}</p>}
+        {stopped && !finishing && !done && <p>{TEXT.checkStopped[l1]}</p>}
         {finishing && <p>{TEXT.saving[l1]}</p>}
         {unchanged && <p>{TEXT.unchanged[l1]}</p>}
         {unchecked && (
@@ -468,7 +482,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
               {unplacedRemarks(unplaced)[l1]}
             </p>
           )}
-          <Corrections shown={feedback.result.shown} more={feedback.result.more} l1={l1} revealed={revealed} />
+          <Corrections text={feedback.text} shown={feedback.result.shown} more={feedback.result.more} l1={l1} revealed={revealed} />
         </section>
       )}
 

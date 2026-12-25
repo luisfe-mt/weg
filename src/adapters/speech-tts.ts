@@ -15,7 +15,11 @@ const BYTES_KEPT = 32 * 1024 * 1024;
  * Speech with the voice built into Windows. Rust makes the sound and keeps no file; it is held
  * here and played in the window. Another voice is another adapter for the same port.
  */
-export function createWindowsSpeech(invoke: typeof tauriInvoke = tauriInvoke): SpeechOutput {
+export function createWindowsSpeech(
+  invoke: typeof tauriInvoke = tauriInvoke,
+  /** The learner's own takes, so that `play` can replay one next to the voice. */
+  recorded: (path: string) => Blob | undefined = () => undefined,
+): SpeechOutput {
   const clips = new Map<string, Blob>();
   let made = 0;
   let bytes = 0;
@@ -55,7 +59,7 @@ export function createWindowsSpeech(invoke: typeof tauriInvoke = tauriInvoke): S
     play: async (clip, { signal } = {}) => {
       // A request that is cancelled or cannot run must not cut off the sound playing now.
       if (signal?.aborted) return;
-      const wav = clips.get(clip.path);
+      const wav = clips.get(clip.path) ?? recorded(clip.path);
       if (!wav) throw new Error("This sound can no longer be played");
       stop();
       const url = URL.createObjectURL(wav);

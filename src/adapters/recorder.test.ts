@@ -100,6 +100,33 @@ describe("recorder", () => {
     expect(release).toHaveBeenCalled();
   });
 
+  it("saves nothing and switches the microphone off when cancelled", async () => {
+    const invoke = vi.fn(async () => PATH);
+    const recording = await createRecorder(invoke as never).record("talk");
+    recording.cancel();
+
+    expect(release).toHaveBeenCalled();
+    expect(FakeRecorder.last.state).toBe("inactive");
+    await expect(recording.stop()).rejects.toThrow("cancelled");
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it("tells when the recorder stopped by itself", async () => {
+    const recording = await createRecorder(vi.fn() as never).record("talk");
+    FakeRecorder.last.stop();
+
+    await expect(recording.ended).resolves.toBeUndefined();
+  });
+
+  it("keeps the sound of a saved recording for replaying", async () => {
+    const recorder = createRecorder(vi.fn(async () => PATH) as never);
+    const recording = await recorder.record("talk");
+    expect(recorder.sound(PATH)).toBeUndefined();
+    await recording.stop();
+
+    expect(recorder.sound(PATH)?.size).toBe(3);
+  });
+
   it("says why Rust did not save", async () => {
     const invoke = vi.fn(() => Promise.reject({ kind: "too_long" }));
     const recording = await createRecorder(invoke as never).record("gate");

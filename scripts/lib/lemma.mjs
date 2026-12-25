@@ -12,7 +12,7 @@ export const UNRANKED = 15001;
 
 // Prefixes a separable verb leaves at the end of the clause: "Ich rufe dich an."
 const SEPARABLE_PREFIXES = new Set([
-  "ab", "an", "auf", "aus", "bei", "ein", "fest", "her", "hin", "los", "mit", "nach", "statt", "teil",
+  "ab", "an", "auf", "aus", "auseinander", "bei", "ein", "fest", "her", "hin", "los", "mit", "nach", "statt", "teil",
   "um", "vor", "weg", "weiter", "zu", "zurück", "zusammen", "vorbei", "heraus", "herein", "hinaus",
   "hinein", "herunter", "hinunter", "kennen", "spazieren", "statt", "fern", "frei", "hoch", "rein", "raus",
 ]);
@@ -59,12 +59,95 @@ export function loadLemmaData(dir = dataDir) {
   };
 }
 
-/** Splits German text into sentences of word tokens. Digits and punctuation are dropped. */
-export function tokenize(text) {
+// The split-verb rule repeats src/engine/separable.ts, which explains it.
+const JOINERS = new Set(["und", "oder", "aber", "sondern", "denn"]);
+const COMPARISONS = new Set(["als", "wie"]);
+const SUBORDINATORS = new Set([
+  "dass", "weil", "wenn", "ob", "als", "wie", "obwohl", "damit", "nachdem", "bevor", "ehe", "während", "bis", "seit",
+  "seitdem", "sobald", "solange", "falls", "indem", "sodass", "da", "was", "wer", "wo", "wann", "warum", "welche",
+  "welcher", "welches", "der", "die", "das", "den", "dem", "dessen", "deren", "denen", "ohne", "um", "anstatt", "statt",
+]);
+const SEIN = new Set(["ist", "bin", "bist", "sind", "seid", "war", "warst", "waren", "wart", "sei", "wäre", "wären"]);
+const NOT_VERB_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj", "num", "adj", "adv"]);
+const PHRASES = [
+  "nach wie vor", "von klein auf", "ab und zu", "ab und an", "nach und nach", "auf und ab", "hin und her",
+  "hin und wieder", "ein und aus", "an und aus", "vor und zurück", "durch und durch",
+].map((phrase) => ` ${phrase} `);
+const hasPos = (lemma, pos, data) => data.lemmas.get(lemma)?.pos.includes(pos) ?? false;
+
+/** Splits German text into sentences of clauses of word tokens. Digits and punctuation are dropped. */
+function clausesOf(text) {
   return text
     .split(/[.!?:;…\n]+|_{2,}/u)
-    .map((s) => s.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+    .map((s) =>
+      s
+        .split(/[,()–—]|(?<=\s)-(?=\s)/u)
+        .map((c) => c.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+        .filter((c) => c.length > 0),
+    )
     .filter((s) => s.length > 0);
+}
+
+/** Splits German text into sentences of word tokens. */
+export function tokenize(text) {
+  return clausesOf(text).map((s) => s.flat());
+}
+
+/** Position of each split verb in the sentence, and of the prefixes it took. */
+function splitVerbs(clauses, known, data) {
+  const words = clauses.flat();
+  const lemmas = words.map((word, i) => candidates(word, data, { sentenceInitial: i === 0 }));
+  const mayBeVerb = (i) =>
+    (i === 0 || words[i] === lower(words[i])) &&
+    !lemmas[i].some((l) => data.lemmas.get(l)?.pos.some((pos) => NOT_VERB_POS.has(pos)));
+  const isVerbForm = (i) =>
+    SEIN.has(lower(words[i])) || (mayBeVerb(i) && lemmas[i].some((l) => hasPos(l, "verb", data)));
+  const isVerb = (l) => hasPos(l, "verb", data) || (!data.lemmas.has(l) && known.has(l));
+
+  const segments = [];
+  const found = [];
+  let start = 0;
+  for (const clause of clauses) {
+    clause.forEach((word, i) => {
+      if (i === 0 || JOINERS.has(word)) segments.push({ from: start + i, to: start + i + 1 });
+      else segments.at(-1).to = start + i + 1;
+      const around = [clause.slice(Math.max(0, i - 2), i + 1), clause.slice(i, i + 3)].map((w) => ` ${w.join(" ")} `);
+      const next = clause[i + 1];
+      const ends =
+        !PHRASES.some((phrase) => around.includes(phrase)) &&
+        !((word === "aus" || word === "an") && clause.slice(0, i).some((w) => lower(w) === "von")) &&
+        (next === undefined || COMPARISONS.has(next) || (JOINERS.has(next) && !hasPos(clause[i + 2] ?? "", "prep", data)));
+      if (SEPARABLE_PREFIXES.has(word) && ends) found.push({ at: start + i, segment: segments.length - 1 });
+    });
+    start += clause.length;
+  }
+
+  const joined = new Map();
+  const prefixes = new Set();
+  for (const { at, segment } of found) {
+    for (let s = segment; s >= 0; s--) {
+      const { from } = segments[s];
+      const to = s === segment ? at : segments[s].to;
+      if (s !== segment) {
+        if (found.some((p) => p.segment === s)) break;
+        const opener = [from, from + 1].some((i) => i < to && SUBORDINATORS.has(lower(words[i])));
+        if (s > 0 && opener && isVerbForm(to - 1)) continue;
+      }
+      let verbHere = false;
+      for (let v = from; v < to; v++) {
+        verbHere ||= isVerbForm(v);
+        if (!mayBeVerb(v)) continue;
+        const verbs = lemmas[v].map((l) => words[at] + l).filter(isVerb);
+        if (verbs.length === 0) continue;
+        joined.set(v, verbs);
+        prefixes.add(at);
+        verbHere = true;
+        break;
+      }
+      if (verbHere) break;
+    }
+  }
+  return { joined, prefixes };
 }
 
 /**
@@ -74,11 +157,18 @@ export function tokenize(text) {
  */
 export function candidates(token, data, { sentenceInitial = false } = {}) {
   const exact = data.forms.get(token) ?? (data.lemmas.has(token) ? [token] : []);
-  if (!isCapitalised(token)) return exact;
-  if (exact.length > 0 && !sentenceInitial) return exact;
   const low = lower(token);
   const down = data.forms.get(low) ?? (data.lemmas.has(low) ? [low] : []);
-  return [...new Set([...exact, ...down])];
+  const found =
+    !isCapitalised(token) || (exact.length > 0 && !sentenceInitial) ? exact : [...new Set([...exact, ...down])];
+  if (found.length > 0) return found;
+  // "zuzumachen" is zumachen.
+  for (const prefix of SEPARABLE_PREFIXES) {
+    const rest = low.slice(prefix.length + 2);
+    if (low.startsWith(`${prefix}zu`) && (hasPos(rest, "verb", data) || hasPos(prefix + rest, "verb", data)))
+      return [prefix + rest];
+  }
+  return [];
 }
 
 /** Rank of a vocabulary lemma, or UNRANKED. "Sie" falls back to "sie". */
@@ -94,18 +184,20 @@ export function rankOf(lemma, data) {
  */
 export function coverage(text, known, data) {
   const result = { tokens: 0, knownTokens: 0, unknown: [], names: [] };
-  for (const sentence of tokenize(text)) {
-    sentence.forEach((token, i) => {
-      const cands = candidates(token, data, { sentenceInitial: i === 0 });
+  for (const clauses of clausesOf(text)) {
+    const { joined, prefixes } = splitVerbs(clauses, known, data);
+    clauses.flat().forEach((token, i) => {
+      if (prefixes.has(i)) return;
+      const verb = joined.get(i);
+      const cands = verb ?? candidates(token, data, { sentenceInitial: i === 0 });
       const low = lower(token);
-      const isKnown =
-        known.has(token) ||
-        known.has(low) ||
-        cands.some((c) => known.has(c)) ||
-        // "rufe ... an" -> anrufen
-        sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && cands.some((c) => known.has(p + c))) ||
-        isFormOfClosedWord(token, cands, known, data) ||
-        isKnownWithEnding(token, cands, known, data);
+      const isKnown = verb
+        ? verb.some((c) => known.has(c))
+        : known.has(token) ||
+          known.has(low) ||
+          cands.some((c) => known.has(c)) ||
+          isFormOfClosedWord(token, cands, known, data) ||
+          isKnownWithEnding(token, cands, known, data);
       if (!isKnown && cands.length === 0 && isCapitalised(token) && !endsInNoun(token, data)) {
         result.names.push(token);
         return;
