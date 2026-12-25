@@ -127,6 +127,19 @@ describe("recorder", () => {
     expect(recorder.sound(PATH)?.size).toBe(3);
   });
 
+  it("forgets the oldest sound past about 16 MB", async () => {
+    let saved = 0;
+    const recorder = createRecorder(vi.fn(async () => `take-${++saved}`) as never);
+    for (let i = 0; i < 2; i++) {
+      const recording = await recorder.record("talk");
+      FakeRecorder.last.ondataavailable?.({ data: new Blob([new Uint8Array(9 * 1024 * 1024)]) });
+      await recording.stop();
+    }
+
+    expect(recorder.sound("take-1")).toBeUndefined();
+    expect(recorder.sound("take-2")).toBeDefined();
+  });
+
   it("says why Rust did not save", async () => {
     const invoke = vi.fn(() => Promise.reject({ kind: "too_long" }));
     const recording = await createRecorder(invoke as never).record("gate");

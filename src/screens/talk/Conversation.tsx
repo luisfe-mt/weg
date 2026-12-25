@@ -189,6 +189,11 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
 
   const recording = mic.state === "starting" || mic.state === "recording";
   const last = turns[turns.length - 1];
+  const scenarioWords = new Set(
+    [scenario.partnerRole, scenario.learnerRole, scenario.partnerOpening, ...(scenario.partnerFacts ?? [])].flatMap(
+      (german) => german.match(/\p{L}+/gu) ?? [],
+    ),
+  );
   return (
     <section aria-label="Conversation" className="flex flex-col items-start gap-6">
       <ol aria-label="Turns" className="flex w-full flex-col gap-4">
@@ -205,6 +210,8 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
                 sublevel={sublevel}
                 l1={l1}
                 services={services}
+                scenarioWords={scenarioWords}
+                micOn={mic.state !== "idle"}
                 onPlay={(source) => void play(source)}
               />
             )}
