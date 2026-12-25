@@ -3,7 +3,10 @@ import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import type { WriteTask } from "@/content/types";
 import type { CorrectionResult } from "@/engine/correction";
+import { countWords } from "@/engine/lesson";
 import type { Attempt } from "@/ports/attempt-store";
+import type { WritingState } from "@/ports/session";
+import { record } from "../record";
 import type { BlockProps } from "../types";
 import { checkText, storedFeedback, type Check } from "./check";
 import { Corrections } from "./Corrections";
@@ -20,7 +23,6 @@ function ignoreRepeat(event: KeyboardEvent) {
   if (event.repeat) event.preventDefault();
 }
 
-const countWords = (text: string) => text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`;
 const clockFace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
@@ -49,6 +51,9 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   const [refused, setRefused] = useState(false);
   const [logFailed, setLogFailed] = useState(false);
   const [draftUnread, setDraftUnread] = useState(false);
+  const [draftNotKept, setDraftNotKept] = useState(false);
+  /** The learner has done something here that is worth keeping. */
+  const changed = useRef(false);
   /** The learner has typed here, so an earlier text must not replace what is in the box. */
   const typed = useRef(false);
 
@@ -142,19 +147,37 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     };
   }, [services]);
 
-  // A session left in this block comes back to what was written. It is stored already, so it is not
-  // saved again.
+  // A session left or closed in this block comes back as it was. Stored texts are not saved again,
+  // and feedback that is shown again is not logged again.
   useEffect(() => {
     let gone = false;
-    services.attempts.list({ sublevelId: sublevel.id, kind: "writing" }).then(
-      (all) => {
+    Promise.all([
+      // A state that cannot be read leaves the stored texts to go by.
+      services.settings.get("writing").catch(() => undefined),
+      services.attempts.list({ sublevelId: sublevel.id, kind: "writing" }),
+    ]).then(
+      ([state, all]) => {
+        if (gone || typed.current) return;
         const last = all
           .filter((a) => a.taskId === task.id && services.clock.localDay(new Date(a.at)).key === plan.day)
           .at(-1);
-        if (gone || !last || typed.current) return;
-        stored.current = last.response;
-        setSavedText(last.response);
-        setDraft(last.response);
+        if (last) {
+          stored.current = last.response;
+          setSavedText(last.response);
+        }
+        if (state?.day !== plan.day || state.sublevelId !== sublevel.id || state.taskId !== task.id) {
+          if (last) setDraft(last.response);
+          return;
+        }
+        setDraft(state.draft);
+        setSubmitted(state.submitted);
+        setChecks(state.checks);
+        setRevealed(state.revealed);
+        logged.current = state.logged;
+        if (!state.feedback) return;
+        const { text, shown, more, unplaced, coachFailure, toolFailed } = state.feedback;
+        // The log was made when the feedback first came.
+        setFeedback({ text, result: { kind: "feedback", shown, more, unplaced, log: [] }, coachFailure, toolFailed });
       },
       () => !gone && setDraftUnread(true),
     );
@@ -162,6 +185,38 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       gone = true;
     };
   }, [services, sublevel.id, task.id, plan.day]);
+
+  // Kept as it changes, because closing the window runs no code.
+  useEffect(() => {
+    if (!changed.current) return;
+    const state: WritingState = {
+      day: plan.day,
+      sublevelId: sublevel.id,
+      taskId: task.id,
+      at: services.clock.now().toISOString(),
+      draft: draft.normalize("NFC"),
+      ...(submitted !== undefined && { submitted }),
+      checks,
+      revealed,
+      logged: logged.current,
+      ...(feedback && {
+        feedback: {
+          text: feedback.text,
+          shown: feedback.result.shown,
+          more: feedback.result.more,
+          unplaced: feedback.result.unplaced,
+          ...(feedback.coachFailure && { coachFailure: feedback.coachFailure }),
+          toolFailed: feedback.toolFailed,
+        },
+      }),
+    };
+    record(services, () => services.settings.set("writing", state), "writing").then(
+      () => setDraftNotKept(false),
+      () => setDraftNotKept(true),
+    );
+    // Only a change of what the learner sees is worth writing.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [draft, submitted, checks, revealed, feedback]);
 
   useEffect(() => {
     if (paused) return;
@@ -196,6 +251,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     const text = draft.normalize("NFC");
     setEmpty(!text.trim());
     if (!text.trim()) return;
+    changed.current = true;
     setDraft(text);
     setSubmitted(text);
     setRefused(false);
@@ -272,6 +328,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   }
 
   function reveal() {
+    changed.current = true;
     toFocus.current = "heading";
     setRevealed(true);
   }
@@ -322,6 +379,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         describedBy="write-instructions"
         onChange={(value) => {
           typed.current = true;
+          changed.current = true;
           setDraft(value);
           setUnchanged(false);
         }}
@@ -404,6 +462,11 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
           </p>,
           document.body,
         )}
+      {draftNotKept && (
+        <p role="alert" lang={l1}>
+          {TEXT.draftNotKept[l1]}
+        </p>
+      )}
       {logFailed && (
         <p role="alert" lang={l1}>
           {TEXT.errorsNotSaved[l1]}

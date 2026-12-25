@@ -25,6 +25,45 @@ describe("record", () => {
     expect(takeLost(services)).toBe(false);
   });
 
+  /** A write that is given up on and arrives only when `arrive` is called. */
+  async function late(replaces: string | undefined) {
+    vi.useFakeTimers();
+    const services = createFakeServices();
+    let stored = "";
+    let arrive = () => {};
+    const old = () => new Promise<void>((resolve) => (arrive = () => ((stored = "old"), resolve())));
+    record(services, old, replaces).catch(() => {});
+    await vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS);
+    return {
+      services,
+      stored: () => stored,
+      write: (value: string) => record(services, async () => void (stored = value), replaces),
+      arrive: async () => {
+        arrive();
+        await vi.advanceTimersByTimeAsync(0);
+        await settled(services);
+      },
+    };
+  }
+
+  it("puts the newest value back when a given-up write arrives over it", async () => {
+    const world = await late("progress");
+    await world.write("newer");
+    await world.write("newest");
+    await world.arrive();
+    expect(world.stored()).toBe("newest");
+  });
+
+  it("leaves a given-up write alone when nothing newer was written, or it replaces nothing", async () => {
+    const alone = await late("progress");
+    await alone.arrive();
+    expect(alone.stored()).toBe("old");
+    const append = await late(undefined);
+    await append.write("newer");
+    await append.arrive();
+    expect(append.stored()).toBe("old");
+  });
+
   it("gives up on a write that hangs, goes on, and says so once", async () => {
     vi.useFakeTimers();
     const services = createFakeServices();

@@ -3,6 +3,7 @@ import { listSublevels } from "@/content/curriculum";
 import { updateKnownWords } from "@/engine/known";
 import { currentSublevel, todaysLesson } from "@/engine/lesson";
 import { record, SaveLost, settled, takeLost } from "./record";
+import { recover } from "./recover";
 import type { Lesson, Services } from "./types";
 
 export async function loadLesson(services: Services): Promise<Lesson> {
@@ -13,7 +14,10 @@ export async function loadLesson(services: Services): Promise<Lesson> {
   if (takeLost(services)) throw new SaveLost();
   const sublevels = listSublevels();
   const sublevel = currentSublevel(sublevels, await settings.get("currentSublevelId"));
-  await record(services, () => updateKnownWords(sublevel, sublevels, { known, cards })).catch((e: unknown) => {
+  await record(services, async () => {
+    await recover(services);
+    await updateKnownWords(sublevel, sublevels, { known, cards });
+  }).catch((e: unknown) => {
     takeLost(services);
     throw e;
   });

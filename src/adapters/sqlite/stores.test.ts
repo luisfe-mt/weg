@@ -353,7 +353,29 @@ describe("settings store", () => {
     dailyMinutes: 45,
     offlineMode: true,
     placement: { sublevelId: "A2.2", completedAt: AT },
-    sessionProgress: { day: "2026-01-15", sublevelId: "A2.2", blockIndex: 2, secondsDone: 90, shadowLines: [NASTY] },
+    sessionProgress: { day: "2026-01-15", sublevelId: "A2.2", blockIndex: 2, secondsDone: 90, shadowLines: [NASTY], summaries: { "0": NASTY } },
+    openVisit: { kind: "grammar", sublevelId: "A2.2", plannedMinutes: 12, needsConnection: false, stretches: [{ from: AT, to: AT }] },
+    writing: {
+      day: "2026-01-15",
+      sublevelId: "A2.2",
+      taskId: "t",
+      at: AT,
+      draft: NASTY,
+      submitted: NASTY,
+      checks: 1,
+      revealed: false,
+      logged: true,
+      feedback: {
+        text: NASTY,
+        more: 1,
+        unplaced: 0,
+        toolFailed: false,
+        coachFailure: "offline",
+        shown: [
+          { offset: 0, length: 3, wrong: NASTY, tag: "grammar", status: "unsure", hint: "h", right: "", rule: "r", languageToolSays: [{ wrong: "a", right: "b" }] },
+        ],
+      },
+    },
     specVersionsSeen: { "A2.2": 3 },
   };
 
@@ -382,6 +404,11 @@ describe("settings store", () => {
     ["sessionProgress", '{"day":"2026-01-15","sublevelId":"A2.2","blockIndex":1.5,"secondsDone":0}'],
     ["sessionProgress", '{"day":"2026-01-15","blockIndex":1,"secondsDone":0}'],
     ["sessionProgress", '{"day":"2026-01-15","sublevelId":"A2.2","blockIndex":1,"secondsDone":0,"shadowLines":[1]}'],
+    ["sessionProgress", '{"day":"2026-01-15","sublevelId":"A2.2","blockIndex":1,"secondsDone":0,"summaries":{"0":1}}'],
+    ["openVisit", '{"kind":"talk","sublevelId":"A2.2","plannedMinutes":1,"needsConnection":false,"stretches":[]}'],
+    ["openVisit", '{"kind":"srs","sublevelId":"A2.2","plannedMinutes":1,"needsConnection":false,"stretches":[{"from":"soon","to":"soon"}]}'],
+    ["writing", '{"day":"d","sublevelId":"A2.2","taskId":"t","at":"2026-01-15T09:00:00.000Z","draft":1,"checks":0,"revealed":false,"logged":false}'],
+    ["writing", '{"day":"d","sublevelId":"A2.2","taskId":"t","at":"2026-01-15T09:00:00.000Z","draft":"","checks":0,"revealed":false,"logged":false,"feedback":{"text":"","shown":[{"offset":0}],"more":0,"unplaced":0,"toolFailed":false}}'],
     ["specVersionsSeen", '{"A2.2":"3"}'],
     ["specVersionsSeen", "[1]"],
   ])("rejects a malformed %s: %s", async (key, value) => {

@@ -29,7 +29,7 @@ const writing = (days: number, taskId: string, over: Partial<Attempt> = {}): Att
   sublevelId: "A2.2",
   kind: "writing",
   taskId,
-  response: "Hallo",
+  response: "Ich kann am Dienstag leider nicht kommen, weil ich arbeiten muss.",
   feedback: null,
   ...over,
 });
@@ -167,6 +167,15 @@ describe("today's lesson", () => {
     expect(task([writing(8, "wt-a22-ueberweisung-miete")])).toBe("wt-a22-termin-verschieben");
     expect(task([writing(8, "wt-a22-ueberweisung-miete", { kind: "retell" })])).toBe("wt-a22-ueberweisung-miete");
     expect(task([writing(8, "wt-a22-ueberweisung-miete", { sublevelId: "A2.1" })])).toBe("wt-a22-ueberweisung-miete");
+  });
+
+  it.each([
+    ["nine words saved by a pause", "Ich kann am Dienstag leider nicht zum Termin kommen.", null, "wt-a22-ueberweisung-miete"],
+    ["ten words", "Ich kann am Dienstag leider nicht zum Termin kommen, danke.", null, "wt-a22-termin-verschieben"],
+    ["three checked words", "Ich komme nicht.", { corrections: [], moreCount: 0 }, "wt-a22-termin-verschieben"],
+  ])("uses up a task, or not, with %s", (_name, response, feedback, next) => {
+    const attempts = [writing(8, "wt-a22-ueberweisung-miete", { response, feedback })];
+    expect(lesson({ ledger: studied(1), attempts }).plan.writeTaskId).toBe(next);
   });
 });
 

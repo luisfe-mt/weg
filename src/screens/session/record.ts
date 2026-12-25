@@ -16,6 +16,8 @@ export class SaveLost extends Error {
 const queues = new WeakMap<Services, Promise<unknown>>();
 /** Services with a write given up on that no screen has spoken of since. */
 const lost = new WeakSet<Services>();
+/** The newest write of each thing that is replaced as a whole. */
+const newest = new WeakMap<Services, Map<string, () => Promise<void>>>();
 
 /** Resolves when everything handed to `record` so far is done, whether it worked or not. */
 export const settled = (services: Services): Promise<unknown> => queues.get(services) ?? Promise.resolve();
@@ -23,8 +25,29 @@ export const settled = (services: Services): Promise<unknown> => queues.get(serv
 /** Whether a write was given up on since the last call. */
 export const takeLost = (services: Services): boolean => lost.delete(services);
 
-export function record(services: Services, write: () => Promise<void>): Promise<void> {
-  const done = settled(services).then(() => within(write(), SAVE_LIMIT_MS, new SaveLost()));
+/**
+ * `replaces` names what the write sets as a whole. A write that was given up on can still arrive,
+ * over a newer one: then the newest is written again.
+ */
+export function record(services: Services, write: () => Promise<void>, replaces?: string): Promise<void> {
+  const latest = newest.get(services) ?? new Map<string, () => Promise<void>>();
+  newest.set(services, latest);
+  if (replaces) latest.set(replaces, write);
+
+  const done = settled(services).then(() => {
+    const work = write();
+    return within(work, SAVE_LIMIT_MS, new SaveLost()).catch((e: unknown) => {
+      if (e instanceof SaveLost && replaces) {
+        const writeAgain = () => {
+          const current = latest.get(replaces)!;
+          if (current !== write) record(services, current, replaces).catch(() => {});
+        };
+        // It may also fail late, and then there is nothing to put right.
+        work.then(writeAgain, () => {});
+      }
+      throw e;
+    });
+  });
   queues.set(
     services,
     done.catch((e: unknown) => {
