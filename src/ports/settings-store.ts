@@ -17,6 +17,8 @@ export interface Settings {
   openVisit: OpenVisit | null;
   writing: WritingState;
   gateRun: GateRun;
+  /** The same for the Write screen, so that practice never replaces the session's state. */
+  practiceWriting: WritingState;
   /** specVersion last seen per sublevel id. */
   specVersionsSeen: Record<string, number>;
 }

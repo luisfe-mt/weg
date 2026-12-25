@@ -393,6 +393,7 @@ describe("settings store", () => {
       },
     },
     specVersionsSeen: { "A2.2": 3 },
+    practiceWriting: { day: "2026-01-15", sublevelId: "A2.2", taskId: "p", at: AT, draft: NASTY, checks: 0, revealed: false, logged: false },
   };
 
   it.each(Object.keys(settings) as (keyof Settings)[])("sets, replaces and gets %s", async (key) => {
@@ -425,6 +426,7 @@ describe("settings store", () => {
     ["openVisit", '{"kind":"srs","sublevelId":"A2.2","plannedMinutes":1,"needsConnection":false,"stretches":[{"from":"soon","to":"soon"}]}'],
     ["writing", '{"day":"d","sublevelId":"A2.2","taskId":"t","at":"2026-01-15T09:00:00.000Z","draft":1,"checks":0,"revealed":false,"logged":false}'],
     ["writing", '{"day":"d","sublevelId":"A2.2","taskId":"t","at":"2026-01-15T09:00:00.000Z","draft":"","checks":0,"revealed":false,"logged":false,"feedback":{"text":"","shown":[{"offset":0}],"more":0,"unplaced":0,"toolFailed":false}}'],
+    ["practiceWriting", '{"day":"d","sublevelId":"A2.2","taskId":"t","at":"2026-01-15T09:00:00.000Z","draft":1,"checks":0,"revealed":false,"logged":false}'],
     ["specVersionsSeen", '{"A2.2":"3"}'],
     ["specVersionsSeen", "[1]"],
   ])("rejects a malformed %s: %s", async (key, value) => {
