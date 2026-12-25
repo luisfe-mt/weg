@@ -45,7 +45,10 @@ export interface PlanInput {
 
 /** A plan of a remedial week also says so, for Today to name it, and what the session is about. */
 export type TodayPlan = SessionPlan & {
-  remedial?: Pick<RemedialPlan, "session" | "tags" | "cardItemIds"> & { grammarPointId: string | undefined };
+  remedial?: Pick<
+    RemedialPlan,
+    "session" | "tags" | "unpractisedTags" | "cardItemIds" | "failedSkills"
+  > & { grammarPointId: string | undefined };
 };
 
 /** The grammar ids introduced once `lessons` lessons are done, at one point a lesson. */
@@ -166,6 +169,8 @@ export function planSession(input: PlanInput): TodayPlan {
       remedial: {
         session: remedial.session,
         tags: remedial.tags,
+        unpractisedTags: remedial.unpractisedTags,
+        failedSkills: remedial.failedSkills,
         cardItemIds: remedial.cardItemIds,
         grammarPointId: remedial.grammarPointIds[(remedial.session - 1) % remedial.grammarPointIds.length],
       },
