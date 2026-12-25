@@ -145,16 +145,25 @@ function scoreRubric(rubric: Rubric | undefined, output: ExaminerOutput | undefi
   return result;
 }
 
-// Case and a final full stop say nothing about whether a text was understood. A short answer in
-// other words than the key's counts as wrong: code does not guess what was meant.
-const comparable = (text: string) => normaliseAnswer(text).toLocaleLowerCase("de");
+// Case, a final full stop, "35%" for "35 %" and "8.Oktober" for "8. Oktober" say nothing about whether
+// a text was understood. A short answer in other words than the key's counts as wrong: code does not
+// guess what was meant.
+const comparable = (text: string) =>
+  normaliseAnswer(text)
+    .toLocaleLowerCase("de")
+    .replace(/(\d) %/g, "$1%")
+    .replace(/(\d)\. (?=\p{L})/gu, "$1.");
 
 function scoreTask(gate: GateTest, task: GateTask, answers: TaskAnswers | undefined): Scored {
   if (task.skill === "speaking" || task.skill === "writing") {
     const rubric = gate.rubrics.find((r) => r.id === task.rubricId);
     return scoreRubric(rubric, answers && "examiner" in answers ? answers.examiner : undefined);
   }
-  const keyed = answers && "keyed" in answers ? answers.keyed : {};
+  // No paper at all means the task was never done, unlike a blank one: that is not for code to score.
+  if (!answers || !("keyed" in answers)) {
+    return { score: ZERO, criteria: [], problems: [{ reason: "missing-score" }], tags: [] };
+  }
+  const { keyed } = answers;
   const right = task.items.filter((item) => {
     const given = comparable(keyed[item.id] ?? "");
     return item.answer.some((a) => comparable(a) === given);

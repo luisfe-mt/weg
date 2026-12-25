@@ -138,6 +138,22 @@ describe.each(all.map((s) => [s.id, s] as const))("gate of %s", (_id, sublevel: 
     expect(scoreGate(gate, unscored).status).toBe("needs-review");
   });
 
+  it("needs review when a reading or listening task has no paper, not when the paper is blank", () => {
+    for (const task of gate.tasks) {
+      if (task.skill !== "reading" && task.skill !== "listening") continue;
+      const given = answers(gate, 3, 1);
+      const missing = { status: "needs-review", reviewReasons: [{ taskId: task.id, reason: "missing-score" }] };
+      delete given[task.id];
+      expect(scoreGate(gate, given)).toMatchObject(missing);
+      given[task.id] = { examiner: { criteria: [], confidence: "high", lowConfidenceReason: "" } };
+      expect(scoreGate(gate, given)).toMatchObject(missing);
+      given[task.id] = { keyed: {} };
+      const blank = scoreGate(gate, given);
+      expect(blank.reviewReasons).toEqual([]);
+      expect(blank.tasks.find((t) => t.taskId === task.id)?.percent).toBe(0);
+    }
+  });
+
   it("states no CEFR level in its result", () => {
     for (const given of [answers(gate, 3, 1), answers(gate, 0, 0), {}]) {
       expect(JSON.stringify(scoreGate(gate, given))).not.toMatch(/\b[ABC][12]\b/i);
@@ -194,6 +210,20 @@ describe("the A2.2 pass limits", () => {
     expect(scoreGate(gate, given).totalPercent).toBe(100);
     given[reading.id] = { keyed: Object.fromEntries(reading.items.map((i) => [i.id, `${i.answer[0]!} x`])) };
     expect(scoreGate(gate, given).totalPercent).toBe(80);
+  });
+});
+
+describe("typed answers", () => {
+  const points = (sublevelId: string, itemId: string, typed: string) => {
+    const { gate } = all.find((s) => s.id === sublevelId)!;
+    const task = gate.tasks.find((t) => "items" in t && t.items.some((i) => i.id === itemId))!;
+    return scoreGate(gate, { [task.id]: { keyed: { [itemId]: typed } } }).tasks.find((t) => t.taskId === task.id)!.percent;
+  };
+
+  it("ignores the space before a percent sign and after the dot of a date", () => {
+    expect(points("B2.2", "kritik-ausstattung", "35%")).toBeGreaterThan(0);
+    expect(points("B2.2", "datum", "8.Oktober")).toBeGreaterThan(0);
+    expect(points("B2.2", "kritik-ausstattung", "3 5%")).toBe(0);
   });
 });
 
