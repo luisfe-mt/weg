@@ -3,7 +3,7 @@
 import { createEmptyCard, fsrs, Rating as Grade, State, type Card as FsrsCard } from "ts-fsrs";
 import type { Sublevel, VocabularyItem } from "../content/types";
 import type { Card, CardDirection, CardState } from "../ports/card-store";
-import type { Clock } from "../ports/clock";
+import type { Clock, IsoTime } from "../ports/clock";
 import type { ErrorEntry } from "../ports/error-log";
 import type { Rating, Review } from "../ports/review-log";
 import { nextMidnight } from "./local-day";
@@ -72,6 +72,21 @@ function fromFsrs(card: FsrsCard, identity: Pick<Card, "itemId" | "direction" | 
     lapses: card.lapses,
     lastReview: card.last_review?.toISOString() ?? null,
   };
+}
+
+/**
+ * How far after "now" a last review may lie before the clock of that day counts as wrong. A clock
+ * corrected by seconds or an hour must not bring back a card that was just answered.
+ */
+export const CLOCK_AHEAD_MARGIN_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * What is due, for `CardStore.due`: every card whose due date has come, and every card last
+ * reviewed so far after now that its due date says nothing. Answering one sets it right.
+ */
+export function dueBounds(clock: Clock): [at: IsoTime, reviewedAfter: IsoTime] {
+  const now = clock.now().getTime();
+  return [new Date(now).toISOString(), new Date(now + CLOCK_AHEAD_MARGIN_MS).toISOString()];
 }
 
 /** The items answered for the very first time on `day`. */
@@ -177,7 +192,10 @@ function dueSoon(card: Card, clock: Clock): Card {
 export function review(card: Card, rating: Rating, clock: Clock, answer: Answer): ReviewResult {
   const now = clock.now();
   const at = now.toISOString();
-  const next = fromFsrs(scheduler.next(toFsrs(card), now, GRADES[rating]).card, card);
+  // A last review after now means the clock was wrong then. FSRS refuses a negative interval, so
+  // it counts as just now.
+  const lastReview = card.lastReview !== null && Date.parse(card.lastReview) > now.getTime() ? at : card.lastReview;
+  const next = fromFsrs(scheduler.next(toFsrs({ ...card, lastReview }), now, GRADES[rating]).card, card);
   const result: ReviewResult = {
     card: answer.shown ? dueSoon(next, clock) : next,
     review: {

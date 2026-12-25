@@ -122,4 +122,30 @@ describe("a database of the version before", () => {
     old.exec(booked);
     expect(old.prepare("SELECT count(*) AS n FROM ledger").get()).toEqual({ n: 2 });
   });
+
+  it("keeps the cards from before 0006, and keeps a newer card state from then on", async () => {
+    const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as typeof import("node:sqlite");
+    const old = new DatabaseSync(":memory:");
+    const files = readdirSync("src-tauri/migrations").sort();
+    const apply = (names: string[]) => names.forEach((f) => old.exec(readFileSync(`src-tauri/migrations/${f}`, "utf8")));
+    apply(files.filter((f) => f < "0006"));
+    old.exec(`INSERT INTO cards (item_id, direction, lemma, state, due, stability, difficulty,
+        scheduled_days, learning_steps, reps, lapses, last_review, suspended)
+      VALUES ('v-1', 'production', 'Amt', 'review', '${AT}', 1, 1, 1, 0, 3, 0, '${AT}', 0)`);
+    const stored = () => old.prepare("SELECT state, reps FROM cards").all();
+    apply(files.filter((f) => f >= "0006"));
+    expect(stored()).toEqual([{ state: "review", reps: 3 }]);
+
+    const write = (state: string, reps: number) => {
+      const card = { itemId: "v-1", direction: "production", lemma: "Amt", state, due: AT, stability: 1, difficulty: 1,
+        scheduledDays: 1, learningSteps: 0, reps, lapses: 0, lastReview: AT, suspended: 0 };
+      const answer = { itemId: "v-1", direction: "production", rating: "good", at: AT, day: "2026-01-15",
+        answeredBy: "self", previousState: "review" };
+      old.prepare("INSERT INTO review_writes (card, review) VALUES (?, ?)").run(JSON.stringify(card), JSON.stringify(answer));
+    };
+    write("learning", 2);
+    expect(stored()).toEqual([{ state: "review", reps: 3 }]);
+    write("relearning", 4);
+    expect(stored()).toEqual([{ state: "relearning", reps: 4 }]);
+  });
 });

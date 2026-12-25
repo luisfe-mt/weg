@@ -196,7 +196,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       return (
         <>
           <div role="alert">
-            <p lang={l1}>{(old ? (unsure ? TEXT.oldUnsure : TEXT.oldUnsaved) : TEXT.loadFailed)[l1]}</p>
+            <p lang={l1}>{(!old ? TEXT.loadFailed : !unsure ? TEXT.oldUnsaved : old.started() ? TEXT.oldNoteUnsure : TEXT.oldUnsure)[l1]}</p>
             <p className="text-sm text-muted-foreground">{loadError}</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -265,7 +265,13 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         {answer === "failed" || answer === "partly" ? (
           <>
             <div role="alert">
-              <p lang={l1}>{(unsure ? TEXT.saveUnsure : answer === "partly" ? TEXT.partlySaved : TEXT.saveFailed)[l1]}</p>
+              <p lang={l1}>{(answer === "partly"
+                  ? unsure
+                    ? TEXT.noteUnsure
+                    : TEXT.partlySaved
+                  : unsure
+                    ? TEXT.saveUnsure
+                    : TEXT.saveFailed)[l1]}</p>
               <p className="text-sm text-muted-foreground">{saveError}</p>
             </div>
             <div className="flex flex-wrap gap-3">

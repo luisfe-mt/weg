@@ -72,6 +72,14 @@ export const TEXT = {
     en: "Weg does not know yet whether an answer you gave before was saved. Wait a moment and try again. If you go on, it may still be saved.",
     es: "Weg todavía no sabe si se ha guardado una respuesta que diste antes. Espera un momento y vuelve a intentarlo. Si sigues, puede que se guarde igualmente.",
   },
+  noteUnsure: {
+    en: "Your answer is saved. Weg does not know yet whether the note about your mistake was saved. Wait a moment and try again. If you go on, it may still be saved.",
+    es: "Tu respuesta está guardada. Weg todavía no sabe si se ha guardado la nota sobre tu error. Espera un momento y vuelve a intentarlo. Si sigues, puede que se guarde igualmente.",
+  },
+  oldNoteUnsure: {
+    en: "An answer you gave before is saved. Weg does not know yet whether the note about the mistake was saved. Wait a moment and try again. If you go on, it may still be saved.",
+    es: "Una respuesta que diste antes está guardada. Weg todavía no sabe si se ha guardado la nota sobre el error. Espera un momento y vuelve a intentarlo. Si sigues, puede que se guarde igualmente.",
+  },
   playFailed: { en: "The word could not be played.", es: "No se ha podido reproducir la palabra." },
 } satisfies Record<string, Explanation>;
 
