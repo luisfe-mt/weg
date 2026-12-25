@@ -59,7 +59,12 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 - **No word-class disambiguation.** The lookup works on spelling. `sein` the verb and `sein` the possessive share one rank; a learner who knows either is counted as knowing both. Accepted for a coverage estimate.
 - **Ranks lean towards written news language.** Everyday words rank low (`danke` about 3,700, `Brot` about 3,700). A vocabulary band is therefore frequency plus theme words, and the frequency floor is 80%, not 100%. A spoken corpus with an open licence (for example OpenSubtitles-based counts) would improve this and needs a licence check first.
 - **Compounds** that Wiktionary lacks have no forms and no rank. A vocabulary item for one gets `frequencyRank` 15001, meaning "outside the list". The coverage check accepts a taught compound with a common ending and reports unknown capitalised words separately, because it cannot tell a name from an untaught compound.
-- **Separable verbs** are joined when the prefix stands later in the same sentence (`rufe … an` → `anrufen`). Clause boundaries are not parsed.
+- **Separable verbs** count as the joined verb only (`rufe … an` → `anrufen`; the prefix is not counted). The rule is `src/engine/separable.ts`, used by coverage and by tapping a word, and repeated in `scripts/lib/lemma.mjs`.
+  - A prefix ends its clause: last before a sentence end, comma, bracket or dash, before `als` or `wie`, or before `und`, `oder`, `aber`, `sondern`, `denn` (not between two prepositions). "Er sieht besser aus als ich." is `aussehen`. In "Ich rufe dich an um acht." it is unsure, so `rufen` and `an` count separately. Set phrases (`nach wie vor`, `ab und zu`) and an `aus` or `an` after `von` are no prefix.
+  - The verb is looked for before the prefix back to the last `und`, comma and the like, and further only while those parts hold no verb, over subordinate clauses. So "Er lädt Anna und Paul ein" is `einladen`, and "Er kocht und räumt auf" is `aufräumen`.
+  - Capitalised words inside a sentence, and words filed as a small word, a number, an adjective or an adverb, are not taken for the verb.
+  - A form with two base words gives every joined verb (`legt … vor` is `vorliegen` or `vorlegen`); any known one counts, as for other words.
+  - `zuzumachen` is filed under `zumachen`.
 - **Accuracy is measured on a sentence set**, see below. The set was checked against published sources by agents, not by a German teacher.
 - **Updating** means downloading the three archives into `.cache/`, running `npm run build:lemma`, reviewing the diff of the tables, and updating the checksums. A changed rank changes `frequencyRank` values in `curriculum/`, so an update is its own pull request.
 - The engine port that serves these tables to the WebView is a later ticket; the files and the three reading rules above are its contract.
@@ -92,12 +97,12 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 | --- | --- | --- |
 | counted as known to a learner who has the base word | 457 of 457 | at least 99% |
 | given the right base word when the learner lacks it | 438 of 457 (95.8%) | at least 95% |
-| counted as known to a learner who knows every base word of the tables but the expected ones | 70 of 457 | at most 70 |
+| counted as known to a learner who knows every base word of the tables but the expected ones | 62 of 457 | at most 62 |
 | confirmed words measured | 457 | exactly |
 
-The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 70 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), 8 where a later word such as `aus`, `ein` or `zu` is taken for a prefix of an earlier word, and 1 (`liebsten` counting for `gerne`).
+The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 62 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), and 1 (`liebsten` counting for `gerne`).
 
-**Split verbs, measured on their own** (12 words, whatever their class): 11 are counted as known to a learner who has the full verb, which the test holds; `auseinander` is not in the lookup's prefix list. None is given the full verb as its base word when the learner lacks it, and a learner who knows only the bare verb is counted as knowing all 12, which the test holds.
+**Split verbs, measured on their own** (12 words, whatever their class): all 12 are counted as known to a learner who has the full verb, 11 are given it as their base word when the learner lacks it, and 1 is still counted as known with only the bare verb (`fror … zu`: the tables lack `zufrieren`, so it is joined only for a learner who knows it). The test holds all three. A prefix that was joined is not counted; it is right only if it went to a split verb of the set.
 
 Every wrong result of every measured class is listed with its cause in `data/lookup-set/misses.json`. Fixes are separate tickets.
 
