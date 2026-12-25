@@ -65,31 +65,30 @@ describe("JSON export", () => {
 });
 
 describe("Anki export", () => {
-  it("writes one escaped line for each card, asked the way the card asks", async () => {
+  it("hands Rust one escaped note for each card, asked the way the card asks", async () => {
     const t = await setUp();
     t.card("v-wohnung", "production");
     t.card("v-wohnung", "recognition");
     t.card("v-gone", "production");
     expect(await t.data.anki("en")).toEqual({ path: "C:\\Downloads\\file", cards: 2, skipped: 1 });
     const word = "die Wohnung, die Wohnungen<br><i>Die Wohnung ist klein.</i>";
-    expect(t.written[0]).toEqual({
-      kind: "anki",
-      contents: [
-        "#separator:tab",
-        "#html:true",
-        "#deck:Weg",
-        "#guid column:1",
-        `weg-v-wohnung-production\tflat &lt;b&gt;\t${word}`,
-        `weg-v-wohnung-recognition\t${word}\tflat &lt;b&gt;`,
-        "",
-      ].join("\n"),
-    });
+    expect(t.written[0]!.kind).toBe("anki");
+    expect(JSON.parse(t.written[0]!.contents)).toEqual([
+      { id: "weg-v-wohnung-production", front: "flat &lt;b&gt;", back: word },
+      { id: "weg-v-wohnung-recognition", front: word, back: "flat &lt;b&gt;" },
+    ]);
+  });
+
+  it("hands over an empty list for a learner without cards", async () => {
+    const t = await setUp();
+    expect(await t.data.anki("en")).toMatchObject({ cards: 0, skipped: 0 });
+    expect(t.written[0]!.contents).toBe("[]");
   });
 
   it("uses the learner's language", async () => {
     const t = await setUp();
     t.card("v-wohnung", "production");
     await t.data.anki("es");
-    expect(t.written[0]!.contents).toContain("\tpiso, apartamento\t");
+    expect(t.written[0]!.contents).toContain("piso, apartamento");
   });
 });

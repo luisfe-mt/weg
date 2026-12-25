@@ -1,3 +1,4 @@
+mod anki;
 mod audio;
 mod export;
 mod keys;
