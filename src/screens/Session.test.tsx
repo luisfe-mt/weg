@@ -382,6 +382,25 @@ describe("Session", () => {
     expect(await services.settings.get("openVisit")).toBeNull();
   });
 
+  it("notes on the open visit that a block without a text has done nothing", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={services} onExit={() => {}} />);
+    await vi.waitFor(async () =>
+      expect(await services.settings.get("openVisit")).toMatchObject({ kind: "input", needsConnection: true }),
+    );
+  });
+
+  it("has a block's closing line saved as soon as it is finished, before Continue", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    click("Finish block");
+    await settled(services);
+    expect(await services.settings.get("sessionProgress")).toMatchObject({
+      blockIndex: 1,
+      summaries: { "0": "srs finished" },
+    });
+  });
+
   it("can be left from the pause screen", () => {
     const onExit = vi.fn();
     render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={onExit} />);
