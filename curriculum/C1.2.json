@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 11,
   "cefrLevel": "C1",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -236,7 +236,7 @@
   "gaps": [
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on near-synonyms, style and register shifts, paraphrasing sources, cleft sentences, concessive structures at C1, irony or technical word formation, so all 12 grammar explanations are original. No chapter could be matched.",
     "Frequency window 3801-4300: of 500 lemmas, 67 are taught by earlier sublevels and 433 were free; 318 are taught here (73 percent of the free ones). About 80 of the rest are not learner words: names and places (Thüringer, Augsburger, Dortmunder, Kieler, Dresdner, Manchester, Audi, Kreml, Mecklenburg-Vorpommer), nationality adjectives (indisch, asiatisch, afrikanisch, dänisch, kanadisch, brasilianisch, US-amerikanisch), sport and entertainment (Derby, Pokal, Trikot, Spitzenreiter, Mittelfeldspieler, Klassenerhalt, Kicker, Fußballer, Hit, Model, Feature), crime, war and politics (Haftstrafe, Ermittlungsverfahren, Sicherungsverwahrung, Munition, Fahndung, Bundesgerichtshof, Rechtsextrem, Antisemitismus, Liberaler, Demokrat) and forms that are not lemmas (geschätzt, angestrebt, vorgestellt, abgelehnt, aufgenommen, vorgelegt). By this reading 318 of about 355 learner-relevant lemmas (about 90 percent) are taught; a reviewer may count differently. Learner-relevant but not taught: Erbe (gender unclear), Finanz, Ostern, Anbau, Ferne, Gesang, Abgang, Bundesstraße, Wahlbeteiligung, Gesamtjahr, Verfolgung, Geständnis, Strafanzeige, Mama, Dom, Kapelle, Frame, ausliefern, verdächtigen, besiegen, punkten, toben, stürmen, bellen, überfahren.",
-    "The vocabulary has 430 items: 318 from the window, then about 112 theme words and phrases (economy, health, environment, education, administration, careers, criticism, irony). Several theme words are not in the frequency list and carry rank 15001 (for example Wertschöpfung, Lieferkette, Kostendruck, Zielkonflikt, Verständnisfrage, Euphemismus, Untertreibung) and so do all multi-word phrases. Window items were entered as single lemmas without checking whether Wiktionary lists several senses; the example sentences for Notruf, Alarm, Beifall and similar words are everyday and not field-specific.",
+    "The vocabulary has 432 items: 318 from the window, then about 114 theme words, phrases and connectors (economy, health, environment, education, administration, careers, criticism, irony). Several theme words are not in the frequency list and carry rank 15001 (for example Wertschöpfung, Lieferkette, Kostendruck, Zielkonflikt, Verständnisfrage, Euphemismus, Untertreibung) and so do all multi-word phrases. Window items were entered as single lemmas without checking whether Wiktionary lists several senses; the example sentences for Notruf, Alarm, Beifall and similar words are everyday and not field-specific.",
     "Text coverage of the spec is 97.4 percent. Words in the gate texts, scenarios and examples that are taught nowhere on the path include Anlaufstelle, Pilotversuch, Starttermin, Treueprogramm, Kundenbetreuung, Datensicherheit, Heizperiode, Tempolimit, Mausklick, Messstelle, Gemeinderätin and Semesterticket.",
     "Gate anchors are written, not human-rated: all 48 samples (4 productive tasks, 4 bands, 3 samples each) need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them. The weighted mean of each sample's criterion bands is within half a band of its anchor band (checked by script). The two speaking tasks use two scenarios that only the gate uses (ts-c12-gate-journalistin-empfehlung and ts-c12-gate-verhandlung-projektumfang); a script checked that no anchor sentence equals a line in any scenario's script or usefulPhrases. Writing samples: the opinion piece (range 200 to 320 words, about 250 asked) has band 2 samples of 221 to 256 words and band 3 samples of 218 to 231 words; the summary (range 80 to 150, about 120 asked) has band 2 samples of 99 to 104 words and band 3 samples of 117 to 122 words. Band 0 and band 1 samples are deliberately short. Speaking samples are transcripts of the learner side only, with the pauses marked by three dots, 10 to 145 words; they are shorter than a real 7 minute performance, so timing cannot be judged from them.",
     "The mock exam uses task types common in C1 exams, with original texts: a newspaper article with true/false and multiple choice, two commentaries compared by matching, a radio feature with multiple choice and a short answer, a panel discussion with speaker matching and an item on irony, an argued opinion piece, a summary of two positions without own opinion, a talk with a journalist about the recommendation of a report, and a negotiation with a client. It has no separate task for a long monologue and no task of the official part where a speaker presents and discusses a chart. Its timing (59 minutes of reading and listening and 65 minutes of writing, plus 14 minutes of speaking), the 25 points per skill and the pass rule (60 percent total, 50 percent per skill, as at B1.2 and B2.3) are Weg design choices, not official ones. The exam-readiness verdict is computed by the app from the pass rule and has not been calibrated against real exam results. The reading texts run to about 450 words and the listening scripts to about 410 words; whether that is long enough for C1 is a teacher's call. The listening material is a script for the TTS voice; no audio was produced or checked. The irony in the panel item hoeren-podium-homeoffice-kontrolle (item zu-einfach, Dr. Lang's viel zu einfach) depends on TTS intonation, which a TTS voice may not carry; the wording before it (Warum reden wir nicht zuerst miteinander?) is meant to make the key answerable from the words alone, but a teacher should listen to the audio before the item counts.",
@@ -13013,6 +13013,48 @@
       },
       "sublevel": "C1.2",
       "frequencyRank": 15001
+    },
+    {
+      "id": "v-obgleich",
+      "lemma": "obgleich",
+      "pos": "conjunction",
+      "frequencyRank": 15001,
+      "sublevel": "C1.2",
+      "translations": {
+        "en": [
+          "although"
+        ],
+        "es": [
+          "aunque"
+        ]
+      },
+      "example": {
+        "de": "Obgleich die Zeit knapp ist, besprechen wir das Kapitel gründlich.",
+        "en": "Although time is short, we are discussing the chapter thoroughly.",
+        "es": "Aunque queda poco tiempo, comentamos el capítulo a fondo."
+      }
+    },
+    {
+      "id": "v-wiewohl",
+      "lemma": "wiewohl",
+      "pos": "conjunction",
+      "frequencyRank": 15001,
+      "sublevel": "C1.2",
+      "translations": {
+        "en": [
+          "although (literary)",
+          "even though (literary)"
+        ],
+        "es": [
+          "aunque (literario)",
+          "si bien (literario)"
+        ]
+      },
+      "example": {
+        "de": "Das Ergebnis ist interessant, wiewohl noch viele Fragen offen sind.",
+        "en": "The result is interesting, although many questions are still open.",
+        "es": "El resultado es interesante, si bien quedan muchas preguntas abiertas."
+      }
     },
     {
       "id": "v-am-ball-bleiben",
