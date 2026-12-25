@@ -599,10 +599,15 @@ describe("WriteBlock: the ways out, when saving goes wrong", () => {
       ...real,
       save: (a) => (broken ? Promise.reject(new Error("full")) : real.save(a)),
     };
-    const slow = slowCoach();
-    setup({ ai: slow.ai, attempts });
+    // The Coach answers the first check and never the second.
+    let calls = 0;
+    const ai = {
+      ...createScriptedAiGateway(),
+      complete: () =>
+        calls++ ? new Promise(() => {}) : Promise.resolve({ output: { errors: [ORDER] }, model: "m", promptVersion: "1" }),
+    } as unknown as AiGateway;
+    setup({ ai, attempts });
     await submit(TEXT);
-    await slow.answer([ORDER]);
     // The second check still runs, and its text cannot be saved.
     broken = true;
     await submit(`${TEXT} Neu.`);
