@@ -34,14 +34,24 @@ export function createCardStore(): CardStore {
 /** Takes the card store because the real table has a foreign key to the card. */
 export function createReviewLog(cards: CardStore): ReviewLog {
   const reviews: Review[] = [];
+  const append = async (review: Review) => {
+    if (!(await cards.get(review.itemId, review.direction))) {
+      throw new Error(`no card ${review.itemId} ${review.direction} to review`);
+    }
+    reviews.push(copy(review));
+  };
   return {
-    append: async (review) => {
-      if (!(await cards.get(review.itemId, review.direction))) {
-        throw new Error(`no card ${review.itemId} ${review.direction} to review`);
-      }
-      reviews.push(copy(review));
+    append,
+    appendWithCard: async (card, review) => {
+      await cards.save([card]);
+      await append(review);
     },
-    list: async (filter) => since(reviews, filter?.since),
+    list: async (filter) => {
+      const day = filter?.introducedOn;
+      const first = reviews.filter((r) => r.previousState === "new");
+      const items = new Set(first.filter((r) => r.day === day).map((r) => r.itemId));
+      return since(day === undefined ? reviews : first.filter((r) => items.has(r.itemId)), filter?.since);
+    },
   };
 }
 

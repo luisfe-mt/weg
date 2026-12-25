@@ -29,7 +29,7 @@ export async function loadQueue(sublevel: Sublevel, services: Services): Promise
   const reached = [sublevel, ...earlier].flatMap((s) => s.vocabulary);
   const items = new Map(reached.map((item) => [item.id, item]));
 
-  const [every, log, knownLemmas] = await Promise.all([cards.all(), reviews.list(), known.all()]);
+  const [every, log, knownLemmas] = await Promise.all([cards.all(), reviews.list({ introducedOn: clock.localDay().key }), known.all()]);
   // A card without a word cannot be shown, so it must not take one of the day's ten places.
   const stored = every.filter((card) => items.has(card.itemId));
   // New cards are saved before they are answered, and only then is it asked which to show.

@@ -2,7 +2,7 @@ import { getDb } from "../../lib/db";
 import type { Clock } from "../../ports/clock";
 import type { LedgerEntry, LedgerStore, Skill } from "../../ports/ledger-store";
 import type { GetDb } from "./database";
-import { readRow } from "./rows";
+import { readRow, readRows, type OnDamaged } from "./rows";
 
 /** No one stretch of time on task is longer than a day. A larger value is corrupt. */
 export const MAX_ENTRY_SECONDS = 24 * 60 * 60;
@@ -42,7 +42,7 @@ function toEntry(row: unknown): LedgerEntry | undefined {
   };
 }
 
-export function createLedgerStore(clock: Clock, db: GetDb = getDb): LedgerStore {
+export function createLedgerStore(clock: Clock, db: GetDb = getDb, onDamaged?: OnDamaged): LedgerStore {
   return {
     append: async (entry) => {
       const problem = problemWith(entry.skill, entry.startedAt, entry.seconds);
@@ -65,7 +65,10 @@ export function createLedgerStore(clock: Clock, db: GetDb = getDb): LedgerStore 
            FROM ledger WHERE $1 IS NULL OR sublevel_id = $1 ORDER BY started_at, id`,
         [filter?.sublevelId ?? null],
       );
-      return rows.map(toEntry).filter((entry) => entry !== undefined);
+      return readRows(rows, toEntry, onDamaged).filter((entry) => {
+        if (entry === undefined) onDamaged?.("ledger");
+        return entry !== undefined;
+      }) as LedgerEntry[];
     },
   };
 }

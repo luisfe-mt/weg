@@ -26,8 +26,8 @@ const NO_LESSON = {
 };
 
 const KEPT = {
-  en: "What you have done today is kept, and you can go on from Today. A block you have not finished may start again from its beginning.",
-  es: "Lo que has hecho hoy se guarda y puedes seguir desde Today. Un bloque sin terminar puede empezar otra vez desde el principio.",
+  en: "What you have done today is kept, and you can go on from Today. A block you have not finished may start again from its beginning. A reading summary you typed but did not save is lost if you close Weg.",
+  es: "Lo que has hecho hoy se guarda y puedes seguir desde Today. Un bloque sin terminar puede empezar otra vez desde el principio. Si cierras Weg, se pierde el resumen de lectura que hayas escrito y no guardado.",
 };
 
 /** A held Enter key must not press the button that has just appeared under it. */

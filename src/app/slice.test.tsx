@@ -455,6 +455,45 @@ describe.each([
   });
 });
 
+describe("offline mode", () => {
+  it("sends nothing to the provider or to LanguageTool, with a key and a connection", { timeout: 90_000 }, async () => {
+    const world = sqliteWorld();
+    await world.services.settings.set("offlineMode", true);
+    open(world.services);
+    await toWriting(world);
+    await atBlock("Reading");
+    await press("Finish block");
+    await press("Continue");
+    await atBlock("Speaking");
+    for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    await press("Continue");
+    await atBlock("Writing");
+    fireEvent.change(screen.getByRole("textbox", { name: "Your text" }), { target: { value: WRITTEN } });
+    await press(/^Submit/);
+    await screen.findByText(/Your text was not checked/, {}, SLOW);
+    expect([...world.commands].filter((c) => c === "ai_request" || c === "grammar_check")).toEqual([]);
+  });
+});
+
+describe("a key save that fails after leaving Settings", () => {
+  it("is said on the screen the learner is on", async () => {
+    const world = fakeWorld();
+    let fail = () => {};
+    world.services.provider.saveKey = () => new Promise((_, reject) => (fail = () => reject(new Error("locked"))));
+    open(world.services);
+    await press("Settings");
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save provider" })).toBeEnabled(), SLOW);
+    await press("Save provider");
+    const field = () => screen.getByLabelText(/^API key/);
+    await waitFor(() => expect(field()).toBeEnabled(), SLOW);
+    fireEvent.change(field(), { target: { value: "not-a-real-key" } });
+    await press("Save key");
+    await press("Today");
+    await act(async () => fail());
+    expect(await screen.findByText("Your API key was not saved. Open Settings to try again.", {}, SLOW)).toBeInTheDocument();
+  });
+});
+
 describe("moving between screens", () => {
   it("shows no earlier lesson while the new one is being built", async () => {
     const world = fakeWorld();

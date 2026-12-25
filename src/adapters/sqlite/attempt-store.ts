@@ -1,7 +1,7 @@
 import { getDb } from "../../lib/db";
 import type { Attempt, AttemptCorrection, AttemptKind, AttemptStore } from "../../ports/attempt-store";
 import type { GetDb } from "./database";
-import { ERROR_TAGS, readRow } from "./rows";
+import { ERROR_TAGS, readRow, readRows, type OnDamaged } from "./rows";
 
 const KINDS: Record<AttemptKind, true> = { writing: true, speaking: true, retell: true };
 
@@ -38,7 +38,7 @@ function toAttempt(row: unknown): Attempt {
   return attempt;
 }
 
-export function createAttemptStore(db: GetDb = getDb): AttemptStore {
+export function createAttemptStore(db: GetDb = getDb, onDamaged?: OnDamaged): AttemptStore {
   return {
     save: async (attempt) => {
       const { lastInsertId } = await (await db()).execute(
@@ -65,7 +65,7 @@ export function createAttemptStore(db: GetDb = getDb): AttemptStore {
           ORDER BY at, id`,
         [filter?.sublevelId ?? null, filter?.kind ?? null],
       );
-      return rows.map(toAttempt);
+      return readRows(rows, toAttempt, onDamaged);
     },
   };
 }

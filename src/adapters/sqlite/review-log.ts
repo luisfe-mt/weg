@@ -2,7 +2,7 @@ import { getDb } from "../../lib/db";
 import type { Rating, Review, ReviewLog } from "../../ports/review-log";
 import { CARD_STATES, DIRECTIONS } from "./card-store";
 import type { GetDb } from "./database";
-import { readRow } from "./rows";
+import { readRow, readRows, type OnDamaged } from "./rows";
 
 const RATINGS: Record<Rating, true> = { again: true, hard: true, good: true, easy: true };
 const ANSWERED_BY: Record<Review["answeredBy"], true> = { typed: true, spoken: true, self: true };
@@ -20,7 +20,7 @@ function toReview(row: unknown): Review {
   };
 }
 
-export function createReviewLog(db: GetDb = getDb): ReviewLog {
+export function createReviewLog(db: GetDb = getDb, onDamaged?: OnDamaged): ReviewLog {
   return {
     append: async (review) => {
       await (await db()).execute(
@@ -37,14 +37,27 @@ export function createReviewLog(db: GetDb = getDb): ReviewLog {
         ],
       );
     },
+    // One statement, through the view of migration 0003: the plugin has no transactions.
+    appendWithCard: async (card, review) => {
+      await (await db()).execute("INSERT INTO review_writes (card, review) VALUES ($1, $2)", [
+        JSON.stringify(card),
+        JSON.stringify(review),
+      ]);
+    },
     list: async (filter) => {
       // Every time sorts after the empty string, so "" means no lower limit.
+      const columns = "item_id, direction, rating, at, day, answered_by, previous_state";
+      // The first answers of the items that had one on that day. The log itself can be long.
       const rows = await (await db()).select<unknown[]>(
-        `SELECT item_id, direction, rating, at, day, answered_by, previous_state
-           FROM reviews WHERE at >= $1 ORDER BY at, id`,
-        [filter?.since ?? ""],
+        filter?.introducedOn === undefined
+          ? `SELECT ${columns} FROM reviews WHERE at >= $1 ORDER BY at, id`
+          : `SELECT ${columns} FROM reviews
+              WHERE previous_state = 'new' AND at >= $1
+                AND item_id IN (SELECT item_id FROM reviews WHERE previous_state = 'new' AND day = $2)
+              ORDER BY at, id`,
+        filter?.introducedOn === undefined ? [filter?.since ?? ""] : [filter.since ?? "", filter.introducedOn],
       );
-      return rows.map(toReview);
+      return readRows(rows, toReview, onDamaged);
     },
   };
 }

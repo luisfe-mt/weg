@@ -604,29 +604,28 @@ describe("SrsBlock, the minutes", () => {
 });
 
 /** Services where one save step fails until `mend` is called, counting what each step stored. */
-function failing(step: "cards" | "reviews" | "errors") {
+function failing(step: "answer" | "errors") {
   const services = createFakeServices();
   let broken = false;
-  const calls = { cards: 0, reviews: 0, errors: 0 };
+  const calls = { answer: 0, errors: 0 };
   const guard =
-    <A, R>(name: typeof step, run: (a: A) => Promise<R>) =>
-    async (a: A) => {
+    <A extends unknown[], R>(name: typeof step, run: (...a: A) => Promise<R>) =>
+    async (...a: A) => {
       if (broken && name === step) throw new Error(`${name} is locked`);
       calls[name]++;
-      return run(a);
+      return run(...a);
     };
-  services.cards.save = guard("cards", services.cards.save);
-  services.reviews.append = guard("reviews", services.reviews.append);
+  // The card and its review are one step.
+  services.reviews.appendWithCard = guard("answer", services.reviews.appendWithCard);
   services.errors.add = guard("errors", services.errors.add);
   return { services, calls, start: () => (broken = true), mend: () => (broken = false) };
 }
 
 describe("SrsBlock, when storage fails", () => {
-  it.each(["cards", "reviews", "errors"] as const)("says that %s failed, and saves each step once", async (step) => {
-    const said = step === "cards" ? "Your answer could not be saved." : "Your answer is only partly saved.";
+  it.each(["answer", "errors"] as const)("says that %s failed, and saves each step once", async (step) => {
+    const said = step === "answer" ? "Your answer could not be saved." : "Your answer is only partly saved.";
     const store = failing(step);
     const { services, onDone } = await reviewing(wohnung, { services: store.services });
-    store.calls.cards = 0;
     store.start();
     await answer("das Haus");
     expect(screen.getByRole("alert")).toHaveTextContent(said);
@@ -638,14 +637,14 @@ describe("SrsBlock, when storage fails", () => {
     store.mend();
     await click("Try again");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(store.calls).toEqual({ cards: 1, reviews: 1, errors: 1 });
+    expect(store.calls).toEqual({ answer: 1, errors: 1 });
     expect(await ratings(services)).toEqual(["again"]);
     await click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 review, 1 lapse, 0 new");
   });
 
   it("can go on without saving, and does not count that answer or bring it back", async () => {
-    const store = failing("cards");
+    const store = failing("answer");
     const { onDone, unmount } = await show({
       words: [kalt, laut],
       cards: [dueCard(kalt), dueCard(laut)],
@@ -664,8 +663,8 @@ describe("SrsBlock, when storage fails", () => {
     expect(await ratings(store.services)).toEqual(["good"]);
   });
 
-  it.each(["reviews", "errors"] as const)("counts an answer of which something is saved before %s failed", async (step) => {
-    const store = failing(step);
+  it("counts an answer of which something is saved before errors failed", async () => {
+    const store = failing("errors");
     const { onDone } = await reviewing(wohnung, { services: store.services });
     store.start();
     await answer("das Haus");
@@ -675,7 +674,7 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("does not count an answer of which nothing is saved", async () => {
-    const store = failing("cards");
+    const store = failing("answer");
     const { onDone } = await reviewing(wohnung, { services: store.services });
     store.start();
     await answer("das Haus");
@@ -685,14 +684,14 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("keeps the shown word's rating through a pause, a failed save and leaving", async () => {
-    const store = failing("reviews");
+    const store = failing("answer");
     const first = await reviewing(bekommen, { services: store.services });
     await answer("erhalten");
     first.pause(true);
     first.pause(false);
     store.start();
     await click("Show the word");
-    expect(screen.getByRole("alert")).toHaveTextContent("partly saved");
+    expect(screen.getByRole("alert")).toHaveTextContent("could not be saved");
     first.unmount();
     store.mend();
     await show({ words: [bekommen], services: store.services });
@@ -701,7 +700,7 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("forgets an answer that was given up at once", async () => {
-    const store = failing("cards");
+    const store = failing("answer");
     const first = await show({
       words: [kalt, laut],
       cards: [dueCard(kalt), dueCard(laut)],
@@ -717,7 +716,7 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("saves an answer left unsaved when the block is opened again", async () => {
-    const store = failing("reviews");
+    const store = failing("answer");
     const first = await reviewing(kalt, { services: store.services });
     store.start();
     await answer("kalt");
@@ -729,7 +728,7 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("says when the old answer still cannot be saved, and can try again or go on", async () => {
-    const store = failing("reviews");
+    const store = failing("answer");
     const first = await reviewing(kalt, { services: store.services });
     store.start();
     await answer("kalt");
@@ -741,18 +740,19 @@ describe("SrsBlock, when storage fails", () => {
     expect(screen.getByRole("alert")).toBeInTheDocument();
     await click("Go on without it");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByText("laut")).toBeInTheDocument();
+    // Nothing of the old answer was stored, so its card is asked again, with the other one.
+    expect(page()).toContain("kalt in English");
   });
 
   it("waits for a save still running when the block is opened again", async () => {
     const services = createFakeServices();
     let release = () => {};
     const gate = new Promise<void>((done) => (release = done));
-    const append = services.reviews.append;
+    const append = services.reviews.appendWithCard;
     await services.cards.save([dueCard(kalt)]);
-    services.reviews.append = async (review) => {
+    services.reviews.appendWithCard = async (card, review) => {
       await gate;
-      await append(review);
+      await append(card, review);
     };
     const first = await show({ words: [kalt], services });
     await answer("kalt");
@@ -794,7 +794,7 @@ describe("SrsBlock, when storage fails", () => {
   });
 
   it("says so in Spanish", async () => {
-    const store = failing("cards");
+    const store = failing("answer");
     await reviewing(kalt, { services: store.services, l1: "es" });
     store.start();
     await answer("kalt");

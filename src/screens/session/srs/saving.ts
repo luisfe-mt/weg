@@ -1,4 +1,4 @@
-// One answer is saved in up to three steps. A step that succeeded is not repeated, so trying again
+// One answer is saved in up to two steps: the card with its review, then the error. A step that succeeded is not repeated, so trying again
 // cannot log a review twice. What is not saved yet is remembered outside the block, so that leaving
 // the session does not drop it: the next word block saves it before it looks for cards.
 import type { ReviewResult } from "@/engine/scheduler";
@@ -15,8 +15,7 @@ const waiting = new WeakMap<Services, Save>();
 
 export function saveOf(services: Services, { card, review, error }: ReviewResult): Save {
   const steps = [
-    () => services.cards.save([card]),
-    () => services.reviews.append(review),
+    () => services.reviews.appendWithCard(card, review),
     ...(error ? [() => services.errors.add([error])] : []),
   ];
   const total = steps.length;
