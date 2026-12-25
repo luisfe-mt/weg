@@ -26,6 +26,12 @@ export const settled = (services: Services): Promise<unknown> => queues.get(serv
 export const takeLost = (services: Services): boolean => lost.delete(services);
 
 /**
+ * What to say about a save that did not work. One that was given up on may still arrive, so it gets
+ * the `unsure` message, which does not claim that nothing was saved.
+ */
+export const notSaved = <T,>(e: unknown, failed: T, unsure: T): T => (e instanceof SaveLost ? unsure : failed);
+
+/**
  * For a save that adds a row, and so must not run twice. A second try after the limit waits for the
  * first one, which may still arrive. Only a write that failed is run anew.
  */

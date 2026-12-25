@@ -898,7 +898,8 @@ describe("SrsBlock, when a save does not return", () => {
     vi.useFakeTimers();
     await answer("das Haus");
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("Your answer could not be saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether your answer was saved");
+    expect(button("Go on without waiting")).toBeInTheDocument();
     await click("Try again");
     await act(async () => arrive());
     await limit();

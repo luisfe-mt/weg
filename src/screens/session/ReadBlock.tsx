@@ -4,7 +4,7 @@ import type { VocabularyItem } from "@/content/types";
 import type { VoiceStatus } from "@/ports/speech";
 import { addCard } from "./read/addCard";
 import { draftsOf, sending } from "./read/drafts";
-import { once, record } from "./record";
+import { notSaved, once, record } from "./record";
 import { loadReading, type Reading, type ReadingRequest } from "./read/load";
 import { NO_NEW_TEXT, TEXT } from "./read/messages";
 import { speechParts } from "./read/speechParts";
@@ -51,6 +51,7 @@ export function ReadBlock(props: ReadBlockProps) {
   const [savingSummary, setSavingSummary] = useState(false);
   const [savedPart, setSavedPart] = useState(false);
   const [saveError, setSaveError] = useState<string>();
+  const [saveUnsure, setSaveUnsure] = useState(false);
   const [leaving, setLeaving] = useState(false);
 
   const [voice, setVoice] = useState<VoiceStatus>();
@@ -190,6 +191,7 @@ export function ReadBlock(props: ReadBlockProps) {
       } else setSavedPart(true);
     } catch (e) {
       setSaveError(String(e));
+      setSaveUnsure(notSaved(e, false, true));
     }
     setSavingSummary(false);
   }
@@ -349,7 +351,7 @@ export function ReadBlock(props: ReadBlockProps) {
       )}
       {saveError && step === "retell" && (
         <div role="alert">
-          <p lang={l1}>{TEXT.saveFailed[l1]}</p>
+          <p lang={l1}>{(saveUnsure ? TEXT.saveUnsure : TEXT.saveFailed)[l1]}</p>
           <p className="text-sm text-muted-foreground">{saveError}</p>
         </div>
       )}

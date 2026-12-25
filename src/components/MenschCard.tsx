@@ -5,6 +5,7 @@ import { conversationEntry, weeklySlot } from "@/engine/mensch";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Clock } from "@/ports/clock";
 import type { LedgerEntry, LedgerStore, NewLedgerEntry } from "@/ports/ledger-store";
+import { notSaved } from "@/screens/session/record";
 
 const TEXT = {
   about: {
@@ -36,6 +37,10 @@ const TEXT = {
     en: "This could not be saved. Try again.",
     es: "No se ha podido guardar. Inténtalo otra vez.",
   },
+  unsure: {
+    en: "Weg does not know yet whether this was saved. Wait a moment, then press the button again: it is counted only once.",
+    es: "Weg todavía no sabe si se ha guardado. Espera un momento y vuelve a pulsar el botón: solo se cuenta una vez.",
+  },
 } satisfies Record<string, Record<L1, string>>;
 
 /**
@@ -62,7 +67,7 @@ interface MenschCardProps {
 export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSaved }: MenschCardProps) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"failed" | "unsure">();
   const summary = useRef<HTMLElement>(null);
 
   const sublevel = listSublevels().find((s) => s.id === sublevelId);
@@ -80,7 +85,7 @@ export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSav
 
   const markDone = async () => {
     setSaving(true);
-    setFailed(false);
+    setFailed(undefined);
     try {
       await save(async () => {
         // Read again, so that a week is never counted twice.
@@ -96,8 +101,8 @@ export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSav
       onSaved();
       // The button is about to go, and the keyboard must not be left nowhere.
       summary.current?.focus();
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      setFailed(notSaved(e, "failed", "unsure"));
     }
     setSaving(false);
   };
@@ -155,7 +160,7 @@ export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSav
               <Button variant="outline" className="focus-visible:ring-ring" disabled={saving} onClick={() => void markDone()}>
                 Done: we talked for 30 minutes
               </Button>
-              {failed && <div role="alert">{explain("failed")}</div>}
+              {failed && <div role="alert">{explain(failed)}</div>}
             </div>
           )}
         </div>

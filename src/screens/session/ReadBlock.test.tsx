@@ -1054,7 +1054,7 @@ describe("ReadBlock: saves that do not return", () => {
     vi.useFakeTimers();
     save();
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("did not finish in time");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether your summary was saved");
     save();
     await act(async () => arrive());
     await limit();
