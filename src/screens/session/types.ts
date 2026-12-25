@@ -3,6 +3,7 @@ import type { AiGateway, L1 } from "@/ports/ai-gateway";
 import type { AttemptStore } from "@/ports/attempt-store";
 import type { CardStore } from "@/ports/card-store";
 import type { Clock } from "@/ports/clock";
+import type { DataExport } from "@/ports/data-export";
 import type { ErrorLog } from "@/ports/error-log";
 import type { GateStore } from "@/ports/gate-store";
 import type { GrammarCheck } from "@/ports/grammar-check";
@@ -30,6 +31,7 @@ export interface Services {
   texts: TextStore;
   attempts: AttemptStore;
   gates: GateStore;
+  dataExport: DataExport;
   known: KnownLemmas;
   lemmas: LemmaSource;
   ai: AiGateway;
