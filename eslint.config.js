@@ -45,6 +45,17 @@ export default tseslint.config(
     ignores: ["src/**/*.test.{ts,tsx}", "src/test/**"],
     rules: { "no-restricted-globals": ["error", ...nodeGlobals] },
   },
+  // Only the composition root knows the adapters (ARCHITECTURE section 2).
+  {
+    files: ["src/**/*.{ts,tsx}"],
+    ignores: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/adapters/**", "src/app/services.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { patterns: [{ regex: "(^|/)adapters(/|$)", message: "Take it from the services (src/app/services.ts)." }] },
+      ],
+    },
+  },
   {
     files: ["src/engine/**/*.{ts,tsx}"],
     rules: {
