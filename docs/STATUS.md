@@ -4,11 +4,11 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #221 (time limit for every save from a screen: PR #222, being corrected after its first review) and #146. #61 (PR #210) is approved and waits for LuisFe on money. At most two builders at a time.
+**In progress:** #221 (time limit for every save from a screen, PR #222) and #220 (German headings for the weekly conversation card). #61 (PR #210) is approved and waits for LuisFe on money. The points left on #146 wait for #144. At most two builders at a time.
 
 **Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) and #170 (PR #206, ordinary A1 sentences count as unknown). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
-**Next up:** #220 (German headings for the weekly conversation card), then #6 and #11; all three edit content, so one at a time. #160 and #97 share files with PRs #144 and #206. #48 waits for #45, #53 and #51 for #48, #59 for #54, #60 for #50, #62 for #50.
+**Next up:** #6, then #11; both edit content, as #220 does, so one at a time. #160 and #97 share files with PRs #144 and #206. #48 waits for #45, #53 and #51 for #48, #59 for #54, #60 for #50, #62 for #50.
 
 **Working on this computer:** the repo is on a slow hard disk (F:). Builders run only the test files, lint and validation that concern their change, and CI runs the full check for every push. Nothing is merged without it. On 25 Dec 2026 `main` failed its type check for a while: #180 was merged on a CI result from before #182, and the two did not fit together. PR #190 fixed it. Since then a branch is brought up to date with `main` and checked again before every merge.
 
@@ -118,8 +118,8 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | done (PRs #217 and #218) |
 | #149 | Known words follow a corrected sublevel | #145 | done (PR #212) |
 | #211 | Export and delete: hints on Anki cards, old keys message, error detail | #57 | in progress: built (PR #215); trying it by hand is left |
-| #220 | Content: German headings and situations for the weekly conversation card | #63, #141, #207 | todo |
-| #221 | Every save from a screen has a time limit | #63 | in progress: PR #222, changes requested |
+| #220 | Content: German headings and situations for the weekly conversation card | #63, #141, #207 | in progress |
+| #221 | Saves outside the session have no time limit | #63 | in progress: PR #222 |
 
 ## Without a milestone
 
@@ -144,7 +144,7 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **Remedial week after a failed gate (#52): a third round?** Two reviews asked for changes; one function is left, and the reviewer had missed the problem in the first round. The orchestrator recommends yes.
 - **Gate screen, part 1 (#50): a third round?** The first problems are fixed. The button for a new sitting, which the orchestrator had asked for, can be misused and deletes answers; it should go. The orchestrator recommends yes.
 - **Word lookup (#170): a third round?** Two reviews asked for changes; ordinary sentences such as "Ich habe Musik gehört" count as unknown at A1. The orchestrator recommends yes.
-- **Daily AI limit (#61): this wording?** Settings asks whether the key costs money. A free key has no money cap; a paid key, or no answer, stops at 0.09 USD a day, and a conversation already started may finish. The orchestrator recommends yes.
+- **Daily AI limit (#61): may Settings ask whether the key costs money?** PR #210 as approved counts every key as paid and stops at 0.09 USD or 100,000 tokens a day, so a free key is stopped too. The orchestrator recommends adding the question: "no" means no money cap; "yes" or no answer keeps it; a conversation already started may finish. This is more work and another review before the merge.
 - **Recording the weekly conversation (#63): what should the consent text say?** It records a second person, so nothing is built before LuisFe agrees to the wording.
 - **Off-topic answers in a gate (#184).** With the rules as written, an off-topic answer with good German can pass. The orchestrator recommends that it cannot.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
