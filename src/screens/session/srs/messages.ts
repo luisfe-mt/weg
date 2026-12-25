@@ -64,6 +64,14 @@ export const TEXT = {
     en: "Your answer is only partly saved. You can try again, or go on without saving the rest.",
     es: "Tu respuesta solo se ha guardado en parte. Puedes volver a intentarlo o seguir sin guardar el resto.",
   },
+  saveUnsure: {
+    en: "Weg does not know yet whether your answer was saved. Wait a moment and try again: it is not saved twice. If you go on, it may still be saved.",
+    es: "Weg todavía no sabe si se ha guardado tu respuesta. Espera un momento y vuelve a intentarlo: no se guarda dos veces. Si sigues, puede que se guarde igualmente.",
+  },
+  oldUnsure: {
+    en: "Weg does not know yet whether an answer you gave before was saved. Wait a moment and try again. If you go on, it may still be saved.",
+    es: "Weg todavía no sabe si se ha guardado una respuesta que diste antes. Espera un momento y vuelve a intentarlo. Si sigues, puede que se guarde igualmente.",
+  },
   playFailed: { en: "The word could not be played.", es: "No se ha podido reproducir la palabra." },
 } satisfies Record<string, Explanation>;
 

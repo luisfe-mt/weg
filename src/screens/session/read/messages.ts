@@ -46,6 +46,10 @@ export const TEXT = {
     en: "Your summary could not be saved. It is still here: try again. If it keeps failing, copy it before you finish.",
     es: "No se ha podido guardar tu resumen. Sigue aquí: vuelve a intentarlo. Si sigue fallando, cópialo antes de terminar.",
   },
+  saveUnsure: {
+    en: "Weg does not know yet whether your summary was saved. It is still here: wait a moment and save it again without changing it. It is not saved twice.",
+    es: "Weg todavía no sabe si se ha guardado tu resumen. Sigue aquí: espera un momento y vuelve a guardarlo sin cambiarlo. No se guarda dos veces.",
+  },
   savedPart: {
     en: "What you had written is saved. What you typed since is not saved yet.",
     es: "Lo que habías escrito está guardado. Lo que has escrito después todavía no.",

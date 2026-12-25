@@ -7,7 +7,7 @@ import { numberSave, useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import { YourData } from "./settings/YourData";
 import type { Services } from "./session/types";
-import { record, SAVE_LIMIT_MS, SaveLost } from "./session/record";
+import { notSaved, record, SAVE_LIMIT_MS, SaveLost } from "./session/record";
 import { within } from "@/lib/within";
 
 const GROQ_URL = "https://api.groq.com/openai/v1";
@@ -65,12 +65,12 @@ const TEXT = {
     es: "Weg todavía no sabe si se ha guardado el proveedor. Espera un momento, reinicia Weg y mira aquí qué proveedor aparece.",
   },
   keyUnsure: {
-    en: "Weg does not know yet whether the key was saved. Wait a moment, restart Weg and look here: if no key is saved, paste it again.",
-    es: "Weg todavía no sabe si se ha guardado la clave. Espera un momento, reinicia Weg y mira aquí: si no hay ninguna clave guardada, pégala otra vez.",
+    en: "Weg does not know yet whether the key was saved. Wait a moment, restart Weg and look here: if no key is saved, paste it again. If you were replacing a key, paste the new one again: the saved one may still be the old one.",
+    es: "Weg todavía no sabe si se ha guardado la clave. Espera un momento, reinicia Weg y mira aquí: si no hay ninguna clave guardada, pégala otra vez. Si estabas cambiando la clave, pega la nueva otra vez: la guardada puede ser todavía la antigua.",
   },
   keyUnsureEarlier: {
-    en: "Weg does not know yet whether the key for your earlier provider was saved. Wait a moment, restart Weg, choose that provider and look whether a key is saved.",
-    es: "Weg todavía no sabe si se ha guardado la clave de tu proveedor anterior. Espera un momento, reinicia Weg, elige ese proveedor y mira si hay una clave guardada.",
+    en: "Weg does not know yet whether the key for your earlier provider was saved. Wait a moment, restart Weg, choose that provider and look whether a key is saved. If you were replacing a key, paste the new one again: the saved one may still be the old one.",
+    es: "Weg todavía no sabe si se ha guardado la clave de tu proveedor anterior. Espera un momento, reinicia Weg, elige ese proveedor y mira si hay una clave guardada. Si estabas cambiando la clave, pega la nueva otra vez: la guardada puede ser todavía la antigua.",
   },
   keyDeleteUnsure: {
     en: "Weg does not know yet whether the key was deleted. Wait a moment, restart Weg and look here: if the key is still saved, delete it again.",
@@ -234,9 +234,6 @@ function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
 
 /** The limit of `record`, but not its queue: one provider's save must not wait behind another's. */
 const limited = <T,>(work: Promise<T>) => within(work, SAVE_LIMIT_MS, new SaveLost());
-
-/** A save given up on may still arrive, so nothing may claim that it did not. */
-const notSaved = (e: unknown, failed: TextId, unsure: TextId): TextId => (e instanceof SaveLost ? unsure : failed);
 
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
 function AiProvider({
