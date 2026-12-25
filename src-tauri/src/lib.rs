@@ -1,4 +1,6 @@
+mod anki;
 mod audio;
+mod export;
 mod keys;
 mod net;
 mod tts;
@@ -35,6 +37,7 @@ pub fn run() {
             net::grammar_check,
             net::transcribe,
             audio::save_recording,
+            export::save_export,
             tts::voice_status,
             tts::synthesize_speech,
         ])
@@ -68,6 +71,7 @@ mod tests {
             "grammar_check",
             "transcribe",
             "save_recording",
+            "save_export",
             "voice_status",
             "synthesize_speech",
             // A plugin's, to see that the app's list did not replace the others.

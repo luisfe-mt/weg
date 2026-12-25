@@ -12,6 +12,7 @@ const COMMANDS: &[&str] = &[
     "grammar_check",
     "transcribe",
     "save_recording",
+    "save_export",
     "voice_status",
     "synthesize_speech",
 ];

@@ -49,6 +49,12 @@ fn date(days_since_1970: u64) -> String {
     format!("{year:04}-{month:02}-{day:02}")
 }
 
+/// Today in UTC, for a file name.
+pub(crate) fn today() -> String {
+    let now = SystemTime::now().duration_since(UNIX_EPOCH);
+    date(now.map_or(0, |d| d.as_secs()) / 86_400)
+}
+
 /// True when `folder`, with every link resolved, is exactly `parts` below the data folder. A
 /// symlink or junction anywhere on the way makes it false.
 fn really_is(folder: &Path, data_dir: &Path, parts: &[&str]) -> bool {
