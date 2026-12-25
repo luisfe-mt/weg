@@ -18,6 +18,7 @@ const a22 = all.find((s) => s.id === "A2.2")!;
 
 const entry = (sublevelId: string, seconds: number): LedgerEntry => ({
   startedAt: "2026-11-01T08:00:00.000Z",
+  day: "2026-11-01",
   seconds,
   sublevelId,
   skill: "srs",
