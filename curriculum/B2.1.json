@@ -9792,9 +9792,9 @@
         ]
       },
       "example": {
-        "de": "In der E-Mail füge ich Satz an Satz, bis alles erklärt ist.",
-        "en": "In the email I add one sentence after another until everything is explained.",
-        "es": "En el correo añado frase tras frase hasta que todo está explicado."
+        "de": "Wir fügen die einzelnen Sätze zu einem Text.",
+        "en": "We fit the individual sentences together into a text.",
+        "es": "Encajamos las frases sueltas hasta formar un texto."
       },
       "sublevel": "B2.1",
       "frequencyRank": 2249
