@@ -234,7 +234,7 @@ describe("Write", () => {
 
   it("does not hand the session what was done in practice before it", async () => {
     const services = checking();
-    let view = await practise(services, TEXT);
+    const view = await practise(services, TEXT);
     await press(/Ctrl\+Enter/);
     await press("Show fixes");
     view.unmount();
