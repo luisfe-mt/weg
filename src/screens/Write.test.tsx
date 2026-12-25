@@ -103,6 +103,8 @@ describe("Write", () => {
     await soon();
     expect((await services.attempts.list()).map((a) => a.response)).toEqual([TEXT]);
     expect(await writing(services)).toEqual([expect.objectContaining({ seconds: 60 })]);
+    // Booked, so the next start has nothing to book again.
+    expect(await services.settings.get("openVisit")).toBeNull();
   });
 
   it("books nothing when nothing was written", async () => {
