@@ -39,10 +39,11 @@ export async function checkSpoken(
   };
   const check = await checkText(text, { ...context, services: spoken }, signal);
   if (check.result.kind !== "feedback") return check;
-  // The only spelling items left are LanguageTool's unknown words.
+  // The only spelling items left are LanguageTool's unknown words. No fix is offered for them: its
+  // first suggestion can be an unrelated word, for a name for instance.
   const shown = check.result.shown.map((item) =>
     item.tag === "spelling"
-      ? { ...item, hint: TEXT.misheardHint[context.l1], rule: TEXT.misheardRule[context.l1] }
+      ? { ...item, right: undefined, hint: TEXT.misheardHint[context.l1], rule: TEXT.misheardRule[context.l1] }
       : item,
   );
   return { ...check, result: { ...check.result, shown } };

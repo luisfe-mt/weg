@@ -89,6 +89,7 @@ describe("Talk", () => {
     await press("Send");
     await press("Show hints for this turn");
     expect(screen.getByText(ERROR.hint)).toBeInTheDocument();
+    expect(screen.getByRole("list", { name: "Corrections" })).toHaveTextContent("After word 2 of this turn: “Ich habe”.");
     expect(screen.queryByText("einen Termin")).not.toBeInTheDocument();
     expect(screen.queryByText("Habe")).not.toBeInTheDocument();
     await press("Show the fixes");
@@ -228,6 +229,8 @@ describe("Talk", () => {
     expect(screen.getByText(/app misheard you/)).toBeInTheDocument();
     expect(screen.getByText("unsure")).toBeInTheDocument();
     expect(screen.queryByText("Thermin")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Fix:/)).not.toBeInTheDocument();
+    expect(screen.getByText("No fix is suggested.")).toBeInTheDocument();
   });
 
   /** A microphone that comes on when the test says so. */
@@ -259,6 +262,24 @@ describe("Talk", () => {
     await space("keyUp");
     await mic.on();
     expect(screen.getByText(HEARD)).toBeInTheDocument();
+  });
+
+  it("asks for the microphone once, however often it is started while coming on", async () => {
+    const { speech } = setup();
+    const record = vi.fn(() => new Promise<ActiveRecording>(() => {}));
+    speech.record = record;
+    await start();
+    await space("keyDown");
+    await space("keyDown");
+    expect(record).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not say the microphone went off by itself after a normal Stop", async () => {
+    setup();
+    await start();
+    await say();
+    expect(screen.getByText(HEARD)).toBeInTheDocument();
+    expect(screen.queryByText(/went off by itself/)).not.toBeInTheDocument();
   });
 
   it("plays nothing while the microphone is on", async () => {

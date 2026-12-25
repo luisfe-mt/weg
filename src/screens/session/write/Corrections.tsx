@@ -3,12 +3,14 @@ import type { L1 } from "@/ports/ai-gateway";
 import { TEXT } from "./messages";
 
 /** In words, so that the place can be found without seeing the text marked. */
-function Where({ l1, text, offset }: { l1: L1; text: string; offset: number }) {
+function Where({ l1, text, offset, spoken }: { l1: L1; text: string; offset: number; spoken?: boolean }) {
   const { words, after } = placeOf(text, offset);
-  if (words === 0) return <p lang={l1}>{TEXT.atStart[l1]}</p>;
+  // A turn that was spoken is not "your text", and there are several of them on screen.
+  if (words === 0) return <p lang={l1}>{(spoken ? TEXT.atTurnStart : TEXT.atStart)[l1]}</p>;
+  const of = spoken ? { en: "this turn", es: "este turno" } : { en: "your text", es: "tu texto" };
   return (
     <p lang={l1}>
-      {l1 === "es" ? `Después de la palabra ${words} de tu texto: «` : `After word ${words} of your text: “`}
+      {l1 === "es" ? `Después de la palabra ${words} de ${of.es}: «` : `After word ${words} of ${of.en}: “`}
       <span lang="de">{after}</span>
       {l1 === "es" ? "»." : "”."}
     </p>
@@ -54,10 +56,12 @@ interface CorrectionsProps {
   l1: L1;
   /** Until then no answer is in the page at all, so nothing can read it out or find it. */
   revealed: boolean;
+  /** Set where `text` is a turn the learner said. */
+  spoken?: boolean;
 }
 
 /** Every string here is plain text in a React text node. */
-export function Corrections({ text, shown, more, l1, revealed }: CorrectionsProps) {
+export function Corrections({ text, shown, more, l1, revealed, spoken }: CorrectionsProps) {
   return (
     <>
       {shown.some((c) => c.status === "unsure") && <p lang={l1}>{TEXT.unsure[l1]}</p>}
@@ -74,7 +78,7 @@ export function Corrections({ text, shown, more, l1, revealed }: CorrectionsProp
             <p lang="de" className="text-2xl">
               {correction.wrong}
             </p>
-            <Where l1={l1} text={text} offset={correction.offset} />
+            <Where l1={l1} text={text} offset={correction.offset} spoken={spoken} />
             <p lang={l1} className="text-lg">
               {correction.hint}
             </p>

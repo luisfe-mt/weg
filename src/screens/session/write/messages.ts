@@ -64,6 +64,7 @@ export const TEXT = {
     es: "«unsure» (dudoso): el Coach y LanguageTool no lo han confirmado los dos. Compruébalo tú.",
   },
   atStart: { en: "At the start of your text.", es: "Al principio de tu texto." },
+  atTurnStart: { en: "At the start of this turn.", es: "Al principio de este turno." },
   checkStopped: {
     en: "The check of your text was stopped. Submit your text again to have it checked.",
     es: "Se ha parado la revisión. Envía tu texto otra vez para que se revise.",

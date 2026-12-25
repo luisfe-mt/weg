@@ -81,7 +81,7 @@ export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: T
         {notSaved && <p>{TEXT.errorsNotSaved[l1]}</p>}
       </div>
       {result && result.shown.length > 0 && (
-        <Corrections shown={result.shown} more={result.more} l1={l1} revealed={revealed} />
+        <Corrections text={text} shown={result.shown} more={result.more} l1={l1} revealed={revealed} spoken />
       )}
       <div className="flex flex-wrap gap-2">
         {again && (
