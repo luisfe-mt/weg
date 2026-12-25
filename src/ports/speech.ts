@@ -29,9 +29,21 @@ export interface SpeechOutput {
   play(clip: AudioClip | Recording, opts?: { signal?: AbortSignal }): Promise<void>;
 }
 
+export interface ActiveRecording {
+  /** Ends the recording and saves the file. */
+  stop(): Promise<Recording>;
+  /** Switches the microphone off and saves nothing. For a screen that is left mid-recording. */
+  cancel(): void;
+  /**
+   * Resolves when the microphone goes off, also when nobody asked: the recording grew too long or
+   * the microphone was pulled out. `stop` still saves what there is.
+   */
+  ended: Promise<void>;
+}
+
 export interface SpeechInput {
-  /** Starts recording; `stop` ends it and saves the file (push-to-talk). */
-  record(kind: RecordingKind): Promise<{ stop(): Promise<Recording> }>;
+  /** Starts recording (push-to-talk). Rejects without a microphone or permission to use it. */
+  record(kind: RecordingKind): Promise<ActiveRecording>;
 }
 
 export type Speech = SpeechOutput & SpeechInput;
