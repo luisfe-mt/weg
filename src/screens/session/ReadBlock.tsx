@@ -6,6 +6,7 @@ import { addCard } from "./read/addCard";
 import { draftsOf } from "./read/drafts";
 import { loadReading, type Reading, type ReadingRequest } from "./read/load";
 import { NO_NEW_TEXT, TEXT } from "./read/messages";
+import { speechParts } from "./read/speechParts";
 import { Retell } from "./read/Retell";
 import { TextView } from "./read/TextView";
 import { WordCard, type CardStatus } from "./read/WordCard";
@@ -98,7 +99,10 @@ export function ReadBlock(props: ReadBlockProps) {
 
   // What was focused may have gone with the last state: take the focus back to the title.
   useEffect(() => {
-    if (!paused && document.activeElement === document.body) heading.current?.focus();
+    // In the retell that is the field, as after "Keep my summary".
+    if (!paused && document.activeElement === document.body) {
+      (root.current?.querySelector("textarea") ?? heading.current)?.focus();
+    }
   }, [reading, loadError, step, paused, leaving]);
 
   const text = reading?.result.kind === "text" ? reading.result : undefined;
@@ -190,9 +194,15 @@ export function ReadBlock(props: ReadBlockProps) {
     abort.signal.addEventListener("abort", done);
     const { speech } = services;
     // Asked for every time: a voice keeps only its latest sounds.
-    speech
-      .synthesize(text.text)
-      .then((clip) => (abort.signal.aborted ? undefined : speech.play(clip, { signal: abort.signal })))
+    const playAll = async () => {
+      for (const part of speechParts(text.text)) {
+        const clip = await speech.synthesize(part);
+        if (abort.signal.aborted) return;
+        await speech.play(clip, { signal: abort.signal });
+        if (abort.signal.aborted) return;
+      }
+    };
+    playAll()
       .catch(() => !abort.signal.aborted && setPlayFailed(true))
       .finally(done);
   }
