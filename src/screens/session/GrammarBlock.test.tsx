@@ -383,8 +383,9 @@ describe("GrammarBlock, typing German letters", () => {
   it("types the letters into either gap by keyboard alone, with Alt", () => {
     show({ grammar: withDrills(complete("Ich ___ gern einen Termin. Ich ___ gern kommen.", "hätte, würde")) });
     start();
-    expect(screen.getByText(/press Alt with a, o, u or s/)).toBeInTheDocument();
+    expect(screen.getByText(/press left Alt with a, o, u or s/)).toBeInTheDocument();
     expect(fields()[0]).toHaveFocus();
+    for (const field of fields()) expect(field).toHaveAccessibleDescription(/press left Alt/);
     insertText("h");
     expect(press("a")).toBe(false);
     insertText("tte");

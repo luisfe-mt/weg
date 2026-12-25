@@ -46,7 +46,6 @@ export const TEXT = {
     en: "Your summary could not be saved. It is still here: try again. If it keeps failing, copy it before you finish.",
     es: "No se ha podido guardar tu resumen. Sigue aquí: vuelve a intentarlo. Si sigue fallando, cópialo antes de terminar.",
   },
-  shift: { en: "Hold Shift for a capital.", es: "Mantén pulsada la tecla Mayús para una mayúscula." },
   savedPart: {
     en: "What you had written is saved. What you typed since is not saved yet.",
     es: "Lo que habías escrito está guardado. Lo que has escrito después todavía no.",

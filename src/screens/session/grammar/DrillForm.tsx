@@ -1,4 +1,6 @@
-import { useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
+import { germanLetterKey } from "@/components/germanKeys";
+import { GermanLetters } from "@/components/GermanLetters";
 import { Button } from "@/components/ui/button";
 import type { Drill, Explanation } from "@/content/types";
 import type { PointDrill } from "@/engine/drills";
@@ -13,15 +15,10 @@ const INSTRUCTIONS: Record<Drill["type"], Explanation> = {
   say: { en: "Say it aloud, then type it.", es: "Dilo en voz alta y luego escríbelo." },
 };
 
-const HINTS: Explanation = {
-  en: "If you do not know the answer, type ? and press Enter. For ä, ö, ü and ß press Alt with a, o, u or s; add Shift for a capital.",
-  es: "Si no sabes la respuesta, escribe ? y pulsa Enter. Para ä, ö, ü y ß pulsa Alt con a, o, u o s; añade Shift para la mayúscula.",
+const UNKNOWN: Explanation = {
+  en: "If you do not know the answer, type ? and press Enter.",
+  es: "Si no sabes la respuesta, escribe ? y pulsa Enter.",
 };
-
-/** For keyboards without them: the engine does not accept "ae" for "ä". */
-const LETTERS = ["ä", "ö", "ü", "ß"];
-/** Alt with these keys, because Tab cannot reach the buttons from the first of two gaps. */
-const SHORTCUTS: Record<string, string> = { a: "ä", o: "ö", u: "ü", s: "ß" };
 
 const FIELD =
   "rounded-md border border-muted-foreground bg-background px-2 py-1 text-2xl " +
@@ -46,6 +43,7 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
   const lastField = useRef(0);
   const instructionId = useId();
   const promptId = useId();
+  const hintId = useId();
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -54,25 +52,6 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
     const empty = values.findIndex((value) => !/[\p{L}\p{N}?]/u.test(value));
     if (empty === -1) onCheck(values);
     else fields.current[empty]?.focus();
-  }
-
-  function insert(letter: string, capital: boolean) {
-    const field = fields.current[lastField.current];
-    if (!field) return;
-    // "ß" has no capital that the content would use.
-    const text = capital && letter !== "ß" ? letter.toLocaleUpperCase("de") : letter;
-    field.setRangeText(text, field.selectionStart ?? 0, field.selectionEnd ?? 0, "end");
-    setValues((all) => all.map((value, i) => (i === lastField.current ? field.value : value)));
-    field.focus();
-  }
-
-  function shortcut(event: KeyboardEvent) {
-    // AltGr arrives as Ctrl with Alt and types letters of its own.
-    if (checked || !event.altKey || event.ctrlKey) return;
-    const letter = SHORTCUTS[event.key.toLowerCase()];
-    if (!letter) return;
-    event.preventDefault();
-    insert(letter, event.shiftKey);
   }
 
   function field(i: number, label: string, className: string) {
@@ -84,7 +63,7 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
         className={`${FIELD} ${className}`}
         lang="de"
         aria-label={label}
-        aria-describedby={`${instructionId} ${promptId}`}
+        aria-describedby={`${instructionId} ${promptId} ${hintId}`}
         autoFocus={i === 0}
         readOnly={checked}
         // The learner's own German is what gets checked, so the browser must not fix it.
@@ -96,7 +75,7 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
         onFocus={() => {
           lastField.current = i;
         }}
-        onKeyDown={shortcut}
+        onKeyDown={germanLetterKey}
         onChange={(event) => {
           const { value } = event.target;
           setValues((all) => all.map((old, j) => (j === i ? value : old)));
@@ -145,21 +124,9 @@ export function DrillForm({ drill, l1, checked, onCheck }: DrillFormProps) {
       )}
       {!checked && (
         <>
-          <div role="group" aria-label="German letters (Shift for a capital)" className="flex gap-2">
-            {LETTERS.map((letter) => (
-              <Button
-                key={letter}
-                type="button"
-                variant="outline"
-                className="text-lg focus-visible:ring-ring"
-                onClick={(event) => insert(letter, event.shiftKey)}
-              >
-                {letter}
-              </Button>
-            ))}
-          </div>
+          <GermanLetters l1={l1} hintId={hintId} field={() => fields.current[lastField.current]} />
           <p lang={l1} className="text-muted-foreground">
-            {HINTS[l1]}
+            {UNKNOWN[l1]}
           </p>
           <Button type="submit" size="lg" className="focus-visible:ring-ring">
             Check (Enter)
