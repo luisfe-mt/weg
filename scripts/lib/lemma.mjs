@@ -15,6 +15,8 @@ const SEPARABLE_PREFIXES = new Set([
   "ab", "an", "auf", "aus", "auseinander", "bei", "ein", "fest", "her", "hin", "los", "mit", "nach", "statt", "teil",
   "um", "vor", "weg", "weiter", "zu", "zurück", "zusammen", "vorbei", "heraus", "herein", "hinaus",
   "hinein", "herunter", "hinunter", "kennen", "spazieren", "statt", "fern", "frei", "hoch", "rein", "raus",
+  "fort", "dar", "durch", "sicher", "weh", "unter", "wieder", "hervor", "voraus", "voran", "entgegen", "gegenüber",
+  "krank", "bekannt", "wahr",
 ]);
 // Endings tried on a taught word Wiktionary has no table for (a new compound). When the tables do
 // know the longer word, see isKnownWithEnding.
@@ -68,21 +70,38 @@ const SUBORDINATORS = new Set([
   "welcher", "welches", "der", "die", "das", "den", "dem", "dessen", "deren", "denen", "ohne", "um", "anstatt", "statt",
 ]);
 const SEIN = new Set(["ist", "bin", "bist", "sind", "seid", "war", "warst", "waren", "wart", "sei", "wäre", "wären"]);
-const NOT_VERB_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "intj", "num", "adj", "adv"]);
+const NOT_VERB_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction", "num", "adj", "adv"]);
 const PHRASES = [
   "nach wie vor", "von klein auf", "ab und zu", "ab und an", "nach und nach", "auf und ab", "hin und her",
   "hin und wieder", "ein und aus", "an und aus", "vor und zurück", "durch und durch",
 ].map((phrase) => ` ${phrase} `);
+const CALLS = new Set(["aus", "an", "auf", "ab", "zu"]);
+// The stops of src/engine/stops.ts.
+const AFTER_AN_ORDINAL = [
+  "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November",
+  "Dezember", "Stock", "Etage", "Obergeschoss", "Mal", "Jahrhundert", "Klasse", "Semester", "Lebensjahr", "Platz",
+].join("|");
+const INNER_STOP = new RegExp(
+  [
+    "(?<=\\d)\\.(?=\\d)",
+    `(?<=\\d)\\.(?=\\s+(?:(?:${AFTER_AN_ORDINAL})(?!\\p{L})|\\p{Ll}))`,
+    "(?<=(?<!\\p{L})(?:Dr|Prof|Nr|Hr|Fr|Str|St|ca|bzw|vgl|inkl|evtl|ggf|Mio|sog))\\.",
+    "(?<=(?<!\\p{L})[zduo])\\.(?=\\s*(?:B|h|a|Ä)\\.)",
+    "(?<=(?<!\\p{L})[zduo]\\.\\s?(?:B|h|a|Ä))\\.",
+  ].join("|"),
+  "gu",
+);
 const hasPos = (lemma, pos, data) => data.lemmas.get(lemma)?.pos.includes(pos) ?? false;
 
 /** Splits German text into sentences of clauses of word tokens. Digits and punctuation are dropped. */
 function clausesOf(text) {
   return text
-    .split(/[.!?:;…\n]+|_{2,}/u)
+    .replace(INNER_STOP, " ")
+    .split(/[.!?:;…\n]+/u)
     .map((s) =>
       s
         .split(/[,()–—]|(?<=\s)-(?=\s)/u)
-        .map((c) => c.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+        .map((c) => (c.match(/_{2,}|\p{L}+(?:-\p{L}+)*/gu) ?? []).map((w) => (w.startsWith("_") ? "_" : w)))
         .filter((c) => c.length > 0),
     )
     .filter((s) => s.length > 0);
@@ -90,7 +109,7 @@ function clausesOf(text) {
 
 /** Splits German text into sentences of word tokens. */
 export function tokenize(text) {
-  return clausesOf(text).map((s) => s.flat());
+  return clausesOf(text).map((s) => s.flat().filter((w) => w !== "_"));
 }
 
 /** Position of each split verb in the sentence, and of the prefixes it took. */
@@ -107,16 +126,21 @@ function splitVerbs(clauses, known, data) {
   const segments = [];
   const found = [];
   let start = 0;
-  for (const clause of clauses) {
+  for (const [c, clause] of clauses.entries()) {
     clause.forEach((word, i) => {
       if (i === 0 || JOINERS.has(word)) segments.push({ from: start + i, to: start + i + 1 });
       else segments.at(-1).to = start + i + 1;
       const around = [clause.slice(Math.max(0, i - 2), i + 1), clause.slice(i, i + 3)].map((w) => ` ${w.join(" ")} `);
       const next = clause[i + 1];
+      const lone = c > 0 && clause.length === 2 && i === 1 && clause[0] !== lower(clause[0]);
+      const ownHalf = hasPos(clause[i + 3] ?? "", "num", data) && SEPARABLE_PREFIXES.has(clause.at(-1));
       const ends =
+        !(lone && CALLS.has(word)) &&
         !PHRASES.some((phrase) => around.includes(phrase)) &&
         !((word === "aus" || word === "an") && clause.slice(0, i).some((w) => lower(w) === "von")) &&
-        (next === undefined || COMPARISONS.has(next) || (JOINERS.has(next) && !hasPos(clause[i + 2] ?? "", "prep", data)));
+        (next === undefined ||
+          COMPARISONS.has(next) ||
+          (JOINERS.has(next) && (ownHalf || !hasPos(clause[i + 2] ?? "", "prep", data))));
       if (SEPARABLE_PREFIXES.has(word) && ends) found.push({ at: start + i, segment: segments.length - 1 });
     });
     start += clause.length;
@@ -137,7 +161,9 @@ function splitVerbs(clauses, known, data) {
       for (let v = from; v < to; v++) {
         verbHere ||= isVerbForm(v);
         if (!mayBeVerb(v)) continue;
-        const verbs = lemmas[v].map((l) => words[at] + l).filter(isVerb);
+        const written = lower(words[v]);
+        const own = hasPos(written, "verb", data) && isVerb(words[at] + written);
+        const verbs = (own ? [written] : lemmas[v]).map((l) => words[at] + l).filter(isVerb);
         if (verbs.length === 0) continue;
         joined.set(v, verbs);
         prefixes.add(at);
@@ -187,7 +213,7 @@ export function coverage(text, known, data) {
   for (const clauses of clausesOf(text)) {
     const { joined, prefixes } = splitVerbs(clauses, known, data);
     clauses.flat().forEach((token, i) => {
-      if (prefixes.has(i)) return;
+      if (token === "_" || prefixes.has(i)) return;
       const verb = joined.get(i);
       const cands = verb ?? candidates(token, data, { sentenceInitial: i === 0 });
       const low = lower(token);

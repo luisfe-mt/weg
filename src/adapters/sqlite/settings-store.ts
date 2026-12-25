@@ -120,6 +120,7 @@ const DECODERS: { [K in keyof Settings]: (r: Reader) => Settings[K] } = {
     };
   },
   writing: (r) => toWriting(r.values.writing),
+  practiceWriting: (r) => toWriting(r.values.practiceWriting),
   specVersionsSeen: (r) => {
     const seen = readRow("app_meta", r.values.specVersionsSeen);
     return Object.fromEntries(Object.keys(seen.values).map((id) => [id, seen.integer(id)]));
