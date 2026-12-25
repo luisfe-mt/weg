@@ -18,6 +18,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import { bandFloor, pluralAccepted } from "./lib/checks.mjs";
 import { candidates, coverage, loadLemmaData, rankOf, tokenize, UNRANKED, otherSeparableVerbs } from "./lib/lemma.mjs";
+import { untaughtFunctionWords } from "./lib/function-words.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const LEVELS = ["A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "B2.3", "C1.1", "C1.2"];
@@ -66,6 +67,19 @@ function germanStrings(spec) {
 
 // Verb cards whose example only looks as if it split a longer verb: id -> reason.
 const OWN_VERB_EXCEPTIONS = {};
+
+// Function words a grammar point may use before they are listed: "sublevel:word" -> reason.
+const EARLY_FUNCTION_WORDS = {
+  "A1.2:weil": "g-conjunctions-und-aber-oder-denn only names it, as a word that comes later",
+};
+const specs = LEVELS.map((id) => path.join(root, "curriculum", `${id}.json`))
+  .filter((file) => existsSync(file))
+  .map((file) => JSON.parse(readFileSync(file, "utf8")));
+for (const found of untaughtFunctionWords(specs, data)) {
+  if (Object.hasOwn(EARLY_FUNCTION_WORDS, `${found.sublevel}:${found.word}`)) continue;
+  const where = found.listedIn ? `only ${found.listedIn} lists it` : "no sublevel lists it";
+  fail(found.sublevel, `${found.pointId} uses "${found.word}", but ${where}. Add the card by this sublevel, reword the point, or add an entry with its reason to EARLY_FUNCTION_WORDS in scripts/check-coverage.mjs`);
+}
 
 const known = new Set(); // lemmas taught so far, plus the words inside taught phrases
 const assume = args.indexOf("--assume-below");

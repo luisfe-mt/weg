@@ -456,6 +456,7 @@ describe("gradeTyped", () => {
       ["vorne", "vorn"],
       ["darin", "drin"],
       ["daran", "dran"],
+      ["darauf", "drauf"],
       // Only "st" + e makes an adjective: another t before the -e does not.
       ["heute", "heut"],
     ].flatMap(([long, short]) => [[long!, short!], [short!, long!]]);
@@ -640,7 +641,7 @@ describe("an adjective card", () => {
 
 // What the adverb spelling patterns let through, as "lemma of the item <- lemma typed".
 const SAME_WORD = [
-  "daran <- dran", "dran <- daran", "darin <- drin", "drin <- darin", "gern <- gerne", "gerne <- gern",
+  "daran <- dran", "dran <- daran", "darauf <- drauf", "drauf <- darauf", "darin <- drin", "drin <- darin", "gern <- gerne", "gerne <- gern",
   "vorn <- vorne", "vorne <- vorn",
 ];
 // This fits the -e pattern although "lang" is mostly the adjective; close enough in meaning to keep.

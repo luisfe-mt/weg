@@ -229,7 +229,7 @@
     {"a":"v-einraeumen","b":"v-zugeben","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/einr%C3%A4umen","judged":"21689a81ef"},
     {"a":"v-folglich","b":"v-mithin","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/folglich","judged":"ea09ff65b3"},
     {"a":"v-dennoch","b":"v-gleichwohl","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/dennoch","judged":"9b02ba18f0"},
-    {"a":"v-innerhalb","b":"v-binnen","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/innerhalb","judged":"8b8dd8d2e4","note":"case: innerhalb takes the genitive (or von + dative), binnen the genitive or dative"},
+    {"a":"v-innerhalb","b":"v-binnen","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/innerhalb","judged":"ee48302a5b","note":"case: innerhalb takes the genitive (or von + dative), binnen the genitive or dative"},
     {"a":"v-erheblich","b":"v-betraechtlich","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/erheblich","judged":"8f49c5484a"},
     {"a":"v-passagier","b":"v-fahrgast","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Passagier","judged":"d65372213f"},
     {"a":"v-webseite","b":"v-internetseite","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Webseite","judged":"a53e4d32d4"},
@@ -251,7 +251,14 @@
     {"a":"v-autorin","b":"v-verfasserin","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Autorin","judged":"d4d18a2db3"},
     {"a":"v-wortbeitrag","b":"v-redebeitrag","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Wortbeitrag","judged":"2166cbac87"},
     {"a":"v-entgegnung","b":"v-erwiderung","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Entgegnung","judged":"3fe79771fe"},
-    {"a":"v-anwender","b":"v-benutzer","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Anwender","judged":"e16673b4d1"}
+    {"a":"v-anwender","b":"v-benutzer","source":"openthesaurus","url":"https://www.openthesaurus.de/synonyme/Anwender","judged":"e16673b4d1"},
+    {"a":"v-anstatt","b":"v-anstelle","source":"wiktionary","url":"https://de.wiktionary.org/wiki/anstelle","judged":"a907da99e8","note":"anstatt also opens a clause (anstatt zu, anstatt dass), anstelle does not"},
+    {"a":"v-statt","b":"v-anstelle","source":"wiktionary","url":"https://de.wiktionary.org/wiki/anstelle","judged":"3b39d27b21","note":"statt also opens a clause (statt zu, statt dass), anstelle does not"},
+    {"a":"v-obgleich","b":"v-obwohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"736fd6f70e"},
+    {"a":"v-obgleich","b":"v-wenngleich","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"3a3a97dcca"},
+    {"a":"v-obgleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"f64982d22d"},
+    {"a":"v-obwohl","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wiewohl","judged":"f64982d22d"},
+    {"a":"v-wenngleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wenngleich","judged":"8fbcf3e998"}
   ],
   "notAccepted": [
     {"a":"v-sein-verb","b":"v-lauten","verdict":"no","judged":"276640aafc"},
@@ -1147,6 +1154,11 @@
     {"a":"v-beachtlich","b":"v-betraechtlich","verdict":"doubtful","judged":"ba23b7e25b"},
     {"a":"v-gewoehnlich","b":"v-gaengig","verdict":"no","judged":"c2218ee835"},
     {"a":"v-leuchten","b":"v-beleuchten","verdict":"no","judged":"fc7ffec7b0"},
-    {"a":"v-anrichten","b":"v-ruesten","verdict":"no","judged":"c345f3ee63"}
+    {"a":"v-anrichten","b":"v-ruesten","verdict":"no","judged":"c345f3ee63"},
+    {"a":"v-damit","b":"v-dazu","verdict":"no","judged":"3655a7e535"},
+    {"a":"v-daran","b":"v-davon","verdict":"no","judged":"ec0da7b414"},
+    {"a":"v-darauf","b":"v-dran","verdict":"no","judged":"4dcaa3b562"},
+    {"a":"v-darueber","b":"v-davon","verdict":"no","judged":"f31a94362b"},
+    {"a":"v-darum","b":"v-davon","verdict":"no","judged":"419bac054e"}
   ]
 }
