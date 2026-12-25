@@ -45,6 +45,11 @@
       "type": "boolean",
       "default": false
     },
+    "stem": {
+      "description": "Adjectives only, and only where the endings do not follow from the lemma: 'hoh' for hoch (hohe), or null when the word takes no ending (super).",
+      "type": ["string", "null"],
+      "minLength": 1
+    },
     "verb": {
       "description": "Verbs only. Enough to build the forms taught up to B1.",
       "type": "object",
@@ -106,6 +111,10 @@
       "else": {
         "properties": { "article": false, "plural": false, "pluralOnly": false, "adjectival": false }
       }
+    },
+    {
+      "if": { "properties": { "pos": { "const": "adjective" } }, "required": ["pos"] },
+      "else": { "properties": { "stem": false } }
     },
     {
       "if": { "properties": { "pos": { "const": "verb" } }, "required": ["pos"] },

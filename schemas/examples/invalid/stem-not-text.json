@@ -1,0 +1,30 @@
+{
+  "schema": "sublevel",
+  "why": "a stem is text, or null for no endings",
+  "expect": "/vocabulary/0/stem",
+  "patch": {
+    "vocabulary": [
+      {
+        "id": "v-hoch",
+        "lemma": "hoch",
+        "pos": "adjective",
+        "stem": false,
+        "frequencyRank": 95,
+        "sublevel": "A2.2",
+        "translations": {
+          "en": [
+            "x"
+          ],
+          "es": [
+            "x"
+          ]
+        },
+        "example": {
+          "de": "Die Miete ist hoch.",
+          "en": "The rent is high.",
+          "es": "El alquiler es alto."
+        }
+      }
+    ]
+  }
+}

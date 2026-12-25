@@ -243,6 +243,67 @@ function compareAdjectival(typed: string, item: VocabularyItem, others: Readonly
   return [...(fits ? [] : (["article"] as const)), ...reasons, ...(pluralRight ? [] : (["plural"] as const))];
 }
 
+/** The nominative endings that fit each article; "die" is the plural too. */
+const FITTING: Record<string, readonly string[]> = {
+  der: ["e"],
+  die: ["e", "en"],
+  das: ["e"],
+  ein: ["er", "es"],
+  eine: ["e"],
+};
+
+/** What the endings go on; null when the word takes none (rosa, super). */
+function adjectiveStem(item: VocabularyItem & { pos: "adjective" }): string | null {
+  if (item.stem !== undefined) return item.stem;
+  if (item.lemma.endsWith("a")) return null;
+  // dunkel, dunkle and teuer, teure drop an e; sicher, sichere keeps it.
+  if (/[^aeiouäöü]el$|[ae]uer$/.test(item.lemma)) return item.lemma.slice(0, -2) + item.lemma.slice(-1);
+  // leise, erste: the -e goes before another ending is added.
+  return item.lemma.replace(/e$/, "");
+}
+
+/** An adjective answer: an optional article, then the word, perhaps with an ending. */
+function readAdjective(typed: string, item: VocabularyItem & { pos: "adjective" }) {
+  const [, first, word = typed] = /^(der|die|das|ein|eine) (.+)$/i.exec(typed) ?? [];
+  const article = first?.toLowerCase();
+  const stem = adjectiveStem(item);
+  const withEndings = (endings: readonly string[]) => (stem === null ? [item.lemma] : endings.map((e) => stem + e));
+  return {
+    article,
+    word,
+    forms: withEndings(["e", "er", "en", "em", "es"]),
+    /** The words that are right after this article. */
+    fitting: article ? withEndings(FITTING[article]!) : [],
+  };
+}
+
+function compareAdjective(
+  typed: string,
+  item: VocabularyItem & { pos: "adjective" },
+  others: ReadonlySet<string>,
+): GradeReason[] | null {
+  const { article, word, forms, fitting } = readAdjective(typed, item);
+  if (!article) return compareWord(typed, item.lemma, others);
+  // With an article there is no doubt which word is meant, even where the form is another one too.
+  if (word === item.lemma || forms.includes(word)) return fitting.includes(word) ? [] : ["article"];
+  return fitting.some((form) => compareWord(word, form, others)) ? ["typo"] : null;
+}
+
+/**
+ * A right form of the card's adjective without an article (erster for erste). A form that is a
+ * taught word of its own (lange, später) is that word instead.
+ */
+function isBareForm(
+  typed: string,
+  item: VocabularyItem,
+  others: ReadonlySet<string>,
+  course: readonly VocabularyItem[],
+): boolean {
+  if (item.pos !== "adjective" || typed === item.lemma) return false;
+  const { article, forms } = readAdjective(typed, item);
+  return !article && forms.includes(typed) && !others.has(typed) && !course.some((other) => other.lemma === typed);
+}
+
 /** What the learner is asked to type: a noun with its article and, where it has one, plural. */
 export function germanForm(item: VocabularyItem): string {
   if (item.pos === "verb" && item.verb.reflexive) return `sich ${withoutSich(item.lemma)}`;
@@ -350,6 +411,10 @@ function compareNoun(
 /** Whether `typed` is this word, with no slip. A noun may come without article and plural. */
 function isWord(typed: string, item: VocabularyItem): boolean {
   const same = (a: string, b: string) => fold(a) === fold(b);
+  if (item.pos === "adjective") {
+    const { article, word, fitting } = readAdjective(typed, item);
+    return article ? fitting.some((form) => same(word, form)) : same(word, item.lemma);
+  }
   if (item.pos === "verb" && item.verb.reflexive) return same(withoutSich(typed), withoutSich(item.lemma));
   if (item.pos !== "noun") return same(typed, item.lemma);
   if (item.adjectival) {
@@ -371,7 +436,11 @@ function isWord(typed: string, item: VocabularyItem): boolean {
   );
 }
 
-/** Either a rating, or another right word: then there is nothing to save, so ask again. */
+/**
+ * Either a rating, or a right answer that is not what the card asks for: another right word, or
+ * the card's own adjective in another form (`otherWord` is then the card's item). There is
+ * nothing to save, so ask again.
+ */
 export type TypedGrade =
   | {
       rating: Rating;
@@ -411,17 +480,23 @@ export function gradeTyped(
   let expected = normaliseAnswer(item.lemma);
   // "sich" is optional, whether or not the content writes it in the lemma.
   if (item.pos === "verb" && item.verb.reflexive) [typed, expected] = [withoutSich(typed), withoutSich(expected)];
+  if (isBareForm(typed, item, others, course)) return { otherWord: item };
   const reasons =
-    item.pos !== "noun"
-      ? compareWord(typed, expected, others, item.pos === "adverb")
-      : item.adjectival
+    item.pos === "noun"
+      ? item.adjectival
         ? compareAdjectival(typed, item, others)
-        : compareNoun(typed, item, others);
+        : compareNoun(typed, item, others)
+      : item.pos === "adjective"
+        ? compareAdjective(typed, item, others)
+        : compareWord(typed, expected, others, item.pos === "adverb");
   // A typed word that is exactly another right word is not a slip, even one letter from the
   // card's: that holds for a second spelling too (gern, gerne) when the list names it.
   if (reasons?.length !== 0) {
     const otherWord = course.find(
-      (other) => fold(other.lemma) !== fold(item.lemma) && isWord(whole, other) && isPair(item, other),
+      (other) =>
+        fold(other.lemma) !== fold(item.lemma) &&
+        (isWord(whole, other) || isBareForm(whole, other, others, course)) &&
+        isPair(item, other),
     );
     if (otherWord) return { otherWord };
   }

@@ -1,0 +1,32 @@
+{
+  "schema": "sublevel",
+  "why": "only an adjective has a stem",
+  "expect": "/vocabulary/0/stem",
+  "patch": {
+    "vocabulary": [
+      {
+        "id": "v-wohnung",
+        "lemma": "Wohnung",
+        "pos": "noun",
+        "article": "die",
+        "plural": "Wohnungen",
+        "stem": "Wohn",
+        "frequencyRank": 95,
+        "sublevel": "A2.2",
+        "translations": {
+          "en": [
+            "x"
+          ],
+          "es": [
+            "x"
+          ]
+        },
+        "example": {
+          "de": "Die Miete ist hoch.",
+          "en": "The rent is high.",
+          "es": "El alquiler es alto."
+        }
+      }
+    ]
+  }
+}

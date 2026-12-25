@@ -100,9 +100,11 @@ export type VocabularyItem = VocabularyBase &
   (
     | { pos: "noun"; article: "der" | "die" | "das"; plural: string | null; pluralOnly?: boolean; adjectival?: boolean }
     | { pos: "verb"; verb: VerbForms }
+    // `stem` only where the endings do not go on the lemma by rule (hoch: hoh); null for no endings.
+    | { pos: "adjective"; stem?: string | null }
     | {
         pos:
-          | "adjective" | "adverb" | "pronoun" | "article" | "preposition"
+          | "adverb" | "pronoun" | "article" | "preposition"
           | "conjunction" | "numeral" | "particle" | "interjection" | "phrase";
       }
   );
