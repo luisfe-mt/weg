@@ -762,6 +762,43 @@ describe("ReadBlock: retell", () => {
     expect(fireEvent.keyDown(button("Back to the text"), { key: "Enter", repeat: true })).toBe(false);
   });
 
+  it("takes the error away while it saves again", async () => {
+    const { services } = setup();
+    const save0 = services.attempts.save;
+    services.attempts.save = async () => {
+      throw new Error("disk full");
+    };
+    await retell(services);
+    type("Ich gehe.");
+    save();
+    await screen.findByText(/disk full/);
+    services.attempts.save = save0;
+    const { finish } = pendingSave(services);
+    save();
+    expect(screen.queryByText(/disk full/)).not.toBeInTheDocument();
+    await finish();
+  });
+
+  it("does not carry the error of a save over to a new text", async () => {
+    const { services } = setup([aiError("network"), reply()]);
+    await cache(services, YESTERDAY, "Von gestern");
+    services.attempts.save = async () => {
+      throw new Error("disk full");
+    };
+    open(services);
+    await titled("Von gestern");
+    click("Retell the text");
+    type("Ich gehe.");
+    save();
+    await screen.findByText(/disk full/);
+    type("");
+    click("Back to the text");
+    click("Try for a new text");
+    await titled();
+    click("Retell the text");
+    expect(screen.queryByText(/disk full/)).not.toBeInTheDocument();
+  });
+
   it("asks before finishing with a summary that is not saved", async () => {
     const { services } = setup();
     const { onDone } = await retell(services);
@@ -998,6 +1035,24 @@ describe("ReadBlock: audio", () => {
     open(services);
     fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
     await waitFor(() => expect(synthesize).toHaveBeenCalledTimes(3));
+  });
+
+  it("asks for no further part after Stop", async () => {
+    const long = `${TEXT} ${"– ".repeat(1100)}`;
+    const { services } = setup();
+    await cache(services, "2026-01-15T09:00:00.000Z", "Lang", long);
+    const speech = createFakeSpeech();
+    const synthesize = vi.fn(speech.synthesize);
+    const play = vi.fn(
+      (_clip: unknown, { signal }: { signal?: AbortSignal } = {}) =>
+        new Promise<void>((resolve) => signal?.addEventListener("abort", () => resolve())),
+    );
+    services.speech = { ...speech, synthesize, play };
+    open(services);
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(play).toHaveBeenCalled());
+    await act(async () => click("Stop"));
+    expect(synthesize).toHaveBeenCalledTimes(1);
   });
 
   it("asks for the sound again on every Listen, as an earlier one may be gone", async () => {

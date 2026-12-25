@@ -79,8 +79,12 @@ describe("checkCoverage", () => {
     expect(check("Die ist da.", "der", "sein", "da").knownShare).toBe(1);
   });
 
-  it.each(["gehören", "hören"])("counts an ambiguous form as known when %s is known", (known) => {
-    expect(check("ich gehört", "ich", known).knownShare).toBe(1);
+  it("needs every plausible base word of a form the sentence does not settle", () => {
+    expect(check("ich habe gehört", "ich", "gehören").unknown.map((u) => u.lemma)).toContain("hören");
+    expect(check("ich habe gehört", "ich", "hören").unknown.map((u) => u.lemma)).toContain("gehören");
+    expect(check("ich habe gehört", "ich", "hören", "gehören").unknown.map((u) => u.lemma)).not.toContain("hören");
+    // Without a helper verb it is the finite form of "gehören": "hören" changes the start.
+    expect(check("ich gehört", "ich", "gehören").knownShare).toBe(1);
   });
 
   it("counts 'sein' as verb or possessive alike", () => {
@@ -375,6 +379,11 @@ const SPLIT: [string, string][] = [
   ["Ich stehe früh auf und gehe.", "aufstehen"],
   ["Er sieht besser aus als ich.", "aussehen"],
   ["Der See fror zu.", "zufrieren"],
+  // usw. and etc. end no sentence before a small letter.
+  ["Er lädt Anna, Paul usw. ein.", "einladen"],
+  ["Er lädt Anna, Paul etc. ein.", "einladen"],
+  ["Er ruft am 3. Advent an.", "anrufen"],
+  ["Er fängt nach dem 2. Weltkrieg an.", "anfangen"],
   // Dates, times and abbreviations.
   ["Ich stehe um 6.30 Uhr auf.", "aufstehen"],
   ["Ich fange am 3. Mai an.", "anfangen"],
@@ -400,6 +409,8 @@ const NOT_SPLIT: [string, string][] = [
   ["Ich rufe an und Paul auf.", "aufrufen"],
   ["Die Bilder sehen gut aus.", "ausbilden"],
   ["Ich fahre mit ___ Fahrrad.", "mitfahren"],
+  ["Ich rufe um 6. Mal sehen, er ist an.", "anrufen"],
+  ["Er ruft um 6. Mal geht er an.", "anrufen"],
   ["Ich lege das Buch auf ___ Tisch.", "auflegen"],
   ["Ich gehe ins Bett, Licht aus!", "ausgehen"],
   ["Wir stellen einen Tisch auf.", "aufstehen"],
@@ -418,6 +429,40 @@ const NOT_SPLIT: [string, string][] = [
   ["Er kocht und räumt schnell das Bad auf.", "aufkochen"],
   ["Er bessert das und räumt auf.", "aufbessern"],
 ];
+
+describe("forms with several base words", () => {
+  const data = loadLemmaData();
+  // [sentence, word, base words the learner knows, counted as known]. Not checked by a teacher.
+  const cases: [string, string, string[], boolean][] = [
+    ["Die Studierende lernt.", "Studierende", ["Studierender"], true],
+    ["Wir legen das da.", "legen", ["legen"], true],
+    ["Wir legen das da.", "legen", ["liegen"], false],
+    ["Er hat es gehört.", "gehört", ["hören"], false],
+    ["Er hat es gehört.", "gehört", ["hören", "gehören"], true],
+    ["Das gehört mir.", "gehört", ["gehören"], true],
+    ["Das gehört mir.", "gehört", ["hören"], false],
+    ["Am Montag.", "Am", ["an"], true],
+    ["Er sieht darauf.", "darauf", ["darauf"], true],
+    ["Er hat geändert.", "geändert", ["ändern"], true],
+    ["Das ist der Minister.", "Minister", ["Minister"], true],
+    ["Ich weiß es.", "weiß", ["wissen"], true],
+    ["Ich weiß es.", "weiß", ["weiß"], false],
+    ["Er hat es.", "hat", ["haben"], true],
+    ["Ich habe einen Hund.", "einen", ["ein"], true],
+    ["Sie kommt.", "Sie", ["Sie"], true],
+  ];
+
+  it.each(cases)("%j: %s with %j known is %s, in both copies", (text, word, lemmas, counted) => {
+    const known = new Set(lemmas);
+    const seen: boolean[] = [];
+    const index = text.match(/\p{L}+/gu)!.indexOf(word);
+    let at = 0;
+    const app = checkCoverage(text, known, data, undefined, (w) => at++ === index && seen.push(w.known));
+    expect(seen).toEqual([counted]);
+    const script = scriptCoverage(text, known, data);
+    expect(app.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma)).sort()).toEqual([...script.unknown].sort());
+  });
+});
 
 describe("split verbs on the real tables", () => {
   const data = loadLemmaData();

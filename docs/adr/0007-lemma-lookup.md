@@ -33,7 +33,7 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 3. A capitalised form that is itself a noun lemma stays that noun (`Essen`). A lower-case form that is itself an uninflected word stays that word (`schon`, not `schonen`).
 4. Any other ambiguous form is shared between its lemmas in proportion to their unambiguous evidence (`gehört` between `gehören` and `hören`).
 
-**How the tables are read** (`scripts/lib/lemma.mjs` now; the engine's `coverage` module later, by the same three rules): look the token up in the forms table; if absent, it is its own lemma when the frequency table has it; at the start of a sentence also try the lower-case spelling. A token counts as known if any of its lemmas is known. The lookup is lenient on purpose: a wrong "unknown" costs a regeneration, a wrong "known" costs one tappable word.
+**How the tables are read** (`scripts/lib/lemma.mjs` now; the engine's `coverage` module later, by the same three rules): look the token up in the forms table; if absent, it is its own lemma when the frequency table has it; at the start of a sentence also try the lower-case spelling. Which lemmas of a form count is decided below (#170).
 
 **What checks use it today.** `scripts/check-coverage.mjs`, part of `npm run validate` and CI: every vocabulary item's `frequencyRank` equals the table; noun article and plural agree with Wiktionary; no lemma is taught twice; the German text of each sublevel spec is at least 95% words taught so far; and the vocabulary taught by the end of a sublevel holds at least 80% of the most frequent lemmas up to that sublevel's rank (`data/frequency-bands.json`).
 
@@ -63,7 +63,7 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
   - A prefix ends its clause: last before a sentence end, comma, bracket or dash, before `als` or `wie`, or before `und`, `oder`, `aber`, `sondern`, `denn` (not between two prepositions). "Er sieht besser aus als ich." is `aussehen`. In "Ich rufe dich an um acht." it is unsure, so `rufen` and `an` count separately. Set phrases (`nach wie vor`, `ab und zu`) and an `aus` or `an` after `von` are no prefix.
   - The verb is looked for before the prefix back to the last `und`, comma and the like, and further only while those parts hold no verb, over subordinate clauses. So "Er lädt Anna und Paul ein" is `einladen`, and "Er kocht und räumt auf" is `aufräumen`.
   - Capitalised words inside a sentence, and words filed as a small word, a number, an adjective or an adverb, are not taken for the verb.
-  - A form with two base words gives every joined verb (`legt … vor` is `vorliegen` or `vorlegen`); any known one counts, as for other words.
+  - A split verb takes the base words the sentence leaves to the bare verb: `führt … aus` is `ausführen`, `legen … vor` is `vorlegen`.
   - `zuzumachen` is filed under `zumachen`.
   - A blank (`___`) stands for a word, so no prefix ends before it.
   - A full stop in a time or date (`6.30`, `3. Mai`) or after a common abbreviation (`Dr.`, `z. B.`) ends no sentence (`src/engine/stops.ts`); any other stop after a number does. The reading block's shadow lines use the same rule.
@@ -71,6 +71,19 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 - **Accuracy is measured on a sentence set**, see below. The set was checked against published sources by agents, not by a German teacher.
 - **Updating** means downloading the three archives into `.cache/`, running `npm run build:lemma`, reviewing the diff of the tables, and updating the checksums. A changed rank changes `frequencyRank` values in `curriculum/`, so an update is its own pull request.
 - The engine port that serves these tables to the WebView is a later ticket; the files and the three reading rules above are its contract.
+
+## A form with several base words (#170)
+
+`src/engine/readings.ts`, repeated in `scripts/lib/lemma.mjs`. Only `data/lemma/` and the sentence are used, in this order:
+
+1. The capital: inside a sentence a capital means the noun and no capital means not the noun. At the start of a sentence a small word or adverb wins over a noun (`Ich`, `Er`).
+2. A base word under a twentieth as frequent as another of the same form is a stray entry (`haten`, the verb `einen`). `auf` under `am` is a wrong entry.
+3. A form that is itself a verb, small word, adverb or (written so) noun is that word: `legen` is not `liegen`, `Minister` not `Ministerin`. Not for a `ge-` form with `haben`, `sein` or `werden` in its clause.
+4. After `ich`, `du`, `er`, `es`, `wir`, `man` it is the verb.
+5. Between two verbs, the one the form starts with: `führt` is `führen`, not `fahren`.
+6. Base words of one word family count as one (`lang`, `lange`, `langen`; a participle and its verb).
+
+The first base word left is the one named. **For the 95% rule, a form the sentence does not settle counts as known only when every plausible base word is known** ("Er hat es gehört" needs `hören` and `gehören`). A wrong "unknown" costs a new draft; a wrong "known" shows the learner a word they never met. A tapped word offers a card for each base word the vocabulary has and saves none by itself.
 
 ## The sentence set that measures the lookup (#101)
 
@@ -98,12 +111,12 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 
 | Measure | Result | Held by the test at |
 | --- | --- | --- |
-| counted as known to a learner who has the base word | 457 of 457 | at least 99% |
-| given the right base word when the learner lacks it | 438 of 457 (95.8%) | at least 95% |
-| counted as known to a learner who knows every base word of the tables but the expected ones | 62 of 457 | at most 62 |
+| counted as known to a learner who has the base word | 456 of 457 | at least 99% |
+| given the right base word when the learner lacks it | 450 of 457 (98.5%) | at least 95% |
+| counted as known to a learner who knows every base word of the tables but the expected ones | 33 of 457 | at most 33 |
 | confirmed words measured | 457 | exactly |
 
-The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 62 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), and 1 (`liebsten` counting for `gerne`).
+The first is high partly by construction: a word written as its base word is nearly always found. The one miss is the first `gehört` of "Er hat von seinem Onkel gehört, dass das Grundstück der Gemeinde gehört": with `hat` in its clause it may be `hören` or `gehören`, so both are needed. The third is the worst case possible, not what a learner meets. Its 33 words are: 19 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 13 with a second base word the sentence does not rule out, and 1 (`liebsten` counting for `gerne`).
 
 **Split verbs, measured on their own** (12 words, whatever their class): all 12 are counted as known to a learner who has the full verb, 11 are given it as their base word when the learner lacks it, and 1 is still counted as known with only the bare verb (`fror … zu`: the tables lack `zufrieren`, so it is joined only for a learner who knows it). The test holds all three. A prefix that was joined is not counted; it is right only if it went to a split verb of the set.
 

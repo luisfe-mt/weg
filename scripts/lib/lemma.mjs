@@ -79,11 +79,14 @@ const CALLS = new Set(["aus", "an", "auf", "ab", "zu"]);
 // The stops of src/engine/stops.ts.
 const AFTER_AN_ORDINAL = [
   "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November",
-  "Dezember", "Stock", "Etage", "Obergeschoss", "Mal", "Jahrhundert", "Klasse", "Semester", "Lebensjahr", "Platz",
+  "Dezember", "Stock", "Etage", "Obergeschoss", "Jahrhundert", "Klasse", "Semester", "Lebensjahr", "Platz", "Advent",
+  "Weltkrieg",
 ].join("|");
 const INNER_STOP = new RegExp(
   [
     "(?<=\\d)\\.(?=\\d)",
+    "(?<=\\d)(?<!um \\d{1,2})\\.(?=\\s+Mal(?!\\p{L}))",
+    "(?<=(?<!\\p{L})(?:usw|etc))\\.(?=\\s+\\p{Ll})",
     `(?<=\\d)\\.(?=\\s+(?:(?:${AFTER_AN_ORDINAL})(?!\\p{L})|\\p{Ll}))`,
     "(?<=(?<!\\p{L})(?:Dr|Prof|Nr|Hr|Fr|Str|St|ca|bzw|vgl|inkl|evtl|ggf|Mio|sog))\\.",
     "(?<=(?<!\\p{L})[zduo])\\.(?=\\s*(?:B|h|a|Ä)\\.)",
@@ -197,6 +200,61 @@ export function candidates(token, data, { sentenceInitial = false } = {}) {
   return [];
 }
 
+// The rule of src/engine/readings.ts.
+const STRAY_SHARE = 0.05;
+const SMALL_POS = new Set(["article", "det", "pron", "prep", "postp", "conj", "particle", "contraction"]);
+const SUBJECTS = new Set(["ich", "du", "er", "es", "wir", "man"]);
+const HELPERS = new Set([
+  "habe", "hast", "hat", "haben", "habt", "hatte", "hattest", "hatten", "hattet", "bin", "bist", "ist", "sind", "seid",
+  "war", "warst", "waren", "wart", "sein", "werde", "wirst", "wird", "werden", "werdet", "wurde", "wurden", "worden",
+]);
+const stem = (lemma) => lower(lemma).replace(/(?<=.{3})in$/u, "").replace(/(?<=.{3})(en|er|e|n)$/u, "");
+
+function readings(lemmas, place, data) {
+  const pos = (l) => data.lemmas.get(l)?.pos ?? [];
+  const small = (l) => pos(l).some((p) => SMALL_POS.has(p));
+  const onlyVerb = (l) => pos(l).length > 0 && pos(l).every((p) => p === "verb");
+  const often = (l) => data.lemmas.get(l)?.perMillion ?? 0;
+  const narrow = (from, keep) => {
+    const kept = from.filter(keep);
+    return kept.length > 0 ? kept : [...from];
+  };
+
+  let found = [...lemmas];
+  // "am" is "an dem". The tables also list it under "auf", which is wrong.
+  if (lower(place.word) === "am") return [found.filter((l) => l !== "auf")];
+  if (!place.startsSentence) found = narrow(found, (l) => isCapitalised(l) === isCapitalised(place.word));
+  // At the start of a sentence "Ich" or "Er" is the small word, not the noun.
+  else if (found.some((l) => !isCapitalised(l) && (small(l) || pos(l).includes("adv")))) {
+    found = narrow(found, (l) => !(isCapitalised(l) && pos(l).includes("noun")));
+  }
+  const most = Math.max(...found.map(often));
+  const itself = (l) =>
+    (l === place.word || l === lower(place.word)) && (small(l) || pos(l).includes("adv"));
+  found = narrow(found, (l) => itself(l) || often(l) >= most * STRAY_SHARE);
+
+  const written = lower(place.word);
+  const participle = written.startsWith("ge") && place.clause.some((w) => HELPERS.has(lower(w)));
+  const own = found.filter(
+    (l) =>
+      (l === place.word && pos(l).includes("noun")) ||
+      ((l === written || l === place.word) && (small(l) || pos(l).includes("verb") || pos(l).includes("adv"))),
+  );
+  if (own.length > 0 && !participle) found = narrow(found, (l) => own.some((o) => stem(o) === stem(l)));
+
+  const before = place.before === undefined ? "" : lower(place.before);
+  if (SUBJECTS.has(before)) found = narrow(found, (l) => pos(l).includes("verb"));
+  if (!participle && found.every(onlyVerb)) found = narrow(found, (l) => written.startsWith(stem(l)));
+
+  // A participle is listed again as an adjective ("geändert", "erhoben"): one family with its verb.
+  const verb = found.find(onlyVerb);
+  const familyOf = (lemma) =>
+    verb && pos(lemma).includes("adj") && /(t|en|end)$/u.test(lemma) ? stem(verb) : stem(lemma);
+  const families = new Map();
+  for (const lemma of found) families.set(familyOf(lemma), [...(families.get(familyOf(lemma)) ?? []), lemma]);
+  return [...families.values()];
+}
+
 /** Rank of a vocabulary lemma, or UNRANKED. "Sie" falls back to "sie". */
 export function rankOf(lemma, data) {
   return (data.lemmas.get(lemma) ?? data.lemmas.get(lower(lemma)))?.rank ?? UNRANKED;
@@ -212,16 +270,28 @@ export function coverage(text, known, data) {
   const result = { tokens: 0, knownTokens: 0, unknown: [], names: [] };
   for (const clauses of clausesOf(text)) {
     const { joined, prefixes } = splitVerbs(clauses, known, data);
-    clauses.flat().forEach((token, i) => {
+    const sentence = clauses.flat();
+    const clauseOf = clauses.flatMap((clause) => clause.map(() => clause));
+    sentence.forEach((token, i) => {
       if (token === "_" || prefixes.has(i)) return;
       const verb = joined.get(i);
-      const cands = verb ?? candidates(token, data, { sentenceInitial: i === 0 });
+      const all = candidates(token, data, { sentenceInitial: i === 0 });
+      const place = { word: token, startsSentence: i === 0, before: sentence[i - 1], clause: clauseOf[i] };
+      let families = readings(all, place, data);
+      if (verb) {
+        const bare = families.flat();
+        const plausible = verb.filter((l) => bare.some((b) => l.endsWith(b)));
+        families = (plausible.length > 0 ? plausible : verb).map((l) => [l]);
+      }
+      const cands = verb ?? all;
+      const settled = families.length > 0 && families.every((family) => family.some((c) => known.has(c)));
+      const asWritten = (word) => known.has(word) && !all.includes(word);
       const low = lower(token);
       const isKnown = verb
-        ? verb.some((c) => known.has(c))
-        : known.has(token) ||
-          known.has(low) ||
-          cands.some((c) => known.has(c)) ||
+        ? settled
+        : settled ||
+          asWritten(token) ||
+          asWritten(low) ||
           isFormOfClosedWord(token, cands, known, data) ||
           isKnownWithEnding(token, cands, known, data);
       if (!isKnown && cands.length === 0 && isCapitalised(token) && !endsInNoun(token, data)) {
@@ -230,7 +300,10 @@ export function coverage(text, known, data) {
       }
       result.tokens++;
       if (isKnown) result.knownTokens++;
-      else result.unknown.push(cands[0] ?? token);
+      else {
+        const open = families.find((family) => !family.some((c) => known.has(c))) ?? families[0];
+        result.unknown.push(open?.[0] ?? cands[0] ?? token);
+      }
     });
   }
   return result;
