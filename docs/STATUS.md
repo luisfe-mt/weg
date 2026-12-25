@@ -4,15 +4,17 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #57 (export in PR #203, approved, waiting for a conflict with `main` to be resolved; delete all data in PR #204, approved, held for five small points) and #170 (PR #206, being corrected after its first review). At most two builders at a time.
+**In progress:** #221 (time limit for every save from a screen, PR #222) and #220 (German headings for the weekly conversation card). #61 (PR #210) is approved and waits for LuisFe on money. The points left on #146 wait for #144. At most two builders at a time.
 
-**Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left) and #50 (PR #205, part 1 of three: mostly a button to remove). What is left is short and listed on each issue; a third round needs LuisFe's yes.
+**Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) and #170 (PR #206, ordinary A1 sentences count as unknown). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
-**Next up:** #202 (small points of Talk and Write), then #160 and #97, which share files with PR #144. #48 waits for #45, #53 for #48, and #113 comes before the error loop. In Full path + release, #61 can start; #207, #124 and #141 edit curriculum files and go one at a time.
+**Next up:** #6, then #11; both edit content, as #220 does, so one at a time. #160 and #97 share files with PRs #144 and #206. #48 waits for #45, #53 and #51 for #48, #59 for #54, #60 for #50, #62 for #50.
 
 **Working on this computer:** the repo is on a slow hard disk (F:). Builders run only the test files, lint and validation that concern their change, and CI runs the full check for every push. Nothing is merged without it. On 25 Dec 2026 `main` failed its type check for a while: #180 was merged on a CI result from before #182, and the two did not fit together. PR #190 fixed it. Since then a branch is brought up to date with `main` and checked again before every merge.
 
 **Keep** the worktree `.claude/worktrees/evals-run`: its `evals/.cache/` holds the replies of the samples for #92.
+
+**Before opening the app on real data**, copy the folder `%APPDATA%\io.github.luisfe-mt.weg`: migrations 0003 to 0005 run at the next start and nobody has tried them on a real database. The steps are on #41.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -71,7 +73,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #160 | Curriculum coverage check: same rule for known words as the app | #154 | todo |
 | #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | done (PR #165) |
 | #169 | Word lookup: a split separable verb counts as the bare verb | #101 | done (PR #191) |
-| #170 | Word lookup: a form with several base words counts as known through any of them | #101 | in progress: PR #206, changes requested |
+| #170 | Word lookup: a form with several base words counts as known through any of them | #101 | blocked: PR #206 failed review twice, waits for LuisFe's yes to a third round |
 | #187 | Write block and corrections: small points left from #116 | #116, #146 | done (PR #193) |
 | #189 | CI: build Rust with --locked | #44 | done (PR #192) |
 
@@ -86,13 +88,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #46 | Engine: Talk turn rules (level check, short turns, feedback after the turn) | #19, #21 | done (PR #178) |
 | #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | done (PRs #194 and #196); not tried with a real microphone |
 | #195 | Transcription: say how sure the recogniser is, so a gate never judges a guess | #44 | done (PR #201) |
-| #202 | Talk and Write: missing tests and small points from the reviews | #47, #49 | todo |
+| #202 | Talk and Write: missing tests and small points from the reviews | #47, #49 | done (PR #209) |
 | #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | todo |
 | #49 | Write screen: exam-format practice and gate writing tasks | #38 | done (PR #199) |
 | #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | blocked: PR #205 (part 1 of 3) failed review twice, waits for LuisFe's yes to a third round |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
 | #52 | Remedial week after a failed gate | #43, #30 | blocked: PR #198 failed review twice, waits for LuisFe's yes to a third round |
-| #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo |
+| #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | done (PRs #213 and #216); on 39 entries, 4 were false (10.3%, rough interval 3 to 24%) |
 | #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
 | #184 | Gate: should an off-topic answer be able to pass? | #43 | blocked: waits for LuisFe's decision |
 
@@ -103,22 +105,25 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #54 | Content: placement test items A1.1 to C1.2 | none | blocked: PR #173 failed review twice, waits for LuisFe's yes to a third round |
 | #55 | Content: writing tasks for the other ten sublevels | #23 | done (PR #179) |
 | #56 | Path screen and path engine | #22, #42 | done (PR #175) |
-| #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | in progress: PRs #203 and #204 |
+| #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | done (PRs #203 and #204); not tried with a real Anki import or real data |
 | #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | done (PR #174) |
 | #59 | Placement test | #54, #56 | todo |
-| #207 | Content: damit, dafür, darauf and other da-/wo- words are not taught | none | todo |
+| #207 | Content: damit, dafür, darauf and other da-/wo- words are not taught | none | done (PR #218); no teacher has checked it |
 | #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | todo |
-| #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | todo |
+| #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | blocked: PR #210 approved, waits for LuisFe's decision on the daily limit |
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
-| #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | todo |
+| #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | in progress: the card is done (PR #219); recording waits for the consent wording |
 | #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
-| #124 | Content: verb cards whose example uses a separable verb | none | todo |
-| #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | todo |
-| #149 | Known words follow a corrected sublevel | #145 | todo |
+| #124 | Content: verb cards whose example uses a separable verb | none | done (PR #214) |
+| #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | done (PRs #217 and #218) |
+| #149 | Known words follow a corrected sublevel | #145 | done (PR #212) |
+| #211 | Export and delete: hints on Anki cards, old keys message, error detail | #57 | in progress: built (PR #215); trying it by hand is left |
+| #220 | Content: German headings and situations for the weekly conversation card | #63, #141, #207 | in progress |
+| #221 | Saves outside the session have no time limit | #63 | in progress: PR #222 |
 
 ## Without a milestone
 
-#5, #6, #8 and #11 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. #6 and #11 edit curriculum files, so they must not run alongside #55, #124 or #141.
+#5, #6, #8 and #11 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. #6 and #11 edit curriculum files, so they must not run alongside #220 or each other.
 
 ## Known problem
 
@@ -138,6 +143,9 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **Placement items (#54): a third round?** Two reviews asked for changes; three items are left, with proposals on the issue. The orchestrator recommends yes. The placement test (#59) waits for it.
 - **Remedial week after a failed gate (#52): a third round?** Two reviews asked for changes; one function is left, and the reviewer had missed the problem in the first round. The orchestrator recommends yes.
 - **Gate screen, part 1 (#50): a third round?** The first problems are fixed. The button for a new sitting, which the orchestrator had asked for, can be misused and deletes answers; it should go. The orchestrator recommends yes.
+- **Word lookup (#170): a third round?** Two reviews asked for changes; ordinary sentences such as "Ich habe Musik gehört" count as unknown at A1. The orchestrator recommends yes.
+- **Daily AI limit (#61): may Settings ask whether the key costs money?** PR #210 as approved counts every key as paid and stops at 0.09 USD or 100,000 tokens a day, so a free key is stopped too. The orchestrator recommends adding the question: "no" means no money cap; "yes" or no answer keeps it; a conversation already started may finish. This is more work and another review before the merge.
+- **Recording the weekly conversation (#63): what should the consent text say?** It records a second person, so nothing is built before LuisFe agrees to the wording.
 - **Off-topic answers in a gate (#184).** With the rules as written, an off-topic answer with good German can pass. The orchestrator recommends that it cannot.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.

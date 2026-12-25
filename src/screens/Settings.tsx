@@ -7,6 +7,8 @@ import { numberSave, useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import { YourData } from "./settings/YourData";
 import type { Services } from "./session/types";
+import { record, SAVE_LIMIT_MS, SaveLost } from "./session/record";
+import { within } from "@/lib/within";
 
 const GROQ_URL = "https://api.groq.com/openai/v1";
 // North star section 6: a session is about 75 minutes. Issue #40 allows 45 to 120.
@@ -57,6 +59,26 @@ const TEXT = {
   keyKept: {
     en: "Nothing was pasted, so your saved key has not changed.",
     es: "No se ha pegado nada, así que tu clave guardada no ha cambiado.",
+  },
+  providerUnsure: {
+    en: "Weg does not know yet whether the provider was saved. Wait a moment, restart Weg and check which provider is shown here.",
+    es: "Weg todavía no sabe si se ha guardado el proveedor. Espera un momento, reinicia Weg y mira aquí qué proveedor aparece.",
+  },
+  keyUnsure: {
+    en: "Weg does not know yet whether the key was saved. Wait a moment, restart Weg and look here: if no key is saved, paste it again.",
+    es: "Weg todavía no sabe si se ha guardado la clave. Espera un momento, reinicia Weg y mira aquí: si no hay ninguna clave guardada, pégala otra vez.",
+  },
+  keyUnsureEarlier: {
+    en: "Weg does not know yet whether the key for your earlier provider was saved. Wait a moment, restart Weg, choose that provider and look whether a key is saved.",
+    es: "Weg todavía no sabe si se ha guardado la clave de tu proveedor anterior. Espera un momento, reinicia Weg, elige ese proveedor y mira si hay una clave guardada.",
+  },
+  keyDeleteUnsure: {
+    en: "Weg does not know yet whether the key was deleted. Wait a moment, restart Weg and look here: if the key is still saved, delete it again.",
+    es: "Weg todavía no sabe si se ha borrado la clave. Espera un momento, reinicia Weg y mira aquí: si la clave sigue guardada, bórrala otra vez.",
+  },
+  settingsUnsure: {
+    en: "Weg does not know yet whether this was saved. Wait a moment, restart Weg and check it here.",
+    es: "Weg todavía no sabe si esto se ha guardado. Espera un momento, reinicia Weg y compruébalo aquí.",
   },
   keyNotSavedEarlier: {
     en: "The key for your earlier provider was not saved. To try again, choose that provider, save it and paste the key again.",
@@ -210,6 +232,12 @@ function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
   );
 }
 
+/** The limit of `record`, but not its queue: one provider's save must not wait behind another's. */
+const limited = <T,>(work: Promise<T>) => within(work, SAVE_LIMIT_MS, new SaveLost());
+
+/** A save given up on may still arrive, so nothing may claim that it did not. */
+const notSaved = (e: unknown, failed: TextId, unsure: TextId): TextId => (e instanceof SaveLost ? unsure : failed);
+
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
 function AiProvider({
   services,
@@ -291,7 +319,7 @@ function AiProvider({
     const seen = failedSaves;
     say(undefined);
     try {
-      await provider.setProvider(wanted);
+      await limited(provider.setProvider(wanted));
       // Rust stores one spelling of the address. The provider is saved even if reading it fails.
       const address = (await provider.getProvider().catch(() => undefined)) ?? wanted;
       if (address !== current.current) {
@@ -306,7 +334,7 @@ function AiProvider({
       say("providerSaved");
       await readKey(address);
     } catch (e) {
-      setProviderAlert({ id: "providerNotSaved", detail: errorText(e) });
+      setProviderAlert({ id: notSaved(e, "providerNotSaved", "providerUnsure"), detail: errorText(e) });
     } finally {
       setSavingProvider(false);
     }
@@ -333,10 +361,10 @@ function AiProvider({
     savingKeys.current.add(saved);
     const isNewest = numberSave(provider, saved);
     try {
-      await provider.saveKey(saved, key);
+      await limited(provider.saveKey(saved, key));
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
-      const failed = { detail: errorText(e, key) };
+      const failed = { detail: errorText(e, key), unsure: e instanceof SaveLost };
       if (isNewest()) setFailedSaves((all) => ({ ...all, [saved]: failed }));
     }
     await readKey(saved);
@@ -354,10 +382,10 @@ function AiProvider({
     setFailedSaves((all) => without(all, (other) => other === address));
     const shown = current.current;
     try {
-      await provider.deleteKey(address);
+      await limited(provider.deleteKey(address));
       if (current.current === shown) say("keyDeleted");
     } catch (e) {
-      if (current.current === shown) setKeyAlert({ id: "keyNotDeleted", detail: errorText(e) });
+      if (current.current === shown) setKeyAlert({ id: notSaved(e, "keyNotDeleted", "keyDeleteUnsure"), detail: errorText(e) });
     }
     await readKey(address);
   }
@@ -467,13 +495,13 @@ function AiProvider({
         </fieldset>
       </form>
       <Alert notice={keyAlert} l1={l1} />
-      {Object.entries(failedSaves).map(([address, { detail }]) => (
+      {Object.entries(failedSaves).map(([address, { detail, unsure }]) => (
         <Alert
           key={address}
           notice={
             address === saved
-              ? { id: "keyNotSaved", detail }
-              : { id: "keyNotSavedEarlier", detail: `${address}: ${detail}` }
+              ? { id: unsure ? "keyUnsure" : "keyNotSaved", detail }
+              : { id: unsure ? "keyUnsureEarlier" : "keyNotSavedEarlier", detail: `${address}: ${detail}` }
           }
           l1={l1}
         />
@@ -526,13 +554,14 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
       return;
     }
     setAlert(undefined);
-    settings?.set("dailyMinutes", Number(minutes)).then(
+    if (!services) return;
+    record(services, () => services.settings.set("dailyMinutes", Number(minutes)), "dailyMinutes").then(
       () => {
         setUnset(false);
         setKept(minutes);
         say("saved");
       },
-      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 
@@ -594,13 +623,14 @@ function OfflineMode({ services, l1, say }: { services?: Services; l1?: L1; say:
 
   function change(wanted: boolean) {
     say(undefined);
-    settings?.set("offlineMode", wanted).then(
+    if (!services) return;
+    record(services, () => services.settings.set("offlineMode", wanted), "offlineMode").then(
       () => {
         setOn(wanted);
         setAlert(undefined);
         say("saved");
       },
-      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 
@@ -638,12 +668,13 @@ export function Settings({ services }: { services?: Services }) {
   function pickLanguage(language: L1) {
     say(undefined);
     setLanguageAlert(undefined);
-    settings?.set("explanationLanguage", language).then(
+    if (!services) return;
+    record(services, () => services.settings.set("explanationLanguage", language), "explanationLanguage").then(
       () => {
         setL1(language);
         say("saved");
       },
-      (e: unknown) => setLanguageAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setLanguageAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 

@@ -8,6 +8,8 @@ import { createFixedClock } from "@/test/fakes/clock";
 import { createFakeServices } from "@/test/fakes/services";
 import { createFakeSpeech } from "@/test/fakes/speech";
 import { Talk } from "./Talk";
+import { SAVE_LIMIT_MS } from "./session/record";
+import { TEXT } from "./talk/messages";
 
 const sublevel = listSublevels().find((s) => s.id === "A2.2")!;
 const scenario = sublevel.talkScenarios[0]!;
@@ -426,5 +428,42 @@ describe("Talk", () => {
     broken.speech.play = () => Promise.reject(new Error("no output"));
     await start();
     expect(await screen.findByText(/sound could not be played/)).toBeInTheDocument();
+  });
+});
+
+describe("Talk: a save that does not return", () => {
+  const never = () => new Promise<never>(() => {});
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+  afterEach(() => vi.useRealTimers());
+
+  it("says after the limit that the speaking time was not saved", async () => {
+    const { services } = setup();
+    services.ledger.append = never;
+    await start();
+    await say();
+    services.clock.advance(1000);
+    vi.useFakeTimers();
+    await press("Send");
+    await limit();
+    expect(screen.getByText(/speaking time could not be saved/)).toBeInTheDocument();
+  });
+
+  it("frees the hints after the limit when the errors are not saved", async () => {
+    const { services } = setup();
+    const add = vi.fn(never);
+    services.errors.add = add;
+    // An error is logged only when LanguageTool proposes the same fix.
+    const found = { offset: HEARD.indexOf("ein Termin"), length: "ein Termin".length, message: "m" };
+    services.grammarCheck = {
+      check: async () => [{ ...found, replacements: ["einen Termin"], ruleId: "R", categoryId: "GRAMMAR" }],
+    };
+    await start();
+    await say();
+    await press("Send");
+    vi.useFakeTimers();
+    await press("Show hints for this turn");
+    await vi.waitFor(() => expect(add).toHaveBeenCalled());
+    await limit();
+    expect(screen.getByText(TEXT.errorsNotSaved.en)).toBeInTheDocument();
   });
 });

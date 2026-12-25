@@ -62,6 +62,24 @@ export function createCardStore(db: GetDb = getDb, onDamaged?: OnDamaged): CardS
       }
     });
 
+  // All cards go in one statement, so either all are saved or none: the plugin has no
+  // transactions. "WHERE true" is needed for SQLite to read ON CONFLICT after a SELECT.
+  // Never INSERT OR REPLACE: it would delete the card the review log points to.
+  const insert = async (cards: readonly Card[], onConflict: string) => {
+    await (await db()).execute(
+      `INSERT INTO cards (item_id, direction, lemma, state, due, stability, difficulty,
+                          scheduled_days, learning_steps, reps, lapses, last_review, suspended)
+       SELECT value ->> '$.itemId', value ->> '$.direction', value ->> '$.lemma',
+              value ->> '$.state', value ->> '$.due', value ->> '$.stability',
+              value ->> '$.difficulty', value ->> '$.scheduledDays',
+              value ->> '$.learningSteps', value ->> '$.reps', value ->> '$.lapses',
+              value ->> '$.lastReview', value ->> '$.suspended'
+         FROM json_each($1) WHERE true
+       ON CONFLICT (item_id, direction) ${onConflict}`,
+      [JSON.stringify(cards)],
+    );
+  };
+
   return {
     get: async (itemId, direction) =>
       (
@@ -91,27 +109,17 @@ export function createCardStore(db: GetDb = getDb, onDamaged?: OnDamaged): CardS
         [at],
       ),
 
-    // All cards go in one statement, so either all are saved or none: the plugin has no
-    // transactions. "WHERE true" is needed for SQLite to read ON CONFLICT after a SELECT.
-    // Never INSERT OR REPLACE: it would delete the card the review log points to.
-    save: async (cards) => {
-      await (await db()).execute(
-        `INSERT INTO cards (item_id, direction, lemma, state, due, stability, difficulty,
-                            scheduled_days, learning_steps, reps, lapses, last_review, suspended)
-         SELECT value ->> '$.itemId', value ->> '$.direction', value ->> '$.lemma',
-                value ->> '$.state', value ->> '$.due', value ->> '$.stability',
-                value ->> '$.difficulty', value ->> '$.scheduledDays',
-                value ->> '$.learningSteps', value ->> '$.reps', value ->> '$.lapses',
-                value ->> '$.lastReview', value ->> '$.suspended'
-           FROM json_each($1) WHERE true
-         ON CONFLICT (item_id, direction) DO UPDATE SET
+    addNew: (cards) => insert(cards, "DO NOTHING"),
+
+    save: (cards) =>
+      insert(
+        cards,
+        `DO UPDATE SET
            lemma = excluded.lemma, state = excluded.state, due = excluded.due,
            stability = excluded.stability, difficulty = excluded.difficulty,
            scheduled_days = excluded.scheduled_days, learning_steps = excluded.learning_steps,
            reps = excluded.reps, lapses = excluded.lapses, last_review = excluded.last_review,
            suspended = excluded.suspended`,
-        [JSON.stringify(cards)],
-      );
-    },
+      ),
   };
 }

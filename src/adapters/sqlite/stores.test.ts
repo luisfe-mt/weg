@@ -664,3 +664,16 @@ describe("malformed rows", () => {
     }
   });
 });
+
+describe("card store, addNew", () => {
+  it("inserts missing cards and leaves a stored one as it is", async () => {
+    const store = createCardStore(createTestDb().db);
+    const card: Card = {
+      itemId: "v-1", direction: "production", lemma: "Amt", state: "review", due: AT, stability: 1, difficulty: 1,
+      scheduledDays: 1, learningSteps: 0, reps: 3, lapses: 0, lastReview: AT, suspended: false,
+    };
+    await store.addNew([card]);
+    await store.addNew([{ ...card, state: "new", reps: 0 }, { ...card, itemId: "v-2" }]);
+    expect(await store.all()).toEqual([card, { ...card, itemId: "v-2" }]);
+  });
+});

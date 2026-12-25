@@ -11,6 +11,7 @@ import { COACH_FAILURES, unplacedRemarks } from "../session/write/messages";
 import type { Services } from "../session/types";
 import { checkSpoken } from "./check";
 import { TEXT } from "./messages";
+import { record } from "../session/record";
 
 interface TurnHintsProps {
   text: string;
@@ -60,7 +61,7 @@ export function TurnHints(props: TurnHintsProps) {
       if (signal.aborted) return;
       setCheck(done);
       const log = done.result.kind === "feedback" ? done.result.log : [];
-      if (log.length) await services.errors.add(log).catch(() => setNotSaved(true));
+      if (log.length) await record(services, () => services.errors.add(log)).catch(() => setNotSaved(true));
     } catch {
       if (signal.aborted) return;
       setCheck({ result: { kind: "no-feedback" }, coachFailure: "failed", toolFailed: true });

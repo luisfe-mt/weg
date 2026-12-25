@@ -7,6 +7,7 @@ import { Explanation } from "./grammar/Explanation";
 import { Feedback } from "./grammar/Feedback";
 import { checkAnswer } from "./grammar/gaps";
 import type { GrammarBlockProps } from "./types";
+import { record } from "./record";
 
 const NO_POINT: Text = { en: "There is no new grammar point today.", es: "Hoy no hay un punto de gramática nuevo." };
 const NO_DRILLS: Text = { en: "This grammar point has no drills yet.", es: "Este punto todavía no tiene ejercicios." };
@@ -69,7 +70,7 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
     else if (result.error) {
       const { error } = result;
       earlier
-        .then((log) => (isLoggedToday(error, log, services.clock) ? undefined : services.errors.add([error])))
+        .then((log) => (isLoggedToday(error, log, services.clock) ? undefined : record(services, () => services.errors.add([error]))))
         .catch((e: unknown) => setSaveError(String(e)));
     }
   }

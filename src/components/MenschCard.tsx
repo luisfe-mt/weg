@@ -5,7 +5,7 @@ import { partnerCard } from "@/content/partner-card";
 import { conversationEntry, weeklySlot } from "@/engine/mensch";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Clock } from "@/ports/clock";
-import type { LedgerEntry, LedgerStore } from "@/ports/ledger-store";
+import type { LedgerEntry, LedgerStore, NewLedgerEntry } from "@/ports/ledger-store";
 
 const TEXT = {
   about: {
@@ -34,12 +34,20 @@ const TEXT = {
   },
 } satisfies Record<string, Record<L1, string>>;
 
+/**
+ * The entry handed to each ledger, kept for a second press. The ledger takes one booking for a start
+ * time, so an entry that arrives after the time limit is not counted twice.
+ */
+const handedIn = new WeakMap<LedgerStore, NewLedgerEntry>();
+
 interface MenschCardProps {
   sublevelId: string;
   /** The whole ledger. */
   entries: readonly LedgerEntry[];
   clock: Clock;
   ledger: LedgerStore;
+  /** Runs a save under the time limit of every other one. */
+  save(write: () => Promise<void>): Promise<void>;
   /** Both languages until the learner has chosen one. */
   l1?: L1;
   /** The conversation was added to the ledger. */
@@ -47,7 +55,7 @@ interface MenschCardProps {
 }
 
 /** The weekly task card for the learner and the person they talk to. Closed until asked for. */
-export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: MenschCardProps) {
+export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSaved }: MenschCardProps) {
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -70,9 +78,17 @@ export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: 
     setSaving(true);
     setFailed(false);
     try {
-      // Read again, so that a week is never counted twice.
-      const entry = conversationEntry(sublevelId, await ledger.list(), clock);
-      if (entry) await ledger.append(entry);
+      await save(async () => {
+        // Read again, so that a week is never counted twice.
+        let entry = conversationEntry(sublevelId, await ledger.list(), clock);
+        if (!entry) return;
+        const before = handedIn.get(ledger);
+        // Only an entry of this week is handed in again.
+        const day = before && clock.localDay(new Date(before.startedAt)).key;
+        if (before && day && !conversationEntry(sublevelId, [{ ...before, day }], clock)) entry = before;
+        handedIn.set(ledger, entry);
+        await ledger.append(entry);
+      });
       onSaved();
       // The button is about to go, and the keyboard must not be left nowhere.
       summary.current?.focus();
