@@ -60,6 +60,14 @@ export const TEXT = {
     es: "No se ha podido contactar con el corrector gramatical, así que estas pistas son menos seguras.",
   },
   checking: { en: "Checking…", es: "Revisando…" },
+  misheardHint: {
+    en: "The checker does not know this word. Either the form is wrong or the app misheard you: compare it with what you said.",
+    es: "El corrector no conoce esta palabra. O la forma está mal o la aplicación te ha oído mal: compárala con lo que has dicho.",
+  },
+  misheardRule: {
+    en: "Word form. The app wrote down your speech, so it may have misheard.",
+    es: "Forma de la palabra. La aplicación ha escrito lo que has dicho, así que puede haber oído mal.",
+  },
   errorsNotSaved: {
     en: "Your mistakes could not be added to your error list.",
     es: "No se han podido añadir tus errores a tu lista de errores.",

@@ -50,6 +50,8 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
   const booked = useRef(clock.now().getTime());
 
   async function play(source: Recording | string) {
+    // What the speakers say, the microphone records as the learner's turn.
+    if (mic.isOn()) return;
     sound.current?.abort();
     const { signal } = (sound.current = new AbortController());
     setPlayFailed(false);
@@ -73,6 +75,11 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
   }
 
   const mic = useMic(speech, (recording) => void transcribe(recording));
+
+  function startMic() {
+    sound.current?.abort();
+    void mic.start();
+  }
   const busy = replying || (take !== undefined && take.text === undefined && !take.failure);
   /** A new take is possible: nothing under way and the partner has had the last word. */
   const myTurn = !finished && !busy && !take && turns[turns.length - 1]?.speaker === "partner";
@@ -120,7 +127,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
 
   function redo() {
     setTake(undefined);
-    void mic.start();
+    startMic();
   }
 
   function finish() {
@@ -159,7 +166,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
       event.preventDefault();
       if (event.repeat) return;
       held.current = true;
-      void mic.start();
+      startMic();
     }
     function up(event: KeyboardEvent) {
       if (event.key === " " && held.current) blur();
@@ -181,6 +188,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
   });
 
   const recording = mic.state === "starting" || mic.state === "recording";
+  const last = turns[turns.length - 1];
   return (
     <section aria-label="Conversation" className="flex flex-col items-start gap-6">
       <ol aria-label="Turns" className="flex w-full flex-col gap-4">
@@ -203,6 +211,15 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
           </li>
         ))}
       </ol>
+      {/* For a screen reader: each reply, with or without a voice. Empty at first, or the opening
+          line would not count as news. */}
+      <div role="log" aria-label="Latest reply" className="sr-only">
+        {voice && last?.speaker === "partner" && (
+          <p key={turns.length} lang="de">
+            {last.text}
+          </p>
+        )}
+      </div>
       <div role="status" lang={l1} className="flex flex-col gap-2">
         {voice && voice.state !== "ready" && <p>{TEXT.noVoice[l1]}</p>}
         {voice?.state === "no-voice" && <p>{voice.help[l1]}</p>}
@@ -221,11 +238,12 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
       {take?.text && (
         <div className="flex flex-col items-start gap-3">
           <p lang={l1}>{TEXT.check[l1]}</p>
-          <p lang="de" aria-label="What the app heard" className="text-3xl">
+          <h3 className="font-semibold">What the app heard</h3>
+          <p id="heard" lang="de" className="text-3xl">
             {take.text}
           </p>
           <div className="flex gap-2">
-            <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={send}>
+            <Button size="lg" className="focus-visible:ring-ring" aria-describedby="heard" autoFocus onClick={send}>
               Send
             </Button>
             <Button size="lg" variant="outline" className="focus-visible:ring-ring" onClick={redo}>
@@ -260,7 +278,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
             aria-pressed={recording}
             // A held Enter must not switch the microphone on and off again.
             onKeyDown={(event) => event.repeat && event.preventDefault()}
-            onClick={() => void (recording ? mic.stop() : mic.start())}
+            onClick={() => (recording ? void mic.stop() : startMic())}
           >
             {recording ? "Stop" : "Start speaking"}
           </Button>

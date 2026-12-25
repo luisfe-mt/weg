@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { listSublevels } from "@/content/curriculum";
+import type { GrammarMatch } from "@/ports/grammar-check";
+import type { ActiveRecording } from "@/ports/speech";
 import { createScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
 import { createFixedClock } from "@/test/fakes/clock";
 import { createFakeServices } from "@/test/fakes/services";
@@ -62,6 +64,7 @@ describe("Talk", () => {
     expect(screen.getByText(HEARD)).toBeInTheDocument();
     expect(screen.getByText(/may have heard wrong/)).toBeInTheDocument();
     expect(ai.calls.map((c) => c.role)).toEqual(["transcribe"]);
+    expect(screen.getByRole("button", { name: "Send" })).toHaveAccessibleDescription(HEARD);
     await press("Redo");
     expect(screen.queryByText(HEARD)).not.toBeInTheDocument();
   });
@@ -72,7 +75,8 @@ describe("Talk", () => {
     await say();
     services.clock.advance(20_000);
     await press("Send");
-    expect(screen.getAllByText(REPLY)).toHaveLength(2);
+    expect(screen.getByRole("list", { name: "Turns" }).textContent?.split(REPLY)).toHaveLength(3);
+    expect(screen.getByRole("log")).toHaveTextContent(REPLY);
     expect(speech.played.at(-1)).toEqual({ path: `tts/1/${REPLY}` });
     expect(ai.calls.map((c) => c.role)).toEqual(["transcribe", "partner"]);
     expect(await services.ledger.list()).toMatchObject([{ skill: "speaking", seconds: 20 }]);
@@ -91,8 +95,6 @@ describe("Talk", () => {
     expect(screen.getByText("einen Termin")).toBeInTheDocument();
     await press("Play your recording");
     expect(speech.played.at(-1)).toEqual({ path: "recordings/talk-1.webm" });
-    await press("Hear it corrected");
-    expect(speech.played.at(-1)).toEqual({ path: "tts/1/Ich habe einen Termin." });
     expect(await services.errors.list()).toHaveLength(0);
   });
 
@@ -184,5 +186,194 @@ describe("Talk", () => {
     render(<Talk services={services} />);
     expect(await screen.findByRole("alert")).toHaveTextContent("Offline mode is on");
     expect(screen.queryByRole("button", { name: scenario.title.en })).not.toBeInTheDocument();
+  });
+
+  const match = (categoryId: string, wrong: string, right: string): GrammarMatch => ({
+    offset: HEARD.indexOf(wrong),
+    length: wrong.length,
+    message: "m",
+    replacements: [right],
+    ruleId: "R",
+    categoryId,
+  });
+
+  async function hints(coach: (typeof ERROR)[], matches: GrammarMatch[]) {
+    const made = setup({ coach: [{ errors: coach as never }] });
+    made.services.grammarCheck = { check: async () => matches };
+    await start();
+    await say();
+    await press("Send");
+    await press("Show hints for this turn");
+    await press("Show the fixes");
+    return made;
+  }
+
+  it("says the corrected sentence when the fix is sure", async () => {
+    const { speech } = await hints([ERROR], [match("GRAMMAR", "ein Termin", "einen Termin")]);
+    await press("Hear it corrected");
+    expect(speech.played.at(-1)).toEqual({ path: "tts/1/Ich habe einen Termin." });
+  });
+
+  it.each([
+    ["the Coach's alone", [ERROR], []],
+    ["LanguageTool's alone", [], [match("GRAMMAR", "ein Termin", "einem Termin")]],
+  ])("does not say an unsure fix, %s", async (_name, coach, matches) => {
+    await hints(coach, matches);
+    expect(screen.getByRole("button", { name: "Play your recording" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Hear it corrected" })).not.toBeInTheDocument();
+  });
+
+  it("keeps an unknown word as unsure and drops what only the recogniser wrote", async () => {
+    await hints([], [match("TYPOS", "habe", "hab"), match("CONFUSED_WORDS", "Termin", "Thermin")]);
+    expect(screen.getByText(/app misheard you/)).toBeInTheDocument();
+    expect(screen.getByText("unsure")).toBeInTheDocument();
+    expect(screen.queryByText("Thermin")).not.toBeInTheDocument();
+  });
+
+  /** A microphone that comes on when the test says so. */
+  function slowMic(speech: ReturnType<typeof setup>["speech"], stop = async () => ({ path: "a" })) {
+    const cancel = vi.fn();
+    let on = () => {};
+    speech.record = () =>
+      new Promise<ActiveRecording>((resolve) => {
+        on = () => resolve({ stop, cancel, ended: new Promise(() => {}) });
+      });
+    return { cancel, on: () => act(async () => on()) };
+  }
+
+  it("cancels a microphone that comes on after the screen was left", async () => {
+    const { speech, view } = setup();
+    const mic = slowMic(speech);
+    await start();
+    await press("Start speaking");
+    view.unmount();
+    await mic.on();
+    expect(mic.cancel).toHaveBeenCalled();
+  });
+
+  it("ends a recording whose Space was let go before the microphone was on", async () => {
+    const { speech } = setup();
+    const mic = slowMic(speech);
+    await start();
+    await space("keyDown");
+    await space("keyUp");
+    await mic.on();
+    expect(screen.getByText(HEARD)).toBeInTheDocument();
+  });
+
+  it("plays nothing while the microphone is on", async () => {
+    const { speech } = setup();
+    let ready = () => {};
+    speech.status = () => new Promise((resolve) => (ready = () => resolve({ state: "ready" })));
+    await start();
+    await press("Start speaking");
+    await act(async () => ready());
+    expect(speech.played).toEqual([]);
+  });
+
+  it("stops the sound when the microphone starts", async () => {
+    const { speech } = setup();
+    let playing: AbortSignal | undefined;
+    speech.play = async (_clip, opts) => void (playing = opts?.signal);
+    await start();
+    expect(playing?.aborted).toBe(false);
+    await press("Start speaking");
+    expect(playing?.aborted).toBe(true);
+  });
+
+  it("says that a recording did not work when it cannot be saved", async () => {
+    const { speech } = setup();
+    speech.record = async () => ({
+      stop: () => Promise.reject(new Error("disk")),
+      cancel: () => {},
+      ended: new Promise(() => {}),
+    });
+    await start();
+    await say();
+    expect(screen.getByText(/recording did not work/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start speaking" })).toBeInTheDocument();
+  });
+
+  it("switches the microphone off when the conversation is finished", async () => {
+    const { speech } = setup();
+    const mic = slowMic(speech);
+    await start();
+    await press("Start speaking");
+    await mic.on();
+    await press("Finish conversation");
+    expect(mic.cancel).toHaveBeenCalled();
+    expect(screen.queryByRole("button", { name: "Stop" })).not.toBeInTheDocument();
+  });
+
+  it("drops a reply that arrives after the conversation was finished", async () => {
+    const { speech, ai } = setup();
+    let answer = () => {};
+    const complete = ai.complete.bind(ai);
+    ai.complete = (async (...args: Parameters<typeof complete>) => {
+      await new Promise<void>((resolve) => (answer = resolve));
+      return complete(...args);
+    }) as typeof complete;
+    await start();
+    await say();
+    await press("Send");
+    const before = speech.played.length;
+    await press("Finish conversation");
+    await act(async () => answer());
+    expect(screen.getAllByRole("listitem").filter((li) => li.textContent?.startsWith("Partner"))).toHaveLength(1);
+    expect(speech.played).toHaveLength(before);
+  });
+
+  it("caps the time booked at 3 minutes and says when it cannot be saved", async () => {
+    const first = setup();
+    await start();
+    await say();
+    first.services.clock.advance(600_000);
+    await press("Send");
+    expect(await first.services.ledger.list()).toMatchObject([{ seconds: 180 }]);
+    first.view.unmount();
+
+    const second = setup();
+    second.services.ledger.append = () => Promise.reject(new Error("full"));
+    await start();
+    await say();
+    second.services.clock.advance(1000);
+    await press("Send");
+    expect(screen.getByText(/speaking time could not be saved/)).toBeInTheDocument();
+  });
+
+  it("asks the Coach again after a failure", async () => {
+    setup({ coach: [Object.assign(new Error(), { kind: "rate-limited" }), { errors: [ERROR] as never }] });
+    await start();
+    await say();
+    await press("Send");
+    await press("Show hints for this turn");
+    expect(screen.getByText(/limiting requests/)).toBeInTheDocument();
+    await press("Check again");
+    expect(screen.getByText(ERROR.hint)).toBeInTheDocument();
+    expect(screen.queryByText(/limiting requests/)).not.toBeInTheDocument();
+  });
+
+  it("asks for the reply again", async () => {
+    setup({ partner: [Object.assign(new Error(), { kind: "network" }), { say: REPLY }] });
+    await start();
+    await say();
+    await press("Send");
+    await press("Ask for the reply again");
+    expect(screen.queryByText(/cannot be reached/)).not.toBeInTheDocument();
+    expect(screen.getByRole("log")).toHaveTextContent(REPLY);
+  });
+
+  it("goes on without a voice, and says when playback fails", async () => {
+    const silent = setup();
+    silent.speech.status = async () => ({ state: "no-voice", help: { en: "Add a voice.", es: "Añade una voz." } });
+    await start();
+    expect(screen.getByText("Add a voice.")).toBeInTheDocument();
+    expect(screen.getByRole("log")).toHaveTextContent(REPLY);
+    silent.view.unmount();
+
+    const broken = setup();
+    broken.speech.play = () => Promise.reject(new Error("no output"));
+    await start();
+    expect(await screen.findByText(/sound could not be played/)).toBeInTheDocument();
   });
 });

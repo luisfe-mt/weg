@@ -21,16 +21,19 @@ interface TurnHintsProps {
   onPlay(source: Recording | string): void;
 }
 
-/** The turn with the shown fixes put in, last first so that the earlier places stay right. */
+/**
+ * The turn with the sure fixes put in, last first so that the earlier places stay right. An unsure
+ * fix may be wrong German (LanguageTool lists several forms), so it is never said as the answer.
+ */
 function corrected(text: string, shown: readonly Correction[]): string {
   let out = text;
   let from = text.length;
-  for (const { offset, length, right } of [...shown].sort((a, b) => b.offset - a.offset)) {
-    if (right === undefined || offset + length > from) continue;
+  for (const { offset, length, right, status } of [...shown].sort((a, b) => b.offset - a.offset)) {
+    if (status !== "sure" || right === undefined || offset + length > from) continue;
     out = out.slice(0, offset) + right + out.slice(offset + length);
     from = offset;
   }
-  return out.replace(/ {2,}/g, " ").trim();
+  return out === text ? text : out.replace(/ {2,}/g, " ").trim();
 }
 
 export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: TurnHintsProps) {
@@ -62,6 +65,7 @@ export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: T
   }
 
   const result = check?.result.kind === "feedback" ? check.result : undefined;
+  const fixed = result ? corrected(text, result.shown) : text;
   // A failed Coach can be asked again; anything else is final.
   const again = !check || check.coachFailure !== undefined;
   return (
@@ -95,13 +99,11 @@ export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: T
             <Button variant="outline" className="focus-visible:ring-ring" onClick={() => onPlay(recording)}>
               Play your recording
             </Button>
-            <Button
-              variant="outline"
-              className="focus-visible:ring-ring"
-              onClick={() => onPlay(corrected(text, result.shown))}
-            >
-              Hear it corrected
-            </Button>
+            {fixed !== text && (
+              <Button variant="outline" className="focus-visible:ring-ring" onClick={() => onPlay(fixed)}>
+                Hear it corrected
+              </Button>
+            )}
           </>
         )}
       </div>

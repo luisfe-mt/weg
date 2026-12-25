@@ -97,5 +97,8 @@ export function useMic(speech: Speech, onRecording: (recording: Recording) => vo
     };
   }, []);
 
-  return { state, notice, start, stop, cancel };
+  /** Read from the ref, so that it is right before the next render. */
+  const isOn = () => phase.current !== "idle";
+
+  return { state, notice, start, stop, cancel, isOn };
 }
