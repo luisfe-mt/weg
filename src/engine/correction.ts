@@ -7,6 +7,12 @@ import type { GrammarMatch } from "../ports/grammar-check";
 
 const MAX_SHOWN = 3;
 
+// Comparing one place costs more the longer the quote is, and a long quote in a text that repeats one
+// word stands in hundreds of places. So for each Coach error on its own, the places compared for its
+// quote share this many characters: the number of places times the quote's length stays near it.
+const COMPARED_CHARS = 8000;
+const MIN_COMPARED = 4;
+
 type CoachError = CoachOutput["errors"][number];
 /** `grammar` is LanguageTool's: its categories do not say whether it is case, gender or word order. */
 export type CorrectionTag = Exclude<ErrorTag, "style"> | "grammar";
@@ -137,8 +143,9 @@ const escaped = (word: string) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /**
  * Where `wrong` stands in the text as whole words, so "ein" is never found inside "meinen". The places
- * that have it character for character are returned if there are any; only otherwise those that differ
- * in spacing, because the Coach often quotes a line break or two spaces as one space.
+ * that have it character for character come first. Those that differ in spacing are for when there are
+ * none, because the Coach often quotes a line break or two spaces as one space. One across a line
+ * break is returned even so: the words may be right on one line and wrong across two.
  */
 function places(text: string, wrong: string, free: (span: Span) => boolean): Span[] {
   const words = wrong.trim().split(/\s+/);
@@ -149,16 +156,18 @@ function places(text: string, wrong: string, free: (span: Span) => boolean): Spa
   for (let at = text.indexOf(wrong); at >= 0; at = text.indexOf(wrong, at + 1)) {
     exact.push({ offset: at, length: wrong.length });
   }
-  const found = exact.filter(usable);
-  if (found.length > 0) return found;
   // Built from escaped words only, so nothing the Coach wrote acts as a pattern. The lookahead finds
   // places that overlap, and leaves it to matchAll to move on: stepping by hand into the middle of an
   // emoji finds the same place for ever.
   const pattern = new RegExp(`(?=(${words.map(escaped).join("\\s+")}))`, "gu");
-  return Array.from(text.matchAll(pattern), (match) => ({
+  const spaced = Array.from(text.matchAll(pattern), (match) => ({
     offset: match.index,
     length: (match[1] ?? "").length,
   })).filter(usable);
+  const found = exact.filter(usable);
+  if (found.length === 0) return spaced;
+  const acrossLines = (span: Span) => text.slice(span.offset, span.offset + span.length).includes("\n");
+  return [...found, ...spaced.filter((span) => acrossLines(span) && !wrong.includes("\n"))];
 }
 
 // Words and single punctuation marks. Spacing is left out, as LanguageTool's whitespace rules are.
@@ -337,13 +346,16 @@ function locate(text: string, errors: CoachOutput["errors"], found: readonly Lan
   const located: CoachFinding[] = [];
   let unplaced = 0;
   for (const error of errors) {
-    const free = places(text, error.wrong, (span) => !taken.has(`${span.offset} ${span.length}`)).map(
-      (span) => ({ error, span, changed: changes(text, span, error.right) }),
-    );
+    const free = places(text, error.wrong, (span) => !taken.has(`${span.offset} ${span.length}`));
+    const compare = (span: Span) => ({ error, span, changed: changes(text, span, error.right) });
+    const flagged = free.filter((span) => found.some((f) => overlaps(span, f.match)));
+    // Those LanguageTool flagged come first, so that the limit does not cut them off.
+    const limit = Math.max(MIN_COMPARED, Math.floor(COMPARED_CHARS / error.wrong.length));
+    const compared = (found.length > 0 ? [...new Set([...flagged, ...free])].slice(0, limit) : []).map(compare);
+    const fallback = flagged[0] ?? free[0];
     const best =
-      free.find(({ changed }) => found.some((f) => agreeing(f, changed))) ??
-      free.find(({ span }) => found.some((f) => overlaps(span, f.match))) ??
-      free[0];
+      compared.find(({ changed }) => found.some((f) => agreeing(f, changed))) ??
+      (fallback && (compared.find(({ span }) => span === fallback) ?? compare(fallback)));
     if (!best || best.changed.size === 0) {
       const repeated = located.some((l) => l.error.wrong === error.wrong && l.error.right === error.right);
       if (!repeated) unplaced++;
@@ -361,6 +373,12 @@ function locate(text: string, errors: CoachOutput["errors"], found: readonly Lan
       ),
   );
   return { kept, unplaced };
+}
+
+/** How many words stand before `offset`, and the last two of them: to say where an error is. */
+export function placeOf(text: string, offset: number): { words: number; after: string } {
+  const before = text.slice(0, offset).split(/\s+/).filter((word) => LETTER_OR_DIGIT.test(word));
+  return { words: before.length, after: before.slice(-2).join(" ") };
 }
 
 /**
