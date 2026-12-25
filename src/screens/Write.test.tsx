@@ -242,7 +242,7 @@ describe("Write", () => {
     const practised = await services.settings.get("practiceWriting");
     expect(practised).toMatchObject({ taskId: first!.id, revealed: true, logged: true });
 
-    view = session(services);
+    session(services);
     await soon();
     type(TEXT);
     await press(/Ctrl\+Enter/);
@@ -347,6 +347,20 @@ describe("Write", () => {
     render(<Write services={services} />);
     await soon();
     expect(screen.getByRole("alert")).toHaveTextContent("Open Placement and choose it again.");
+  });
+
+  it("brings a practice text back from the practice state when it could not be stored", async () => {
+    const base = createFakeServices().attempts;
+    const view = await open({ attempts: { ...base, save: () => Promise.reject(new Error("full")) } });
+    await pickFirst();
+    type(TEXT);
+    await soon();
+    view.unmount();
+    await soon();
+    render(<Write services={view.services} />);
+    await soon();
+    await pickFirst();
+    expect(screen.getByRole("textbox", { name: "Your text" })).toHaveValue(TEXT);
   });
 
   it("says that storage is not connected", () => {
