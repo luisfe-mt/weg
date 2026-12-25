@@ -123,7 +123,19 @@ describe("aligning the Coach with LanguageTool", () => {
     const { shown, log } = merge(man, [coach("der Mann", "den Mann")], [match]);
     expect(statuses(shown)).toEqual([["der Mann", "den Mann", "unsure"]]);
     expect(shown[0]).not.toHaveProperty("languageToolSays");
-    expect(log).toEqual([]);
+    // Both see a mistake there, so its kind is logged, and no form.
+    expect(log).toMatchObject([{ wrong: "der Mann", right: "", unconfirmed: true }]);
+    expect(log[0]?.tags).toHaveLength(1);
+  });
+
+  it("logs nothing unconfirmed when another match contradicts the Coach", () => {
+    const matches = [fix(man, "der Mann", "dem Mann", "den Mann"), lt(man.indexOf("der"), 3, { categoryId: "TYPOS", replacements: ["die"] })];
+    expect(merge(man, [coach("der Mann", "den Mann")], matches).log).toEqual([]);
+  });
+
+  it("logs nothing unconfirmed when the grammar match does not list the Coach's fix", () => {
+    const matches = [fix(man, "der Mann", "dem Mann", "des Mannes")];
+    expect(merge(man, [coach("der Mann", "den Mann")], matches).log).toEqual([]);
   });
 
   it("is sure when a grammar match's replacements all come to the same fix", () => {
@@ -131,7 +143,7 @@ describe("aligning the Coach with LanguageTool", () => {
     expect(shown.map((c) => c.status)).toEqual(["sure"]);
   });
 
-  it.each(["TYPOS", "CASING", "COMPOUNDING", "CONFUSED_WORDS", "PUNCTUATION"])(
+  it.each(["TYPOS", "MULTITOKEN_SPELLING", "CASING", "COMPOUNDING", "CONFUSED_WORDS", "PUNCTUATION"])(
     "is sure when any one of several %s replacements is the Coach's",
     (categoryId) => {
       const match = on(apple, "ein", { categoryId, replacements: ["eine", "einen", "einem"] });
@@ -816,5 +828,13 @@ describe("placeOf", () => {
     expect(placeOf(text, 0)).toEqual({ words: 0, after: "" });
     expect(placeOf(text, text.indexOf("komme"))).toEqual({ words: 2, after: "Hallo ich" });
     expect(placeOf(text, text.indexOf("nicht"))).toEqual({ words: 4, after: "komme heute" });
+  });
+});
+
+describe("LanguageTool's spelling categories", () => {
+  it("shows a mistake in a name of several words as spelling", () => {
+    const match = lt(0, 3, { categoryId: "MULTITOKEN_SPELLING" });
+    const result = mergeCorrections("Nju York ist groß.", [], [match], { lang: "en", sublevelId: "A1.1", clock });
+    expect(result.kind === "feedback" && result.shown.map((c) => c.tag)).toEqual(["spelling"]);
   });
 });

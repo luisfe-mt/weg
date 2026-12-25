@@ -49,7 +49,10 @@ export type CorrectionResult =
        * nothing. Above 0, the text must not be called free of errors.
        */
       unplaced: number;
-      /** For every sure correction, shown or not: an unsure one must not steer what is practised. */
+      /**
+       * For every sure correction, shown or not. An unsure one is logged only as `unconfirmed`, with its
+       * kind and no fix, and only when both sources see a mistake in the same words.
+       */
       log: ErrorEntry[];
     };
 
@@ -114,6 +117,7 @@ const NOT_ERRORS = new Set([
 
 const LANGUAGETOOL_TAGS: Record<string, LanguageToolTag> = {
   TYPOS: "spelling",
+  MULTITOKEN_SPELLING: "spelling",
   CASING: "spelling",
   COMPOUNDING: "spelling",
   CONFUSED_WORDS: "lexical",
@@ -250,9 +254,10 @@ interface LanguageToolFinding {
   /** One for each replacement that changes anything. */
   fixes: Array<{ replacement: string; changed: Set<string> }>;
   /**
-   * Whether it proposes one thing. For a grammar mistake LanguageTool lists every form that would be
-   * correct German ("dem Mann", "den Mann", "des Mannes"), so one of several matching the Coach says
-   * nothing. Spelling and other suggestions are different words, and any of them can match.
+   * Whether it proposes one thing. For a grammar mistake LanguageTool often lists several forms
+   * ("dem Mann", "den Mann", "des Mannes"), sorted by spelling and not by what the sentence needs,
+   * so one of several matching the Coach says nothing. Spelling and other suggestions are different
+   * words, and any of them can match.
    */
   decided: boolean;
 }
@@ -404,7 +409,11 @@ export function mergeCorrections(
       return other ? [{ wrong: quoted(f.match), right: other.replacement }] : [];
     });
     const parts = found.filter((f) => f.decided).flatMap((f) => agreeing(f, finding.changed) ?? []);
-    return { ...finding, others, sure: others.length === 0 && giveAll(parts, finding.changed) };
+    const sure = others.length === 0 && giveAll(parts, finding.changed);
+    // A grammar match that has the Coach's fix among several suggestions: something is wrong there, but
+    // which form is right is not confirmed.
+    const listed = found.flatMap((f) => agreeing(f, finding.changed) ?? []);
+    return { ...finding, others, sure, kindOnly: !sure && others.length === 0 && giveAll(listed, finding.changed) };
   });
 
   const fromCoach: Correction[] = coach.map(({ error, span, sure, others }) => ({
@@ -460,14 +469,15 @@ export function mergeCorrections(
     more: Math.max(0, ranked.length - MAX_SHOWN),
     unplaced,
     log: coach
-      .filter(({ sure }) => sure)
-      .map(({ error }) => ({
+      .filter(({ sure, kindOnly }) => sure || kindOnly)
+      .map(({ error, sure }) => ({
         at,
         source: "coach",
         sublevelId: context.sublevelId,
         tags: [error.tag],
         wrong: error.wrong,
-        right: error.right,
+        right: sure ? error.right : "",
+        ...(!sure && { unconfirmed: true }),
       })),
   };
 }

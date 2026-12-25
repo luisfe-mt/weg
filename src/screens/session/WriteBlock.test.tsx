@@ -1,5 +1,5 @@
 import { StrictMode } from "react";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSublevel } from "@/content/curriculum";
 import type { AiGateway, AiFailureKind, CoachOutput } from "@/ports/ai-gateway";
@@ -11,6 +11,7 @@ import { createSettingsStore } from "@/test/fakes/stores";
 import { Session } from "../Session";
 import type { BlockProps, Lesson, Services } from "./types";
 import { WriteBlock } from "./WriteBlock";
+import { Practice } from "../write/Practice";
 
 const sublevel = getSublevel("A2.2");
 const task = sublevel.writeTasks![0]!;
@@ -1446,4 +1447,93 @@ describe("WriteBlock: a typed text is never lost", () => {
     await submit(TEXT);
     expect(items()).toHaveLength(2);
   });
+});
+
+describe("WriteBlock: unconfirmed mistakes", () => {
+  // A is the word order, B the day. Two suggestions from a grammar rule: the kind of A is agreed,
+  // the form is not.
+  const A = match(TEXT, "ich muss arbeiten", "ich arbeiten muss");
+  const UNSURE_A = { ...A, replacements: ["ich arbeiten muss", "ich arbeite"] };
+  const B = match(TEXT, "Dienstak", "Dienstag", "TYPOS");
+  const DAY: CoachOutput["errors"][number] = { ...ORDER, wrong: "Dienstak", right: "Dienstag", tag: "spelling" };
+  const MORE = `${TEXT} Danke.`;
+
+  function checker(first: GrammarMatch[] | Error) {
+    const tool = createFakeGrammarCheck();
+    let now = first;
+    tool.check = async () => {
+      if (now instanceof Error) throw now;
+      return now;
+    };
+    return { tool, next: (matches: GrammarMatch[]) => (now = matches) };
+  }
+  const logged = async (services: Services) => {
+    await soon();
+    return (await services.errors.list()).map((e) => [e.wrong, e.unconfirmed === true]);
+  };
+  const first = async (matches: GrammarMatch[] | Error, ai = coach([ORDER], [ORDER, DAY])) => {
+    const check = checker(matches);
+    const view = setup({ grammarCheck: check.tool, ai });
+    await soon();
+    await submit(TEXT);
+    await soon();
+    return { ...view, ...check, ai };
+  };
+
+  it("keeps one entry when an unconfirmed mistake is sure on the next check", async () => {
+    const { services, next } = await first([UNSURE_A], coach([ORDER], [ORDER]));
+    next([A]);
+    await submit(MORE);
+    expect(await logged(services)).toEqual([[ORDER.wrong, true]]);
+  });
+
+  it("does not add an unchanged unconfirmed mistake again beside a new sure one", async () => {
+    const { services, next } = await first([UNSURE_A]);
+    next([UNSURE_A, B]);
+    await submit(MORE);
+    expect(await logged(services)).toEqual([[ORDER.wrong, true], [DAY.wrong, false]]);
+  });
+
+  it("remembers what it logged after the block is opened again", async () => {
+    const view = await first([UNSURE_A], coach([ORDER]));
+    view.container.remove();
+    setup({ grammarCheck: view.tool, ai: coach([ORDER, DAY]) }, { services: { ...view.services, grammarCheck: view.tool, ai: coach([ORDER, DAY]) } });
+    await soon();
+    view.next([A, B]);
+    await submit(MORE);
+    expect(await logged(view.services)).toEqual([[ORDER.wrong, true], [DAY.wrong, false]]);
+  });
+
+  it.each([
+    ["the grammar check", new Error("down"), [ORDER]],
+    ["the Coach", [UNSURE_A], aiError("network")],
+  ] as const)("logs from the retry of the same text when %s was missing", async (_name, matches, reply) => {
+    const { services, next } = await first(matches as GrammarMatch[] | Error, coach(reply as never, [ORDER]));
+    expect(await logged(services)).toEqual([]);
+    next([UNSURE_A]);
+    await submit(TEXT);
+    expect(await logged(services)).toEqual([[ORDER.wrong, true]]);
+  });
+
+  it.each(["writing", "practiceWriting"] as const)(
+    "does not log again what the other writing state (%s first) logged for this task today",
+    async (earlier) => {
+      const services = createFakeServices();
+      services.grammarCheck = checker([UNSURE_A, B]).tool;
+      services.ai = coach([ORDER, DAY], [ORDER, DAY]);
+      const session = () => setup({}, { services }).container;
+      const practice = () =>
+        render(<Practice services={services} sublevel={sublevel} task={task} l1="es" onDone={() => {}} />).container;
+      const order = earlier === "writing" ? [session, practice] : [practice, session];
+      for (const open of order) {
+        const shown = open();
+        await soon();
+        await submit(TEXT);
+        await soon();
+        cleanup();
+        shown.remove();
+      }
+      expect(await logged(services)).toHaveLength(2);
+    },
+  );
 });
