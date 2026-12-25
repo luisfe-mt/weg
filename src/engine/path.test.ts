@@ -14,6 +14,7 @@ const pass = (sublevelId: string, at = "2026-01-10T09:00:00.000Z", totalPercent 
 const hours = (h: number, sublevelId = "A2.2"): LedgerEntry => ({
   startedAt: "2026-01-05T09:00:00.000Z",
   seconds: h * 3600,
+  day: "2026-01-05",
   sublevelId,
   skill: "srs",
 });
