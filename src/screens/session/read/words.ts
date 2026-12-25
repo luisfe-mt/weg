@@ -1,6 +1,7 @@
 // The words of a text, and what the app can say about one of them.
 import type { VocabularyItem } from "@/content/types";
-import { CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "@/engine/separable";
+import { BLANK, CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "@/engine/separable";
+import { INNER_STOP } from "@/engine/stops";
 import type { LemmaTables } from "@/ports/lemma-source";
 
 export interface Word {
@@ -18,6 +19,8 @@ export interface Word {
 export type Chunk = Array<string | Word>;
 
 const SENTENCE_END = /[.!?:;…]/;
+/** Stands for a full stop that ends no sentence, while a line is split. */
+const HELD_STOP = "\u0001";
 
 /** Lines of the text (a dialogue has one turn per line), each split at its spaces. */
 export function splitText(text: string): Chunk[][] {
@@ -30,16 +33,21 @@ export function splitText(text: string): Chunk[][] {
       let at = 0;
       let sentenceStart = true;
       return line
+        .replace(INNER_STOP, HELD_STOP)
         .trim()
         .split(/\s+/)
         .map((run) => {
           // The same word pattern as the coverage check. Odd parts are words.
           const chunk: Chunk = run.split(/(\p{L}+(?:-\p{L}+)*)/u).map((part, i) => {
             if (i % 2 === 0) {
+              if (/_{2,}/.test(part)) {
+                clauses.at(-1)!.push(BLANK);
+                at++;
+              }
               if (SENTENCE_END.test(part)) sentenceStart = true;
               // A dash alone between two spaces ends a clause too.
               if (CLAUSE_PUNCTUATION.test(part) || part === "-") clauses.push([]);
-              return part;
+              return part.replaceAll(HELD_STOP, ".");
             }
             if (sentenceStart) {
               clauses = [[]];
@@ -74,12 +82,19 @@ export function baseWords(word: Word, tables: LemmaTables): string[] {
 
 const bare = (lemma: string) => lemma.replace(/^sich /, "");
 
+// Built once for a vocabulary, not for every word on every render.
+const taughtOf = new WeakMap<readonly VocabularyItem[], ReadonlySet<string>>();
+function taughtBy(vocabulary: readonly VocabularyItem[]): ReadonlySet<string> {
+  const taught = taughtOf.get(vocabulary) ?? new Set(vocabulary.map((v) => bare(v.lemma)));
+  taughtOf.set(vocabulary, taught);
+  return taught;
+}
+
 /** The joined verbs, when the word is the verb of a split verb: the same rule as the coverage check. */
 export function splitLemmas(word: Word, tables: LemmaTables, vocabulary: readonly VocabularyItem[]): string[] {
   const lemmasOf = (text: string, first: boolean) =>
     baseWords({ ...word, text, sentenceStart: first }, tables);
-  const taught = new Set(vocabulary.map((v) => bare(v.lemma)));
-  return splitVerbs(word.clauses, lemmasOf, taught, tables).find((s) => s.verb === word.at)?.lemmas ?? [];
+  return splitVerbs(word.clauses, lemmasOf, taughtBy(vocabulary), tables).find((s) => s.verb === word.at)?.lemmas ?? [];
 }
 
 /** The vocabulary this word may be: only those have a meaning and can be a card. */

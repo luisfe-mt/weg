@@ -104,7 +104,7 @@ describe("checkCoverage", () => {
     expect(check("Ich rufe die. An!", ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
   });
 
-  it.each([".", "!", "?", ":", ";", "…", "\n", " __ "])("does not join a verb to a prefix across %j", (end) => {
+  it.each([".", "!", "?", ":", ";", "…", "\n"])("does not join a verb to a prefix across %j", (end) => {
     const known = ["ich", "der", "da", "anrufen"];
     expect(check(`Ich rufe die${end} da an`, ...known).unknown.map((u) => u.lemma)).toEqual(["rufen", "an"]);
   });
@@ -375,6 +375,21 @@ const SPLIT: [string, string][] = [
   ["Ich stehe früh auf und gehe.", "aufstehen"],
   ["Er sieht besser aus als ich.", "aussehen"],
   ["Der See fror zu.", "zufrieren"],
+  // Dates, times and abbreviations.
+  ["Ich stehe um 6.30 Uhr auf.", "aufstehen"],
+  ["Ich fange am 3. Mai an.", "anfangen"],
+  ["Dr. Weber ruft an.", "anrufen"],
+  ["Ich kaufe z. B. im Laden ein.", "einkaufen"],
+  ["Ich bin 25. Er ruft an.", "anrufen"],
+  ["Ich rufe ___ an.", "anrufen"],
+  ["Das Geschäft macht um neun auf und um sechs zu.", "aufmachen"],
+  // Prefixes the curriculum's verbs need.
+  ["Sie führt die Arbeit durch.", "durchführen"],
+  ["Er stellt den Plan dar.", "darstellen"],
+  ["Der Arm tut weh.", "wehtun"],
+  ["Er setzt die Arbeit fort.", "fortsetzen"],
+  ["Ich stimme zu.", "zustimmen"],
+  ["Er stimmt zu.", "zustimmen"],
 ];
 // The verb that must not come out of these.
 const NOT_SPLIT: [string, string][] = [
@@ -384,6 +399,13 @@ const NOT_SPLIT: [string, string][] = [
   ["Ich rufe dich und er schläft auf.", "aufrufen"],
   ["Ich rufe an und Paul auf.", "aufrufen"],
   ["Die Bilder sehen gut aus.", "ausbilden"],
+  ["Ich fahre mit ___ Fahrrad.", "mitfahren"],
+  ["Ich lege das Buch auf ___ Tisch.", "auflegen"],
+  ["Ich gehe ins Bett, Licht aus!", "ausgehen"],
+  ["Wir stellen einen Tisch auf.", "aufstehen"],
+  ["Wir legen den Bericht vor.", "vorliegen"],
+  ["Ich räume vor und nach der Arbeit auf.", "vorräumen"],
+  ["Er ruft um 5. Dann geht er an.", "anrufen"],
   ["Ich sehe das von hier aus.", "aussehen"],
   ["Er kommt von der Uni aus.", "auskommen"],
   ["Er arbeitet von zu Hause aus.", "ausarbeiten"],
