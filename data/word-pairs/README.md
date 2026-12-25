@@ -14,6 +14,8 @@ The candidates are all pairs of cards of one word class that share a translation
 | `doubtful` | not both agents said "same" |
 | `unconfirmed` | both said "same", but no source confirmed it |
 
+The pairs added for #207 were judged by one writing agent and then read by a reviewing agent, not by two agents apart.
+
 Some verdicts were informed by DWDS before we found that it does not allow this. No pair rests on it: every one in `pairs` is confirmed by one of the two sources above.
 
 Where German Wiktionary relates two words but does not call them synonyms, `relation` says how: `side-form` (darin, drin) or `related-meaning` (genehmigen, bewilligen).

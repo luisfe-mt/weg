@@ -264,7 +264,8 @@
     }
   ],
   "gaps": [
-    "Vocabulary band holds the core 451 lemmas; about 349 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "damit as a conjunction (so that) has no card of its own: the grammar point g-um-zu-damit teaches it, and the A2.2 card damit already makes the word known.",
+    "Vocabulary band holds the core 450 lemmas; about 350 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened for this spec, so no chapter could be matched to these grammar points. All grammar explanations are original.",
     "Frequency window 1401-1800: 313 lemmas are taught here and 53 by earlier sublevels (366 of 400, 91.5%). Left out: 34 that are no learner words or news vocabulary above B1 (mutmaßlich, R, E, K, P, F, Er, Wenn, Nein, Zweiter, Ganzes, Nachrichten, Linke, Einsatzkraft, derweil, genannt, bergen, alarmieren, werten, Truppe, tätigen, Index, Ermittler, Leiche, Schuss, Klub, Anschlag, Frankfurter, militärisch, Wolf, Flamme, Hesse, Jürgen, bedürfen).",
     "B1.1 handed Beruf, Fest and vermissen to this sublevel, but A1.1 (Beruf) and A2.1 (Fest, vermissen) already teach them, so they are not repeated here. The other hand-offs (Heimat, Traum, Lebensmittel, zunehmen, Ansicht, zustimmen, Eintritt, Journalist, streng, total, Süden) are included.",
@@ -14505,26 +14506,6 @@
         "de": "Aufgrund des Regens fällt der Ausflug aus.",
         "en": "Due to the rain the trip is cancelled.",
         "es": "Debido a la lluvia se cancela la excursión."
-      }
-    },
-    {
-      "id": "v-damit-conjunction",
-      "lemma": "damit",
-      "pos": "conjunction",
-      "frequencyRank": 89,
-      "sublevel": "B1.2",
-      "translations": {
-        "en": [
-          "so that"
-        ],
-        "es": [
-          "para que"
-        ]
-      },
-      "example": {
-        "de": "Ich erkläre den Weg noch einmal, damit du ihn findest.",
-        "en": "I will explain the way again so that you find it.",
-        "es": "Explico el camino otra vez para que lo encuentres."
       }
     },
     {
