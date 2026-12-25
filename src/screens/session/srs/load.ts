@@ -35,7 +35,7 @@ export async function loadQueue(sublevel: Sublevel, services: Services): Promise
   const stored = every.filter((card) => items.has(card.itemId));
   // New cards are saved before they are answered, and only then is it asked which to show.
   const made = newCardsForToday(sublevel, stored, knownLemmas, clock, log);
-  if (made.length) await record(services, () => cards.save(made));
+  if (made.length) await record(services, () => cards.addNew(made));
   const all = [...stored, ...made];
   const due = (await cards.due(clock.now().toISOString())).filter((card) => card.state !== "new");
 

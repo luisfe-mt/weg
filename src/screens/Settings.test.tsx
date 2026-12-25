@@ -1,4 +1,5 @@
-import { act, fireEvent, render, screen, cleanup } from "@testing-library/react";
+import { act, fireEvent, render, screen, cleanup, renderHook } from "@testing-library/react";
+import { useKeyFailures } from "./keyFailures";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiFailureKind } from "@/ports/ai-gateway";
 import type { ProviderSettings } from "@/ports/provider-settings";
@@ -1019,7 +1020,7 @@ describe("Settings: a save that does not return", () => {
     vi.useFakeTimers();
     press();
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("Not saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether this was saved");
   });
 
   it("frees the provider form after the limit", async () => {
@@ -1029,7 +1030,7 @@ describe("Settings: a save that does not return", () => {
     vi.useFakeTimers();
     click("Save provider");
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("The provider was not saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the provider was saved");
     expect(button("Save provider")).toBeEnabled();
   });
 
@@ -1040,9 +1041,19 @@ describe("Settings: a save that does not return", () => {
     vi.useFakeTimers();
     saveKey("gsk_new");
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("The key was not saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was saved");
     click("Delete key");
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("The key was not deleted.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was deleted");
+  });
+});
+
+describe("the notice for a key save that was given up on", () => {
+  it("does not claim that the key was not saved", async () => {
+    const services = createFakeServices();
+    const { result } = renderHook(() => useKeyFailures(services.provider));
+    act(() => result.current[1](() => ({ "https://ai.example.org/v1": { detail: "late", unsure: true } })));
+    render(<KeyNotSaved services={services} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("does not know yet whether your API key was saved");
   });
 });

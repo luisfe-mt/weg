@@ -3,7 +3,8 @@
 import { useCallback, useSyncExternalStore } from "react";
 import type { ProviderSettings } from "@/ports/provider-settings";
 
-export type KeyFailures = Record<string, { detail: string }>;
+/** `unsure`: the save was given up on and may still arrive. */
+export type KeyFailures = Record<string, { detail: string; unsure?: boolean }>;
 
 const NONE: KeyFailures = {};
 const stored = new WeakMap<ProviderSettings, KeyFailures>();

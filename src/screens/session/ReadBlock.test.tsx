@@ -443,8 +443,8 @@ describe("ReadBlock: words", () => {
   it("saves both of two quick clicks on different words, and leaves the focus where it is", async () => {
     const { services } = setup();
     const gate = held();
-    const save = services.cards.save;
-    services.cards.save = async (all) => {
+    const save = services.cards.addNew;
+    services.cards.addNew = async (all) => {
       await gate.promise;
       await save(all);
     };
@@ -465,8 +465,8 @@ describe("ReadBlock: words", () => {
   it("saves once for two quick clicks on the same word", async () => {
     const { services } = setup();
     const gate = held();
-    const save = vi.fn(services.cards.save);
-    services.cards.save = async (all) => {
+    const save = vi.fn(services.cards.addNew);
+    services.cards.addNew = async (all) => {
       await gate.promise;
       await save(all);
     };
@@ -505,7 +505,7 @@ describe("ReadBlock: words", () => {
 
   it("says when a card could not be saved, and can try again", async () => {
     const { services } = setup();
-    vi.spyOn(services.cards, "save").mockRejectedValueOnce(new Error("locked"));
+    vi.spyOn(services.cards, "addNew").mockRejectedValueOnce(new Error("locked"));
     open(services);
     await titled();
     openWord("Amt");
@@ -1066,7 +1066,7 @@ describe("ReadBlock: saves that do not return", () => {
   it("gives up on a card after the limit", async () => {
     const { services } = setup();
     const saveCards = vi.fn(never);
-    services.cards.save = saveCards;
+    services.cards.addNew = saveCards;
     open(services);
     await titled();
     openWord("Kaution");

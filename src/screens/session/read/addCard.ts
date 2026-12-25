@@ -12,6 +12,6 @@ export async function addCard(item: VocabularyItem, services: Services): Promise
   const cards = await services.cards.all();
   // Saving over a card would wipe what the learner has done with it.
   if (cards.some((card) => card.itemId === item.id)) return "exists";
-  await services.cards.save(cardsFor(item, services.clock));
+  await services.cards.addNew(cardsFor(item, services.clock));
   return "added";
 }

@@ -60,6 +60,26 @@ const TEXT = {
     en: "Nothing was pasted, so your saved key has not changed.",
     es: "No se ha pegado nada, así que tu clave guardada no ha cambiado.",
   },
+  providerUnsure: {
+    en: "Weg does not know yet whether the provider was saved. Wait a moment, restart Weg and check which provider is shown here.",
+    es: "Weg todavía no sabe si se ha guardado el proveedor. Espera un momento, reinicia Weg y mira aquí qué proveedor aparece.",
+  },
+  keyUnsure: {
+    en: "Weg does not know yet whether the key was saved. Wait a moment, restart Weg and look here: if no key is saved, paste it again.",
+    es: "Weg todavía no sabe si se ha guardado la clave. Espera un momento, reinicia Weg y mira aquí: si no hay ninguna clave guardada, pégala otra vez.",
+  },
+  keyUnsureEarlier: {
+    en: "Weg does not know yet whether the key for your earlier provider was saved. Wait a moment, restart Weg, choose that provider and look whether a key is saved.",
+    es: "Weg todavía no sabe si se ha guardado la clave de tu proveedor anterior. Espera un momento, reinicia Weg, elige ese proveedor y mira si hay una clave guardada.",
+  },
+  keyDeleteUnsure: {
+    en: "Weg does not know yet whether the key was deleted. Wait a moment, restart Weg and look here: if the key is still saved, delete it again.",
+    es: "Weg todavía no sabe si se ha borrado la clave. Espera un momento, reinicia Weg y mira aquí: si la clave sigue guardada, bórrala otra vez.",
+  },
+  settingsUnsure: {
+    en: "Weg does not know yet whether this was saved. Wait a moment, restart Weg and check it here.",
+    es: "Weg todavía no sabe si esto se ha guardado. Espera un momento, reinicia Weg y compruébalo aquí.",
+  },
   keyNotSavedEarlier: {
     en: "The key for your earlier provider was not saved. To try again, choose that provider, save it and paste the key again.",
     es: "No se ha guardado la clave de tu proveedor anterior. Para volver a intentarlo, elige ese proveedor, guárdalo y pega la clave otra vez.",
@@ -215,6 +235,9 @@ function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
 /** The limit of `record`, but not its queue: one provider's save must not wait behind another's. */
 const limited = <T,>(work: Promise<T>) => within(work, SAVE_LIMIT_MS, new SaveLost());
 
+/** A save given up on may still arrive, so nothing may claim that it did not. */
+const notSaved = (e: unknown, failed: TextId, unsure: TextId): TextId => (e instanceof SaveLost ? unsure : failed);
+
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
 function AiProvider({
   services,
@@ -311,7 +334,7 @@ function AiProvider({
       say("providerSaved");
       await readKey(address);
     } catch (e) {
-      setProviderAlert({ id: "providerNotSaved", detail: errorText(e) });
+      setProviderAlert({ id: notSaved(e, "providerNotSaved", "providerUnsure"), detail: errorText(e) });
     } finally {
       setSavingProvider(false);
     }
@@ -341,7 +364,7 @@ function AiProvider({
       await limited(provider.saveKey(saved, key));
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
-      const failed = { detail: errorText(e, key) };
+      const failed = { detail: errorText(e, key), unsure: e instanceof SaveLost };
       if (isNewest()) setFailedSaves((all) => ({ ...all, [saved]: failed }));
     }
     await readKey(saved);
@@ -362,7 +385,7 @@ function AiProvider({
       await limited(provider.deleteKey(address));
       if (current.current === shown) say("keyDeleted");
     } catch (e) {
-      if (current.current === shown) setKeyAlert({ id: "keyNotDeleted", detail: errorText(e) });
+      if (current.current === shown) setKeyAlert({ id: notSaved(e, "keyNotDeleted", "keyDeleteUnsure"), detail: errorText(e) });
     }
     await readKey(address);
   }
@@ -472,13 +495,13 @@ function AiProvider({
         </fieldset>
       </form>
       <Alert notice={keyAlert} l1={l1} />
-      {Object.entries(failedSaves).map(([address, { detail }]) => (
+      {Object.entries(failedSaves).map(([address, { detail, unsure }]) => (
         <Alert
           key={address}
           notice={
             address === saved
-              ? { id: "keyNotSaved", detail }
-              : { id: "keyNotSavedEarlier", detail: `${address}: ${detail}` }
+              ? { id: unsure ? "keyUnsure" : "keyNotSaved", detail }
+              : { id: unsure ? "keyUnsureEarlier" : "keyNotSavedEarlier", detail: `${address}: ${detail}` }
           }
           l1={l1}
         />
@@ -538,7 +561,7 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
         setKept(minutes);
         say("saved");
       },
-      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 
@@ -607,7 +630,7 @@ function OfflineMode({ services, l1, say }: { services?: Services; l1?: L1; say:
         setAlert(undefined);
         say("saved");
       },
-      (e: unknown) => setAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 
@@ -651,7 +674,7 @@ export function Settings({ services }: { services?: Services }) {
         setL1(language);
         say("saved");
       },
-      (e: unknown) => setLanguageAlert({ id: "settingsNotSaved", detail: errorText(e) }),
+      (e: unknown) => setLanguageAlert({ id: notSaved(e, "settingsNotSaved", "settingsUnsure"), detail: errorText(e) }),
     );
   }
 
