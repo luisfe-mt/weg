@@ -28,7 +28,7 @@ describe("transcribe", () => {
     const { hear, invoke, calls } = setUp(answers("Ich\u202E bin\u0000 hier."));
 
     await expect(hear()).resolves.toEqual({ text: "Ich bin hier.", confidence: "unknown" });
-    expect(invoke).toHaveBeenCalledExactlyOnceWith("transcribe", { path: RECORDING.path });
+    expect(invoke).toHaveBeenCalledExactlyOnceWith("transcribe", { path: RECORDING.path, plain: false });
     expect(calls).toEqual([
       {
         at: "2026-12-25T10:00:00.500Z",
@@ -92,6 +92,45 @@ describe("transcribe", () => {
     const { hear } = setUp(answers("Hallo", segments));
 
     await expect(hear()).resolves.toEqual({ text: "Hallo", confidence });
+  });
+
+  it.each(["", "   \n ", "\u200B\u0000\u202E"])("is not sure of the empty transcript %j", async (said) => {
+    const { hear } = setUp(answers(said, [CLEAR]));
+
+    await expect(hear()).resolves.toMatchObject({ confidence: "unknown" });
+  });
+
+  it.each([400, 422])("asks once more for the text alone after a %d", async (status) => {
+    let call = 0;
+    const { hear, invoke, calls } = setUp(async () => {
+      if (call++ === 0) throw { kind: "http", status };
+      return { text: "Hallo", segments: null };
+    });
+
+    await expect(hear()).resolves.toEqual({ text: "Hallo", confidence: "unknown" });
+    expect(invoke.mock.calls.map((c) => (c as unknown[])[1])).toEqual([
+      { path: RECORDING.path, plain: false },
+      { path: RECORDING.path, plain: true },
+    ]);
+    expect(calls).toHaveLength(2);
+  });
+
+  it.each([401, 429, 500])("does not ask again after a %d", async (status) => {
+    const { hear, invoke } = setUp(() => Promise.reject({ kind: "http", status }));
+
+    await expect(hear()).rejects.toMatchObject({ status });
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not send the second request when offline mode was switched on meanwhile", async () => {
+    let reads = 0;
+    const { hear, invoke } = setUp(
+      () => Promise.reject({ kind: "http", status: 400 }),
+      async () => reads++ > 0,
+    );
+
+    await expect(hear()).rejects.toMatchObject({ kind: "offline" });
+    expect(invoke).toHaveBeenCalledTimes(1);
   });
 
   it.each([null, {}, { text: 7 }])("refuses the answer %j", async (reply) => {
