@@ -1,6 +1,7 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { SessionPlan } from "@/ports/session";
+import { listSublevels } from "@/content/curriculum";
 import { createFakeServices } from "@/test/fakes/services";
 import { Today } from "./Today";
 
@@ -236,5 +237,65 @@ describe("Today", () => {
     expect(screen.getByRole("button", { name: "Start" })).toBeDisabled();
     expect(screen.getByText(/storage is not connected/)).toBeInTheDocument();
     expect(screen.getByText(/el almacenamiento no está conectado/)).toBeInTheDocument();
+  });
+});
+
+describe("the weekly conversation on Today", () => {
+  // The second: the gate of A2.2 tests the first one.
+  const scenario = listSublevels().find((s) => s.id === "A2.2")!.talkScenarios[1]!;
+  const DONE = { name: "Done: we talked for 30 minutes" };
+
+  it("is closed until asked for, then shows the card for both, and done adds 30 minutes once", async () => {
+    const services = await servicesWith(1);
+    show({ services });
+
+    const summary = await screen.findByText("Weekly conversation");
+    expect(screen.queryByRole("button", DONE)).not.toBeInTheDocument();
+    fireEvent.click(summary);
+
+    const partner = await screen.findByRole("region", { name: "For your partner" });
+    expect(partner).toHaveAttribute("lang", "de");
+    expect(within(partner).getByText(scenario.partnerRole)).toBeInTheDocument();
+    expect(within(partner).getByText(scenario.partnerFacts![0]!)).toBeInTheDocument();
+    // Both languages until one is chosen.
+    for (const lang of ["en", "es"] as const) {
+      expect(screen.getByText(scenario.situation[lang])).toBeInTheDocument();
+      expect(screen.getByText(scenario.goals[0]![lang])).toBeInTheDocument();
+    }
+
+    fireEvent.click(screen.getByRole("button", DONE));
+    expect(await screen.findByText("This week's conversation is done.")).toBeInTheDocument();
+    expect(screen.getByText("Weekly conversation: done")).toBeInTheDocument();
+    expect(screen.queryByRole("button", DONE)).not.toBeInTheDocument();
+    // The hours are read again: 1 h and 30 min of 100.
+    expect((await services.ledger.list()).filter((e) => e.skill === "mensch")).toMatchObject([
+      { seconds: 1800, sublevelId: "A2.2", day: DAY },
+    ]);
+  });
+
+  it("counts the 30 minutes in the hours at once", async () => {
+    const services = await servicesWith(1.5);
+    show({ services });
+    fireEvent.click(await screen.findByText("Weekly conversation"));
+    fireEvent.click(await screen.findByRole("button", DONE));
+    expect(await screen.findByText("2 of 100 hours")).toBeInTheDocument();
+  });
+
+  it("says so when it could not be saved, and offers the button again", async () => {
+    const services = await servicesWith(1);
+    await services.settings.set("explanationLanguage", "es");
+    services.ledger.append = () => Promise.reject(new Error("database is locked"));
+    show({ services });
+    fireEvent.click(await screen.findByText("Weekly conversation"));
+    fireEvent.click(await screen.findByRole("button", DONE));
+    expect(await screen.findByRole("alert")).toHaveTextContent("No se ha podido guardar.");
+    expect(screen.getByRole("button", DONE)).toBeEnabled();
+    expect(screen.queryByText("This could not be saved. Try again.")).not.toBeInTheDocument();
+  });
+
+  it("is not there before A2.1", async () => {
+    show({ services: await servicesWith(1, "A1.2"), sublevel: { id: "A1.2", hoursBudget: 55 } });
+    await screen.findByRole("button", { name: "Start" });
+    expect(screen.queryByText("Weekly conversation")).not.toBeInTheDocument();
   });
 });
