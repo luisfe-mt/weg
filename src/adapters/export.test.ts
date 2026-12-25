@@ -20,7 +20,7 @@ const flat = {
   example: { de: "Die Wohnung ist\tklein.", en: "", es: "" },
 } as VocabularyItem;
 
-async function setUp() {
+async function setUp(words: VocabularyItem[] = [flat]) {
   const t = createTestDb();
   const provider = createFakeProviderSettings(ADDRESS);
   await provider.saveKey(ADDRESS, KEY);
@@ -30,7 +30,7 @@ async function setUp() {
     written.push(args);
     return "C:\\Downloads\\file";
   }) as never;
-  const data = createDataExport({ provider, db: t.db, invoke, vocabulary: () => [flat] });
+  const data = createDataExport({ provider, db: t.db, invoke, vocabulary: () => words });
   const card = (item: string, direction: string) =>
     t.sqlite
       .prepare("INSERT INTO cards VALUES (?, ?, 'x', 'new', '2026-01-01T00:00:00.000Z', 0, 0, 0, 0, 0, 0, NULL, 0)")
@@ -85,10 +85,39 @@ describe("Anki export", () => {
     expect(t.written[0]!.contents).toBe("[]");
   });
 
+  it("tells apart words that mean the same, on the side that is asked", async () => {
+    const word = (lemma: string) =>
+      ({ ...flat, id: `v-${lemma}`, lemma, pos: "adverb", translations: { en: ["now"], es: ["ya"] } }) as VocabularyItem;
+    const t = await setUp(["jetzt", "nun", "nur", "nu"].map(word));
+    for (const lemma of ["jetzt", "nun", "nu"]) t.card(`v-${lemma}`, "production");
+    t.card("v-jetzt", "recognition");
+    await t.data.anki("en");
+    const notes: { front: string; back: string }[] = JSON.parse(t.written[0]!.contents);
+    // In the order of the ids: jetzt (both ways), nu, nun.
+    expect([notes[0]!.front, notes[2]!.front, notes[3]!.front]).toEqual(["now (j····)", "now (n·)", "now (n··)"]);
+    expect(notes[1]!.back).toBe("now");
+  });
+
   it("uses the learner's language", async () => {
     const t = await setUp();
     t.card("v-wohnung", "production");
     await t.data.anki("es");
     expect(t.written[0]!.contents).toContain("piso, apartamento");
+  });
+});
+
+describe("delete all", () => {
+  it("closes the database before Rust deletes it, and passes on what is left", async () => {
+    const steps: string[] = [];
+    const data = createDataExport({
+      provider: createFakeProviderSettings(),
+      closeDb: async () => void steps.push("close"),
+      invoke: (async (command: string) => {
+        steps.push(command);
+        return [{ kind: "file", name: "weg.db" }];
+      }) as never,
+    });
+    expect(await data.deleteAll()).toEqual([{ kind: "file", name: "weg.db" }]);
+    expect(steps).toEqual(["close", "delete_all_data"]);
   });
 });

@@ -512,7 +512,10 @@ export function gradeTyped(
   return { rating: TYPED_RATING[first ?? "exact"], reasons };
 }
 
-/** A word is known once the learner can produce it: its production card is in review. */
+/**
+ * A word is known once the learner could produce it: its production card has reached review. A lapse
+ * afterwards does not take the word away.
+ */
 export function knownLemmas(cards: readonly Card[]): Set<string> {
-  return new Set(cards.filter((c) => c.direction === "production" && c.state === "review").map((c) => c.lemma));
+  return new Set(cards.filter((c) => c.direction === "production" && (c.state === "review" || c.lapses > 0)).map((c) => c.lemma));
 }

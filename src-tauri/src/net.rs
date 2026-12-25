@@ -24,7 +24,7 @@ const TIMEOUT: Duration = Duration::from_secs(60);
 const MAX_GRAMMAR_BYTES: usize = 20 * 1024;
 /// Far above any real answer of either service; it only stops one that would fill the memory.
 const MAX_REPLY_BYTES: usize = 5 * 1024 * 1024;
-const PROVIDER_FILE: &str = "provider.json";
+pub(crate) const PROVIDER_FILE: &str = "provider.json";
 /// Also written to the call log by src/adapters/ai/transcribe.ts.
 const TRANSCRIBE_MODEL: &str = "whisper-large-v3-turbo";
 

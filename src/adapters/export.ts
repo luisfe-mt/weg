@@ -7,7 +7,7 @@ import type { VocabularyItem } from "@/content/types";
 import { getDb } from "@/lib/db";
 import { escapeHtml } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
-import type { DataExport } from "@/ports/data-export";
+import type { DataExport, Leftover } from "@/ports/data-export";
 import type { ProviderSettings } from "@/ports/provider-settings";
 
 /**
@@ -37,16 +37,31 @@ function german(item: VocabularyItem): string {
   return `${item.pluralOnly ? "die" : item.article} ${item.lemma}${item.pluralOnly ? "" : plural}`;
 }
 
+/**
+ * Words that mean the same would give the same question. The hint gives as many first letters as
+ * tell the word apart, and a dot for each other letter.
+ */
+function hint(item: VocabularyItem, others: VocabularyItem[]): string {
+  const word = item.lemma.toLowerCase();
+  let shown = 1;
+  while (shown < word.length && others.some((o) => o.lemma.toLowerCase().startsWith(word.slice(0, shown)))) shown++;
+  // Never the whole word: then the number of dots, or the capital of a noun, has to do.
+  if (shown === word.length) shown = 1;
+  return ` (${item.lemma.slice(0, shown)}${"·".repeat(item.lemma.length - shown)})`;
+}
+
 export function createDataExport({
   provider,
   db = getDb,
   invoke = tauriInvoke,
   vocabulary = () => listSublevels().flatMap((sublevel) => sublevel.vocabulary),
+  closeDb = async () => void (await (await getDb()).close()),
 }: {
   provider: ProviderSettings;
   db?: GetDb;
   invoke?: typeof tauriInvoke;
   vocabulary?: () => VocabularyItem[];
+  closeDb?: () => Promise<void>;
 }): DataExport {
   const write = (kind: "json" | "anki", contents: string) =>
     invoke<string>("save_export", { kind, contents }).catch((reason: unknown) => {
@@ -63,17 +78,37 @@ export function createDataExport({
       return write("json", JSON.stringify({ app: "Weg", providerAddress, tables }, null, 2));
     },
 
+    deleteAll: async () => {
+      // Windows does not delete a file that is open. If closing fails, Rust names the file as left.
+      await closeDb().catch(() => {});
+      return invoke<Leftover[]>("delete_all_data").catch((reason: unknown) => {
+        throw new Error(String(reason));
+      });
+    },
+
+    restart: () => invoke("restart_app"),
+
     anki: async (l1: L1) => {
       const cards = await (await db()).select<{ item_id: string; direction: string }[]>(
         "SELECT item_id, direction FROM cards ORDER BY item_id, direction",
       );
-      const items = new Map(vocabulary().map((item) => [item.id, item]));
+      const course = vocabulary();
+      const items = new Map(course.map((item) => [item.id, item]));
+      // Of the whole course, so that a card does not change when the other word is learned.
+      const sameMeaning = new Map<string, VocabularyItem[]>();
+      for (const item of course) {
+        const meaning = item.translations[l1].join(", ");
+        sameMeaning.set(meaning, [...(sameMeaning.get(meaning) ?? []), item]);
+      }
       const notes = cards.flatMap(({ item_id, direction }) => {
         const item = items.get(item_id);
         if (!item) return [];
-        const meaning = field(item.translations[l1].join(", "));
+        const text = item.translations[l1].join(", ");
+        const others = (sameMeaning.get(text) ?? []).filter((other) => other.id !== item.id);
         const word = `${field(german(item))}<br><i>${field(item.example.de)}</i>`;
-        const [front, back] = direction === "production" ? [meaning, word] : [word, meaning];
+        const meaning = field(text);
+        const asked = field(text + (others.length ? hint(item, others) : ""));
+        const [front, back] = direction === "production" ? [asked, word] : [word, meaning];
         // Anki knows the card again by this id, so importing again updates and does not double.
         return [{ id: `weg-${item_id}-${direction}`, front, back }];
       });

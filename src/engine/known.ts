@@ -6,9 +6,11 @@ import type { KnownLemmas } from "../ports/known-lemmas";
 import { knownLemmas } from "./scheduler";
 
 /**
- * Adds the vocabulary of every sublevel before `current`, which a learner who starts here is taken
- * to know, and the words whose cards have been learned. Safe to run again: call it when a session
- * starts and after the reviews.
+ * Sets the known words to (a) those learned by the learner's own answers, whatever the sublevel, and
+ * (b) the vocabulary of every sublevel before `current`, which a learner there is taken to know.
+ * Only (b) is an assumption, so only it follows a corrected sublevel, down and up. Both are worked
+ * out again each time, so nothing has to be stored about where a word came from. Safe to run again:
+ * call it when a session starts and after the reviews.
  */
 export async function updateKnownWords(
   current: Sublevel,
@@ -18,5 +20,7 @@ export async function updateKnownWords(
   const earlier = sublevels
     .filter((s) => s.order < current.order)
     .flatMap((s) => s.vocabulary.map((item) => item.lemma));
-  await known.add([...earlier, ...knownLemmas(await cards.all())]);
+  const words = new Set([...earlier, ...knownLemmas(await cards.all())]);
+  await known.remove([...(await known.all())].filter((lemma) => !words.has(lemma)));
+  await known.add(words);
 }
