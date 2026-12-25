@@ -93,6 +93,8 @@ export interface WritingState {
   revealed: boolean;
   /** The mistakes of this task are in the error log already. */
   logged: boolean;
+  /** Each mistake in the error log, by tag and words, so that no later check adds it again. */
+  loggedMistakes?: string[];
   /** The last feedback, about `text`. */
   feedback?: {
     text: string;
