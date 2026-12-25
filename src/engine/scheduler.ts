@@ -177,7 +177,10 @@ function dueSoon(card: Card, clock: Clock): Card {
 export function review(card: Card, rating: Rating, clock: Clock, answer: Answer): ReviewResult {
   const now = clock.now();
   const at = now.toISOString();
-  const next = fromFsrs(scheduler.next(toFsrs(card), now, GRADES[rating]).card, card);
+  // A last review after now means the clock was wrong then. FSRS refuses a negative interval, so
+  // it counts as just now.
+  const lastReview = card.lastReview !== null && Date.parse(card.lastReview) > now.getTime() ? at : card.lastReview;
+  const next = fromFsrs(scheduler.next(toFsrs({ ...card, lastReview }), now, GRADES[rating]).card, card);
   const result: ReviewResult = {
     card: answer.shown ? dueSoon(next, clock) : next,
     review: {

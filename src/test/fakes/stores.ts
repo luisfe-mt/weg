@@ -48,7 +48,11 @@ export function createReviewLog(cards: CardStore): ReviewLog {
   return {
     append,
     appendWithCard: async (card, review) => {
-      await cards.save([card]);
+      // As the real store: fewer answers, or as many and an earlier last one, leaves the card.
+      const old = await cards.get(card.itemId, card.direction);
+      const older =
+        old && (card.reps < old.reps || (card.reps === old.reps && (card.lastReview ?? "") < (old.lastReview ?? "")));
+      if (!older) await cards.save([card]);
       await append(review);
     },
     list: async (filter) => {
