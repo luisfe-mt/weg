@@ -29,8 +29,11 @@ export interface CardStore {
   get(itemId: string, direction: CardDirection): Promise<Card | undefined>;
   /** Every card, suspended ones included. */
   all(): Promise<Card[]>;
-  /** Cards that are not suspended and have `due` at or before `at`, earliest first. */
-  due(at: IsoTime): Promise<Card[]>;
+  /**
+   * Cards that are not suspended and have `due` at or before `at`, or were last reviewed after
+   * `reviewedAfter`; by due date, earliest first. The engine's `dueBounds` gives both.
+   */
+  due(at: IsoTime, reviewedAfter: IsoTime): Promise<Card[]>;
   /**
    * Inserts cards that were never answered and leaves existing ones alone: such a write can arrive
    * late, after the card was made again and answered.

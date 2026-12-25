@@ -25,8 +25,10 @@ export function createCardStore(): CardStore {
   return {
     get: async (itemId, direction) => copy(cards.get(key(itemId, direction))),
     all: async () => copy([...cards.values()]),
-    due: async (at) =>
-      copy([...cards.values()].filter((c) => !c.suspended && c.due <= at)).sort((a, b) => a.due.localeCompare(b.due)),
+    due: async (at, reviewedAfter) =>
+      copy(
+        [...cards.values()].filter((c) => !c.suspended && (c.due <= at || (c.lastReview ?? "") > reviewedAfter)),
+      ).sort((a, b) => a.due.localeCompare(b.due)),
     addNew: async (added) => {
       for (const c of added) if (!cards.has(key(c.itemId, c.direction))) cards.set(key(c.itemId, c.direction), copy(c));
     },
