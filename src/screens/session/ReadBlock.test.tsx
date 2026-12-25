@@ -818,7 +818,8 @@ describe("ReadBlock: retell", () => {
     open(services, { l1: "es" });
     await titled();
     click("Retell the text");
-    expect(screen.getByRole("group")).toHaveAccessibleDescription(/tecla Mayús/);
+    expect(screen.getByRole("group")).toHaveAccessibleDescription(/Alt izquierdo/);
+    expect(field()).toHaveAccessibleDescription(/Alt izquierdo/);
   });
 
   it("types German letters at the cursor", async () => {

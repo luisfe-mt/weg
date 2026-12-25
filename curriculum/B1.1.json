@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 5,
   "cefrLevel": "B1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -15408,5 +15408,140 @@
       }
     ],
     "sublevel": "B1.1"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-b11-studienbeginn",
+      "theme": "leben-im-ausland",
+      "grammar": [
+        "g-praeteritum-regular",
+        "g-als-wenn-past"
+      ],
+      "format": "Beitrag für einen Blog",
+      "instructions": "Der Blog für internationale Studierende sucht Erfahrungsberichte. Schreiben Sie über Ihren ersten Tag in Deutschland. Was erlebten Sie, als Sie ankamen? Was war schwierig? Wer half Ihnen? Schreiben Sie 80 bis 110 Wörter.",
+      "instructionsGloss": {
+        "en": "The blog for international students is looking for personal accounts. Write about your first day in Germany. What happened when you arrived? What was difficult? Who helped you? Write 80 to 110 words.",
+        "es": "El blog para estudiantes internacionales busca testimonios. Escribe sobre tu primer día en Alemania. ¿Qué te pasó cuando llegaste? ¿Qué fue difícil? ¿Quién te ayudó? Escribe entre 80 y 110 palabras."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-praktikumsstelle",
+      "theme": "arbeit-praktikum",
+      "grammar": [
+        "g-relative-clauses-nominative-accusative"
+      ],
+      "format": "E-Mail wegen eines Praktikums",
+      "instructions": "Sie suchen ein Praktikum. Schreiben Sie an eine kleine Firma. Stellen Sie sich vor. Welche Aufgaben interessieren Sie? Nennen Sie eine Erfahrung, die Sie schon gemacht haben. Wann können Sie anfangen? Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You are looking for an internship. Write to a small company. Introduce yourself. Which tasks interest you? Mention an experience that you have already had. When can you start? Write 80 to 110 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Buscas unas prácticas. Escribe a una pequeña empresa. Preséntate. ¿Qué tareas te interesan? Menciona una experiencia que ya hayas tenido. ¿Cuándo puedes empezar? Escribe entre 80 y 110 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-abschiedsfeier-raum",
+      "theme": "veranstaltung-planen",
+      "grammar": [
+        "g-relative-clauses-dative-prepositions"
+      ],
+      "format": "E-Mail an die Wohnheimverwaltung",
+      "instructions": "Sie möchten im Wohnheim eine Abschiedsfeier machen und brauchen den Gemeinschaftsraum. Schreiben Sie an die Verwaltung. Wann ist die Feier, und wie viele Gäste kommen? Für wen ist sie? Was versprechen Sie in Bezug auf Lärm und Aufräumen? Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You want to hold a farewell party in your student hall and need the common room. Write to the administration. When is the party, and how many guests are coming? Who is it for? What do you promise about noise and tidying up? Write 80 to 110 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Quieres hacer una fiesta de despedida en la residencia y necesitas la sala común. Escribe a la administración. ¿Cuándo es la fiesta y cuántos invitados vienen? ¿Para quién es? ¿Qué prometes sobre el ruido y la limpieza? Escribe entre 80 y 110 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-plaene-studium",
+      "theme": "zukunftsplaene",
+      "grammar": [
+        "g-futur-werden"
+      ],
+      "format": "E-Mail an die Studienberatung",
+      "instructions": "Sie haben einen Termin bei der Studienberatung. Schreiben Sie vorher eine E-Mail. Was studieren Sie jetzt? Was werden Sie vielleicht nach dem Abschluss machen? Welche zwei Fragen haben Sie? Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have an appointment with the student advisory service. Write an email beforehand. What are you studying now? What will you perhaps do after graduating? Which two questions do you have? Write 80 to 110 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tienes una cita con el servicio de orientación. Escribe antes un correo. ¿Qué estudias ahora? ¿Qué harás quizá después de graduarte? ¿Qué dos preguntas tienes? Escribe entre 80 y 110 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-handyfreie-mahlzeit",
+      "theme": "medien-nachrichten",
+      "grammar": [
+        "g-subordinate-obwohl",
+        "g-genitive"
+      ],
+      "format": "Forumsbeitrag",
+      "instructions": "In einem Studierendenforum fragt jemand: Sollte man beim Essen mit anderen das Handy weglegen? Schreiben Sie Ihre Meinung. Nennen Sie die Vorteile oder Nachteile des Handys am Tisch und ein Beispiel aus Ihrem Alltag. Schreiben Sie 80 bis 110 Wörter.",
+      "instructionsGloss": {
+        "en": "In a student forum someone asks whether you should put your phone away when eating with others. Write your opinion. Name the advantages or disadvantages of phones at the table and give an example from your daily life. Write 80 to 110 words.",
+        "es": "En un foro de estudiantes alguien pregunta si hay que guardar el móvil al comer con otras personas. Escribe tu opinión. Nombra ventajas o desventajas del móvil en la mesa y da un ejemplo de tu día a día. Escribe entre 80 y 110 palabras."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-hilfskraft-bewerben",
+      "theme": "arbeit-praktikum",
+      "grammar": [
+        "g-n-declension",
+        "g-relative-clauses-nominative-accusative"
+      ],
+      "format": "E-Mail an einen Professor",
+      "instructions": "Am Institut wird eine studentische Hilfskraft gesucht. Schreiben Sie an Herrn Professor Keller. Warum interessiert Sie die Stelle? Was können Sie gut? Fragen Sie nach den Arbeitszeiten und nach einem Gespräch. Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Sehr geehrter Herr Professor Keller“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "The institute is looking for a student assistant. Write to Professor Keller. Why does the job interest you? What are you good at? Ask about the working hours and for a meeting. Write 80 to 110 words. Begin with 'Sehr geehrter Herr Professor Keller' and end with 'Mit freundlichen Grüßen'.",
+        "es": "El instituto busca un estudiante ayudante. Escribe al profesor Keller. ¿Por qué te interesa el puesto? ¿Qué se te da bien? Pregunta por el horario y pide una entrevista. Escribe entre 80 y 110 palabras. Empieza con «Sehr geehrter Herr Professor Keller» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-muell-wg",
+      "theme": "umwelt",
+      "grammar": [
+        "g-subordinate-obwohl",
+        "g-two-part-connectors"
+      ],
+      "format": "Nachricht an die WG",
+      "instructions": "In Ihrer WG wird der Müll oft falsch getrennt. Schreiben Sie den Mitbewohnern eine freundliche Nachricht. Was ist das Problem? Warum ist das Thema wichtig? Machen Sie zwei Vorschläge. Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Hallo zusammen“ und schreiben Sie am Ende „Liebe Grüße“.",
+      "instructionsGloss": {
+        "en": "In your shared flat the rubbish is often sorted wrongly. Write your flatmates a friendly message. What is the problem? Why does it matter? Make two suggestions. Write 80 to 110 words. Begin with 'Hallo zusammen' and end with 'Liebe Grüße'.",
+        "es": "En tu piso compartido a menudo se separa mal la basura. Escribe un mensaje amable a tus compañeros. ¿Cuál es el problema? ¿Por qué es importante? Haz dos propuestas. Escribe entre 80 y 110 palabras. Empieza con «Hallo zusammen» y termina con «Liebe Grüße»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b11-schlaf-tipps",
+      "theme": "gesundheit-lebensstil",
+      "grammar": [
+        "g-lassen",
+        "g-two-part-connectors"
+      ],
+      "format": "E-Mail an eine Freundin",
+      "instructions": "Ihre Freundin Jule schläft in der Prüfungszeit schlecht und bittet Sie um Rat. Antworten Sie ihr. Was kennen Sie selbst von diesem Problem? Was sollte sie tun, und was sollte sie lieber lassen? Schreiben Sie 80 bis 110 Wörter. Beginnen Sie mit „Liebe Jule“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Jule is sleeping badly during the exam period and asks for advice. Answer her. What do you know about this problem yourself? What should she do, and what should she rather stop doing? Write 80 to 110 words. Begin with 'Liebe Jule' and end with 'Viele Grüße'.",
+        "es": "Tu amiga Jule duerme mal en época de exámenes y te pide consejo. Contéstale. ¿Qué experiencia tienes tú con ese problema? ¿Qué debería hacer y qué sería mejor que dejara de hacer? Escribe entre 80 y 110 palabras. Empieza con «Liebe Jule» y termina con «Viele Grüße»."
+      },
+      "minWords": 80,
+      "maxWords": 110,
+      "minutes": 15
+    }
+  ]
 }

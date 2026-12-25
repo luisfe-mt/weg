@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 1,
   "cefrLevel": "A1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 55,
   "summary": {
@@ -246,8 +246,8 @@
         "es": "Pronombres personales y sein (ser, estar)"
       },
       "explanation": {
-        "en": "German has these subject pronouns: ich (I), du (you, one friend), er (he), sie (she), es (it), wir (we), ihr (you, several friends), sie (they) and Sie (you, formal). Sie with a capital S is for people you do not know well: the clerk at a counter, a professor, a landlord. du is for friends, classmates and flatmates; students usually say du to each other from the start. The verb sein means both to be in English and ser and estar in Spanish. Its forms are irregular, so learn them as a list: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind. Notice that formal Sie uses the same form as they: Sie sind. In German the subject pronoun is never left out. 'Bin Student' is not a sentence; say 'Ich bin Student.' With jobs and studies you usually do not use an article: 'Ich bin Studentin.'",
-        "es": "En alemán los pronombres sujeto son: ich (yo), du (tú), er (él), sie (ella), es (ello, para cosas neutras), wir (nosotros), ihr (vosotros, o ustedes en plan informal), sie (ellos, ellas) y Sie (usted, ustedes). Sie con mayúscula es para personas con las que no tienes confianza: el funcionario de una ventanilla, una profesora, el casero. du es para amigos, compañeros de clase y de piso; entre estudiantes se usa du desde el principio. El verbo sein equivale a ser y a estar a la vez. Sus formas son irregulares, así que apréndelas como lista: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind. Fíjate en que Sie de cortesía usa la misma forma que ellos: Sie sind, no Sie ist como en 'usted es'. En alemán el pronombre sujeto nunca se omite: 'Bin Student' no es una frase; se dice 'Ich bin Student.' Con profesiones y estudios normalmente no se pone artículo: 'Ich bin Studentin.'"
+        "en": "German has these subject pronouns: ich (I), du (you, one friend), er (he), sie (she), es (it), wir (we), ihr (you, several friends), sie (they) and Sie (you, formal). Sie with a capital S is for people you do not know well: the clerk at a counter, a professor, a landlord. du is for friends, classmates and flatmates; students usually say du to each other from the start. The verb sein means both to be in English and ser and estar in Spanish. Its forms are irregular, so learn them as a list: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind. Notice that formal Sie uses the same form as they: Sie sind. In a normal German sentence the subject pronoun is not left out. 'Bin Student' is not a sentence; say 'Ich bin Student.' With jobs and studies you usually do not use an article: 'Ich bin Studentin.'",
+        "es": "En alemán los pronombres sujeto son: ich (yo), du (tú), er (él), sie (ella), es (ello, para cosas neutras), wir (nosotros), ihr (vosotros, o ustedes en plan informal), sie (ellos, ellas) y Sie (usted, ustedes). Sie con mayúscula es para personas con las que no tienes confianza: el funcionario de una ventanilla, una profesora, el casero. du es para amigos, compañeros de clase y de piso; entre estudiantes se usa du desde el principio. El verbo sein equivale a ser y a estar a la vez. Sus formas son irregulares, así que apréndelas como lista: ich bin, du bist, er, sie, es ist, wir sind, ihr seid, sie sind, Sie sind. Fíjate en que Sie de cortesía usa la misma forma que ellos: Sie sind, no Sie ist como en 'usted es'. En una frase alemana normal el pronombre sujeto no se omite: 'Bin Student' no es una frase; se dice 'Ich bin Student.' Con profesiones y estudios normalmente no se pone artículo: 'Ich bin Studentin.'"
       },
       "examples": [
         {
@@ -289,8 +289,8 @@
             "es"
           ],
           "why": {
-            "en": "Spanish can drop the subject because the verb ending shows the person: soy, eres. German needs the subject every time, even though bin can only go with ich.",
-            "es": "En español se puede omitir el sujeto porque la terminación del verbo ya indica la persona: soy, eres. En alemán el sujeto es obligatorio siempre, aunque bin solo pueda ir con ich."
+            "en": "Spanish can drop the subject because the verb ending shows the person: soy, eres. A normal German sentence needs the subject, even though bin can only go with ich.",
+            "es": "En español se puede omitir el sujeto porque la terminación del verbo ya indica la persona: soy, eres. En una frase alemana normal el sujeto es obligatorio, aunque bin solo pueda ir con ich."
           }
         },
         {
@@ -477,8 +477,8 @@
             "es"
           ],
           "why": {
-            "en": "English has almost no verb endings, so the ending feels unimportant. In German every person has its own ending, and wir always takes -en.",
-            "es": "Es fácil fijarse solo en la raíz. En alemán cada persona tiene su terminación, igual que en español, y wir lleva siempre -en, como 'vivimos' lleva -mos."
+            "en": "It is easy to watch only the stem and pick the wrong ending. In German the ending changes with the person, and wir takes -en.",
+            "es": "Es fácil fijarse solo en la raíz y elegir mal la terminación. En alemán la terminación cambia según la persona, y wir lleva -en."
           }
         },
         {
@@ -603,7 +603,7 @@
       },
       "explanation": {
         "en": "Questions that ask for information start with a question word, and most of these begin with W: wer (who), was (what), wo (where), woher (where from), wie (how), wann (when), warum (why). After the question word comes the conjugated verb, and then the subject: 'Woher kommst du?' The verb is always in second position. German has nothing like the English do: you do not say 'Woher machst du kommen?', you simply put the verb second. Two pairs need care. wo asks where someone or something is: 'Wo wohnst du?' woher asks where someone comes from: 'Woher kommen Sie?' In English the from goes to the end of the question; in German it is part of the question word. The most common questions when you meet someone are 'Wie heißt du?', 'Woher kommst du?', 'Wo wohnst du?' and 'Was studierst du?' With Sie: 'Wie heißen Sie?'",
-        "es": "Las preguntas que piden información empiezan con un interrogativo, y casi todos empiezan por W: wer (quién), was (qué), wo (dónde), woher (de dónde), wie (cómo), wann (cuándo), warum (por qué). Después del interrogativo va el verbo conjugado y luego el sujeto: 'Woher kommst du?' El verbo está siempre en segunda posición. En español a veces se oye '¿Dónde tú vives?', pero en alemán el sujeto nunca va entre el interrogativo y el verbo. Hay que distinguir dos palabras. wo pregunta dónde está o vive alguien: 'Wo wohnst du?' woher pregunta de dónde viene: 'Woher kommen Sie?' El 'de' de '¿de dónde?' ya está dentro de woher, igual que en español va delante. Las preguntas más frecuentes al conocer a alguien son 'Wie heißt du?', 'Woher kommst du?', 'Wo wohnst du?' y 'Was studierst du?' Con Sie: 'Wie heißen Sie?'"
+        "es": "Las preguntas que piden información empiezan con un interrogativo, y casi todos empiezan por W: wer (quién), was (qué), wo (dónde), woher (de dónde), wie (cómo), wann (cuándo), warum (por qué). Después del interrogativo va el verbo conjugado y luego el sujeto: 'Woher kommst du?' El verbo está siempre en segunda posición. En español a veces se oye '¿Dónde tú vives?', pero en alemán el sujeto nunca va entre el interrogativo y el verbo. Hay que distinguir dos palabras. wo pregunta dónde está algo o alguien: 'Wo wohnst du?' woher pregunta de dónde viene: 'Woher kommen Sie?' El 'de' de '¿de dónde?' ya está dentro de woher, igual que en español va delante. Las preguntas más frecuentes al conocer a alguien son 'Wie heißt du?', 'Woher kommst du?', 'Wo wohnst du?' y 'Was studierst du?' Con Sie: 'Wie heißen Sie?'"
       },
       "examples": [
         {
@@ -935,8 +935,8 @@
         "es": "der, die, das en nominativo"
       },
       "explanation": {
-        "en": "Every German noun has a grammatical gender: masculine (der Kurs), feminine (die Mensa) or neuter (das Zimmer). The gender belongs to the word, not to the thing: a room is not more neutral than a course. So learn every noun together with its article, as one unit: der Stift, die Tasche, das Buch. A few hints help. Words for men are usually der (der Student), words for women die (die Studentin), and most words ending in -ung, -e and -in are die (die Prüfung, die Pause). Days and months are der. But most nouns simply have to be learnt. Gender in Spanish does not help: el problema is das Problem, la leche is die Milch, but el café is der Kaffee. All German nouns are written with a capital letter, in the middle of a sentence too. The subject of a sentence, and the noun after sein, is in the nominative case; der, die and das are its forms.",
-        "es": "Cada sustantivo alemán tiene un género gramatical: masculino (der Kurs), femenino (die Mensa) o neutro (das Zimmer). El género pertenece a la palabra, no a la cosa: una habitación no es más neutra que un curso. Por eso cada sustantivo se aprende junto con su artículo, como una sola unidad: der Stift, die Tasche, das Buch. Algunas pistas ayudan. Las palabras para hombres suelen ser der (der Student), las de mujeres die (die Studentin), y casi todas las que terminan en -ung, -e o -in son die (die Prüfung, die Pause). Los días y los meses son der. Pero la mayoría de los sustantivos hay que aprenderlos. El género en español no sirve de guía: el problema es das Problem, la leche es die Milch, y en cambio el café sí es der Kaffee. Todos los sustantivos se escriben con mayúscula, también en mitad de la frase. El sujeto de la frase, y el sustantivo que va después de sein, está en nominativo; der, die y das son sus formas."
+        "en": "Every German noun has a grammatical gender: masculine (der Kurs), feminine (die Mensa) or neuter (das Zimmer). The gender belongs to the word, not to the thing: a room is not more neutral than a course. So learn every noun together with its article, as one unit: der Stift, die Tasche, das Buch. A few hints help. Words for men are usually der (der Student), words for women die (die Studentin), and most words ending in -ung and -e are die (die Prüfung, die Pause). The ending -in means die in words for women, not in every word: der Termin. Days and months are der. But most nouns simply have to be learnt. Gender in Spanish does not help: el problema is das Problem, la leche is die Milch, but el café is der Kaffee. All German nouns are written with a capital letter, in the middle of a sentence too. The subject of a sentence, and the noun after sein, is in the nominative case; der, die and das are its forms.",
+        "es": "Cada sustantivo alemán tiene un género gramatical: masculino (der Kurs), femenino (die Mensa) o neutro (das Zimmer). El género pertenece a la palabra, no a la cosa: una habitación no es más neutra que un curso. Por eso cada sustantivo se aprende junto con su artículo, como una sola unidad: der Stift, die Tasche, das Buch. Algunas pistas ayudan. Las palabras para hombres suelen ser der (der Student), las de mujeres die (die Studentin), y casi todas las que terminan en -ung o -e son die (die Prüfung, die Pause). La terminación -in indica die en las palabras para mujeres, no en cualquier palabra: der Termin. Los días y los meses son der. Pero la mayoría de los sustantivos hay que aprenderlos. El género en español no sirve de guía: el problema es das Problem, la leche es die Milch, y en cambio el café sí es der Kaffee. Todos los sustantivos se escriben con mayúscula, también en mitad de la frase. El sujeto de la frase, y el sustantivo que va después de sein, está en nominativo; der, die y das son sus formas."
       },
       "examples": [
         {
@@ -1332,14 +1332,14 @@
           }
         },
         {
-          "wrong": "Ich bin hungrig.",
+          "wrong": "Ich bin Hunger.",
           "correct": "Ich habe Hunger.",
           "l1": [
             "en"
           ],
           "why": {
-            "en": "English says I am hungry. German normally says I have hunger: ich habe Hunger. 'Ich bin hungrig' exists but sounds stiff in everyday talk.",
-            "es": "El inglés dice I am hungry. En alemán lo normal es 'tener hambre', como en español: ich habe Hunger. 'Ich bin hungrig' existe, pero suena rígido en la conversación diaria."
+            "en": "English says I am hungry, so learners put bin before Hunger. Hunger is a noun, something you have in German: ich habe Hunger.",
+            "es": "El inglés dice I am hungry, y por eso se pone bin delante de Hunger. Hunger es un sustantivo, algo que en alemán se tiene, como en español: ich habe Hunger."
           }
         },
         {
@@ -1464,8 +1464,8 @@
         "es": "El plural de los sustantivos"
       },
       "explanation": {
-        "en": "German does not add -s to make most plurals. There are five common patterns, and you learn the plural with each noun, like the article. With -e: der Kurs, die Kurse; often with an umlaut: der Stuhl, die Stühle. With -er and an umlaut where possible: das Buch, die Bücher. With -n or -en: die Tasche, die Taschen; die Prüfung, die Prüfungen; feminine words in -in add -nen: die Studentin, die Studentinnen. With -s, mostly for words from English or other languages: das Handy, die Handys; das Café, die Cafés. With no ending, sometimes with an umlaut: das Zimmer, die Zimmer; der Bruder, die Brüder. A rough guide: most feminine nouns take -n or -en. The good news is the article: in the plural it is always die, whatever the gender in the singular. 'Die Kurse sind voll.' After a number there is no article: 'zwei Brötchen'.",
-        "es": "El alemán no forma la mayoría de los plurales con -s. Hay cinco modelos frecuentes, y el plural se aprende con cada sustantivo, igual que el artículo. Con -e: der Kurs, die Kurse; a menudo con diéresis: der Stuhl, die Stühle. Con -er y diéresis cuando es posible: das Buch, die Bücher. Con -n o -en: die Tasche, die Taschen; die Prüfung, die Prüfungen; los femeninos en -in añaden -nen: die Studentin, die Studentinnen. Con -s, sobre todo en palabras que vienen del inglés o de otras lenguas: das Handy, die Handys; das Café, die Cafés. Sin terminación, a veces con diéresis: das Zimmer, die Zimmer; der Bruder, die Brüder. Una pista: casi todos los femeninos llevan -n o -en. La buena noticia es el artículo: en plural siempre es die, sea cual sea el género en singular. 'Die Kurse sind voll.' Detrás de un número no hay artículo: 'zwei Brötchen'. Y el verbo va en plural: sind, haben, kommen."
+        "en": "German does not add -s to make most plurals. There are five common patterns, and you learn the plural with each noun, like the article. With -e: der Kurs, die Kurse; often with an umlaut: der Stuhl, die Stühle. With -er and an umlaut where possible: das Buch, die Bücher. With -n or -en: die Tasche, die Taschen; die Prüfung, die Prüfungen; feminine words in -in add -nen: die Studentin, die Studentinnen. With -s, mostly for words from English or other languages: das Handy, die Handys; das Café, die Cafés. With no ending, sometimes with an umlaut: das Zimmer, die Zimmer; der Bruder, die Brüder. A rough guide: most feminine nouns take -n or -en. The good news is the article: in the plural it is always die, whatever the gender in the singular. 'Die Kurse sind voll.' A number usually stands without an article: 'zwei Brötchen'; with die you mean particular ones: 'die zwei Brötchen'. And the verb is plural: sind, haben, kommen.",
+        "es": "El alemán no forma la mayoría de los plurales con -s. Hay cinco modelos frecuentes, y el plural se aprende con cada sustantivo, igual que el artículo. Con -e: der Kurs, die Kurse; a menudo con diéresis: der Stuhl, die Stühle. Con -er y diéresis cuando es posible: das Buch, die Bücher. Con -n o -en: die Tasche, die Taschen; die Prüfung, die Prüfungen; los femeninos en -in añaden -nen: die Studentin, die Studentinnen. Con -s, sobre todo en palabras que vienen del inglés o de otras lenguas: das Handy, die Handys; das Café, die Cafés. Sin terminación, a veces con diéresis: das Zimmer, die Zimmer; der Bruder, die Brüder. Una pista: casi todos los femeninos llevan -n o -en. La buena noticia es el artículo: en plural siempre es die, sea cual sea el género en singular. 'Die Kurse sind voll.' Con un número normalmente no hay artículo: 'zwei Brötchen'; con die hablas de unos concretos: 'die zwei Brötchen'. Y el verbo va en plural: sind, haben, kommen."
       },
       "examples": [
         {
@@ -1646,8 +1646,8 @@
         "es": "La negación con nicht; nicht o kein"
       },
       "explanation": {
-        "en": "German has two words for not. kein negates a noun that would have ein or no article: 'Ich habe keine Zeit', 'Das ist kein Problem', 'Ich esse kein Fleisch.' nicht negates everything else: a verb, an adjective, a place, a name, or a noun with der, die, das or my. 'Ich bin nicht müde.' 'Ich wohne nicht in Köln.' 'Das ist nicht Paul.' Where does nicht go? It never goes before the conjugated verb, which stays in second position. In a short sentence nicht comes at the end: 'Ich komme nicht.' 'Paul arbeitet heute nicht.' It comes before an adjective after sein ('Der Kurs ist nicht teuer') and before a place ('nicht in Köln'). A good test: if you could say ein or nothing in the positive sentence, use kein; otherwise use nicht. Positive 'Ich habe Zeit', negative 'Ich habe keine Zeit'. Positive 'Ich bin müde', negative 'Ich bin nicht müde'.",
-        "es": "El alemán tiene dos palabras para 'no'. kein niega un sustantivo que llevaría ein o ningún artículo: 'Ich habe keine Zeit', 'Das ist kein Problem', 'Ich esse kein Fleisch.' nicht niega todo lo demás: un verbo, un adjetivo, un lugar, un nombre o un sustantivo con der, die, das o mein. 'Ich bin nicht müde.' 'Ich wohne nicht in Köln.' 'Das ist nicht Paul.' ¿Dónde va nicht? Nunca delante del verbo conjugado, que sigue en segunda posición; en español decimos 'yo no vivo', pero en alemán es 'Ich wohne nicht'. En una frase corta, nicht va al final: 'Ich komme nicht.' 'Paul arbeitet heute nicht.' Va delante de un adjetivo con sein ('Der Kurs ist nicht teuer') y delante de un lugar ('nicht in Köln'). Una prueba útil: si en la frase afirmativa podrías poner ein o nada, usa kein; si no, usa nicht. Afirmativa 'Ich habe Zeit', negativa 'Ich habe keine Zeit'. Afirmativa 'Ich bin müde', negativa 'Ich bin nicht müde'."
+        "en": "German has two words for not. kein negates a noun that would have ein, or no word at all in front of it, and is not a name: 'Ich habe keine Zeit', 'Das ist kein Problem', 'Ich esse kein Fleisch.' nicht negates everything else: a verb, an adjective, a place, a name, or a noun with der, die, das or my. 'Ich bin nicht müde.' 'Ich wohne nicht in Köln.' 'Das ist nicht Paul.' Where does nicht go? It never goes before the conjugated verb, which stays in second position. In a short sentence nicht comes at the end: 'Ich komme nicht.' 'Paul arbeitet heute nicht.' It comes before an adjective after sein ('Der Kurs ist nicht teuer') and before a place ('nicht in Köln'). A good test: look at the noun you are negating. If it has ein, or no word at all in front of it (Zeit, Fleisch), and it is not a name, use kein; with everything else (also mein Buch), nicht. Positive 'Ich habe Zeit', negative 'Ich habe keine Zeit'. Positive 'Ich bin müde', negative 'Ich bin nicht müde'.",
+        "es": "El alemán tiene dos palabras para 'no'. kein niega un sustantivo que llevaría ein, o ninguna palabra delante, y no es un nombre propio: 'Ich habe keine Zeit', 'Das ist kein Problem', 'Ich esse kein Fleisch.' nicht niega todo lo demás: un verbo, un adjetivo, un lugar, un nombre o un sustantivo con der, die, das o mein. 'Ich bin nicht müde.' 'Ich wohne nicht in Köln.' 'Das ist nicht Paul.' ¿Dónde va nicht? Nunca delante del verbo conjugado, que sigue en segunda posición; en español decimos 'yo no vivo', pero en alemán es 'Ich wohne nicht'. En una frase corta, nicht va al final: 'Ich komme nicht.' 'Paul arbeitet heute nicht.' Va delante de un adjetivo con sein ('Der Kurs ist nicht teuer') y delante de un lugar ('nicht in Köln'). Una prueba útil: mira el sustantivo que niegas. Si lleva ein, o no lleva ninguna palabra delante (Zeit, Fleisch) y no es un nombre propio, usa kein; con todo lo demás (también mein Buch), nicht. Afirmativa 'Ich habe Zeit', negativa 'Ich habe keine Zeit'. Afirmativa 'Ich bin müde', negativa 'Ich bin nicht müde'."
       },
       "examples": [
         {
@@ -2008,8 +2008,8 @@
         "es": "Verbos con cambio de vocal"
       },
       "explanation": {
-        "en": "A group of common verbs changes its vowel in the du and er, sie, es forms, and only there. The other forms stay regular. There are three patterns. a becomes ä: fahren, du fährst, er fährt; schlafen, du schläfst, er schläft. e becomes i: sprechen, du sprichst, er spricht; essen, du isst, er isst; nehmen, du nimmst, er nimmt (with a spelling change too); geben, er gibt. e becomes ie: lesen, du liest, er liest; sehen, du siehst, er sieht. The ich form never changes: ich fahre, ich spreche, ich lese. Neither do wir, ihr and sie or Sie: wir fahren, ihr sprecht. Notice du isst and du liest: because the stem already ends in s, du adds only -t. Spanish speakers know the idea from verbs like pedir (pido, pides): there too only some persons change. The vocabulary list shows the er form of every verb, so look there to see whether a verb changes.",
-        "es": "Un grupo de verbos muy frecuentes cambia la vocal en las formas de du y de er, sie, es, y solo ahí. Las demás formas son regulares. Hay tres modelos. a pasa a ä: fahren, du fährst, er fährt; schlafen, du schläfst, er schläft. e pasa a i: sprechen, du sprichst, er spricht; essen, du isst, er isst; nehmen, du nimmst, er nimmt (con un cambio de escritura); geben, er gibt. e pasa a ie: lesen, du liest, er liest; sehen, du siehst, er sieht. La forma de ich nunca cambia: ich fahre, ich spreche, ich lese. Tampoco cambian wir, ihr, sie ni Sie: wir fahren, ihr sprecht. Fíjate en du isst y du liest: como la raíz ya termina en s, du solo añade -t. La idea ya la conoces del español, de verbos como pedir (pido, pides, pedimos): también ahí cambian solo algunas personas. La lista de vocabulario da la forma de er de cada verbo; mírala para saber si un verbo cambia."
+        "en": "A group of common verbs changes its vowel in the du and er, sie, es forms, and only there. The other forms stay regular. There are three patterns. a becomes ä: fahren, du fährst, er fährt; schlafen, du schläfst, er schläft; au becomes äu in the same way: laufen, du läufst, er läuft. e becomes i: sprechen, du sprichst, er spricht; essen, du isst, er isst; nehmen, du nimmst, er nimmt (with a spelling change too); geben, er gibt. e becomes ie: lesen, du liest, er liest; sehen, du siehst, er sieht. The ich form never changes: ich fahre, ich spreche, ich lese. Neither do wir, ihr and sie or Sie: wir fahren, ihr sprecht. Notice du isst and du liest: because the stem already ends in s, du adds only -t. Spanish speakers know the idea from verbs like pedir (pido, pides): there too only some persons change. The vocabulary list shows the er form of every verb, so look there to see whether a verb changes.",
+        "es": "Un grupo de verbos muy frecuentes cambia la vocal en las formas de du y de er, sie, es, y solo ahí. Las demás formas son regulares. Hay tres modelos. a pasa a ä: fahren, du fährst, er fährt; schlafen, du schläfst, er schläft; au pasa a äu del mismo modo: laufen, du läufst, er läuft. e pasa a i: sprechen, du sprichst, er spricht; essen, du isst, er isst; nehmen, du nimmst, er nimmt (con un cambio de escritura); geben, er gibt. e pasa a ie: lesen, du liest, er liest; sehen, du siehst, er sieht. La forma de ich nunca cambia: ich fahre, ich spreche, ich lese. Tampoco cambian wir, ihr, sie ni Sie: wir fahren, ihr sprecht. Fíjate en du isst y du liest: como la raíz ya termina en s, du solo añade -t. La idea ya la conoces del español, de verbos como pedir (pido, pides, pedimos): también ahí cambian solo algunas personas. La lista de vocabulario da la forma de er de cada verbo; mírala para saber si un verbo cambia."
       },
       "examples": [
         {
@@ -2189,8 +2189,8 @@
         "es": "Expresiones de tiempo: um, am, von … bis; el verbo sigue en segunda posición"
       },
       "explanation": {
-        "en": "For clock times use um: 'um acht Uhr', 'um halb neun'. For days and parts of the day use am: 'am Montag', 'am Wochenende', 'am Abend'. For a period use von … bis: 'von neun bis zwölf'. Asking the time: 'Wie spät ist es?' or 'Wie viel Uhr ist es?' In everyday speech: 'Viertel nach acht' is 8:15, 'Viertel vor neun' is 8:45, and 'halb neun' is 8:30, because halb looks ahead to the next hour. Timetables use the 24-hour clock: 'achtzehn Uhr'. Now the word order. The conjugated verb is always the second element of a statement, but the first element does not have to be the subject. You can start with a time, and then the subject moves behind the verb: 'Am Montag arbeite ich.' 'Um acht Uhr beginnt der Kurs.' The same is true for heute, morgen, dann, zuerst and other words of time. Starting with a time is very common and sounds natural.",
-        "es": "Para la hora se usa um: 'um acht Uhr', 'um halb neun'. Para los días y las partes del día, am: 'am Montag', 'am Wochenende', 'am Abend'. Para un periodo, von … bis: 'von neun bis zwölf'. Para preguntar la hora: 'Wie spät ist es?' o 'Wie viel Uhr ist es?' En la lengua diaria: 'Viertel nach acht' son las 8:15, 'Viertel vor neun' las 8:45 y 'halb neun' las 8:30, porque halb mira a la hora siguiente: es 'media hora para las nueve'. Los horarios usan el reloj de 24 horas: 'achtzehn Uhr'. Ahora el orden de palabras. El verbo conjugado es siempre el segundo elemento de la frase, pero el primero no tiene por qué ser el sujeto. Puedes empezar con una expresión de tiempo, y entonces el sujeto pasa detrás del verbo: 'Am Montag arbeite ich.' 'Um acht Uhr beginnt der Kurs.' En español decimos 'el lunes yo trabajo'; en alemán 'el lunes trabajo yo'. Lo mismo vale para heute, morgen, dann, zuerst y otras palabras de tiempo. Empezar con el tiempo es muy frecuente y suena natural."
+        "en": "For clock times use um: 'um acht Uhr', 'um halb neun'. For days and parts of the day use am: 'am Montag', 'am Wochenende', 'am Abend'. One exception is the night: 'in der Nacht' (at night), a fixed phrase. For a period use von … bis: 'von neun bis zwölf'. Asking the time: 'Wie spät ist es?' or 'Wie viel Uhr ist es?' In everyday speech: 'Viertel nach acht' is 8:15, 'Viertel vor neun' is 8:45, and 'halb neun' is 8:30, because halb looks ahead to the next hour. Timetables use the 24-hour clock: 'achtzehn Uhr'. Now the word order. The conjugated verb is always the second element of a statement, but the first element does not have to be the subject. You can start with a time, and then the subject moves behind the verb: 'Am Montag arbeite ich.' 'Um acht Uhr beginnt der Kurs.' The same is true for heute, morgen, dann, zuerst and other words of time. Starting with a time is very common and sounds natural.",
+        "es": "Para la hora se usa um: 'um acht Uhr', 'um halb neun'. Para los días y las partes del día, am: 'am Montag', 'am Wochenende', 'am Abend'. Una excepción es la noche: con Nacht se dice 'in der Nacht' (por la noche), una expresión fija. Para un periodo, von … bis: 'von neun bis zwölf'. Para preguntar la hora: 'Wie spät ist es?' o 'Wie viel Uhr ist es?' En la lengua diaria: 'Viertel nach acht' son las 8:15, 'Viertel vor neun' las 8:45 y 'halb neun' las 8:30, porque halb mira a la hora siguiente: es 'media hora para las nueve'. Los horarios usan el reloj de 24 horas: 'achtzehn Uhr'. Ahora el orden de palabras. El verbo conjugado es siempre el segundo elemento de la frase, pero el primero no tiene por qué ser el sujeto. Puedes empezar con una expresión de tiempo, y entonces el sujeto pasa detrás del verbo: 'Am Montag arbeite ich.' 'Um acht Uhr beginnt der Kurs.' En español decimos 'el lunes yo trabajo'; en alemán 'el lunes trabajo yo'. Lo mismo vale para heute, morgen, dann, zuerst y otras palabras de tiempo. Empezar con el tiempo es muy frecuente y suena natural."
       },
       "examples": [
         {
@@ -15660,5 +15660,143 @@
       }
     ],
     "sublevel": "A1.1"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-a11-vorstellen-wg",
+      "theme": "sich-vorstellen",
+      "grammar": [
+        "g-pronouns-sein",
+        "g-present-regular"
+      ],
+      "format": "Nachricht an die WG",
+      "instructions": "Sie sind neu in einer WG. Schreiben Sie eine Nachricht an die Mitbewohner. Wie heißen Sie? Woher kommen Sie? Wo studieren Sie, und was studieren Sie? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You are new in a shared flat. Write a message to your flatmates. What is your name? Where do you come from? Where do you study, and what do you study? Write 60 to 70 words. Begin with 'Hallo' and end with 'Viele Grüße'.",
+        "es": "Eres nuevo en un piso compartido. Escribe un mensaje a tus compañeros de piso. ¿Cómo te llamas? ¿De dónde eres? ¿Dónde estudias y qué estudias? Escribe entre 60 y 70 palabras. Empieza con «Hallo» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-sprachen-tandem",
+      "theme": "herkunft-sprachen",
+      "grammar": [
+        "g-present-regular",
+        "g-w-questions"
+      ],
+      "format": "Nachricht an eine Tandempartnerin",
+      "instructions": "Sie suchen eine Tandempartnerin für Deutsch. Schreiben Sie an Lea. Woher kommen Sie? Welche Sprachen sprechen Sie? Was lernen Sie? Schreiben Sie auch zwei Fragen an Lea. Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Lea“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You are looking for a tandem partner for German. Write to Lea. Where do you come from? Which languages do you speak? What are you learning? Also write two questions for Lea. Write 60 to 70 words. Begin with 'Hallo Lea' and end with 'Viele Grüße'.",
+        "es": "Buscas una compañera de tándem para el alemán. Escribe a Lea. ¿De dónde eres? ¿Qué idiomas hablas? ¿Qué estás aprendiendo? Escribe también dos preguntas para Lea. Escribe entre 60 y 70 palabras. Empieza con «Hallo Lea» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-familienfoto",
+      "theme": "familie-freunde",
+      "grammar": [
+        "g-haben",
+        "g-possessive-mein-dein-ihr"
+      ],
+      "format": "Text zu einem Foto",
+      "instructions": "Sie zeigen im Deutschkurs ein Foto von Ihrer Familie. Schreiben Sie einen Text zum Foto. Wer ist auf dem Foto? Schreiben Sie zum Beispiel: „Das ist mein Bruder. Er ist 20.“ oder „Das ist meine Mutter. Sie wohnt in Lima.“ Haben Sie Geschwister? Schreiben Sie 60 bis 70 Wörter.",
+      "instructionsGloss": {
+        "en": "In your German class you show a photo of your family. Write a text to go with the photo. Who is in the photo? Write, for example: 'Das ist mein Bruder. Er ist 20.' or 'Das ist meine Mutter. Sie wohnt in Lima.' Do you have brothers or sisters? Write 60 to 70 words.",
+        "es": "En la clase de alemán enseñas una foto de tu familia. Escribe un texto para la foto. ¿Quién sale en la foto? Escribe, por ejemplo: «Das ist mein Bruder. Er ist 20.» o «Das ist meine Mutter. Sie wohnt in Lima.». ¿Tienes hermanos? Escribe entre 60 y 70 palabras."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-zimmer-nachbar",
+      "theme": "familie-freunde",
+      "grammar": [
+        "g-negation-nicht",
+        "g-possessive-mein-dein-ihr"
+      ],
+      "format": "Text über die WG",
+      "instructions": "Ihre Freundin Clara fragt: Wie ist die neue WG? Schreiben Sie eine Nachricht an Clara. Wer wohnt dort? Wie ist Ihr Zimmer? Was ist gut, und was ist nicht gut? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Clara“ und schreiben Sie am Ende „Liebe Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Clara asks what your new shared flat is like. Write Clara a message. Who lives there? What is your room like? What is good, and what is not good? Write 60 to 70 words. Begin with 'Liebe Clara' and end with 'Liebe Grüße'.",
+        "es": "Tu amiga Clara pregunta qué tal es el nuevo piso compartido. Escríbele un mensaje. ¿Quién vive allí? ¿Cómo es tu habitación? ¿Qué está bien y qué no está bien? Escribe entre 60 y 70 palabras. Empieza con «Liebe Clara» y termina con «Liebe Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-mein-tag",
+      "theme": "tagesablauf",
+      "grammar": [
+        "g-present-stem-change",
+        "g-time-expressions-inversion"
+      ],
+      "format": "Nachricht an einen Freund",
+      "instructions": "Ihr Freund Ben fragt: Wie ist dein Tag? Schreiben Sie eine Nachricht an Ben. Was machen Sie am Morgen? Wann ist Ihr Deutschkurs? Was essen Sie, und was lesen oder sehen Sie am Abend? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Ben“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Ben asks what your day is like. Write to Ben. What do you do in the morning? When is your German class? What do you eat, and what do you read or watch in the evening? Write 60 to 70 words. Begin with 'Hallo Ben' and end with 'Viele Grüße'.",
+        "es": "Tu amigo Ben pregunta cómo es tu día. Escríbele. ¿Qué haces por la mañana? ¿Cuándo es tu clase de alemán? ¿Qué comes y qué lees o ves por la noche? Escribe entre 60 y 70 palabras. Empieza con «Hallo Ben» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-lerntreffen",
+      "theme": "uni-alltag",
+      "grammar": [
+        "g-time-expressions-inversion",
+        "g-yes-no-questions"
+      ],
+      "format": "Nachricht an einen Kommilitonen",
+      "instructions": "Sie lernen gern zusammen. Schreiben Sie eine Nachricht an Tom. Er ist in Ihrem Kurs. Wann haben Sie Zeit? Wo ist ein guter Ort? Was lernen Sie? Fragen Sie auch: Hast du Zeit? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Tom“ und schreiben Sie am Ende „Bis bald“.",
+      "instructionsGloss": {
+        "en": "You like studying together. Write your fellow student Tom a message. When are you free? Where is a good place? What are you studying? Also ask: 'Hast du Zeit?' Write 60 to 70 words. Begin with 'Hallo Tom' and end with 'Bis bald'.",
+        "es": "Te gusta estudiar acompañado. Escribe un mensaje a tu compañero Tom. ¿Cuándo tienes tiempo? ¿Dónde hay un buen sitio? ¿Qué vais a estudiar? Pregunta también: «Hast du Zeit?». Escribe entre 60 y 70 palabras. Empieza con «Hallo Tom» y termina con «Bis bald»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-einkaufsliste",
+      "theme": "einkaufen-essen",
+      "grammar": [
+        "g-accusative-indefinite",
+        "g-haben"
+      ],
+      "format": "Nachricht an einen Mitbewohner",
+      "instructions": "Heute Abend kochen Sie mit Ihrem Mitbewohner Ali. Schreiben Sie eine Nachricht an Ali. Was haben Sie schon zu Hause? Was brauchen Sie noch? Wer kauft was? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Ali“ und schreiben Sie am Ende „Bis heute Abend“.",
+      "instructionsGloss": {
+        "en": "Tonight you are cooking with your flatmate Ali. Write Ali a message. What do you already have at home? What do you still need? Who buys what? Write 60 to 70 words. Begin with 'Hallo Ali' and end with 'Bis heute Abend'.",
+        "es": "Esta noche cocinas con tu compañero de piso Ali. Escríbele un mensaje. ¿Qué tienes ya en casa? ¿Qué te falta todavía? ¿Quién compra qué? Escribe entre 60 y 70 palabras. Empieza con «Hallo Ali» y termina con «Bis heute Abend»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-sekretariat",
+      "theme": "uni-alltag",
+      "grammar": [
+        "g-accusative-indefinite",
+        "g-w-questions"
+      ],
+      "format": "E-Mail an das Sekretariat",
+      "instructions": "Sie brauchen Informationen zum Deutschkurs. Schreiben Sie eine E-Mail an das Sekretariat. Sagen Sie, wer Sie sind. Fragen Sie: Wann ist der Kurs? Wo ist der Raum? Brauche ich ein Buch? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You need information about the German course. Write an email to the office. Say who you are. Ask: When is the course? Where is the room? Do I need a book? Write 60 to 70 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Necesitas información sobre el curso de alemán. Escribe un correo a la secretaría. Di quién eres. Pregunta: ¿cuándo es el curso?, ¿dónde está el aula?, ¿necesito un libro? Escribe entre 60 y 70 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    }
+  ]
 }

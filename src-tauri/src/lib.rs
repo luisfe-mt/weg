@@ -135,6 +135,8 @@ mod tests {
                 "attempts",
                 "cards",
                 "error_log",
+                "gate_results",
+                "gate_scores",
                 "known_lemmas",
                 "ledger",
                 "reviews",

@@ -1,10 +1,9 @@
-import { useRef, type FormEvent, type KeyboardEvent, type MouseEvent } from "react";
+import { useRef, type FormEvent, type KeyboardEvent } from "react";
+import { germanLetterKey } from "@/components/germanKeys";
+import { GermanLetters } from "@/components/GermanLetters";
 import { Button } from "@/components/ui/button";
 import type { L1 } from "@/ports/ai-gateway";
 import { TEXT } from "./messages";
-
-/** For keyboards without them. */
-const LETTERS = ["ä", "ö", "ü", "ß"];
 
 interface RetellProps {
   /** Kept by the block, so that going back to the text or a failed save does not lose it. */
@@ -24,18 +23,9 @@ export function Retell({ value, l1, saving, onChange, onSave }: RetellProps) {
     else field.current?.focus();
   }
 
-  function keyDown(event: KeyboardEvent) {
+  function keyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === "Enter" && event.ctrlKey && !event.repeat) submit(event);
-  }
-
-  function insert(letter: string, event: MouseEvent) {
-    const area = field.current;
-    if (!area) return;
-    // "ß" has no capital that the content would use.
-    const text = event.shiftKey && letter !== "ß" ? letter.toLocaleUpperCase("de") : letter;
-    area.setRangeText(text, area.selectionStart, area.selectionEnd, "end");
-    onChange(area.value);
-    area.focus();
+    else germanLetterKey(event);
   }
 
   return (
@@ -47,7 +37,7 @@ export function Retell({ value, l1, saving, onChange, onSave }: RetellProps) {
         ref={field}
         lang="de"
         aria-label="Your summary"
-        aria-describedby="retell-instruction"
+        aria-describedby="retell-instruction retell-letters"
         autoFocus
         rows={6}
         className="w-full rounded-md border border-muted-foreground bg-background p-3 text-2xl focus-visible:outline-2 focus-visible:outline-ring"
@@ -59,22 +49,7 @@ export function Retell({ value, l1, saving, onChange, onSave }: RetellProps) {
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={keyDown}
       />
-      <div role="group" aria-label="German letters" aria-describedby="retell-shift" className="flex gap-2">
-        {LETTERS.map((letter) => (
-          <Button
-            key={letter}
-            type="button"
-            variant="outline"
-            className="text-lg focus-visible:ring-ring"
-            onClick={(event) => insert(letter, event)}
-          >
-            {letter}
-          </Button>
-        ))}
-      </div>
-      <p id="retell-shift" lang={l1} className="text-muted-foreground">
-        {TEXT.shift[l1]}
-      </p>
+      <GermanLetters l1={l1} hintId="retell-letters" field={() => field.current} />
       <Button type="submit" size="lg" className="focus-visible:ring-ring" aria-disabled={saving}>
         Save summary (Ctrl+Enter)
       </Button>

@@ -707,7 +707,7 @@ describe("WriteBlock: the task", () => {
     setup();
     expect(screen.getByText(task.instructions)).toHaveAttribute("lang", "de");
     expect(field()).toHaveFocus();
-    expect(field()).toHaveAccessibleDescription(task.instructions);
+    expect(field()).toHaveAccessibleDescription(expect.stringContaining(task.instructions));
 
     expect(screen.queryByText(task.instructionsGloss.es)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Show translation" }));
@@ -771,6 +771,7 @@ describe("WriteBlock: the task", () => {
     // AltGr is Ctrl with Alt, and types its own letters.
     fireEvent.keyDown(field(), { key: "u", altKey: true, ctrlKey: true });
     expect(field()).toHaveValue("öÜäÖß");
+    expect(field()).toHaveAccessibleDescription(/pulsa Alt izquierdo/);
   });
 
   it("asks for a text instead of checking an empty one", async () => {

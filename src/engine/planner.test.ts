@@ -361,8 +361,8 @@ describe("write tasks", () => {
 
 describe("a sublevel without write tasks", () => {
   it("has four blocks that fill the daily minutes", () => {
-    const without = listSublevels().filter((s: Sublevel) => !s.writeTasks?.length);
-    expect(without.length).toBeGreaterThan(0);
+    // Every sublevel in curriculum/ has tasks now; the planner still copes with an empty list.
+    const without = listSublevels().map((s: Sublevel) => ({ ...s, writeTasks: [] }));
     for (const sublevel of without) {
       const p = plan({ sublevel });
       expect(kinds(p)).toEqual(NO_WRITE);

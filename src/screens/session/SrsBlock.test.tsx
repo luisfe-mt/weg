@@ -453,6 +453,7 @@ describe("SrsBlock, typing the German", () => {
   it("types the German letters with the buttons and with Alt", async () => {
     await reviewing(kalt);
     const input = field();
+    expect(input).toHaveAccessibleDescription(/press left Alt/);
     fireEvent.change(input, { target: { value: "Mdchen" } });
     input.setSelectionRange(1, 1);
     button("ä").focus();
