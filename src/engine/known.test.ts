@@ -4,9 +4,11 @@ import { describe, expect, it } from "vitest";
 import { loadLemmaData } from "../../scripts/lib/lemma.mjs";
 import { getSublevel, listSublevels } from "../content/curriculum";
 import type { Card } from "../ports/card-store";
+import { createFixedClock } from "../test/fakes/clock";
 import { createCardStore, createKnownLemmas } from "../test/fakes/stores";
 import { checkCoverage, isShowable } from "./coverage";
 import { updateKnownWords } from "./known";
+import { cardsFor, review } from "./scheduler";
 
 const sublevels = listSublevels();
 const a22 = getSublevel("A2.2");
@@ -67,6 +69,34 @@ describe("updateKnownWords", () => {
     const known = await deps.known.all();
     expect(known.has("Zollstock")).toBe(true);
     expect(known.has("Quitte")).toBe(false);
+  });
+
+  it("keeps a word that was learned and then answered wrong", async () => {
+    const deps = stores();
+    await deps.cards.save([{ ...card("v-1", "Zollstock", "relearning"), lapses: 1 }]);
+    await updateKnownWords(a22, sublevels, deps);
+    expect((await deps.known.all()).has("Zollstock")).toBe(true);
+  });
+
+  it("follows a correction from C1.2 to A2.2 and back, and keeps what the learner answered", async () => {
+    const deps = stores();
+    const c12 = getSublevel("C1.2");
+    const clock = createFixedClock();
+    await updateKnownWords(c12, sublevels, deps);
+    const atC12 = await deps.known.all();
+
+    // A card for a C1.2 word, answered right until it is learned.
+    const item = c12.vocabulary.find((v) => !atC12.has(v.lemma))!;
+    const made = cardsFor(item, clock).find((c) => c.direction === "production")!;
+    const answered = review(made, "easy", clock, { item, answeredBy: "self" }).card;
+    await deps.cards.save([answered]);
+
+    await updateKnownWords(a22, sublevels, deps);
+    expect(await deps.known.all()).toEqual(new Set([...lemmasOf("A1.1", "A1.2", "A2.1"), item.lemma]));
+    expect(await deps.cards.all()).toEqual([answered]);
+
+    await updateKnownWords(c12, sublevels, deps);
+    expect(await deps.known.all()).toEqual(new Set([...atC12, item.lemma]));
   });
 
   it("can be run again", async () => {
