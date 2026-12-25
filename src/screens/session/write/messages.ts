@@ -1,10 +1,10 @@
 // Explanations and messages of the write block, in the learner's language. Labels and buttons are
 // English, and are written where they are used.
 import type { L1 } from "@/ports/ai-gateway";
-import { PROVIDER_PROBLEMS, type Failure } from "../../provider-problem";
+import type { CoachFailure } from "@/ports/session";
+import { PROVIDER_PROBLEMS } from "../../provider-problem";
 
-/** Why the Coach gave no answer. "settings": the offline setting could not be read. */
-export type CoachFailure = Failure | "settings" | "failed";
+export type { CoachFailure };
 
 type Words = Record<L1, string>;
 
@@ -25,6 +25,10 @@ export const TEXT = {
   draftUnread: {
     en: "The text you wrote earlier could not be loaded. It is still saved.",
     es: "No se ha podido cargar el texto que escribiste antes. Sigue guardado.",
+  },
+  draftNotKept: {
+    en: "What you type cannot be saved right now. Copy your text somewhere before closing Weg.",
+    es: "Ahora no se puede guardar lo que escribes. Copia tu texto en otro sitio antes de cerrar Weg.",
   },
   empty: { en: "Write something first.", es: "Primero escribe algo." },
   checking: { en: "Checking your text…", es: "Revisando tu texto…" },

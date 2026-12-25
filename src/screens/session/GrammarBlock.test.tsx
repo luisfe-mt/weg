@@ -63,6 +63,11 @@ const answer = (...values: string[]) => {
 };
 const feedback = () => screen.getByRole("status").textContent;
 const start = () => click("Start drills");
+/** The error log once a mistake, which is written a moment after the answer, has had its turn. */
+const logged = async (services: Services) => {
+  await act(async () => {});
+  return services.errors.list();
+};
 
 describe("GrammarBlock, the explanation", () => {
   it.each(["en", "es"] as const)("teaches the point in %s", (l1) => {
@@ -127,7 +132,7 @@ describe("GrammarBlock, the drills", () => {
     start();
     answer("Ich bleibe, weil ich habe Zeit.");
     expect(feedback()).toBe(`Not right.Answer: ${sentence}`);
-    expect(await services.errors.list()).toEqual([
+    expect(await logged(services)).toEqual([
       {
         at: "2026-01-15T09:00:00.000Z",
         source: "drill",
@@ -140,11 +145,11 @@ describe("GrammarBlock, the drills", () => {
     ]);
     // A second Enter on a checked drill does not check or log it again.
     enter();
-    expect(await services.errors.list()).toHaveLength(1);
+    expect(await logged(services)).toHaveLength(1);
     click("Next drill");
     expect(feedback()).toBe("");
     answer("Gut");
-    expect(await services.errors.list()).toHaveLength(1);
+    expect(await logged(services)).toHaveLength(1);
   });
 
   it("shows and logs a missing comma, and calls it nearly right", async () => {
@@ -152,7 +157,7 @@ describe("GrammarBlock, the drills", () => {
     start();
     answer("Ich bleibe weil ich Zeit habe.");
     expect(feedback()).toBe(`Nearly right.A comma is missing.Answer: ${sentence}`);
-    expect(await services.errors.list()).toMatchObject([{ tags: ["punctuation"], right: sentence }]);
+    expect(await logged(services)).toMatchObject([{ tags: ["punctuation"], right: sentence }]);
     click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 drill, 0 right");
   });
@@ -170,7 +175,7 @@ describe("GrammarBlock, the drills", () => {
     start();
     answer("ich bleibe, weil ich zeit habe");
     expect(feedback()).toBe(`Nearly right.Check the capitals and punctuation.Answer: ${sentence}`);
-    expect(await services.errors.list()).toEqual([]);
+    expect(await logged(services)).toEqual([]);
     click("Finish block");
     expect(onDone).toHaveBeenCalledWith("1 drill, 0 right");
   });
@@ -181,7 +186,7 @@ describe("GrammarBlock, the drills", () => {
     enter();
     answer("   ");
     expect(feedback()).toBe("");
-    expect(await services.errors.list()).toEqual([]);
+    expect(await logged(services)).toEqual([]);
   });
 
   it("does not let a held Enter key skip the feedback or the explanation", () => {
@@ -235,7 +240,7 @@ describe("GrammarBlock, gaps in the sentence", () => {
         expect(feedback()).toBe("Correct.");
         click(i === 3 ? "Finish block" : "Next drill");
       });
-      expect(await services.errors.list()).toEqual([]);
+      expect(await logged(services)).toEqual([]);
       unmount();
     }
   });
@@ -246,7 +251,7 @@ describe("GrammarBlock, gaps in the sentence", () => {
     start();
     answer("er");
     expect(feedback()).toBe("Not right.Answer: neuen");
-    expect(await services.errors.list()).toMatchObject([{ wrong: "er", right: "neuen" }]);
+    expect(await logged(services)).toMatchObject([{ wrong: "er", right: "neuen" }]);
   });
 
   it("accepts the ending or the whole word in every glued gap of the curriculum, and no other", () => {
@@ -295,7 +300,24 @@ describe("GrammarBlock, gaps in the sentence", () => {
     answer("am größten", mark);
     expect(feedback()).toBe("");
     expect(fields()[1]).toHaveFocus();
-    expect(await services.errors.list()).toEqual([]);
+    expect(await logged(services)).toEqual([]);
+  });
+
+  it("logs a mistake once when the block is opened again, and another one still", async () => {
+    const grammar = withDrills(transform(sentence), transform("Gut"));
+    const services = createFakeServices();
+    const first = show({ grammar, services });
+    start();
+    answer("falsch");
+    expect(await logged(services)).toHaveLength(1);
+    first.unmount();
+    show({ grammar, services });
+    start();
+    for (let drill = 0; drill < 2; drill++) {
+      answer("anders falsch");
+      if (drill === 0) click("Next drill");
+    }
+    expect((await logged(services)).map((e) => e.right).sort()).toEqual(["Gut", sentence].sort());
   });
 
   it("does not let ? in one gap pass when the other holds the whole answer", async () => {
@@ -303,7 +325,7 @@ describe("GrammarBlock, gaps in the sentence", () => {
     start();
     answer("am größten", "?");
     expect(feedback()).toBe("Not right.Answer: am größten");
-    expect(await services.errors.list()).toMatchObject([{ wrong: "am größten ?" }]);
+    expect(await logged(services)).toMatchObject([{ wrong: "am größten ?" }]);
   });
 
   // Every listed answer of every `complete` drill, typed gap by gap, is correct.
@@ -483,6 +505,6 @@ describe("GrammarBlock, when something is missing or fails", () => {
     fireEvent.keyDown(button("Next drill"), { key: "Escape" });
     click("Leave session");
     expect(onExit).toHaveBeenCalled();
-    expect(await services.errors.list()).toHaveLength(1);
+    expect(await logged(services)).toHaveLength(1);
   });
 });

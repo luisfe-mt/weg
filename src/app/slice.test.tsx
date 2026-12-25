@@ -389,8 +389,50 @@ describe.each([
     await atBlock("Grammar");
     expect(screen.getByText(/Block 2 of 5/)).toBeInTheDocument();
     expect((await again.settings.get("sessionProgress"))?.secondsDone).toBe(120);
-    // The visit that was cut off left no entry (#146).
-    expect((await again.ledger.list()).map((e) => e.skill)).not.toContain("grammar");
+    // The visit that was cut off is booked on the next start.
+    expect((await again.ledger.list()).filter((e) => e.skill === "grammar").map((e) => e.seconds)).toEqual([120]);
+  });
+
+  it("loses neither the text, the hints nor the time when the window is closed while writing", async () => {
+    const world = build();
+    const first = open(world.services);
+    await toWriting(world);
+    await atBlock("Reading");
+    await press("Finish without summary");
+    await press("Continue");
+    await atBlock("Speaking");
+    for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    await press("Continue");
+    await atBlock("Writing");
+    await spend(world, 2);
+    const box = () => screen.getByRole("textbox", { name: "Your text" });
+    fireEvent.change(box(), { target: { value: WRITTEN } });
+    await press(/^Submit/);
+    await screen.findByRole("heading", { name: "Feedback" }, SLOW);
+    const logged = (await world.services.errors.list()).length;
+    // Typed after the check, and never submitted.
+    fireEvent.change(box(), { target: { value: `${WRITTEN} Danke.` } });
+    await act(() => new Promise<void>((done) => setTimeout(done, 20)));
+    await settled(world.services);
+    first.container.remove();
+
+    const again = world.reopen();
+    open(again);
+    await press("Resume");
+    await waitFor(() => expect(box()).toHaveValue(`${WRITTEN} Danke.`), SLOW);
+    expect(screen.getByRole("heading", { name: "Feedback" })).toBeInTheDocument();
+    expect(await again.errors.list()).toHaveLength(logged);
+    expect((await again.attempts.list()).map((a) => a.response)).toContain(`${WRITTEN} Danke.`);
+    expect((await again.ledger.list()).filter((e) => e.skill === "writing").map((e) => e.seconds)).toEqual([120]);
+
+    await press("Finish block");
+    await press("Continue");
+    await atBlock("Session done");
+    const done = within(screen.getByRole("list")).getAllByRole("listitem");
+    expect(done.map((item) => item.textContent!.split(":")[0])).toEqual(["Words", "Grammar", "Reading", "Speaking", "Writing"]);
+    expect(done[0]).toHaveTextContent(/Words: \d+ reviews/);
+    // The line is about the text submitted last, which was checked.
+    expect(done[4]).toHaveTextContent(/Writing: \d+ words, \d corrections?/);
   });
 
   it("brings the written text back after leaving the writing block", async () => {

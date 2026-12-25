@@ -55,6 +55,18 @@ function lessonIndexOf(sublevel: Sublevel, ledger: readonly LedgerEntry[], clock
   return lesson;
 }
 
+/**
+ * A text shorter than this, never checked, does not use up its writing task: a pause saves whatever
+ * is in the box.
+ */
+export const MIN_WRITTEN_WORDS = 10;
+
+export function countWords(text: string): number {
+  return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
+}
+
+const isWritten = (attempt: Attempt) => attempt.feedback !== null || countWords(attempt.response) >= MIN_WRITTEN_WORDS;
+
 export interface LessonInput {
   /** From `currentSublevel`. */
   sublevel: Sublevel;
@@ -96,7 +108,7 @@ export function todaysLesson(input: LessonInput): TodaysLesson {
     clock,
     history: {
       ledger,
-      written: attempts.filter((a) => a.kind === "writing" && a.sublevelId === sublevel.id),
+      written: attempts.filter((a) => a.kind === "writing" && a.sublevelId === sublevel.id && isWritten(a)),
       progress,
     },
   });

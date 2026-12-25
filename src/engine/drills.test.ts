@@ -1,8 +1,9 @@
+import type { ErrorEntry } from "../ports/error-log";
 import { describe, expect, it } from "vitest";
 import { getSublevel, listSublevels } from "../content/curriculum";
 import type { Drill, GrammarPoint } from "../content/types";
 import { createFixedClock } from "../test/fakes/clock";
-import { checkDrill, drillSet, grammarForLesson, type PointDrill } from "./drills";
+import { checkDrill, drillSet, grammarForLesson, type PointDrill, isLoggedToday } from "./drills";
 
 const a22 = getSublevel("A2.2");
 const weil = a22.grammar.find((p) => p.id === "g-subordinate-weil")!;
@@ -288,5 +289,32 @@ describe("every drill in the curriculum", () => {
           .map((answer) => `${d.grammarPointId}: ${answer}`),
       );
     expect(unexpected).toEqual([]);
+  });
+});
+
+describe("isLoggedToday", () => {
+  const clock = createFixedClock();
+  const error: ErrorEntry = {
+    at: "2026-01-15T09:00:00.000Z",
+    source: "drill",
+    sublevelId: "A2.2",
+    tags: [],
+    grammarPointId: "g",
+    wrong: "er",
+    right: "neuen",
+  };
+
+  it("knows the same answer of the same point from today, whatever was typed", () => {
+    expect(isLoggedToday(error, [{ ...error, wrong: "es", at: "2026-01-15T07:00:00.000Z" }], clock)).toBe(true);
+  });
+
+  it.each([
+    ["nothing", []],
+    ["another answer", [{ ...error, right: "neue" }]],
+    ["another point", [{ ...error, grammarPointId: "h" }]],
+    ["a card", [{ ...error, source: "srs" as const }]],
+    ["yesterday", [{ ...error, at: "2026-01-14T09:00:00.000Z" }]],
+  ])("does not with %s in the log", (_name, log) => {
+    expect(isLoggedToday(error, log, clock)).toBe(false);
   });
 });
