@@ -10924,9 +10924,9 @@
         ]
       },
       "example": {
-        "de": "Wir mahnen die Zahlung zum zweiten Mal an.",
-        "en": "We are sending the second reminder for the payment.",
-        "es": "Reclamamos el pago por segunda vez."
+        "de": "Die Firma mahnt mich zum zweiten Mal, die Rechnung zu bezahlen.",
+        "en": "The company is reminding me for the second time to pay the bill.",
+        "es": "La empresa me reclama por segunda vez que pague la factura."
       },
       "sublevel": "B2.2",
       "frequencyRank": 3603

@@ -197,6 +197,17 @@ export function candidates(token, data, { sentenceInitial = false } = {}) {
   return [];
 }
 
+/**
+ * The separable verbs built on `lemma` that `text` splits: "Er winkt mir zu." uses zuwinken,
+ * not winken. Any prefix counts, also for a verb the tables lack (anmahnen).
+ */
+export function otherSeparableVerbs(text, lemma, data) {
+  const built = new Set([...SEPARABLE_PREFIXES].map((prefix) => prefix + lemma));
+  return clausesOf(text).flatMap((clauses) =>
+    [...splitVerbs(clauses, built, data).joined.values()].flatMap((verbs) => verbs.filter((v) => built.has(v))),
+  );
+}
+
 /** Rank of a vocabulary lemma, or UNRANKED. "Sie" falls back to "sie". */
 export function rankOf(lemma, data) {
   return (data.lemmas.get(lemma) ?? data.lemmas.get(lower(lemma)))?.rank ?? UNRANKED;
