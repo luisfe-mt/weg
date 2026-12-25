@@ -1,6 +1,6 @@
 import type { L1 } from "./ai-gateway";
 import type { IsoTime } from "./clock";
-import type { OpenVisit, SessionProgress, WritingState } from "./session";
+import type { GateRun, OpenVisit, SessionProgress, WritingState } from "./session";
 
 /** Non-secret settings and small pieces of state. API keys never go here (ADR 0003). */
 export interface Settings {
@@ -16,6 +16,7 @@ export interface Settings {
   /** The visit to a block that has not been booked yet; null when there is none. */
   openVisit: OpenVisit | null;
   writing: WritingState;
+  gateRun: GateRun;
   /** specVersion last seen per sublevel id. */
   specVersionsSeen: Record<string, number>;
 }

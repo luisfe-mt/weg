@@ -385,6 +385,13 @@ describe("settings store", () => {
         ],
       },
     },
+    gateRun: {
+      sublevelId: "A2.2",
+      gateId: "gate-a2-2",
+      tasks: {
+        w: { startedAt: AT, handedInAt: AT, text: NASTY, keyed: { q: NASTY }, plays: 2, recordings: [{ path: NASTY }, { path: "p", text: NASTY, confidence: "unsure", confirmed: false }] },
+      },
+    },
     specVersionsSeen: { "A2.2": 3 },
   };
 

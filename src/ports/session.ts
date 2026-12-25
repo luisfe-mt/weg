@@ -1,4 +1,4 @@
-import type { AiFailureKind } from "./ai-gateway";
+import type { AiFailureKind, TranscriptConfidence } from "./ai-gateway";
 import type { IsoTime } from "./clock";
 import type { ErrorTag } from "./error-log";
 
@@ -102,4 +102,35 @@ export interface WritingState {
     coachFailure?: CoachFailure;
     toolFailed: boolean;
   };
+}
+
+/** One take of a speaking task. Takes are only added: the gate allows no second try. */
+export interface GateRecording {
+  path: string;
+  /** Absent until the recogniser has answered. */
+  text?: string;
+  confidence?: TranscriptConfidence;
+  /** The learner's word on whether the transcript is what they said; absent while not asked. */
+  confirmed?: boolean;
+}
+
+export interface GateTaskRun {
+  /** The task's clock runs from here, whether or not the app is open. */
+  startedAt: IsoTime;
+  handedInAt?: IsoTime;
+  /** The writing answer. */
+  text?: string;
+  /** Reading and listening: the answer per item id. */
+  keyed?: Record<string, string>;
+  /** How often the listening text was played. */
+  plays?: number;
+  recordings?: GateRecording[];
+}
+
+/** A sitting of a gate as far as it has got, so that it survives closing the app. */
+export interface GateRun {
+  sublevelId: string;
+  gateId: string;
+  /** By task id; only tasks that were started. */
+  tasks: Record<string, GateTaskRun>;
 }
