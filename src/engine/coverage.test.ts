@@ -20,6 +20,7 @@ const tables: CoverageTables = {
     ["rufen", lemma("verb")],
     ["an", lemma("prep")],
     ["anrufen", lemma("verb")],
+    ["ansein", lemma("verb")],
     ["auf", lemma("prep")],
     ["aufstehen", lemma("verb")],
     ["stehen", lemma("verb")],
