@@ -5,6 +5,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadLemmaData, type LemmaData } from "../../scripts/lib/lemma.mjs";
+import type { Sublevel } from "../../src/content/types.ts";
 import { wordsTaughtBy } from "../../src/engine/phrases.ts";
 
 export const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -70,9 +71,9 @@ export interface GateTask {
 }
 export interface Spec {
   id: string;
-  cefrLevel: string;
-  themes: Array<{ id: string; title: Explanation & { de?: string } }>;
-  grammar: Array<{ id: string; title: Explanation & { de?: string } }>;
+  cefrLevel: "A1" | "A2" | "B1" | "B2" | "C1";
+  themes: Array<{ id: string; title: Explanation & { de: string } }>;
+  grammar: Array<{ id: string; title: Explanation & { de: string } }>;
   vocabulary: Array<{ lemma: string; themes?: string[] }>;
   talkScenarios: Array<{ id: string; situation: Explanation }>;
   gate: { tasks: GateTask[]; rubrics: Rubric[] };
@@ -92,6 +93,10 @@ export function loadSpecs(): Map<string, Spec> {
   }
   return specs;
 }
+
+/** The specs in path order, as the app's engine takes them. `npm run validate` checks the files. */
+export const curriculum = (specs: Map<string, Spec>): Sublevel[] =>
+  LEVELS.flatMap((id) => (specs.get(id) as unknown as Sublevel | undefined) ?? []);
 
 /** A prompt file: front matter (role, version) and the system prompt body. */
 export interface Prompt {

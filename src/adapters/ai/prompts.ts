@@ -72,6 +72,7 @@ const turns: { [R in Role]: (input: RoleInputs[R]) => Message[] } = {
       allowedWords: input.allowedWords,
       draft: input.draft,
       replaceWords: input.replaceWords,
+      lengthProblem: input.lengthProblem,
     }),
   ],
   examiner: ({ sublevel, skill, task, rubric, response }) => [

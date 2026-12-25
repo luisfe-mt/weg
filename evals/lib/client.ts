@@ -28,6 +28,11 @@ export interface Reply {
   tokens: number;
 }
 
+/** The provider refused this one request for its size; asking it again would be refused again. */
+export class RequestTooLarge extends Error {
+  override name = "RequestTooLarge";
+}
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 // Roughly 3.5 characters per token for German and JSON; enough to plan the minute window.
 const estimate = (messages: Message[], maxTokens: number) => Math.ceil(messages.reduce((s, m) => s + m.content.length, 0) / 3.5) + maxTokens;
@@ -75,9 +80,15 @@ export class RateLimitedClient {
    * A call whose reply must be a JSON object the caller accepts. Like the app gateway (ARCHITECTURE.md),
    * an invalid reply is retried once; a second invalid reply is returned as undefined and counts as a failure.
    */
-  async chatJson(messages: Message[], maxTokens: number, accept: (o: Record<string, unknown>) => boolean = () => true): Promise<Record<string, unknown> | undefined> {
+  async chatJson(
+    messages: Message[],
+    maxTokens: number,
+    accept: (o: Record<string, unknown>) => boolean = () => true,
+    // Which time these messages are asked anew: a cached reply answers only the same time.
+    turn = 0,
+  ): Promise<Record<string, unknown> | undefined> {
     for (let attempt = 0; attempt < 2; attempt++) {
-      const parsed = parseJsonObject((await this.chat(messages, maxTokens, attempt)).content);
+      const parsed = parseJsonObject((await this.chat(messages, maxTokens, turn * 2 + attempt)).content);
       if (parsed && accept(parsed)) return parsed;
     }
     return undefined;
@@ -129,6 +140,12 @@ export class RateLimitedClient {
         const retryAfter = Number(res.headers.get("retry-after"));
         await sleep(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 + 250 : 2000 * 2 ** attempt);
         continue;
+      }
+      if (res.status === 413) {
+        const body = await res.text();
+        // The daily cap ends a run, whatever status it comes with: the case would pass tomorrow.
+        if (/per day|TPD|RPD/i.test(body)) throw new Error(`daily limit reached for ${this.model.id}: ${body.slice(0, 200)}`);
+        throw new RequestTooLarge(`${this.model.id}: HTTP 413: ${body.slice(0, 200)}`);
       }
       const json = (await res.json()) as {
         choices?: Array<{ message?: { content?: string } }>;

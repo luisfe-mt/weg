@@ -1,7 +1,7 @@
 // Gets the reading block its text. The engine (getTodaysText) decides which text may be shown; this
 // only gathers what it needs, keeps to one text a day and notes why no new one was made.
 import { listSublevels } from "@/content/curriculum";
-import type { CefrLevel, GrammarPoint, Sublevel, VocabularyItem } from "@/content/types";
+import type { GrammarPoint, Sublevel, VocabularyItem } from "@/content/types";
 import { getTodaysText, type TodaysText } from "@/engine/reading";
 import { todaysNewLemmas } from "@/engine/scheduler";
 import type { AiGateway } from "@/ports/ai-gateway";
@@ -9,10 +9,6 @@ import type { LemmaTables } from "@/ports/lemma-source";
 import type { SessionPlan } from "@/ports/session";
 import type { Services } from "../types";
 import { failureOf, type Failure } from "../../provider-problem";
-
-/** About the middle length of the texts the Generator's eval score was measured on, per level. */
-export const TEXT_WORDS: Record<CefrLevel, number> = { A1: 50, A2: 80, B1: 110, B2: 120, C1: 125 };
-const TEXT_TYPE = "description";
 
 export interface Reading {
   result: TodaysText;
@@ -87,8 +83,6 @@ export async function loadReading(
         theme,
         grammar,
         newLemmas: todaysNewLemmas(cards, reviews, services.clock),
-        textType: TEXT_TYPE,
-        words: TEXT_WORDS[sublevel.cefrLevel],
         signal,
       },
       { ai, lemmas: { load: async () => tables }, known: services.known, texts: services.texts, clock: services.clock },

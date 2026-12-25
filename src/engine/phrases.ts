@@ -18,9 +18,13 @@ export function wordsTaughtBy(lemma: string, tables: Tables): string[] {
   return words
     .filter((word) => !PLACEHOLDERS.has(word.toLocaleLowerCase("de")))
     .flatMap((word) => {
+      const lower = word.toLocaleLowerCase("de");
+      // "Wie" opens a phrase and is the word "wie". Kept with its capital it would be a word of
+      // its own, one that takes endings: "Wie" plus "se" made "Wiese" known.
+      if (!tables.lemmas.has(word) && !tables.forms.has(word) && tables.lemmas.has(lower)) return [lower];
       // The "s" of "Wie geht's" is in the tables as a form of sausages and share prospectuses.
       if (word.length === 1 || tables.lemmas.has(word)) return [word];
-      const bases = [word, word.toLocaleLowerCase("de")].flatMap(
+      const bases = [word, lower].flatMap(
         (spelling) => tables.forms.get(spelling) ?? (tables.lemmas.has(spelling) ? [spelling] : []),
       );
       const rank = (base: string) => tables.lemmas.get(base)?.rank ?? Infinity;

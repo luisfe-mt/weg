@@ -139,6 +139,12 @@ describe("checkCoverage", () => {
     });
   });
 
+  it("takes a declared name for one even when it ends in a noun, also in the genitive", () => {
+    const result = checkCoverage("ich Annas Semesterticket", new Set(["ich"]), tables, new Set(["Anna", "Semesterticket"]));
+    expect(result).toMatchObject({ tokenCount: 1, names: ["Annas", "Semesterticket"] });
+    expect(checkCoverage("ich Annax", new Set(["ich"]), tables, new Set(["Anna"])).unknown).toHaveLength(1);
+  });
+
   it.each([
     ["Uniticket", 1], // 3 letters before the noun
     ["Exticket", 0], // 2 letters before it
@@ -221,6 +227,11 @@ describe("parity with scripts/lib/lemma.mjs", () => {
   it("takes a base word for itself, not for the verb it is also a form of, in both", () => {
     const small = table({ schon: ["adv"], schonen: ["verb"] }, { schon: ["schon", "schonen"], schone: ["schonen"] });
     expect(unknownInBoth("schone", ["schon"], small)).toEqual(["schonen"]);
+  });
+
+  it("accepts an ending when the two words share only one of their base words, in both", () => {
+    const small = table({ lehren: ["verb"], leeren: ["verb"] }, { Lehrer: ["lehren"], Lehrern: ["leeren", "lehren"] });
+    expect(unknownInBoth("den Lehrern", ["den", "Lehrer"], small)).toEqual([]);
   });
 
   it("accepts an ending when the tables file both words under one base word, in both", () => {

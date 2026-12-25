@@ -1,4 +1,4 @@
-import type { IsoTime } from "./clock";
+import type { IsoTime } from "./clock.ts";
 
 /** The tags of schemas/gold-correction.schema.json. "style" is acceptable German, never an error. */
 export type ErrorTag =

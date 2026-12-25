@@ -19,6 +19,13 @@ import { createFakeSpeech } from "@/test/fakes/speech";
 import { createServices } from "./services";
 import { ServicesContext } from "./ServicesContext";
 
+// Which roles have an admitted model is for the evals to say, and lesson 1 has to work either way.
+vi.mock("@/adapters/ai/allowed-models.json", async () => {
+  const { loadPrompt } = await import("@/adapters/ai/prompts");
+  const entry = (role: "generator" | "coach") => ({ promptVersion: loadPrompt(role).version, models: [{ model: "test-model" }] });
+  return { default: { generator: entry("generator"), coach: entry("coach") } };
+});
+
 // Written for this test: every word is taught before A2.2 or is too common to matter.
 const TEXT = `Ich wohne im Wohnheim. Meine Küche ist klein, aber ich habe einen Balkon. Heute habe ich
 Fieber und Halsschmerzen. Ich rufe in der Praxis an und bekomme einen Termin beim Arzt. Dann gehe ich

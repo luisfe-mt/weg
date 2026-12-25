@@ -1,5 +1,6 @@
 // @vitest-environment node
-// Node, to read the real word tables through the script's loader.
+// Node, to read the real curriculum, word tables and name list from disk.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { loadLemmaData } from "../../scripts/lib/lemma.mjs";
 import { getSublevel, listSublevels } from "../content/curriculum";
@@ -11,9 +12,11 @@ import { createFixedClock } from "../test/fakes/clock";
 import { createCardStore, createKnownLemmas, createLemmaSource, createTextStore } from "../test/fakes/stores";
 import { updateKnownWords } from "./known";
 import { getTodaysText } from "./reading";
-import { listedWords, MAX_LISTED_WORDS } from "./text-request";
+import { listedWords, MAX_LISTED_WORDS, measureText, parseNames, textRequest, TEXT_WORDS } from "./text-request";
 
 const tables = loadLemmaData();
+const prompt = readFileSync("prompts/generator.md", "utf8").replace(/\r\n/g, "\n");
+const names = parseNames(readFileSync("data/names/de-names.tsv", "utf8"));
 const sublevels = listSublevels();
 const NEW_PER_DAY = 10;
 const CLOSED_CLASS = ["article", "pronoun", "preposition", "conjunction", "particle"];
@@ -54,8 +57,6 @@ async function ask(sublevel: Sublevel, learned: readonly string[], newLemmas: re
       theme: sublevel.themes[0]!,
       grammar: sublevel.grammar[0]!,
       newLemmas,
-      textType: "description",
-      words: 80,
     },
     { ai, known, texts: createTextStore(), lemmas: createLemmaSource(tables), clock: createFixedClock() },
   );
@@ -178,5 +179,74 @@ describe("the Generator's word list", () => {
     expect(request.allowedWords.filter((w) => !knows.has(w))).toEqual([]);
     expect(request.allowedWords).toHaveLength(Math.min(MAX_LISTED_WORDS, knows.size));
     expect(fresh.filter((w) => !request.allowedWords.includes(w))).toEqual([]);
+  });
+});
+
+describe("textRequest", () => {
+  // The limit: the free tier gives 8,000 tokens a minute and the answer may take 3,000 of them.
+  // A token of this JSON is about 3.5 characters, so 16,000 characters are about 4,600 tokens.
+  it("stays under 16,000 characters for a learner who knows every word through C1.2", () => {
+    const everything = sublevels.flatMap((s) => s.vocabulary.map((v) => v.lemma));
+    expect(sublevels.at(-1)!.id).toBe("C1.2");
+    for (const sublevel of sublevels) {
+      const { request } = textRequest({
+        sublevel,
+        earlierSublevels: sublevels.filter((s) => s.order < sublevel.order),
+        theme: sublevel.themes[0]!,
+        grammar: sublevel.grammar[0]!,
+        learned: everything,
+        newLemmas: everything.slice(-10),
+        tables,
+      });
+      // The largest request: a repair of the longest draft that is sent back.
+      const message = JSON.stringify({
+        ...request,
+        draft: "Wohnung ".repeat(2 * request.words),
+        replaceWords: Array.from({ length: 30 }, () => "Wohnung"),
+      });
+      // What is sent of the prompt file: all but its front matter.
+      expect(prompt.split("\n---\n")[1]!.length + message.length, sublevel.id).toBeLessThan(16_000);
+    }
+  });
+});
+
+describe("the Generator prompt", () => {
+  it("allows only names the app does not count against the learner", () => {
+    const [, people, places] = /for people ([^;]+); for places ([^.]+)\./.exec(prompt)!;
+    const allowed = `${people}, ${places}`.split(/, | and /);
+    expect(allowed.length).toBeGreaterThan(10);
+    for (const name of allowed) {
+      // At the start of a sentence and inside one.
+      const { result } = measureText(`${name} und ${name}`, { words: 3, readable: new Set(["und"]), tables, names });
+      expect(result, name).toMatchObject({ unknown: [], names: [name, name] });
+    }
+  });
+
+  it("asks for a length the app shows, at every level", () => {
+    const [, more, less] = /no more than "words" plus (\d+) words and no fewer than "words" minus (\d+)/.exec(prompt)!;
+    const measure = { readable: new Set<string>(), tables, names };
+    for (const words of Object.values(TEXT_WORDS)) {
+      for (const length of [words - Number(less), words + Number(more)]) {
+        expect(measureText("Amt ".repeat(length), { ...measure, words }).badLength, `${length} of ${words}`).toBe(false);
+      }
+    }
+  });
+});
+
+describe("the name list", () => {
+  const known = new Set(["in", "wohnen"]);
+  const measure = (text: string) => measureText(text, { words: 2, readable: known, tables, names }).result;
+
+  it.each(["Anna", "Berlin", "Jonas", "Deutschland"])("does not count %s", (name) => {
+    expect(measure(`${name} wohnt`)).toMatchObject({ names: [name], unknown: [], knownShare: 1 });
+  });
+
+  it.each(["Mensaamt", "Kautionsgeld"])("still counts %s as unknown", (word) => {
+    expect(measure(`in ${word}`).unknown).toEqual([{ lemma: word, count: 1 }]);
+  });
+
+  it("holds no word that the lemma tables also know as something else", () => {
+    expect([...names].filter((name) => tables.forms.has(name) || tables.lemmas.has(name))).toEqual([]);
+    expect(names.has("name")).toBe(false);
   });
 });

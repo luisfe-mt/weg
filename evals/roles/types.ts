@@ -7,6 +7,8 @@ export interface RoleContext {
   specs: Map<string, Spec>;
   /** Number of items for a quick sample run; undefined runs the full set. */
   sample?: number;
+  /** Generator only, for information: the learner has finished the sublevel instead of starting it. */
+  learnerAtEnd?: boolean;
   log: (line: string) => void;
 }
 
@@ -16,6 +18,8 @@ export interface RoleResult {
   score: number;
   bar: number;
   pass: boolean;
+  /** Measured for another learner than the bar is set for: it never admits a model. */
+  learnerAtEnd?: boolean;
   items: number;
   /** Items whose call failed (transport or invalid JSON); they count against the score, never skipped. */
   invalid: number;

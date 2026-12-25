@@ -1,13 +1,13 @@
 // Vocabulary scheduling: FSRS (ADR 0005) plus Weg's own rules around it. Nothing here saves
 // anything; the caller stores the returned cards, review rows and error entries.
 import { createEmptyCard, fsrs, Rating as Grade, State, type Card as FsrsCard } from "ts-fsrs";
-import type { Sublevel, VocabularyItem } from "../content/types";
-import type { Card, CardDirection, CardState } from "../ports/card-store";
-import type { Clock } from "../ports/clock";
-import type { ErrorEntry } from "../ports/error-log";
-import type { Rating, Review } from "../ports/review-log";
-import { nextMidnight } from "./local-day";
-import { normaliseAnswer } from "./normalise";
+import type { Sublevel, VocabularyItem } from "../content/types.ts";
+import type { Card, CardDirection, CardState } from "../ports/card-store.ts";
+import type { Clock } from "../ports/clock.ts";
+import type { ErrorEntry } from "../ports/error-log.ts";
+import type { Rating, Review } from "../ports/review-log.ts";
+import { nextMidnight } from "./local-day.ts";
+import { normaliseAnswer } from "./normalise.ts";
 
 /** North star section 6, module 1: about 10 new a day. An item is one word, so two cards. */
 export const NEW_ITEMS_PER_DAY = 10;

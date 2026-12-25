@@ -10,6 +10,8 @@ export interface Summary {
   promptVersion: string;
   date: string;
   sample: number | null;
+  /** Another learner than the bar is set for: shown, and never admits a model. */
+  learnerAtEnd?: boolean;
   metric: string;
   score: number;
   bar: number;
@@ -24,6 +26,8 @@ export interface Summary {
 
 const ROLE_ORDER = ["partner", "coach", "generator", "examiner"];
 const pct = (x: number) => `${(x * 100).toFixed(1)}%`;
+const run = (s: Summary) =>
+  (s.sample === null ? "full" : `sample ${s.sample}`) + (s.learnerAtEnd ? ", learner at the end" : "");
 const cmpVersion = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
 
 export function readSummaries(dir = path.join(root, "evals", "results")): Summary[] {
@@ -43,7 +47,7 @@ export function readSummaries(dir = path.join(root, "evals", "results")): Summar
  * with the current prompt. A sample run shows the direction; it never admits a model.
  */
 export function servingModel(summaries: Summary[], role: string, currentVersion: string, modelOrder: string[]): string | undefined {
-  return modelOrder.find((m) => summaries.some((s) => s.role === role && s.model === m && s.promptVersion === currentVersion && s.sample === null && s.pass));
+  return modelOrder.find((m) => summaries.some((s) => s.role === role && s.model === m && s.promptVersion === currentVersion && s.sample === null && !s.learnerAtEnd && s.pass));
 }
 
 export function renderScoreboard(summaries: Summary[], currentVersions: Record<string, string>, modelOrder: string[]): string {
@@ -60,7 +64,7 @@ export function renderScoreboard(summaries: Summary[], currentVersions: Record<s
   const bars: Record<string, string> = {
     partner: "90% of partner turns fit the level",
     coach: "precision 75% or more",
-    generator: "90% of texts at 95% known words after one repair",
+    generator: "90% of requests end in a text the app would show (95% known words, half to twice the length, 3 tries)",
     examiner: "80% of anchors within one band, and 5% or fewer confident passes of failing anchors",
   };
   for (const role of ROLE_ORDER) {
@@ -72,6 +76,7 @@ export function renderScoreboard(summaries: Summary[], currentVersions: Record<s
     (a, b) =>
       ROLE_ORDER.indexOf(a.role) - ROLE_ORDER.indexOf(b.role) ||
       cmpVersion(b.promptVersion, a.promptVersion) ||
+      Number(!!a.learnerAtEnd) - Number(!!b.learnerAtEnd) ||
       Number(a.sample !== null) - Number(b.sample !== null) ||
       modelOrder.indexOf(a.model) - modelOrder.indexOf(b.model),
   );
@@ -79,11 +84,11 @@ export function renderScoreboard(summaries: Summary[], currentVersions: Record<s
     const details = Object.entries(s.extra)
       .map(([k, v]) => `${k} ${v}`)
       .join("; ");
-    lines.push(`| ${s.role} | ${s.model} | ${s.promptVersion} | ${s.sample === null ? "full" : `sample ${s.sample}`} | ${s.date} | ${s.metric} | ${[pct(s.score), ...(s.limits ?? []).map((l) => `${l.metric} ${pct(l.score)}`)].join("; ")} | ${[`≥ ${pct(s.bar)}`, ...(s.limits ?? []).map((l) => `${l.metric} ≤ ${pct(l.max)}`)].join("; ")} | ${s.pass ? "pass" : "**fail**"} | ${s.items} | ${s.invalid} | ${details} |`);
+    lines.push(`| ${s.role} | ${s.model} | ${s.promptVersion} | ${run(s)} | ${s.date} | ${s.metric} | ${[pct(s.score), ...(s.limits ?? []).map((l) => `${l.metric} ${pct(l.score)}`)].join("; ")} | ${[`≥ ${pct(s.bar)}`, ...(s.limits ?? []).map((l) => `${l.metric} ≤ ${pct(l.max)}`)].join("; ")} | ${s.learnerAtEnd ? "for information" : s.pass ? "pass" : "**fail**"} | ${s.items} | ${s.invalid} | ${details} |`);
   }
   lines.push("", "## Failures of the current prompt versions", "", "Up to ten per run, with gold or anchor ids, for the next prompt change.", "");
   for (const s of sorted.filter((x) => x.promptVersion === currentVersions[x.role] && x.failures.length)) {
-    lines.push(`### ${s.role} · ${s.model} · ${s.promptVersion}${s.sample === null ? "" : ` · sample ${s.sample}`}`, "");
+    lines.push(`### ${s.role} · ${s.model} · ${s.promptVersion}${s.sample === null && !s.learnerAtEnd ? "" : ` · ${run(s)}`}`, "");
     for (const f of s.failures) lines.push(`- ${f.replace(/\|/g, "\\|")}`);
     lines.push("");
   }

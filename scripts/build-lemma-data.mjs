@@ -8,6 +8,7 @@
 //
 // Out: de-frequency.tsv  rank, lemma, count per million, parts of speech, noun genders, plurals
 //      de-forms.tsv      word form -> base word(s), for every form of a ranked lemma
+//      ../names/de-names.tsv  words Wiktionary knows as a proper name and as nothing else
 import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -73,6 +74,7 @@ async function checkInput(src, file) {
 // ---- 1. Wiktionary: lemmas and their forms ---------------------------------
 const lemmaPos = new Map(); // lemma -> Set(pos)
 const names = new Set(); // proper names: never ranked, ignored by coverage
+const properNames = new Set(); // what the name list is chosen from
 const formOf = new Map(); // form -> Set(lemma or intermediate form)
 const nounInfo = new Map(); // lemma -> { genders:Set, plurals:Set }
 
@@ -95,6 +97,8 @@ async function readWiktionary() {
     if (!isLemma) continue;
     if (e.pos === "name") {
       names.add(e.word);
+      // An abbreviation or another spelling of something is no name of its own.
+      if (!senses.every((s) => s.alt_of)) properNames.add(e.word);
       continue;
     }
     // Obsolete spellings ("daß") are lemma entries too; their only sense points at the modern word.
@@ -291,11 +295,20 @@ async function main() {
   formLines.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
   formLines.unshift("form\tlemmas");
 
+  // A word that is also a common word ("Herbst", "Koch") must still be learned, so only a word
+  // with no other reading is listed. Capitals only: "iPhone" is no name a text needs.
+  const nameList = [...properNames]
+    .filter((n) => isCapitalised(n) && n !== n.toLocaleUpperCase("de") && !closed.has(n))
+    .filter((n) => !lemmasOf(n).size && !lemmaPos.has(lower(n)) && !closed.has(lower(n)))
+    .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+  writeFileSync(path.join(root, "data", "names", "de-names.tsv"), ["name", ...nameList].join("\n") + "\n");
+
   writeFileSync(path.join(outDir, "de-frequency.tsv"), freqLines.join("\n") + "\n");
   writeFileSync(path.join(outDir, "de-forms.tsv"), formLines.join("\n") + "\n");
 
   const covered = [...resolved.keys()].reduce((s, w) => s + counts.get(w), 0);
   console.log(`Wiktionary lemmas: ${lemmaPos.size}, names: ${names.size}, forms: ${formOf.size}.`);
+  console.log(`Wrote ${nameList.length} names to data/names/.`);
   console.log(`Corpus tokens resolved to a lemma: ${((covered / total) * 100).toFixed(1)}%.`);
   console.log(`Wrote ${ranked.length} lemmas and ${formLines.length - 1} forms to ${path.relative(root, outDir)}.`);
 }

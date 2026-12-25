@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { knownThrough, loadSpecs } from "../../evals/lib/data";
 import { loadLemmaData } from "../../scripts/lib/lemma.mjs";
 import { listSublevels } from "../content/curriculum";
+import { checkCoverage } from "./coverage";
 import { wordsTaughtBy } from "./phrases";
 
 const tables = loadLemmaData();
@@ -13,6 +14,13 @@ describe("wordsTaughtBy", () => {
   it("leaves a single word as it is", () => {
     expect(wordsTaughtBy("Grüße", tables)).toEqual(["Grüße"]);
     expect(wordsTaughtBy("E-Mail", tables)).toEqual(["E-Mail"]);
+  });
+
+  // "Wie" kept as a word of its own would take an ending: "Wie" plus "se" is "Wiese", a meadow.
+  it("gives a sentence's first word as the word it is, not as one that takes endings", () => {
+    expect(wordsTaughtBy("Wie geht's", tables)).toEqual(["wie", "geht", "gehen", "s"]);
+    const known = new Set(vocabulary.filter((v) => v.sublevel < "A2").flatMap((v) => wordsTaughtBy(v.lemma, tables)));
+    expect(checkCoverage("Die Wiese", new Set([...known, "die"]), tables).unknown).toEqual([{ lemma: "Wiese", count: 1 }]);
   });
 
   it("drops placeholders and punctuation", () => {
@@ -35,10 +43,10 @@ describe("wordsTaughtBy", () => {
       }
     }
     expect(added.join(" ")).toBe(
-      "Guten Auf Wiedersehen Wie geht s Ihnen Vielen Dank Freut freuen mich Appetit Hause Gute " +
-        "Viele Grüße Gruß nächste letzte Besserung Liebe Wiederhören Herzlichen herzlich Alles " +
-        "Sehr geehrte ehren Damen Dame Herren Mit freundlichen Grüßen zur Betracht einen eine im " +
-        "Gegenzug einigen das den bedenken roter Faden ins ausreden Pro Kontra Zeilen Zeile weisen " +
+      "Guten Wiedersehen geht s Ihnen Vielen Dank Freut freuen mich Appetit Hause Gute Viele " +
+        "Grüße Gruß nächste letzte Besserung Liebe Wiederhören Herzlichen herzlich Alles " +
+        "geehrte ehren Damen Dame Herren freundlichen Grüßen zur Betracht einen eine im " +
+        "Gegenzug einigen das den bedenken roter Faden ins ausreden Kontra Zeilen Zeile weisen " +
         "Augenhöhe Tellerrand",
     );
   });
