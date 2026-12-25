@@ -224,14 +224,15 @@ async fn chat(
 
 /// Sends one recording, and nothing else of the learner's, to be written down as German.
 ///
-/// `verbose_json` is asked for because it says how sure the recogniser is. A provider that refuses
-/// the request (400 or 422) is asked once more for plain `json`, so that it still gives the text.
+/// `verbose_json` is asked for because it says how sure the recogniser is. `plain` asks for `json`
+/// only, for a provider that refused that. One call here is one request.
 async fn transcribe_recording(
     net: &Net,
     keys: &dyn KeyStore,
     config_dir: &Path,
     data_dir: &Path,
     path: &str,
+    plain: bool,
 ) -> Result<Heard, NetError> {
     let base = load_provider(config_dir).ok_or(NetError::NoKey)?;
     let key = keys.get(&base).ok().flatten().ok_or(NetError::NoKey)?;
@@ -239,29 +240,24 @@ async fn transcribe_recording(
         AudioError::TooLong => NetError::TooLong,
         AudioError::BadRequest | AudioError::Failed => NetError::BadRecording,
     })?;
-    let url = format!("{base}/audio/transcriptions");
-    let ask = |format: &'static str, audio: Vec<u8>| {
-        // A fixed file name: the provider learns nothing from it.
-        let file = Part::bytes(audio)
-            .file_name("recording.webm")
-            .mime_str("audio/webm")
-            .map_err(|_| NetError::Network)?;
-        let form = Form::new()
-            .part("file", file)
-            .text("model", TRANSCRIBE_MODEL)
-            .text("language", "de")
-            .text("response_format", format);
-        Ok::<_, NetError>(
-            client(net.timeout)?
-                .post(&url)
-                .bearer_auth(&key)
-                .multipart(form),
-        )
-    };
-    let reply = match send(ask("verbose_json", audio.clone())?).await {
-        Err(NetError::Http { status: 400 | 422 }) => send(ask("json", audio)?).await?,
-        other => other?,
-    };
+    // A fixed file name: the provider learns nothing from it.
+    let file = Part::bytes(audio)
+        .file_name("recording.webm")
+        .mime_str("audio/webm")
+        .map_err(|_| NetError::Network)?;
+    let form = Form::new()
+        .part("file", file)
+        .text("model", TRANSCRIBE_MODEL)
+        .text("language", "de")
+        .text(
+            "response_format",
+            if plain { "json" } else { "verbose_json" },
+        );
+    let request = client(net.timeout)?
+        .post(format!("{base}/audio/transcriptions"))
+        .bearer_auth(&key)
+        .multipart(form);
+    let reply = send(request).await?;
     read_heard(&reply.body.replace(&key, "[key]"))
 }
 
@@ -313,13 +309,14 @@ pub async fn transcribe(
     net: State<'_, Net>,
     keys: State<'_, Keys>,
     path: String,
+    plain: bool,
 ) -> Result<Heard, NetError> {
     let config_dir = app.path().app_config_dir().map_err(|_| NetError::NoKey)?;
     let data_dir = app
         .path()
         .app_data_dir()
         .map_err(|_| NetError::BadRecording)?;
-    transcribe_recording(&net, keys.as_ref(), &config_dir, &data_dir, &path).await
+    transcribe_recording(&net, keys.as_ref(), &config_dir, &data_dir, &path, plain).await
 }
 
 #[tauri::command]
@@ -563,6 +560,7 @@ mod tests {
             &dir.0,
             &dir.0,
             path,
+            false,
         ))
     }
 
@@ -628,28 +626,28 @@ mod tests {
     }
 
     #[test]
-    fn a_provider_that_refuses_verbose_json_is_asked_for_json() {
-        for status in [400, 422] {
-            let mut server = Server::new();
-            let refused = server
-                .mock("POST", "/v1/audio/transcriptions")
-                .match_body(Matcher::Regex("verbose_json".into()))
-                .with_status(status)
-                .create();
-            let plain = server
-                .mock("POST", "/v1/audio/transcriptions")
-                .match_body(Matcher::Regex(
-                    r#"name="response_format"\r\n\r\njson\r\n"#.into(),
-                ))
-                .with_body(r#"{"text":"Hallo"}"#)
-                .create();
-            let (dir, keys) = set_up("transcribe-plain", &format!("{}/v1", server.url()));
-            record(&dir, b"sound");
-            let heard = hear(&keys, &dir, RECORDING).unwrap();
-            assert_eq!((heard.text.as_str(), heard.segments), ("Hallo", None));
-            refused.assert();
-            plain.assert();
-        }
+    fn plain_asks_for_json_only() {
+        let mut server = Server::new();
+        let mock = server
+            .mock("POST", "/v1/audio/transcriptions")
+            .match_body(Matcher::Regex(
+                r#"name="response_format"\r\n\r\njson\r\n"#.into(),
+            ))
+            .with_body(r#"{"text":"Hallo"}"#)
+            .create();
+        let (dir, keys) = set_up("transcribe-plain", &format!("{}/v1", server.url()));
+        record(&dir, b"sound");
+        let heard = block_on(transcribe_recording(
+            &Net::default(),
+            &keys,
+            &dir.0,
+            &dir.0,
+            RECORDING,
+            true,
+        ))
+        .unwrap();
+        assert_eq!((heard.text.as_str(), heard.segments), ("Hallo", None));
+        mock.assert();
     }
 
     #[test]
@@ -677,16 +675,19 @@ mod tests {
         for (status, expected) in [
             (429, NetError::RateLimited),
             (401, NetError::Http { status: 401 }),
+            (500, NetError::Http { status: 500 }),
         ] {
             let mut server = Server::new();
-            let _mock = server
+            let mock = server
                 .mock("POST", "/v1/audio/transcriptions")
                 .with_status(status)
                 .with_body(format!("bad key {KEY}"))
+                .expect(1)
                 .create();
             let (dir, keys) = set_up("transcribe-status", &format!("{}/v1", server.url()));
             record(&dir, b"sound");
             assert_eq!(hear(&keys, &dir, RECORDING), Err(expected));
+            mock.assert();
         }
     }
 

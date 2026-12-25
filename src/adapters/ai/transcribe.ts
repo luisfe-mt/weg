@@ -43,56 +43,70 @@ export function createTranscriber(deps: {
 }): Pick<AiGateway, "transcribe"> {
   const { callLog, settings, rate, invoke = tauriInvoke, now = () => new Date() } = deps;
 
+  type Reply = { text?: unknown; segments?: unknown } | null;
+
+  /** One request to the provider. `plain` asks without the numbers that say how sure it is. */
+  const ask = async (path: string, plain: boolean): Promise<Reply> => {
+    // Before every send. If the setting cannot be read, its error ends the call: when in doubt,
+    // nothing is sent.
+    if (await settings.get("offlineMode")) {
+      throw new AiGatewayError("offline", "Offline mode is on, so nothing was sent");
+    }
+    const at = now();
+    const log = async () => {
+      try {
+        await callLog.add({
+          at: at.toISOString(),
+          role: "transcribe",
+          model: MODEL,
+          promptVersion: null,
+          // Transcription is priced by the second, not by the token.
+          promptTokens: 0,
+          completionTokens: 0,
+          latencyMs: Math.max(0, now().getTime() - at.getTime()),
+        });
+      } catch {
+        console.warn("The AI call could not be written to the log");
+      }
+    };
+
+    let reply: Reply;
+    try {
+      reply = await invoke<Reply>("transcribe", { path, plain });
+    } catch (reason) {
+      const { kind, status } = (reason ?? {}) as { kind?: unknown; status?: unknown };
+      // The file was refused on this computer: nothing was sent, and the provider is not at fault.
+      if (kind === "bad_recording" || kind === "too_long") {
+        throw new Error(`The recording could not be sent: ${kind}`, { cause: reason });
+      }
+      // Without a key or provider nothing was sent either.
+      if (kind !== "no_key") await log();
+      throw new AiGatewayError(
+        RUST_KINDS[String(kind)] ?? "network",
+        undefined,
+        typeof status === "number" ? status : undefined,
+      );
+    }
+    await log();
+    return reply;
+  };
+
   return {
     transcribe: async (recording) => {
-      // If the setting cannot be read, its error ends the call: when in doubt, nothing is sent.
-      if (await settings.get("offlineMode")) {
-        throw new AiGatewayError("offline", "Offline mode is on, so nothing was sent");
-      }
-      const at = now();
-      const log = async () => {
-        try {
-          await callLog.add({
-            at: at.toISOString(),
-            role: "transcribe",
-            model: MODEL,
-            promptVersion: null,
-            // Transcription is priced by the second, not by the token.
-            promptTokens: 0,
-            completionTokens: 0,
-            latencyMs: Math.max(0, now().getTime() - at.getTime()),
-          });
-        } catch {
-          console.warn("The AI call could not be written to the log");
-        }
-      };
-
-      let reply: { text?: unknown; segments?: unknown } | null;
-      try {
-        reply = await invoke<typeof reply>("transcribe", { path: recording.path });
-      } catch (reason) {
-        const { kind, status } = (reason ?? {}) as { kind?: unknown; status?: unknown };
-        // The file was refused on this computer: nothing was sent, and the provider is not at fault.
-        if (kind === "bad_recording" || kind === "too_long") {
-          throw new Error(`The recording could not be sent: ${kind}`, { cause: reason });
-        }
-        // Without a key or provider nothing was sent either.
-        if (kind !== "no_key") await log();
-        throw new AiGatewayError(
-          RUST_KINDS[String(kind)] ?? "network",
-          undefined,
-          typeof status === "number" ? status : undefined,
-        );
-      }
-      await log();
+      // A provider that refuses the request for the numbers is asked once for the text alone.
+      const reply = await ask(recording.path, false).catch((error: unknown) => {
+        const refused = error instanceof AiGatewayError && (error.status === 400 || error.status === 422);
+        if (!refused) throw error;
+        return ask(recording.path, true);
+      });
       if (typeof reply?.text !== "string") {
         throw new AiGatewayError("invalid-output", "The provider did not give a usable transcript");
       }
       const { segments } = reply;
-      return {
-        text: sanitizeAiText(reply.text, MAX_TRANSCRIPT_LENGTH),
-        confidence: rate(Array.isArray(segments) && segments.every(isStats) ? segments : null),
-      };
+      const text = sanitizeAiText(reply.text, MAX_TRANSCRIPT_LENGTH);
+      // With no words left there is nothing to be sure of, whatever the numbers say.
+      const stats = text.trim() && Array.isArray(segments) && segments.every(isStats) ? segments : null;
+      return { text, confidence: rate(stats) };
     },
   };
 }

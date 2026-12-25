@@ -30,7 +30,7 @@ describe("speech of the composed services", () => {
     const services = createServices({ db: async () => db, invoke: invoke as never });
 
     await expect(services.ai.transcribe({ path: "a.webm" }, { language: "de" })).resolves.toEqual({ text: "Hallo", confidence: "unknown" });
-    expect(invoke).toHaveBeenCalledWith("transcribe", { path: "a.webm" });
+    expect(invoke).toHaveBeenCalledWith("transcribe", { path: "a.webm", plain: false });
   });
 });
 
