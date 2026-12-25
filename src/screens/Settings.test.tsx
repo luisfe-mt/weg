@@ -965,6 +965,23 @@ describe("Settings: a key save that fails late", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
+  it("does not speak when a newer key was saved after coming back to Settings", async () => {
+    const { provider, services, unmount } = await setUp({ address: GROQ });
+    const slow = later<void>();
+    const real = provider.saveKey;
+    provider.saveKey = () => slow.promise;
+    saveKey(KEY);
+    unmount();
+    provider.saveKey = real;
+    render(<Settings services={services} />);
+    await vi.waitFor(() => expect(keyField()).toBeEnabled());
+    saveKey(KEY);
+    await announced(/Your key is saved|New key saved/);
+    await act(async () => slow.reject(new Error("store is locked")));
+    await settle();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("keeps the failed save of another address when a key is saved", async () => {
     const { provider } = await setUp({ address: GROQ });
     const slow = later<void>();

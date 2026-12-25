@@ -31,14 +31,17 @@ export const MIN_GRAMMAR_SECONDS = 3 * 60;
 
 /**
  * 1, plus one for each earlier day on which a lesson of this sublevel was done. A day counts when
- * its grammar time reaches the minimum, so that no grammar point is passed over; once every point is
+ * grammar time reaches the minimum, so that no grammar point is passed over; once every point is
  * taught, any block counts. Today is left out, so the number holds for the whole day.
+ *
+ * Time short of the minimum is carried to the next day: a quick learner who ends the drills sooner
+ * would otherwise get the same point every day.
  */
 function lessonIndexOf(sublevel: Sublevel, ledger: readonly LedgerEntry[], clock: Clock): number {
   const today = clock.localDay().key;
   const days = new Map<string, { skills: Set<Skill>; grammarSeconds: number }>();
   for (const entry of ledger) {
-    const day = clock.localDay(new Date(entry.startedAt)).key;
+    const { day } = entry;
     if (entry.sublevelId !== sublevel.id || day >= today) continue;
     const done = days.get(day) ?? { skills: new Set<Skill>(), grammarSeconds: 0 };
     done.skills.add(entry.skill);
@@ -46,11 +49,16 @@ function lessonIndexOf(sublevel: Sublevel, ledger: readonly LedgerEntry[], clock
     days.set(day, done);
   }
   let lesson = 1;
+  let carried = 0;
   for (const day of [...days.keys()].sort()) {
     const { skills, grammarSeconds } = days.get(day)!;
     const allTaught = lesson > sublevel.grammar.length;
     const reviewed = allTaught && [...skills].some((skill) => SESSION_SKILLS.has(skill));
-    if (grammarSeconds >= MIN_GRAMMAR_SECONDS || reviewed) lesson++;
+    carried += grammarSeconds;
+    if (carried >= MIN_GRAMMAR_SECONDS || reviewed) {
+      lesson++;
+      carried = 0;
+    }
   }
   return lesson;
 }
@@ -65,7 +73,7 @@ export function countWords(text: string): number {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
-const isWritten = (attempt: Attempt) => attempt.feedback !== null || countWords(attempt.response) >= MIN_WRITTEN_WORDS;
+export const isWritten = (attempt: Attempt) => attempt.feedback !== null || countWords(attempt.response) >= MIN_WRITTEN_WORDS;
 
 export interface LessonInput {
   /** From `currentSublevel`. */

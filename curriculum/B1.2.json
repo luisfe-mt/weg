@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 6,
   "cefrLevel": "B1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -17036,5 +17036,141 @@
       }
     ],
     "sublevel": "B1.2"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-b12-ablauf-lager",
+      "theme": "arbeitsalltag",
+      "grammar": [
+        "g-passive-present"
+      ],
+      "format": "Anleitung für neue Aushilfen",
+      "instructions": "Sie arbeiten in einem kleinen Online-Shop (erfunden). Eine neue Aushilfe fängt an. Beschreiben Sie für sie, wie eine Bestellung bearbeitet wird: vom Eingang bis zum Versand. Sagen Sie auch, worauf man besonders achten muss. Schreiben Sie 100 bis 130 Wörter.",
+      "instructionsGloss": {
+        "en": "You work for a small online shop (fictional). A new temporary worker is starting. Describe for them how an order is processed, from arrival to dispatch. Also say what one has to watch out for. Write 100 to 130 words.",
+        "es": "Trabajas en una pequeña tienda en línea (inventada). Empieza una persona nueva. Descríbele cómo se gestiona un pedido, desde que entra hasta que se envía. Di también a qué hay que prestar especial atención. Escribe entre 100 y 130 palabras."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-konto-gesperrt",
+      "theme": "digitalisierung",
+      "grammar": [
+        "g-passive-past",
+        "g-passive-modal"
+      ],
+      "format": "E-Mail an den IT-Service",
+      "instructions": "Ihr Uni-Konto wurde gesperrt, und Sie müssen morgen eine Hausarbeit hochladen. Schreiben Sie an den IT-Service. Was ist passiert? Was haben Sie schon versucht? Was muss bis wann gemacht werden? Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "Your university account has been locked and you have to upload a term paper tomorrow. Write to IT support. What happened? What have you already tried? What has to be done, and by when? Write 100 to 130 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Han bloqueado tu cuenta de la universidad y mañana tienes que subir un trabajo. Escribe al servicio informático. ¿Qué ha pasado? ¿Qué has intentado ya? ¿Qué hay que hacer y para cuándo? Escribe entre 100 y 130 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-wenn-ich-planen",
+      "theme": "mobilitaet",
+      "grammar": [
+        "g-konjunktiv2-conditions",
+        "g-konjunktiv2-wishes-advice"
+      ],
+      "format": "Vorschlag an die Studierendenvertretung",
+      "instructions": "Viele Studierende kommen mit dem Fahrrad zur Uni. Schreiben Sie der Studierendenvertretung einen Vorschlag. Was würden Sie ändern, wenn Sie entscheiden könnten? Wer hätte davon Vorteile? Was wünschen Sie sich von der Vertretung? Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Liebes Team“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Many students cycle to university. Write a proposal to the student representatives. What would you change if you could decide? Who would benefit? What would you like the representatives to do? Write 100 to 130 words. Begin with 'Liebes Team' and end with 'Viele Grüße'.",
+        "es": "Muchos estudiantes van en bicicleta a la universidad. Escribe una propuesta a la representación estudiantil. ¿Qué cambiarías si pudieras decidir? ¿Quién saldría ganando? ¿Qué te gustaría que hiciera la representación? Escribe entre 100 y 130 palabras. Empieza con «Liebes Team» y termina con «Viele Grüße»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-tafel-mithelfen",
+      "theme": "ehrenamt-gesellschaft",
+      "grammar": [
+        "g-um-zu-damit",
+        "g-infinitive-zu"
+      ],
+      "format": "Anfrage an einen Verein",
+      "instructions": "Ein Verein in Ihrer Stadt sucht Freiwillige. Schreiben Sie eine Anfrage. Warum möchten Sie mitmachen? Was können Sie anbieten? Wie viel Zeit haben Sie, und was möchten Sie noch wissen? Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "A charity in your town is looking for volunteers. Write an enquiry. Why do you want to take part? What can you offer? How much time do you have, and what else would you like to know? Write 100 to 130 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Una asociación de tu ciudad busca voluntarios. Escribe una consulta. ¿Por qué quieres participar? ¿Qué puedes ofrecer? ¿Cuánto tiempo tienes y qué más quieres saber? Escribe entre 100 y 130 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-abo-kuendigen",
+      "theme": "konsum-werbung",
+      "grammar": [
+        "g-infinitive-zu",
+        "g-nicht-brauchen-zu"
+      ],
+      "format": "Kündigung per E-Mail",
+      "instructions": "Sie haben ein Zeitschriften-Abo, das Sie nicht mehr brauchen. Schreiben Sie eine Kündigung an den Verlag (erfunden). Ab wann möchten Sie kündigen? Warum? Bitten Sie darum, die Kündigung schriftlich zu bestätigen. Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have a magazine subscription that you no longer need. Write a cancellation to the publisher (fictional). From when do you want to cancel? Why? Ask them to confirm the cancellation in writing. Write 100 to 130 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tienes una suscripción a una revista que ya no necesitas. Escribe una baja a la editorial (inventada). ¿A partir de cuándo quieres darte de baja? ¿Por qué? Pide que te confirmen la baja por escrito. Escribe entre 100 y 130 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-referat-feedback",
+      "theme": "praesentation",
+      "grammar": [
+        "g-je-desto",
+        "g-participles-as-adjectives"
+      ],
+      "format": "Rückmeldung an eine Kommilitonin",
+      "instructions": "Ihre Kommilitonin Aylin hat Ihnen die Folien für ihr Referat geschickt. Schreiben Sie ihr eine Rückmeldung. Was ist gelungen? Was könnte man verbessern? Geben Sie zwei konkrete Tipps zu Folien und Vortrag. Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Liebe Aylin“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your fellow student Aylin has sent you the slides for her presentation. Write her feedback. What works well? What could be improved? Give two concrete tips on the slides and the delivery. Write 100 to 130 words. Begin with 'Liebe Aylin' and end with 'Viele Grüße'.",
+        "es": "Tu compañera Aylin te ha enviado las diapositivas de su exposición. Escríbele tus comentarios. ¿Qué está bien logrado? ¿Qué se podría mejorar? Dale dos consejos concretos sobre las diapositivas y la exposición. Escribe entre 100 y 130 palabras. Empieza con «Liebe Aylin» y termina con «Viele Grüße»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-umfrage-teilnehmer",
+      "theme": "studium-forschung",
+      "grammar": [
+        "g-subordinate-falls-sodass-indem"
+      ],
+      "format": "Aufruf an Studierende",
+      "instructions": "Für eine Seminararbeit suchen Sie Personen, die an Ihrer Umfrage teilnehmen. Schreiben Sie einen Aufruf. Worum geht es? Wie lange dauert es? Wie kann man mitmachen, und was passiert mit den Antworten? Schreiben Sie 100 bis 130 Wörter.",
+      "instructionsGloss": {
+        "en": "For a seminar paper you are looking for people to take part in your survey. Write an appeal. What is it about? How long does it take? How can people take part, and what happens to the answers? Write 100 to 130 words.",
+        "es": "Para un trabajo de seminario buscas participantes para tu encuesta. Escribe una convocatoria. ¿De qué trata? ¿Cuánto dura? ¿Cómo se puede participar y qué pasa con las respuestas? Escribe entre 100 y 130 palabras."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    },
+    {
+      "id": "wt-b12-pruefung-frage",
+      "theme": "pruefung-b1",
+      "grammar": [
+        "g-prepositions-genitive-formal",
+        "g-infinitive-zu"
+      ],
+      "format": "E-Mail an ein Prüfungszentrum",
+      "instructions": "Sie möchten eine Deutschprüfung an einem Sprachenzentrum ablegen, aber wegen eines Pflichtseminars passt der erste Termin nicht. Schreiben Sie an das Zentrum. Fragen Sie nach anderen Terminen, nach der Anmeldung und nach den Unterlagen. Schreiben Sie 100 bis 130 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You want to take a German exam at a language centre, but because of a compulsory seminar the first date does not suit you. Write to the centre. Ask about other dates, registration and the documents needed. Write 100 to 130 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Quieres presentarte a un examen de alemán en un centro de idiomas, pero por un seminario obligatorio la primera fecha no te va bien. Escribe al centro. Pregunta por otras fechas, por la inscripción y por los documentos. Escribe entre 100 y 130 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 100,
+      "maxWords": 130,
+      "minutes": 15
+    }
+  ]
 }

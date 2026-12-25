@@ -2,7 +2,7 @@
 // A stored entry that cannot be read is left where it is, and the app goes on without it (#146).
 import { describe, expect, it } from "vitest";
 import { createTestDb } from "@/adapters/sqlite/test-db";
-import { loadLesson } from "@/screens/session/loadLesson";
+import { loadLesson, SublevelUnreadable } from "@/screens/session/loadLesson";
 import { loadQueue } from "@/screens/session/srs/load";
 import { createFixedClock } from "@/test/fakes/clock";
 import { createServices } from "./services";
@@ -44,6 +44,18 @@ describe("a damaged setting", () => {
     await expect(w.services.settings.get("offlineMode")).rejects.toThrow("app_meta");
     await w.services.settings.set("offlineMode", false);
     expect(await w.services.settings.get("offlineMode")).toBe(false);
+  });
+});
+
+describe("a damaged current sublevel", () => {
+  it("stops the start instead of standing in another sublevel, until one is chosen again", async () => {
+    const w = world();
+    setting(w, "currentSublevelId", "7");
+    await expect(loadLesson(w.services)).rejects.toThrow(SublevelUnreadable);
+    expect(w.all("SELECT count(*) AS n FROM cards")).toEqual([{ n: 0 }]);
+    expect(w.services.damaged!()).toEqual(["app_meta"]);
+    await w.services.settings.set("currentSublevelId", "A2.2");
+    await expect(loadLesson(w.services)).resolves.toHaveProperty("plan");
   });
 });
 

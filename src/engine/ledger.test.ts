@@ -10,13 +10,6 @@ type BlockTime = ledger.BlockTime;
 const HOUR = 3600;
 const clock = createFixedClock(); // one hour ahead of UTC all year
 
-const entry = (startedAt: string, seconds: number, skill: Skill = "srs", sublevelId = "a2.2"): LedgerEntry => ({
-  startedAt,
-  seconds,
-  skill,
-  sublevelId,
-});
-
 /** The shared fake has one offset; this one changes clocks as Germany did in 2026. */
 const berlin: Clock = {
   now: () => new Date("2026-12-01T12:00:00.000Z"),
@@ -26,6 +19,15 @@ const berlin: Clock = {
     return { key: new Date(at.getTime() + utcOffsetMinutes * 60_000).toISOString().slice(0, 10), utcOffsetMinutes };
   },
 };
+
+const entry = (startedAt: string, seconds: number, skill: Skill = "srs", sublevelId = "a2.2"): LedgerEntry => ({
+  // The day the adapter would have stored; an unreadable start time still needs one.
+  day: berlin.localDay(new Date(Date.parse(startedAt) || 0)).key,
+  startedAt,
+  seconds,
+  skill,
+  sublevelId,
+});
 
 /** Day key and srs seconds, which is all the splitting tests need. */
 const srsByDay = (entries: LedgerEntry[], at: Clock) =>
@@ -118,6 +120,25 @@ describe("summarise", () => {
   });
 });
 
+describe("summarise after a time zone change", () => {
+  // Stored in Germany as the 16th; in UTC-5 the start time would fall on the 15th.
+  const stored = { ...entry("2026-01-15T23:30:00.000Z", 600), day: "2026-01-16" };
+
+  it.each([60, -300, -240])("keeps the stored day at %i minutes from UTC", (offset) => {
+    const there = createFixedClock("2026-01-20T09:00:00.000Z", offset);
+    expect(srsByDay([stored], there)).toEqual([["2026-01-16", 600]]);
+  });
+
+  it("puts the time after a midnight on the days after the stored one", () => {
+    const long = { ...entry("2026-01-31T22:30:00.000Z", 25.5 * HOUR), day: "2026-01-31" };
+    expect(srsByDay([long], clock)).toEqual([
+      ["2026-01-31", 0.5 * HOUR],
+      ["2026-02-01", 24 * HOUR],
+      ["2026-02-02", HOUR],
+    ]);
+  });
+});
+
 describe("hoursLabel", () => {
   it("shows whole hours, rounded down", () => {
     expect(hoursLabel(0, 100)).toBe("0 of 100 hours");
@@ -178,6 +199,7 @@ describe("blockEntry", () => {
   const clock = createFixedClock();
   const blockEntry = (b: BlockTime) => ledger.blockEntry(b, clock);
   const booked = (seconds: number, over: Partial<LedgerEntry> = {}): LedgerEntry => ({
+    day: "2026-01-15",
     startedAt: at(0),
     seconds,
     sublevelId: "A2.2",
@@ -253,6 +275,11 @@ describe("blockEntry", () => {
     expect(blockEntry(block({ ledger, stretches: [{ from: at(0), to: at(1) }] }))?.seconds).toBe(60);
   });
 
+  it("counts booked time towards the limit of its stored day", () => {
+    const moved = [booked(1200, { startedAt: "2026-01-13T09:00:00.000Z" })];
+    expect(blockEntry(block({ ledger: moved }))).toBeUndefined();
+  });
+
   it("returns nothing once the day is at the limit", () => {
     expect(blockEntry(block({ ledger: [booked(1200)] }))).toBeUndefined();
     expect(blockEntry(block({ ledger: [booked(5000)] }))).toBeUndefined();
@@ -261,7 +288,7 @@ describe("blockEntry", () => {
   it.each([
     ["another block", { skill: "grammar" as const }],
     ["another sublevel", { sublevelId: "A2.1" }],
-    ["the day before", { startedAt: "2026-01-14T09:00:00.000Z" }],
+    ["the day before", { day: "2026-01-14", startedAt: "2026-01-14T09:00:00.000Z" }],
   ])("does not count the time of %s towards the limit", (_name, over) => {
     expect(blockEntry(block({ ledger: [booked(1200, over)] }))?.seconds).toBe(300);
   });
@@ -270,5 +297,10 @@ describe("blockEntry", () => {
     // 23:30 UTC on the 14th is the 15th in Germany.
     const late = [booked(1200, { startedAt: "2026-01-14T23:30:00.000Z" })];
     expect(blockEntry(block({ ledger: late }))).toBeUndefined();
+  });
+
+  it("takes the day of a block opened at 23:30 UTC from the clock, not from the UTC text", () => {
+    const stretches = [{ from: "2026-01-14T23:30:00.000Z", to: "2026-01-14T23:35:00.000Z" }];
+    expect(blockEntry(block({ stretches, ledger: [booked(1200)] }))).toBeUndefined();
   });
 });

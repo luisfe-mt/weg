@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 1,
   "cefrLevel": "A1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 55,
   "summary": {
@@ -15660,5 +15660,143 @@
       }
     ],
     "sublevel": "A1.1"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-a11-vorstellen-wg",
+      "theme": "sich-vorstellen",
+      "grammar": [
+        "g-pronouns-sein",
+        "g-present-regular"
+      ],
+      "format": "Nachricht an die WG",
+      "instructions": "Sie sind neu in einer WG. Schreiben Sie eine Nachricht an die Mitbewohner. Wie heißen Sie? Woher kommen Sie? Wo studieren Sie, und was studieren Sie? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You are new in a shared flat. Write a message to your flatmates. What is your name? Where do you come from? Where do you study, and what do you study? Write 60 to 70 words. Begin with 'Hallo' and end with 'Viele Grüße'.",
+        "es": "Eres nuevo en un piso compartido. Escribe un mensaje a tus compañeros de piso. ¿Cómo te llamas? ¿De dónde eres? ¿Dónde estudias y qué estudias? Escribe entre 60 y 70 palabras. Empieza con «Hallo» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-sprachen-tandem",
+      "theme": "herkunft-sprachen",
+      "grammar": [
+        "g-present-regular",
+        "g-w-questions"
+      ],
+      "format": "Nachricht an eine Tandempartnerin",
+      "instructions": "Sie suchen eine Tandempartnerin für Deutsch. Schreiben Sie an Lea. Woher kommen Sie? Welche Sprachen sprechen Sie? Was lernen Sie? Schreiben Sie auch zwei Fragen an Lea. Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Lea“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You are looking for a tandem partner for German. Write to Lea. Where do you come from? Which languages do you speak? What are you learning? Also write two questions for Lea. Write 60 to 70 words. Begin with 'Hallo Lea' and end with 'Viele Grüße'.",
+        "es": "Buscas una compañera de tándem para el alemán. Escribe a Lea. ¿De dónde eres? ¿Qué idiomas hablas? ¿Qué estás aprendiendo? Escribe también dos preguntas para Lea. Escribe entre 60 y 70 palabras. Empieza con «Hallo Lea» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-familienfoto",
+      "theme": "familie-freunde",
+      "grammar": [
+        "g-haben",
+        "g-possessive-mein-dein-ihr"
+      ],
+      "format": "Text zu einem Foto",
+      "instructions": "Sie zeigen im Deutschkurs ein Foto von Ihrer Familie. Schreiben Sie einen Text zum Foto. Wer ist auf dem Foto? Schreiben Sie zum Beispiel: „Das ist mein Bruder. Er ist 20.“ oder „Das ist meine Mutter. Sie wohnt in Lima.“ Haben Sie Geschwister? Schreiben Sie 60 bis 70 Wörter.",
+      "instructionsGloss": {
+        "en": "In your German class you show a photo of your family. Write a text to go with the photo. Who is in the photo? Write, for example: 'Das ist mein Bruder. Er ist 20.' or 'Das ist meine Mutter. Sie wohnt in Lima.' Do you have brothers or sisters? Write 60 to 70 words.",
+        "es": "En la clase de alemán enseñas una foto de tu familia. Escribe un texto para la foto. ¿Quién sale en la foto? Escribe, por ejemplo: «Das ist mein Bruder. Er ist 20.» o «Das ist meine Mutter. Sie wohnt in Lima.». ¿Tienes hermanos? Escribe entre 60 y 70 palabras."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-zimmer-nachbar",
+      "theme": "familie-freunde",
+      "grammar": [
+        "g-negation-nicht",
+        "g-possessive-mein-dein-ihr"
+      ],
+      "format": "Text über die WG",
+      "instructions": "Ihre Freundin Clara fragt: Wie ist die neue WG? Schreiben Sie eine Nachricht an Clara. Wer wohnt dort? Wie ist Ihr Zimmer? Was ist gut, und was ist nicht gut? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Clara“ und schreiben Sie am Ende „Liebe Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Clara asks what your new shared flat is like. Write Clara a message. Who lives there? What is your room like? What is good, and what is not good? Write 60 to 70 words. Begin with 'Liebe Clara' and end with 'Liebe Grüße'.",
+        "es": "Tu amiga Clara pregunta qué tal es el nuevo piso compartido. Escríbele un mensaje. ¿Quién vive allí? ¿Cómo es tu habitación? ¿Qué está bien y qué no está bien? Escribe entre 60 y 70 palabras. Empieza con «Liebe Clara» y termina con «Liebe Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-mein-tag",
+      "theme": "tagesablauf",
+      "grammar": [
+        "g-present-stem-change",
+        "g-time-expressions-inversion"
+      ],
+      "format": "Nachricht an einen Freund",
+      "instructions": "Ihr Freund Ben fragt: Wie ist dein Tag? Schreiben Sie eine Nachricht an Ben. Was machen Sie am Morgen? Wann ist Ihr Deutschkurs? Was essen Sie, und was lesen oder sehen Sie am Abend? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Ben“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Ben asks what your day is like. Write to Ben. What do you do in the morning? When is your German class? What do you eat, and what do you read or watch in the evening? Write 60 to 70 words. Begin with 'Hallo Ben' and end with 'Viele Grüße'.",
+        "es": "Tu amigo Ben pregunta cómo es tu día. Escríbele. ¿Qué haces por la mañana? ¿Cuándo es tu clase de alemán? ¿Qué comes y qué lees o ves por la noche? Escribe entre 60 y 70 palabras. Empieza con «Hallo Ben» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-lerntreffen",
+      "theme": "uni-alltag",
+      "grammar": [
+        "g-time-expressions-inversion",
+        "g-yes-no-questions"
+      ],
+      "format": "Nachricht an einen Kommilitonen",
+      "instructions": "Sie lernen gern zusammen. Schreiben Sie eine Nachricht an Tom. Er ist in Ihrem Kurs. Wann haben Sie Zeit? Wo ist ein guter Ort? Was lernen Sie? Fragen Sie auch: Hast du Zeit? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Tom“ und schreiben Sie am Ende „Bis bald“.",
+      "instructionsGloss": {
+        "en": "You like studying together. Write your fellow student Tom a message. When are you free? Where is a good place? What are you studying? Also ask: 'Hast du Zeit?' Write 60 to 70 words. Begin with 'Hallo Tom' and end with 'Bis bald'.",
+        "es": "Te gusta estudiar acompañado. Escribe un mensaje a tu compañero Tom. ¿Cuándo tienes tiempo? ¿Dónde hay un buen sitio? ¿Qué vais a estudiar? Pregunta también: «Hast du Zeit?». Escribe entre 60 y 70 palabras. Empieza con «Hallo Tom» y termina con «Bis bald»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-einkaufsliste",
+      "theme": "einkaufen-essen",
+      "grammar": [
+        "g-accusative-indefinite",
+        "g-haben"
+      ],
+      "format": "Nachricht an einen Mitbewohner",
+      "instructions": "Heute Abend kochen Sie mit Ihrem Mitbewohner Ali. Schreiben Sie eine Nachricht an Ali. Was haben Sie schon zu Hause? Was brauchen Sie noch? Wer kauft was? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Ali“ und schreiben Sie am Ende „Bis heute Abend“.",
+      "instructionsGloss": {
+        "en": "Tonight you are cooking with your flatmate Ali. Write Ali a message. What do you already have at home? What do you still need? Who buys what? Write 60 to 70 words. Begin with 'Hallo Ali' and end with 'Bis heute Abend'.",
+        "es": "Esta noche cocinas con tu compañero de piso Ali. Escríbele un mensaje. ¿Qué tienes ya en casa? ¿Qué te falta todavía? ¿Quién compra qué? Escribe entre 60 y 70 palabras. Empieza con «Hallo Ali» y termina con «Bis heute Abend»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a11-sekretariat",
+      "theme": "uni-alltag",
+      "grammar": [
+        "g-accusative-indefinite",
+        "g-w-questions"
+      ],
+      "format": "E-Mail an das Sekretariat",
+      "instructions": "Sie brauchen Informationen zum Deutschkurs. Schreiben Sie eine E-Mail an das Sekretariat. Sagen Sie, wer Sie sind. Fragen Sie: Wann ist der Kurs? Wo ist der Raum? Brauche ich ein Buch? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You need information about the German course. Write an email to the office. Say who you are. Ask: When is the course? Where is the room? Do I need a book? Write 60 to 70 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Necesitas información sobre el curso de alemán. Escribe un correo a la secretaría. Di quién eres. Pregunta: ¿cuándo es el curso?, ¿dónde está el aula?, ¿necesito un libro? Escribe entre 60 y 70 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    }
+  ]
 }

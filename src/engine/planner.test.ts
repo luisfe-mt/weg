@@ -13,6 +13,7 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const clock = createFixedClock();
 
 const entry = (startedAt: string, skill: Skill = "writing", sublevelId = "A2.2"): LedgerEntry => ({
+  day: clock.localDay(new Date(startedAt)).key,
   startedAt,
   skill,
   sublevelId,
@@ -160,6 +161,12 @@ describe("write days", () => {
   it("keeps the write block after today's write, so a reopened session has the same plan", () => {
     const history = { ledger: [0, 1, 2, 3].map((n) => wroteDaysAgo(n)), written: [] };
     expect(kinds(plan({ history }))).toEqual(ALL);
+  });
+
+  it("goes by the stored day of an entry, not by its start time", () => {
+    // All stored in the week before today, with start times that are older.
+    const ledger = [1, 2, 3, 4].map((n) => ({ ...wroteDaysAgo(n + 7), day: wroteDaysAgo(n).day }));
+    expect(kinds(plan({ history: { ledger, written: [] } }))).toEqual(NO_WRITE);
   });
 
   it("counts days, not ledger entries", () => {
@@ -361,8 +368,8 @@ describe("write tasks", () => {
 
 describe("a sublevel without write tasks", () => {
   it("has four blocks that fill the daily minutes", () => {
-    const without = listSublevels().filter((s: Sublevel) => !s.writeTasks?.length);
-    expect(without.length).toBeGreaterThan(0);
+    // Every sublevel in curriculum/ has tasks now; the planner still copes with an empty list.
+    const without = listSublevels().map((s: Sublevel) => ({ ...s, writeTasks: [] }));
     for (const sublevel of without) {
       const p = plan({ sublevel });
       expect(kinds(p)).toEqual(NO_WRITE);

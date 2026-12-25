@@ -60,6 +60,45 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 - **Ranks lean towards written news language.** Everyday words rank low (`danke` about 3,700, `Brot` about 3,700). A vocabulary band is therefore frequency plus theme words, and the frequency floor is 80%, not 100%. A spoken corpus with an open licence (for example OpenSubtitles-based counts) would improve this and needs a licence check first.
 - **Compounds** that Wiktionary lacks have no forms and no rank. A vocabulary item for one gets `frequencyRank` 15001, meaning "outside the list". The coverage check accepts a taught compound with a common ending and reports unknown capitalised words separately, because it cannot tell a name from an untaught compound.
 - **Separable verbs** are joined when the prefix stands later in the same sentence (`rufe … an` → `anrufen`). Clause boundaries are not parsed.
-- **Accuracy is measured only by hand so far**: spot checks of about 100 frequent forms. The engine ticket for `coverage` should add a gold set of sentences with expected lemmas before the 95% rule gates real texts.
+- **Accuracy is measured on a sentence set**, see below. The set was checked against published sources by agents, not by a German teacher.
 - **Updating** means downloading the three archives into `.cache/`, running `npm run build:lemma`, reviewing the diff of the tables, and updating the checksums. A changed rank changes `frequencyRank` values in `curriculum/`, so an update is its own pull request.
 - The engine port that serves these tables to the WebView is a later ticket; the files and the three reading rules above are its contract.
+
+## The sentence set that measures the lookup (#101)
+
+`data/lookup-set/` holds 60 original sentences with the expected base word of each of their 543 words. **It is checked against published sources by agents, not by a German teacher.** `src/adapters/lookup-set.test.ts` runs the app's lookup over it.
+
+**Sources.** Both are independent of Wiktionary, from which `de-forms.tsv` is built. They were looked up and are linked by commit and checksum; no data of theirs is in the repo.
+
+| Source | Licence | Weakness |
+| --- | --- | --- |
+| Morphy lexicon, as LanguageTool's `german-pos-dict` | CC BY-SA 4.0 | extended by korrekturen.de and LanguageTool, so single entries copied from elsewhere cannot be ruled out; files all personal pronouns under `ich`, keeps contractions, old spellings and some stems as base words |
+| Universal Dependencies German-GSD and German-PUD | CC BY-SA 4.0 and 3.0 | holds only forms that occur in its sentences; GSD's README calls its base words automatic and also says those of content words were replaced from TIGER |
+
+| Class | Words | Meaning |
+| --- | --- | --- |
+| confirmed | 457 | both sources give the expected base word |
+| one source | 73 | one does; the other does not hold the word or cannot answer |
+| rule only | 11 | neither can: split verbs and compounds |
+| sources differ | 2 | left out of the measurement: `Deutsch` in "spricht schon gut Deutsch" (noun or adjective) and `ersten` in "den ersten Zug" (`erste` or `erst`; the two agents also disagree) |
+
+- **Split verbs.** No source names the full verb of a split verb. For the treebanks it was joined from the verb and the word they mark `compound:prt`, so these words are `one source` or `rule only`, never confirmed.
+- **Stems.** Morphy files `dieses`, `diesem`, `beiden` and `Etliche` under a stem (`dies`, `beid`, `etlich`), which is no word, so these four rest on the treebanks alone.
+- **Several base words.** Some confirmed words accept more than one (`Am`, `nächsten`, participles such as `vergangenen`).
+
+**Measured on the confirmed words.** The test passes no `declaredNames` to the lookup, unlike the reading screen.
+
+| Measure | Result | Held by the test at |
+| --- | --- | --- |
+| counted as known to a learner who has the base word | 457 of 457 | at least 99% |
+| given the right base word when the learner lacks it | 438 of 457 (95.8%) | at least 95% |
+| counted as known to a learner who knows every base word of the tables but the expected ones | 70 of 457 | at most 70 |
+| confirmed words measured | 457 | exactly |
+
+The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 70 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), 8 where a later word such as `aus`, `ein` or `zu` is taken for a prefix of an earlier word, and 1 (`liebsten` counting for `gerne`).
+
+**Split verbs, measured on their own** (12 words, whatever their class): 11 are counted as known to a learner who has the full verb, which the test holds; `auseinander` is not in the lookup's prefix list. None is given the full verb as its base word when the learner lacks it, and a learner who knows only the bare verb is counted as knowing all 12, which the test holds.
+
+Every wrong result of every measured class is listed with its cause in `data/lookup-set/misses.json`. Fixes are separate tickets.
+
+**Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`. A separate agent then gave the base words without seeing these, which led to `zufrieren` and `gebrauchen` and left `ersten` in dispute, and two sentences were reworded after the review; their new words were checked against the sources only.

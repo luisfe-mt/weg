@@ -8,6 +8,15 @@ export type KeyFailures = Record<string, { detail: string }>;
 const NONE: KeyFailures = {};
 const stored = new WeakMap<ProviderSettings, KeyFailures>();
 const listeners = new Set<() => void>();
+const newest = new WeakMap<ProviderSettings, Record<string, number>>();
+
+/** Numbers a save. The answer is false once a newer key for that address is being saved. */
+export function numberSave(provider: ProviderSettings, address: string): () => boolean {
+  const numbers = newest.get(provider) ?? {};
+  newest.set(provider, numbers);
+  const mine = (numbers[address] = (numbers[address] ?? 0) + 1);
+  return () => numbers[address] === mine;
+}
 
 const subscribe = (listener: () => void) => {
   listeners.add(listener);

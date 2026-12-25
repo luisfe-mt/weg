@@ -135,8 +135,8 @@ const KEEP_COPY = `INSERT INTO app_meta (key, value)
 
 /**
  * With `onDamaged`, a stored value that cannot be read is kept aside and reads as never set, so
- * that it does not stop the app. Offline mode is the exception and stays an error: unread, it
- * must not count as off.
+ * that it does not stop the app. Two stay an error: offline mode, which unread must not count as
+ * off, and the current sublevel, which unread must not become another one.
  */
 export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): SettingsStore {
   return {
@@ -150,7 +150,7 @@ export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): S
         if (!onDamaged || !(e instanceof MalformedRowError)) throw e;
         await (await db()).execute(KEEP_COPY, [key]);
         onDamaged("app_meta");
-        if (key === "offlineMode") throw e;
+        if (key === "offlineMode" || key === "currentSublevelId") throw e;
         return undefined;
       }
     },

@@ -38,7 +38,7 @@ describe("recover", () => {
     await recover(services);
     await recover(services);
     expect(await services.ledger.list()).toEqual([
-      { startedAt: at("08:00:00"), seconds: 120, sublevelId: "A2.2", skill: "grammar" },
+      { day: at("08:00:00").slice(0, 10), startedAt: at("08:00:00"), seconds: 120, sublevelId: "A2.2", skill: "grammar" },
     ]);
     expect(await services.settings.get("openVisit")).toBeNull();
   });

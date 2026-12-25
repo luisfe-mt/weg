@@ -3,7 +3,7 @@
 // delete); nothing here saves them.
 import type { Attempt } from "../ports/attempt-store";
 import type { Clock, IsoTime } from "../ports/clock";
-import type { LedgerEntry, Skill } from "../ports/ledger-store";
+import type { LedgerEntry, NewLedgerEntry, Skill } from "../ports/ledger-store";
 import type { BlockKind } from "../ports/session";
 import { nextMidnight } from "./local-day";
 
@@ -34,6 +34,9 @@ const noTime = (): Record<Skill, number> => ({
   mensch: 0,
 });
 
+const daysAfter = (day: string, count: number) =>
+  new Date(Date.parse(day) + count * 24 * HOUR_SECONDS * 1000).toISOString().slice(0, 10);
+
 export function summarise(entries: readonly LedgerEntry[], clock: Clock, sublevelId: string): LedgerSummary {
   // Added up in whole milliseconds: fractions of a second would drift, and the gate compares exactly.
   const days = new Map<string, Record<Skill, number>>();
@@ -45,9 +48,11 @@ export function summarise(entries: readonly LedgerEntry[], clock: Clock, subleve
     // A damaged row counts for nothing. A negative length never enters the loop below, so it cannot
     // take time away; an endless one would never leave it.
     if (!Number.isFinite(end)) continue;
-    while (from < end) {
+    // The stored day, not the day of `from` here: a flight must not move past time. What lies past
+    // a midnight counts on the days after it.
+    for (let later = 0; from < end; later++) {
       const to = Math.min(end, nextMidnight(from, clock));
-      const day = clock.localDay(new Date(from)).key;
+      const day = daysAfter(entry.day, later);
       const skills = days.get(day) ?? noTime();
       skills[entry.skill] += to - from;
       days.set(day, skills);
@@ -111,7 +116,7 @@ export interface BlockTime {
  * there is nothing to append. Writing counts only if something written was saved since the block
  * opened.
  */
-export function blockEntry(block: BlockTime, clock: Clock): LedgerEntry | undefined {
+export function blockEntry(block: BlockTime, clock: Clock): NewLedgerEntry | undefined {
   const { kind, sublevelId, stretches, plannedMinutes, ledger } = block;
   const openedAt = stretches[0]?.from;
   if (openedAt === undefined || block.needsConnection) return undefined;
@@ -123,7 +128,7 @@ export function blockEntry(block: BlockTime, clock: Clock): LedgerEntry | undefi
   const day = clock.localDay(new Date(openedAt)).key;
   const booked = ledger
     .filter((e) => e.skill === skill && e.sublevelId === sublevelId)
-    .filter((e) => clock.localDay(new Date(e.startedAt)).key === day)
+    .filter((e) => e.day === day)
     .reduce((sum, e) => sum + e.seconds, 0);
   const seconds = Math.min(Math.round(ms / 1000), MAX_BLOCK_TIME_FACTOR * plannedMinutes * 60 - booked);
   return seconds > 0 ? { startedAt: openedAt, seconds, sublevelId, skill } : undefined;
