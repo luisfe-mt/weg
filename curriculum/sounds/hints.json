@@ -90,6 +90,17 @@
         "eu",
         "äu"
       ],
+      "exceptions": [
+        "museu",
+        "eum",
+        "jubiläu",
+        "lieu",
+        "ieur",
+        "seur",
+        "teur",
+        "beur",
+        "beun"
+      ],
       "speakers": {
         "es": {
           "en": "eu and äu sound like oy in the Spanish word hoy. Do not say e and then u.",
@@ -126,6 +137,13 @@
         "rch",
         "dchen"
       ],
+      "exceptions": [
+        "branche",
+        "recherch",
+        "orche",
+        "wächs",
+        "büchs"
+      ],
       "speakers": {
         "es": {
           "en": "Put your tongue where it is for i and blow air without using your voice. It is much softer and further forward than the Spanish jota.",
@@ -153,14 +171,17 @@
         "ig"
       ],
       "position": "end",
+      "exceptions": [
+        "eig"
+      ],
       "speakers": {
         "es": {
-          "en": "At the end of a word, say ig like ich, with soft air and no g.",
-          "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin g."
+          "en": "At the end of a word, ig is usually said like ich, with soft air and no g.",
+          "es": "Al final de una palabra, ig suele pronunciarse como ich: con un soplo suave y sin g."
         },
         "en": {
-          "en": "At the end of a word, say ig like ich, with a soft hiss and no hard g.",
-          "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin una g fuerte."
+          "en": "At the end of a word, ig is usually said like ich, with a soft hiss and no hard g.",
+          "es": "Al final de una palabra, ig suele pronunciarse como ich: con un soplo suave y sin una g fuerte."
         }
       },
       "examples": [
@@ -181,6 +202,10 @@
         "och",
         "uch",
         "auch"
+      ],
+      "exceptions": [
+        "coach",
+        "bachelo"
       ],
       "speakers": {
         "es": {
@@ -206,19 +231,24 @@
         "es": "chs pronunciado ks"
       },
       "patterns": [
-        "achs",
-        "echs",
-        "ochs",
-        "uchs"
+        "sechs",
+        "wachs",
+        "wächs",
+        "wechs",
+        "fuchs",
+        "wuchs"
+      ],
+      "exceptions": [
+        "schwachs"
       ],
       "speakers": {
         "es": {
-          "en": "In these words chs sounds like x in taxi: k and then s.",
-          "es": "En estas palabras, chs suena como la x de taxi: k y después s."
+          "en": "In words like these, chs usually sounds like x in taxi: k and then s.",
+          "es": "En palabras como estas, chs suele sonar como la x de taxi: k y después s."
         },
         "en": {
-          "en": "In these words chs sounds like x in box.",
-          "es": "En estas palabras, chs suena como la x del inglés box."
+          "en": "In words like these, chs usually sounds like x in box.",
+          "es": "En palabras como estas, chs suele sonar como la x del inglés box."
         }
       },
       "examples": [
@@ -276,14 +306,52 @@
         "ss",
         "tt"
       ],
+      "exceptions": [
+        "bee",
+        "gee",
+        "auff",
+        "auss",
+        "einn",
+        "koop",
+        "koor",
+        "cool",
+        "pool",
+        "boom",
+        "zoom",
+        "food",
+        "feed",
+        "tool",
+        "deesk",
+        "behe",
+        "meeting",
+        "teen",
+        "alkoh",
+        "dahe",
+        "dahi",
+        "beha",
+        "behä",
+        "behei",
+        "behi",
+        "beho",
+        "behö",
+        "behu",
+        "behü",
+        "geha",
+        "gehä",
+        "gehei",
+        "gehi",
+        "geho",
+        "gehö",
+        "gehu"
+      ],
       "speakers": {
         "es": {
-          "en": "Spanish has no long and short vowels, so exaggerate: hold a long vowel about twice as long. Before a double consonant, cut the vowel short and do not lengthen the consonant.",
-          "es": "El español no distingue vocales largas y cortas, así que exagera: alarga la larga más o menos el doble. Ante consonante doble, corta la vocal y no alargues la consonante."
+          "en": "Spanish has no long and short vowels, so exaggerate: hold a long vowel about twice as long. A double consonant usually means a short vowel, not a long consonant.",
+          "es": "El español no distingue vocales largas y cortas, así que exagera: alarga la larga más o menos el doble. Una consonante doble suele indicar vocal corta, no una consonante larga."
         },
         "en": {
-          "en": "An h after a vowel or a double vowel means long: hold one steady sound without gliding. Before a double consonant, keep the vowel short and clipped.",
-          "es": "Una h tras la vocal o una vocal doble indican vocal larga: mantén un solo sonido sin deslizarlo. Ante consonante doble, la vocal es corta y seca."
+          "en": "An h after a vowel or a double vowel usually means long: hold one steady sound. Before a double consonant, the vowel is usually short and clipped.",
+          "es": "Una h tras la vocal o una vocal doble suelen indicar vocal larga: mantén un solo sonido. Ante consonante doble, la vocal suele ser corta y seca."
         }
       },
       "examples": [
@@ -329,7 +397,15 @@
         "es": "ng"
       },
       "patterns": [
-        "ng"
+        "ng",
+        "nge",
+        "ngen",
+        "nger",
+        "ngst"
+      ],
+      "position": "end",
+      "exceptions": [
+        "orange"
       ],
       "speakers": {
         "es": {
@@ -358,10 +434,14 @@
         "z",
         "tz"
       ],
+      "exceptions": [
+        "jazz",
+        "quiz"
+      ],
       "speakers": {
         "es": {
-          "en": "German z is not the Spanish z: say t and s as one quick sound, as in tsunami. This also applies at the start of a word.",
-          "es": "La z alemana no es la española: di t y s en un solo golpe, como en tsunami. También al principio de palabra."
+          "en": "German z is not the Spanish z: say t and s as one quick sound, with a clear t, as in tsunami. This also applies at the start of a word.",
+          "es": "La z alemana no es la española: di t y s en un solo golpe, con la t bien audible, como en tsunami. También al principio de palabra."
         },
         "en": {
           "en": "Say ts as in cats, also at the start of a word. It never sounds like the English z.",
@@ -383,16 +463,50 @@
       },
       "patterns": [
         "ei",
-        "ie"
+        "ief",
+        "ieg",
+        "ieb",
+        "iel",
+        "iem",
+        "ied",
+        "iet",
+        "ieh",
+        "ier",
+        "ies",
+        "ieß",
+        "iez",
+        "nie",
+        "diens",
+        "diene"
+      ],
+      "exceptions": [
+        "viertel",
+        "vierzehn",
+        "vierzig",
+        "iell",
+        "hierar",
+        "tanie",
+        "arriere",
+        "premier",
+        "spanie",
+        "inie",
+        "ngenie",
+        "spezies",
+        "beinhalt",
+        "geimp",
+        "kreie",
+        "atheis",
+        "protein",
+        "offein"
       ],
       "speakers": {
         "es": {
-          "en": "ei sounds like ai in hay. ie is one long i, not the two vowels of bien.",
-          "es": "ei suena como el ay de hay. ie es una sola i larga, no las dos vocales de bien."
+          "en": "ei usually sounds like ai in hay. ie is usually one long i, not the two vowels of bien.",
+          "es": "ei suele sonar como el ay de hay. ie suele ser una sola i larga, no las dos vocales de bien."
         },
         "en": {
-          "en": "ei sounds like the word eye. ie sounds like ee in see.",
-          "es": "ei suena como la palabra inglesa eye. ie suena como la ee de see."
+          "en": "ei usually sounds like the word eye. ie usually sounds like ee in see.",
+          "es": "ei suele sonar como la palabra inglesa eye. ie suele sonar como la ee de see."
         }
       },
       "examples": [
@@ -412,18 +526,39 @@
         "s"
       ],
       "position": "beforeVowel",
+      "exceptions": [
+        "ausa",
+        "ausä",
+        "ausei",
+        "ausü",
+        "auso",
+        "gesord",
+        "resab",
+        "resan",
+        "resein",
+        "resend",
+        "nsab",
+        "desint",
+        "song",
+        "single",
+        "softw",
+        "service",
+        "sight",
+        "server",
+        "transa",
+        "rsunf"
+      ],
       "speakers": {
         "es": {
-          "en": "Make your vocal cords buzz, like a bee. It is the s that many people say in mismo, not the s of sopa.",
-          "es": "Haz vibrar las cuerdas vocales, como una abeja. Es la s que muchos hacen en mismo, no la de sopa."
+          "en": "Here s usually buzzes: make your vocal cords vibrate, like a bee. It is the s that many people say in mismo, not the s of sopa.",
+          "es": "Aquí la s suele zumbar: haz vibrar las cuerdas vocales, como una abeja. Es la s que muchos hacen en mismo, no la de sopa."
         },
         "en": {
-          "en": "Say it like the English z in zoo.",
-          "es": "Pronúnciala como la z inglesa de zoo."
+          "en": "Here s is usually said like the English z in zoo.",
+          "es": "Aquí la s suele pronunciarse como la z inglesa de zoo."
         }
       },
       "examples": [
-        "sie",
         "sehen",
         "lesen",
         "Gemüse"
@@ -440,14 +575,17 @@
         "st"
       ],
       "position": "start",
+      "exceptions": [
+        "steak"
+      ],
       "speakers": {
         "es": {
-          "en": "Say sh, with rounded lips as when asking for silence, then p or t. Do not put an e in front of it.",
-          "es": "Di sh, con los labios redondeados como al pedir silencio, y luego p o t. No pongas una e delante."
+          "en": "At the start of a word, usually say sh with rounded lips, then p or t. Do not put an e in front of it.",
+          "es": "Al principio de palabra, di normalmente sh con los labios redondeados y luego p o t. No pongas una e delante."
         },
         "en": {
-          "en": "Say shp and sht: the s sounds like sh in shoe, with rounded lips.",
-          "es": "Di shp y sht: la s suena como la sh del inglés shoe, con los labios redondeados."
+          "en": "At the start of a word, the s usually sounds like sh in shoe: say shp and sht.",
+          "es": "Al principio de palabra, la s suele sonar como la sh del inglés shoe: di shp y sht."
         }
       },
       "examples": [
@@ -466,19 +604,35 @@
       "patterns": [
         "w"
       ],
+      "exceptions": [
+        "interview",
+        "software",
+        "hardware",
+        "show",
+        "clown",
+        "down",
+        "know",
+        "browser",
+        "power",
+        "bowl",
+        "news",
+        "sweat",
+        "what",
+        "white",
+        "website"
+      ],
       "speakers": {
         "es": {
-          "en": "Rest your upper teeth on your lower lip and use your voice. Do not close both lips as for the Spanish b or v, and do not say gu.",
-          "es": "Apoya los dientes de arriba en el labio inferior y usa la voz. No juntes los dos labios como para la b o la v, ni digas gu."
+          "en": "Usually rest your upper teeth on your lower lip and use your voice. Do not close both lips as for the Spanish b or v, and do not say gu.",
+          "es": "Normalmente, apoya los dientes de arriba en el labio inferior y usa la voz. No juntes los dos labios como para la b o la v, ni digas gu."
         },
         "en": {
-          "en": "Say it like the English v in van, not like the English w.",
-          "es": "Pronúnciala como la v inglesa de van, no como la w inglesa."
+          "en": "It is usually said like the English v in van, not like the English w.",
+          "es": "Suele pronunciarse como la v inglesa de van, no como la w inglesa."
         }
       },
       "examples": [
         "wo",
-        "wie",
         "Wasser",
         "Wetter"
       ]

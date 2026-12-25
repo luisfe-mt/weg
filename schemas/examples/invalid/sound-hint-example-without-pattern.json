@@ -1,7 +1,7 @@
 {
   "schema": "sound-hint",
   "why": "an example shows the sound",
-  "expect": "nein has none of",
+  "expect": "the hint does not apply to nein",
   "data": {
     "notice": "written by agents, not checked by a German teacher",
     "licence": "original",
@@ -55,6 +55,9 @@
           "fertig",
           "billig",
           "günstig"
+        ],
+        "exceptions": [
+          "eig"
         ]
       },
       {
@@ -82,6 +85,25 @@
           "sehen",
           "lesen",
           "Gemüse"
+        ],
+        "exceptions": [
+          "ausa",
+          "ausä",
+          "ausei",
+          "ausü",
+          "auso",
+          "gesord",
+          "resab",
+          "resan",
+          "resein",
+          "resend",
+          "nsab",
+          "desint",
+          "song",
+          "single",
+          "softw",
+          "service",
+          "sight"
         ]
       },
       {
@@ -110,6 +132,9 @@
           "spät",
           "Stadt",
           "Straße"
+        ],
+        "exceptions": [
+          "steak"
         ]
       }
     ]

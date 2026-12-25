@@ -58,6 +58,9 @@
           "fertig",
           "billig",
           "günstig"
+        ],
+        "exceptions": [
+          "eig"
         ]
       },
       {
@@ -85,6 +88,25 @@
           "sehen",
           "lesen",
           "Gemüse"
+        ],
+        "exceptions": [
+          "ausa",
+          "ausä",
+          "ausei",
+          "ausü",
+          "auso",
+          "gesord",
+          "resab",
+          "resan",
+          "resein",
+          "resend",
+          "nsab",
+          "desint",
+          "song",
+          "single",
+          "softw",
+          "service",
+          "sight"
         ]
       },
       {
@@ -113,6 +135,9 @@
           "spät",
           "Stadt",
           "Straße"
+        ],
+        "exceptions": [
+          "steak"
         ]
       }
     ]

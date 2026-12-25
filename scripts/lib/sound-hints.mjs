@@ -1,18 +1,44 @@
-// What the sound-hint schema cannot say: unique ids and patterns, and example words that are
-// taught in A1 or A2 and really contain the letters the hint is about.
+// The one matcher for sound hints, and what the sound-hint schema cannot say about the file.
+// The rules are written down in schemas/sound-hint.schema.json, which the engine has to follow.
 
-/** Whether the word has the pattern in the hint's position (see schemas/sound-hint.schema.json). */
-export function hasPattern(word, pattern, position) {
-  const w = word.toLowerCase();
-  if (position === "start") return w.startsWith(pattern);
-  if (position === "end") return w.endsWith(pattern);
-  if (position !== "beforeVowel") return w.includes(pattern);
-  for (let i = w.indexOf(pattern); i >= 0; i = w.indexOf(pattern, i + 1)) {
-    const before = w[i - 1] ?? "";
-    const after = w[i + pattern.length] ?? "";
-    if (after && "aeiouäöüy".includes(after) && "aeiouäöüylmnr".includes(before)) return true;
-  }
-  return false;
+const VOWELS = "aeiouäöüy";
+
+/** Every place where the pattern sits in the word (lower case). */
+function occurrences(word, pattern) {
+  const found = [];
+  for (let i = word.indexOf(pattern); i >= 0; i = word.indexOf(pattern, i + 1)) found.push(i);
+  return found;
+}
+
+function inPosition(word, start, end, position) {
+  if (position === "start") return start === 0;
+  if (position === "end") return end === word.length;
+  if (position !== "beforeVowel") return true;
+  const before = word[start - 1] ?? "";
+  const after = word[end] ?? "";
+  return after !== "" && VOWELS.includes(after) && (VOWELS + "lmnr").includes(before);
+}
+
+/** The hints that apply in one text, as { id, start, end } in reading order for each word. */
+export function matchSounds(text, hints) {
+  return (text.toLowerCase().match(/\p{L}+/gu) ?? []).flatMap((word) => {
+    const matches = hints.flatMap((hint, order) => {
+      const excluded = (hint.exceptions ?? []).flatMap((e) => occurrences(word, e).map((i) => [i, i + e.length]));
+      return hint.patterns.flatMap((p) =>
+        occurrences(word, p)
+          .map((start) => ({ id: hint.id, order, start, end: start + p.length }))
+          .filter((m) => inPosition(word, m.start, m.end, hint.position))
+          .filter((m) => !excluded.some(([from, to]) => from <= m.start && m.end <= to)),
+      );
+    });
+    // Longer first, then the one that starts earlier, then the hint listed first.
+    matches.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start || a.order - b.order);
+    const taken = [];
+    for (const m of matches) {
+      if (!taken.some((t) => m.start < t.end && t.start < m.end)) taken.push(m);
+    }
+    return taken.sort((a, b) => a.start - b.start).map(({ id, start, end }) => ({ id, start, end }));
+  });
 }
 
 /** `cards` are vocabulary items of any sublevel. */
@@ -31,11 +57,12 @@ export function soundHintProblems({ hints }, cards) {
       if (owners.has(key)) problems.push(`${h.id}: pattern ${p} is also in ${owners.get(key)}`);
       owners.set(key, h.id);
     }
+    for (const e of h.exceptions ?? []) {
+      if (!h.patterns.some((p) => e.includes(p))) problems.push(`${h.id}: exception ${e} has none of its patterns`);
+    }
     for (const word of h.examples) {
       if (!words.has(word)) problems.push(`${h.id}: ${word} is not in the A1 or A2 vocabulary`);
-      if (!h.patterns.some((p) => hasPattern(word, p, h.position))) {
-        problems.push(`${h.id}: ${word} has none of its patterns`);
-      }
+      if (!matchSounds(word, hints).some((m) => m.id === h.id)) problems.push(`${h.id}: the hint does not apply to ${word}`);
     }
   }
   return problems;

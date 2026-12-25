@@ -1,0 +1,10 @@
+{
+  "schema": "sound-hint",
+  "why": "the list of hints is not empty",
+  "expect": "/hints must NOT have fewer than 1",
+  "data": {
+    "notice": "written by agents, not checked by a German teacher",
+    "licence": "original",
+    "hints": []
+  }
+}
