@@ -1,4 +1,6 @@
-import { useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
+import { germanLetterKey } from "@/components/germanKeys";
+import { GermanLetters } from "@/components/GermanLetters";
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import { isPair } from "@/content/word-pairs";
@@ -9,10 +11,6 @@ import { ignoreRepeat } from "./keys";
 import type { Queue } from "./load";
 import { REASONS, TEXT } from "./messages";
 import { WordDetails } from "./WordDetails";
-
-/** For keyboards without them: the engine does not accept "ae" for "ä". */
-const LETTERS = ["ä", "ö", "ü", "ß"];
-const SHORTCUTS: Record<string, string> = { a: "ä", o: "ö", u: "ü", s: "ß" };
 
 /** The last right word that was not the card's. */
 interface Other {
@@ -62,25 +60,6 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
     onAnswer(grade.rating, typed.trim());
   }
 
-  function insert(letter: string, capital: boolean) {
-    const input = field.current;
-    if (!input) return;
-    // "ß" has no capital that the content would use.
-    const text = capital && letter !== "ß" ? letter.toLocaleUpperCase("de") : letter;
-    input.setRangeText(text, input.selectionStart ?? 0, input.selectionEnd ?? 0, "end");
-    setTyped(input.value);
-    input.focus();
-  }
-
-  function shortcut(event: KeyboardEvent) {
-    // AltGr arrives as Ctrl with Alt and types letters of its own.
-    if (!asking || !event.altKey || event.ctrlKey) return;
-    const letter = SHORTCUTS[event.key.toLowerCase()];
-    if (!letter) return;
-    event.preventDefault();
-    insert(letter, event.shiftKey);
-  }
-
   return (
     <form className="flex w-full flex-col items-start gap-4" onSubmit={submit}>
       <p id="srs-instruction" lang={l1} className="text-muted-foreground">
@@ -93,7 +72,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
         ref={field}
         lang="de"
         aria-label="The German word"
-        aria-describedby="srs-instruction srs-question"
+        aria-describedby="srs-instruction srs-question srs-letters"
         data-focus={asking || undefined}
         className="w-full rounded-md border border-muted-foreground bg-background px-3 py-2 text-3xl focus-visible:outline-2 focus-visible:outline-ring"
         readOnly={!asking}
@@ -104,7 +83,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
         spellCheck={false}
         value={typed}
         onChange={(event) => setTyped(event.target.value)}
-        onKeyDown={shortcut}
+        onKeyDown={germanLetterKey}
       />
       {/* Always there, so that a screen reader announces what appears in it. */}
       <div role="status" lang={l1} className="flex flex-col gap-1 text-xl">
@@ -139,21 +118,9 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
       </div>
       {asking ? (
         <>
-          <div role="group" aria-label="German letters" className="flex gap-2">
-            {LETTERS.map((letter) => (
-              <Button
-                key={letter}
-                type="button"
-                variant="outline"
-                className="text-lg focus-visible:ring-ring"
-                onClick={(event) => insert(letter, event.shiftKey)}
-              >
-                {letter}
-              </Button>
-            ))}
-          </div>
+          <GermanLetters l1={l1} hintId="srs-letters" field={() => field.current} />
           <p lang={l1} className="text-muted-foreground">
-            {TEXT.letters[l1]}
+            {TEXT.unknown[l1]}
           </p>
           <div className="flex gap-3">
             <Button type="submit" size="lg" className="focus-visible:ring-ring" onKeyDown={ignoreRepeat}>

@@ -4,7 +4,15 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #146 (second part; the first is PR #166), #101 (sentence set for the word lookup) and #92 (PR #144 is approved for the eval run; a sample of 30 with gpt-oss-120b is running, from the worktree `.claude/worktrees/evals-run`; keep that folder, its `evals/.cache/` holds the replies). **Next up:** #148, #130, #116, #160 and #97.
+**In progress:** on 25 Dec 2026 LuisFe asked for many agents at once for 20 minutes, so more drafts than usual are open. The next step for each is review or its corrections, then merge:
+
+- Being corrected after review: #101 (PR #168), #45 (PR #172), #46 (PR #178), #55 (PR #179), #43 (PR #180).
+- In review: rest of the #146 findings (PR #176), #56 (PR #175), #116 (PR #181), #148 (PR #182), #44 (PR #183).
+- Being built: #42, #54 (PR #173, CI failed), and the B1 half of #4.
+
+**Since then the usual limit of two builders holds again**: no new issue starts before these drafts are merged or stopped. **Next up after them:** #169, #170, #130, #160 and #97. #160 and #97 share files with PR #144.
+
+**Keep** the worktree `.claude/worktrees/evals-run`: its `evals/.cache/` holds the replies of the samples for #92.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -39,15 +47,15 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
 | #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | in progress: built (PR #157); open until LuisFe has done one real session |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
-| #92 | Generator: same request in app and evals, and a list of real names | #28, #32, #140, #152, #154, #158 | in progress |
+| #92 | Generator: same request in app and evals, and a list of real names | #28, #32, #140, #152, #154, #158 | blocked: waits for LuisFe's decision on reading texts. PR #144 failed review twice and passed in a third round that LuisFe approved; not merged |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
-| #101 | Word lookup: sentence set checked against published sources | #28 | in progress |
+| #101 | Word lookup: sentence set checked against published sources | #28 | in progress: PR #168 |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
 | #105 | Settings: privacy text, empty key message and small fixes | #40 | done (PR #129) |
 | #112 | Vocabulary: checked list of words that mean the same | #100 | done (PR #127) |
-| #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | todo |
+| #116 | Session: one ä ö ü ß shortcut for every block, doubled word stems | #34, #35, #36, #38 | in progress: PR #181 |
 | #119 | Engine: hints that give the answer away, remarks that cannot be placed | #102 | done (PR #131) |
 | #122 | Docs: speech output is the Windows voice | #33 | todo; waits for LuisFe to confirm the voice |
 | #130 | Reading block: separable verbs after dates and abbreviations, missing tests | #36 | todo |
@@ -55,23 +63,25 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | done (PR #156) |
 | #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
-| #146 | After lesson 1: closing the app, offline switch and other gaps | PR #157 | in progress: first part done (PR #166) |
-| #148 | Time spent keeps its own day after a time zone change | #145 | todo |
+| #146 | After lesson 1: closing the app, offline switch and other gaps | PR #157 | in progress: PRs #166 and #171 done, PR #176 open; three points in `read/load.ts` wait for #144 |
+| #148 | Time spent keeps its own day after a time zone change | #145 | in progress: PR #182 |
 | #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | done (PR #153) |
 | #154 | Known words: count the words inside a taught phrase, and two missing reading tests | #145, #152 | done (PR #159) |
 | #158 | Content: erste is missing beside zweite and dritte | none | done (PR #161) |
 | #160 | Curriculum coverage check: same rule for known words as the app | #154 | todo |
 | #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | done (PR #165) |
+| #169 | Word lookup: a split separable verb counts as the bare verb | #101 | todo; not at the same time as #130 |
+| #170 | Word lookup: a form with several base words counts as known through any of them | #101 | todo |
 
 ## Speak + write
 
 | Issue | Title | Depends on | State |
 | --- | --- | --- | --- |
-| #42 | Migration 0003 and store: gate results | #20, #26 | todo |
-| #43 | Engine: gate (unlock, timing, scoring, pass rule, never on a guess) | #18, #22 | todo |
-| #44 | Rust + adapters: microphone recordings and Whisper transcription | #27, #32 | todo |
-| #45 | Content: sound hints for Spanish and English speakers | none | todo |
-| #46 | Engine: Talk turn rules (level check, short turns, feedback after the turn) | #19, #21 | todo |
+| #42 | Migration 0003 and store: gate results | #20, #26 | in progress |
+| #43 | Engine: gate (unlock, timing, scoring, pass rule, never on a guess) | #18, #22 | in progress: PR #180 |
+| #44 | Rust + adapters: microphone recordings and Whisper transcription | #27, #32 | in progress: PR #183 |
+| #45 | Content: sound hints for Spanish and English speakers | none | in progress: PR #172 |
+| #46 | Engine: Talk turn rules (level check, short turns, feedback after the turn) | #19, #21 | in progress: PR #178 |
 | #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | todo |
 | #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | todo |
 | #49 | Write screen: exam-format practice and gate writing tasks | #38 | todo |
@@ -80,16 +90,17 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #52 | Remedial week after a failed gate | #43, #30 | todo |
 | #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | todo |
 | #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
+| #184 | Gate: should an off-topic answer be able to pass? | #43 | blocked: waits for LuisFe's decision |
 
 ## Full path + release
 
 | Issue | Title | Depends on | State |
 | --- | --- | --- | --- |
-| #54 | Content: placement test items A1.1 to C1.2 | none | todo |
-| #55 | Content: writing tasks for the other ten sublevels | #23 | todo |
-| #56 | Path screen and path engine | #22, #42 | todo |
+| #54 | Content: placement test items A1.1 to C1.2 | none | in progress: PR #173 |
+| #55 | Content: writing tasks for the other ten sublevels | #23 | in progress: PR #179 |
+| #56 | Path screen and path engine | #22, #42 | in progress: PR #175 |
 | #57 | Data ownership: Anki and JSON export, delete all data | #26, #40 | todo |
-| #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | todo |
+| #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | done (PR #174) |
 | #59 | Placement test | #54, #56 | todo |
 | #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | todo |
 | #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | todo |
@@ -102,16 +113,23 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Without a milestone
 
-#4, #5, #6, #8 and #11 are open. #6 and #11 edit curriculum files, so they must not run alongside #55, #124 or #141. #4 must not run alongside #55, #124 or #141.
+#4, #5, #6, #8 and #11 are open. For #4, all parts have been read; the A1 fixes are merged (PR #177) and the B1 fixes are being written. #6 and #11 edit curriculum files, so they must not run alongside #55, #124 or #141. #4 must not run alongside #55, #124 or #141.
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, before #140 and #154 changed which words count as known, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, failed review twice, and is in a third round that LuisFe approved. No tokens were spent. The evals on that branch now measure a learner at the start of a sublevel. A full run takes 2 to 6 days and starts only after the sample has been read. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
+The Generator score on the scoreboard on `main` (97 of 100 for qwen3.8-27b, bar 90) is too good: it was measured on another request than the one the app sends, and it does not check the length of a text. PR #144 (#92) corrects this. Samples with that branch, for a learner at the start of a sublevel:
+
+| Model | Texts the app would show (bar 90%) | Quality, judged by an agent and not a teacher |
+| --- | --- | --- |
+| gpt-oss-120b, 30 requests | 96.7% (first try 36.7%) | final texts: none good, 25 of 30 in the two lowest grades |
+| qwen3.8-27b, 10 requests | 40% (first try 10%) | not judged one by one; 3 requests gave no text |
+
+So neither model that was sampled is fit to write reading texts live. No full run starts and PR #144 is not merged until LuisFe decides (first open question). `main` still uses the old admission, so the reading text in lesson 1 should not be trusted as correct German. Details are on #92.
 
 ## Open questions for LuisFe
 
-- **Reading texts at A1.1 (#92).** On day 1 a learner knows 56 words and no noun, too few for a real text. The orchestrator recommends that the app makes no text there until the learner knows enough words. What should the evals then score at A1.1?
-- **One repair or two (#92)?** The north star asks for 95% known words "after one repair"; the app and the evals allow two. The orchestrator recommends changing the north star to two, because that is what a learner gets. The bar of 90% stays.
+- **Reading texts (#92): prepared in advance instead of written live?** The orchestrator recommends texts written and checked by agents in advance; the app picks one that fits the words the learner knows. Start with about 10 for A2.2 for LuisFe to read; all sublevels need about 66 to 110. A1.1 gets very short prepared texts. This changes two lines of the north star (the reading module and the Generator row). The other way is to keep live texts and look for a better model, which might cost money.
+- **Off-topic answers in a gate (#184).** With the rules as written, an off-topic answer with good German can pass. The orchestrator recommends that it cannot.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
 - **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.

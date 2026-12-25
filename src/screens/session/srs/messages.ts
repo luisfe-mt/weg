@@ -21,9 +21,9 @@ export const TEXT = {
     en: "Type the German word. For a noun, type the article too, and the plural if it has one.",
     es: "Escribe la palabra en alemán. Si es un sustantivo, escribe también el artículo y el plural, si lo tiene.",
   },
-  letters: {
-    en: "If you do not know the word, type ? and press Enter. For ä, ö, ü and ß press Alt with a, o, u or s; add Shift for a capital.",
-    es: "Si no sabes la palabra, escribe ? y pulsa Enter. Para ä, ö, ü y ß pulsa Alt con a, o, u o s; añade Shift para la mayúscula.",
+  unknown: {
+    en: "If you do not know the word, type ? and press Enter.",
+    es: "Si no sabes la palabra, escribe ? y pulsa Enter.",
   },
   recall: {
     en: "What does this word mean? Think first, then press Space.",
