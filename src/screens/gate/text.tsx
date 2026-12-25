@@ -47,6 +47,26 @@ export const TEXT = {
     en: "This task reads a text aloud, and no German voice is ready. Set one up before you start the task.",
     es: "En esta tarea se lee un texto en voz alta y no hay ninguna voz alemana lista. Prepárala antes de empezar la tarea.",
   },
+  micCheck: {
+    en: "Recording did not work, so the task has not started and its clock is not running. Check that a microphone is connected and that Weg may use it.",
+    es: "No se ha podido grabar, así que la tarea no ha empezado y el reloj no corre. Comprueba que hay un micrófono conectado y que Weg puede usarlo.",
+  },
+  takeUnsaved: {
+    en: "The recording could not be saved. It is still here: save it again before you close Weg.",
+    es: "No se ha podido guardar la grabación. Sigue aquí: vuelve a guardarla antes de cerrar Weg.",
+  },
+  sure: {
+    en: "Hand in this task? You cannot come back to it.",
+    es: "¿Entregar esta tarea? No podrás volver a ella.",
+  },
+  empty: {
+    en: "There is nothing to hand in yet. An empty task cannot be passed.",
+    es: "Todavía no hay nada que entregar. Una tarea vacía no se puede aprobar.",
+  },
+  again: {
+    en: "The microphone or the voice failed, so a task has nothing from you. You can start a new sitting. The answers you saved stay saved.",
+    es: "Ha fallado el micrófono o la voz, así que una tarea no tiene nada tuyo. Puedes empezar la prueba de nuevo. Las respuestas guardadas no se borran.",
+  },
 } satisfies Record<string, Record<L1, string>>;
 
 export function Explain({ id, l1 }: { id: keyof typeof TEXT; l1?: L1 }) {

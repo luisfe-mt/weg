@@ -125,6 +125,10 @@ export interface GateTaskRun {
   /** How often the listening text was played. */
   plays?: number;
   recordings?: GateRecording[];
+  /** The last time the task was seen running, so that a clock set back shows. */
+  seenAt?: IsoTime;
+  /** The microphone or the voice failed. */
+  technicalFailure?: boolean;
 }
 
 /** A sitting of a gate as far as it has got, so that it survives closing the app. */

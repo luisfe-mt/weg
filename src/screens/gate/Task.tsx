@@ -5,8 +5,8 @@ import type { GateItem, GateTask } from "@/content/types";
 import { secondsLeft } from "@/engine/gate";
 import type { L1 } from "@/ports/ai-gateway";
 import type { GateTaskRun } from "@/ports/session";
-import type { ActiveRecording } from "@/ports/speech";
 import type { Services } from "../session/types";
+import type { TakePhase } from "./sitting";
 import { Explain } from "./text";
 
 const DEFAULT_PLAYS = 2;
@@ -16,90 +16,73 @@ export interface TaskProps {
   run: GateTaskRun;
   services: Services;
   l1?: L1;
+  /** Where this task's recording stands. */
+  take: TakePhase;
   onChange(change: (run: GateTaskRun) => GateTaskRun): void;
-  onRecorded(path: string): void;
+  onRecord(): void;
+  onStop(): void;
+  onDropTake(): void;
   onHandIn(): void;
 }
 
+const SEEN_EVERY_MS = 5000;
+
 function useSecondsLeft(task: GateTask, run: GateTaskRun, services: Services): number {
-  const read = () => secondsLeft(task, run.startedAt, services.clock);
   const [, tick] = useState(0);
   useEffect(() => {
     const timer = setInterval(() => tick((n) => n + 1), 1000);
     return () => clearInterval(timer);
   }, []);
-  return read();
+  return secondsLeft(task, run.startedAt, services.clock, run.seenAt);
 }
 
-export function Task({ task, run, services, l1, onChange, onRecorded, onHandIn }: TaskProps) {
+export function Task({ task, run, services, l1, take, onChange, onRecord, onStop, onDropTake, onHandIn }: TaskProps) {
   const left = useSecondsLeft(task, run, services);
-  const recording = useRef<ActiveRecording>(undefined);
-  const [isRecording, setRecording] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [asking, setAsking] = useState(false);
   const playing = useRef(new AbortController());
   const expired = useRef(false);
-
-  const stopRecording = async () => {
-    const active = recording.current;
-    if (!active) return;
-    recording.current = undefined;
-    setRecording(false);
-    try {
-      onRecorded((await active.stop()).path);
-    } catch {
-      setFailed(true);
-    }
-  };
-
-  const handIn = async () => {
-    await stopRecording();
-    onHandIn();
-  };
 
   useEffect(() => {
     // Once: a hand-in that could not be saved is retried with the button.
     if (left > 0 || expired.current) return;
     expired.current = true;
-    void handIn();
+    onHandIn();
   });
 
-  // Leaving the screen keeps what was recorded and stops what is playing.
-  const leave = useRef(stopRecording);
-  leave.current = stopRecording;
+  // Written now and then, never once the time is over: that would hide a clock set back.
+  useEffect(() => {
+    const now = services.clock.now();
+    if (left === 0 || (run.seenAt && now.getTime() - Date.parse(run.seenAt) < SEEN_EVERY_MS)) return;
+    onChange((r) => ({ ...r, seenAt: now.toISOString() }));
+  });
+
+  // Leaving the screen stops what is playing; the recording is the sitting's.
   useEffect(() => {
     const controller = new AbortController();
     playing.current = controller;
-    return () => {
-      controller.abort();
-      void leave.current();
-    };
+    return () => controller.abort();
   }, []);
 
-  const record = async () => {
-    setFailed(false);
-    try {
-      const active = await services.speech.record("gate");
-      recording.current = active;
-      setRecording(true);
-      void active.ended.then(() => {
-        if (recording.current === active) void leave.current();
-      });
-    } catch {
-      setFailed(true);
-    }
-  };
-
   const play = async (text: string) => {
+    setFailed(false);
     // Counted before it plays, so that closing the app does not give the play back.
     onChange((r) => ({ ...r, plays: (r.plays ?? 0) + 1 }));
     try {
       const clip = await services.speech.synthesize(text);
       await services.speech.play(clip, { signal: playing.current.signal });
     } catch {
-      onChange((r) => ({ ...r, plays: Math.max(0, (r.plays ?? 1) - 1) }));
+      onChange((r) => ({ ...r, plays: Math.max(0, (r.plays ?? 1) - 1), technicalFailure: true }));
       setFailed(true);
     }
   };
+
+  const nothing =
+    task.skill === "writing"
+      ? !run.text?.trim()
+      : task.skill === "speaking"
+        ? !run.recordings?.length && take === "idle"
+        : !Object.keys(run.keyed ?? {}).length;
 
   const closed = left === 0;
   return (
@@ -137,16 +120,26 @@ export function Task({ task, run, services, l1, onChange, onRecorded, onHandIn }
       {task.skill === "speaking" && (
         <>
           <Explain id="speak" l1={l1} />
-          {isRecording ? (
-            <Button size="lg" onClick={() => void stopRecording()}>
+          {take === "recording" ? (
+            <Button size="lg" onClick={onStop}>
               Stop recording
             </Button>
+          ) : take === "failed" ? (
+            <div role="alert" className="space-y-2">
+              <Explain id="takeUnsaved" l1={l1} />
+              <Button size="lg" onClick={onStop}>
+                Save recording again
+              </Button>
+              <Button variant="outline" onClick={onDropTake}>
+                Give up this recording
+              </Button>
+            </div>
           ) : (
-            <Button size="lg" disabled={closed} onClick={() => void record()}>
+            <Button size="lg" disabled={closed || take !== "idle"} onClick={onRecord}>
               Record
             </Button>
           )}
-          {failed && (
+          {run.technicalFailure && (
             <div role="alert">
               <Explain id="noMicrophone" l1={l1} />
             </div>
@@ -188,9 +181,31 @@ export function Task({ task, run, services, l1, onChange, onRecorded, onHandIn }
         </>
       )}
 
-      <Button size="lg" variant="secondary" onClick={() => void handIn()}>
-        Hand in
-      </Button>
+      <p role="status" className="sr-only">
+        {left <= 60 ? "1 minute left" : left <= 300 && task.minutes > 5 ? "5 minutes left" : ""}
+      </p>
+      {asking && !closed ? (
+        <div className="space-y-2">
+          <Explain id={nothing ? "empty" : "sure"} l1={l1} />
+          <Button
+            size="lg"
+            onClick={() => {
+              setAsking(false);
+              onHandIn();
+            }}
+          >
+            Yes, hand in
+          </Button>
+          <Button size="lg" variant="outline" autoFocus onClick={() => setAsking(false)}>
+            Go on working
+          </Button>
+        </div>
+      ) : (
+        // Once the time is over there is nothing left to ask: this only saves again.
+        <Button size="lg" variant="secondary" onClick={closed ? onHandIn : () => setAsking(true)}>
+          Hand in
+        </Button>
+      )}
     </section>
   );
 }

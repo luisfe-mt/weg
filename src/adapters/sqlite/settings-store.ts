@@ -86,6 +86,8 @@ function record<T>(value: unknown, read: (r: Reader, key: string) => T): Record<
 function toTaskRun(value: unknown): GateTaskRun {
   const t = obj(value);
   const run: GateTaskRun = { startedAt: t.time("startedAt") };
+  if (t.values.seenAt !== undefined) run.seenAt = t.time("seenAt");
+  if (t.values.technicalFailure !== undefined) run.technicalFailure = t.boolean("technicalFailure");
   if (t.values.handedInAt !== undefined) run.handedInAt = t.time("handedInAt");
   if (t.values.text !== undefined) run.text = t.text("text");
   if (t.values.plays !== undefined) run.plays = t.integer("plays");
@@ -175,8 +177,9 @@ const KEEP_COPY = `INSERT INTO app_meta (key, value)
 
 /**
  * With `onDamaged`, a stored value that cannot be read is kept aside and reads as never set, so
- * that it does not stop the app. Two stay an error: offline mode, which unread must not count as
- * off, and the current sublevel, which unread must not become another one.
+ * that it does not stop the app. Three stay an error: offline mode, which unread must not count as
+ * off, the current sublevel, which unread must not become another one, and a gate run, which unread
+ * would start the gate over with fresh clocks.
  */
 export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): SettingsStore {
   return {
@@ -190,7 +193,7 @@ export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): S
         if (!onDamaged || !(e instanceof MalformedRowError)) throw e;
         await (await db()).execute(KEEP_COPY, [key]);
         onDamaged("app_meta");
-        if (key === "offlineMode" || key === "currentSublevelId") throw e;
+        if (key === "offlineMode" || key === "currentSublevelId" || key === "gateRun") throw e;
         return undefined;
       }
     },

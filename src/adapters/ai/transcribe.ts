@@ -105,7 +105,8 @@ export function createTranscriber(deps: {
       const { segments } = reply;
       const text = sanitizeAiText(reply.text, MAX_TRANSCRIPT_LENGTH);
       // With no words left there is nothing to be sure of, whatever the numbers say.
-      const stats = text.trim() && Array.isArray(segments) && segments.every(isStats) ? segments : null;
+      // Punctuation alone is what the recogniser writes for noise.
+      const stats = /[\p{L}\p{N}]/u.test(text) && Array.isArray(segments) && segments.every(isStats) ? segments : null;
       return { text, confidence: rate(stats) };
     },
   };

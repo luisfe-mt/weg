@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { ContentError, listSublevels } from "@/content/curriculum";
 import { createFakeServices } from "@/test/fakes/services";
@@ -12,6 +12,17 @@ vi.mock("@/content/curriculum", async (importActual) => {
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 const english = /pick the sublevel you want to start with/;
 const spanish = /elige el subnivel/;
+
+describe("Placement, once the learner has started", () => {
+  it("is locked, so that no gate can be jumped over", async () => {
+    const services = createFakeServices();
+    await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: 60, sublevelId: "A2.2", skill: "srs" });
+    render(<Placement services={services} />);
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "C1.2" })).toBeDisabled());
+    expect(screen.getByText(/You have started, so this is locked/)).toBeInTheDocument();
+  });
+});
 
 describe("Placement", () => {
   it("saves the picked sublevel, without using up the placement test", async () => {

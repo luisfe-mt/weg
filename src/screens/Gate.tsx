@@ -1,15 +1,15 @@
 // The gate test (north star section 6, module 6). This part takes the answers; scoring comes next.
 // What opens the gate and in which order the tasks run is the engine's (src/engine/gate.ts).
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { listSublevels } from "@/content/curriculum";
-import type { GateTask, Sublevel } from "@/content/types";
-import { gateState, nextTask } from "@/engine/gate";
+import type { Sublevel } from "@/content/types";
+import { gateState, maySitAgain, nextTask, type TimedTask } from "@/engine/gate";
 import { learningPath } from "@/engine/path";
 import type { L1 } from "@/ports/ai-gateway";
-import type { GateRecording, GateRun, GateTaskRun } from "@/ports/session";
-import { record, settled } from "./session/record";
+import { settled } from "./session/record";
 import type { Services } from "./session/types";
+import { sittingFor, type Sitting } from "./gate/sitting";
 import { Task } from "./gate/Task";
 import { Explain } from "./gate/text";
 import { Transcripts } from "./gate/Transcripts";
@@ -25,12 +25,11 @@ interface Loaded {
 
 async function read(services: Services) {
   await settled(services);
-  const [storedId, l1, ledger, results, stored, voice] = await Promise.all([
+  const [storedId, l1, ledger, results, voice] = await Promise.all([
     services.settings.get("currentSublevelId"),
     services.settings.get("explanationLanguage"),
     services.ledger.list(),
     services.gates.list(),
-    services.settings.get("gateRun"),
     services.speech.status(),
   ]);
   const sublevel = learningPath({ sublevels: listSublevels(), storedId, results, ledger, clock: services.clock }).current;
@@ -45,32 +44,20 @@ async function read(services: Services) {
     },
     voiceReady: voice.state === "ready",
   };
-  const run: GateRun | undefined =
-    sublevel && stored?.gateId === sublevel.gate.id
-      ? stored
-      : sublevel && { sublevelId: sublevel.id, gateId: sublevel.gate.id, tasks: {} };
-  return { loaded, run };
+  const sitting = sublevel && (await sittingFor(services, sublevel.id, sublevel.gate.id));
+  return { loaded, sitting };
 }
 
 export function Gate({ services }: { services?: Services }) {
-  const [loaded, setLoaded] = useState<Loaded>();
-  const [run, setRun] = useState<GateRun>();
-  const [problem, setProblem] = useState<"unreadable" | "unsaved">();
-  // Recordings and transcripts arrive later than the render that asked for them.
-  const latest = useRef<GateRun>(undefined);
-  const handingIn = useRef(new Set<string>());
+  const [shown, setShown] = useState<{ loaded: Loaded; sitting?: Sitting }>();
+  const [unreadable, setUnreadable] = useState(false);
 
   useEffect(() => {
     if (!services) return;
     let gone = false;
     read(services).then(
-      (result) => {
-        if (gone) return;
-        latest.current = result.run;
-        setRun(result.run);
-        setLoaded(result.loaded);
-      },
-      () => !gone && setProblem("unreadable"),
+      (result) => !gone && setShown(result),
+      () => !gone && setUnreadable(true),
     );
     return () => {
       gone = true;
@@ -84,7 +71,7 @@ export function Gate({ services }: { services?: Services }) {
       </Page>
     );
   }
-  if (problem === "unreadable") {
+  if (unreadable) {
     return (
       <Page>
         <div role="alert">
@@ -93,7 +80,7 @@ export function Gate({ services }: { services?: Services }) {
       </Page>
     );
   }
-  if (!loaded) {
+  if (!shown) {
     return (
       <Page>
         <p role="status">Loading…</p>
@@ -101,8 +88,9 @@ export function Gate({ services }: { services?: Services }) {
     );
   }
 
+  const { loaded, sitting } = shown;
   const { l1, sublevel } = loaded;
-  if (!sublevel || !run || !loaded.open) {
+  if (!sublevel || !sitting || !loaded.open) {
     return (
       <Page>
         <Explain id="locked" l1={l1} />
@@ -114,61 +102,61 @@ export function Gate({ services }: { services?: Services }) {
       </Page>
     );
   }
+  return <Open services={services} sitting={sitting} sublevel={sublevel} l1={l1} voiceReady={loaded.voiceReady} />;
+}
 
-  const update = (taskId: string, change: (task: GateTaskRun) => GateTaskRun) => {
-    const now = latest.current!;
-    const task = change(now.tasks[taskId] ?? { startedAt: services.clock.now().toISOString() });
-    const next = { ...now, tasks: { ...now.tasks, [taskId]: task } };
-    latest.current = next;
-    setRun(next);
-    record(services, () => services.settings.set("gateRun", next), "gateRun").catch(() => setProblem("unsaved"));
-  };
+function Open({
+  services,
+  sitting,
+  sublevel,
+  l1,
+  voiceReady,
+}: {
+  services: Services;
+  sitting: Sitting;
+  sublevel: Sublevel;
+  l1?: L1;
+  voiceReady: boolean;
+}) {
+  const { run, take, unsaved } = useSyncExternalStore(sitting.subscribe, sitting.get);
+  const [micProblem, setMicProblem] = useState(false);
+  const [checking, setChecking] = useState(false);
+  const here = useRef(true);
 
-  const patchRecording = (taskId: string, path: string, patch: Partial<GateRecording>) =>
-    update(taskId, (task) => ({
-      ...task,
-      recordings: task.recordings?.map((r) => (r.path === path ? { ...r, ...patch } : r)),
-    }));
-
-  const transcribe = (taskId: string, path: string) => {
-    services.ai.transcribe({ path }, { language: "de" }).then(
-      ({ text, confidence = "unknown" }) => patchRecording(taskId, path, { text, confidence }),
-      // Nothing to store: the take stays without a transcript and can be asked for again.
-      () => {},
-    );
-  };
-
-  const handIn = async (task: GateTask) => {
-    if (handingIn.current.has(task.id) || latest.current!.tasks[task.id]?.handedInAt) return;
-    handingIn.current.add(task.id);
-    const answer = latest.current!.tasks[task.id]!;
-    const at = services.clock.now().toISOString();
-    const attempt = { at, sublevelId: sublevel.id, taskId: task.id, feedback: null };
-    try {
-      // A human rater reads the answers from here. Keyed answers have no attempt kind.
-      if (task.skill === "writing" && answer.text?.trim()) {
-        await services.attempts.save({ ...attempt, kind: "writing", response: answer.text });
-      }
-      for (const { path, text = "" } of answer.recordings ?? []) {
-        await services.attempts.save({ ...attempt, kind: "speaking", response: text, audioPath: path });
-      }
-      update(task.id, (r) => ({ ...r, handedInAt: at }));
-      setProblem(undefined);
-    } catch {
-      setProblem("unsaved");
-    } finally {
-      handingIn.current.delete(task.id);
-    }
-  };
+  // Leaving the screen, or hiding the window, switches the microphone off and keeps the take.
+  useEffect(() => {
+    here.current = true;
+    const onHidden = () => {
+      if (document.visibilityState === "hidden") void sitting.stopTake();
+    };
+    document.addEventListener("visibilitychange", onHidden);
+    return () => {
+      here.current = false;
+      document.removeEventListener("visibilitychange", onHidden);
+      void sitting.stopTake();
+    };
+  }, [sitting]);
 
   const handedIn = Object.keys(run.tasks).filter((id) => run.tasks[id]!.handedInAt);
   const next = nextTask(sublevel.gate, handedIn);
   const current = next && run.tasks[next.task.id];
-  const needsVoice = next?.task.skill === "listening" && !loaded.voiceReady;
+  const needsVoice = next?.task.skill === "listening" && !voiceReady;
+
+  const start = async ({ task }: TimedTask) => {
+    setMicProblem(false);
+    if (task.skill === "speaking") {
+      setChecking(true);
+      const works = await sitting.checkMicrophone();
+      setChecking(false);
+      if (!here.current) return;
+      if (!works) return setMicProblem(true);
+    }
+    sitting.update(task.id, (r) => r);
+  };
 
   return (
     <Page>
-      {problem === "unsaved" && (
+      {unsaved && (
         <div role="alert">
           <Explain id="unsaved" l1={l1} />
         </div>
@@ -185,7 +173,12 @@ export function Gate({ services }: { services?: Services }) {
               <Explain id="noVoice" l1={l1} />
             </div>
           )}
-          <Button size="lg" autoFocus disabled={needsVoice} onClick={() => update(next.task.id, (r) => r)}>
+          {micProblem && (
+            <div role="alert">
+              <Explain id="micCheck" l1={l1} />
+            </div>
+          )}
+          <Button size="lg" autoFocus disabled={needsVoice || checking} onClick={() => void start(next)}>
             Start task
           </Button>
         </>
@@ -197,15 +190,23 @@ export function Gate({ services }: { services?: Services }) {
           run={current}
           services={services}
           l1={l1}
-          onChange={(change) => update(next.task.id, change)}
-          onRecorded={(path) => {
-            update(next.task.id, (r) => ({ ...r, recordings: [...(r.recordings ?? []), { path }] }));
-            transcribe(next.task.id, path);
-          }}
-          onHandIn={() => void handIn(next.task)}
+          take={take}
+          onChange={(change) => sitting.update(next.task.id, change)}
+          onRecord={() => void sitting.startTake(next.task.id)}
+          onStop={() => void sitting.stopTake()}
+          onDropTake={sitting.dropTake}
+          onHandIn={() => void sitting.handIn(next.task)}
         />
       )}
       {!next && <Explain id="finished" l1={l1} />}
+      {maySitAgain(sublevel.gate, run.tasks) && (
+        <>
+          <Explain id="again" l1={l1} />
+          <Button size="lg" variant="outline" onClick={sitting.restart}>
+            Start a new sitting
+          </Button>
+        </>
+      )}
       {/* Also after the hand-in: saying yes or no changes no answer, so it buys no time. */}
       {Object.entries(run.tasks).map(
         ([taskId, task]) =>
@@ -214,8 +215,8 @@ export function Gate({ services }: { services?: Services }) {
               key={taskId}
               recordings={task.recordings}
               l1={l1}
-              onConfirm={(path, confirmed) => patchRecording(taskId, path, { confirmed })}
-              onTranscribe={(path) => transcribe(taskId, path)}
+              onConfirm={(path, confirmed) => sitting.patchRecording(taskId, path, { confirmed })}
+              onTranscribe={(path) => sitting.transcribe(taskId, path)}
             />
           ),
       )}
