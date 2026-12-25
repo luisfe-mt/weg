@@ -26,11 +26,11 @@ async function slowServices() {
 describe("speech of the composed services", () => {
   it("hands a saved recording to Rust to be transcribed", async () => {
     const db = await createTestDb().db();
-    const invoke = vi.fn(async () => ({ body: '{"text":"Hallo"}' }));
+    const invoke = vi.fn(async () => ({ text: "Hallo", segments: null }));
     const services = createServices({ db: async () => db, invoke: invoke as never });
 
-    await expect(services.ai.transcribe({ path: "a.webm" }, { language: "de" })).resolves.toEqual({ text: "Hallo" });
-    expect(invoke).toHaveBeenCalledWith("transcribe", { path: "a.webm" });
+    await expect(services.ai.transcribe({ path: "a.webm" }, { language: "de" })).resolves.toEqual({ text: "Hallo", confidence: "unknown" });
+    expect(invoke).toHaveBeenCalledWith("transcribe", { path: "a.webm", plain: false });
   });
 });
 

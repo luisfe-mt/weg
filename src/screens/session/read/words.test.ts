@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { VocabularyItem } from "@/content/types";
 import type { LemmaTables } from "@/ports/lemma-source";
-import { baseWords, findItems, splitText, type Word } from "./words";
+import { baseWords, countWords, findItems, splitText, type Word } from "./words";
 
 const verb = (lemma: string, separable = false) =>
   ({ lemma, pos: "verb", verb: { separable } }) as VocabularyItem;
@@ -55,12 +55,38 @@ describe("separable verbs", () => {
     ["Ich gehe vor und nach der Arbeit.", "gehe", ["gehen"]],
     // The guards of the coverage check hold on a tap too.
     ["Ich sehe das von hier an.", "sehe", ["sehen"]],
+    ["Ich sehe am 3. Mai das Haus an.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe z. B. das Haus an.", "sehe", ["ansehen", "sehen"]],
+    ["Ich sehe das ___ an ___ Haus.", "sehe", ["sehen"]],
     ["Ich sehe das und er an.", "sehe", ["ansehen", "sehen"]],
     ["Ich sehe das und er geht an.", "sehe", ["sehen"]],
     // The prefix of another clause does not belong to this verb.
     ["Ich sehe, er kommt an.", "sehe", ["sehen"]],
   ])("%s", (text, written, expected) => {
     expect(find(text, written)).toEqual(expected);
+  });
+});
+
+describe("countWords", () => {
+  it("counts numbers, not a lone dash", () => {
+    expect(countWords("Ich bin 25 – und du?")).toBe(5);
+  });
+});
+
+describe("the separable flag", () => {
+  it("offers no joined verb that the vocabulary does not call separable", () => {
+    const sentence = words("Ich sehe das an.");
+    expect(findItems(sentence[1]!, tables, [verb("ansehen", false)])).toEqual([]);
+  });
+});
+
+describe("splitText", () => {
+  it("shows the full stops it does not end a sentence at", () => {
+    const shown = splitText("Dr. Weber kommt um 6.30 Uhr, z. B. heute.")[0]!;
+    expect(shown.map((chunk) => chunk.map((p) => (typeof p === "string" ? p : p.text)).join("")).join(" ")).toBe(
+      "Dr. Weber kommt um 6.30 Uhr, z. B. heute.",
+    );
+    expect(words("Dr. Weber kommt.").map((w) => w.sentenceStart)).toEqual([true, false, false]);
   });
 });
 
