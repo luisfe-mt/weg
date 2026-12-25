@@ -53,6 +53,16 @@ describe("engine lint rules", { timeout: 30_000 }, () => {
     },
   );
 
+  it("lets only the composition root and the adapters import adapters", async () => {
+    const code = 'export * from "@/adapters/clock";';
+    for (const file of ["src/screens/probe.tsx", "src/App.tsx", "src/app/ServicesContext.tsx", "src/lib/probe.ts"]) {
+      expect(await ruleIds(code, file), file).toContain("no-restricted-imports");
+    }
+    for (const file of ["src/app/services.ts", "src/adapters/probe.ts", "src/app/slice.test.tsx"]) {
+      expect(await ruleIds(code, file), file).toEqual([]);
+    }
+  });
+
   it('rejects fetch("x")', async () => {
     expect(await ruleIds('export const a = fetch("x");')).toContain("no-restricted-globals");
   });

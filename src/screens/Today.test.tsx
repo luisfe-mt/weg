@@ -73,6 +73,7 @@ describe("Today", () => {
     show({ services: await servicesWith(0) });
     expect(await screen.findByRole("button", { name: "Start" })).toBeEnabled();
     expect(screen.getByText("0 of 100 hours")).toBeInTheDocument();
+    expect(screen.getByRole("progressbar").firstElementChild).toHaveStyle({ transform: "translateX(-100%)" });
   });
 
   it.each([
@@ -93,6 +94,7 @@ describe("Today", () => {
 
   it.each([
     ["from another day", { day: "2026-01-14", sublevelId: "A2.2", blockIndex: 2, secondsDone: 60 }],
+    ["for another sublevel", { day: DAY, sublevelId: "A2.1", blockIndex: 2, secondsDone: 60 }],
     ["with no time spent", { day: DAY, sublevelId: "A2.2", blockIndex: 0, secondsDone: 0 }],
   ])("offers Start when the saved progress is %s", async (_, progress) => {
     const services = await servicesWith(1);
@@ -106,6 +108,7 @@ describe("Today", () => {
     expect(await screen.findByText("Today's session is done.")).toBeInTheDocument();
     expect(screen.getByText("La sesión de hoy está hecha.")).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Today's session is done.");
     expect(screen.getByText("Words").parentElement).toHaveTextContent("17 min, done");
     expect(document.body).not.toHaveTextContent(/streak|points|badge|congrat|missed/i);
   });
@@ -152,10 +155,32 @@ describe("Today", () => {
     services.ledger.list = () => Promise.reject(new Error("disk full"));
     show({ services });
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Your progress could not be read. Restart Weg.");
-    expect(alert).toHaveTextContent("No se ha podido leer tu progreso. Reinicia Weg.");
+    expect(alert).toHaveTextContent("Your progress could not be read. Try again, or restart Weg.");
+    expect(alert).toHaveTextContent("No se ha podido leer tu progreso. Inténtalo otra vez o reinicia Weg.");
     expect(alert).toHaveTextContent("Error: disk full");
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+
+  it("reads the progress again on Try again, and asks for the plan again", async () => {
+    const services = createFakeServices();
+    const list = services.ledger.list;
+    services.ledger.list = () => Promise.reject(new Error("disk full"));
+    const onRetry = vi.fn();
+    show({ services, onRetry });
+    await screen.findByRole("alert");
+    services.ledger.list = list;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+    expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();
+  });
+
+  it("says in plain words that a save did not finish", () => {
+    show({ error: "SaveLost: A save did not finish in time.", plan: undefined, onRetry: () => {} });
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Saving did not finish, so your last changes may be missing.");
+    expect(alert).toHaveTextContent("No se ha terminado de guardar, así que pueden faltar tus últimos cambios.");
+    expect(alert).not.toHaveTextContent("SaveLost");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
   it("reports why today's session could not be built", () => {
@@ -164,6 +189,27 @@ describe("Today", () => {
     expect(alert).toHaveTextContent("Today's session could not be built.");
     expect(alert).toHaveTextContent("curriculum/A2.2.json is invalid");
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
+  });
+
+  it("offers another try after an error, in the chosen language only", async () => {
+    const services = createFakeServices();
+    await services.settings.set("explanationLanguage", "es");
+    const onRetry = vi.fn();
+    show({ services, error: "database is locked", plan: undefined, onRetry });
+    await screen.findByText("No se ha podido preparar la sesión de hoy.");
+    await vi.waitFor(() => expect(screen.queryByText("Today's session could not be built.")).not.toBeInTheDocument());
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+  });
+
+  it("reads the stored progress again when the plan is rebuilt", async () => {
+    const services = await servicesWith(1);
+    const onStart = vi.fn();
+    const view = render(<Today services={services} plan={plan()} sublevel={SUBLEVEL} onStart={onStart} />);
+    await screen.findByRole("button", { name: "Start" });
+    await services.settings.set("sessionProgress", { day: DAY, sublevelId: "A2.2", blockIndex: 1, secondsDone: 0 });
+    view.rerender(<Today services={services} plan={plan()} sublevel={SUBLEVEL} onStart={onStart} />);
+    expect(await screen.findByRole("button", { name: "Resume" })).toBeInTheDocument();
   });
 
   it("shows a disabled Start button and says why while no services are connected", () => {

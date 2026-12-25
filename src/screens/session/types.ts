@@ -10,7 +10,7 @@ import type { LedgerStore } from "@/ports/ledger-store";
 import type { LemmaSource } from "@/ports/lemma-source";
 import type { ProviderSettings } from "@/ports/provider-settings";
 import type { ReviewLog } from "@/ports/review-log";
-import type { Block, SessionPlan, SessionProgress } from "@/ports/session";
+import type { Block, BlockKind, SessionPlan, SessionProgress } from "@/ports/session";
 import type { SettingsStore } from "@/ports/settings-store";
 import type { Speech } from "@/ports/speech";
 import type { TextStore } from "@/ports/text-store";
@@ -36,12 +36,21 @@ export interface Services {
   speech: Speech;
 }
 
+/** The name of each block, on Today and as the heading of the block. */
+export const BLOCK_TITLES: Record<BlockKind, string> = {
+  srs: "Words",
+  grammar: "Grammar",
+  input: "Reading",
+  speak: "Speaking",
+  write: "Writing",
+};
+
 /** What is taught today. Built before the session starts. */
 export interface Lesson {
   plan: SessionPlan;
   sublevel: Sublevel;
-  /** The plan does not pick the grammar point; the drills engine does. */
-  grammar: GrammarPoint;
+  /** The plan does not pick the grammar point. None once every point of the sublevel is taught. */
+  grammar?: GrammarPoint;
   /** Points already introduced, for interleaved drills. */
   earlierGrammar: GrammarPoint[];
   /** Makes today's drill set the same if the session is reopened. */
@@ -80,7 +89,7 @@ export interface BlockProps {
 }
 
 export interface GrammarBlockProps extends BlockProps {
-  grammar: GrammarPoint;
+  grammar?: GrammarPoint;
   earlierGrammar: GrammarPoint[];
   seed: number;
 }
@@ -92,6 +101,8 @@ export interface ReadBlockProps extends BlockProps {
 }
 
 export interface ShadowBlockProps extends BlockProps {
-  /** May be empty, when there was no text today. */
+  /** Of today's text, or else examples from the lesson. Empty only when there is neither. */
   lines: string[];
+  /** The lines are examples from the lesson, not from a reading text. */
+  fromExamples?: boolean;
 }

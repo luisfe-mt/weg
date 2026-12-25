@@ -3,19 +3,23 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { getSublevel } from "@/content/curriculum";
 import type { BlockKind } from "@/ports/session";
+import { createFixedClock } from "@/test/fakes/clock";
 import { createFakeServices } from "@/test/fakes/services";
 import { Gate } from "./Gate";
 import { Path } from "./Path";
 import { Placement } from "./Placement";
 import { Progress } from "./Progress";
 import { Session } from "./Session";
+import { settled } from "./session/record";
 import type { BlockProps, GrammarBlockProps, Lesson, ReadBlockProps, ShadowBlockProps } from "./session/types";
 import { Settings } from "./Settings";
 import { Talk } from "./Talk";
 import { Write } from "./Write";
 
 // Today reads the database, which only exists inside the app window.
-vi.mock("./Today", () => ({ Today: () => null }));
+vi.mock("./Today", () => ({
+  Today: ({ onStart }: { onStart(): void }) => <button onClick={onStart}>Start</button>,
+}));
 
 // The real blocks are written by later tickets. These fakes test what the frame promises any block,
 // and keep what they were last given in `seen`.
@@ -125,6 +129,7 @@ describe("Session", () => {
     click("Hand over lines");
     finishAndContinue();
     expect(given<ShadowBlockProps>().lines).toEqual(["Ich lerne Deutsch."]);
+    expect(given<ShadowBlockProps>().fromExamples).toBe(false);
   });
 
   it("starts at the first block the plan has not marked done", () => {
@@ -181,6 +186,156 @@ describe("Session", () => {
     expect(screen.getByRole("button", { name: "Pause (Esc)" })).toHaveFocus();
   });
 
+  it("does not let a held Enter key press the buttons between blocks", () => {
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={() => {}} />);
+    click("Finish block");
+    const next = screen.getByRole("button", { name: "Continue" });
+    // false: the key's default action, which is the click, was cancelled.
+    expect(fireEvent.keyDown(next, { key: "Enter", repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(next, { key: "Enter" })).toBe(true);
+  });
+
+  it("leaves the focus in the block when Pause is clicked with the mouse", () => {
+    render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={() => {}} />);
+    expect(fireEvent.mouseDown(screen.getByRole("button", { name: "Pause (Esc)" }))).toBe(false);
+  });
+
+  it("says it is loading until the lesson is built", () => {
+    render(<Session services={createFakeServices()} onExit={() => {}} />);
+    expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…");
+    expect(screen.getByRole("button", { name: "Back to Today" })).toHaveFocus();
+  });
+
+  it("counts the words learned as known as soon as the cards are finished", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    await services.cards.save([
+      {
+        itemId: "v-zollstock",
+        direction: "production",
+        lemma: "Zollstock",
+        state: "review",
+        due: "2026-01-20T09:00:00.000Z",
+        stability: 5,
+        difficulty: 5,
+        scheduledDays: 5,
+        learningSteps: 0,
+        reps: 2,
+        lapses: 0,
+        lastReview: "2026-01-15T09:00:00.000Z",
+        suspended: false,
+      },
+    ]);
+    click("Finish block");
+    await vi.waitFor(async () => expect(await services.known.all()).toContain("Zollstock"));
+  });
+
+  it("gives the shadowing block examples of today's point when no text handed any lines", () => {
+    const lesson = fakeLesson(["srs", "grammar", "input"]);
+    render(<Session lesson={lesson} services={createFakeServices()} onExit={() => {}} />);
+    const { lines, fromExamples } = given<ShadowBlockProps>();
+    expect(fromExamples).toBe(true);
+    expect(lines).toEqual(lesson.grammar!.examples.slice(0, 5).map((e) => e.de));
+  });
+
+  it("adds the words reviewed today when the grammar examples are too few", async () => {
+    const services = createFakeServices();
+    const lesson = fakeLesson(["srs", "grammar", "input"]);
+    const word = lesson.sublevel.vocabulary.find((item) => item.example)!;
+    await services.cards.save([
+      {
+        itemId: word.id,
+        direction: "recognition",
+        lemma: word.lemma,
+        state: "learning",
+        due: "2026-01-16T09:00:00.000Z",
+        stability: 1,
+        difficulty: 5,
+        scheduledDays: 0,
+        learningSteps: 1,
+        reps: 1,
+        lapses: 0,
+        lastReview: "2026-01-15T09:00:00.000Z",
+        suspended: false,
+      },
+    ]);
+    const grammar = { ...lesson.grammar!, examples: lesson.grammar!.examples.slice(0, 1) };
+    render(<Session lesson={{ ...lesson, grammar, earlierGrammar: [] }} services={services} onExit={() => {}} />);
+    await screen.findByRole("button", { name: "Finish block" });
+    expect(given<ShadowBlockProps>().lines).toEqual([grammar.examples[0]!.de, word.example!.de]);
+  });
+
+  it("saves the lines for shadowing, so that a reopened session still has them", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={services} onExit={() => {}} />);
+    click("Hand over lines");
+    await vi.waitFor(async () =>
+      expect((await services.settings.get("sessionProgress"))?.shadowLines).toEqual(["Ich lerne Deutsch."]),
+    );
+  });
+
+  it("leaves paused time out of the ledger", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    clock.advance(60_000);
+    click("Pause (Esc)");
+    // The window hidden and shown again must not restart the clock of a paused block.
+    fireEvent(document, new Event("visibilitychange"));
+    clock.advance(120_000);
+    click("Resume");
+    clock.advance(60_000);
+    click("Finish block");
+    await vi.waitFor(async () => expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([120]));
+  });
+
+  it("saves where the block stands every 30 seconds", async () => {
+    vi.useFakeTimers();
+    try {
+      const clock = createFixedClock();
+      const services = { ...createFakeServices(), clock };
+      render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+      clock.advance(30_000);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect((await services.settings.get("sessionProgress"))?.secondsDone).toBe(30);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("counts no time for grammar without a point, or for speaking without a line", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    const lesson = { ...fakeLesson(), grammar: undefined, earlierGrammar: [] };
+    render(<Session lesson={lesson} services={services} onExit={() => {}} />);
+    clock.advance(30_000);
+    click("Finish block");
+    click("Continue");
+    // Grammar, reading without a text, and speaking.
+    for (let block = 0; block < 3; block++) {
+      await screen.findByRole("button", { name: "Finish block" });
+      clock.advance(60_000);
+      click("Finish block");
+      click("Continue");
+    }
+    await settled(services);
+    expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([30]);
+  });
+
+  it.each([
+    [undefined, ["en", "es"]],
+    ["es", ["es"]],
+  ] as const)("says why there is no lesson in the chosen language, both until then (%s)", async (chosen, shown) => {
+    const services = createFakeServices();
+    if (chosen) await services.settings.set("explanationLanguage", chosen);
+    render(<Session services={services} error="boom" onExit={() => {}} />);
+    const said = { en: "Today's session could not be built.", es: "No se ha podido preparar la sesión de hoy." };
+    for (const lang of ["en", "es"] as const) {
+      await vi.waitFor(() => expect(screen.queryByText(said[lang]) !== null).toBe((shown as readonly string[]).includes(lang)));
+    }
+    expect(screen.getByRole("alert")).toHaveTextContent("boom");
+  });
+
   it("can be left from the pause screen", () => {
     const onExit = vi.fn();
     render(<Session lesson={fakeLesson()} services={createFakeServices()} onExit={onExit} />);
@@ -215,12 +370,14 @@ describe("screens", () => {
 describe("App", () => {
   it("switches screens from the menu, and hides the menu in a session", () => {
     render(<App />);
+    // The session is started from Today, not from the menu.
+    expect(screen.queryByRole("button", { name: "Session" })).not.toBeInTheDocument();
     for (const name of ["Path", "Talk", "Write", "Progress", "Gate", "Placement", "Settings", "Today"]) {
       click(name);
       expect(screen.getByRole("button", { name })).toHaveAttribute("aria-current", "page");
     }
 
-    click("Session");
+    click("Start");
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     click("Back to Today");
     expect(screen.getByRole("button", { name: "Today" })).toHaveAttribute("aria-current", "page");
