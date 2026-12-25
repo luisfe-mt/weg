@@ -337,8 +337,8 @@ describe("Session", () => {
   });
 
   it.each([
-    ["en", "What you have done today is kept"],
-    ["es", "Lo que has hecho hoy se guarda"],
+    ["en", "A reading summary you typed but did not save is lost if you close Weg."],
+    ["es", "Si cierras Weg, se pierde el resumen de lectura que hayas escrito y no guardado."],
   ] as const)("says before leaving that the day's work is kept (%s)", (l1, sentence) => {
     render(<Session lesson={{ ...fakeLesson(), l1 }} services={createFakeServices()} onExit={() => {}} />);
     click("Pause (Esc)");

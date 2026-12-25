@@ -1,4 +1,4 @@
-import type { CardDirection, CardState } from "./card-store";
+import type { Card, CardDirection, CardState } from "./card-store";
 import type { IsoTime } from "./clock";
 
 export type Rating = "again" | "hard" | "good" | "easy";
@@ -19,6 +19,12 @@ export interface Review {
 /** Append-only: there is no update or delete. */
 export interface ReviewLog {
   append(review: Review): Promise<void>;
-  /** Oldest first. `since` includes reviews at that instant. */
-  list(filter?: { since?: IsoTime }): Promise<Review[]>;
+  /** Saves the answered card and its review together: both or neither. */
+  appendWithCard(card: Card, review: Review): Promise<void>;
+  /**
+   * Oldest first. `since` includes reviews at that instant. `introducedOn`, a local day key, keeps
+   * only the first answers (`previousState` "new") of the items that had one on that day, from
+   * any day: enough to say which items were introduced then.
+   */
+  list(filter?: { since?: IsoTime; introducedOn?: string }): Promise<Review[]>;
 }

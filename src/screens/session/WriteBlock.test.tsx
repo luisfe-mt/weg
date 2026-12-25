@@ -218,6 +218,91 @@ describe("WriteBlock: after closing the app", () => {
     expect(field().value).toBe("");
   });
 
+  const STATE = {
+    day: "2026-01-15",
+    sublevelId: sublevel.id,
+    taskId: task.id,
+    at: "2026-01-15T08:00:00.000Z",
+    draft: "Alt",
+    checks: 2,
+    revealed: false,
+    logged: true,
+  };
+
+  it("keeps the count and the log flag when the learner types before they are read", async () => {
+    const services = createFakeServices();
+    await services.settings.set("writing", STATE);
+    const get = services.settings.get;
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    services.settings.get = async (key) => (await held, get(key));
+    setup({}, { services });
+    type("Neu");
+    await act(async () => release());
+    await soon();
+    expect(field().value).toBe("Neu");
+    expect(field()).toHaveAttribute("readonly");
+    type("Neu");
+    await soon();
+    expect(await get("writing")).toMatchObject({ checks: 2, logged: true });
+  });
+
+  it("sends nothing for a submit pressed before the earlier visit is read, if that used up the resubmit", async () => {
+    const services = createFakeServices();
+    await services.settings.set("writing", STATE);
+    const get = services.settings.get;
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    services.settings.get = async (key) => (await held, get(key));
+    const calls = vi.fn(services.ai.complete);
+    services.ai = { ...services.ai, complete: calls as Services["ai"]["complete"] };
+    setup({}, { services });
+    await submit("Neu");
+    await act(async () => release());
+    await soon();
+    expect(calls).not.toHaveBeenCalled();
+  });
+
+  it("restores the state when the stored texts cannot be listed", async () => {
+    const services = createFakeServices();
+    await services.settings.set("writing", STATE);
+    services.attempts.list = () => Promise.reject(new Error("broken"));
+    setup({}, { services });
+    await soon();
+    expect(field().value).toBe("Alt");
+    expect(field()).toHaveAttribute("readonly");
+    expect(page()).not.toContain("No se ha podido cargar el texto");
+  });
+
+  it("does not write over a stored state just by being opened", async () => {
+    const services = createFakeServices();
+    const yesterday = { ...STATE, day: "2026-01-14" };
+    await services.settings.set("writing", yesterday);
+    setup({}, { services });
+    await soon();
+    await soon();
+    expect(await services.settings.get("writing")).toEqual(yesterday);
+  });
+
+  it.each([
+    ["en", "This task will be offered again another day, because the text has fewer than 10 words."],
+    ["es", "Esta tarea volverá a aparecer otro día, porque el texto tiene menos de 10 palabras."],
+  ] as const)("says after nine unchecked words that the task comes back (%s)", async (l1, sentence) => {
+    const { onDone } = setup({}, { l1 });
+    await soon();
+    type("eins zwei drei vier fünf sechs sieben acht neun");
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith(`9 words, not checked. ${sentence}`);
+  });
+
+  it("says nothing of the kind after ten words", async () => {
+    const { onDone } = setup();
+    await soon();
+    type("eins zwei drei vier fünf sechs sieben acht neun zehn");
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("10 words, not checked");
+  });
+
   it("warns while what is typed cannot be kept", async () => {
     const services = createFakeServices();
     services.settings.set = () => Promise.reject(new Error("disk full"));
@@ -252,7 +337,9 @@ describe("WriteBlock: what was written on an earlier visit today", () => {
     expect(field().value).toBe("Zweiter Entwurf");
     await press("Finish block");
     unmount();
-    expect(onDone).toHaveBeenCalledWith("2 words, not checked");
+    expect(onDone).toHaveBeenCalledWith(
+      "2 words, not checked. Esta tarea volverá a aparecer otro día, porque el texto tiene menos de 10 palabras.",
+    );
     expect(await attempts.list()).toHaveLength(2);
   });
 

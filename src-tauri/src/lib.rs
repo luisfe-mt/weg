@@ -164,6 +164,45 @@ mod tests {
     }
 
     #[test]
+    fn a_ledger_with_a_visit_booked_twice_still_migrates_and_takes_no_third() {
+        let db = database_at(2);
+        db.execute_batch(&format!("{LEDGER}; {LEDGER};")).unwrap();
+        apply(&db, 3, 3);
+        db.execute_batch(LEDGER).unwrap();
+        assert_eq!(
+            strings(&db, "SELECT CAST(count(*) AS TEXT) FROM ledger"),
+            ["2"]
+        );
+    }
+
+    #[test]
+    fn a_card_and_its_review_are_written_together_or_not_at_all() {
+        let db = latest();
+        let write = |rating: &str| {
+            db.execute(
+                &format!(
+                    r#"INSERT INTO review_writes (card, review) VALUES (
+                     '{{"itemId":"v-haus","direction":"production","lemma":"Haus","state":"new",
+                       "due":"2026-01-01T00:00:00.000Z","stability":0,"difficulty":0,
+                       "scheduledDays":0,"learningSteps":0,"reps":0,"lapses":0,
+                       "lastReview":null,"suspended":false}}',
+                     '{{"itemId":"v-haus","direction":"production","rating":"{rating}",
+                       "at":"2026-01-01T00:00:00.000Z","day":"2026-01-01",
+                       "answeredBy":"typed","previousState":"new"}}')"#
+                ),
+                [],
+            )
+        };
+        let count = |table: &str| {
+            strings(&db, &format!("SELECT CAST(count(*) AS TEXT) FROM {table}")).remove(0)
+        };
+        write("superb").unwrap_err();
+        assert_eq!((count("cards"), count("reviews")), ("0".into(), "0".into()));
+        write("good").unwrap();
+        assert_eq!((count("cards"), count("reviews")), ("1".into(), "1".into()));
+    }
+
+    #[test]
     fn a_review_needs_its_card() {
         let error = latest().execute(REVIEW, []).unwrap_err().to_string();
         assert!(error.contains("FOREIGN KEY"), "{error}");

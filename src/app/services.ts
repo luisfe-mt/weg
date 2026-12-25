@@ -57,19 +57,23 @@ export function createServices({
   invoke = tauriInvoke,
   clock = createSystemClock(),
 }: { db?: GetDb; invoke?: typeof tauriInvoke; clock?: Clock } = {}): Services {
-  const settings = createSettingsStore(db);
+  // The tables with entries that could not be read since the app started.
+  const damaged = new Set<string>();
+  const onDamaged = (table: string) => void damaged.add(table);
+  const settings = createSettingsStore(db, onDamaged);
   const speech = createWindowsSpeech(invoke);
   const ai = createAiGateway({ callLog: createAiCallLog(db), settings, invoke, now: () => clock.now() });
   const notYet = () => Promise.reject(new Error("Recording is not built yet (#44)"));
   return {
+    damaged: () => [...damaged].sort(),
     clock,
     settings,
-    cards: createCardStore(db),
-    reviews: createReviewLog(db),
-    ledger: createLedgerStore(clock, db),
-    errors: createErrorLog(db),
-    texts: createTextStore(db),
-    attempts: awaitingSaves(createAttemptStore(db)),
+    cards: createCardStore(db, onDamaged),
+    reviews: createReviewLog(db, onDamaged),
+    ledger: createLedgerStore(clock, db, onDamaged),
+    errors: createErrorLog(db, onDamaged),
+    texts: createTextStore(db, onDamaged),
+    attempts: awaitingSaves(createAttemptStore(db, onDamaged)),
     known: createKnownLemmas(db),
     lemmas: createLemmaSource(),
     ai: { complete: ai.complete, transcribe: notYet },

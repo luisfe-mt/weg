@@ -33,6 +33,8 @@ export interface Services {
   ai: AiGateway;
   provider: ProviderSettings;
   grammarCheck: GrammarCheck;
+  /** The tables with stored entries that could not be read and were left out. */
+  damaged?(): string[];
   speech: Speech;
 }
 

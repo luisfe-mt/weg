@@ -1,7 +1,7 @@
 import { getDb } from "../../lib/db";
 import type { ErrorEntry, ErrorLog, ErrorSource, ErrorTag } from "../../ports/error-log";
 import type { GetDb } from "./database";
-import { ERROR_TAGS, readRow } from "./rows";
+import { ERROR_TAGS, readRow, readRows, type OnDamaged } from "./rows";
 
 const SOURCES: Record<ErrorSource, true> = { srs: true, drill: true, coach: true, languagetool: true };
 
@@ -22,7 +22,7 @@ function toEntry(row: unknown): ErrorEntry {
   return entry;
 }
 
-export function createErrorLog(db: GetDb = getDb): ErrorLog {
+export function createErrorLog(db: GetDb = getDb, onDamaged?: OnDamaged): ErrorLog {
   return {
     // One statement for all entries, so either all are saved or none.
     add: async (entries) => {
@@ -41,7 +41,7 @@ export function createErrorLog(db: GetDb = getDb): ErrorLog {
            FROM error_log WHERE at >= $1 ORDER BY at, id`,
         [filter?.since ?? ""],
       );
-      return rows.map(toEntry);
+      return readRows(rows, toEntry, onDamaged);
     },
   };
 }
