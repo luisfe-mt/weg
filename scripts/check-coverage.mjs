@@ -16,7 +16,7 @@ import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
-import { bandFloor, pluralAccepted } from "./lib/checks.mjs";
+import { bandFloor, pluralAccepted, situationCoverage } from "./lib/checks.mjs";
 import { candidates, coverage, loadLemmaData, rankOf, tokenize, UNRANKED, otherSeparableVerbs } from "./lib/lemma.mjs";
 import { untaughtFunctionWords } from "./lib/function-words.mjs";
 
@@ -147,13 +147,10 @@ for (const id of LEVELS) {
   // a hard one must not hide in the average above.
   for (const s of spec.talkScenarios) {
     if (!s.situationDe) continue;
-    // "Frau Wagner" is a name, though the lemma list has Wagner as a word.
-    const named = [...s.partnerRole.matchAll(/(?:Frau|Herr|Dr\.|Prof\.)\s+(\p{Lu}\p{L}+)/gu)].map((m) => m[1]);
-    const c = coverage(s.situationDe, new Set([...known, ...named]), data);
-    const covered = c.knownTokens / c.tokens;
-    if (show && verbose) console.log(`  ${s.id} situationDe: ${(covered * 100).toFixed(1)}% of ${c.tokens}; unknown: ${c.unknown.join(", ") || "none"}; names: ${c.names.join(", ") || "none"}`);
-    if (covered < bands.minTextCoverage) {
-      fail(id, `${s.id}: situationDe has ${(covered * 100).toFixed(1)}% taught words (${c.unknown.join(", ")}), under ${bands.minTextCoverage * 100}%`);
+    const c = situationCoverage(s, known, data, bands.minTextCoverage);
+    if (show && verbose) console.log(`  ${s.id} situationDe: ${(c.share * 100).toFixed(1)}% of ${c.tokens}; unknown: ${c.unknown.join(", ") || "none"}; names: ${c.names.join(", ") || "none"}`);
+    if (!c.ok) {
+      fail(id, `${s.id}: situationDe has ${(c.share * 100).toFixed(1)}% taught words (${c.unknown.join(", ")}), under ${bands.minTextCoverage * 100}%`);
     }
   }
 

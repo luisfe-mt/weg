@@ -112,6 +112,23 @@ describe("the leak check and the lookup set", () => {
     expect(() => leaks(gold)).toThrow("gold");
   }, 30_000);
 
+  it("fails on a gold sentence in curriculum/shared/", () => {
+    const gold = readFileSync("gold/corrections.jsonl", "utf8")
+      .split("\n")
+      .filter(Boolean)
+      .map((line) => JSON.parse(line).corrected as string)
+      .find(long)!;
+    const folder = mkdtempSync(path.join(tmpdir(), "weg-shared-"));
+    try {
+      writeFileSync(path.join(folder, "card.json"), JSON.stringify({ title: gold }));
+      const run = () =>
+        execFileSync(process.execPath, ["scripts/check-leaks.mjs", "data/lookup-set/sentences.json", folder], { stdio: "pipe" });
+      expect(run).toThrow("curriculum/shared/card.json");
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  }, 30_000);
+
   it("fails on a sentence from curriculum/", () => {
     const example = taught.map((v: { example: { de: string } }) => v.example.de).find(long);
     expect(() => leaks(example)).toThrow("curriculum");

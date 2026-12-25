@@ -44,6 +44,14 @@ const files = readdirSync(path.join(root, "curriculum"))
   .filter((f) => f.endsWith(".json"))
   .sort();
 const specs = files.map((f) => ({ file: `curriculum/${f}`, spec: JSON.parse(readFileSync(path.join(root, "curriculum", f), "utf8")) }));
+// curriculum/shared/ holds texts that belong to no sublevel: checked for leaks like the specs.
+// Its test names another folder.
+const sharedDir = process.argv[3] ?? path.join(root, "curriculum", "shared");
+const shared = readdirSync(sharedDir)
+  .filter((f) => f.endsWith(".json"))
+  .sort()
+  .map((f) => ({ file: `curriculum/shared/${f}`, spec: JSON.parse(readFileSync(path.join(sharedDir, f), "utf8")) }));
+const content = [...specs, ...shared];
 const errors = [];
 
 // ---- 1. Gold sentences ----------------------------------------------------
@@ -60,7 +68,7 @@ function* strings(node, where) {
     for (const [k, v] of Object.entries(node)) yield* strings(v, `${where}/${node.id && k !== "id" ? node.id + ":" : ""}${k}`);
   }
 }
-for (const { file, spec } of specs) {
+for (const { file, spec } of content) {
   const seen = new Set();
   for (const { where, text } of strings(spec, "")) {
     for (const hit of goldCopies(text, index)) {
@@ -97,7 +105,7 @@ for (const { file, spec } of specs) {
 // ---- 3. The lookup's sentence set -----------------------------------------
 const lookupFile = process.argv[2] ?? path.join(root, "data", "lookup-set", "sentences.json");
 const taught = goldIndex(
-  specs.flatMap(({ file, spec }) => [...strings(spec, "")].map(({ text }) => ({ id: file, text }))),
+  content.flatMap(({ file, spec }) => [...strings(spec, "")].map(({ text }) => ({ id: file, text }))),
   GOLD_MIN_WORDS,
 );
 for (const { id, text } of JSON.parse(readFileSync(lookupFile, "utf8")).sentences) {
@@ -105,7 +113,7 @@ for (const { id, text } of JSON.parse(readFileSync(lookupFile, "utf8")).sentence
   for (const hit of goldCopies(text, taught)) errors.push(`lookup set ${id} copies ${hit.id}: "${hit.sentence}"`);
 }
 
-console.log(`Leak check: ${index.size} gold sentences against ${files.length} specs; ${practiceLines.length} practice lines against gate anchors.`);
+console.log(`Leak check: ${index.size} gold sentences against ${files.length} specs and ${shared.length} shared file(s); ${practiceLines.length} practice lines against gate anchors.`);
 if (errors.length) {
   console.error(`\n${errors.length} leak(s):`);
   for (const e of errors) console.error(`  ${e}`);

@@ -1,8 +1,8 @@
 {
   "$schema": "../partner-card.schema.json",
   "teacherChecked": false,
-  "title": "Für deine Gesprächspartnerin oder deinen Gesprächspartner",
-  "instruction": "Bitte sprich nur Deutsch. Korrigiere erst nach dem Gespräch.",
+  "title": "Für dich als Gesprächspartnerin oder Gesprächspartner",
+  "instruction": "Ihr spielt zusammen ein Gespräch. Bitte sprich nur Deutsch. Korrigiere Fehler erst nach dem Gespräch.",
   "yourRole": "Deine Rolle",
   "otherRole": "Die andere Rolle",
   "register": {
