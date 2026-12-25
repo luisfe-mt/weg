@@ -66,7 +66,7 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 
 ## The sentence set that measures the lookup (#101)
 
-`data/lookup-set/` holds 60 original sentences with the expected base word of each of their 541 words. **It is checked against published sources by agents, not by a German teacher.** `src/adapters/lookup-set.test.ts` runs the app's lookup over it.
+`data/lookup-set/` holds 60 original sentences with the expected base word of each of their 543 words. **It is checked against published sources by agents, not by a German teacher.** `src/adapters/lookup-set.test.ts` runs the app's lookup over it.
 
 **Sources.** Both are independent of Wiktionary, from which `de-forms.tsv` is built. They were looked up and are linked by commit and checksum; no data of theirs is in the repo.
 
@@ -77,19 +77,28 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 
 | Class | Words | Meaning |
 | --- | --- | --- |
-| confirmed | 460 | both sources give the expected base word |
-| one source | 70 | one does; the other does not hold the word or cannot answer |
-| rule only | 10 | neither can: split verbs and compounds |
-| sources differ | 1 | left out of the measurement ("gut Deutsch": noun or adjective) |
+| confirmed | 457 | both sources give the expected base word |
+| one source | 74 | one does; the other does not hold the word or cannot answer |
+| rule only | 11 | neither can: split verbs and compounds |
+| sources differ | 1 | left out of the measurement: `Deutsch` in "spricht schon gut Deutsch" (noun or adjective) |
 
-**Measured on the confirmed words.**
+- **Split verbs.** No source names the full verb of a split verb. For the treebanks it was joined from the verb and the word they mark `compound:prt`, so these words are `one source` or `rule only`, never confirmed.
+- **Stems.** Morphy files `dieses`, `diesem`, `beiden` and `Etliche` under a stem (`dies`, `beid`, `etlich`), which is no word, so these four rest on the treebanks alone.
+- **Several base words.** Some confirmed words accept more than one (`Am`, `nächsten`, participles such as `vergangenen`).
+
+**Measured on the confirmed words.** The test passes no `declaredNames` to the lookup, unlike the reading screen.
 
 | Measure | Result | Held by the test at |
 | --- | --- | --- |
-| counted as known to a learner who has the base word | 460 of 460 | at least 99% |
-| given the right base word when the learner lacks it | 441 of 460 (95.9%) | at least 95% |
-| counted as known to a learner who knows every base word of the tables but the expected ones | 70 of 460 | at most 70 |
+| counted as known to a learner who has the base word | 457 of 457 | at least 99% |
+| given the right base word when the learner lacks it | 438 of 457 (95.8%) | at least 95% |
+| counted as known to a learner who knows every base word of the tables but the expected ones | 70 of 457 | at most 70 |
+| confirmed words measured | 457 | exactly |
 
-The first is high partly by construction: a word written as its base word is always found. The last is the worst case possible, not what a learner meets. Its causes, and those of every other wrong result, are in `data/lookup-set/misses.json`. The main ones: a form is also a base word of its own or of a second one (`ich` and `Ich`, `gehört`), a split verb counts as the bare verb, and a later `aus`, `ein` or `zu` in a sentence is taken for a prefix of an earlier verb. Fixes are separate tickets.
+The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 70 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), 8 where a later word such as `aus`, `ein` or `zu` is taken for a prefix of an earlier word, and 1 (`liebsten` counting for `gerne`).
 
-**Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`.
+**Split verbs, measured on their own** (12 words, whatever their class): 11 are counted as known to a learner who has the full verb, which the test holds; `auseinander` is not in the lookup's prefix list. None is given the full verb as its base word when the learner lacks it, and a learner who knows only the bare verb is counted as knowing 11 of them.
+
+Every wrong result of every measured class is listed with its cause in `data/lookup-set/misses.json`. Fixes are separate tickets.
+
+**Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`. A separate agent then gave the base words without seeing these, which led to `zufrieren`, `gebrauchen` and `erste`, and two sentences were reworded after the review; their new words were checked against the sources only.

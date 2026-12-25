@@ -41,6 +41,8 @@
       "s38:2 weist wrongly known",
       "s43:2 stellt named wrongly",
       "s43:2 stellt wrongly known",
+      "s46:3 fror named wrongly",
+      "s46:3 fror wrongly known",
       "s54:2 wies named wrongly",
       "s54:2 wies wrongly known"
     ] },
@@ -69,6 +71,7 @@
       "s21:0 Er named wrongly",
       "s21:0 Er wrongly known",
       "s22:8 Freien wrongly known",
+      "s24:3 am wrongly known",
       "s25:0 Sie named wrongly",
       "s25:0 Sie wrongly known",
       "s25:4 einen wrongly known",
@@ -104,7 +107,7 @@
       "s57:6 das wrongly known",
       "s58:3 erhoben wrongly known"
     ] },
-    { "cause": "A later word of the sentence (aus, ein, zu, hin) is taken for a separable prefix, so a verb the text does not have counts.", "results": [
+    { "cause": "A later word of the sentence spelled like a separable prefix (aus, ein, zu, hin, vor and the rest of the list), whatever its job there, is joined to any earlier word, so a base word the text does not have counts: kommt and aus, auf and hin, die and vor.", "results": [
       "s04:1 kommt wrongly known",
       "s07:1 liest wrongly known",
       "s10:2 fährt wrongly known",
@@ -127,7 +130,7 @@
       "s23:9 lassen wrongly known",
       "s24:1 Studierende named wrongly",
       "s24:1 Studierende wrongly known",
-      "s26:1 gebrauchte named wrongly",
+      "s24:3 am named wrongly",
       "s26:1 gebrauchte wrongly known",
       "s26:7 gedacht wrongly known",
       "s27:0 Am named wrongly",

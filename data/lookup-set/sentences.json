@@ -127,14 +127,14 @@
       {"word": "Zimmer", "lemmas": ["Zimmer"]},
       {"word": "aufgeräumt", "lemmas": ["aufräumen"]}
     ] },
-    { "id": "s13", "level": "A2", "text": "Der Zug fährt um neun Uhr vom Gleis vier ab.", "words": [
+    { "id": "s13", "level": "A2", "text": "Der Zug fährt um neun Uhr von Gleis vier ab.", "words": [
       {"word": "Der", "lemmas": ["der"]},
       {"word": "Zug", "lemmas": ["Zug"]},
       {"word": "fährt", "lemmas": ["abfahren"], "kind": "split", "why": "Separable verb: the prefix stands later in the sentence."},
       {"word": "um", "lemmas": ["um"]},
       {"word": "neun", "lemmas": ["neun"]},
       {"word": "Uhr", "lemmas": ["Uhr"]},
-      {"word": "vom", "lemmas": ["von", "der"], "why": "Contraction of a preposition and an article."},
+      {"word": "von", "lemmas": ["von"]},
       {"word": "Gleis", "lemmas": ["Gleis"]},
       {"word": "vier", "lemmas": ["vier"]},
       {"word": "ab", "lemmas": ["ab"]}
@@ -185,7 +185,7 @@
       {"word": "und", "lemmas": ["und"]},
       {"word": "nahm", "lemmas": ["nehmen"]},
       {"word": "den", "lemmas": ["der"]},
-      {"word": "ersten", "lemmas": ["erst", "erste"], "why": "Ordinal number, cited as erst or erste."},
+      {"word": "ersten", "lemmas": ["erste"]},
       {"word": "Zug", "lemmas": ["Zug"]},
       {"word": "nach", "lemmas": ["nach"]},
       {"word": "Köln", "lemmas": ["Köln"], "kind": "name"}
@@ -242,15 +242,17 @@
       {"word": "zu", "lemmas": ["zu"]},
       {"word": "lassen", "lemmas": ["lassen"]}
     ] },
-    { "id": "s24", "level": "B1", "text": "Viele Studierende arbeiten neben dem Studium in Cafés.", "words": [
+    { "id": "s24", "level": "B1", "text": "Viele Studierende verdienen am Wochenende in kleinen Cafés etwas Geld.", "words": [
       {"word": "Viele", "lemmas": ["viel"]},
       {"word": "Studierende", "lemmas": ["Studierende", "studieren"], "why": "Noun made from an adjective or participle: it may be filed under either noun form or the verb."},
-      {"word": "arbeiten", "lemmas": ["arbeiten"]},
-      {"word": "neben", "lemmas": ["neben"]},
-      {"word": "dem", "lemmas": ["der"]},
-      {"word": "Studium", "lemmas": ["Studium"]},
+      {"word": "verdienen", "lemmas": ["verdienen"]},
+      {"word": "am", "lemmas": ["an", "der"], "why": "Contraction of a preposition and an article."},
+      {"word": "Wochenende", "lemmas": ["Wochenende"]},
       {"word": "in", "lemmas": ["in"]},
-      {"word": "Cafés", "lemmas": ["Café"]}
+      {"word": "kleinen", "lemmas": ["klein"]},
+      {"word": "Cafés", "lemmas": ["Café"]},
+      {"word": "etwas", "lemmas": ["etwas"]},
+      {"word": "Geld", "lemmas": ["Geld"]}
     ] },
     { "id": "s25", "level": "B1", "text": "Sie bewarb sich um einen Ausbildungsplatz bei einer großen Versicherung.", "words": [
       {"word": "Sie", "lemmas": ["sie"]},
@@ -266,7 +268,7 @@
     ] },
     { "id": "s26", "level": "B1", "text": "Das gebrauchte Fahrrad war billiger, als wir gedacht hatten.", "words": [
       {"word": "Das", "lemmas": ["der"]},
-      {"word": "gebrauchte", "lemmas": ["gebraucht", "brauchen"], "why": "A participle used as an adjective: the adjective and the verb are both right."},
+      {"word": "gebrauchte", "lemmas": ["gebrauchen"]},
       {"word": "Fahrrad", "lemmas": ["Fahrrad"]},
       {"word": "war", "lemmas": ["sein"]},
       {"word": "billiger", "lemmas": ["billig"]},
@@ -494,7 +496,7 @@
       {"word": "Im", "lemmas": ["in", "der"], "why": "Contraction of a preposition and an article."},
       {"word": "vergangenen", "lemmas": ["vergangen", "vergehen"], "why": "A participle used as an adjective: the adjective and the verb are both right."},
       {"word": "Winter", "lemmas": ["Winter"]},
-      {"word": "fror", "lemmas": ["frieren"]},
+      {"word": "fror", "lemmas": ["zufrieren"], "kind": "split", "why": "Separable verb: the prefix stands later in the sentence."},
       {"word": "der", "lemmas": ["der"]},
       {"word": "See", "lemmas": ["See"]},
       {"word": "so", "lemmas": ["so"]},

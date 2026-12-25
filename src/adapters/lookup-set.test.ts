@@ -9,8 +9,8 @@ import sources from "../../data/lookup-set/sources.json";
 import { checkCoverage, type CoverageTables } from "../engine/coverage";
 import { createLemmaSource } from "./lemma-tables";
 
-// Measured on the confirmed words when the set was written (#101): 460 of 460 counted as known to a
-// learner who has the base word, 441 of 460 given the right base word when the learner lacks it,
+// Measured on the confirmed words (#101): 457 of 457 counted as known to a
+// learner who has the base word, 438 of 457 given the right base word when the learner lacks it,
 // and 70 counted as known to a learner who knows every base word but theirs. The last is the worst
 // case there is, and mostly the lenience ADR 0007 chose. A change to the lookup or to data/lemma/
 // may not do worse.
@@ -18,11 +18,18 @@ const MIN_REACHED_SHARE = 0.99;
 const MIN_NAMED_SHARE = 0.95;
 const MAX_WRONGLY_KNOWN = 70;
 
+/** The split verbs, and how many are counted as known to a learner who has the verb. */
+const SPLIT_VERBS = 12;
+const MIN_SPLIT_REACHED = 11;
+const CONFIRMED_WORDS = 457;
+
 type Kind = "missed" | "named wrongly" | "wrongly known";
 interface Result {
   key: string;
   word: string;
   class: string;
+  /** A separable verb whose prefix stands later in the sentence. */
+  split: boolean;
   right: boolean;
   namedRight: boolean;
   wronglyKnown: boolean;
@@ -71,6 +78,7 @@ beforeAll(async () => {
         key,
         word: entry.word,
         class: entries[key]!.class,
+        split: entry.kind === "split",
         right: own.known || (entry.kind === "name" && own.leftOutAsName),
         namedRight: nothing.leftOutAsName ? entry.kind === "name" : entry.lemmas.includes(nothing.named!),
         wronglyKnown: judge(words, i, others, tables).known,
@@ -102,6 +110,18 @@ describe("the word lookup on the sentence set", () => {
           `wrongly known ${share(of, (r) => r.wronglyKnown)}`,
       );
     }
+  });
+
+  // Pinned, so that a miss cannot be hidden by moving its word to another class.
+  it("measures every confirmed word of the set", () => {
+    expect(measured("confirmed")).toHaveLength(CONFIRMED_WORDS);
+  });
+
+  // No split verb is "confirmed", as no source names one, so the thresholds below never see them.
+  it("joins a split verb to its prefix as often as measured", () => {
+    const split = results.filter((r) => r.split);
+    expect(split).toHaveLength(SPLIT_VERBS);
+    expect(split.filter((r) => r.right).length).toBeGreaterThanOrEqual(MIN_SPLIT_REACHED);
   });
 
   it("reaches the base word of the confirmed words often enough", () => {

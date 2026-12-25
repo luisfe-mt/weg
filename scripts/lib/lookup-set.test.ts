@@ -74,6 +74,19 @@ describe("the lookup set's rules", () => {
     expect(JSON.parse(readFileSync("package.json", "utf8")).scripts.validate).toContain("check-lookup-set.mjs");
     execFileSync(process.execPath, ["scripts/check-lookup-set.mjs"], { stdio: "pipe" });
   });
+
+  it("make the script fail on a set that breaks one", () => {
+    const folder = mkdtempSync(path.join(tmpdir(), "weg-lookup-"));
+    try {
+      writeFileSync(path.join(folder, "sentences.json"), JSON.stringify(set()));
+      writeFileSync(path.join(folder, "sources.json"), JSON.stringify({ ...sources, entries: {} }));
+      expect(() => execFileSync(process.execPath, ["scripts/check-lookup-set.mjs", folder], { stdio: "pipe" })).toThrow(
+        "no entry in sources.json",
+      );
+    } finally {
+      rmSync(folder, { recursive: true, force: true });
+    }
+  });
 });
 
 describe("the leak check and the lookup set", () => {
