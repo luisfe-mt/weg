@@ -38,7 +38,7 @@ export function reconcile({
   cards: readonly Card[];
   errors: readonly ErrorEntry[];
 }): Reconciliation {
-  const next = { ...seen, ...Object.fromEntries(sublevels.map((s) => [s.id, s.specVersion])) };
+  const next = Object.fromEntries(sublevels.map((s) => [s.id, s.specVersion]));
   if (!versionsChanged(seen, sublevels)) return { suspend: [], restore: [], removedGrammarIds: [], seen: next };
 
   const words = new Set(sublevels.flatMap((s) => s.vocabulary.map((item) => item.id)));
