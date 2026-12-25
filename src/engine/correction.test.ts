@@ -773,6 +773,15 @@ describe("a remark that cannot be placed", () => {
     expect(count).toBeLessThan(100 + 2 * matches.length);
   });
 
+  it("compares the places LanguageTool flagged before the limit cuts any off", () => {
+    // So long a quote that only four places are compared, and it stands in six.
+    const word = "a".repeat(2000);
+    const text = Array<string>(6).fill(word).join(" ");
+    const at = (i: number) => i * (word.length + 1);
+    const matches = [lt(at(4), word.length, { replacements: ["x"] }), lt(at(5), word.length, { replacements: ["b"] })];
+    expect(merge(text, [coach(word, "b")], matches).shown[0]).toMatchObject({ offset: at(5) });
+  });
+
   it("finds repetitions that overlap", () => {
     const { shown } = merge("na  na  na", [coach("na na", "nein"), coach("na na", "doch")], []);
     expect(shown.map((c) => c.offset)).toEqual([0, 4]);
