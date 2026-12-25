@@ -42,14 +42,14 @@ describe("learningPath", () => {
     expect(path({ ledger: studied }).current?.id).toBe("A2.2");
     const after = path({ ledger: studied, results: [pass("A2.2")] });
     expect(after.current?.id).toBe("B1.1");
-    expect(after.steps[3]).toMatchObject({ state: "done", passed: { percent: 70 } });
-    expect(after.steps[5].state).toBe("ahead");
+    expect(after.steps[3]!).toMatchObject({ state: "done", passed: { percent: 70 } });
+    expect(after.steps[5]!.state).toBe("ahead");
   });
 
   it("does not jump over a sublevel whose gate is not passed", () => {
     const { current, steps } = path({ results: [pass("B1.1")] });
     expect(current?.id).toBe("A2.2");
-    expect(steps[5].state).toBe("ahead");
+    expect(steps[5]!.state).toBe("ahead");
   });
 
   it("goes through several passed gates", () => {
@@ -60,13 +60,13 @@ describe("learningPath", () => {
   it("keeps the first pass of a gate", () => {
     const later = pass("A2.1", "2026-02-01T09:00:00.000Z", 90);
     const first = pass("A2.1", "2026-01-01T09:00:00.000Z", 61);
-    expect(path({ results: [later, first] }).steps[2].passed).toEqual({ at: first.at, percent: 61 });
+    expect(path({ results: [later, first] }).steps[2]!.passed).toEqual({ at: first.at, percent: 61 });
   });
 
   it.each(["fail", "needs-review"] as const)("opens nothing for a sitting that ended in %s", (outcome) => {
     const { current, steps } = path({ results: [{ ...pass("A2.2"), outcome }] });
     expect(current?.id).toBe("A2.2");
-    expect(steps[3].passed).toBeUndefined();
+    expect(steps[3]!.passed).toBeUndefined();
   });
 
   it("counts the hours left of the current sublevel only, in full hours done", () => {
