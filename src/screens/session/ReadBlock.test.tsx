@@ -555,6 +555,21 @@ describe("ReadBlock: words", () => {
     expect(panel()).toHaveTextContent("may be new to you");
   });
 
+  it("marks an unknown split verb as new, on the text and on its card", async () => {
+    const { services } = setup();
+    // The bare verb is known, the joined one is not.
+    services.lemmas = createLemmaSource({
+      forms: tables.forms,
+      lemmas: new Map([...tables.lemmas, ["rufen", entry("verb")], ["anrufen", entry("verb")]]),
+    });
+    open(services);
+    await titled();
+    expect(word("rufe")).toHaveAttribute("data-new");
+    openWord("rufe");
+    expect(panel()).toHaveTextContent("anrufen");
+    expect(panel()).toHaveTextContent("may be new to you");
+  });
+
   it("closes a word with Esc without letting the session pause, and returns to the word", async () => {
     const { services } = setup();
     open(services);

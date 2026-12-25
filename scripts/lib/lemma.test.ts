@@ -64,7 +64,7 @@ describe("coverage", () => {
   });
 
   it("joins a separable verb with its prefix at the end of the clause", () => {
-    expect(coverage("Ich rufe die Wohnung an.", known, data).unknown).toEqual(["an"]);
+    expect(coverage("Ich rufe die Wohnung an.", known, data).unknown).toEqual([]);
     expect(coverage("Ich rufe die Wohnung.", known, data).unknown).toEqual(["rufen"]);
   });
 
