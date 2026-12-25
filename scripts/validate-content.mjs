@@ -9,6 +9,8 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { loadLemmaData } from "./lib/lemma.mjs";
+import { LEVELS, placementProblems } from "./lib/placement.mjs";
 import { changedPairs, pairProblems, unjudgedPairs } from "./lib/word-pairs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -217,6 +219,11 @@ const cards = new Map(
 );
 const checkWordPairs = (data, file) => pairProblems(data, cards).forEach((p) => fail(file, p));
 
+// Placement items name the specs' points and words. `levels`: the sublevels that must be there.
+const specs = new Map(list(path.join(root, "curriculum"), ".json").map((f) => [path.basename(f, ".json"), readJson(f)]));
+const lemmaData = loadLemmaData();
+const checkPlacement = (data, file, levels) => placementProblems(data, { specs, data: lemmaData, levels }).forEach((p) => fail(file, p));
+
 // ---- 3. Fixtures: valid ones pass, invalid ones fail ----------------------
 const exampleDir = path.join(schemaDir, "examples");
 for (const file of list(exampleDir, ".valid.json")) {
@@ -225,6 +232,7 @@ for (const file of list(exampleDir, ".valid.json")) {
   if (!validate(name, data, file)) continue;
   if (name === "sublevel") checkSublevel(data, file, { isFixture: true });
   if (name === "word-pairs") checkWordPairs(data, file);
+  if (name === "placement") checkPlacement(data, file);
 }
 for (const file of list(exampleDir, ".valid.jsonl")) {
   const name = path.basename(file, ".valid.jsonl");
@@ -249,6 +257,7 @@ for (const file of list(path.join(exampleDir, "invalid"), ".json")) {
     // Rules a schema cannot express are checked in code: what it reports counts as rejection.
     if (schema === "sublevel") checkSublevel(doc, file, { isFixture: true });
     if (schema === "word-pairs") checkWordPairs(doc, file);
+    if (schema === "placement") checkPlacement(doc, file);
     reasons = errors.splice(before);
   }
   if (!reasons.length) fail(file, `should be rejected (${why}) but validates`);
@@ -265,6 +274,10 @@ for (const file of curriculum) {
   if (validate("sublevel", data, file)) checkSublevel(data, file, { isFixture: false });
 }
 counts.curriculum = curriculum.length;
+
+const placement = path.join(root, "curriculum", "placement", "placement.json");
+const placementDoc = readJson(placement);
+if (validate("placement", placementDoc, placement)) checkPlacement(placementDoc, placement, LEVELS);
 
 const gold = path.join(root, "gold");
 const goldFiles = [
@@ -299,7 +312,8 @@ console.log(`Schemas: ${schemaFiles.length}. Checks run: ${checked}.`);
 console.log(
   `Content: ${counts.curriculum} sublevel specs, ${counts["corrections.jsonl"]} corrections, ` +
     `${counts["leveled_texts.jsonl"]} leveled texts, ${counts["talk_scenarios.jsonl"]} talk scenarios, ` +
-    `${counts["gold/gates"]} standalone gates.`,
+    `${counts["gold/gates"]} standalone gates, ` +
+    `${placementDoc.items?.length ?? 0} placement items.`,
 );
 // A report, not a failure: a new card must not wait for the list, and until then the app does
 // not accept the pair.

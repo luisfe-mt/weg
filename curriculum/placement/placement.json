@@ -1,0 +1,1616 @@
+{
+  "$schema": "../../schemas/placement.schema.json",
+  "notice": "checked by agents, not by a German teacher",
+  "items": [
+    {
+      "id": "pl-a1-1-01",
+      "sublevel": "A1.1",
+      "skill": "grammar",
+      "tests": "g-pronouns-sein",
+      "prompt": "Ich ___ Studentin. (sein)",
+      "answers": [
+        "bin"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-02",
+      "sublevel": "A1.1",
+      "skill": "grammar",
+      "tests": "g-present-regular",
+      "prompt": "Du ___ in Köln. (wohnen)",
+      "answers": [
+        "wohnst"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-03",
+      "sublevel": "A1.1",
+      "skill": "grammar",
+      "tests": "g-accusative-indefinite",
+      "prompt": "Ich brauche ___ Stift. (ein)",
+      "answers": [
+        "einen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-04",
+      "sublevel": "A1.1",
+      "skill": "vocabulary",
+      "tests": "v-baeckerei",
+      "prompt": "Ich kaufe Brötchen in der ___.",
+      "options": [
+        "Bäckerei",
+        "Bibliothek",
+        "Vorlesung"
+      ],
+      "answers": [
+        "Bäckerei"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-05",
+      "sublevel": "A1.1",
+      "skill": "vocabulary",
+      "tests": "v-unterschrift",
+      "prompt": "Hier ist das Formular. Wir brauchen noch Ihre ___.",
+      "options": [
+        "Unterschrift",
+        "Suppe",
+        "Flasche"
+      ],
+      "answers": [
+        "Unterschrift"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-06",
+      "sublevel": "A1.1",
+      "skill": "reading",
+      "tests": "v-miete",
+      "prompt": "Wie viel Euro ist die Miete?",
+      "text": "Das Zimmer ist klein, aber schön. Die Miete ist 400 Euro.",
+      "options": [
+        "40",
+        "400",
+        "4"
+      ],
+      "answers": [
+        "400"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-07",
+      "sublevel": "A1.1",
+      "skill": "reading",
+      "tests": "v-mensa",
+      "prompt": "Wo ist Ana heute Mittag?",
+      "text": "Hallo Paul! Ich bin heute Mittag in der Mensa. Viele Grüße, Ana",
+      "options": [
+        "in der Mensa",
+        "in der Bibliothek",
+        "zu Hause"
+      ],
+      "answers": [
+        "in der Mensa"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-1-08",
+      "sublevel": "A1.1",
+      "skill": "listening",
+      "tests": "g-time-expressions-inversion",
+      "prompt": "Wann beginnt der Kurs?",
+      "script": "Guten Morgen! Der Kurs beginnt heute um neun Uhr.",
+      "options": [
+        "um acht Uhr",
+        "um neun Uhr",
+        "um zehn Uhr"
+      ],
+      "answers": [
+        "um neun Uhr"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-01",
+      "sublevel": "A1.2",
+      "skill": "grammar",
+      "tests": "g-modal-koennen-muessen",
+      "prompt": "Ich ___ heute arbeiten. (müssen)",
+      "answers": [
+        "muss"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-02",
+      "sublevel": "A1.2",
+      "skill": "grammar",
+      "tests": "g-dative-after-mit-zu-bei",
+      "prompt": "Ich fahre mit ___ Bus zur Uni. (der)",
+      "answers": [
+        "dem"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-03",
+      "sublevel": "A1.2",
+      "skill": "grammar",
+      "tests": "g-perfekt-haben-regular",
+      "prompt": "Gestern habe ich lange ___. (lernen)",
+      "answers": [
+        "gelernt"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-04",
+      "sublevel": "A1.2",
+      "skill": "vocabulary",
+      "tests": "v-apotheke",
+      "prompt": "Das Medikament kaufe ich in der ___.",
+      "options": [
+        "Apotheke",
+        "Ampel",
+        "Kreuzung"
+      ],
+      "answers": [
+        "Apotheke"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-05",
+      "sublevel": "A1.2",
+      "skill": "vocabulary",
+      "tests": "v-absagen",
+      "prompt": "Ich bin krank. Ich muss den Termin ___.",
+      "options": [
+        "absagen",
+        "anziehen",
+        "aussteigen"
+      ],
+      "answers": [
+        "absagen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-06",
+      "sublevel": "A1.2",
+      "skill": "reading",
+      "tests": "v-wartezimmer",
+      "prompt": "Wo wartet man?",
+      "text": "Bitte warten Sie im Wartezimmer. Wir brauchen auch Ihre Versichertenkarte.",
+      "options": [
+        "im Wartezimmer",
+        "an der Haltestelle",
+        "im Wohnzimmer"
+      ],
+      "answers": [
+        "im Wartezimmer"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-07",
+      "sublevel": "A1.2",
+      "skill": "reading",
+      "tests": "g-separable-verbs",
+      "prompt": "Wann kommt der Zug an?",
+      "text": "Mein Zug fährt um 13 Uhr. Er kommt um 15 Uhr an. Holst du mich ab?",
+      "options": [
+        "um 14 Uhr",
+        "um 15 Uhr",
+        "um 16 Uhr"
+      ],
+      "answers": [
+        "um 15 Uhr"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a1-2-08",
+      "sublevel": "A1.2",
+      "skill": "listening",
+      "tests": "g-imperative",
+      "prompt": "Wie soll man zuerst gehen?",
+      "script": "Gehen Sie zuerst geradeaus und dann an der Ampel links.",
+      "options": [
+        "geradeaus",
+        "links",
+        "rechts"
+      ],
+      "answers": [
+        "geradeaus"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-01",
+      "sublevel": "A2.1",
+      "skill": "grammar",
+      "tests": "g-perfekt-sein-vs-haben",
+      "prompt": "Wir ___ am Samstag nach Hamburg gefahren. (sein oder haben)",
+      "answers": [
+        "sind"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-02",
+      "sublevel": "A2.1",
+      "skill": "grammar",
+      "tests": "g-dative-verbs",
+      "prompt": "Die Wohnung gefällt ___ sehr. (ich)",
+      "answers": [
+        "mir"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-03",
+      "sublevel": "A2.1",
+      "skill": "grammar",
+      "tests": "g-two-way-prepositions",
+      "prompt": "Ich gehe in ___ Supermarkt. (der)",
+      "answers": [
+        "den"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-04",
+      "sublevel": "A2.1",
+      "skill": "vocabulary",
+      "tests": "v-klausur",
+      "prompt": "Am Montag schreiben wir eine ___.",
+      "options": [
+        "Klausur",
+        "Schublade",
+        "Grippe"
+      ],
+      "answers": [
+        "Klausur"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-05",
+      "sublevel": "A2.1",
+      "skill": "vocabulary",
+      "tests": "v-akku",
+      "prompt": "Mein Handy ist aus, denn der ___ ist leer.",
+      "options": [
+        "Akku",
+        "Strand",
+        "Koffer"
+      ],
+      "answers": [
+        "Akku"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-06",
+      "sublevel": "A2.1",
+      "skill": "reading",
+      "tests": "v-putzplan",
+      "prompt": "Was muss Paul am Freitag machen?",
+      "text": "Unser Putzplan: Am Freitag putzt Paul die Küche und Mia putzt das Bad.",
+      "options": [
+        "die Küche putzen",
+        "das Bad putzen",
+        "einkaufen"
+      ],
+      "answers": [
+        "die Küche putzen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-07",
+      "sublevel": "A2.1",
+      "skill": "reading",
+      "tests": "g-connectors-deshalb-trotzdem",
+      "prompt": "Warum war Sara nicht im Seminar?",
+      "text": "Ich hatte eine Grippe. Deshalb bin ich nicht zum Seminar gekommen. Sara",
+      "options": [
+        "Sie war krank.",
+        "Sie hatte Urlaub.",
+        "Sie musste arbeiten."
+      ],
+      "answers": [
+        "Sie war krank."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-1-08",
+      "sublevel": "A2.1",
+      "skill": "listening",
+      "tests": "g-time-prepositions",
+      "prompt": "Seit wann wohnt die Person in Leipzig?",
+      "script": "Ich wohne seit zwei Monaten in Leipzig und suche einen Nebenjob.",
+      "options": [
+        "seit zwei Monaten",
+        "seit zwei Jahren",
+        "seit einer Woche"
+      ],
+      "answers": [
+        "seit zwei Monaten"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-01",
+      "sublevel": "A2.2",
+      "skill": "grammar",
+      "tests": "g-subordinate-weil",
+      "prompt": "Ich gehe zur Bank, weil ich ein Konto ___. (brauchen)",
+      "answers": [
+        "brauche"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-02",
+      "sublevel": "A2.2",
+      "skill": "grammar",
+      "tests": "g-comparative",
+      "prompt": "Dieses Zimmer ist ___ als mein Zimmer. (klein)",
+      "answers": [
+        "kleiner"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-03",
+      "sublevel": "A2.2",
+      "skill": "grammar",
+      "tests": "g-verbs-with-prepositions",
+      "prompt": "Ich warte ___ meinen Termin.",
+      "options": [
+        "auf",
+        "für",
+        "an"
+      ],
+      "answers": [
+        "auf"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-04",
+      "sublevel": "A2.2",
+      "skill": "vocabulary",
+      "tests": "v-kaution",
+      "prompt": "Der Vermieter bekommt von mir Geld. Wenn ich ausziehe, bekomme ich es zurück. Das ist die ___.",
+      "options": [
+        "Kaution",
+        "Sendungsnummer",
+        "Laufzeit"
+      ],
+      "answers": [
+        "Kaution"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-05",
+      "sublevel": "A2.2",
+      "skill": "vocabulary",
+      "tests": "v-frist",
+      "prompt": "Sie müssen den Antrag bis Freitag abgeben. Verpassen Sie die ___ nicht!",
+      "options": [
+        "Frist",
+        "Filiale",
+        "Heizung"
+      ],
+      "answers": [
+        "Frist"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-06",
+      "sublevel": "A2.2",
+      "skill": "reading",
+      "tests": "v-unterlage",
+      "prompt": "Was soll man mitbringen?",
+      "text": "Ausländerbehörde: Bitte bringen Sie zu Ihrem Termin alle Unterlagen und Ihren Pass mit.",
+      "options": [
+        "die Unterlagen und den Pass",
+        "nur das Geld",
+        "den Mietvertrag der Eltern"
+      ],
+      "answers": [
+        "die Unterlagen und den Pass"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-07",
+      "sublevel": "A2.2",
+      "skill": "reading",
+      "tests": "v-paket",
+      "prompt": "Wo ist das Paket?",
+      "text": "Wir haben Sie nicht zu Hause getroffen. Ihr Paket ist bei Ihrer Nachbarin, Frau Keller.",
+      "options": [
+        "bei der Nachbarin",
+        "bei der Post",
+        "vor der Tür"
+      ],
+      "answers": [
+        "bei der Nachbarin"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-a2-2-08",
+      "sublevel": "A2.2",
+      "skill": "listening",
+      "tests": "g-polite-konjunktiv",
+      "prompt": "Was möchte die Person?",
+      "script": "Guten Tag, ich kann am Montag leider nicht kommen. Könnte ich bitte einen neuen Termin bekommen?",
+      "options": [
+        "einen neuen Termin",
+        "ein neues Konto",
+        "eine neue Wohnung"
+      ],
+      "answers": [
+        "einen neuen Termin"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-01",
+      "sublevel": "B1.1",
+      "skill": "grammar",
+      "tests": "g-relative-clauses-nominative-accusative",
+      "prompt": "Die Kollegin, ___ neben mir sitzt, kommt aus Kolumbien.",
+      "answers": [
+        "die"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-02",
+      "sublevel": "B1.1",
+      "skill": "grammar",
+      "tests": "g-als-wenn-past",
+      "prompt": "___ ich gestern ankam, regnete es.",
+      "options": [
+        "Als",
+        "Wenn",
+        "Wann"
+      ],
+      "answers": [
+        "Als"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-03",
+      "sublevel": "B1.1",
+      "skill": "grammar",
+      "tests": "g-genitive",
+      "prompt": "Am Ende ___ Semesters machen wir eine Feier. (das)",
+      "answers": [
+        "des"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-04",
+      "sublevel": "B1.1",
+      "skill": "vocabulary",
+      "tests": "v-muelltrennung",
+      "prompt": "Papier, Glas und Essen kommen nicht zusammen in den Müll. Das ist ___.",
+      "options": [
+        "Mülltrennung",
+        "Berufserfahrung",
+        "Besprechung"
+      ],
+      "answers": [
+        "Mülltrennung"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-05",
+      "sublevel": "B1.1",
+      "skill": "vocabulary",
+      "tests": "v-missverstaendnis",
+      "prompt": "Wir haben uns falsch verstanden. Es war ein ___.",
+      "options": [
+        "Missverständnis",
+        "Fitnessstudio",
+        "Radweg"
+      ],
+      "answers": [
+        "Missverständnis"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-06",
+      "sublevel": "B1.1",
+      "skill": "reading",
+      "tests": "g-subordinate-obwohl",
+      "prompt": "Was macht Nora heute Abend?",
+      "text": "Obwohl ich morgen eine Prüfung habe, gehe ich heute Abend zur Party. Nora",
+      "options": [
+        "Sie geht zur Party.",
+        "Sie lernt zu Hause.",
+        "Sie schläft früh."
+      ],
+      "answers": [
+        "Sie geht zur Party."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-07",
+      "sublevel": "B1.1",
+      "skill": "reading",
+      "tests": "v-gemeinschaftsraum",
+      "prompt": "Wo ist die Feier?",
+      "text": "Leider regnet es am Samstag. Deshalb feiern wir nicht im Garten, sondern im Gemeinschaftsraum.",
+      "options": [
+        "im Gemeinschaftsraum",
+        "im Garten",
+        "in der Küche"
+      ],
+      "answers": [
+        "im Gemeinschaftsraum"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-1-08",
+      "sublevel": "B1.1",
+      "skill": "listening",
+      "tests": "g-lassen",
+      "prompt": "Was passiert mit dem Fahrrad?",
+      "script": "Mein Fahrrad ist kaputt. Deshalb lasse ich mein Fahrrad morgen reparieren.",
+      "options": [
+        "Jemand repariert es für die Person.",
+        "Die Person repariert es selbst.",
+        "Die Person verkauft es."
+      ],
+      "answers": [
+        "Jemand repariert es für die Person."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-01",
+      "sublevel": "B1.2",
+      "skill": "grammar",
+      "tests": "g-passive-present",
+      "prompt": "Die Aufgaben ___ in der Besprechung verteilt.",
+      "options": [
+        "werden",
+        "haben",
+        "sind"
+      ],
+      "answers": [
+        "werden"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-02",
+      "sublevel": "B1.2",
+      "skill": "grammar",
+      "tests": "g-konjunktiv2-conditions",
+      "prompt": "Wenn ich mehr Zeit ___, würde ich mehr Sport machen. (haben)",
+      "answers": [
+        "hätte"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-03",
+      "sublevel": "B1.2",
+      "skill": "grammar",
+      "tests": "g-um-zu-damit",
+      "prompt": "Ich arbeite im Café, ___ mein Studium zu finanzieren.",
+      "options": [
+        "um",
+        "damit",
+        "weil"
+      ],
+      "answers": [
+        "um"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-04",
+      "sublevel": "B1.2",
+      "skill": "vocabulary",
+      "tests": "v-stellenanzeige",
+      "prompt": "Den Job habe ich in einer ___ im Internet gefunden.",
+      "options": [
+        "Stellenanzeige",
+        "Durchsage",
+        "Abfahrt"
+      ],
+      "answers": [
+        "Stellenanzeige"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-05",
+      "sublevel": "B1.2",
+      "skill": "vocabulary",
+      "tests": "v-hochladen",
+      "prompt": "Bitte ___ Sie Ihren Lebenslauf auf unserer Website hoch.",
+      "options": [
+        "laden",
+        "rufen",
+        "sehen"
+      ],
+      "answers": [
+        "laden"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-06",
+      "sublevel": "B1.2",
+      "skill": "reading",
+      "tests": "g-nicht-brauchen-zu",
+      "prompt": "Braucht man einen Termin?",
+      "text": "Sie brauchen keinen Termin zu machen. Kommen Sie dienstags einfach vorbei.",
+      "options": [
+        "Nein.",
+        "Ja, immer.",
+        "Nur am Dienstag."
+      ],
+      "answers": [
+        "Nein."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-07",
+      "sublevel": "B1.2",
+      "skill": "reading",
+      "tests": "g-passive-modal",
+      "prompt": "Bis wann muss man den Bericht abgeben?",
+      "text": "Der Bericht muss bis Freitag abgegeben werden. Am Montag wird er besprochen.",
+      "options": [
+        "bis Montag",
+        "bis Freitag",
+        "bis Sonntag"
+      ],
+      "answers": [
+        "bis Freitag"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b1-2-08",
+      "sublevel": "B1.2",
+      "skill": "listening",
+      "tests": "v-stau",
+      "prompt": "Warum kommt die Person später?",
+      "script": "Hallo, ich stehe im Stau und komme etwas später zur Besprechung.",
+      "options": [
+        "Sie steht im Stau.",
+        "Sie muss eine Prüfung schreiben.",
+        "Sie hat lange geschlafen."
+      ],
+      "answers": [
+        "Sie steht im Stau."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-01",
+      "sublevel": "B2.1",
+      "skill": "grammar",
+      "tests": "g-konjunktiv2-past",
+      "prompt": "Wenn ich das früher gewusst ___, wäre ich gekommen. (haben)",
+      "answers": [
+        "hätte"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-02",
+      "sublevel": "B2.1",
+      "skill": "grammar",
+      "tests": "g-relative-dessen-deren",
+      "prompt": "Der Nachbar, ___ Hund sehr laut ist, hat sich entschuldigt.",
+      "options": [
+        "dessen",
+        "deren",
+        "dem"
+      ],
+      "answers": [
+        "dessen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-03",
+      "sublevel": "B2.1",
+      "skill": "grammar",
+      "tests": "g-relative-wer",
+      "prompt": "___ Fragen hat, kann sich jederzeit melden.",
+      "options": [
+        "Wer",
+        "Wen",
+        "Was"
+      ],
+      "answers": [
+        "Wer"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-04",
+      "sublevel": "B2.1",
+      "skill": "vocabulary",
+      "tests": "v-kuendigungsfrist",
+      "prompt": "Wer den Vertrag beenden will, muss die ___ beachten.",
+      "options": [
+        "Kündigungsfrist",
+        "Fußnote",
+        "Grußformel"
+      ],
+      "answers": [
+        "Kündigungsfrist"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-05",
+      "sublevel": "B2.1",
+      "skill": "vocabulary",
+      "tests": "v-betriebsrat",
+      "prompt": "Die Mitarbeiter einer Firma wählen den ___.",
+      "options": [
+        "Betriebsrat",
+        "Befund",
+        "Rückblick"
+      ],
+      "answers": [
+        "Betriebsrat"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-06",
+      "sublevel": "B2.1",
+      "skill": "reading",
+      "tests": "g-zustandspassiv",
+      "prompt": "Wann kann man noch ins Büro gehen?",
+      "text": "Unser Büro ist von Montag bis Freitag bis 16 Uhr geöffnet. Danach ist es geschlossen.",
+      "options": [
+        "um 15 Uhr",
+        "um 17 Uhr",
+        "um 19 Uhr"
+      ],
+      "answers": [
+        "um 15 Uhr"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-07",
+      "sublevel": "B2.1",
+      "skill": "reading",
+      "tests": "g-connectors-condition",
+      "prompt": "Wann bekommt man die Stelle?",
+      "text": "Sie bekommen die Stelle, sofern alle Unterlagen vollständig sind.",
+      "options": [
+        "wenn alle Unterlagen vollständig sind",
+        "auch ohne Unterlagen",
+        "erst nach dem Studium"
+      ],
+      "answers": [
+        "wenn alle Unterlagen vollständig sind"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-1-08",
+      "sublevel": "B2.1",
+      "skill": "listening",
+      "tests": "g-reported-speech",
+      "prompt": "Was hat die Chefin gesagt?",
+      "script": "Ich habe mit der Chefin gesprochen. Sie sagte, sie habe heute keine Zeit für die Besprechung.",
+      "options": [
+        "Sie hat heute keine Zeit.",
+        "Sie kommt heute früher.",
+        "Sie ist heute krank."
+      ],
+      "answers": [
+        "Sie hat heute keine Zeit."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-01",
+      "sublevel": "B2.2",
+      "skill": "grammar",
+      "tests": "g-prepositions-cause-concession-condition",
+      "prompt": "___ der gestiegenen Kosten muss das Projekt später beginnen.",
+      "options": [
+        "Infolge",
+        "Während",
+        "Zwecks"
+      ],
+      "answers": [
+        "Infolge"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-02",
+      "sublevel": "B2.2",
+      "skill": "grammar",
+      "tests": "g-extended-participle-past",
+      "prompt": "Die vom Team ___ Software wird morgen getestet. (entwickeln)",
+      "answers": [
+        "entwickelte"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-03",
+      "sublevel": "B2.2",
+      "skill": "grammar",
+      "tests": "g-als-ob-unreal-comparison",
+      "prompt": "Er tut so, als ob er alles ___. (wissen)",
+      "answers": [
+        "wüsste"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-04",
+      "sublevel": "B2.2",
+      "skill": "vocabulary",
+      "tests": "v-gehaltserhoehung",
+      "prompt": "Sie verdient jetzt mehr, denn sie hat eine ___ bekommen.",
+      "options": [
+        "Gehaltserhöhung",
+        "Zielsetzung",
+        "Erhebung"
+      ],
+      "answers": [
+        "Gehaltserhöhung"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-05",
+      "sublevel": "B2.2",
+      "skill": "vocabulary",
+      "tests": "v-lieferschein",
+      "prompt": "Mit dem Paket kommt ein ___. Darauf steht, was geliefert wurde.",
+      "options": [
+        "Lieferschein",
+        "Meilenstein",
+        "Engpass"
+      ],
+      "answers": [
+        "Lieferschein"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-06",
+      "sublevel": "B2.2",
+      "skill": "reading",
+      "tests": "g-describing-figures",
+      "prompt": "Wie hat sich der Anteil verändert?",
+      "text": "In unserer Umfrage ist der Anteil der Studierenden mit Nebenjob von 40 auf 55 Prozent gestiegen.",
+      "options": [
+        "Er ist gestiegen.",
+        "Er ist gesunken.",
+        "Er ist gleich geblieben."
+      ],
+      "answers": [
+        "Er ist gestiegen."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-07",
+      "sublevel": "B2.2",
+      "skill": "reading",
+      "tests": "v-verbindlich",
+      "prompt": "Muss man auch bei Krankheit bezahlen?",
+      "text": "Ihre Anmeldung zum Kurs ist verbindlich. Die Gebühr muss auch bei Krankheit bezahlt werden.",
+      "options": [
+        "Ja.",
+        "Nein.",
+        "Nur die Hälfte."
+      ],
+      "answers": [
+        "Ja."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-2-08",
+      "sublevel": "B2.2",
+      "skill": "listening",
+      "tests": "g-nominal-style-clause-to-noun-phrase",
+      "prompt": "Wie lange dauert die Prüfung der Unterlagen?",
+      "script": "Vielen Dank für Ihren Antrag. Die Prüfung der Unterlagen dauert etwa zwei Wochen.",
+      "options": [
+        "etwa zwei Tage",
+        "etwa zwei Wochen",
+        "etwa zwei Monate"
+      ],
+      "answers": [
+        "etwa zwei Wochen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-01",
+      "sublevel": "B2.3",
+      "skill": "grammar",
+      "tests": "g-register-address-and-greeting",
+      "prompt": "___ geehrte Frau Keller, vielen Dank für Ihre Antwort.",
+      "answers": [
+        "Sehr"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-02",
+      "sublevel": "B2.3",
+      "skill": "grammar",
+      "tests": "g-word-formation-verbs",
+      "prompt": "Ich habe Ihre Anfrage erhalten und werde sie heute ___.",
+      "options": [
+        "beantworten",
+        "antworten",
+        "verantworten"
+      ],
+      "answers": [
+        "beantworten"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-03",
+      "sublevel": "B2.3",
+      "skill": "grammar",
+      "tests": "g-word-formation-adjectives",
+      "prompt": "Ich bin morgen telefonisch leider nicht ___.",
+      "options": [
+        "erreichbar",
+        "erreicht",
+        "erreichend"
+      ],
+      "answers": [
+        "erreichbar"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-04",
+      "sublevel": "B2.3",
+      "skill": "vocabulary",
+      "tests": "v-versandkosten",
+      "prompt": "Die Lieferung ist nicht kostenlos: Sie bezahlen auch die ___.",
+      "options": [
+        "Versandkosten",
+        "Spesen",
+        "Schulden"
+      ],
+      "answers": [
+        "Versandkosten"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-05",
+      "sublevel": "B2.3",
+      "skill": "vocabulary",
+      "tests": "v-datensicherung",
+      "prompt": "Damit keine Datei verloren geht, machen wir jeden Abend eine ___.",
+      "options": [
+        "Datensicherung",
+        "Zeiterfassung",
+        "Tagung"
+      ],
+      "answers": [
+        "Datensicherung"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-06",
+      "sublevel": "B2.3",
+      "skill": "reading",
+      "tests": "g-idioms-at-work",
+      "prompt": "Was möchte die Chefin?",
+      "text": "Bitte halten Sie mich auf dem Laufenden, falls sich beim Projekt etwas ändert. Ihre Chefin",
+      "options": [
+        "Informationen über Änderungen",
+        "eine Einladung",
+        "eine Pause"
+      ],
+      "answers": [
+        "Informationen über Änderungen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-07",
+      "sublevel": "B2.3",
+      "skill": "reading",
+      "tests": "v-kulanz",
+      "prompt": "Gibt die Firma das Geld freiwillig zurück?",
+      "text": "Die Garantie ist leider abgelaufen. Aus Kulanz erhalten Sie trotzdem Ihr Geld zurück.",
+      "options": [
+        "Ja.",
+        "Nein, sie muss es.",
+        "Nein, sie gibt kein Geld zurück."
+      ],
+      "answers": [
+        "Ja."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-b2-3-08",
+      "sublevel": "B2.3",
+      "skill": "listening",
+      "tests": "g-modal-particles-eben-halt-schon-wohl-eigentlich",
+      "prompt": "Was schlägt die Person vor?",
+      "script": "Der Zug ist weg. Dann nehmen wir eben den nächsten.",
+      "options": [
+        "den nächsten Zug nehmen",
+        "zu Fuß gehen",
+        "zu Hause bleiben"
+      ],
+      "answers": [
+        "den nächsten Zug nehmen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-01",
+      "sublevel": "C1.1",
+      "skill": "grammar",
+      "tests": "g-prepositions-genitive-c1",
+      "prompt": "___ der hohen Kosten hält die Hochschule am Projekt fest.",
+      "options": [
+        "Ungeachtet",
+        "Mangels",
+        "Mithilfe"
+      ],
+      "answers": [
+        "Ungeachtet"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-02",
+      "sublevel": "C1.1",
+      "skill": "grammar",
+      "tests": "g-conditionals-without-wenn",
+      "prompt": "___ Sie Fragen, wenden Sie sich bitte an uns. (haben)",
+      "answers": [
+        "Haben"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-03",
+      "sublevel": "C1.1",
+      "skill": "grammar",
+      "tests": "g-modal-alternatives-formal",
+      "prompt": "Die Teilnehmer ___ die Unterlagen bis Montag einzureichen.",
+      "options": [
+        "haben",
+        "werden",
+        "dürfen"
+      ],
+      "answers": [
+        "haben"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-04",
+      "sublevel": "C1.1",
+      "skill": "vocabulary",
+      "tests": "v-vertagen",
+      "prompt": "Wir haben keine Zeit mehr. Die Abstimmung müssen wir leider ___.",
+      "options": [
+        "vertagen",
+        "schlichten",
+        "anmahnen"
+      ],
+      "answers": [
+        "vertagen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-05",
+      "sublevel": "C1.1",
+      "skill": "vocabulary",
+      "tests": "v-plagiat",
+      "prompt": "Diese Sätze sind aus einem anderen Buch, aber die Quelle fehlt. Das ist ein ___.",
+      "options": [
+        "Plagiat",
+        "Podium",
+        "Abkommen"
+      ],
+      "answers": [
+        "Plagiat"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-06",
+      "sublevel": "C1.1",
+      "skill": "reading",
+      "tests": "g-citing-sources-distance",
+      "prompt": "Was darf man laut Schneider nicht tun?",
+      "text": "Schneider betont, dass die Ergebnisse der Studie nicht verallgemeinert werden dürfen.",
+      "options": [
+        "die Ergebnisse verallgemeinern",
+        "die Ergebnisse lesen",
+        "die Studie zitieren"
+      ],
+      "answers": [
+        "die Ergebnisse verallgemeinern"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-07",
+      "sublevel": "C1.1",
+      "skill": "reading",
+      "tests": "g-hedging-scheinen-gelten",
+      "prompt": "Wie sicher ist die Aussage?",
+      "text": "Die neue Methode scheint zuverlässig zu sein. Weitere Untersuchungen sind jedoch nötig.",
+      "options": [
+        "Sie ist vorsichtig formuliert.",
+        "Sie ist völlig sicher.",
+        "Sie ist eindeutig falsch."
+      ],
+      "answers": [
+        "Sie ist vorsichtig formuliert."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-1-08",
+      "sublevel": "C1.1",
+      "skill": "listening",
+      "tests": "g-connectors-insofern-zumal-geschweige",
+      "prompt": "Hat die Person Zeit für einen Urlaub?",
+      "script": "Ich habe nicht einmal Zeit für eine Pause, geschweige denn für einen Urlaub.",
+      "options": [
+        "Nein.",
+        "Ja, viel.",
+        "Ja, am Wochenende."
+      ],
+      "answers": [
+        "Nein."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-01",
+      "sublevel": "C1.2",
+      "skill": "grammar",
+      "tests": "g-verbs-fixed-prepositions-c1",
+      "prompt": "Das Ergebnis beruht ___ einer sorgfältigen Auswertung der Daten.",
+      "options": [
+        "auf",
+        "an",
+        "über"
+      ],
+      "answers": [
+        "auf"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-02",
+      "sublevel": "C1.2",
+      "skill": "grammar",
+      "tests": "g-konjunktiv2-criticism-hypothesis",
+      "prompt": "Man hätte die Daten genauer prüfen ___.",
+      "options": [
+        "sollen",
+        "gesollt",
+        "sollten"
+      ],
+      "answers": [
+        "sollen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-03",
+      "sublevel": "C1.2",
+      "skill": "grammar",
+      "tests": "g-word-choice-synonyms-collocations",
+      "prompt": "Nach langer Diskussion hat die Leiterin eine Entscheidung ___.",
+      "options": [
+        "getroffen",
+        "gemacht",
+        "genommen"
+      ],
+      "answers": [
+        "getroffen"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-04",
+      "sublevel": "C1.2",
+      "skill": "vocabulary",
+      "tests": "v-tarifvertrag",
+      "prompt": "Die Gewerkschaft und die Arbeitgeber haben einen neuen ___ unterschrieben.",
+      "options": [
+        "Tarifvertrag",
+        "Feinstaub",
+        "Algorithmus"
+      ],
+      "answers": [
+        "Tarifvertrag"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-05",
+      "sublevel": "C1.2",
+      "skill": "vocabulary",
+      "tests": "v-zielkonflikt",
+      "prompt": "Wir wollen billig und zugleich sehr gut sein. Das ist ein ___.",
+      "options": [
+        "Zielkonflikt",
+        "Zwischenton",
+        "Ausbruch"
+      ],
+      "answers": [
+        "Zielkonflikt"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-06",
+      "sublevel": "C1.2",
+      "skill": "reading",
+      "tests": "g-irony-understatement-implicit",
+      "prompt": "Wie findet die Person die Idee?",
+      "text": "Das war ja eine tolle Idee. Jetzt haben wir zwei Wochen verloren.",
+      "options": [
+        "schlecht",
+        "sehr gut",
+        "neu und klug"
+      ],
+      "answers": [
+        "schlecht"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-07",
+      "sublevel": "C1.2",
+      "skill": "reading",
+      "tests": "g-concessive-restrictive-c1",
+      "prompt": "Wurde der Bericht pünktlich abgegeben?",
+      "text": "Obgleich die Frist sehr knapp war, hat das Team den Bericht rechtzeitig abgegeben.",
+      "options": [
+        "Ja.",
+        "Nein.",
+        "Er wurde nie geschrieben."
+      ],
+      "answers": [
+        "Ja."
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    },
+    {
+      "id": "pl-c1-2-08",
+      "sublevel": "C1.2",
+      "skill": "listening",
+      "tests": "g-emphasis-cleft-es-ist",
+      "prompt": "Wer entscheidet am Ende?",
+      "script": "Wir dürfen alle etwas sagen, aber es ist der Chef, der am Ende entscheidet.",
+      "options": [
+        "der Chef",
+        "das Team",
+        "die Kundin"
+      ],
+      "answers": [
+        "der Chef"
+      ],
+      "source": {
+        "name": "Weg",
+        "licence": "original"
+      }
+    }
+  ]
+}
