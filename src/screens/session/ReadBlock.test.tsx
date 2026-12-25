@@ -715,6 +715,53 @@ describe("ReadBlock: retell", () => {
     expect((await services.attempts.list()).map((a) => a.response)).toEqual(["Ich gehe.", "Ich gehe. Heute."]);
   });
 
+  it("puts the focus in the field after Keep my summary", async () => {
+    const { services } = setup();
+    await retell(services);
+    type("Ich gehe");
+    click("Finish without summary");
+    click("Keep my summary");
+    expect(field()).toHaveFocus();
+  });
+
+  it("drops the question about leaving when the summary is saved", async () => {
+    const { services } = setup();
+    await retell(services);
+    type("Ich gehe");
+    click("Finish without summary");
+    save();
+    await screen.findByText(/Your summary is saved/);
+    expect(screen.queryByRole("button", { name: "Keep my summary" })).not.toBeInTheDocument();
+  });
+
+  it("takes back the note and the error of an earlier save when saving again", async () => {
+    const { services } = setup();
+    const save0 = services.attempts.save;
+    const { finish } = pendingSave(services);
+    await retell(services);
+    type("Ich gehe.");
+    save();
+    type("Ich gehe. Heute.");
+    await finish();
+    await screen.findByText(/What you typed since is not saved yet/);
+    services.attempts.save = async () => {
+      throw new Error("disk full");
+    };
+    save();
+    expect(await screen.findByText(/disk full/)).toBeInTheDocument();
+    expect(screen.queryByText(/What you typed since is not saved yet/)).not.toBeInTheDocument();
+    services.attempts.save = save0;
+    save();
+    await screen.findByText(/Your summary is saved/);
+    expect(screen.queryByText(/disk full/)).not.toBeInTheDocument();
+  });
+
+  it("takes no held Enter on its buttons", async () => {
+    const { services } = setup();
+    await retell(services);
+    expect(fireEvent.keyDown(button("Back to the text"), { key: "Enter", repeat: true })).toBe(false);
+  });
+
   it("asks before finishing with a summary that is not saved", async () => {
     const { services } = setup();
     const { onDone } = await retell(services);
@@ -939,6 +986,18 @@ describe("ReadBlock: audio", () => {
     await titled();
     expect(await screen.findByText("Añade una voz.")).toHaveAttribute("lang", "es");
     expect(screen.queryByRole("button", { name: "Listen" })).not.toBeInTheDocument();
+  });
+
+  it("reads a text the voice would refuse in parts", async () => {
+    const long = `${TEXT} ${"– ".repeat(1100)}`; // Dashes are no words, so the length check passes.
+    const { services } = setup();
+    await cache(services, "2026-01-15T09:00:00.000Z", "Lang", long);
+    const speech = createFakeSpeech();
+    const synthesize = vi.fn(speech.synthesize);
+    services.speech = { ...speech, synthesize, play: async () => {} };
+    open(services);
+    fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
+    await waitFor(() => expect(synthesize).toHaveBeenCalledTimes(3));
   });
 
   it("asks for the sound again on every Listen, as an earlier one may be gone", async () => {
