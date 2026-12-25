@@ -15721,10 +15721,10 @@
         "g-possessive-mein-dein-ihr"
       ],
       "format": "Text über die WG",
-      "instructions": "Ihre Mutter fragt: Wie ist die neue WG? Schreiben Sie ihr auf Deutsch zur Übung. Wer wohnt dort? Wie ist Ihr Zimmer? Was ist gut, und was ist nicht gut? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Liebe Mama“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructions": "Ihre Mutter fragt: Wie ist die neue WG? Schreiben Sie zur Übung eine Nachricht auf Deutsch. Wer wohnt dort? Wie ist Ihr Zimmer? Was ist gut, und was ist nicht gut? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Liebe Mama“ und schreiben Sie am Ende „Viele Grüße“.",
       "instructionsGloss": {
-        "en": "Your mother asks what the new shared flat is like. Write to her in German for practice. Who lives there? What is your room like? What is good, and what is not good? Write 60 to 65 words. Begin with 'Liebe Mama' and end with 'Viele Grüße'.",
-        "es": "Tu madre pregunta qué tal es el nuevo piso compartido. Escríbele en alemán para practicar. ¿Quién vive allí? ¿Cómo es tu habitación? ¿Qué está bien y qué no está bien? Escribe entre 60 y 65 palabras. Empieza con «Liebe Mama» y termina con «Viele Grüße»."
+        "en": "Your mother asks what the new shared flat is like. For practice, write a message in German. Who lives there? What is your room like? What is good, and what is not good? Write 60 to 65 words. Begin with 'Liebe Mama' and end with 'Viele Grüße'.",
+        "es": "Tu madre pregunta qué tal es el nuevo piso compartido. Para practicar, escribe un mensaje en alemán. ¿Quién vive allí? ¿Cómo es tu habitación? ¿Qué está bien y qué no está bien? Escribe entre 60 y 65 palabras. Empieza con «Liebe Mama» y termina con «Viele Grüße»."
       },
       "minWords": 60,
       "maxWords": 65,
@@ -15738,7 +15738,7 @@
         "g-time-expressions-inversion"
       ],
       "format": "Nachricht an einen Freund",
-      "instructions": "Ihr Freund Ben fragt: Wie ist dein Tag? Schreiben Sie Ben. Was machen Sie am Morgen? Wann ist Ihr Deutschkurs? Was essen Sie, und was lesen oder sehen Sie am Abend? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Ben“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructions": "Ihr Freund Ben fragt: Wie ist dein Tag? Schreiben Sie eine Nachricht an Ben. Was machen Sie am Morgen? Wann ist Ihr Deutschkurs? Was essen Sie, und was lesen oder sehen Sie am Abend? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Ben“ und schreiben Sie am Ende „Viele Grüße“.",
       "instructionsGloss": {
         "en": "Your friend Ben asks what your day is like. Write to Ben. What do you do in the morning? When is your German class? What do you eat, and what do you read or watch in the evening? Write 60 to 65 words. Begin with 'Hallo Ben' and end with 'Viele Grüße'.",
         "es": "Tu amigo Ben pregunta cómo es tu día. Escríbele. ¿Qué haces por la mañana? ¿Cuándo es tu clase de alemán? ¿Qué comes y qué lees o ves por la noche? Escribe entre 60 y 65 palabras. Empieza con «Hallo Ben» y termina con «Viele Grüße»."
@@ -15755,7 +15755,7 @@
         "g-yes-no-questions"
       ],
       "format": "Nachricht an einen Kommilitonen",
-      "instructions": "Sie lernen gern zusammen. Schreiben Sie Ihrem Kommilitonen Tom eine Nachricht. Wann haben Sie Zeit? Wo ist ein guter Ort? Was lernen Sie? Fragen Sie auch: Hat Tom Zeit? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Tom“ und schreiben Sie am Ende „Bis bald“.",
+      "instructions": "Sie lernen gern zusammen. Schreiben Sie eine Nachricht an Tom. Er ist in Ihrem Kurs. Wann haben Sie Zeit? Wo ist ein guter Ort? Was lernen Sie? Fragen Sie auch: Hat Tom Zeit? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Tom“ und schreiben Sie am Ende „Bis bald“.",
       "instructionsGloss": {
         "en": "You like studying together. Write your fellow student Tom a message. When are you free? Where is a good place? What are you studying? Also ask whether Tom is free. Write 60 to 65 words. Begin with 'Hallo Tom' and end with 'Bis bald'.",
         "es": "Te gusta estudiar acompañado. Escribe un mensaje a tu compañero Tom. ¿Cuándo tienes tiempo? ¿Dónde hay un buen sitio? ¿Qué vais a estudiar? Pregunta también si Tom tiene tiempo. Escribe entre 60 y 65 palabras. Empieza con «Hallo Tom» y termina con «Bis bald»."
@@ -15772,7 +15772,7 @@
         "g-haben"
       ],
       "format": "Nachricht an einen Mitbewohner",
-      "instructions": "Heute Abend kochen Sie mit Ihrem Mitbewohner Ali. Schreiben Sie Ali eine Nachricht. Was haben Sie schon zu Hause? Was brauchen Sie noch? Wer kauft was? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Ali“ und schreiben Sie am Ende „Bis heute Abend“.",
+      "instructions": "Heute Abend kochen Sie mit Ihrem Mitbewohner Ali. Schreiben Sie eine Nachricht an Ali. Was haben Sie schon zu Hause? Was brauchen Sie noch? Wer kauft was? Schreiben Sie 60 bis 65 Wörter. Beginnen Sie mit „Hallo Ali“ und schreiben Sie am Ende „Bis heute Abend“.",
       "instructionsGloss": {
         "en": "Tonight you are cooking with your flatmate Ali. Write Ali a message. What do you already have at home? What do you still need? Who buys what? Write 60 to 65 words. Begin with 'Hallo Ali' and end with 'Bis heute Abend'.",
         "es": "Esta noche cocinas con tu compañero de piso Ali. Escríbele un mensaje. ¿Qué tenéis ya en casa? ¿Qué os falta todavía? ¿Quién compra qué? Escribe entre 60 y 65 palabras. Empieza con «Hallo Ali» y termina con «Bis heute Abend»."

@@ -89,7 +89,7 @@
     },
     "gate": { "$ref": "gate-test.schema.json" },
     "writeTasks": {
-      "description": "Short exam-format tasks for the daily Write block, in teaching order. Optional until every sublevel has them.",
+      "description": "Short exam-format tasks for the daily Write block, in teaching order.",
       "type": "array",
       "items": {
         "type": "object",
@@ -139,6 +139,7 @@
     "vocabulary",
     "talkScenarios",
     "gate",
+    "writeTasks",
     "sources",
     "gaps"
   ],
