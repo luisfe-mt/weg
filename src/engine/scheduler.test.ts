@@ -4,6 +4,7 @@ import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
 import {
+  adjectiveForms,
   cardsFor,
   germanForm,
   gradeTyped,
@@ -557,6 +558,11 @@ describe("an adjective card", () => {
     ["rosa", "ein rosa", good],
     ["rosa", "rosae", typo],
     ["super", "ein super", good],
+    // No endings, although the lemma tables list such forms.
+    ["keinerlei", "keinerleie", typo],
+    ["keinerlei", "der keinerleie", typo],
+    ["egal", "egale", typo],
+    ["egal", "der egale", typo],
     // A form that is another taught word is that word without an article, not with one.
     ["lang", "die lange", good],
     ["lang", "lange", again],
@@ -596,17 +602,22 @@ describe("an adjective card", () => {
     expect(grade("dritte", typed, listed)).toEqual(again);
   });
 
+  const cards = course.filter((item) => item.pos === "adjective");
+
+  // A new word here is a decision: it is right as it stands and in no other form.
+  it("has these cards in curriculum/ whose word takes no ending", () => {
+    const without = cards.filter((item) => adjectiveForms(item).length === 0).map((item) => item.lemma);
+    expect(without.sort()).toEqual(["egal", "keinerlei", "okay", "super"]);
+  });
+
   // Without an article these count as the other word, not as a form of the card.
   it("has these forms in curriculum/ that are also another taught word", () => {
-    const taught = course
-      .filter((item) => item.pos === "adjective")
-      .flatMap((item) =>
-        ["e", "er", "en", "em", "es"]
-          .map((ending) => `${item.lemma.replace(/e$/, "")}${ending}`)
-          .filter((form) => form !== item.lemma && lemmas.has(form))
-          .map((form) => `${item.lemma}: ${form}`),
-      );
-    expect([...new Set(taught)].sort()).toEqual([
+    const taught = cards.flatMap((item) =>
+      adjectiveForms(item)
+        .filter((form) => form !== item.lemma && lemmas.has(form))
+        .map((form) => [item, form] as const),
+    );
+    expect([...new Set(taught.map(([item, form]) => `${item.lemma}: ${form}`))].sort()).toEqual([
       "billig: billigen",
       "einig: einige",
       "einig: einigen",
@@ -621,9 +632,8 @@ describe("an adjective card", () => {
       "spät: später",
       "wahr: wahren",
     ]);
-    for (const entry of taught) {
-      const [lemma, form] = entry.split(": ") as [string, string];
-      expect(grade(lemma, form)).not.toHaveProperty("otherWord");
+    for (const [item, form] of taught) {
+      expect(gradeTyped(item, form, lemmas, course, noPairs)).not.toHaveProperty("otherWord");
     }
   });
 });

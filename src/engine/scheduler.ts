@@ -262,6 +262,12 @@ function adjectiveStem(item: VocabularyItem & { pos: "adjective" }): string | nu
   return item.lemma.replace(/e$/, "");
 }
 
+/** The forms with an ending; none for a word that takes no ending. */
+export function adjectiveForms(item: VocabularyItem & { pos: "adjective" }): string[] {
+  const stem = adjectiveStem(item);
+  return stem === null ? [] : ["e", "er", "en", "em", "es"].map((ending) => stem + ending);
+}
+
 /** An adjective answer: an optional article, then the word, perhaps with an ending. */
 function readAdjective(typed: string, item: VocabularyItem & { pos: "adjective" }) {
   const [, first, word = typed] = /^(der|die|das|ein|eine) (.+)$/i.exec(typed) ?? [];
@@ -271,7 +277,7 @@ function readAdjective(typed: string, item: VocabularyItem & { pos: "adjective" 
   return {
     article,
     word,
-    forms: withEndings(["e", "er", "en", "em", "es"]),
+    forms: adjectiveForms(item),
     /** The words that are right after this article. */
     fitting: article ? withEndings(FITTING[article]!) : [],
   };
