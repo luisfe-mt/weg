@@ -26,6 +26,10 @@ const TEXT = {
     en: "Saving did not finish, so your last changes may be missing.",
     es: "No se ha terminado de guardar, así que pueden faltar tus últimos cambios.",
   },
+  sublevelUnreadable: {
+    en: "Your current sublevel could not be read. Open Placement and choose it again.",
+    es: "No se ha podido leer tu subnivel actual. Abre Placement y vuelve a elegirlo.",
+  },
   damaged: {
     en: "Some stored entries could not be read, so Weg goes on without them. Nothing was deleted. Before anything else, close Weg and copy the folder io.github.luisfe-mt.weg (press Windows+R and type %APPDATA%), then report this.",
     es: "No se han podido leer algunos datos guardados, así que Weg sigue sin ellos. No se ha borrado nada. Antes de nada, cierra Weg y copia la carpeta io.github.luisfe-mt.weg (pulsa Windows+R y escribe %APPDATA%); después avisa del problema.",
@@ -102,7 +106,12 @@ export function Today({ services, plan, sublevel, error, onStart, onRetry }: Tod
   );
 
   if (error) {
-    const alert = error === String(new SaveLost()) ? { id: "saveLost" as const } : { id: "noPlan" as const, detail: error };
+    const alert =
+      error === String(new SaveLost())
+        ? { id: "saveLost" as const }
+        : error.startsWith("SublevelUnreadable:")
+          ? { id: "sublevelUnreadable" as const }
+          : { id: "noPlan" as const, detail: error };
     return (
       <Page alert={alert} l1={l1}>
         {onRetry && tryAgain(onRetry)}

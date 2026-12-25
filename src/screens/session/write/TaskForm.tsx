@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { Button } from "@/components/ui/button";
 import type { WriteTask } from "@/content/types";
 import type { CorrectionResult } from "@/engine/correction";
-import { countWords, MIN_WRITTEN_WORDS } from "@/engine/lesson";
+import { countWords, isWritten, MIN_WRITTEN_WORDS } from "@/engine/lesson";
 import type { Attempt } from "@/ports/attempt-store";
 import type { WritingState } from "@/ports/session";
 import { record } from "../record";
@@ -66,6 +66,8 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
 
   const running = useRef<AbortController>(undefined);
   const stored = useRef("");
+  /** Something stored for this task uses it up, so it is not offered again for being short. */
+  const written = useRef(false);
   const pending = useRef<{ text: string; done: Promise<boolean> }>(undefined);
   const warned = useRef<string>(undefined);
   const busy = useRef(false);
@@ -98,6 +100,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       return false;
     }
     stored.current = text;
+    written.current ||= isWritten({ response: text, feedback: checked } as Attempt);
     setSavedText(text);
     if (number === newest.current) setSaveFailed(false);
     return true;
@@ -174,12 +177,9 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       const value = kept.status === "fulfilled" ? kept.value : undefined;
       const state =
         value?.day === plan.day && value.sublevelId === sublevel.id && value.taskId === task.id ? value : undefined;
-      const last =
-        listed.status === "fulfilled"
-          ? listed.value
-              .filter((a) => a.taskId === task.id && services.clock.localDay(new Date(a.at)).key === plan.day)
-              .at(-1)
-          : undefined;
+      const ofTask = listed.status === "fulfilled" ? listed.value.filter((a) => a.taskId === task.id) : [];
+      written.current ||= ofTask.some(isWritten);
+      const last = ofTask.filter((a) => services.clock.localDay(new Date(a.at)).key === plan.day).at(-1);
       if (listed.status === "rejected" && !state) setDraftUnread(true);
       if (last) {
         stored.current = last.response;
@@ -326,7 +326,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
     if (feedback?.text !== text) {
       const line = `${counted(words, "word")}, not checked`;
       // A short text that was never checked does not use up its task, and the learner is told.
-      const comesBack = !feedback && countWords(draft) < MIN_WRITTEN_WORDS;
+      const comesBack = !feedback && !written.current && countWords(draft) < MIN_WRITTEN_WORDS;
       return comesBack ? `${line}. ${TEXT.comesBack[l1]}` : line;
     }
     const { result, coachFailure, toolFailed } = feedback;

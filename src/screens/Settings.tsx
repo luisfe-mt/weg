@@ -3,7 +3,7 @@ import { TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sanitizeAiText } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
-import { useKeyFailures } from "./keyFailures";
+import { numberSave, useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import type { Services } from "./session/types";
 
@@ -240,8 +240,6 @@ function AiProvider({
   const current = useRef<string>(undefined);
   // The addresses a key is being saved for.
   const savingKeys = useRef(new Set<string>());
-  // Numbers the saves of each address: a slow old one must not speak for a newer key.
-  const newestSave = useRef<Record<string, number>>({});
   // Counts checks, so that an answer about an earlier key or provider is dropped.
   const latestCheck = useRef(0);
   const checking = useRef(false);
@@ -332,13 +330,13 @@ function AiProvider({
     setFailedSaves((all) => without(all, (address) => address === saved));
     const replaces = hasKey === true;
     savingKeys.current.add(saved);
-    const number = (newestSave.current[saved] = (newestSave.current[saved] ?? 0) + 1);
+    const isNewest = numberSave(provider, saved);
     try {
       await provider.saveKey(saved, key);
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
       const failed = { detail: errorText(e, key) };
-      if (number === newestSave.current[saved]) setFailedSaves((all) => ({ ...all, [saved]: failed }));
+      if (isNewest()) setFailedSaves((all) => ({ ...all, [saved]: failed }));
     }
     await readKey(saved);
     savingKeys.current.delete(saved);

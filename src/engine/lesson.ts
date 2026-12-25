@@ -65,7 +65,7 @@ export function countWords(text: string): number {
   return text.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
 }
 
-const isWritten = (attempt: Attempt) => attempt.feedback !== null || countWords(attempt.response) >= MIN_WRITTEN_WORDS;
+export const isWritten = (attempt: Attempt) => attempt.feedback !== null || countWords(attempt.response) >= MIN_WRITTEN_WORDS;
 
 export interface LessonInput {
   /** From `currentSublevel`. */
