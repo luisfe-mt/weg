@@ -194,6 +194,14 @@ describe("Today", () => {
     expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
   });
 
+  it("says what to do when the stored sublevel cannot be read", () => {
+    show({ error: "SublevelUnreadable: Malformed row", plan: undefined, onRetry: () => {} });
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Open Placement and choose it again.");
+    expect(alert).toHaveTextContent("Abre Placement y vuelve a elegirlo.");
+    expect(alert).not.toHaveTextContent("Malformed");
+  });
+
   it("reports why today's session could not be built", () => {
     show({ error: "curriculum/A2.2.json is invalid", plan: undefined });
     const alert = screen.getByRole("alert");

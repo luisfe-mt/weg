@@ -303,6 +303,27 @@ describe("WriteBlock: after closing the app", () => {
     expect(onDone).toHaveBeenCalledWith("10 words, not checked");
   });
 
+  it("does not say the task comes back once a long enough text was stored", async () => {
+    const { onDone } = setup({ settings: createSettingsStore({ offlineMode: true }) });
+    await soon();
+    await submit("eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf");
+    type("eins zwei");
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("12 words, not checked");
+  });
+
+  it("nor when the long text was stored on an earlier visit", async () => {
+    const attempts = createFakeServices().attempts;
+    const given = { sublevelId: sublevel.id, kind: "writing" as const, taskId: task.id, feedback: null };
+    const long = "eins zwei drei vier fünf sechs sieben acht neun zehn";
+    await attempts.save({ ...given, at: "2026-01-15T08:00:00.000Z", response: long });
+    await attempts.save({ ...given, at: "2026-01-15T08:30:00.000Z", response: "eins zwei" });
+    const { onDone } = setup({ attempts });
+    await soon();
+    await press("Finish block");
+    expect(onDone).toHaveBeenCalledWith("2 words, not checked");
+  });
+
   it("warns while what is typed cannot be kept", async () => {
     const services = createFakeServices();
     services.settings.set = () => Promise.reject(new Error("disk full"));
