@@ -10,7 +10,10 @@ export const MIN_KNOWN_SHARE = 0.95;
 /** The part of the data/lemma/ tables the check reads. An adapter loads them. */
 export interface CoverageTables {
   /** Keyed by lemma. */
-  lemmas: ReadonlyMap<string, { readonly pos: readonly string[]; readonly perMillion?: number }>;
+  lemmas: ReadonlyMap<
+    string,
+    { readonly pos: readonly string[]; readonly perMillion?: number; readonly plurals?: readonly string[] }
+  >;
   /** Word form to every lemma it may belong to. */
   forms: ReadonlyMap<string, readonly string[]>;
 }
@@ -35,6 +38,23 @@ const CLOSED_CLASS_POS = new Set(["article", "det", "pron", "prep", "postp", "co
 
 const lower = (word: string) => word.toLocaleLowerCase("de");
 const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0));
+
+/** For each listed plural, the nouns it is the plural of: "Brüder" is also a base word of its own. */
+const pluralTables = new WeakMap<CoverageTables, Map<string, string[]>>();
+function singularsOf(word: string, tables: CoverageTables): readonly string[] {
+  let plurals = pluralTables.get(tables);
+  if (!plurals) {
+    plurals = new Map();
+    for (const [noun, entry] of tables.lemmas) {
+      for (const plural of entry.plurals ?? []) plurals.set(plural, [...(plurals.get(plural) ?? []), noun]);
+    }
+    pluralTables.set(tables, plurals);
+  }
+  return plurals.get(word) ?? [];
+}
+
+/** A single capital letter names a task or a person ("Aufgabe B"), so it is no word to judge. */
+const LETTER = /^\p{Lu}$/u;
 
 /** Sentences of clauses of word tokens. Digits and punctuation are dropped. */
 function tokenize(text: string): string[][][] {
@@ -144,7 +164,7 @@ export function checkCoverage(
 
     const clauseOf = clauses.flatMap((clause) => clause.map(() => clause));
     sentence.forEach((token, i) => {
-      if (token === BLANK) return;
+      if (token === BLANK || LETTER.test(token)) return;
       const joinedTo = prefixOf.get(i);
       if (joinedTo !== undefined) {
         onWord?.({ known: false, counted: false, joinedTo });
@@ -161,7 +181,14 @@ export function checkCoverage(
         families = (plausible.length > 0 ? plausible : verb).map((l) => [l]);
       }
       const lemmas = verb ?? all;
-      const settled = families.length > 0 && families.every((family) => family.some((l) => known.has(l)));
+      // A listed plural of a known noun is that noun: "Brüder" is also a base word of its own. Only a
+      // capital word is a noun, so "ich" is not taken for a plural of "das Ich".
+      const pluralOfKnown = (word: string) =>
+        isCapitalised(word) && singularsOf(word, tables).some((noun) => noun !== word && known.has(noun));
+      const has = (lemma: string) => known.has(lemma) || pluralOfKnown(lemma);
+      const settled =
+        (families.length > 0 && families.every((family) => family.some(has))) ||
+        (!verb && families.flat().every(isCapitalised) && pluralOfKnown(token));
       // A taught word the tables do not file the form under still counts as written.
       const asWritten = (word: string) => known.has(word) && !all.includes(word);
       const isKnown = verb

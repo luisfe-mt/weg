@@ -76,12 +76,15 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 
 `src/engine/readings.ts`, repeated in `scripts/lib/lemma.mjs`. Only `data/lemma/` and the sentence are used, in this order:
 
-1. The capital: inside a sentence a capital means the noun and no capital means not the noun. At the start of a sentence a small word or adverb wins over a noun (`Ich`, `Er`).
-2. A base word under a twentieth as frequent as another of the same form is a stray entry (`haten`, the verb `einen`). `auf` under `am` is a wrong entry.
-3. A form that is itself a verb, small word, adverb or (written so) noun is that word: `legen` is not `liegen`, `Minister` not `Ministerin`. Not for a `ge-` form with `haben`, `sein` or `werden` in its clause.
-4. After `ich`, `du`, `er`, `es`, `wir`, `man` it is the verb.
-5. Between two verbs, the one the form starts with: `führt` is `führen`, not `fahren`.
-6. Base words of one word family count as one (`lang`, `lange`, `langen`; a participle and its verb).
+1. "Du", "Dich" and "das" are the small word, whatever else the capital is filed under. `damit` or `wofür` count through their preposition too, until they are taught. A form that is only a particle (`am`) goes with any of its base words.
+2. The capital: inside a sentence a capital means the noun. At the start of a sentence a small word or adverb wins over a noun (`Ich`, `Er`).
+3. A base word under a twentieth as frequent as another of the same form is a stray entry (`haten`, the verb `einen`). `am` under `auf` is a wrong entry, dropped when the table is built.
+4. A form that is itself a verb, small word, adverb or (written so) noun is that word: `legen` is not `liegen`, `Minister` not `Ministerin`. Not for a `ge-` form with `haben`, `sein` or `werden` in its clause.
+5. After `ich`, `du`, `er`, `es`, `wir`, `man` it is the verb.
+6. Between verbs, the more frequent one when the form starts with it, umlauts aside (`fällt` is `fallen`), else the one the form starts with (`führt` is `führen`).
+7. Base words of one word family count as one (`lang`, `lange`, `langen`; a participle and its verb). A base word with a small letter counts for its family even where an earlier rule passed it over: "das Schreiben" is known with `schreiben`.
+
+A listed plural of a known noun is known (`Brüder`), and a single capital letter (`Aufgabe B`) is no word to judge.
 
 The first base word left is the one named. **For the 95% rule, a form the sentence does not settle counts as known only when every plausible base word is known** ("Er hat es gehört" needs `hören` and `gehören`). A wrong "unknown" costs a new draft; a wrong "known" shows the learner a word they never met. A tapped word offers a card for each base word the vocabulary has and saves none by itself.
 
@@ -112,11 +115,11 @@ The first base word left is the one named. **For the 95% rule, a form the senten
 | Measure | Result | Held by the test at |
 | --- | --- | --- |
 | counted as known to a learner who has the base word | 456 of 457 | at least 99% |
-| given the right base word when the learner lacks it | 450 of 457 (98.5%) | at least 95% |
-| counted as known to a learner who knows every base word of the tables but the expected ones | 33 of 457 | at most 33 |
+| given the right base word when the learner lacks it | 451 of 457 (98.7%) | at least 95% |
+| counted as known to a learner who knows every base word of the tables but the expected ones | 38 of 457 | at most 38 |
 | confirmed words measured | 457 | exactly |
 
-The first is high partly by construction: a word written as its base word is nearly always found. The one miss is the first `gehört` of "Er hat von seinem Onkel gehört, dass das Grundstück der Gemeinde gehört": with `hat` in its clause it may be `hören` or `gehören`, so both are needed. The third is the worst case possible, not what a learner meets. Its 33 words are: 19 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 13 with a second base word the sentence does not rule out, and 1 (`liebsten` counting for `gerne`).
+The first is high partly by construction: a word written as its base word is nearly always found. The one miss is the first `gehört` of "Er hat von seinem Onkel gehört, dass das Grundstück der Gemeinde gehört": with `hat` in its clause it may be `hören` or `gehören`, so both are needed. The third is the worst case possible, not what a learner meets. Its 38 words are: 22 whose own spelling, with either capital, is a base word (`Essen` and `essen`), 15 with a second base word the sentence does not rule out, and 1 (`liebsten` counting for `gerne`).
 
 **Split verbs, measured on their own** (12 words, whatever their class): all 12 are counted as known to a learner who has the full verb, 11 are given it as their base word when the learner lacks it, and 1 is still counted as known with only the bare verb (`fror … zu`: the tables lack `zufrieren`, so it is joined only for a learner who knows it). The test holds all three. A prefix that was joined is not counted; it is right only if it went to a split verb of the set.
 

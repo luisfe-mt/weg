@@ -15,7 +15,7 @@ const HELPERS = new Set([
 const lower = (word: string) => word.toLocaleLowerCase("de");
 const isCapital = (word: string) => word.charAt(0) !== lower(word.charAt(0));
 /** "lang", "lange" and "langen" are one family, as are "Schneider" and "schneiden". */
-const stem = (lemma: string) => lower(lemma).replace(/(?<=.{3})in$/u, "").replace(/(?<=.{3})(en|er|e|n)$/u, "");
+const stem = (lemma: string) => lower(lemma).replace(/(?<=.{3})in$/u, "").replace(/(?<=.{3})(en|er|es|em|e|n)$/u, "");
 
 export interface Place {
   /** The word as written and the words of its sentence. */
@@ -32,7 +32,6 @@ export interface Place {
 export function readings(lemmas: readonly string[], place: Place, tables: CoverageTables): string[][] {
   const pos = (l: string) => tables.lemmas.get(l)?.pos ?? [];
   const small = (l: string) => pos(l).some((p) => SMALL_POS.has(p));
-  const onlyVerb = (l: string) => pos(l).length > 0 && pos(l).every((p) => p === "verb");
   const often = (l: string) => tables.lemmas.get(l)?.perMillion ?? 0;
   /** `keep`, unless it keeps nothing. */
   const narrow = (from: readonly string[], keep: (l: string) => boolean) => {
@@ -41,8 +40,21 @@ export function readings(lemmas: readonly string[], place: Place, tables: Covera
   };
 
   let found = [...lemmas];
-  // "am" is "an dem". The tables also list it under "auf", which is wrong.
-  if (lower(place.word) === "am") return [found.filter((l) => l !== "auf")];
+  const written = lower(place.word);
+  // A participle is listed again as an adjective ("geändert", "erhoben"): one family with its verb.
+  const verb = found.find((l) => pos(l).includes("verb"));
+  const familyOf = (lemma: string) =>
+    verb && pos(lemma).some((p) => p === "adj" || p === "adv") && /(t|en|end)$/u.test(lemma) ? stem(verb) : stem(lemma);
+  // "Du", "Dich" and "das" are the small word, whatever else the capital is filed under.
+  const plain = tables.forms.get(written) ?? [];
+  if (plain.length === 1 && pos(plain[0]!).some((p) => p === "pron" || p === "det")) {
+    return [[plain[0]!, ...lemmas.filter((l) => l !== plain[0] && lower(l) === lower(plain[0]!))]];
+  }
+  // "damit" and "wofür" are accepted through their preposition until they are taught.
+  const joined = /^(da|dar|wo|wor|hier)/u.exec(written)?.[0];
+  if (joined && lemmas.some((l) => pos(l).includes("prep") && written.endsWith(l))) return [[...lemmas].sort((a, b) => Number(b === written) - Number(a === written))];
+  // A form that is only a particle ("am") goes with any of its base words.
+  if (pos(written).join() === "particle") return [[...lemmas]];
   // The capital: inside a sentence it marks a noun, and no capital marks none.
   if (!place.startsSentence) found = narrow(found, (l) => isCapital(l) === isCapital(place.word));
   // At the start of a sentence "Ich" or "Er" is the small word, not the noun.
@@ -54,7 +66,6 @@ export function readings(lemmas: readonly string[], place: Place, tables: Covera
     (l === place.word || l === lower(place.word)) && (small(l) || pos(l).includes("adv"));
   found = narrow(found, (l) => itself(l) || often(l) >= most * STRAY_SHARE);
 
-  const written = lower(place.word);
   const participle = written.startsWith("ge") && place.clause.some((w) => HELPERS.has(lower(w)));
   // A form that is itself a verb or a small word is that word: "legen" is not "liegen".
   const own = found.filter(
@@ -66,14 +77,23 @@ export function readings(lemmas: readonly string[], place: Place, tables: Covera
 
   const before = place.before === undefined ? "" : lower(place.before);
   if (SUBJECTS.has(before)) found = narrow(found, (l) => pos(l).includes("verb"));
-  // "führt" is "führen", not "fahren" with another vowel.
-  if (!participle && found.every(onlyVerb)) found = narrow(found, (l) => written.startsWith(stem(l)));
+  // Between verbs: "führt" is "führen", not "fahren" with another vowel; "fällt" is "fallen".
+  if (!participle && found.length > 1 && found.every((l) => pos(l).includes("verb"))) {
+    const plainly = (text: string) => text.normalize("NFD").replace(/\u0308/gu, "");
+    const top = found.reduce((best, l) => (often(l) > often(best) ? l : best), found[0]!);
+    const starting = found.filter((l) => written.startsWith(stem(l)));
+    const main = plainly(written).startsWith(plainly(stem(top)));
+    const rare = Math.max(0, ...starting.map(often)) < often(top) * 0.2;
+    found = main || rare ? [top] : narrow(found, (l) => starting.includes(l));
+  }
 
-  // A participle is listed again as an adjective ("geändert", "erhoben"): one family with its verb.
-  const verb = found.find(onlyVerb);
-  const familyOf = (lemma: string) =>
-    verb && pos(lemma).includes("adj") && /(t|en|end)$/u.test(lemma) ? stem(verb) : stem(lemma);
   const families = new Map<string, string[]>();
-  for (const lemma of found) families.set(familyOf(lemma), [...(families.get(familyOf(lemma)) ?? []), lemma]);
+  for (const lemma of found) families.set(familyOf(lemma), []);
+  // A word with a small letter counts for its family though narrowed away: "das Schreiben" is "schreiben".
+  // The first one listed is named: of those left, the word as written, but a participle's verb.
+  const asWritten = (l: string) => (l === place.word && !isCapital(l) && familyOf(l) === stem(l) ? 0 : found.includes(l) ? 1 : 2);
+  for (const lemma of [...lemmas].sort((a, b) => asWritten(a) - asWritten(b))) {
+    if (found.includes(lemma) || (!isCapital(lemma) && often(lemma) >= most * STRAY_SHARE)) families.get(familyOf(lemma))?.push(lemma);
+  }
   return [...families.values()];
 }

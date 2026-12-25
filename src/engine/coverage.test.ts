@@ -1,6 +1,7 @@
 // @vitest-environment node
 // Node, because the parity test reads the real tables through the script's file loader.
 import { describe, expect, it } from "vitest";
+import type { VocabularyItem } from "../content/types";
 import examples from "../../schemas/examples/leveled-text.valid.jsonl?raw";
 import { coverage as scriptCoverage, loadLemmaData } from "../../scripts/lib/lemma.mjs";
 import { checkCoverage, isShowable, MIN_KNOWN_SHARE, type CoverageTables } from "./coverage";
@@ -384,6 +385,7 @@ const SPLIT: [string, string][] = [
   ["Er lädt Anna, Paul etc. ein.", "einladen"],
   ["Er ruft am 3. Advent an.", "anrufen"],
   ["Er fängt nach dem 2. Weltkrieg an.", "anfangen"],
+  ["Er ruft zum 3. Mal an.", "anrufen"],
   // Dates, times and abbreviations.
   ["Ich stehe um 6.30 Uhr auf.", "aufstehen"],
   ["Ich fange am 3. Mai an.", "anfangen"],
@@ -411,6 +413,7 @@ const NOT_SPLIT: [string, string][] = [
   ["Ich fahre mit ___ Fahrrad.", "mitfahren"],
   ["Ich rufe um 6. Mal sehen, er ist an.", "anrufen"],
   ["Er ruft um 6. Mal geht er an.", "anrufen"],
+  ["Um 6. Mal sehen, er ist an.", "ansehen"],
   ["Ich lege das Buch auf ___ Tisch.", "auflegen"],
   ["Ich gehe ins Bett, Licht aus!", "ausgehen"],
   ["Wir stellen einen Tisch auf.", "aufstehen"],
@@ -461,6 +464,55 @@ describe("forms with several base words", () => {
     expect(seen).toEqual([counted]);
     const script = scriptCoverage(text, known, data);
     expect(app.unknown.flatMap((u) => Array<string>(u.count).fill(u.lemma)).sort()).toEqual([...script.unknown].sort());
+  });
+});
+
+describe("forms of the taught words", () => {
+  const data = loadLemmaData();
+  const specs = import.meta.glob<{ default: { vocabulary: VocabularyItem[] } }>("../../curriculum/[AB]*.json", { eager: true });
+  const vocabulary = Object.values(specs).flatMap((spec) => spec.default.vocabulary);
+  const bare = (item: VocabularyItem) => item.lemma.replace(/^sich /, "");
+  const unknownOf = (text: string, lemma: string) =>
+    checkCoverage(text, new Set([lemma, "ich", "er", "es", "der", "haben", "sein", "sich", "da"]), data).unknown.map((u) => u.lemma);
+
+  it("counts every noun plural when the noun is known", () => {
+    const plurals = vocabulary.filter((v) => v.pos === "noun" && v.plural);
+    expect(plurals.length).toBeGreaterThan(600);
+    // Left over: a plural the tables file under another word, or lack. None counted before either.
+    const left = plurals.filter((v) => v.pos === "noun" && unknownOf(`Die ${v.plural} sind da.`, v.lemma).length > 0);
+    expect(left.length).toBeLessThanOrEqual(12);
+  });
+
+  // The verbs named here share the form with a second verb, so both have to be known.
+  it.each([
+    ["partizip2", ["hören", "raten", "loben", "gehören", "geraten", "gelangen", "gewähren", "gefallen"]],
+    ["present3sg", ["gefallen", "gelangen"]],
+  ] as const)("counts the %s of every verb when the verb is known, but for the named ones", (field, named) => {
+    const left = vocabulary.flatMap((v) => {
+      if (v.pos !== "verb") return [];
+      const form = v.verb[field].replace(/^(hat|ist) /, "");
+      const text = field === "partizip2" ? `Er hat es ${form}.` : `Er ${form}.`;
+      return unknownOf(text, bare(v)).length > 0 ? [bare(v)] : [];
+    });
+    // The rest of the list did not count before either (a form the tables lack).
+    expect(left.filter((l) => !named.includes(l as never)).length).toBeLessThanOrEqual(13);
+  });
+
+  it.each([
+    ["Ich hoffe, Du kommst.", ["ich", "hoffen", "du", "kommen"]],
+    ["Ich rufe Dich an.", ["ich", "du", "anrufen"]],
+    ["Ich habe mich entschieden.", ["ich", "haben", "entscheiden"]],
+    ["Er hat das überlegt.", ["er", "haben", "der", "überlegen"]],
+    ["Er hat die Frage wiederholt.", ["er", "haben", "der", "Frage", "wiederholen"]],
+    ["Aufgabe A und B und L.", ["Aufgabe", "und"]],
+    ["Das Schreiben ist da.", ["der", "schreiben", "sein", "da"]],
+    ["Ich zahle damit.", ["ich", "zahlen", "mit"]],
+    ["Das gefällt mir.", ["der", "gefallen", "ich"]],
+    ["Ich bin fertig.", ["ich", "sein", "fertig"]],
+    ["Er fällt.", ["er", "fallen"]],
+  ])("counts every word of %j", (text, known) => {
+    expect(checkCoverage(text, new Set(known), data).unknown).toEqual([]);
+    expect(scriptCoverage(text, new Set(known), data).unknown).toEqual([]);
   });
 });
 

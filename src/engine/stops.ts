@@ -10,7 +10,7 @@ export const INNER_STOP = new RegExp(
   [
     "(?<=\\d)\\.(?=\\d)",
     // "3. Mai", or a small letter next: the sentence goes on. Not "um 6. Mal sehen".
-    "(?<=\\d)(?<!um \\d{1,2})\\.(?=\\s+Mal(?!\\p{L}))",
+    "(?<=\\d)(?<!(?<!\\p{L})[Uu]m \\d{1,2})\\.(?=\\s+Mal(?!\\p{L}))",
     "(?<=(?<!\\p{L})(?:usw|etc))\\.(?=\\s+\\p{Ll})",
     `(?<=\\d)\\.(?=\\s+(?:(?:${AFTER_AN_ORDINAL})(?!\\p{L})|\\p{Ll}))`,
     "(?<=(?<!\\p{L})(?:Dr|Prof|Nr|Hr|Fr|Str|St|ca|bzw|vgl|inkl|evtl|ggf|Mio|sog))\\.",

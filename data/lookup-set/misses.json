@@ -23,11 +23,11 @@
       "s07:6 einen wrongly known",
       "s07:7 heißen named wrongly",
       "s07:7 heißen wrongly known",
+      "s09:1 Essen wrongly known",
       "s12:7 aufgeräumt wrongly known",
       "s15:0 Sie named wrongly",
       "s15:0 Sie wrongly known",
       "s16:4 geraten named wrongly",
-      "s16:4 geraten wrongly known",
       "s17:3 das wrongly known",
       "s20:6 Bergen wrongly known",
       "s22:8 Freien wrongly known",
@@ -43,10 +43,13 @@
       "s34:7 das wrongly known",
       "s36:4 Gebühren wrongly known",
       "s37:3 gescheitert wrongly known",
+      "s38:5 Mieten wrongly known",
       "s43:0 Das wrongly known",
+      "s43:1 Unternehmen wrongly known",
       "s51:6 Werken wrongly known",
       "s52:5 das wrongly known",
       "s54:0 Das wrongly known",
+      "s57:5 Abkommen wrongly known",
       "s57:6 das wrongly known",
       "s58:3 erhoben wrongly known"
     ] },
@@ -55,26 +58,29 @@
       "s23:9 lassen wrongly known",
       "s24:1 Studierende named wrongly",
       "s24:1 Studierende wrongly known",
+      "s32:1 Schneider wrongly known",
       "s34:5 gehört named wrongly",
       "s35:4 Teilnehmer named wrongly",
       "s35:4 Teilnehmer wrongly known",
       "s37:7 Minister wrongly known",
       "s40:4 vorübergehend wrongly known",
+      "s41:9 Zuhörer wrongly known",
       "s43:8 Mitarbeiter wrongly known",
       "s44:1 Forscher named wrongly",
       "s44:1 Forscher wrongly known",
+      "s46:11 darauf wrongly known",
       "s47:0 Wegen wrongly known",
       "s52:10 lassen wrongly known",
       "s53:2 überzeugten wrongly known",
       "s55:0 Angesichts wrongly known",
       "s59:4 Wissenschaftler wrongly known",
-      "s60:5 leer named wrongly",
       "s60:5 leer wrongly known"
     ] },
     { "cause": "The ending rule for closed words reads a longer word (gerne) into the form.", "results": [
       "s27:1 liebsten wrongly known"
     ] },
     { "cause": "The form has two plausible base words and the sentence does not settle it, so both are needed (#170).", "results": [
+      "s16:4 geraten missed",
       "s34:5 gehört missed"
     ] }
   ]

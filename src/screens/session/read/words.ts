@@ -107,5 +107,7 @@ export function findItems(word: Word, tables: LemmaTables, vocabulary: readonly 
       !joined.includes(item) && (forms.has(bare(item.lemma)) || (item.pos === "noun" && item.plural === word.text)),
   );
   // The joined verb first. The bare one stays, so that a wrong join never hides the right card.
-  return [...joined, ...written];
+  // The most frequent base word first.
+  const often = (item: VocabularyItem) => tables.lemmas.get(bare(item.lemma))?.perMillion ?? 0;
+  return [...joined, ...written.sort((a, b) => often(b) - often(a))];
 }

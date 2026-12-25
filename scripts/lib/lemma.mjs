@@ -85,7 +85,7 @@ const AFTER_AN_ORDINAL = [
 const INNER_STOP = new RegExp(
   [
     "(?<=\\d)\\.(?=\\d)",
-    "(?<=\\d)(?<!um \\d{1,2})\\.(?=\\s+Mal(?!\\p{L}))",
+    "(?<=\\d)(?<!(?<!\\p{L})[Uu]m \\d{1,2})\\.(?=\\s+Mal(?!\\p{L}))",
     "(?<=(?<!\\p{L})(?:usw|etc))\\.(?=\\s+\\p{Ll})",
     `(?<=\\d)\\.(?=\\s+(?:(?:${AFTER_AN_ORDINAL})(?!\\p{L})|\\p{Ll}))`,
     "(?<=(?<!\\p{L})(?:Dr|Prof|Nr|Hr|Fr|Str|St|ca|bzw|vgl|inkl|evtl|ggf|Mio|sog))\\.",
@@ -109,6 +109,22 @@ function clausesOf(text) {
     )
     .filter((s) => s.length > 0);
 }
+
+const pluralTables = new WeakMap();
+function singularsOf(word, data) {
+  let plurals = pluralTables.get(data);
+  if (!plurals) {
+    plurals = new Map();
+    for (const [noun, entry] of data.lemmas) {
+      for (const plural of entry.plurals ?? []) plurals.set(plural, [...(plurals.get(plural) ?? []), noun]);
+    }
+    pluralTables.set(data, plurals);
+  }
+  return plurals.get(word) ?? [];
+}
+
+/** A single capital letter names a task or a person ("Aufgabe B"). */
+const LETTER = /^\p{Lu}$/u;
 
 /** Splits German text into sentences of word tokens. */
 export function tokenize(text) {
@@ -208,12 +224,11 @@ const HELPERS = new Set([
   "habe", "hast", "hat", "haben", "habt", "hatte", "hattest", "hatten", "hattet", "bin", "bist", "ist", "sind", "seid",
   "war", "warst", "waren", "wart", "sein", "werde", "wirst", "wird", "werden", "werdet", "wurde", "wurden", "worden",
 ]);
-const stem = (lemma) => lower(lemma).replace(/(?<=.{3})in$/u, "").replace(/(?<=.{3})(en|er|e|n)$/u, "");
+const stem = (lemma) => lower(lemma).replace(/(?<=.{3})in$/u, "").replace(/(?<=.{3})(en|er|es|em|e|n)$/u, "");
 
 function readings(lemmas, place, data) {
   const pos = (l) => data.lemmas.get(l)?.pos ?? [];
   const small = (l) => pos(l).some((p) => SMALL_POS.has(p));
-  const onlyVerb = (l) => pos(l).length > 0 && pos(l).every((p) => p === "verb");
   const often = (l) => data.lemmas.get(l)?.perMillion ?? 0;
   const narrow = (from, keep) => {
     const kept = from.filter(keep);
@@ -221,8 +236,21 @@ function readings(lemmas, place, data) {
   };
 
   let found = [...lemmas];
-  // "am" is "an dem". The tables also list it under "auf", which is wrong.
-  if (lower(place.word) === "am") return [found.filter((l) => l !== "auf")];
+  const written = lower(place.word);
+  // A participle is listed again as an adjective ("geändert", "erhoben"): one family with its verb.
+  const verb = found.find((l) => pos(l).includes("verb"));
+  const familyOf = (lemma) =>
+    verb && pos(lemma).some((p) => p === "adj" || p === "adv") && /(t|en|end)$/u.test(lemma) ? stem(verb) : stem(lemma);
+  // "Du", "Dich" and "das" are the small word, whatever else the capital is filed under.
+  const plain = data.forms.get(written) ?? [];
+  if (plain.length === 1 && pos(plain[0]).some((p) => p === "pron" || p === "det")) {
+    return [[plain[0], ...lemmas.filter((l) => l !== plain[0] && lower(l) === lower(plain[0]))]];
+  }
+  // "damit" and "wofür" are accepted through their preposition until they are taught.
+  const joined = /^(da|dar|wo|wor|hier)/u.exec(written)?.[0];
+  if (joined && lemmas.some((l) => pos(l).includes("prep") && written.endsWith(l))) return [[...lemmas].sort((a, b) => Number(b === written) - Number(a === written))];
+  // A form that is only a particle ("am") goes with any of its base words.
+  if (pos(written).join() === "particle") return [[...lemmas]];
   if (!place.startsSentence) found = narrow(found, (l) => isCapitalised(l) === isCapitalised(place.word));
   // At the start of a sentence "Ich" or "Er" is the small word, not the noun.
   else if (found.some((l) => !isCapitalised(l) && (small(l) || pos(l).includes("adv")))) {
@@ -233,7 +261,6 @@ function readings(lemmas, place, data) {
     (l === place.word || l === lower(place.word)) && (small(l) || pos(l).includes("adv"));
   found = narrow(found, (l) => itself(l) || often(l) >= most * STRAY_SHARE);
 
-  const written = lower(place.word);
   const participle = written.startsWith("ge") && place.clause.some((w) => HELPERS.has(lower(w)));
   const own = found.filter(
     (l) =>
@@ -244,14 +271,24 @@ function readings(lemmas, place, data) {
 
   const before = place.before === undefined ? "" : lower(place.before);
   if (SUBJECTS.has(before)) found = narrow(found, (l) => pos(l).includes("verb"));
-  if (!participle && found.every(onlyVerb)) found = narrow(found, (l) => written.startsWith(stem(l)));
+  // Between verbs: "führt" is "führen", not "fahren" with another vowel; "fällt" is "fallen".
+  if (!participle && found.length > 1 && found.every((l) => pos(l).includes("verb"))) {
+    const plainly = (text) => text.normalize("NFD").replace(/\u0308/gu, "");
+    const top = found.reduce((best, l) => (often(l) > often(best) ? l : best), found[0]);
+    const starting = found.filter((l) => written.startsWith(stem(l)));
+    const main = plainly(written).startsWith(plainly(stem(top)));
+    const rare = Math.max(0, ...starting.map(often)) < often(top) * 0.2;
+    found = main || rare ? [top] : narrow(found, (l) => starting.includes(l));
+  }
 
-  // A participle is listed again as an adjective ("geändert", "erhoben"): one family with its verb.
-  const verb = found.find(onlyVerb);
-  const familyOf = (lemma) =>
-    verb && pos(lemma).includes("adj") && /(t|en|end)$/u.test(lemma) ? stem(verb) : stem(lemma);
   const families = new Map();
-  for (const lemma of found) families.set(familyOf(lemma), [...(families.get(familyOf(lemma)) ?? []), lemma]);
+  for (const lemma of found) families.set(familyOf(lemma), []);
+  // A word with a small letter counts for its family though narrowed away: "das Schreiben" is "schreiben".
+  // The first one listed is named: of those left, the word as written, but a participle's verb.
+  const asWritten = (l) => (l === place.word && !isCapitalised(l) && familyOf(l) === stem(l) ? 0 : found.includes(l) ? 1 : 2);
+  for (const lemma of [...lemmas].sort((a, b) => asWritten(a) - asWritten(b))) {
+    if (found.includes(lemma) || (!isCapitalised(lemma) && often(lemma) >= most * STRAY_SHARE)) families.get(familyOf(lemma))?.push(lemma);
+  }
   return [...families.values()];
 }
 
@@ -273,7 +310,7 @@ export function coverage(text, known, data) {
     const sentence = clauses.flat();
     const clauseOf = clauses.flatMap((clause) => clause.map(() => clause));
     sentence.forEach((token, i) => {
-      if (token === "_" || prefixes.has(i)) return;
+      if (token === "_" || LETTER.test(token) || prefixes.has(i)) return;
       const verb = joined.get(i);
       const all = candidates(token, data, { sentenceInitial: i === 0 });
       const place = { word: token, startsSentence: i === 0, before: sentence[i - 1], clause: clauseOf[i] };
@@ -284,7 +321,14 @@ export function coverage(text, known, data) {
         families = (plausible.length > 0 ? plausible : verb).map((l) => [l]);
       }
       const cands = verb ?? all;
-      const settled = families.length > 0 && families.every((family) => family.some((c) => known.has(c)));
+      // A listed plural of a known noun is that noun: "Brüder" is also a base word of its own. Only a
+      // capital word is a noun, so "ich" is not taken for a plural of "das Ich".
+      const pluralOfKnown = (word) =>
+        isCapitalised(word) && singularsOf(word, data).some((noun) => noun !== word && known.has(noun));
+      const has = (lemma) => known.has(lemma) || pluralOfKnown(lemma);
+      const settled =
+        (families.length > 0 && families.every((family) => family.some(has))) ||
+        (!verb && families.flat().every(isCapitalised) && pluralOfKnown(token));
       const asWritten = (word) => known.has(word) && !all.includes(word);
       const low = lower(token);
       const isKnown = verb

@@ -114,6 +114,20 @@ describe("a form with several base words", () => {
   });
 });
 
+describe("the order of the cards", () => {
+  it("puts the most frequent base word first", () => {
+    const often: LemmaTables = {
+      lemmas: new Map([
+        ["gehören", { ...entry, perMillion: 1 }],
+        ["hören", { ...entry, perMillion: 9 }],
+      ]),
+      forms: new Map([["gehört", ["gehören", "hören"]]]),
+    };
+    const sentence = words("Er hat gehört.");
+    expect(findItems(sentence[2]!, often, [verb("gehören"), verb("hören")]).map((v) => v.lemma)).toEqual(["hören", "gehören"]);
+  });
+});
+
 describe("baseWords", () => {
   const base = (text: string, written: string) => baseWords(words(text).find((w) => w.text === written)!, tables);
 
