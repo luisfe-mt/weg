@@ -50,6 +50,10 @@ export const TEXT = {
     en: "There is no German voice, so read the replies.",
     es: "No hay voz en alemán, así que lee las respuestas.",
   },
+  noPlayback: {
+    en: "The microphone is on, so nothing can be played now.",
+    es: "El micrófono está encendido, así que ahora no se puede reproducir nada.",
+  },
   playFailed: { en: "The sound could not be played.", es: "No se ha podido reproducir el sonido." },
   noErrors: {
     en: "The check found nothing to correct in this turn. It does not judge pronunciation.",

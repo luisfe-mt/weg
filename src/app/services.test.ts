@@ -34,6 +34,48 @@ describe("speech of the composed services", () => {
   });
 });
 
+describe("recording and replay of the composed services", () => {
+  it("records, saves through Rust and plays the take again", async () => {
+    class Recorder {
+      state = "recording";
+      ondataavailable?: (event: { data: Blob }) => void;
+      onstop?: () => void;
+      start() {}
+      stop() {
+        this.state = "inactive";
+        this.ondataavailable?.({ data: new Blob(["sound"]) });
+        this.onstop?.();
+      }
+    }
+    const played: string[] = [];
+    class Player {
+      onended?: () => void;
+      constructor(readonly src: string) {}
+      pause() {}
+      async play() {
+        played.push(this.src);
+        queueMicrotask(() => this.onended?.());
+      }
+    }
+    vi.stubGlobal("MediaRecorder", Recorder);
+    vi.stubGlobal("Audio", Player);
+    vi.stubGlobal("navigator", { mediaDevices: { getUserMedia: async () => ({ getTracks: () => [] }) } });
+    vi.spyOn(URL, "createObjectURL").mockReturnValue("blob:take");
+    vi.spyOn(URL, "revokeObjectURL").mockImplementation(() => {});
+    const invoke = vi.fn(async () => "take.webm");
+    const { speech } = createServices({ invoke: invoke as never });
+
+    const recording = await speech.record("talk");
+    const take = await recording.stop();
+    await speech.play(take);
+
+    expect(invoke).toHaveBeenCalledWith("save_recording", expect.anything(), { headers: { kind: "talk" } });
+    expect(played).toEqual(["blob:take"]);
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+});
+
 describe("attempts of the composed services", () => {
   it("lists a save that was still on its way", async () => {
     const { services, release } = await slowServices();

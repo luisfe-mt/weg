@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { getSublevel } from "@/content/curriculum";
 import { todaysLesson } from "@/engine/lesson";
 import { createScriptedAiGateway, aiError } from "@/test/fakes/ai-gateway";
@@ -268,7 +268,7 @@ describe("Write", () => {
     await pickFirst();
     type(TEXT);
     await press("Finish practice");
-    expect(screen.getByText(/Pulsa|Press “Finish practice” again/)).toBeInTheDocument();
+    expect(screen.getByText("Your text is not saved. Press “Finish practice” again to finish without it.")).toBeInTheDocument();
   });
 
   it("does not say all tasks are written while today's is still open", async () => {
@@ -280,6 +280,38 @@ describe("Write", () => {
     await soon();
     expect(screen.getByText(/The only task left is today's/)).toBeInTheDocument();
     expect(screen.queryByText(/You have written every practice task/)).not.toBeInTheDocument();
+  });
+
+  it("offers today's task once the session's write block is finished without it", async () => {
+    const services = createFakeServices();
+    for (const task of others) {
+      await services.attempts.save({ at: "2026-01-10T08:00:00.000Z", sublevelId: "A2.2", kind: "writing", taskId: task.id, response: TEXT, feedback: null });
+    }
+    await services.settings.set("sessionProgress", {
+      day: today.plan.day,
+      sublevelId: "A2.2",
+      blockIndex: today.plan.blocks.length,
+      secondsDone: 0,
+    });
+    render(<Write services={services} />);
+    await soon();
+    expect(offered()).toHaveLength(1);
+    expect(screen.queryByText(/The only task left is today's/)).not.toBeInTheDocument();
+  });
+
+  it("makes the list afresh when a task is picked on a later day", async () => {
+    const { clock } = await open();
+    const read = vi.spyOn(clock, "localDay").mockReturnValue({ key: "2026-01-16", utcOffsetMinutes: 60 });
+    await pickFirst();
+    expect(screen.queryByRole("textbox", { name: "Your text" })).not.toBeInTheDocument();
+    expect(offered().length).toBeGreaterThan(0);
+    read.mockRestore();
+  });
+
+  it("puts no paragraph inside a task's button", async () => {
+    await open();
+    expect(offered().some((button) => button.textContent?.includes("grammar"))).toBe(true);
+    for (const button of offered()) expect(button.querySelector("p")).toBeNull();
   });
 
   it("marks tasks whose grammar has not been taught yet, and no others", async () => {
