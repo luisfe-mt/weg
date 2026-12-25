@@ -4,6 +4,8 @@
 import { candidates, tokenize } from "./lemma.mjs";
 
 const FUNCTION_POS = new Set(["prep", "postp", "conj", "particle"]);
+// The frequency and forms tables do not hold these, so their part of speech cannot be looked up.
+const NOT_IN_TABLES = new Set(["obgleich", "wiewohl"]);
 // German inside an explanation stands between single quotes; an apostrophe inside a word is none.
 const QUOTED = /(?<!\p{L})'([^']+)'(?!\p{L})/gu;
 
@@ -29,8 +31,14 @@ export function untaughtFunctionWords(specs, data) {
       for (const sentence of germanOf(point).flatMap((text) => tokenize(text))) {
         sentence.forEach((token, i) => {
           const words = candidates(token, data, { sentenceInitial: i === 0 });
-          if (words.some((w) => listedIn.get(w) <= n)) return;
-          const word = words.find((w) => data.lemmas.get(w)?.pos.some((pos) => FUNCTION_POS.has(pos)));
+          const written = token.toLocaleLowerCase("de");
+          const isFunction = (w) => NOT_IN_TABLES.has(w) || data.lemmas.get(w)?.pos.some((pos) => FUNCTION_POS.has(pos));
+          // A conjunction written in lower case is looked up as written: the tables also file "damit"
+          // under "mit". Not so for other function words, which would take "Zeit" for "zeit".
+          const conjunction = token === written && data.lemmas.get(written)?.pos.includes("conj");
+          const own = conjunction || NOT_IN_TABLES.has(written) ? written : undefined;
+          if ((own ? [own] : words).some((w) => listedIn.get(w) <= n)) return;
+          const word = own ?? words.find(isFunction);
           if (!word || found.has(word)) return;
           const later = listedIn.get(word);
           found.set(word, { word, sublevel: spec.id, pointId: point.id, listedIn: specs[later]?.id });

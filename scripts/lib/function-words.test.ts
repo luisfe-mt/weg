@@ -6,9 +6,9 @@ import { parseForms, parseFrequency } from "./lemma.mjs";
 
 const data = {
   lemmas: parseFrequency(
-    ["rank\tlemma\tper_million\tpos\tgenders\tplurals", "1\ttrotz\t10\tprep\t\t", "2\tRegen\t5\tnoun\tm\t"].join("\n"),
+    ["rank\tlemma\tper_million\tpos\tgenders\tplurals", "1\ttrotz\t10\tprep\t\t", "2\tRegen\t5\tnoun\tm\t", "3\tmit\t20\tprep\t\t", "4\tdamit\t9\tadv,conj\t\t"].join("\n"),
   ),
-  forms: parseForms("form\tlemmas"),
+  forms: parseForms("form\tlemmas\ndamit\tmit|damit"),
 };
 
 const spec = (id: string, lemmas: string[], german: Partial<Record<"example" | "correct" | "quote", string>> = {}) => ({
@@ -29,6 +29,19 @@ describe("untaughtFunctionWords", () => {
     expect(untaughtFunctionWords([spec("A", [], { [place]: "trotz Regen" })], data)).toEqual([
       { word: "trotz", sublevel: "A", pointId: "g-A", listedIn: undefined },
     ]);
+  });
+
+  it("is not satisfied by another base word of the same form", () => {
+    expect(untaughtFunctionWords([spec("A", ["mit"], { example: "damit" })], data)).toMatchObject([{ word: "damit" }]);
+  });
+
+  it("does not take a capitalised noun for the preposition spelt like it", () => {
+    const zeit = { ...data, lemmas: parseFrequency("rank\tlemma\tper_million\tpos\tgenders\tplurals\n1\tzeit\t1\tprep\t\t\n2\tZeit\t9\tnoun\tf\t") };
+    expect(untaughtFunctionWords([spec("A", ["Zeit"], { example: "die Zeit" })], zeit)).toEqual([]);
+  });
+
+  it("knows the conjunctions the tables lack", () => {
+    expect(untaughtFunctionWords([spec("A", [], { example: "obgleich" })], data)).toMatchObject([{ word: "obgleich" }]);
   });
 
   it("says which later sublevel lists it", () => {
