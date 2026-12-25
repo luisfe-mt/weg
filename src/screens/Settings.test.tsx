@@ -1,10 +1,11 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, cleanup } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { AiFailureKind } from "@/ports/ai-gateway";
 import type { ProviderSettings } from "@/ports/provider-settings";
 import { aiError, createScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
 import { createFakeProviderSettings } from "@/test/fakes/provider-settings";
 import { createFakeServices } from "@/test/fakes/services";
+import { KeyNotSaved } from "./KeyNotSaved";
 import { Settings } from "./Settings";
 import source from "./Settings.tsx?raw";
 
@@ -871,5 +872,115 @@ describe("Settings: language, minutes and disclosure", () => {
     expect(button("Save minutes")).toBeDisabled();
     expect(screen.getByRole("radio", { name: "English" })).toBeDisabled();
     expect(keyField()).toBeDisabled();
+  });
+});
+
+describe("Settings: offline mode", () => {
+  const box = () => screen.getByRole("checkbox", { name: "Offline mode" });
+
+  it("is saved when switched, and says what still works", async () => {
+    const { services } = await setUp();
+    await vi.waitFor(() => expect(box()).toBeEnabled());
+    expect(box()).not.toBeChecked();
+    expect(screen.getByText(/sends nothing to the AI provider or to LanguageTool/)).toBeInTheDocument();
+    expect(screen.getByText(/no envía nada al proveedor de IA ni a LanguageTool/)).toBeInTheDocument();
+    fireEvent.click(box());
+    await vi.waitFor(async () => expect(await services.settings.get("offlineMode")).toBe(true));
+    await vi.waitFor(() => expect(box()).toBeChecked());
+    fireEvent.click(box());
+    await vi.waitFor(async () => expect(await services.settings.get("offlineMode")).toBe(false));
+  });
+
+  it("stays as it was, with a message, when it cannot be saved", async () => {
+    const { services } = await setUp();
+    await vi.waitFor(() => expect(box()).toBeEnabled());
+    services.settings.set = () => Promise.reject(new Error("disk full"));
+    fireEvent.click(box());
+    await alertText(/Not saved.*disk full/);
+    expect(box()).not.toBeChecked();
+  });
+
+  it("shows as on when it cannot be read, and can be set again", async () => {
+    const services = createFakeServices();
+    const get = services.settings.get;
+    services.settings.get = (key) => (key === "offlineMode" ? Promise.reject(new Error("damaged")) : get(key));
+    render(<Settings services={services} />);
+    await alertText(/could not be read, so nothing is sent/);
+    expect(box()).toBeChecked();
+    fireEvent.click(box());
+    await vi.waitFor(async () => expect(await get("offlineMode")).toBe(false));
+  });
+});
+
+describe("Settings: a key save that fails late", () => {
+  /** Saves a key, leaves Settings, and only then lets the save fail. */
+  async function leftBehind() {
+    const world = await setUp({ address: GROQ });
+    const slow = later<void>();
+    const real = world.provider.saveKey;
+    world.provider.saveKey = () => slow.promise;
+    saveKey(KEY);
+    world.unmount();
+    render(<KeyNotSaved services={world.services} />);
+    await act(async () => slow.reject(new Error("store is locked")));
+    world.provider.saveKey = real;
+    return world;
+  }
+
+  it("is said on the other screens and on Settings, until a key is saved", async () => {
+    const { services } = await leftBehind();
+    const banner = screen.getByRole("alert");
+    expect(banner).toHaveTextContent("Your API key was not saved. Open Settings to try again.");
+    expect(banner).toHaveTextContent("No se ha guardado tu clave de API.");
+    cleanup();
+    render(<Settings services={services} />);
+    await alertText(/The key was not saved.*store is locked/);
+    await vi.waitFor(() => expect(keyField()).toBeEnabled());
+    saveKey(KEY);
+    await vi.waitFor(() => expect(screen.queryByRole("alert")).not.toBeInTheDocument());
+    cleanup();
+    render(<KeyNotSaved services={services} />);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("is said in the chosen language only", async () => {
+    const world = await leftBehind();
+    await world.services.settings.set("explanationLanguage", "es");
+    cleanup();
+    render(<KeyNotSaved services={world.services} />);
+    await vi.waitFor(() => expect(screen.getByRole("alert")).not.toHaveTextContent("Your API key"));
+  });
+
+  it("does not speak when a newer key was saved meanwhile", async () => {
+    const { provider } = await setUp({ address: GROQ });
+    const slow = later<void>();
+    const real = provider.saveKey;
+    provider.saveKey = () => slow.promise;
+    saveKey(KEY);
+    provider.saveKey = real;
+    saveKey(KEY);
+    await announced(/Your key is saved|New key saved/);
+    await act(async () => slow.reject(new Error("store is locked")));
+    await settle();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  it("keeps the failed save of another address when a key is saved", async () => {
+    const { provider } = await setUp({ address: GROQ });
+    const slow = later<void>();
+    const real = provider.saveKey;
+    provider.saveKey = () => slow.promise;
+    saveKey(KEY);
+    provider.saveKey = real;
+    // The answer about Groq comes after the learner has moved on.
+    saveCustom(OTHER);
+    await screen.findByText(OTHER);
+    await act(async () => slow.reject(new Error("store is locked")));
+    await alertText(/earlier provider was not saved/);
+    await vi.waitFor(() => expect(keyField()).toBeEnabled());
+    saveKey(KEY);
+    await announced(/saved/);
+    await settle();
+    expect(screen.getByRole("alert")).toHaveTextContent(/earlier provider was not saved/);
   });
 });

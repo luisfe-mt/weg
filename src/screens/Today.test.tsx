@@ -183,6 +183,17 @@ describe("Today", () => {
     expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
+  it("says what to do about stored entries that could not be read", async () => {
+    const services = { ...createFakeServices(), damaged: () => ["cards", "ledger"] };
+    show({ services });
+    const alert = await screen.findByRole("alert");
+    expect(alert).toHaveTextContent("Nothing was deleted.");
+    expect(alert).toHaveTextContent("copy the folder io.github.luisfe-mt.weg");
+    expect(alert).toHaveTextContent("No se ha borrado nada.");
+    expect(alert).toHaveTextContent("cards, ledger");
+    expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument();
+  });
+
   it("reports why today's session could not be built", () => {
     show({ error: "curriculum/A2.2.json is invalid", plan: undefined });
     const alert = screen.getByRole("alert");
