@@ -16,6 +16,7 @@ const TODAY = "2026-01-15";
 
 const ago = (days: number) => new Date(clock.now().getTime() - days * DAY_MS).toISOString();
 const entry = (days: number, skill: Skill = "grammar", sublevelId = "A2.2", seconds = 600): LedgerEntry => ({
+  day: clock.localDay(new Date(ago(days))).key,
   startedAt: ago(days),
   seconds,
   sublevelId,
@@ -77,9 +78,20 @@ describe("lessonIndex", () => {
     expect(index([short(1, 180)])).toBe(2);
   });
 
-  it("adds up the visits of one day, not of several", () => {
+  it("adds up the visits of one day", () => {
     expect(index([short(1, 60), short(1, 60), short(1, 60)])).toBe(2);
-    expect(index([short(3, 60), short(2, 60), short(1, 60)])).toBe(1);
+  });
+
+  it("carries grammar time over to the next day until it reaches the minimum", () => {
+    expect(index([short(3, 60), short(2, 60)])).toBe(1);
+    expect(index([short(3, 60), short(2, 60), short(1, 60)])).toBe(2);
+    // A quick learner repeats a point once at most.
+    expect(index([short(2, 120), short(1, 120)])).toBe(2);
+  });
+
+  it("starts again from zero once a lesson is counted", () => {
+    expect(index([short(2, 600), short(1, 179)])).toBe(2);
+    expect(index([short(4, 100), short(3, 100), short(2, 100), short(1, 79)])).toBe(2);
   });
 
   it("can be reached in the shortest daily session, with and without a write block", () => {
@@ -90,10 +102,20 @@ describe("lessonIndex", () => {
     }
   });
 
-  it("goes by the local day", () => {
-    // 23:30 UTC yesterday is already today in Germany.
-    const late = { ...entry(1), startedAt: "2026-01-14T23:30:00.000Z" };
+  it("goes by the stored day", () => {
+    // Written at 23:30 UTC yesterday, which is already today in Germany.
+    const late = { ...entry(1), startedAt: "2026-01-14T23:30:00.000Z", day: TODAY };
     expect(index([late])).toBe(1);
+  });
+
+  it.each([60, -300, -240])("is the same for the same stored entries at %i minutes from UTC", (offset) => {
+    // Stored in Germany: two visits either side of midnight there, on one day anywhere in America.
+    const stored = [
+      { ...entry(5), startedAt: "2026-01-10T22:30:00.000Z", day: "2026-01-10" },
+      { ...entry(4), startedAt: "2026-01-10T23:30:00.000Z", day: "2026-01-11" },
+    ];
+    const there = createFixedClock(clock.now().toISOString(), offset);
+    expect(lesson({ clock: there, ledger: stored }).plan.lessonIndex).toBe(3);
   });
 
   it("counts only this sublevel", () => {
@@ -102,7 +124,7 @@ describe("lessonIndex", () => {
 
   it("goes on with any session block once every grammar point is taught", () => {
     const all = points.length;
-    const after = (skill: Skill) => [...studied(all).map((e, i) => ({ ...e, startedAt: ago(i + 2) })), entry(1, skill)];
+    const after = (skill: Skill) => [...studied(all).map((e, i) => ({ ...e, startedAt: ago(i + 2), day: clock.localDay(new Date(ago(i + 2))).key })), entry(1, skill)];
     expect(index(after("srs"))).toBe(all + 2);
     expect(index(after("gate"))).toBe(all + 1);
     expect(index(after("mensch"))).toBe(all + 1);
@@ -110,7 +132,7 @@ describe("lessonIndex", () => {
 
   it("still teaches the last point after a day of review only", () => {
     const before = points.length - 1;
-    const ledger = [...studied(before).map((e, i) => ({ ...e, startedAt: ago(i + 2) })), entry(1, "srs")];
+    const ledger = [...studied(before).map((e, i) => ({ ...e, startedAt: ago(i + 2), day: clock.localDay(new Date(ago(i + 2))).key })), entry(1, "srs")];
     expect(lesson({ ledger }).grammar?.id).toBe(points[before]);
   });
 

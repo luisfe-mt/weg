@@ -9,12 +9,13 @@ import * as stores from "./stores";
 
 export function createFakeServices(): Services {
   const cards = stores.createCardStore();
+  const clock = createFixedClock();
   return {
-    clock: createFixedClock(),
+    clock,
     settings: stores.createSettingsStore(),
     cards,
     reviews: stores.createReviewLog(cards),
-    ledger: stores.createLedgerStore(),
+    ledger: stores.createLedgerStore(clock),
     errors: stores.createErrorLog(),
     texts: stores.createTextStore(),
     attempts: stores.createAttemptStore(),
