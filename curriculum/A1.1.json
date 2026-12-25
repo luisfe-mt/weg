@@ -4590,6 +4590,7 @@
       "id": "v-hoch",
       "lemma": "hoch",
       "pos": "adjective",
+      "stem": "hoh",
       "themes": [
         "einkaufen-essen"
       ],
@@ -13918,6 +13919,7 @@
       "id": "v-okay",
       "lemma": "okay",
       "pos": "adjective",
+      "stem": null,
       "themes": [
         "sich-vorstellen"
       ],
@@ -13942,6 +13944,7 @@
       "id": "v-super",
       "lemma": "super",
       "pos": "adjective",
+      "stem": null,
       "themes": [
         "sich-vorstellen"
       ],

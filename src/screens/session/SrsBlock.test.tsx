@@ -380,6 +380,36 @@ describe("SrsBlock, typing the German", () => {
     expect(screen.getByText("der Jugendliche, die Jugendlichen")).toBeInTheDocument();
   });
 
+  it.each([
+    ["en", "Correct: that is a form of this word. Now type the basic form, as in the dictionary."],
+    ["es", "Correcto: es una forma de esta palabra. Ahora escribe la forma básica, la del diccionario."],
+  ] as const)("calls a form of the card's adjective right and keeps the word hidden (%s)", async (l1, text) => {
+    const erste = word("v-erste");
+    const { services } = await reviewing(erste, { l1 });
+    await answer("erster");
+    expect(said()).toBe(text);
+    expect(page()).not.toContain("erste");
+    expect(await ratings(services)).toEqual([]);
+    expect(button("Show the word")).toBeInTheDocument();
+    await answer("erste");
+    expect(await ratings(services)).toEqual(["good"]);
+  });
+
+  it.each([
+    ["en", "Check that the ending fits the article. The basic form is below."],
+    ["es", "Revisa que la terminación concuerde con el artículo. Abajo está la forma básica."],
+  ] as const)("says to check the ending after the article of an adjective (%s)", async (l1, text) => {
+    await reviewing(word("v-erste"), { l1 });
+    await answer("der erster");
+    expect(said()).toBe(text);
+  });
+
+  it("keeps the typing message for a slip on an adjective card", async () => {
+    await reviewing(word("v-erste"));
+    await answer("der ersze");
+    expect(said()).toBe("There is a small typing mistake.");
+  });
+
   it("rates the card Hard when its word is shown after another right word", async () => {
     const { services, onDone } = await reviewing(bekommen);
     expect(query("Show the word")).not.toBeInTheDocument();

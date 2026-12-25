@@ -4,6 +4,7 @@ import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
 import {
+  adjectiveForms,
   cardsFor,
   germanForm,
   gradeTyped,
@@ -455,6 +456,8 @@ describe("gradeTyped", () => {
       ["vorne", "vorn"],
       ["darin", "drin"],
       ["daran", "dran"],
+      // Only "st" + e makes an adjective: another t before the -e does not.
+      ["heute", "heut"],
     ].flatMap(([long, short]) => [[long!, short!], [short!, long!]]);
     const adverb = (lemma: string): VocabularyItem => ({ ...base, id: `v-${lemma}`, lemma, frequencyRank: 1, pos: "adverb" });
 
@@ -486,6 +489,152 @@ describe("gradeTyped", () => {
     it("collects the lemmas of the sublevel and the ones already known", () => {
       expect(otherLemmas(sublevel([one, give]), new Set(["vor"]))).toEqual(new Set(["ein", "geben", "vor"]));
     });
+  });
+});
+
+describe("an adjective card", () => {
+  const files = import.meta.glob<Sublevel>("../../curriculum/*.json", { eager: true, import: "default" });
+  const course = Object.values(files).flatMap((file) => file.vocabulary);
+  const lemmas = new Set(course.map((item) => item.lemma));
+  // Made up: no word ending in -a is taught yet.
+  const rosa = adjective("rosa", 1);
+  const real = (lemma: string): VocabularyItem => {
+    const item = lemma === "rosa" ? rosa : course.find((i) => i.lemma === lemma && i.pos === "adjective");
+    if (!item) throw new Error(`no adjective ${lemma} in curriculum/`);
+    return item;
+  };
+  const grade = (lemma: string, typed: string, isPair = noPairs) =>
+    gradeTyped(real(lemma), typed, lemmas, course, isPair);
+
+  const good = { rating: "good", reasons: [] };
+  const article = { rating: "hard", reasons: ["article"] };
+  const typo = { rating: "hard", reasons: ["typo"] };
+  const again = { rating: "again", reasons: [] };
+
+  it.each([
+    ["erste", "erste", good],
+    ["erste", "der erste", good],
+    ["erste", " Die  erste. ", good],
+    ["erste", "das erste", good],
+    ["erste", "die ersten", good],
+    ["erste", "ein erster", good],
+    ["erste", "ein erstes", good],
+    ["erste", "eine erste", good],
+    ["erste", "der erster", article],
+    ["erste", "der ersten", article],
+    ["erste", "ein erste", article],
+    ["erste", "das erstes", article],
+    ["erste", "eine ersten", article],
+    ["erste", "der ersze", typo],
+    ["erste", "ein erstez", typo],
+    // Another case stays out, and the stem alone is the adverb.
+    ["erste", "am ersten", again],
+    ["erste", "erst", again],
+    ["erste", "der erst", again],
+    ["gut", "gut", good],
+    ["gut", "der gute", good],
+    ["gut", "ein guter", good],
+    ["gut", "ein gutes", good],
+    ["gut", "der gut", article],
+    ["gut", "der guter", article],
+    ["gut", "der gutr", typo],
+    // The comparative is another word.
+    ["gut", "besser", again],
+    ["dunkel", "der dunkle", good],
+    ["dunkel", "ein dunkles", good],
+    ["dunkel", "der dunkele", typo],
+    ["teuer", "die teure", good],
+    ["teuer", "ein teurer", good],
+    // Only au and eu lose the e before -r.
+    ["sicher", "der sichere", good],
+    ["hoch", "der hohe", good],
+    ["hoch", "ein hoher", good],
+    ["hoch", "der hoch", article],
+    ["hoch", "der hoche", typo],
+    ["parallel", "die parallele", good],
+    ["fit", "ein fitter", good],
+    ["rosa", "rosa", good],
+    ["rosa", "das rosa", good],
+    ["rosa", "ein rosa", good],
+    ["rosa", "rosae", typo],
+    ["super", "ein super", good],
+    // No endings, although the lemma tables list such forms.
+    ["keinerlei", "keinerleie", typo],
+    ["keinerlei", "der keinerleie", typo],
+    ["egal", "egale", typo],
+    ["egal", "der egale", typo],
+    // A form that is another taught word is that word without an article, not with one.
+    ["lang", "die lange", good],
+    ["lang", "lange", again],
+    ["spät", "ein später", good],
+    ["spät", "später", again],
+  ])("rates the card %s typed as %s", (lemma, typed, expected) => {
+    expect(grade(lemma, typed)).toEqual(expected);
+  });
+
+  it.each([
+    ["erste", "erster"],
+    ["erste", "ersten"],
+    ["erste", "erstes"],
+    ["erste", "erstem"],
+    ["gut", "gute"],
+    ["gut", "gutes"],
+    ["dunkel", "dunkle"],
+    ["teuer", "teurer"],
+    ["hoch", "hohe"],
+    // "Alter" is a taught noun, but its capital tells them apart.
+    ["alt", "alter"],
+  ])("takes the card %s typed as %s as right and asks for the card's word", (lemma, typed) => {
+    expect(grade(lemma, typed)).toEqual({ otherWord: real(lemma) });
+  });
+
+  it("does the same before the learner has met that word", () => {
+    expect(gradeTyped(real("spät"), "später", new Set(), course, noPairs)).toEqual(again);
+  });
+
+  const listed: IsPair = (a, b) => [a.lemma, b.lemma].sort().join() === "dritte,zweite";
+
+  it.each(["der zweite", "ein zweiter", "zweite", "zweiter"])("takes %s as another right word", (typed) => {
+    expect(grade("dritte", typed, listed)).toEqual({ otherWord: real("zweite") });
+  });
+
+  it.each(["der zweiter", "der zweit"])("does not take %s as another right word", (typed) => {
+    expect(grade("dritte", typed, listed)).toEqual(again);
+  });
+
+  const cards = course.filter((item) => item.pos === "adjective");
+
+  // A new word here is a decision: it is right as it stands and in no other form.
+  it("has these cards in curriculum/ whose word takes no ending", () => {
+    const without = cards.filter((item) => adjectiveForms(item).length === 0).map((item) => item.lemma);
+    expect(without.sort()).toEqual(["egal", "keinerlei", "okay", "super"]);
+  });
+
+  // Without an article these count as the other word, not as a form of the card.
+  it("has these forms in curriculum/ that are also another taught word", () => {
+    const taught = cards.flatMap((item) =>
+      adjectiveForms(item)
+        .filter((form) => form !== item.lemma && lemmas.has(form))
+        .map((form) => [item, form] as const),
+    );
+    expect([...new Set(taught.map(([item, form]) => `${item.lemma}: ${form}`))].sort()).toEqual([
+      "billig: billigen",
+      "einig: einige",
+      "einig: einigen",
+      "fern: ferner",
+      "früh: früher",
+      "heiß: heißen",
+      "lang: lange",
+      "laut: lauten",
+      "leer: leeren",
+      "lieb: lieben",
+      "reich: reichen",
+      "spät: später",
+      "wahr: wahren",
+    ]);
+    for (const [item, form] of taught) {
+      expect(gradeTyped(item, form, lemmas, course, noPairs)).not.toHaveProperty("otherWord");
+    }
   });
 });
 

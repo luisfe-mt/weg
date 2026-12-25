@@ -110,11 +110,17 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
       <div role="status" lang={l1} className="flex flex-col gap-1 text-xl">
         {other && (
           <div key={other.times} className="flex flex-col gap-1">
-            <p>{TEXT.otherRight[l1]}</p>
-            <p lang="de" className="text-2xl">
-              {germanForm(other.grade.otherWord)}
-            </p>
-            <p>{TEXT.askAgain[l1]}</p>
+            {other.grade.otherWord.id === item.id ? (
+              <p>{TEXT.ownForm[l1]}</p>
+            ) : (
+              <>
+                <p>{TEXT.otherRight[l1]}</p>
+                <p lang="de" className="text-2xl">
+                  {germanForm(other.grade.otherWord)}
+                </p>
+                <p>{TEXT.askAgain[l1]}</p>
+              </>
+            )}
           </div>
         )}
         {state.step === "shown" && <p>{TEXT.shown[l1]}</p>}
@@ -124,7 +130,9 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
               {state.rating === "good" ? TEXT.correct[l1] : state.rating === "again" ? TEXT.wrong[l1] : null}
             </p>
             {state.reasons.map((reason) => (
-              <p key={reason}>{REASONS[reason][l1]}</p>
+              <p key={reason}>
+                {(reason === "article" && item.pos === "adjective" ? TEXT.adjectiveArticle : REASONS[reason])[l1]}
+              </p>
             ))}
           </>
         )}
