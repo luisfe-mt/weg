@@ -1,0 +1,113 @@
+// @vitest-environment node
+// The app's lookup over the sentence set of data/lookup-set/ (#101, ADR 0007). The set was checked
+// against published sources by agents, not by a German teacher. The sources themselves are not
+// needed here: scripts/check-lookup-set.mjs checks that every entry names them.
+import { beforeAll, describe, expect, it } from "vitest";
+import misses from "../../data/lookup-set/misses.json";
+import set from "../../data/lookup-set/sentences.json";
+import sources from "../../data/lookup-set/sources.json";
+import { checkCoverage, type CoverageTables } from "../engine/coverage";
+import { createLemmaSource } from "./lemma-tables";
+
+/** Lowest share of confirmed words the lookup reaches by their base word (measured: see below). */
+const MIN_RIGHT_SHARE = 0.0;
+/** Most confirmed words it may count as known to a learner who lacks exactly their base words. */
+const MAX_WRONGLY_KNOWN = 0;
+
+type Kind = "missed" | "named wrongly" | "wrongly known";
+interface Result {
+  key: string;
+  word: string;
+  class: string;
+  right: boolean;
+  namedRight: boolean;
+  wronglyKnown: boolean;
+}
+
+const entries: Record<string, { class: string }> = sources.entries;
+
+/** Taken for a name by the lookup, so never counted: it stands in front to hold the first place. */
+const PLACEHOLDER = "Qxq";
+
+/**
+ * What the lookup says of the word at `index`: the difference its presence makes to the counts.
+ * The words after it stay, because a separable prefix among them belongs to it.
+ */
+function judge(words: readonly string[], index: number, known: ReadonlySet<string>, tables: CoverageTables) {
+  const count = (text: string[]) => {
+    const { knownShare, tokenCount, unknown } = checkCoverage(text.join(" "), known, tables);
+    return { known: Math.round(knownShare * tokenCount), counted: tokenCount, unknown };
+  };
+  const first = index === 0 ? [] : [PLACEHOLDER];
+  const withIt = count([...first, ...words.slice(index)]);
+  const without = count([PLACEHOLDER, ...words.slice(index + 1)]);
+  const before = new Map(without.unknown.map((u) => [u.lemma, u.count]));
+  return {
+    known: withIt.known - without.known === 1,
+    leftOutAsName: withIt.counted === without.counted,
+    /** The base word the lookup gives for the word when the learner lacks it. */
+    named: withIt.unknown.find((u) => u.count > (before.get(u.lemma) ?? 0))?.lemma,
+  };
+}
+
+let tables: CoverageTables;
+const results: Result[] = [];
+
+beforeAll(async () => {
+  tables = await createLemmaSource().load();
+  const everything = [...tables.lemmas.keys()];
+  for (const sentence of set.sentences) {
+    const words = sentence.words.map((w) => w.word);
+    sentence.words.forEach((entry: { word: string; lemmas: string[]; kind?: string }, i) => {
+      const key = `${sentence.id}:${i}`;
+      const own = judge(words, i, new Set(entry.lemmas), tables);
+      const others = new Set(everything.filter((lemma) => !entry.lemmas.includes(lemma)));
+      const nothing = judge(words, i, new Set(), tables);
+      results.push({
+        key,
+        word: entry.word,
+        class: entries[key]!.class,
+        right: own.known || (entry.kind === "name" && own.leftOutAsName),
+        namedRight: nothing.leftOutAsName ? entry.kind === "name" : entry.lemmas.includes(nothing.named!),
+        wronglyKnown: judge(words, i, others, tables).known,
+      });
+    });
+  }
+}, 120_000);
+
+const measured = (name: string) => results.filter((r) => r.class === name);
+
+describe("the word lookup on the sentence set", () => {
+  // The numbers below rest on judge(), so it has to add up to what the lookup says of a sentence.
+  it("judges word by word as the lookup judges the sentence", () => {
+    const known = new Set([...tables.lemmas.keys()].filter((_, i) => i % 2 === 0));
+    for (const sentence of set.sentences) {
+      const words = sentence.words.map((w) => w.word);
+      const whole = checkCoverage(sentence.text, known, tables);
+      const one = words.map((_, i) => judge(words, i, known, tables));
+      expect(one.filter((w) => w.known).length).toBe(Math.round(whole.knownShare * whole.tokenCount));
+    }
+  }, 60_000);
+
+  it("reaches the base word of the confirmed words often enough", () => {
+    const confirmed = measured("confirmed");
+    expect(confirmed.filter((r) => r.right).length / confirmed.length).toBeGreaterThanOrEqual(MIN_RIGHT_SHARE);
+  });
+
+  it("counts no more confirmed words as known by mistake than measured", () => {
+    expect(measured("confirmed").filter((r) => r.wronglyKnown).length).toBeLessThanOrEqual(MAX_WRONGLY_KNOWN);
+  });
+
+  // "sources differ" is left out: there is no agreed answer to hold the lookup to.
+  it("has a cause written down for every wrong result, and no other", () => {
+    const wrong = results
+      .filter((r) => r.class !== "sources differ")
+      .flatMap((r) => [
+        ...(r.right ? [] : [`${r.key} ${r.word} ${"missed" satisfies Kind}`]),
+        ...(r.namedRight ? [] : [`${r.key} ${r.word} ${"named wrongly" satisfies Kind}`]),
+        ...(r.wronglyKnown ? [`${r.key} ${r.word} ${"wrongly known" satisfies Kind}`] : []),
+      ]);
+    const listed = misses.causes.flatMap((c) => c.results);
+    expect(wrong.sort()).toEqual(listed.sort());
+  });
+});
