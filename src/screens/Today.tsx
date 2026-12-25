@@ -7,6 +7,7 @@ import { GATE_UNLOCK_PERCENT, gateUnlocked, hoursLabel, summarise } from "@/engi
 import type { L1 } from "@/ports/ai-gateway";
 import type { LedgerEntry } from "@/ports/ledger-store";
 import type { SessionPlan, SessionProgress } from "@/ports/session";
+import { SaveLost } from "./session/record";
 import { BLOCK_TITLES, type Services } from "./session/types";
 
 /** Every explanation and message on this screen. Headings and buttons stay English. */
@@ -18,8 +19,12 @@ const TEXT = {
   loading: { en: "Loading today's session…", es: "Cargando la sesión de hoy…" },
   noPlan: { en: "Today's session could not be built.", es: "No se ha podido preparar la sesión de hoy." },
   unreadable: {
-    en: "Your progress could not be read. Restart Weg.",
-    es: "No se ha podido leer tu progreso. Reinicia Weg.",
+    en: "Your progress could not be read. Try again, or restart Weg.",
+    es: "No se ha podido leer tu progreso. Inténtalo otra vez o reinicia Weg.",
+  },
+  saveLost: {
+    en: "Saving did not finish, so your last changes may be missing.",
+    es: "No se ha terminado de guardar, así que pueden faltar tus últimos cambios.",
   },
   finished: { en: "Today's session is done.", es: "La sesión de hoy está hecha." },
   gateUnlocked: {
@@ -60,6 +65,8 @@ interface TodayProps {
 export function Today({ services, plan, sublevel, error, onStart, onRetry }: TodayProps) {
   const [stored, setStored] = useState<Stored>();
   const [readError, setReadError] = useState<string>();
+  /** Counts the presses of "Try again" after a failed read. */
+  const [reads, setReads] = useState(0);
 
   useEffect(() => {
     if (!services) return;
@@ -80,22 +87,35 @@ export function Today({ services, plan, sublevel, error, onStart, onRetry }: Tod
       cancelled = true;
     };
     // A new plan means something was written since, so it is read again.
-  }, [services, plan]);
+  }, [services, plan, reads]);
 
   const l1 = stored?.l1;
 
+  const tryAgain = (retry: () => void) => (
+    <Button size="lg" className="self-start focus-visible:ring-ring" autoFocus onClick={retry}>
+      Try again
+    </Button>
+  );
+
   if (error) {
+    const alert = error === String(new SaveLost()) ? { id: "saveLost" as const } : { id: "noPlan" as const, detail: error };
     return (
-      <Page alert={{ id: "noPlan", detail: error }} l1={l1}>
-        {onRetry && (
-          <Button size="lg" className="self-start focus-visible:ring-ring" autoFocus onClick={onRetry}>
-            Try again
-          </Button>
-        )}
+      <Page alert={alert} l1={l1}>
+        {onRetry && tryAgain(onRetry)}
       </Page>
     );
   }
-  if (readError) return <Page alert={{ id: "unreadable", detail: readError }} />;
+  if (readError) {
+    return (
+      <Page alert={{ id: "unreadable", detail: readError }}>
+        {tryAgain(() => {
+          setReadError(undefined);
+          setReads((n) => n + 1);
+          onRetry?.();
+        })}
+      </Page>
+    );
+  }
   if (!services) {
     return (
       <Page>
@@ -183,7 +203,7 @@ function Page({
   l1,
 }: {
   children?: ReactNode;
-  alert?: { id: keyof typeof TEXT; detail: string };
+  alert?: { id: keyof typeof TEXT; detail?: string };
   l1?: L1;
 }) {
   return (

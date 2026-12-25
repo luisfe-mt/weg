@@ -2,16 +2,21 @@
 import { listSublevels } from "@/content/curriculum";
 import { updateKnownWords } from "@/engine/known";
 import { currentSublevel, todaysLesson } from "@/engine/lesson";
-import { record, settled } from "./record";
+import { record, SaveLost, settled, takeLost } from "./record";
 import type { Lesson, Services } from "./types";
 
 export async function loadLesson(services: Services): Promise<Lesson> {
   const { settings, ledger, attempts, known, cards, clock } = services;
   // What the last session wrote must be in before it is read.
   await settled(services);
+  // Said once; the next try reads what is there.
+  if (takeLost(services)) throw new SaveLost();
   const sublevels = listSublevels();
   const sublevel = currentSublevel(sublevels, await settings.get("currentSublevelId"));
-  await record(services, () => updateKnownWords(sublevel, sublevels, { known, cards }));
+  await record(services, () => updateKnownWords(sublevel, sublevels, { known, cards })).catch((e: unknown) => {
+    takeLost(services);
+    throw e;
+  });
   const [dailyMinutes, l1, progress, entries, written] = await Promise.all([
     settings.get("dailyMinutes"),
     settings.get("explanationLanguage"),

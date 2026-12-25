@@ -3,8 +3,12 @@
 // the SQL runs against the real tables. It records every call.
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { DatabaseSync } from "node:sqlite";
+import type * as Sqlite from "node:sqlite";
 import type { Db } from "./database";
+
+// Asked of Node at run time: under jsdom an import is bundled as browser code, and on Node 22 that
+// fails for "node:sqlite".
+const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as typeof Sqlite;
 
 export interface Call {
   method: "select" | "execute";

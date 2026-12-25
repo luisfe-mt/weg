@@ -372,10 +372,16 @@ describe.each([
     expect(await world.services.cards.all()).toHaveLength(20);
     await press("Continue");
     await atBlock("Grammar");
+    // Leaving and coming back in a later block shows the lesson as it is now, not as it was.
+    await press("Pause (Esc)");
+    await press("Leave session");
+    await press("Resume");
+    await atBlock("Grammar");
     await spend(world, 2);
     await settled(world.services);
-    // Closing the window runs nothing: the app is just gone.
-    first.unmount();
+    // Closing the window runs nothing. So the app is only taken off the page, not unmounted: no
+    // cleanup saves anything for it, and what resumes is what was saved while it ran.
+    first.container.remove();
 
     const again = world.reopen();
     open(again);
@@ -383,6 +389,27 @@ describe.each([
     await atBlock("Grammar");
     expect(screen.getByText(/Block 2 of 5/)).toBeInTheDocument();
     expect((await again.settings.get("sessionProgress"))?.secondsDone).toBe(120);
+    // The visit that was cut off left no entry (#146).
+    expect((await again.ledger.list()).map((e) => e.skill)).not.toContain("grammar");
+  });
+
+  it("brings the written text back after leaving the writing block", async () => {
+    const world = build();
+    open(world.services);
+    await toWriting(world);
+    await atBlock("Reading");
+    await press("Finish without summary");
+    await press("Continue");
+    await atBlock("Speaking");
+    for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    await press("Continue");
+    await atBlock("Writing");
+    fireEvent.change(screen.getByRole("textbox", { name: "Your text" }), { target: { value: WRITTEN } });
+    await press("Pause (Esc)");
+    await press("Leave session");
+    await press("Resume");
+    await waitFor(() => expect(screen.getByRole("textbox", { name: "Your text" })).toHaveValue(WRITTEN), SLOW);
+    expect(await world.services.attempts.list()).toHaveLength(1);
   });
 });
 

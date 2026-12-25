@@ -25,7 +25,7 @@ const counted = (n: number, noun: string) => `${n} ${noun}${n === 1 ? "" : "s"}`
 const clockFace = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
 export function TaskForm(props: BlockProps & { task: WriteTask }) {
-  const { task, block, sublevel, l1, services, paused, secondsDone, onDone } = props;
+  const { task, plan, block, sublevel, l1, services, paused, secondsDone, onDone } = props;
   const [draft, setDraft] = useState("");
   const [gloss, setGloss] = useState(false);
   const [offline, setOffline] = useState(false);
@@ -48,6 +48,9 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
   /** "Finish block" found the text unsaved and said so; a second press leaves it. */
   const [refused, setRefused] = useState(false);
   const [logFailed, setLogFailed] = useState(false);
+  const [draftUnread, setDraftUnread] = useState(false);
+  /** The learner has typed here, so an earlier text must not replace what is in the box. */
+  const typed = useRef(false);
 
   const running = useRef<AbortController>(undefined);
   const stored = useRef("");
@@ -138,6 +141,27 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
       gone = true;
     };
   }, [services]);
+
+  // A session left in this block comes back to what was written. It is stored already, so it is not
+  // saved again.
+  useEffect(() => {
+    let gone = false;
+    services.attempts.list({ sublevelId: sublevel.id, kind: "writing" }).then(
+      (all) => {
+        const last = all
+          .filter((a) => a.taskId === task.id && services.clock.localDay(new Date(a.at)).key === plan.day)
+          .at(-1);
+        if (gone || !last || typed.current) return;
+        stored.current = last.response;
+        setSavedText(last.response);
+        setDraft(last.response);
+      },
+      () => !gone && setDraftUnread(true),
+    );
+    return () => {
+      gone = true;
+    };
+  }, [services, sublevel.id, task.id, plan.day]);
 
   useEffect(() => {
     if (paused) return;
@@ -297,6 +321,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         readOnly={checking || finishing || done}
         describedBy="write-instructions"
         onChange={(value) => {
+          typed.current = true;
           setDraft(value);
           setUnchanged(false);
         }}
@@ -314,6 +339,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         lang={l1}
         className="rounded-sm text-lg focus-visible:outline-2 focus-visible:outline-ring"
       >
+        {draftUnread && <p>{TEXT.draftUnread[l1]}</p>}
         {empty && !draft.trim() && <p>{TEXT.empty[l1]}</p>}
         {checking && <p>{TEXT.checking[l1]}</p>}
         {finishing && <p>{TEXT.saving[l1]}</p>}

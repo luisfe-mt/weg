@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import type { L1 } from "@/ports/ai-gateway";
 import { GrammarBlock } from "./session/GrammarBlock";
 import { ReadBlock } from "./session/ReadBlock";
 import { ShadowBlock } from "./session/ShadowBlock";
@@ -13,6 +14,15 @@ import { useShadowLines } from "./session/useShadowLines";
 const NOT_SAVED = {
   en: "Your progress could not be saved, so some of this session may be missing:",
   es: "No se ha podido guardar tu progreso, así que puede faltar parte de esta sesión:",
+};
+
+const NO_LESSON = {
+  failed: { en: "Today's session could not be built.", es: "No se ha podido preparar la sesión de hoy." },
+  loading: { en: "Loading today's session…", es: "Cargando la sesión de hoy…" },
+  notConnected: {
+    en: "No session is planned yet: storage is not connected.",
+    es: "Todavía no hay ninguna sesión: el almacenamiento no está conectado.",
+  },
 };
 
 /** A held Enter key must not press the button that has just appeared under it. */
@@ -31,15 +41,35 @@ interface SessionProps {
 /** Full screen, one block at a time (north star, section 5). */
 export function Session({ lesson, services, error, onExit }: SessionProps) {
   if (!error && lesson && services) return <Run lesson={lesson} services={services} onExit={onExit} />;
+  return <NoLesson services={services} error={error} onExit={onExit} />;
+}
+
+/** In both languages until the learner has chosen one, as on Today. */
+function NoLesson({ services, error, onExit }: Omit<SessionProps, "lesson">) {
+  const [l1, setL1] = useState<L1>();
+  useEffect(() => {
+    // A setting that cannot be read leaves both languages.
+    services?.settings.get("explanationLanguage").then(setL1, () => {});
+  }, [services]);
+  const say = (id: keyof typeof NO_LESSON) =>
+    (l1 ? [l1] : (["en", "es"] as const)).map((lang) => (
+      <p key={lang} lang={lang}>
+        {NO_LESSON[id][lang]}
+      </p>
+    ));
+
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-xl flex-col items-start justify-center gap-4 p-8">
       <h1 className="text-3xl font-semibold tracking-tight">Session</h1>
       {error ? (
-        <p role="alert">Today's session could not be built: {error}</p>
+        <div role="alert">
+          {say("failed")}
+          <p className="text-sm text-muted-foreground">{error}</p>
+        </div>
       ) : services ? (
-        <p role="status">Loading today's session…</p>
+        <div role="status">{say("loading")}</div>
       ) : (
-        <p>No session is planned yet: storage is not connected.</p>
+        say("notConnected")
       )}
       <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={onExit}>
         Back to Today

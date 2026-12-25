@@ -137,6 +137,63 @@ function inSession(over: Partial<Services> = {}) {
 const NOT_SAVED = /No se ha podido guardar tu texto/;
 const FINISH_ANYWAY = /Pulsa «Finish block» otra vez/;
 
+describe("WriteBlock: what was written on an earlier visit today", () => {
+  const earlier = async (over: Partial<Parameters<Services["attempts"]["save"]>[0]> = {}) => {
+    const attempts = createFakeServices().attempts;
+    const given = { sublevelId: sublevel.id, kind: "writing" as const, taskId: task.id, feedback: null };
+    await attempts.save({ ...given, at: "2026-01-15T08:00:00.000Z", response: "Erster Entwurf", ...over });
+    return attempts;
+  };
+
+  it("is back in the box, and is not saved a second time", async () => {
+    const attempts = await earlier();
+    await attempts.save({
+      sublevelId: sublevel.id,
+      kind: "writing",
+      taskId: task.id,
+      feedback: null,
+      at: "2026-01-15T08:30:00.000Z",
+      response: "Zweiter Entwurf",
+    });
+    const { onDone, unmount } = setup({ attempts });
+    await soon();
+    expect(field().value).toBe("Zweiter Entwurf");
+    await press("Finish block");
+    unmount();
+    expect(onDone).toHaveBeenCalledWith("2 words, not checked");
+    expect(await attempts.list()).toHaveLength(2);
+  });
+
+  it.each([
+    ["from another day", { at: "2026-01-14T08:00:00.000Z" }],
+    ["for another task", { taskId: "another" }],
+  ])("stays away when it is %s", async (_, over) => {
+    setup({ attempts: await earlier(over) });
+    await soon();
+    expect(field().value).toBe("");
+  });
+
+  it("does not replace what the learner has typed meanwhile", async () => {
+    const attempts = await earlier();
+    let answer = () => {};
+    const held = new Promise<void>((resolve) => (answer = resolve));
+    setup({ attempts: { ...attempts, list: async (filter) => (await held, attempts.list(filter)) } });
+    type("Neu");
+    await act(async () => answer());
+    await soon();
+    expect(field().value).toBe("Neu");
+  });
+
+  it("is reported when it cannot be loaded, and the block goes on", async () => {
+    const attempts = createFakeServices().attempts;
+    setup({ attempts: { ...attempts, list: () => Promise.reject(new Error("broken")) } });
+    await soon();
+    expect(page()).toContain("No se ha podido cargar el texto que escribiste antes.");
+    type(TEXT);
+    expect(field().value).toBe(TEXT);
+  });
+});
+
 describe("WriteBlock: the ways out, when saving goes wrong", () => {
   it.each(["typed", "edited after a check"])("Finish waits for a slow save of a text %s", async (how) => {
     const slow = store({ slow: true });

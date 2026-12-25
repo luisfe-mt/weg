@@ -18,9 +18,13 @@ import { createReviewLog } from "@/adapters/sqlite/review-log";
 import { createSettingsStore } from "@/adapters/sqlite/settings-store";
 import { createTextStore } from "@/adapters/sqlite/text-store";
 import { getDb } from "@/lib/db";
+import { within } from "@/lib/within";
 import type { AttemptStore } from "@/ports/attempt-store";
 import type { Clock } from "@/ports/clock";
 import type { Services } from "@/screens/session/types";
+
+/** A save that takes longer is no longer waited for. */
+const SAVE_WAIT_MS = 5000;
 
 /**
  * A block that is closed saves what was written without waiting for it. `list` waits for such
@@ -37,7 +41,11 @@ function awaitingSaves(store: AttemptStore): AttemptStore {
       return saved;
     },
     list: async (filter) => {
-      await Promise.all(saving);
+      // A save that hangs is waited for once, and no longer than this.
+      const waited = [...saving];
+      await within(Promise.all(waited), SAVE_WAIT_MS, new Error("late")).catch(() => {
+        for (const save of waited) saving.delete(save);
+      });
       return store.list(filter);
     },
   };

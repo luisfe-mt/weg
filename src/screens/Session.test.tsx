@@ -10,6 +10,7 @@ import { Path } from "./Path";
 import { Placement } from "./Placement";
 import { Progress } from "./Progress";
 import { Session } from "./Session";
+import { settled } from "./session/record";
 import type { BlockProps, GrammarBlockProps, Lesson, ReadBlockProps, ShadowBlockProps } from "./session/types";
 import { Settings } from "./Settings";
 import { Talk } from "./Talk";
@@ -279,11 +280,60 @@ describe("Session", () => {
     render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
     clock.advance(60_000);
     click("Pause (Esc)");
+    // The window hidden and shown again must not restart the clock of a paused block.
+    fireEvent(document, new Event("visibilitychange"));
     clock.advance(120_000);
     click("Resume");
     clock.advance(60_000);
     click("Finish block");
     await vi.waitFor(async () => expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([120]));
+  });
+
+  it("saves where the block stands every 30 seconds", async () => {
+    vi.useFakeTimers();
+    try {
+      const clock = createFixedClock();
+      const services = { ...createFakeServices(), clock };
+      render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+      clock.advance(30_000);
+      await vi.advanceTimersByTimeAsync(30_000);
+      expect((await services.settings.get("sessionProgress"))?.secondsDone).toBe(30);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("counts no time for grammar without a point, or for speaking without a line", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    const lesson = { ...fakeLesson(), grammar: undefined, earlierGrammar: [] };
+    render(<Session lesson={lesson} services={services} onExit={() => {}} />);
+    clock.advance(30_000);
+    click("Finish block");
+    click("Continue");
+    // Grammar, reading without a text, and speaking.
+    for (let block = 0; block < 3; block++) {
+      await screen.findByRole("button", { name: "Finish block" });
+      clock.advance(60_000);
+      click("Finish block");
+      click("Continue");
+    }
+    await settled(services);
+    expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([30]);
+  });
+
+  it.each([
+    [undefined, ["en", "es"]],
+    ["es", ["es"]],
+  ] as const)("says why there is no lesson in the chosen language, both until then (%s)", async (chosen, shown) => {
+    const services = createFakeServices();
+    if (chosen) await services.settings.set("explanationLanguage", chosen);
+    render(<Session services={services} error="boom" onExit={() => {}} />);
+    const said = { en: "Today's session could not be built.", es: "No se ha podido preparar la sesión de hoy." };
+    for (const lang of ["en", "es"] as const) {
+      await vi.waitFor(() => expect(screen.queryByText(said[lang]) !== null).toBe((shown as readonly string[]).includes(lang)));
+    }
+    expect(screen.getByRole("alert")).toHaveTextContent("boom");
   });
 
   it("can be left from the pause screen", () => {

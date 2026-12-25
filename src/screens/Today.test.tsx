@@ -155,10 +155,32 @@ describe("Today", () => {
     services.ledger.list = () => Promise.reject(new Error("disk full"));
     show({ services });
     const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("Your progress could not be read. Restart Weg.");
-    expect(alert).toHaveTextContent("No se ha podido leer tu progreso. Reinicia Weg.");
+    expect(alert).toHaveTextContent("Your progress could not be read. Try again, or restart Weg.");
+    expect(alert).toHaveTextContent("No se ha podido leer tu progreso. Inténtalo otra vez o reinicia Weg.");
     expect(alert).toHaveTextContent("Error: disk full");
-    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
+  });
+
+  it("reads the progress again on Try again, and asks for the plan again", async () => {
+    const services = createFakeServices();
+    const list = services.ledger.list;
+    services.ledger.list = () => Promise.reject(new Error("disk full"));
+    const onRetry = vi.fn();
+    show({ services, onRetry });
+    await screen.findByRole("alert");
+    services.ledger.list = list;
+    fireEvent.click(screen.getByRole("button", { name: "Try again" }));
+    expect(onRetry).toHaveBeenCalledOnce();
+    expect(await screen.findByRole("button", { name: "Start" })).toBeInTheDocument();
+  });
+
+  it("says in plain words that a save did not finish", () => {
+    show({ error: "SaveLost: A save did not finish in time.", plan: undefined, onRetry: () => {} });
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Saving did not finish, so your last changes may be missing.");
+    expect(alert).toHaveTextContent("No se ha terminado de guardar, así que pueden faltar tus últimos cambios.");
+    expect(alert).not.toHaveTextContent("SaveLost");
+    expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
   });
 
   it("reports why today's session could not be built", () => {
