@@ -413,6 +413,28 @@ describe.each([
   });
 });
 
+describe("moving between screens", () => {
+  it("shows no earlier lesson while the new one is being built", async () => {
+    const world = fakeWorld();
+    const get = world.services.settings.get;
+    let held: Promise<void> | undefined;
+    let release = () => {};
+    world.services.settings.get = async (key) => {
+      if (key === "currentSublevelId") await held;
+      return get(key);
+    };
+    open(world.services);
+    await button("Start");
+    held = new Promise<void>((resolve) => (release = resolve));
+    await press("Path");
+    await press("Today");
+    expect(screen.getByRole("status")).toHaveTextContent("Loading today's session…");
+    expect(screen.queryByRole("button", { name: "Start" })).not.toBeInTheDocument();
+    release();
+    await button("Start");
+  });
+});
+
 describe("when the database fails", () => {
   it("says so on Today and offers another try", async () => {
     const world = fakeWorld();
