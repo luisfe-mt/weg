@@ -1,3 +1,4 @@
+mod audio;
 mod keys;
 mod net;
 mod tts;
@@ -32,6 +33,8 @@ pub fn run() {
             net::get_provider,
             net::ai_request,
             net::grammar_check,
+            net::transcribe,
+            audio::save_recording,
             tts::voice_status,
             tts::synthesize_speech,
         ])
@@ -63,6 +66,8 @@ mod tests {
             "get_provider",
             "ai_request",
             "grammar_check",
+            "transcribe",
+            "save_recording",
             "voice_status",
             "synthesize_speech",
             // A plugin's, to see that the app's list did not replace the others.

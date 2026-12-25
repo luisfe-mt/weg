@@ -27,8 +27,10 @@ tauri-plugin-sql = { version = "2.6.0", features = ["sqlite"] }
 # API keys in the Windows Credential Manager. 3.x builds only the Windows store it is asked for.
 keyring = { version = "3.6", features = ["windows-native"] }
 # Outbound calls. TLS is SChannel, the one Windows has, which also checks the certificates.
-reqwest = { version = "0.13", default-features = false, features = ["native-tls"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "multipart"] }
 url = "2"
+# Names for recording files (MIT or Apache-2.0). Tauri already builds this version.
+uuid = { version = "1", features = ["v4"] }
 # The German voice built into Windows (MIT or Apache-2.0). Tauri already builds this version.
 windows = { version = "0.62", features = ["Media_Core", "Media_SpeechSynthesis", "Storage_Streams"] }
 
