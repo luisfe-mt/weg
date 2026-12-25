@@ -592,6 +592,26 @@ describe("WriteBlock: the ways out, when saving goes wrong", () => {
     expect(screen.queryByText(/Se ha parado la revisión/)).not.toBeInTheDocument();
   });
 
+  it("drops the word that the check was stopped once nothing can be submitted any more", async () => {
+    const real = createFakeServices().attempts;
+    let broken = false;
+    const attempts: Services["attempts"] = {
+      ...real,
+      save: (a) => (broken ? Promise.reject(new Error("full")) : real.save(a)),
+    };
+    const slow = slowCoach();
+    setup({ ai: slow.ai, attempts });
+    await submit(TEXT);
+    await slow.answer([ORDER]);
+    // The second check still runs, and its text cannot be saved.
+    broken = true;
+    await submit(`${TEXT} Neu.`);
+    await press("Finish block");
+    expect(screen.getByText(/Se ha parado la revisión/)).toBeInTheDocument();
+    await press("Show fixes");
+    expect(screen.queryByText(/Se ha parado la revisión/)).not.toBeInTheDocument();
+  });
+
   it("does not warn when an older save fails after a newer text was saved", async () => {
     vi.useFakeTimers();
     const real = createFakeServices().attempts;

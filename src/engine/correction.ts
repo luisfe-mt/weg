@@ -8,7 +8,8 @@ import type { GrammarMatch } from "../ports/grammar-check";
 const MAX_SHOWN = 3;
 
 // Comparing one place costs more the longer the quote is, and a long quote in a text that repeats one
-// word stands in hundreds of places. So the places compared share this many characters of quote.
+// word stands in hundreds of places. So for each Coach error on its own, the places compared for its
+// quote share this many characters: the number of places times the quote's length stays near it.
 const COMPARED_CHARS = 8000;
 const MIN_COMPARED = 4;
 

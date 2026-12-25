@@ -443,7 +443,7 @@ export function TaskForm(props: BlockProps & { task: WriteTask }) {
         {draftUnread && <p>{TEXT.draftUnread[l1]}</p>}
         {empty && !draft.trim() && <p>{TEXT.empty[l1]}</p>}
         {checking && <p>{TEXT.checking[l1]}</p>}
-        {stopped && !finishing && <p>{TEXT.checkStopped[l1]}</p>}
+        {stopped && !finishing && !done && <p>{TEXT.checkStopped[l1]}</p>}
         {finishing && <p>{TEXT.saving[l1]}</p>}
         {unchanged && <p>{TEXT.unchanged[l1]}</p>}
         {unchecked && (
