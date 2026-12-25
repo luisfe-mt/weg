@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 10,
   "cefrLevel": "C1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -16561,5 +16561,142 @@
       }
     ],
     "sublevel": "C1.1"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-c11-tagesordnung-einladung",
+      "theme": "besprechungen-leiten",
+      "grammar": [
+        "g-vorfeld-information-structure"
+      ],
+      "format": "Einladung zu einer Sitzung",
+      "instructions": "Sie leiten nächste Woche zum ersten Mal die Sitzung Ihrer Fachschaft. Schreiben Sie die Einladung an alle Mitglieder. Nennen Sie Anlass und Ziel, stellen Sie drei Tagesordnungspunkte vor, heben Sie den wichtigsten hervor und bitten Sie um Vorbereitung. Schreiben Sie 150 bis 190 Wörter. Beginnen Sie mit „Liebe Mitglieder der Fachschaft“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Next week you will chair your student council meeting for the first time. Write the invitation to all members. State the occasion and aim, present three agenda items, highlight the most important one and ask people to prepare. Write 150 to 190 words. Begin with 'Liebe Mitglieder der Fachschaft' and end with 'Viele Grüße'.",
+        "es": "La semana que viene presidirás por primera vez la reunión de tu consejo de estudiantes. Escribe la convocatoria a todos los miembros. Indica el motivo y el objetivo, presenta tres puntos del orden del día, destaca el más importante y pide que se preparen. Escribe entre 150 y 190 palabras. Empieza con «Liebe Mitglieder der Fachschaft» y termina con «Viele Grüße»."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-abstract-seminararbeit",
+      "theme": "wissenschaftliches-schreiben",
+      "grammar": [
+        "g-participial-clauses",
+        "g-nominalisation-verb-noun-pairs"
+      ],
+      "format": "Abstract",
+      "instructions": "Schreiben Sie ein Abstract für eine geplante Seminararbeit zu einem Thema aus Ihrem Fach. Stellen Sie Fragestellung, Vorgehen und Aufbau dar und sagen Sie, welchen Beitrag die Arbeit leisten soll. Erfinden Sie keine Ergebnisse, die Sie noch nicht haben. Schreiben Sie 150 bis 190 Wörter.",
+      "instructionsGloss": {
+        "en": "Write an abstract for a planned seminar paper on a topic from your subject. Present the research question, approach and structure, and say what contribution the paper is meant to make. Do not invent results that you do not yet have. Write 150 to 190 words.",
+        "es": "Escribe el resumen de un trabajo de seminario previsto sobre un tema de tu carrera. Expón la pregunta de investigación, el procedimiento y la estructura, y di qué aportación pretende hacer el trabajo. No inventes resultados que todavía no tienes. Escribe entre 150 y 190 palabras."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-einspruch-bibliothek",
+      "theme": "formelle-erklaerungen",
+      "grammar": [
+        "g-prepositions-genitive-c1",
+        "g-clause-equivalents"
+      ],
+      "format": "Förmlicher Einspruch",
+      "instructions": "Die Bibliothek verlangt eine Mahngebühr für ein Buch, das Sie nachweislich rechtzeitig zurückgegeben haben (der Fall ist erfunden). Legen Sie förmlich Einspruch ein. Schildern Sie den Sachverhalt, nennen Sie Ihren Nachweis und formulieren Sie, was Sie verlangen. Schreiben Sie 150 bis 190 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "The library is charging a late fee for a book that you can prove you returned on time (the case is fictional). Lodge a formal objection. Set out the facts, name your proof and state what you are requesting. Write 150 to 190 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "La biblioteca te reclama un recargo por un libro que puedes demostrar que devolviste a tiempo (el caso es inventado). Presenta una reclamación formal. Expón los hechos, indica tu prueba y formula lo que pides. Escribe entre 150 y 190 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-antrag-gremium",
+      "theme": "gremien-hochschule",
+      "grammar": [
+        "g-modal-alternatives-formal",
+        "g-prepositions-genitive-c1"
+      ],
+      "format": "Antrag an ein Gremium",
+      "instructions": "Sie möchten erreichen, dass ein Lernraum an Ihrem Institut auch am Wochenende geöffnet wird. Schreiben Sie einen Antrag an den Institutsrat. Formulieren Sie den Antrag, begründen Sie ihn und gehen Sie darauf ein, wie sich Aufsicht und Sicherheit organisieren lassen. Schreiben Sie 150 bis 190 Wörter.",
+      "instructionsGloss": {
+        "en": "You want a study room at your institute to be opened at weekends too. Write a motion to the institute council. State the motion, justify it and explain how supervision and security can be organised. Write 150 to 190 words.",
+        "es": "Quieres que una sala de estudio de tu instituto abra también los fines de semana. Escribe una propuesta al consejo del instituto. Formula la petición, justifícala y explica cómo se pueden organizar la vigilancia y la seguridad. Escribe entre 150 y 190 palabras."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-paraphrase-quelle",
+      "theme": "wissenschaftliches-schreiben",
+      "grammar": [
+        "g-hedging-scheinen-gelten",
+        "g-citing-sources-distance"
+      ],
+      "format": "Paraphrase mit Stellungnahme",
+      "instructions": "Eine erfundene Autorin, Berg, schreibt: Studierende, die in festen Gruppen lernen, brechen ihr Studium seltener ab; die Gruppe ersetze jedoch keine Beratung. Geben Sie die Aussage in eigenen Worten mit Distanz wieder, ordnen Sie sie ein und nennen Sie eine Frage, die offen bleibt. Schreiben Sie 150 bis 190 Wörter.",
+      "instructionsGloss": {
+        "en": "A fictional author, Berg, writes that students who study in fixed groups drop out less often, but that the group is no substitute for advice. Report the statement in your own words with appropriate distance, assess it and name a question that remains open. Write 150 to 190 words.",
+        "es": "Una autora inventada, Berg, escribe que los estudiantes que estudian en grupos fijos abandonan menos la carrera, pero que el grupo no sustituye al asesoramiento. Reproduce la afirmación con tus palabras y con la debida distancia, valórala y plantea una pregunta que quede abierta. Escribe entre 150 y 190 palabras."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-gliederung-betreuung",
+      "theme": "abschlussarbeit-betreuung",
+      "grammar": [
+        "g-conditionals-without-wenn",
+        "g-hedging-scheinen-gelten"
+      ],
+      "format": "E-Mail an die Betreuerin",
+      "instructions": "Ihre Betreuerin, Frau Professorin Stein, hält Ihre Gliederung für zu breit. Schreiben Sie ihr. Sagen Sie, welchen Teil Sie streichen oder kürzen möchten, begründen Sie das, nennen Sie eine Alternative für den Fall, dass sie nicht einverstanden ist, und schlagen Sie einen Termin vor. Schreiben Sie 150 bis 190 Wörter. Beginnen Sie mit „Sehr geehrte Frau Professorin Stein“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "Your supervisor, Professor Stein, thinks your outline is too broad. Write to her. Say which part you would like to cut or shorten, justify this, offer an alternative in case she disagrees and propose a meeting. Write 150 to 190 words. Begin with 'Sehr geehrte Frau Professorin Stein' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tu directora, la profesora Stein, considera que tu índice abarca demasiado. Escríbele. Di qué parte quieres eliminar o acortar, justifícalo, propón una alternativa por si no está de acuerdo y sugiere una cita. Escribe entre 150 y 190 palabras. Empieza con «Sehr geehrte Frau Professorin Stein» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-vermittlung-ergebnis",
+      "theme": "verhandeln-vermitteln",
+      "grammar": [
+        "g-connectors-insofern-zumal-geschweige",
+        "g-indem-dadurch-dass"
+      ],
+      "format": "Zusammenfassung einer Vermittlung",
+      "instructions": "Sie haben zwischen zwei Mitgliedern Ihrer Projektgruppe vermittelt: Eine Person will früh abgeben, die andere will noch Daten ergänzen. Fassen Sie für beide schriftlich zusammen, welche Interessen dahinterstehen, worauf man sich geeinigt hat und unter welchen Bedingungen. Schreiben Sie 150 bis 190 Wörter. Beginnen Sie mit „Hallo ihr beiden“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You have mediated between two members of your project group: one wants to submit early, the other wants to add more data. Summarise in writing for both of them which interests lie behind this, what has been agreed and on what conditions. Write 150 to 190 words. Begin with 'Hallo ihr beiden' and end with 'Viele Grüße'.",
+        "es": "Has mediado entre dos miembros de tu grupo de proyecto: una persona quiere entregar pronto y la otra quiere añadir más datos. Resume por escrito para ambas qué intereses hay detrás, qué se ha acordado y en qué condiciones. Escribe entre 150 y 190 palabras. Empieza con «Hallo ihr beiden» y termina con «Viele Grüße»."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    },
+    {
+      "id": "wt-c11-vortrag-nachfrage",
+      "theme": "vortrag-fachgespraech",
+      "grammar": [
+        "g-text-cohesion-references",
+        "g-complex-periods"
+      ],
+      "format": "Schriftliche Antwort auf eine Nachfrage",
+      "instructions": "Nach Ihrem Seminarvortrag fragt ein Kommilitone schriftlich, ob Ihre Methode mit so wenigen Interviews überhaupt Schlüsse zulässt. Antworten Sie ihm. Räumen Sie ein, was berechtigt ist, erklären Sie, was die Methode leisten kann, und sagen Sie, was Sie ändern würden. Schreiben Sie 150 bis 190 Wörter. Beginnen Sie mit „Lieber Paul“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "After your seminar talk a fellow student asks in writing whether your method allows any conclusions at all with so few interviews. Answer him. Concede what is justified, explain what the method can achieve and say what you would change. Write 150 to 190 words. Begin with 'Lieber Paul' and end with 'Viele Grüße'.",
+        "es": "Después de tu exposición, un compañero pregunta por escrito si tu método permite sacar alguna conclusión con tan pocas entrevistas. Contéstale. Reconoce lo que tiene de justo, explica qué puede aportar el método y di qué cambiarías. Escribe entre 150 y 190 palabras. Empieza con «Lieber Paul» y termina con «Viele Grüße»."
+      },
+      "minWords": 150,
+      "maxWords": 190,
+      "minutes": 25
+    }
+  ]
 }

@@ -237,7 +237,7 @@ export interface Sublevel {
   vocabulary: VocabularyItem[];
   talkScenarios: TalkScenario[];
   gate: GateTest;
-  writeTasks?: WriteTask[];
+  writeTasks: WriteTask[];
   sources: Source[];
   gaps: string[];
 }
