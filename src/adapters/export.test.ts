@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
+import { listSublevels } from "@/content/curriculum";
 import type { VocabularyItem } from "@/content/types";
 import { createFakeProviderSettings } from "@/test/fakes/provider-settings";
 import { createDataExport } from "./export";
@@ -96,6 +97,40 @@ describe("Anki export", () => {
     // In the order of the ids: jetzt (both ways), nu, nun.
     expect([notes[0]!.front, notes[2]!.front, notes[3]!.front]).toEqual(["now (j····)", "now (n·)", "now (n··)"]);
     expect(notes[1]!.back).toBe("now");
+  });
+
+  it("shows the example sentence instead where the letters would give the word away", async () => {
+    const word = (lemma: string, en: string) =>
+      ({ ...flat, id: `v-${lemma}`, lemma, pos: "noun", translations: { en: ["police"], es: ["policía"] }, example: { de: "x", en, es: "" } }) as VocabularyItem;
+    const t = await setUp([word("Polizei", "Call the <police>."), word("Polizist", "A Polizist helps.")]);
+    t.card("v-Polizei", "production");
+    t.card("v-Polizist", "production");
+    await t.data.anki("en");
+    const fronts = (JSON.parse(t.written[0]!.contents) as { front: string }[]).map((note) => note.front);
+    expect(fronts).toEqual(["police<br><i>Call the &lt;police&gt;.</i>", "police<br><i>A … helps.</i>"]);
+  });
+
+  it("gives no word of the course away on the side that asks for it, and tells all apart", async () => {
+    const words = listSublevels().flatMap((sublevel) => sublevel.vocabulary);
+    const t = await setUp(words);
+    for (const item of words) t.card(item.id, "production");
+    for (const l1 of ["en", "es"] as const) {
+      await t.data.anki(l1);
+      const notes = JSON.parse(t.written.at(-1)!.contents) as { id: string; front: string }[];
+      const byId = new Map(words.map((item) => [`weg-${item.id}-production`, item]));
+      const meanings = new Map<string, number>();
+      for (const item of words) {
+        const meaning = item.translations[l1].join(", ");
+        meanings.set(meaning, (meanings.get(meaning) ?? 0) + 1);
+      }
+      const shared = notes.filter((note) => meanings.get(byId.get(note.id)!.translations[l1].join(", "))! > 1);
+      expect(shared.length).toBeGreaterThan(100);
+      for (const { id, front } of shared) {
+        const letters = /\(([^()·]*)·+\)$/.exec(front)?.[1];
+        if (letters !== undefined) expect(letters.length, front).toBeLessThanOrEqual(Math.ceil(byId.get(id)!.lemma.length / 2));
+      }
+      expect(new Set(shared.map((note) => note.front)).size).toBe(shared.length);
+    }
   });
 
   it("uses the learner's language", async () => {

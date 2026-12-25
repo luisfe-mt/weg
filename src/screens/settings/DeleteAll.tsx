@@ -21,6 +21,10 @@ const TEXT = {
     en: "Not everything could be deleted. Restart Weg, then try once more. This is left:",
     es: "No se ha podido borrar todo. Reinicia Weg e inténtalo otra vez. Queda esto:",
   },
+  onlyOldKeys: {
+    en: "Your data in Weg was deleted. One thing is left for you to do, and Weg does not report it again. Then restart Weg.",
+    es: "Se han borrado tus datos en Weg. Te queda una cosa por hacer, y Weg no volverá a avisar de ella. Después, reinicia Weg.",
+  },
   nothing: {
     en: "Nothing was deleted. Restart Weg, then try once more.",
     es: "No se ha borrado nada. Reinicia Weg e inténtalo otra vez.",
@@ -33,8 +37,8 @@ const LEFT: Record<Leftover["kind"], { en: string; es: string }> = {
   folder: { en: "The folder", es: "La carpeta" },
   file: { en: "The file", es: "El archivo" },
   "old-keys": {
-    en: "API keys may remain, because the list of their addresses could not be read. In Windows, open Credential Manager, then Windows Credentials, and remove every entry whose name ends in .io.github.luisfe-mt.weg. Weg does not report this again.",
-    es: "Puede que queden claves API, porque no se ha podido leer la lista de sus direcciones. En Windows, abre el Administrador de credenciales, luego Credenciales de Windows, y quita todas las entradas cuyo nombre termine en .io.github.luisfe-mt.weg. Weg no volverá a avisar de esto.",
+    en: "API keys may remain, because the list of their addresses could not be read. In Windows, open Credential Manager, then Windows Credentials, and remove every entry whose name ends in .io.github.luisfe-mt.weg.",
+    es: "Puede que queden claves API, porque no se ha podido leer la lista de sus direcciones. En Windows, abre el Administrador de credenciales, luego Credenciales de Windows, y quita todas las entradas cuyo nombre termine en .io.github.luisfe-mt.weg.",
   },
 };
 
@@ -57,6 +61,13 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
   }, [open]);
 
   const languages = l1 ? [l1] : (["en", "es"] as const);
+  /** The sentence above the list, for how the deletion ended. */
+  const ending = (result: Leftover[] | "nothing"): keyof typeof TEXT => {
+    if (result === "nothing") return "nothing";
+    if (!result.length) return "done";
+    // Trying once more cannot find keys whose addresses are lost.
+    return result.every(({ kind }) => kind === "old-keys") ? "onlyOldKeys" : "left";
+  };
   const say = (id: keyof typeof TEXT) =>
     languages.map((lang) => (
       <p key={lang} lang={lang}>
@@ -128,7 +139,7 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
             <AlertDialog.Title className="text-xl font-semibold">{left ? "Restart Weg" : "Deleting…"}</AlertDialog.Title>
             <AlertDialog.Description asChild>
               <div aria-live="polite">
-                {say(!left ? "deleting" : left === "nothing" ? "nothing" : left.length ? "left" : "done")}
+                {say(left ? ending(left) : "deleting")}
               </div>
             </AlertDialog.Description>
             <ul className="list-disc pl-5">
