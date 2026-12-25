@@ -8,7 +8,7 @@ import { GATE_UNLOCK_PERCENT, gateUnlocked, hoursLabel, summarise } from "@/engi
 import type { L1 } from "@/ports/ai-gateway";
 import type { LedgerEntry } from "@/ports/ledger-store";
 import type { SessionPlan, SessionProgress } from "@/ports/session";
-import { SaveLost } from "./session/record";
+import { record, SaveLost } from "./session/record";
 import { BLOCK_TITLES, type Services } from "./session/types";
 
 /** Every explanation and message on this screen. Headings and buttons stay English. */
@@ -219,6 +219,7 @@ export function Today({ services, plan, sublevel, error, onStart, onRetry }: Tod
         entries={stored.entries}
         clock={services.clock}
         ledger={services.ledger}
+        save={(write) => record(services, write)}
         l1={l1}
         onSaved={() => setReads((n) => n + 1)}
       />

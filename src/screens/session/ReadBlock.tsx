@@ -3,7 +3,8 @@ import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import type { VoiceStatus } from "@/ports/speech";
 import { addCard } from "./read/addCard";
-import { draftsOf } from "./read/drafts";
+import { draftsOf, sending } from "./read/drafts";
+import { once, record } from "./record";
 import { loadReading, type Reading, type ReadingRequest } from "./read/load";
 import { NO_NEW_TEXT, TEXT } from "./read/messages";
 import { speechParts } from "./read/speechParts";
@@ -136,9 +137,9 @@ export function ReadBlock(props: ReadBlockProps) {
     if (adding.current.has(item.id)) return;
     adding.current.add(item.id);
     setStatuses((all) => ({ ...all, [item.id]: "saving" }));
-    let status: CardStatus;
+    let status = "addFailed" as CardStatus;
     try {
-      status = await addCard(item, services);
+      await record(services, async () => void (status = await addCard(item, services)));
     } catch {
       status = "addFailed";
     }
@@ -163,14 +164,23 @@ export function ReadBlock(props: ReadBlockProps) {
     setSavedPart(false);
     const sent = summary;
     try {
-      await services.attempts.save({
-        at: services.clock.now().toISOString(),
-        sublevelId: sublevel.id,
-        kind: "retell",
-        taskId: text.textId,
-        response: sent.normalize("NFC").trim(),
-        feedback: null,
-      });
+      const of = `${text.textId} ${sent}`;
+      let held = sending.get(services);
+      if (held?.of !== of) {
+        const attempt = {
+          at: services.clock.now().toISOString(),
+          sublevelId: sublevel.id,
+          kind: "retell" as const,
+          taskId: text.textId,
+          response: sent.normalize("NFC").trim(),
+          feedback: null,
+        };
+        // `once`: pressing again after the time limit waits for this save and makes no second one.
+        held = { of, write: once(async () => void (await services.attempts.save(attempt))) };
+        sending.set(services, held);
+      }
+      await record(services, held.write);
+      sending.delete(services);
       // Not the draft of a block opened since, if more was typed there.
       const drafts = draftsOf(services);
       if (drafts.get(text.textId) === sent) drafts.delete(text.textId);

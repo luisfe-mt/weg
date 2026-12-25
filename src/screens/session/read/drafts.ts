@@ -9,3 +9,6 @@ export function draftsOf(services: Services): Map<string, string> {
   all.set(services, drafts);
   return drafts;
 }
+
+/** The summary save that was last started and not yet seen to succeed, and what it saves. */
+export const sending = new WeakMap<Services, { of: string; write: () => Promise<void> }>();

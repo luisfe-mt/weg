@@ -334,7 +334,7 @@ export function TaskForm(props: TaskFormProps) {
     // A second check finds the same mistakes again, so only one of the two goes into the log.
     if (result.log.length > 0 && !logged.current) {
       logged.current = true;
-      services.errors.add(result.log).catch(() => setLogFailed(true));
+      record(services, () => services.errors.add(result.log)).catch(() => setLogFailed(true));
     }
     await save(text, storedFeedback(result));
   }

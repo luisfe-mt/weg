@@ -26,6 +26,19 @@ export const settled = (services: Services): Promise<unknown> => queues.get(serv
 export const takeLost = (services: Services): boolean => lost.delete(services);
 
 /**
+ * For a save that adds a row, and so must not run twice. A second try after the limit waits for the
+ * first one, which may still arrive. Only a write that failed is run anew.
+ */
+export function once(write: () => Promise<void>): () => Promise<void> {
+  let work: Promise<void> | undefined;
+  return () =>
+    (work ??= write().catch((e: unknown) => {
+      work = undefined;
+      throw e;
+    }));
+}
+
+/**
  * `replaces` names what the write sets as a whole. A write that was given up on can still arrive,
  * over a newer one: then the newest is written again.
  */

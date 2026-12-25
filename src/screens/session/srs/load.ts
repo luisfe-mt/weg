@@ -5,6 +5,7 @@ import type { Sublevel, VocabularyItem } from "@/content/types";
 import { newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
 import type { Card } from "@/ports/card-store";
 import type { Services } from "../types";
+import { record } from "../record";
 import { unsaved } from "./saving";
 
 /** One thing to show: a new word being introduced, or a card to answer. */
@@ -34,7 +35,7 @@ export async function loadQueue(sublevel: Sublevel, services: Services): Promise
   const stored = every.filter((card) => items.has(card.itemId));
   // New cards are saved before they are answered, and only then is it asked which to show.
   const made = newCardsForToday(sublevel, stored, knownLemmas, clock, log);
-  if (made.length) await cards.save(made);
+  if (made.length) await record(services, () => cards.save(made));
   const all = [...stored, ...made];
   const due = (await cards.due(clock.now().toISOString())).filter((card) => card.state !== "new");
 

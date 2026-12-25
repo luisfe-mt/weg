@@ -7,6 +7,8 @@ import { numberSave, useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
 import { YourData } from "./settings/YourData";
 import type { Services } from "./session/types";
+import { record, SAVE_LIMIT_MS, SaveLost } from "./session/record";
+import { within } from "@/lib/within";
 
 const GROQ_URL = "https://api.groq.com/openai/v1";
 // North star section 6: a session is about 75 minutes. Issue #40 allows 45 to 120.
@@ -210,6 +212,9 @@ function Alert({ notice, l1 }: { notice?: Notice; l1?: L1 }) {
   );
 }
 
+/** The limit of `record`, but not its queue: one provider's save must not wait behind another's. */
+const limited = <T,>(work: Promise<T>) => within(work, SAVE_LIMIT_MS, new SaveLost());
+
 /** The provider and its key (ADR 0003). The key lives only in the password field and in Rust. */
 function AiProvider({
   services,
@@ -291,7 +296,7 @@ function AiProvider({
     const seen = failedSaves;
     say(undefined);
     try {
-      await provider.setProvider(wanted);
+      await limited(provider.setProvider(wanted));
       // Rust stores one spelling of the address. The provider is saved even if reading it fails.
       const address = (await provider.getProvider().catch(() => undefined)) ?? wanted;
       if (address !== current.current) {
@@ -333,7 +338,7 @@ function AiProvider({
     savingKeys.current.add(saved);
     const isNewest = numberSave(provider, saved);
     try {
-      await provider.saveKey(saved, key);
+      await limited(provider.saveKey(saved, key));
       if (current.current === saved) say(replaces ? "keyReplaced" : "keySaved");
     } catch (e) {
       const failed = { detail: errorText(e, key) };
@@ -354,7 +359,7 @@ function AiProvider({
     setFailedSaves((all) => without(all, (other) => other === address));
     const shown = current.current;
     try {
-      await provider.deleteKey(address);
+      await limited(provider.deleteKey(address));
       if (current.current === shown) say("keyDeleted");
     } catch (e) {
       if (current.current === shown) setKeyAlert({ id: "keyNotDeleted", detail: errorText(e) });
@@ -526,7 +531,8 @@ function DailyMinutes({ services, l1, say }: { services?: Services; l1?: L1; say
       return;
     }
     setAlert(undefined);
-    settings?.set("dailyMinutes", Number(minutes)).then(
+    if (!services) return;
+    record(services, () => services.settings.set("dailyMinutes", Number(minutes)), "dailyMinutes").then(
       () => {
         setUnset(false);
         setKept(minutes);
@@ -594,7 +600,8 @@ function OfflineMode({ services, l1, say }: { services?: Services; l1?: L1; say:
 
   function change(wanted: boolean) {
     say(undefined);
-    settings?.set("offlineMode", wanted).then(
+    if (!services) return;
+    record(services, () => services.settings.set("offlineMode", wanted), "offlineMode").then(
       () => {
         setOn(wanted);
         setAlert(undefined);
@@ -638,7 +645,8 @@ export function Settings({ services }: { services?: Services }) {
   function pickLanguage(language: L1) {
     say(undefined);
     setLanguageAlert(undefined);
-    settings?.set("explanationLanguage", language).then(
+    if (!services) return;
+    record(services, () => services.settings.set("explanationLanguage", language), "explanationLanguage").then(
       () => {
         setL1(language);
         say("saved");

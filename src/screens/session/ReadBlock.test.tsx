@@ -13,6 +13,7 @@ import { createFakeSpeech } from "@/test/fakes/speech";
 import { createKnownLemmas, createLemmaSource } from "@/test/fakes/stores";
 import { ReadBlock } from "./ReadBlock";
 import type { Services } from "./types";
+import { SAVE_LIMIT_MS } from "./record";
 
 const TEXT =
   "Ich gehe heute zum Amt. Ich rufe dich an.\n" +
@@ -1026,5 +1027,54 @@ describe("ReadBlock: audio", () => {
     await titled();
     fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("could not be played");
+  });
+});
+
+describe("ReadBlock: saves that do not return", () => {
+  const never = () => new Promise<never>(() => {});
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+  const save = () => click("Save summary (Ctrl+Enter)");
+
+  async function summarise(services: Services) {
+    open(services);
+    await titled();
+    click("Retell the text");
+    fireEvent.change(screen.getByRole("textbox", { name: "Your summary" }), { target: { value: "Ich gehe zum Amt." } });
+  }
+
+  it("says after the limit that the summary was not saved, and keeps one copy when it arrives late", async () => {
+    const { services } = setup();
+    const store = services.attempts.save;
+    let arrive = () => {};
+    services.attempts.save = vi.fn(
+      (attempt: Parameters<typeof store>[0]) =>
+        new Promise<Awaited<ReturnType<typeof store>>>((resolve) => (arrive = () => void store(attempt).then(resolve))),
+    );
+    await summarise(services);
+    vi.useFakeTimers();
+    save();
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("did not finish in time");
+    save();
+    await act(async () => arrive());
+    await limit();
+    expect(services.attempts.save).toHaveBeenCalledTimes(1);
+    expect(await services.attempts.list()).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it("gives up on a card after the limit", async () => {
+    const { services } = setup();
+    const saveCards = vi.fn(never);
+    services.cards.save = saveCards;
+    open(services);
+    await titled();
+    openWord("Kaution");
+    vi.useFakeTimers();
+    click("Add card");
+    await vi.waitFor(() => expect(saveCards).toHaveBeenCalled());
+    await limit();
+    expect(button("Add card")).toBeEnabled();
+    vi.useRealTimers();
   });
 });

@@ -11,6 +11,9 @@ import { createSettingsStore } from "@/test/fakes/stores";
 import { Session } from "../Session";
 import type { BlockProps, Lesson, Services } from "./types";
 import { WriteBlock } from "./WriteBlock";
+import { SAVE_LIMIT_MS } from "./record";
+import { TEXT as WRITE_TEXT } from "./write/messages";
+import { createErrorLog } from "@/test/fakes/stores";
 
 const sublevel = getSublevel("A2.2");
 const task = sublevel.writeTasks![0]!;
@@ -1445,5 +1448,21 @@ describe("WriteBlock: a typed text is never lost", () => {
     );
     await submit(TEXT);
     expect(items()).toHaveLength(2);
+  });
+});
+
+describe("WriteBlock: an error log that does not return", () => {
+  it("says so after the limit", async () => {
+    const errors = createErrorLog();
+    const add = vi.fn(() => new Promise<never>(() => {}));
+    errors.add = add;
+    setup({ errors, ai: coach([ORDER]) });
+    type(TEXT);
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    await press(/Ctrl\+Enter/);
+    await vi.waitFor(() => expect(add).toHaveBeenCalled());
+    await wait(SAVE_LIMIT_MS);
+    expect(screen.getByText(WRITE_TEXT.errorsNotSaved.es)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });
