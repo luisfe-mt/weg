@@ -280,10 +280,12 @@ async function main() {
   // counting above, the table keeps every reading ("stimmt": the interjection
   // and stimmen), because a reader should accept any of them; only the
   // closed-class table stays exclusive.
+  // Wiktionary files a form under a word it does not belong to: "am" is "an dem", never "auf".
+  const WRONG = new Map([["am", "auf"]]);
   const formLines = [];
   for (const form of new Set([...formOf.keys(), ...closed.keys()])) {
     const all = closed.has(form) ? resolve(form) : lemmasOf(form);
-    const ls = [...all].filter((l) => rankOf.has(l));
+    const ls = [...all].filter((l) => rankOf.has(l) && WRONG.get(form) !== l);
     if (ls.length && !(ls.length === 1 && ls[0] === form)) {
       formLines.push(`${form}\t${ls.sort((a, b) => rankOf.get(a) - rankOf.get(b)).join("|")}`);
     }

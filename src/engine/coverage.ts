@@ -1,5 +1,6 @@
 // The 95% rule (north star P3) as pure code. The word rules repeat scripts/lib/lemma.mjs,
 // which checks the curriculum; the parity test keeps the two from drifting apart (ADR 0007).
+import { readings } from "./readings";
 import { BLANK, CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "./separable";
 import { INNER_STOP } from "./stops";
 
@@ -9,7 +10,10 @@ export const MIN_KNOWN_SHARE = 0.95;
 /** The part of the data/lemma/ tables the check reads. An adapter loads them. */
 export interface CoverageTables {
   /** Keyed by lemma. */
-  lemmas: ReadonlyMap<string, { readonly pos: readonly string[] }>;
+  lemmas: ReadonlyMap<
+    string,
+    { readonly pos: readonly string[]; readonly perMillion?: number; readonly plurals?: readonly string[] }
+  >;
   /** Word form to every lemma it may belong to. */
   forms: ReadonlyMap<string, readonly string[]>;
 }
@@ -34,6 +38,23 @@ const CLOSED_CLASS_POS = new Set(["article", "det", "pron", "prep", "postp", "co
 
 const lower = (word: string) => word.toLocaleLowerCase("de");
 const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0));
+
+/** For each listed plural, the nouns it is the plural of: "Brüder" is also a base word of its own. */
+const pluralTables = new WeakMap<CoverageTables, Map<string, string[]>>();
+function singularsOf(word: string, tables: CoverageTables): readonly string[] {
+  let plurals = pluralTables.get(tables);
+  if (!plurals) {
+    plurals = new Map();
+    for (const [noun, entry] of tables.lemmas) {
+      for (const plural of entry.plurals ?? []) plurals.set(plural, [...(plurals.get(plural) ?? []), noun]);
+    }
+    pluralTables.set(tables, plurals);
+  }
+  return plurals.get(word) ?? [];
+}
+
+/** A single capital letter names a task or a person ("Aufgabe B"), so it is no word to judge. */
+const LETTER = /^\p{Lu}$/u;
 
 /** Sentences of clauses of word tokens. Digits and punctuation are dropped. */
 function tokenize(text: string): string[][][] {
@@ -108,8 +129,8 @@ function isKnownWithEnding(
 
 /**
  * Share of the words of `text` whose base word is in `known`. A split verb counts once, as the
- * joined verb. An ambiguous form
- * counts as known when any of its lemmas is known. Closed-class words get no
+ * joined verb. A form whose
+ * base word the sentence does not settle counts as known only when every plausible one is known. Closed-class words get no
  * free pass: they must be in `known` like any other word.
  *
  * A capitalised word no table knows cannot be told apart from a name. Without
@@ -141,20 +162,40 @@ export function checkCoverage(
     }
     position += sentence.length;
 
+    const clauseOf = clauses.flatMap((clause) => clause.map(() => clause));
     sentence.forEach((token, i) => {
-      if (token === BLANK) return;
+      if (token === BLANK || LETTER.test(token)) return;
       const joinedTo = prefixOf.get(i);
       if (joinedTo !== undefined) {
         onWord?.({ known: false, counted: false, joinedTo });
         return;
       }
       const verb = joined.get(i);
-      const lemmas = verb ?? candidates(token, tables, i === 0);
+      const all = candidates(token, tables, i === 0);
+      const place = { word: token, startsSentence: i === 0, before: sentence[i - 1], clause: clauseOf[i]! };
+      let families = readings(all, place, tables);
+      if (verb) {
+        // The joined verbs of the plausible bare ones: "führt ... aus" is ausführen.
+        const bare = families.flat();
+        const plausible = verb.filter((l) => bare.some((b) => l.endsWith(b)));
+        families = (plausible.length > 0 ? plausible : verb).map((l) => [l]);
+      }
+      const lemmas = verb ?? all;
+      // A listed plural of a known noun is that noun: "Brüder" is also a base word of its own. Only a
+      // capital word is a noun, so "ich" is not taken for a plural of "das Ich".
+      const pluralOfKnown = (word: string) =>
+        isCapitalised(word) && singularsOf(word, tables).some((noun) => noun !== word && known.has(noun));
+      const has = (lemma: string) => known.has(lemma) || pluralOfKnown(lemma);
+      const settled =
+        (families.length > 0 && families.every((family) => family.some(has))) ||
+        (!verb && families.flat().every(isCapitalised) && pluralOfKnown(token));
+      // A taught word the tables do not file the form under still counts as written.
+      const asWritten = (word: string) => known.has(word) && !all.includes(word);
       const isKnown = verb
-        ? verb.some((lemma) => known.has(lemma))
-        : known.has(token) ||
-          known.has(lower(token)) ||
-          lemmas.some((lemma) => known.has(lemma)) ||
+        ? settled
+        : settled ||
+          asWritten(token) ||
+          asWritten(lower(token)) ||
           isFormOfClosedWord(token, lemmas, known, tables) ||
           isKnownWithEnding(token, lemmas, known, tables);
       const looksLikeName = !isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables);
@@ -165,12 +206,14 @@ export function checkCoverage(
       }
 
       tokenCount++;
-      onWord?.({ known: isKnown, lemma: lemmas.find((l) => known.has(l)) ?? lemmas[0] ?? token, counted: true });
+      // The one to name: of the first family the learner lacks, else the first known.
+      const open = families.find((family) => !family.some((l) => known.has(l))) ?? families[0];
+      const lemma = open?.[0] ?? lemmas[0] ?? token;
+      onWord?.({ known: isKnown, lemma, counted: true });
       if (isKnown) {
         knownCount++;
         return;
       }
-      const lemma = lemmas[0] ?? token;
       unknown.set(lemma, (unknown.get(lemma) ?? 0) + 1);
     });
   }

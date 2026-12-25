@@ -103,6 +103,31 @@ describe("findItems", () => {
   });
 });
 
+describe("a form with several base words", () => {
+  it("offers every card it may be, and saves none by itself", () => {
+    const both: LemmaTables = { lemmas: tables.lemmas, forms: new Map([["gehört", ["gehören", "hören"]]]) };
+    const sentence = words("Er hat gehört.");
+    expect(findItems(sentence[2]!, both, [verb("gehören"), verb("hören")]).map((v) => v.lemma)).toEqual([
+      "gehören",
+      "hören",
+    ]);
+  });
+});
+
+describe("the order of the cards", () => {
+  it("puts the most frequent base word first", () => {
+    const often: LemmaTables = {
+      lemmas: new Map([
+        ["gehören", { ...entry, perMillion: 1 }],
+        ["hören", { ...entry, perMillion: 9 }],
+      ]),
+      forms: new Map([["gehört", ["gehören", "hören"]]]),
+    };
+    const sentence = words("Er hat gehört.");
+    expect(findItems(sentence[2]!, often, [verb("gehören"), verb("hören")]).map((v) => v.lemma)).toEqual(["hören", "gehören"]);
+  });
+});
+
 describe("baseWords", () => {
   const base = (text: string, written: string) => baseWords(words(text).find((w) => w.text === written)!, tables);
 

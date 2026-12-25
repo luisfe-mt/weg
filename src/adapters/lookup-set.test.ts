@@ -9,14 +9,14 @@ import sources from "../../data/lookup-set/sources.json";
 import { checkCoverage, type CoverageTables } from "../engine/coverage";
 import { createLemmaSource } from "./lemma-tables";
 
-// Measured on the confirmed words (#101): 457 of 457 counted as known to a
-// learner who has the base word, 438 of 457 given the right base word when the learner lacks it,
-// and 62 counted as known to a learner who knows every base word but theirs. The last is the worst
+// Measured on the confirmed words (#101): 456 of 457 counted as known to a
+// learner who has the base word, 451 of 457 given the right base word when the learner lacks it,
+// and 38 counted as known to a learner who knows every base word but theirs. The last is the worst
 // case there is, and mostly the lenience ADR 0007 chose. A change to the lookup or to data/lemma/
 // may not do worse.
 const MIN_REACHED_SHARE = 0.99;
 const MIN_NAMED_SHARE = 0.95;
-const MAX_WRONGLY_KNOWN = 62;
+const MAX_WRONGLY_KNOWN = 38;
 
 /** The split verbs, and how many are counted as known to a learner who has the verb. */
 const SPLIT_VERBS = 12;
