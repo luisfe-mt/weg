@@ -40,6 +40,16 @@ export const TEXT = {
     en: "This card asks for another word: type that one.",
     es: "Pero esta tarjeta pide otra palabra: escribe esa.",
   },
+  // The card's own adjective in another form (erster): the word itself must not be given away.
+  ownForm: {
+    en: "Correct: that is a form of this word. Now type the basic form, as in the dictionary.",
+    es: "Correcto: es una forma de esta palabra. Ahora escribe la forma básica, la del diccionario.",
+  },
+  // Instead of REASONS.article, which speaks of a noun.
+  adjectiveArticle: {
+    en: "Check that the ending fits the article. The basic form is below.",
+    es: "Revisa que la terminación concuerde con el artículo. Abajo está la forma básica.",
+  },
   correct: { en: "That is the word.", es: "Esa es la palabra." },
   wrong: { en: "That is not the word on this card.", es: "Esa no es la palabra de esta tarjeta." },
   shown: {
