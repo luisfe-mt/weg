@@ -73,6 +73,18 @@ describe("Gate", () => {
     ]);
   });
 
+  it("never takes a transcript without a confidence for a sure one", async () => {
+    const services = await learner();
+    vi.spyOn(services.ai, "transcribe").mockResolvedValue({ text: "Hallo." });
+    render(<Gate services={services} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Start task" }));
+    fireEvent.click(screen.getByRole("button", { name: "Record" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Stop recording" }));
+
+    await screen.findByText("Hallo.");
+    expect((await services.settings.get("gateRun"))!.tasks[speaking!.id]!.recordings![0]!.confidence).toBe("unknown");
+  });
+
   it("keeps the text over closing the app, and the clock has run on", async () => {
     const services = await learner();
     await running(services, writing!.id);
