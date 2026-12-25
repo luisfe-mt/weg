@@ -20,6 +20,7 @@
     "allow-save-recording",
     "allow-save-export",
     "allow-delete-all-data",
+    "allow-restart-app",
     "allow-voice-status",
     "allow-synthesize-speech"
   ]

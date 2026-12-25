@@ -3,6 +3,8 @@
 //! A key is filed under the base URL it was saved for, so changing the provider never sends an
 //! old key to a new address: `ai_request` only finds a key saved for exactly that URL.
 
+use std::path::Path;
+
 use tauri::{AppHandle, Manager, State};
 
 use crate::{net::base_url, wipe};
@@ -67,6 +69,17 @@ fn save(store: &dyn KeyStore, provider: &str, key: &str) -> Result<(), &'static 
     store.set(&account, key).map_err(|_| STORE_FAILED)
 }
 
+/// Lists the address first, for "delete all data".
+fn save_listed(
+    dir: &Path,
+    store: &dyn KeyStore,
+    provider: &str,
+    key: &str,
+) -> Result<(), &'static str> {
+    wipe::remember(dir, &base_url(provider)?)?;
+    save(store, provider, key)
+}
+
 fn has(store: &dyn KeyStore, provider: &str) -> Result<bool, &'static str> {
     let key = store.get(&base_url(provider)?).map_err(|_| STORE_FAILED)?;
     Ok(key.is_some())
@@ -84,8 +97,7 @@ pub fn set_api_key(
     key: String,
 ) -> Result<(), &'static str> {
     let dir = app.path().app_data_dir().map_err(|_| STORE_FAILED)?;
-    wipe::remember(&dir, &base_url(&provider)?)?;
-    save(keys.as_ref(), &provider, &key)
+    save_listed(&dir, keys.as_ref(), &provider, &key)
 }
 
 #[tauri::command]
@@ -154,6 +166,15 @@ pub mod tests {
         delete(&store, PROVIDER).unwrap();
         assert_eq!(has(&store, PROVIDER), Ok(false));
         delete(&store, PROVIDER).unwrap();
+    }
+
+    #[test]
+    fn a_saved_key_has_its_address_listed() {
+        let dir = std::env::temp_dir().join(format!("weg-keys-{}", uuid::Uuid::new_v4()));
+        save_listed(&dir, &FakeKeys::default(), PROVIDER, KEY).unwrap();
+        let list = std::fs::read_to_string(dir.join("key-addresses.json")).unwrap();
+        assert_eq!(list, format!(r#"["{PROVIDER}"]"#));
+        std::fs::remove_dir_all(&dir).unwrap();
     }
 
     #[test]

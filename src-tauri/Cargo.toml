@@ -33,11 +33,15 @@ url = "2"
 uuid = { version = "1", features = ["v4"] }
 # The German voice built into Windows (MIT or Apache-2.0). Tauri already builds this version.
 windows = { version = "0.62", features = ["Media_Core", "Media_SpeechSynthesis", "Storage_Streams"] }
+# The Anki export and the migration tests (MIT). 0.32 is the version that shares its bundled
+# SQLite with tauri-plugin-sql, so the app and the tests use one engine.
+rusqlite = { version = "0.32", features = ["serialize", "backup"] }
+# An .apkg is a zip (MIT). Nothing is compressed, so no feature is needed.
+zip = { version = "2", default-features = false }
+# Anki's ids and checksum (MIT or Apache-2.0). Already in the lock file.
+sha1 = "0.10"
 
 [dev-dependencies]
-# Runs the migrations on an in-memory SQLite in tests (MIT). 0.32 is the version that
-# shares its bundled SQLite with tauri-plugin-sql, so the app and the tests use one engine.
-rusqlite = "0.32"
 # A local HTTP server for the tests of net.rs (MIT).
 mockito = { version = "1", default-features = false }
 # The other end of the certificate test in net.rs.

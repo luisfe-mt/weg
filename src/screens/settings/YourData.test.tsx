@@ -11,7 +11,7 @@ describe("Settings: your data", () => {
     click("Export all data (JSON)");
     expect(await screen.findByText("Saved: weg-data.json")).toBeInTheDocument();
     click("Export words to Anki");
-    expect(await screen.findByText("Saved: weg-anki.txt")).toBeInTheDocument();
+    expect(await screen.findByText("Saved: weg-anki.apkg")).toBeInTheDocument();
     expect(screen.getByText("Cards in the file: 0")).toBeInTheDocument();
   });
 

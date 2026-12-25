@@ -10,9 +10,30 @@ const BITS_PER_SECOND = 32_000;
  * be lost. Recording ends by itself half a MiB earlier, after some 40 minutes.
  */
 const STOP_AT_BYTES = 9.5 * 1024 * 1024;
+/** Sound kept for replaying, about an hour of speech. Older takes are only on disk. */
+const BYTES_KEPT = 16 * 1024 * 1024;
 
-export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): SpeechInput {
+export interface Recorder extends SpeechInput {
+  /** The sound of a recording saved since the app started, so the learner can hear it again. */
+  sound(path: string): Blob | undefined;
+}
+
+export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Recorder {
+  const sounds = new Map<string, Blob>();
+  let bytesKept = 0;
+  const keep = (path: string, sound: Blob) => {
+    sounds.set(path, sound);
+    bytesKept += sound.size;
+    // A Map lists the oldest first. The newest is kept however large it is.
+    for (const [old, blob] of sounds) {
+      if (bytesKept <= BYTES_KEPT || old === path) break;
+      sounds.delete(old);
+      bytesKept -= blob.size;
+    }
+  };
+
   return {
+    sound: (path) => sounds.get(path),
     record: async (kind) => {
       // Rejects when there is no microphone or the learner says no.
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -46,10 +67,12 @@ export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Speech
         throw error;
       }
 
+      let cancelled = false;
       const save = async () => {
         if (recorder.state !== "inactive") recorder.stop();
         await stopped;
-        const bytes = new Uint8Array(await new Blob(chunks).arrayBuffer());
+        const sound = new Blob(chunks, { type: "audio/webm" });
+        const bytes = new Uint8Array(await sound.arrayBuffer());
         const path = await invoke<unknown>("save_recording", bytes, { headers: { kind } }).catch(
           (reason: unknown) => {
             // Rust rejects with { kind }, such as "too_long".
@@ -58,17 +81,27 @@ export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Speech
           },
         );
         if (typeof path !== "string") throw new Error("Recording failed: unknown");
+        keep(path, sound);
         return { path };
       };
       // Letting go of the button twice saves one file. A failed save is forgotten, so that the
       // next `stop` tries again with the same sound.
       let saved: ReturnType<typeof save> | undefined;
       return {
-        stop: () =>
-          (saved ??= save().catch((error: unknown) => {
+        stop: () => {
+          if (cancelled) return Promise.reject(new Error("Recording failed: cancelled"));
+          return (saved ??= save().catch((error: unknown) => {
             saved = undefined;
             throw error;
-          })),
+          }));
+        },
+        cancel: () => {
+          cancelled = true;
+          if (recorder.state !== "inactive") recorder.stop();
+          // Not left to `onstop`: the microphone must be off now.
+          release();
+        },
+        ended: stopped,
       };
     },
   };

@@ -7,7 +7,7 @@ import type { VocabularyItem } from "@/content/types";
 import { getDb } from "@/lib/db";
 import { escapeHtml } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
-import type { DataExport } from "@/ports/data-export";
+import type { DataExport, Leftover } from "@/ports/data-export";
 import type { ProviderSettings } from "@/ports/provider-settings";
 
 /**
@@ -28,7 +28,7 @@ const TABLES = {
   ai_calls: "SELECT * FROM ai_calls",
 };
 
-/** A tab or a line break would end the field. */
+/** One line of HTML: the text is escaped, so it can bring no tags of its own. */
 const field = (text: string) => escapeHtml(text.replace(/\s+/g, " "));
 
 function german(item: VocabularyItem): string {
@@ -68,28 +68,29 @@ export function createDataExport({
     deleteAll: async () => {
       // Windows does not delete a file that is open. If closing fails, Rust names the file as left.
       await closeDb().catch(() => {});
-      return invoke<string[]>("delete_all_data").catch((reason: unknown) => {
+      return invoke<Leftover[]>("delete_all_data").catch((reason: unknown) => {
         throw new Error(String(reason));
       });
     },
+
+    restart: () => invoke("restart_app"),
 
     anki: async (l1: L1) => {
       const cards = await (await db()).select<{ item_id: string; direction: string }[]>(
         "SELECT item_id, direction FROM cards ORDER BY item_id, direction",
       );
       const items = new Map(vocabulary().map((item) => [item.id, item]));
-      const rows = cards.flatMap(({ item_id, direction }) => {
+      const notes = cards.flatMap(({ item_id, direction }) => {
         const item = items.get(item_id);
         if (!item) return [];
         const meaning = field(item.translations[l1].join(", "));
         const word = `${field(german(item))}<br><i>${field(item.example.de)}</i>`;
-        // The first column is the note's identity: importing again updates and does not double.
-        const sides = direction === "production" ? [meaning, word] : [word, meaning];
-        return [[field(`weg-${item_id}-${direction}`), ...sides].join("\t")];
+        const [front, back] = direction === "production" ? [meaning, word] : [word, meaning];
+        // Anki knows the card again by this id, so importing again updates and does not double.
+        return [{ id: `weg-${item_id}-${direction}`, front, back }];
       });
-      const header = ["#separator:tab", "#html:true", "#deck:Weg", "#guid column:1"];
-      const path = await write("anki", [...header, ...rows, ""].join("\n"));
-      return { path, cards: rows.length, skipped: cards.length - rows.length };
+      const path = await write("anki", JSON.stringify(notes));
+      return { path, cards: notes.length, skipped: cards.length - notes.length };
     },
   };
 }

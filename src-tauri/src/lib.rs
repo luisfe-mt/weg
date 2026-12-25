@@ -1,3 +1,4 @@
+mod anki;
 mod audio;
 mod export;
 mod keys;
@@ -39,6 +40,7 @@ pub fn run() {
             audio::save_recording,
             export::save_export,
             wipe::delete_all_data,
+            wipe::restart_app,
             tts::voice_status,
             tts::synthesize_speech,
         ])
@@ -74,6 +76,7 @@ mod tests {
             "save_recording",
             "save_export",
             "delete_all_data",
+            "restart_app",
             "voice_status",
             "synthesize_speech",
             // A plugin's, to see that the app's list did not replace the others.

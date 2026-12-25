@@ -14,6 +14,7 @@ const COMMANDS: &[&str] = &[
     "save_recording",
     "save_export",
     "delete_all_data",
+    "restart_app",
     "voice_status",
     "synthesize_speech",
 ];
