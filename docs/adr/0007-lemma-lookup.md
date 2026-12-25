@@ -78,9 +78,9 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 | Class | Words | Meaning |
 | --- | --- | --- |
 | confirmed | 457 | both sources give the expected base word |
-| one source | 74 | one does; the other does not hold the word or cannot answer |
+| one source | 73 | one does; the other does not hold the word or cannot answer |
 | rule only | 11 | neither can: split verbs and compounds |
-| sources differ | 1 | left out of the measurement: `Deutsch` in "spricht schon gut Deutsch" (noun or adjective) |
+| sources differ | 2 | left out of the measurement: `Deutsch` in "spricht schon gut Deutsch" (noun or adjective) and `ersten` in "den ersten Zug" (`erste` or `erst`; the two agents also disagree) |
 
 - **Split verbs.** No source names the full verb of a split verb. For the treebanks it was joined from the verb and the word they mark `compound:prt`, so these words are `one source` or `rule only`, never confirmed.
 - **Stems.** Morphy files `dieses`, `diesem`, `beiden` and `Etliche` under a stem (`dies`, `beid`, `etlich`), which is no word, so these four rest on the treebanks alone.
@@ -97,8 +97,8 @@ A Node script, `scripts/build-lemma-data.mjs`, builds two plain tables at build 
 
 The first is high partly by construction: a word written as its base word is always found. The third is the worst case possible, not what a learner meets. Its 70 words are: 30 whose own spelling, with either capital, is a base word (`ich` and `Ich`), 31 filed under a second base word (`gehört`), 8 where a later word such as `aus`, `ein` or `zu` is taken for a prefix of an earlier word, and 1 (`liebsten` counting for `gerne`).
 
-**Split verbs, measured on their own** (12 words, whatever their class): 11 are counted as known to a learner who has the full verb, which the test holds; `auseinander` is not in the lookup's prefix list. None is given the full verb as its base word when the learner lacks it, and a learner who knows only the bare verb is counted as knowing 11 of them.
+**Split verbs, measured on their own** (12 words, whatever their class): 11 are counted as known to a learner who has the full verb, which the test holds; `auseinander` is not in the lookup's prefix list. None is given the full verb as its base word when the learner lacks it, and a learner who knows only the bare verb is counted as knowing all 12, which the test holds.
 
 Every wrong result of every measured class is listed with its cause in `data/lookup-set/misses.json`. Fixes are separate tickets.
 
-**Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`. A separate agent then gave the base words without seeing these, which led to `zufrieren`, `gebrauchen` and `erste`, and two sentences were reworded after the review; their new words were checked against the sources only.
+**Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`. A separate agent then gave the base words without seeing these, which led to `zufrieren` and `gebrauchen` and left `ersten` in dispute, and two sentences were reworded after the review; their new words were checked against the sources only.

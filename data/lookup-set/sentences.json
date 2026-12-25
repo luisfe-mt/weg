@@ -268,7 +268,7 @@
     ] },
     { "id": "s26", "level": "B1", "text": "Das gebrauchte Fahrrad war billiger, als wir gedacht hatten.", "words": [
       {"word": "Das", "lemmas": ["der"]},
-      {"word": "gebrauchte", "lemmas": ["gebrauchen"]},
+      {"word": "gebrauchte", "lemmas": ["gebraucht", "gebrauchen"], "why": "A participle used as an adjective: the adjective and the verb are both right."},
       {"word": "Fahrrad", "lemmas": ["Fahrrad"]},
       {"word": "war", "lemmas": ["sein"]},
       {"word": "billiger", "lemmas": ["billig"]},

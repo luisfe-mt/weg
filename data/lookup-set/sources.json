@@ -190,7 +190,7 @@
     "s18:4": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-dev", "gsd-test", "gsd-train", "pud-test"]},
     "s18:5": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-train", "pud-test"]},
     "s18:6": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-dev", "gsd-test", "gsd-train", "pud-test"]},
-    "s18:7": {"class": "one source", "morphy": ["german.dict"], "why": "The other source does not hold this reading."},
+    "s18:7": {"class": "sources differ", "morphy": ["german.dict"], "treebank": ["gsd-dev", "gsd-test", "gsd-train", "pud-test"], "why": "Morphy gives erste and erst, the treebanks erst; the two agents disagree."},
     "s18:8": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-train", "pud-test"]},
     "s18:9": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-dev", "gsd-test", "gsd-train", "pud-test"]},
     "s18:10": {"class": "confirmed", "morphy": ["german.dict"], "treebank": ["gsd-dev", "gsd-test", "gsd-train", "pud-test"]},

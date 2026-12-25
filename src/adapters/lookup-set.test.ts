@@ -22,6 +22,8 @@ const MAX_WRONGLY_KNOWN = 70;
 const SPLIT_VERBS = 12;
 const MIN_SPLIT_REACHED = 11;
 const CONFIRMED_WORDS = 457;
+/** Split verbs counted as known to a learner who has only the bare verb (stehen for aufstehen). */
+const SPLIT_BARE_REACHED = 12;
 
 type Kind = "missed" | "named wrongly" | "wrongly known";
 interface Result {
@@ -30,6 +32,8 @@ interface Result {
   class: string;
   /** A separable verb whose prefix stands later in the sentence. */
   split: boolean;
+  /** Counted as known to a learner who has only the verb without its prefix. */
+  bareEnough: boolean;
   right: boolean;
   namedRight: boolean;
   wronglyKnown: boolean;
@@ -74,11 +78,14 @@ beforeAll(async () => {
       const own = judge(words, i, new Set(entry.lemmas), tables);
       const others = new Set(everything.filter((lemma) => !entry.lemmas.includes(lemma)));
       const nothing = judge(words, i, new Set(), tables);
+      const later = words.slice(i + 1).map((w) => w.toLowerCase());
+      const bare = entry.lemmas.flatMap((l) => later.filter((p) => l.startsWith(p)).map((p) => l.slice(p.length)));
       results.push({
         key,
         word: entry.word,
         class: entries[key]!.class,
         split: entry.kind === "split",
+        bareEnough: entry.kind === "split" && judge(words, i, new Set(bare), tables).known,
         right: own.known || (entry.kind === "name" && own.leftOutAsName),
         namedRight: nothing.leftOutAsName ? entry.kind === "name" : entry.lemmas.includes(nothing.named!),
         wronglyKnown: judge(words, i, others, tables).known,
@@ -122,6 +129,7 @@ describe("the word lookup on the sentence set", () => {
     const split = results.filter((r) => r.split);
     expect(split).toHaveLength(SPLIT_VERBS);
     expect(split.filter((r) => r.right).length).toBeGreaterThanOrEqual(MIN_SPLIT_REACHED);
+    expect(split.filter((r) => r.bareEnough)).toHaveLength(SPLIT_BARE_REACHED);
   });
 
   it("reaches the base word of the confirmed words often enough", () => {
