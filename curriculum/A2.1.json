@@ -12030,7 +12030,7 @@
         "en": "It is Monday lunchtime in the university cafeteria. Your classmate Jonas sits down with you and asks about your weekend. Tell him what you did on Saturday and Sunday, in order, and ask about his weekend too.",
         "es": "Es lunes a mediodía en el comedor de la universidad. Tu compañero Jonas se sienta contigo y te pregunta por tu fin de semana. Cuéntale qué hiciste el sábado y el domingo, en orden, y pregúntale también por el suyo."
       },
-      "situationDe": "Es ist Montagmittag. Du sitzt in der Mensa. Jonas aus deinem Kurs kommt an deinen Tisch und fragt: Wie war dein Wochenende? Erzähl ihm von deinem Wochenende und frag dann: Und wie war es bei dir?",
+      "situationDe": "Es ist Montagmittag. Du sitzt in der Mensa. Jonas aus deinem Kurs kommt an deinen Tisch und fragt: Wie war dein Wochenende? Erzähl ihm: Was hast du am Samstag und dann am Sonntag gemacht? Frag dann: Und wie war es bei dir?",
       "learnerRole": "Studentin oder Student im zweiten Semester",
       "partnerRole": "Jonas, Kommilitone, neugierig und freundlich",
       "register": "du",
@@ -12162,7 +12162,7 @@
         "en": "You have felt ill for three days. You are now in the consulting room of a general practice. The doctor, Dr. Hoffmann, asks what is wrong. Explain your symptoms, say since when you have them and what you have already taken, and find out what you should do. Everything in this practice is invented for the exercise.",
         "es": "Llevas tres días encontrándote mal. Ahora estás en la consulta de un médico de cabecera. La doctora Hoffmann te pregunta qué te pasa. Explica tus síntomas, desde cuándo los tienes y qué has tomado ya, y averigua qué tienes que hacer. Todo lo de esta consulta es inventado para el ejercicio."
       },
-      "situationDe": "Sie sind seit drei Tagen krank. Jetzt sind Sie in der Praxis bei Frau Dr. Hoffmann. Die Ärztin fragt: Was fehlt Ihnen? Erzählen Sie der Ärztin von Ihren Schmerzen und von Ihren Medikamenten. Fragen Sie auch: Was soll ich jetzt machen?",
+      "situationDe": "Sie sind seit drei Tagen krank. Jetzt sind Sie in der Praxis bei Frau Dr. Hoffmann. Die Ärztin fragt: Was fehlt Ihnen? Erzählen Sie: Was tut weh? Seit wann? Was haben Sie schon genommen? Fragen Sie auch: Was soll ich jetzt machen?",
       "learnerRole": "Patientin oder Patient, Studentin oder Student",
       "partnerRole": "Dr. Hoffmann, Ärztin in einer Hausarztpraxis, ruhig und freundlich",
       "register": "Sie",

@@ -29,7 +29,7 @@ describe("band floor", () => {
 describe("the 95% rule for a German situation", () => {
   // Twenty lower-case words, so that none is taken for a name: one unknown word is exactly 95%.
   const words = "a b c d e f g h i j k l m n o p q r s t".split(" ");
-  const data = { lemmas: new Map(), forms: new Map() };
+  const data = { lemmas: new Map([["Wagner", { pos: ["noun"] }]]), forms: new Map() };
   const scenario = { partnerRole: "Frau Wagner, Teamleiterin", situationDe: words.join(" ") };
   const judge = (unknown: number, situationDe = scenario.situationDe) =>
     situationCoverage({ ...scenario, situationDe }, new Set(words.slice(unknown)), data, 0.95);
