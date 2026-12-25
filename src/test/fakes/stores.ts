@@ -1,5 +1,7 @@
 // In-memory versions of the storage ports. They copy on the way in and out, as a database does,
 // so a test cannot pass by changing an object it still holds.
+import type { Clock } from "../../ports/clock";
+import { createFixedClock } from "./clock";
 import type { AiCall, AiCallLog } from "../../ports/ai-call-log";
 import type { Attempt, AttemptStore } from "../../ports/attempt-store";
 import type { Card, CardStore } from "../../ports/card-store";
@@ -55,10 +57,11 @@ export function createReviewLog(cards: CardStore): ReviewLog {
   };
 }
 
-export function createLedgerStore(): LedgerStore {
+export function createLedgerStore(clock: Clock = createFixedClock()): LedgerStore {
   const entries: LedgerEntry[] = [];
   return {
-    append: async (entry) => void entries.push(copy(entry)),
+    append: async (entry) =>
+      void entries.push({ ...copy(entry), day: clock.localDay(new Date(entry.startedAt)).key }),
     list: async (filter) =>
       copy(entries.filter((e) => !filter?.sublevelId || e.sublevelId === filter.sublevelId)).sort((a, b) =>
         a.startedAt.localeCompare(b.startedAt),

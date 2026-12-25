@@ -29,12 +29,18 @@ function problemWith(skill: unknown, startedAt: unknown, seconds: unknown): stri
   return null;
 }
 
+const isDay = (day: unknown) => {
+  const time = typeof day === "string" ? Date.parse(day) : Number.NaN;
+  return !Number.isNaN(time) && new Date(time).toISOString().slice(0, 10) === day;
+};
+
 /** undefined for a row that is left out: one bad row must not stop the Today screen. */
 function toEntry(row: unknown): LedgerEntry | undefined {
   const r = readRow("ledger", row);
-  const { skill, started_at, seconds } = r.values;
-  if (problemWith(skill, started_at, seconds)) return undefined;
+  const { day, skill, started_at, seconds } = r.values;
+  if (!isDay(day) || problemWith(skill, started_at, seconds)) return undefined;
   return {
+    day: r.text("day"),
     startedAt: r.text("started_at"),
     seconds: r.integer("seconds"),
     sublevelId: r.text("sublevel_id"),
@@ -61,7 +67,7 @@ export function createLedgerStore(clock: Clock, db: GetDb = getDb, onDamaged?: O
     },
     list: async (filter) => {
       const rows = await (await db()).select<unknown[]>(
-        `SELECT started_at, seconds, sublevel_id, skill
+        `SELECT day, started_at, seconds, sublevel_id, skill
            FROM ledger WHERE $1 IS NULL OR sublevel_id = $1 ORDER BY started_at, id`,
         [filter?.sublevelId ?? null],
       );

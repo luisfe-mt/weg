@@ -55,13 +55,13 @@ export function grammarIntroducedBy(sublevel: Sublevel, lessons: number): string
  * Whether fewer than 4 of the 6 days before today had writing: with today, that is one week.
  * Today's own writing is left out, so the plan stays the same after the write block is done.
  */
-function isWriteDay(ledger: readonly LedgerEntry[], today: string, clock: Clock): boolean {
+function isWriteDay(ledger: readonly LedgerEntry[], today: string): boolean {
   // Day keys are calendar dates, so counting back in UTC is exact, and keys sort by date.
   const weekStart = new Date(Date.parse(today) - 6 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const days = new Set(
     ledger
       .filter((entry) => entry.skill === "writing")
-      .map((entry) => clock.localDay(new Date(entry.startedAt)).key)
+      .map((entry) => entry.day)
       .filter((day) => day >= weekStart && day < today),
   );
   return days.size < WRITE_DAYS_PER_WEEK;
@@ -127,7 +127,7 @@ export function planSession(input: PlanInput): SessionPlan {
     throw new RangeError(`lessonIndex must be a whole number from 1, not ${lessonIndex}`);
   }
   const day = clock.localDay().key;
-  const task = isWriteDay(history.ledger, day, clock) ? pickWriteTask(input, day) : undefined;
+  const task = isWriteDay(history.ledger, day) ? pickWriteTask(input, day) : undefined;
 
   // Without a write block the others share its time, so the session still lasts as long as set.
   const kinds = ORDER.filter((kind) => kind !== "write" || task);

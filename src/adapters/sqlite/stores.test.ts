@@ -51,7 +51,7 @@ const review: Review = {
   answeredBy: "typed",
   previousState: "new",
 };
-const entry: LedgerEntry = { startedAt: AT, seconds: 60, sublevelId: "A2.2", skill: "srs" };
+const entry: LedgerEntry = { day: "2026-01-15", startedAt: AT, seconds: 60, sublevelId: "A2.2", skill: "srs" };
 const error: ErrorEntry = {
   at: AT,
   source: "coach",
@@ -191,14 +191,21 @@ describe("ledger store", () => {
     await store.append({ ...entry, startedAt, seconds: 59.6 });
     expect(t.calls[0]).toMatchObject({ method: "execute", params: ["2026-01-16", startedAt, 60, "A2.2", "srs"] });
     expect(t.calls[0]?.sql).toMatch(/^INSERT INTO ledger .* VALUES \(\$1, \$2, \$3, \$4, \$5\)$/);
-    expect(await store.list()).toEqual([{ ...entry, startedAt, seconds: 60 }]);
+    expect(await store.list()).toEqual([{ ...entry, day: "2026-01-16", startedAt, seconds: 60 }]);
     expect(t.calls[1]).toMatchObject({ method: "select", params: [null] });
+  });
+
+  it("keeps the day of an entry when the time zone changes", async () => {
+    const t = createTestDb();
+    await createLedgerStore(clock, t.db).append({ ...entry, startedAt: "2026-01-15T23:30:00.000Z" });
+    const inAmerica = createLedgerStore(createFixedClock(undefined, -300), t.db);
+    expect((await inAmerica.list()).map((e) => e.day)).toEqual(["2026-01-16"]);
   });
 
   it("lists oldest first, for one sublevel or all", async () => {
     const t = createTestDb();
     const store = createLedgerStore(clock, t.db);
-    const later = { ...entry, startedAt: LATER };
+    const later = { ...entry, day: clock.localDay(new Date(LATER)).key, startedAt: LATER };
     const other = { ...entry, sublevelId: "B1.1" };
     await store.append(later);
     await store.append(other);
@@ -215,7 +222,7 @@ describe("ledger store", () => {
     expect(await store.list()).toHaveLength(1);
   });
 
-  const good = { started_at: AT, seconds: 60, sublevel_id: "A2.2", skill: "srs" };
+  const good = { day: "2026-01-15", started_at: AT, seconds: 60, sublevel_id: "A2.2", skill: "srs" };
 
   it.each([
     ["an unknown skill", { skill: "chess" }],
@@ -223,6 +230,8 @@ describe("ledger store", () => {
     ["a day that does not exist", { started_at: "2026-02-30T10:00:00.000Z" }],
     ["negative seconds", { seconds: -1 }],
     ["more than a day of seconds", { seconds: MAX_ENTRY_SECONDS + 1 }],
+    ["a stored day that cannot be read", { day: "today" }],
+    ["a stored day that does not exist", { day: "2026-02-30" }],
   ])("leaves out a row with %s", async (_name, change) => {
     const store = createLedgerStore(clock, createRowsDb([{ ...good, ...change }, good]));
     expect(await store.list()).toEqual([entry]);
@@ -507,7 +516,7 @@ describe("malformed rows", () => {
     [
       "ledger",
       (db) => createLedgerStore(createFixedClock(), db).list(),
-      { started_at: AT, seconds: 1, sublevel_id: "A2.2", skill: "srs" },
+      { day: "2026-01-15", started_at: AT, seconds: 1, sublevel_id: "A2.2", skill: "srs" },
       { sublevel_id: [1], seconds: [1.5] },
     ],
     [
