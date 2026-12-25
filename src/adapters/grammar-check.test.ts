@@ -26,8 +26,10 @@ const recorded = {
   ],
 };
 
+const online = { get: async () => undefined };
+
 const answering = (body: unknown) =>
-  createGrammarCheck((async () => (typeof body === "string" ? body : JSON.stringify(body))) as never);
+  createGrammarCheck(online, (async () => (typeof body === "string" ? body : JSON.stringify(body))) as never);
 
 /** The recorded answer with some fields of its one match replaced. */
 const withMatch = (change: Record<string, unknown>) => ({ matches: [{ ...recorded.matches[0], ...change }] });
@@ -35,7 +37,7 @@ const withMatch = (change: Record<string, unknown>) => ({ matches: [{ ...recorde
 describe("grammar check adapter", () => {
   it("sends the text to the Rust command and reads the matches", async () => {
     const invoke = vi.fn(async () => JSON.stringify(recorded));
-    await expect(createGrammarCheck(invoke as never).check(sentence)).resolves.toEqual([
+    await expect(createGrammarCheck(online, invoke as never).check(sentence)).resolves.toEqual([
       {
         offset: 17,
         length: 9,
@@ -82,7 +84,20 @@ describe("grammar check adapter", () => {
   });
 
   it("rejects with the kind of failure", async () => {
-    const check = createGrammarCheck((() => Promise.reject({ kind: "rate_limited" })) as never);
+    const check = createGrammarCheck(online, (() => Promise.reject({ kind: "rate_limited" })) as never);
     await expect(check.check(sentence)).rejects.toThrow("Grammar check failed: rate_limited");
+  });
+});
+
+describe("grammar check in offline mode", () => {
+  it.each([
+    ["is on", async () => true],
+    ["cannot be read", () => Promise.reject(new Error("unreadable"))],
+  ])("sends nothing when the setting %s", async (_name, get) => {
+    const invoke = vi.fn();
+    const check = createGrammarCheck({ get: get as never }, invoke as never);
+
+    await expect(check.check(sentence)).rejects.toThrow();
+    expect(invoke).not.toHaveBeenCalled();
   });
 });
