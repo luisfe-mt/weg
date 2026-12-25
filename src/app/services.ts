@@ -3,9 +3,11 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { createSystemClock } from "@/adapters/clock";
 import { createAiGateway } from "@/adapters/ai/gateway";
+import { createTranscriber } from "@/adapters/ai/transcribe";
 import { createGrammarCheck } from "@/adapters/grammar-check";
 import { createLemmaSource } from "@/adapters/lemma-tables";
 import { createProviderSettings } from "@/adapters/provider-settings";
+import { createRecorder } from "@/adapters/recorder";
 import { createWindowsSpeech } from "@/adapters/speech-tts";
 import { createAiCallLog } from "@/adapters/sqlite/ai-call-log";
 import { createAttemptStore } from "@/adapters/sqlite/attempt-store";
@@ -62,9 +64,11 @@ export function createServices({
   const damaged = new Set<string>();
   const onDamaged = (table: string) => void damaged.add(table);
   const settings = createSettingsStore(db, onDamaged);
-  const speech = createWindowsSpeech(invoke);
-  const ai = createAiGateway({ callLog: createAiCallLog(db), settings, invoke, now: () => clock.now() });
-  const notYet = () => Promise.reject(new Error("Recording is not built yet (#44)"));
+  const recorder = createRecorder(invoke);
+  const speech = createWindowsSpeech(invoke, recorder.sound);
+  const callLog = createAiCallLog(db);
+  const ai = createAiGateway({ callLog, settings, invoke, now: () => clock.now() });
+  const { transcribe } = createTranscriber({ callLog, settings, invoke, now: () => clock.now() });
   return {
     damaged: () => [...damaged].sort(),
     clock,
@@ -78,9 +82,9 @@ export function createServices({
     gates: createGateStore(db, onDamaged),
     known: createKnownLemmas(db),
     lemmas: createLemmaSource(),
-    ai: { complete: ai.complete, transcribe: notYet },
+    ai: { complete: ai.complete, transcribe },
     provider: createProviderSettings(invoke),
     grammarCheck: createGrammarCheck(invoke),
-    speech: { ...speech, record: notYet },
+    speech: { ...speech, record: recorder.record },
   };
 }

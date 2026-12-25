@@ -63,6 +63,11 @@ export const TEXT = {
     en: "“unsure”: the Coach and LanguageTool did not both confirm this. Check it yourself.",
     es: "«unsure» (dudoso): el Coach y LanguageTool no lo han confirmado los dos. Compruébalo tú.",
   },
+  atStart: { en: "At the start of your text.", es: "Al principio de tu texto." },
+  checkStopped: {
+    en: "The check of your text was stopped. Submit your text again to have it checked.",
+    es: "Se ha parado la revisión. Envía tu texto otra vez para que se revise.",
+  },
   leaveOut: { en: "Leave these words out.", es: "Quita estas palabras." },
   noFix: { en: "No fix is suggested.", es: "No se propone ninguna solución." },
   textNotSaved: {
@@ -77,6 +82,10 @@ export const TEXT = {
   finishAnyway: {
     en: "Your text is not saved. Press “Finish block” again to finish without it.",
     es: "Tu texto no está guardado. Pulsa «Finish block» otra vez para terminar sin él.",
+  },
+  finishPracticeAnyway: {
+    en: "Your text is not saved. Press “Finish practice” again to finish without it.",
+    es: "Tu texto no está guardado. Pulsa «Finish practice» otra vez para terminar sin él.",
   },
   pausedNotSaved: {
     en: "Your text could not be saved. Press “Resume” and copy it before you leave.",
