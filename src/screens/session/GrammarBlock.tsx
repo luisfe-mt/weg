@@ -1,7 +1,7 @@
 import { useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { Explanation as Text, GrammarPoint } from "@/content/types";
-import { drillSet, type DrillCheck } from "@/engine/drills";
+import { drillSet, isLoggedToday, type DrillCheck } from "@/engine/drills";
 import { DrillForm } from "./grammar/DrillForm";
 import { Explanation } from "./grammar/Explanation";
 import { Feedback } from "./grammar/Feedback";
@@ -35,6 +35,8 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
   const [check, setCheck] = useState<DrillCheck>();
   const [right, setRight] = useState(0);
   const [saveError, setSaveError] = useState<string>();
+  /** What was in the error log before this visit. Unread, it keeps no mistake from being logged. */
+  const [earlier] = useState(() => services.errors.list().catch(() => []));
 
   if (!grammar) {
     return (
@@ -65,7 +67,10 @@ export function GrammarBlock({ grammar, earlierGrammar, seed, l1, services, onDo
     if (result.verdict === "correct") setRight((n) => n + 1);
     // Stored at once, so that leaving the session loses nothing.
     else if (result.error) {
-      services.errors.add([result.error]).catch((e: unknown) => setSaveError(String(e)));
+      const { error } = result;
+      earlier
+        .then((log) => (isLoggedToday(error, log, services.clock) ? undefined : services.errors.add([error])))
+        .catch((e: unknown) => setSaveError(String(e)));
     }
   }
 

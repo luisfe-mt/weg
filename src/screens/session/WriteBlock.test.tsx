@@ -137,6 +137,98 @@ function inSession(over: Partial<Services> = {}) {
 const NOT_SAVED = /No se ha podido guardar tu texto/;
 const FINISH_ANYWAY = /Pulsa «Finish block» otra vez/;
 
+describe("WriteBlock: after closing the app", () => {
+  /** A first visit on the given services, then a new one as after closing: nothing is cleaned up. */
+  async function reopen(first: ReturnType<typeof setup>) {
+    await soon();
+    first.container.remove();
+    return setup({}, { services: first.services });
+  }
+
+  it("has the text that was typed, saved or not", async () => {
+    const first = setup();
+    await soon();
+    type("Ich kann nicht");
+    await soon();
+    await reopen(first);
+    await soon();
+    expect(field().value).toBe("Ich kann nicht");
+  });
+
+  it("shows the hints again, logs nothing more, and counts the resubmit as before", async () => {
+    const first = setup();
+    await soon();
+    await submit(TEXT);
+    await soon();
+    const logged = (await first.services.errors.list()).length;
+    expect(logged).toBeGreaterThan(0);
+    const calls = vi.spyOn(first.services.ai, "complete");
+    const second = await reopen(first);
+    await soon();
+    expect(screen.getByRole("heading", { name: "Feedback" })).toBeInTheDocument();
+    expect(items()).toHaveLength(2);
+    expect(screen.getByRole("button", { name: /^Submit again/ })).toBeInTheDocument();
+    // The same text is not sent again.
+    await submit();
+    expect(calls).not.toHaveBeenCalled();
+    // The one resubmit: the text is checked, logs nothing more, and the box closes.
+    (first.services.ai as ScriptedAiGateway).complete = coach([ORDER]).complete;
+    await submit(`${TEXT} Danke.`);
+    await soon();
+    expect((await first.services.errors.list())).toHaveLength(logged);
+    expect(screen.queryByRole("button", { name: /Ctrl\+Enter/ })).not.toBeInTheDocument();
+    second.container.remove();
+    setup({}, { services: first.services });
+    await soon();
+    expect(field()).toHaveAttribute("readonly");
+    expect(screen.queryByRole("button", { name: /Ctrl\+Enter/ })).not.toBeInTheDocument();
+  });
+
+  it("keeps the fixes shown, and tells the truth in the summary", async () => {
+    const first = setup();
+    await soon();
+    await submit(TEXT);
+    await press("Show fixes");
+    const second = await reopen(first);
+    await soon();
+    expect(screen.getByRole("heading", { name: "Fixes" })).toBeInTheDocument();
+    await press("Finish block");
+    expect(second.onDone).toHaveBeenCalledWith("10 words, 2 corrections");
+  });
+
+  it("goes by the stored texts when the state cannot be read", async () => {
+    const services = createFakeServices();
+    await services.attempts.save({ at: "2026-01-15T08:00:00.000Z", sublevelId: sublevel.id, kind: "writing", taskId: task.id, response: "Alt", feedback: null });
+    services.settings.get = () => Promise.reject(new Error("damaged"));
+    setup({}, { services });
+    await soon();
+    expect(field().value).toBe("Alt");
+  });
+
+  it.each([
+    ["of another day", { day: "2026-01-14" }],
+    ["of another task", { taskId: "another" }],
+    ["of another sublevel", { sublevelId: "A2.1" }],
+  ])("shows nothing %s", async (_name, over) => {
+    const services = createFakeServices();
+    const state = { day: "2026-01-15", sublevelId: sublevel.id, taskId: task.id, at: "2026-01-15T08:00:00.000Z", draft: "Alt", checks: 0, revealed: false, logged: false };
+    await services.settings.set("writing", { ...state, ...over });
+    setup({}, { services });
+    await soon();
+    expect(field().value).toBe("");
+  });
+
+  it("warns while what is typed cannot be kept", async () => {
+    const services = createFakeServices();
+    services.settings.set = () => Promise.reject(new Error("disk full"));
+    setup({}, { services });
+    await soon();
+    type("Neu");
+    await soon();
+    expect(page()).toContain("Ahora no se puede guardar lo que escribes.");
+  });
+});
+
 describe("WriteBlock: what was written on an earlier visit today", () => {
   const earlier = async (over: Partial<Parameters<Services["attempts"]["save"]>[0]> = {}) => {
     const attempts = createFakeServices().attempts;

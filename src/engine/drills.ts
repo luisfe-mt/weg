@@ -109,6 +109,21 @@ function requiredCommas(answer: string): number[] {
 }
 
 /** `say` drills are checked like the others: the learner types until there is speech input. */
+/**
+ * Whether the log already has this mistake from today. A session left in the grammar block starts
+ * the same drills again, and one mistake must not be practised as two.
+ */
+export function isLoggedToday(error: ErrorEntry, log: readonly ErrorEntry[], clock: Clock): boolean {
+  const today = clock.localDay().key;
+  return log.some(
+    (e) =>
+      e.source === "drill" &&
+      e.grammarPointId === error.grammarPointId &&
+      e.right === error.right &&
+      clock.localDay(new Date(e.at)).key === today,
+  );
+}
+
 export function checkDrill(drill: PointDrill, answer: string, clock: Clock): DrillCheck {
   const preferred = drill.answers[0]!; // the schema asks for at least one
   const typed = normaliseAnswer(answer);

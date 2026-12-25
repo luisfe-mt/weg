@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { getSublevel } from "@/content/curriculum";
@@ -334,6 +334,71 @@ describe("Session", () => {
       await vi.waitFor(() => expect(screen.queryByText(said[lang]) !== null).toBe((shown as readonly string[]).includes(lang)));
     }
     expect(screen.getByRole("alert")).toHaveTextContent("boom");
+  });
+
+  it.each([
+    ["en", "What you have done today is kept"],
+    ["es", "Lo que has hecho hoy se guarda"],
+  ] as const)("says before leaving that the day's work is kept (%s)", (l1, sentence) => {
+    render(<Session lesson={{ ...fakeLesson(), l1 }} services={createFakeServices()} onExit={() => {}} />);
+    click("Pause (Esc)");
+    expect(screen.getByRole("region", { name: "Paused" })).toHaveTextContent(sentence);
+  });
+
+  it("lists every block of the day at the end, also those from before a Resume", async () => {
+    const services = createFakeServices();
+    const first = render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    finishAndContinue();
+    await settled(services);
+    first.unmount();
+    await settled(services);
+    const progress = await services.settings.get("sessionProgress");
+    expect(progress?.summaries).toEqual({ "0": "srs finished" });
+    // The second block has no stored line, as one finished with an earlier version.
+    const lesson = { ...fakeLesson(["srs", "grammar"]), progress };
+    render(<Session lesson={lesson} services={services} onExit={() => {}} />);
+    click("Hand over lines");
+    for (let block = 2; block < 5; block++) finishAndContinue();
+    expect(within(screen.getByRole("list")).getAllByRole("listitem").map((item) => item.textContent)).toEqual([
+      "Words: srs finished",
+      "Grammar: done",
+      "Reading: input finished",
+      "Speaking: speak finished",
+      "Writing: write finished",
+    ]);
+  });
+
+  it("keeps the open visit while the block runs, and none after it", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    clock.advance(60_000);
+    click("Pause (Esc)");
+    await vi.waitFor(async () => expect((await services.settings.get("openVisit"))?.stretches).toHaveLength(1));
+    expect(await services.settings.get("openVisit")).toMatchObject({ kind: "srs", plannedMinutes: 10, needsConnection: false });
+    click("Resume");
+    click("Finish block");
+    await settled(services);
+    expect(await services.settings.get("openVisit")).toBeNull();
+  });
+
+  it("notes on the open visit that a block without a text has done nothing", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson(["srs", "grammar"])} services={services} onExit={() => {}} />);
+    await vi.waitFor(async () =>
+      expect(await services.settings.get("openVisit")).toMatchObject({ kind: "input", needsConnection: true }),
+    );
+  });
+
+  it("has a block's closing line saved as soon as it is finished, before Continue", async () => {
+    const services = createFakeServices();
+    render(<Session lesson={fakeLesson()} services={services} onExit={() => {}} />);
+    click("Finish block");
+    await settled(services);
+    expect(await services.settings.get("sessionProgress")).toMatchObject({
+      blockIndex: 1,
+      summaries: { "0": "srs finished" },
+    });
   });
 
   it("can be left from the pause screen", () => {

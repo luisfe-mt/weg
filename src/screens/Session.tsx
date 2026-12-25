@@ -25,6 +25,11 @@ const NO_LESSON = {
   },
 };
 
+const KEPT = {
+  en: "What you have done today is kept, and you can go on from Today. A block you have not finished may start again from its beginning.",
+  es: "Lo que has hecho hoy se guarda y puedes seguir desde Today. Un bloque sin terminar puede empezar otra vez desde el principio.",
+};
+
 /** A held Enter key must not press the button that has just appeared under it. */
 function ignoreRepeat(event: ReactKeyboardEvent) {
   if (event.repeat) event.preventDefault();
@@ -85,8 +90,10 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     const open = blocks.findIndex((b) => !b.done);
     return open === -1 ? blocks.length : open;
   });
-  /** Summary lines of the blocks finished in this run, by block index. */
-  const [lines, setLines] = useState<Record<number, string>>({});
+  /** Summary lines of the finished blocks, by block index, also those from before a Resume. */
+  const [lines, setLines] = useState<Record<string, string>>(
+    () => (lesson.progress?.day === lesson.plan.day && lesson.progress.summaries) || {},
+  );
   const [shadowLines, setShadowLines] = useState(lesson.shadowLines);
   const [paused, setPaused] = useState(false);
   const focusBeforePause = useRef<HTMLElement | null>(null);
@@ -101,6 +108,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     paused,
     shadowLines,
     canSpeak: speak.lines?.length !== 0,
+    summaries: lines,
   });
 
   // The reading block keeps the first function it is given, so this one must not change.
@@ -143,7 +151,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     paused,
     secondsDone: resumed && resumed.blockIndex === index ? resumed.secondsDone : 0,
     onDone: (summary) => {
-      visit.done();
+      visit.done(summary);
       setLines((all) => ({ ...all, [index]: summary }));
     },
   };
@@ -210,6 +218,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
                     Leave session
                   </Button>
                 </div>
+                <p lang={lesson.l1}>{KEPT[lesson.l1]}</p>
               </section>
             )}
             {line === undefined ? (
@@ -237,7 +246,10 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
           <>
             <h1 className="text-3xl font-semibold tracking-tight">Session done</h1>
             <ul className="flex flex-col gap-2 text-lg">
-              {blocks.map((b, i) => lines[i] !== undefined && <li key={i}>{`${BLOCK_TITLES[b.kind]}: ${lines[i]}`}</li>)}
+              {/* A session begun with an earlier version has no line for what was finished then. */}
+              {blocks.map((b, i) => (
+                <li key={i}>{`${BLOCK_TITLES[b.kind]}: ${lines[i] ?? "done"}`}</li>
+              ))}
             </ul>
             <Button
               size="lg"
