@@ -93,3 +93,19 @@ describe("Anki export", () => {
     expect(t.written[0]!.contents).toContain("\tpiso, apartamento\t");
   });
 });
+
+describe("delete all", () => {
+  it("closes the database before Rust deletes it, and passes on what is left", async () => {
+    const steps: string[] = [];
+    const data = createDataExport({
+      provider: createFakeProviderSettings(),
+      closeDb: async () => void steps.push("close"),
+      invoke: (async (command: string) => {
+        steps.push(command);
+        return ["The file weg.db"];
+      }) as never,
+    });
+    expect(await data.deleteAll()).toEqual(["The file weg.db"]);
+    expect(steps).toEqual(["close", "delete_all_data"]);
+  });
+});

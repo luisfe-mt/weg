@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Services } from "@/screens/session/types";
+import { DeleteAll } from "./DeleteAll";
 
 const TEXT = {
   about: {
@@ -69,6 +70,7 @@ export function YourData({ services, l1 }: { services?: Services; l1?: L1 }) {
           <p>{result.error}</p>
         </div>
       )}
+      <DeleteAll data={data} l1={l1} />
     </section>
   );
 }

@@ -3,9 +3,9 @@
 //! A key is filed under the base URL it was saved for, so changing the provider never sends an
 //! old key to a new address: `ai_request` only finds a key saved for exactly that URL.
 
-use tauri::State;
+use tauri::{AppHandle, Manager, State};
 
-use crate::net::base_url;
+use crate::{net::base_url, wipe};
 
 /// The name Weg's entries carry in the Credential Manager.
 const SERVICE: &str = "io.github.luisfe-mt.weg";
@@ -78,10 +78,13 @@ fn delete(store: &dyn KeyStore, provider: &str) -> Result<(), &'static str> {
 
 #[tauri::command]
 pub fn set_api_key(
+    app: AppHandle,
     keys: State<'_, Keys>,
     provider: String,
     key: String,
 ) -> Result<(), &'static str> {
+    let dir = app.path().app_data_dir().map_err(|_| STORE_FAILED)?;
+    wipe::remember(&dir, &base_url(&provider)?)?;
     save(keys.as_ref(), &provider, &key)
 }
 

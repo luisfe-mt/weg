@@ -42,11 +42,13 @@ export function createDataExport({
   db = getDb,
   invoke = tauriInvoke,
   vocabulary = () => listSublevels().flatMap((sublevel) => sublevel.vocabulary),
+  closeDb = async () => void (await (await getDb()).close()),
 }: {
   provider: ProviderSettings;
   db?: GetDb;
   invoke?: typeof tauriInvoke;
   vocabulary?: () => VocabularyItem[];
+  closeDb?: () => Promise<void>;
 }): DataExport {
   const write = (kind: "json" | "anki", contents: string) =>
     invoke<string>("save_export", { kind, contents }).catch((reason: unknown) => {
@@ -61,6 +63,14 @@ export function createDataExport({
       for (const [name, sql] of Object.entries(TABLES)) tables[name] = await connection.select(sql);
       const providerAddress = (await provider.getProvider()) ?? null;
       return write("json", JSON.stringify({ app: "Weg", providerAddress, tables }, null, 2));
+    },
+
+    deleteAll: async () => {
+      // Windows does not delete a file that is open. If closing fails, Rust names the file as left.
+      await closeDb().catch(() => {});
+      return invoke<string[]>("delete_all_data").catch((reason: unknown) => {
+        throw new Error(String(reason));
+      });
     },
 
     anki: async (l1: L1) => {

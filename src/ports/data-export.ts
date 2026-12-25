@@ -9,4 +9,9 @@ export interface DataExport {
    * cards of words the course no longer has; they are in the JSON export.
    */
   anki(l1: L1): Promise<{ path: string; cards: number; skipped: number }>;
+  /**
+   * Removes the database, recordings, models and saved API keys. Exported files stay. Resolves to
+   * what could not be removed; when that is nothing, the app restarts.
+   */
+  deleteAll(): Promise<string[]>;
 }
