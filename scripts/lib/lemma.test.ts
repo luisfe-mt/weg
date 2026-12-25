@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error -- plain Node module shared with the content scripts; it has no type declarations.
-import { candidates, coverage, parseForms, parseFrequency, rankOf, tokenize, UNRANKED } from "./lemma.mjs";
+import { candidates, coverage, otherSeparableVerbs, parseForms, parseFrequency, rankOf, tokenize, UNRANKED } from "./lemma.mjs";
 
 // A tiny table in the shape of data/lemma/, so the test needs no data files.
 const data = {
@@ -77,5 +77,19 @@ describe("coverage", () => {
   it("accepts an inflected form of a taught word the tables lack", () => {
     const withCompound = new Set([...known, "Mietvertrag"]);
     expect(coverage("Die Mietvertrags ist da.", withCompound, data).unknown).toEqual(["da"]);
+  });
+});
+
+describe("otherSeparableVerbs", () => {
+  it("names the longer verb a sentence splits", () => {
+    expect(otherSeparableVerbs("Ich rufe dich an.", "rufen", data)).toEqual(["anrufen"]);
+  });
+
+  it("finds one the tables lack", () => {
+    expect(otherSeparableVerbs("Ich rufe dich zu.", "rufen", data)).toEqual(["zurufen"]);
+  });
+
+  it("stays quiet where no prefix ends the clause", () => {
+    expect(otherSeparableVerbs("Ich rufe an der Wohnung.", "rufen", data)).toEqual([]);
   });
 });
