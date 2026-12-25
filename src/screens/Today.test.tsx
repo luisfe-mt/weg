@@ -255,6 +255,16 @@ describe("the weekly conversation on Today", () => {
 
     const partner = await screen.findByRole("region", { name: "For your partner" });
     expect(partner).toHaveAttribute("lang", "de");
+    expect(within(partner).getByRole("heading", { name: "For your partner" })).toHaveAttribute("lang", "en");
+    for (const [lang, start, rest] of [
+      ["en", "tell them which role they play", "their first line, and the facts in the list are theirs"],
+      ["es", "dile qué papel tiene", "lo primero que dice, y los datos de la lista son los suyos"],
+    ]) {
+      const line = screen.getByText(new RegExp(start!), { selector: "p" });
+      expect(line).toHaveAttribute("lang", lang);
+      expect(line).toHaveTextContent(scenario.partnerRole);
+      expect(line).toHaveTextContent(rest!);
+    }
     expect(within(partner).getByText(scenario.partnerRole)).toBeInTheDocument();
     expect(within(partner).getByText(scenario.partnerFacts![0]!)).toBeInTheDocument();
     // Both languages until one is chosen.
@@ -263,9 +273,15 @@ describe("the weekly conversation on Today", () => {
       expect(screen.getByText(scenario.goals[0]![lang])).toBeInTheDocument();
     }
 
+    const status = screen.getByRole("status");
+    expect(status).toBeEmptyDOMElement();
+    screen.getByRole("button", DONE).focus();
     fireEvent.click(screen.getByRole("button", DONE));
     expect(await screen.findByText("This week's conversation is done.")).toBeInTheDocument();
-    expect(screen.getByText("Weekly conversation: done")).toBeInTheDocument();
+    // The same live region, so that the text is announced.
+    expect(status).toHaveTextContent("This week's conversation is done.");
+    const title = screen.getByRole("heading", { name: "Weekly conversation: done" });
+    expect(title.closest("summary")).toHaveFocus();
     expect(screen.queryByRole("button", DONE)).not.toBeInTheDocument();
     // The hours are read again: 1 h and 30 min of 100.
     expect((await services.ledger.list()).filter((e) => e.skill === "mensch")).toMatchObject([

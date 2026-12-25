@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { listSublevels } from "@/content/curriculum";
 import { conversationEntry, weeklySlot } from "@/engine/mensch";
@@ -11,9 +11,18 @@ const TEXT = {
     en: "Once a week, talk in German for 30 minutes with a person, for example a tandem partner or a tutor. Weg cannot find that person for you. If a week does not work out, nothing happens.",
     es: "Una vez a la semana, habla en alemán 30 minutos con una persona, por ejemplo en un tándem o con un profesor particular. Weg no puede buscarte a esa persona. Si una semana no puede ser, no pasa nada.",
   },
-  partner: {
-    en: "Show your partner the German part below. Weg does not record or listen to the conversation.",
-    es: "Enseña a la otra persona la parte en alemán de abajo. Weg no graba ni escucha la conversación.",
+  // Said by the learner while the German part has no headings of its own: around the partner's role.
+  handOver: {
+    en: "Show your partner the German part below and tell them which role they play:",
+    es: "Enseña a la otra persona la parte en alemán de abajo y dile qué papel tiene:",
+  },
+  handOverRest: {
+    en: "The sentence in quotation marks is their first line, and the facts in the list are theirs.",
+    es: "La frase entre comillas es lo primero que dice, y los datos de la lista son los suyos.",
+  },
+  notRecorded: {
+    en: "Weg does not record or listen to the conversation.",
+    es: "Weg no graba ni escucha la conversación.",
   },
   adds: {
     en: "“Done” adds 30 minutes to your hours. It cannot be undone.",
@@ -46,6 +55,7 @@ export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: 
   const [open, setOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
+  const summary = useRef<HTMLElement>(null);
 
   const sublevel = listSublevels().find((s) => s.id === sublevelId);
   const slot = sublevel && weeklySlot(sublevel, entries, clock);
@@ -68,6 +78,8 @@ export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: 
       const entry = conversationEntry(sublevelId, await ledger.list(), clock);
       if (entry) await ledger.append(entry);
       onSaved();
+      // The button is about to go, and the keyboard must not be left nowhere.
+      summary.current?.focus();
     } catch {
       setFailed(true);
     }
@@ -76,12 +88,13 @@ export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: 
 
   return (
     <details className="rounded-lg border p-4" onToggle={(e) => setOpen(e.currentTarget.open)}>
-      <summary className="cursor-pointer text-lg font-semibold">
-        {done ? "Weekly conversation: done" : "Weekly conversation"}
+      <summary ref={summary} className="cursor-pointer text-lg font-semibold">
+        <h2 className="inline">{done ? "Weekly conversation: done" : "Weekly conversation"}</h2>
       </summary>
       {open && (
         <div className="mt-3 flex flex-col items-start gap-4">
-          {done && <div role="status">{explain("done")}</div>}
+          {/* There before its text, so that a screen reader announces it. */}
+          <div role="status">{done && explain("done")}</div>
           <div>{explain("about")}</div>
           {langs.map((lang) => (
             <section key={lang} lang={lang} className="flex flex-col gap-2">
@@ -94,10 +107,20 @@ export function MenschCard({ sublevelId, entries, clock, ledger, l1, onSaved }: 
               </ul>
             </section>
           ))}
-          <div>{explain("partner")}</div>
+          <div>
+            {langs.map((lang) => (
+              <p key={lang} lang={lang}>
+                {TEXT.handOver[lang]} <span lang="de">„{scenario.partnerRole}“</span>. {TEXT.handOverRest[lang]}
+              </p>
+            ))}
+            {explain("notRecorded")}
+          </div>
           {/* German only, and only sentences from curriculum/: this part is read by the partner. */}
-          <section lang="de" aria-label="For your partner" className="flex flex-col gap-2 border-l-4 pl-4 text-lg">
-            <h3 className="font-semibold">{scenario.partnerRole}</h3>
+          <section lang="de" aria-labelledby="mensch-partner" className="flex flex-col gap-2 border-l-4 pl-4 text-lg">
+            <h3 id="mensch-partner" lang="en" className="text-base text-muted-foreground">
+              For your partner
+            </h3>
+            <p className="font-semibold">{scenario.partnerRole}</p>
             <p>
               {scenario.learnerRole} · {scenario.register}
             </p>
