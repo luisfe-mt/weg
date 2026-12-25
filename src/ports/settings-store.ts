@@ -16,6 +16,8 @@ export interface Settings {
   /** The visit to a block that has not been booked yet; null when there is none. */
   openVisit: OpenVisit | null;
   writing: WritingState;
+  /** The same for the Write screen, so that practice never replaces the session's state. */
+  practiceWriting: WritingState;
   /** specVersion last seen per sublevel id. */
   specVersionsSeen: Record<string, number>;
 }

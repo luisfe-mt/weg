@@ -1,6 +1,7 @@
 // The time of one practice task, booked under `writing`. Not the session's useBlockVisit: that one
 // also moves the daily session on, which extra practice must not do.
 import { useEffect, useState } from "react";
+import type { LedgerEntry } from "@/ports/ledger-store";
 import { blockEntry } from "@/engine/ledger";
 import { createStopwatch, HEARTBEAT_MS } from "@/engine/stopwatch";
 import { record } from "../session/record";
@@ -8,6 +9,8 @@ import type { Services } from "../session/types";
 
 export function useWritingVisit(services: Services, sublevelId: string, plannedMinutes: number) {
   const [failed, setFailed] = useState(false);
+  /** The ledger's limit is reached: more time here adds nothing. */
+  const [full, setFull] = useState(false);
 
   useEffect(() => {
     const watch = createStopwatch(services.clock);
@@ -18,8 +21,27 @@ export function useWritingVisit(services: Services, sublevelId: string, plannedM
       plannedMinutes,
       needsConnection: false,
     });
+    let ledger: LedgerEntry[] | undefined;
+    // Asked of the engine's own rule: would one more second of writing still be booked?
+    const look = () => {
+      if (!ledger) return;
+      const now = services.clock.now();
+      const stretches = [...watch.stretches(), { from: now.toISOString(), to: new Date(now.getTime() + 1000).toISOString() }];
+      const attempts = [{ at: stretches.at(-1)!.to, kind: "writing" as const, sublevelId }];
+      const entry = blockEntry({ ...visit(), stretches, attempts, ledger }, services.clock);
+      setFull((entry?.seconds ?? 0) <= watch.seconds());
+    };
+    services.ledger.list({ sublevelId }).then(
+      (entries) => {
+        ledger = entries;
+        look();
+      },
+      // Not knowing is no reason to say that nothing counts.
+      () => {},
+    );
     // Saved as it goes: closing the window runs no code, and the next start books it from this.
     const keep = () => {
+      look();
       const now = visit();
       record(services, () => services.settings.set("openVisit", now), "openVisit").then(
         () => setFailed(false),
@@ -61,5 +83,5 @@ export function useWritingVisit(services: Services, sublevelId: string, plannedM
     };
   }, [services, sublevelId, plannedMinutes]);
 
-  return failed;
+  return { failed, full };
 }

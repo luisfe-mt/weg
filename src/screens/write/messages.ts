@@ -21,8 +21,8 @@ export const TEXT = {
     es: "Todavía no has elegido un subnivel, así que estas son las tareas de A2.2. Puedes elegirlo en Placement.",
   },
   about: {
-    en: "Extra practice outside your daily session. A task you write here is not offered again in the session.",
-    es: "Práctica extra fuera de tu sesión diaria. Una tarea que escribas aquí no vuelve a salir en la sesión.",
+    en: "Extra practice outside your daily session. Today's session keeps its own task. From tomorrow it takes tasks you have not written first, and once all are written they come round again.",
+    es: "Práctica extra fuera de tu sesión diaria. La sesión de hoy conserva su tarea. A partir de mañana usa primero las tareas que no has escrito, y cuando estén todas escritas vuelven a salir.",
   },
   gate: {
     en: "This is the form of the writing task in the gate, for practice only. The gate's own task stays hidden until the gate. Nothing you write here counts as a gate result.",
@@ -31,6 +31,18 @@ export const TEXT = {
   allDone: {
     en: "You have written every practice task of this sublevel.",
     es: "Has escrito todas las tareas de práctica de este subnivel.",
+  },
+  onlyToday: {
+    en: "The only task left is today's, which waits for you in your daily session.",
+    es: "La única tarea que queda es la de hoy, que te espera en tu sesión diaria.",
+  },
+  notTaught: {
+    en: "Uses grammar you have not had yet.",
+    es: "Usa gramática que todavía no has visto.",
+  },
+  timeFull: {
+    en: "Your writing time for a task of this length no longer counts today: the limit is reached. You can still practise.",
+    es: "Hoy ya no cuenta más tiempo de escritura para una tarea de esta duración: se ha alcanzado el límite. Puedes seguir practicando.",
   },
   timeNotSaved: {
     en: "Your writing time could not be saved right now.",

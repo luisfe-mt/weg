@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { listSublevels } from "@/content/curriculum";
 import type { Sublevel, WriteTask } from "@/content/types";
-import { currentSublevel, isWritten } from "@/engine/lesson";
+import { currentSublevel, isWritten, todaysLesson } from "@/engine/lesson";
+import { grammarIntroducedBy } from "@/engine/planner";
 import type { L1 } from "@/ports/ai-gateway";
 import { record, settled } from "./session/record";
 import { recover } from "./session/recover";
@@ -14,22 +15,43 @@ interface Loaded {
   sublevel: Sublevel;
   chosen: boolean;
   l1?: L1;
-  /** The tasks not yet written. */
+  /** The tasks not yet written, without the one today's session asks for. */
   open: WriteTask[];
+  /** Today's session asks for a task that is not yet written. */
+  todayOpen: boolean;
+  /** Ids of open tasks that use grammar not taught yet. */
+  ahead: Set<string>;
 }
 
 async function load(services: Services): Promise<Loaded> {
   // What a closed window cut off, here or in the session, is put right before anything overwrites it.
   await record(services, () => recover(services));
   await settled(services);
-  const [storedId, l1] = await Promise.all([
+  const [storedId, l1, dailyMinutes, progress, ledger] = await Promise.all([
     services.settings.get("currentSublevelId"),
     services.settings.get("explanationLanguage"),
+    services.settings.get("dailyMinutes"),
+    services.settings.get("sessionProgress"),
+    services.ledger.list(),
   ]);
   const sublevel = currentSublevel(listSublevels(), storedId);
   const attempts = await services.attempts.list({ sublevelId: sublevel.id, kind: "writing" });
   const done = new Set(attempts.filter(isWritten).map((a) => a.taskId));
-  return { sublevel, chosen: storedId !== undefined, l1, open: sublevel.writeTasks.filter((t) => !done.has(t.id)) };
+  const today = todaysLesson({ sublevel, clock: services.clock, dailyMinutes, ledger, progress, attempts });
+  const planned = today.plan.writeTaskId;
+  const unwritten = sublevel.writeTasks.filter((t) => !done.has(t.id));
+  const open = unwritten.filter((t) => t.id !== planned);
+  // Today's grammar point counts as taught, as it does for the session's choice of task.
+  const taught = new Set(grammarIntroducedBy(sublevel, today.plan.lessonIndex));
+  const here = new Set(sublevel.grammar.map((point) => point.id));
+  return {
+    sublevel,
+    chosen: storedId !== undefined,
+    l1,
+    open,
+    todayOpen: open.length < unwritten.length,
+    ahead: new Set(open.filter((t) => t.grammar.some((id) => here.has(id) && !taught.has(id))).map((t) => t.id)),
+  };
 }
 
 /** Both languages until the learner has chosen one. */
@@ -93,6 +115,10 @@ export function Write({ services }: { services?: Services }) {
       >
         Write
       </h1>
+      {/* Always there, so that a screen reader announces the line when it appears. */}
+      <p role="status" data-testid="done-line">
+        {line !== undefined && !picked && `Practice done: ${line}`}
+      </p>
       {!services ? (
         <Explain id="notConnected" />
       ) : failure ? (
@@ -123,12 +149,11 @@ export function Write({ services }: { services?: Services }) {
         />
       ) : (
         <>
-          {line !== undefined && <p role="status">Practice done: {line}</p>}
           <Explain id="about" l1={l1} />
           {!loaded.chosen && <Explain id="noSublevel" l1={l1} />}
           <h2 className="text-2xl font-semibold">Practice tasks, {loaded.sublevel.id}</h2>
           {loaded.open.length === 0 ? (
-            <Explain id="allDone" l1={l1} />
+            <Explain id={loaded.todayOpen ? "onlyToday" : "allDone"} l1={l1} />
           ) : (
             <ul aria-label="Practice tasks" className="flex flex-col gap-2">
               {loaded.open.map((task) => (
@@ -145,6 +170,7 @@ export function Write({ services }: { services?: Services }) {
                       {task.format}: {loaded.sublevel.themes.find((t) => t.id === task.theme)?.title.de}
                     </span>
                     <span className="text-muted-foreground">{size(task.minWords, task.maxWords, task.minutes)}</span>
+                    {loaded.ahead.has(task.id) && <Explain id="notTaught" l1={l1} />}
                   </Button>
                 </li>
               ))}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { Sublevel, WriteTask } from "@/content/types";
 import type { L1 } from "@/ports/ai-gateway";
 import { TaskForm } from "../session/write/TaskForm";
@@ -15,18 +16,25 @@ interface PracticeProps {
 
 /** One practice task, in the form the session's write block uses. */
 export function Practice({ services, sublevel, task, l1, onDone }: PracticeProps) {
-  const timeNotSaved = useWritingVisit(services, sublevel.id, task.minutes);
+  const time = useWritingVisit(services, sublevel.id, task.minutes);
   // The day the task was picked, for as long as it is on screen.
-  const day = services.clock.localDay().key;
+  const [day] = useState(() => services.clock.localDay().key);
   return (
     <>
-      {timeNotSaved && (
+      {time.full && (
+        <p role="status" lang={l1}>
+          {TEXT.timeFull[l1]}
+        </p>
+      )}
+      {time.failed && (
         <p role="alert" lang={l1}>
           {TEXT.timeNotSaved[l1]}
         </p>
       )}
       <TaskForm
         task={task}
+        stateKey="practiceWriting"
+        practice
         block={{ kind: "write", minutes: task.minutes, done: false }}
         plan={{ day, sublevelId: sublevel.id, lessonIndex: 0, themeId: task.theme, writeTaskId: task.id, blocks: [] }}
         sublevel={sublevel}
