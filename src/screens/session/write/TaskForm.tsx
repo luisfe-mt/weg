@@ -5,6 +5,7 @@ import type { WriteTask } from "@/content/types";
 import type { CorrectionResult } from "@/engine/correction";
 import { countWords, isWritten, MIN_WRITTEN_WORDS } from "@/engine/lesson";
 import type { Attempt } from "@/ports/attempt-store";
+import type { ErrorEntry } from "@/ports/error-log";
 import type { WritingState } from "@/ports/session";
 import { record } from "../record";
 import type { BlockProps } from "../types";
@@ -33,6 +34,9 @@ interface TaskFormProps extends BlockProps {
   /** Outside the session: no block to finish, and nothing about another day. */
   practice?: boolean;
 }
+
+/** What makes two log entries the same mistake: the kind and the words, however they are spaced. */
+const mistakeOf = ({ tags, wrong }: ErrorEntry) => `${tags.join()} ${wrong.trim().split(/\s+/).join(" ")}`;
 
 export function TaskForm(props: TaskFormProps) {
   const { stateKey = "writing", practice = false } = props;
@@ -89,6 +93,7 @@ export function TaskForm(props: TaskFormProps) {
   const latest = useRef("");
   const storedNumber = useRef(0);
   const logged = useRef(false);
+  const loggedMistakes = useRef(new Set<string>());
   const heading = useRef<HTMLHeadingElement>(null);
   const status = useRef<HTMLDivElement>(null);
   const toFocus = useRef<"heading" | "status">(undefined);
@@ -188,15 +193,23 @@ export function TaskForm(props: TaskFormProps) {
   // in the box; the count of resubmits, the log flag and the feedback come back all the same.
   useEffect(() => {
     let gone = false;
+    const otherKey = stateKey === "writing" ? "practiceWriting" : "writing";
     restoring.current = Promise.allSettled([
       services.settings.get(stateKey),
       services.attempts.list({ sublevelId: sublevel.id, kind: "writing" }),
-    ]).then(([kept, listed]) => {
+      services.settings.get(otherKey),
+    ]).then(([kept, listed, other]) => {
       if (gone) return;
       // A state that cannot be read leaves the stored texts to go by, and the other way round.
-      const value = kept.status === "fulfilled" ? kept.value : undefined;
-      const state =
-        value?.day === plan.day && value.sublevelId === sublevel.id && value.taskId === task.id ? value : undefined;
+      const ofToday = (read: PromiseSettledResult<WritingState | undefined>) => {
+        const value = read.status === "fulfilled" ? read.value : undefined;
+        return value?.day === plan.day && value.sublevelId === sublevel.id && value.taskId === task.id ? value : undefined;
+      };
+      const state = ofToday(kept);
+      // Session and practice can check the very same text, so each also knows what the other logged.
+      for (const mistake of [state, ofToday(other)].flatMap((s) => s?.loggedMistakes ?? [])) {
+        loggedMistakes.current.add(mistake);
+      }
       const ofTask = listed.status === "fulfilled" ? listed.value.filter((a) => a.taskId === task.id) : [];
       written.current ||= ofTask.some(isWritten);
       const last = ofTask.filter((a) => services.clock.localDay(new Date(a.at)).key === plan.day).at(-1);
@@ -240,6 +253,7 @@ export function TaskForm(props: TaskFormProps) {
       checks,
       revealed,
       logged: logged.current,
+      loggedMistakes: [...loggedMistakes.current],
       ...(feedback && {
         feedback: {
           text: feedback.text,
@@ -331,10 +345,13 @@ export function TaskForm(props: TaskFormProps) {
     setFeedback({ ...check, result, text });
     // Only a changed text uses up the resubmit.
     if (!same) setChecks((n) => n + 1);
-    // A second check finds the same mistakes again, so only one of the two goes into the log.
-    if (result.log.length > 0 && !logged.current) {
-      logged.current = true;
-      record(services, () => services.errors.add(result.log)).catch(() => setLogFailed(true));
+    // One of the two checks goes into the log: the first with a sure correction. Unconfirmed entries
+    // do not use up that turn, and what is in the log already is not added again.
+    const fresh = logged.current ? [] : result.log.filter((entry) => !loggedMistakes.current.has(mistakeOf(entry)));
+    if (fresh.length > 0) {
+      for (const entry of fresh) loggedMistakes.current.add(mistakeOf(entry));
+      logged.current = fresh.some((entry) => !entry.unconfirmed);
+      record(services, () => services.errors.add(fresh)).catch(() => setLogFailed(true));
     }
     await save(text, storedFeedback(result));
   }

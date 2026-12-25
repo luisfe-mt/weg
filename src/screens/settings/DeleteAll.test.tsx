@@ -56,6 +56,40 @@ describe("delete all data", () => {
     expect(data.restart).toHaveBeenCalledOnce();
   });
 
+  it("asks for no second try when only old keys are left", async () => {
+    const { type, submit } = open([{ kind: "old-keys", name: "" }]);
+    type("DELETE");
+    submit();
+    const dialog = await screen.findByRole("alertdialog");
+    await screen.findByRole("button", { name: "Restart now" });
+    expect(dialog).toHaveTextContent("Weg does not report it again.");
+    expect(dialog).not.toHaveTextContent(/try once more|Not everything/);
+  });
+
+  it("does not promise silence about old keys when something else is left too", async () => {
+    const { type, submit } = open([
+      { kind: "key", name: "https://ai.example.org/v1" },
+      { kind: "old-keys", name: "" },
+    ]);
+    type("DELETE");
+    submit();
+    const dialog = await screen.findByRole("alertdialog");
+    await screen.findByRole("button", { name: "Restart now" });
+    expect(dialog).toHaveTextContent("try once more");
+    expect(dialog).not.toHaveTextContent("does not report");
+  });
+
+  it("says that old keys are not reported again when only a file failed besides", async () => {
+    const { type, submit } = open([
+      { kind: "file", name: "weg.db" },
+      { kind: "old-keys", name: "" },
+    ]);
+    type("DELETE");
+    submit();
+    await screen.findByRole("button", { name: "Restart now" });
+    expect(screen.getByRole("alertdialog")).toHaveTextContent("Weg does not report it again.");
+  });
+
   it("does not say that something was deleted when nothing was", async () => {
     const { type, submit } = open([], vi.fn().mockRejectedValue(new Error("No data folder.")));
     type("DELETE");

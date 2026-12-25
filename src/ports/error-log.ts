@@ -25,6 +25,11 @@ export interface ErrorEntry {
   /** What the learner produced; empty when they only rated themselves. */
   wrong: string;
   right: string;
+  /**
+   * Both checkers see a mistake here but not which fix is right: only `tags` says something, `right` is
+   * empty, and no reader may treat the entry as a confirmed form.
+   */
+  unconfirmed?: boolean;
 }
 
 export interface ErrorLog {
