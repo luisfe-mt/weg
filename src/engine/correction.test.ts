@@ -123,7 +123,19 @@ describe("aligning the Coach with LanguageTool", () => {
     const { shown, log } = merge(man, [coach("der Mann", "den Mann")], [match]);
     expect(statuses(shown)).toEqual([["der Mann", "den Mann", "unsure"]]);
     expect(shown[0]).not.toHaveProperty("languageToolSays");
-    expect(log).toEqual([]);
+    // Both see a mistake there, so its kind is logged, and no form.
+    expect(log).toMatchObject([{ wrong: "der Mann", right: "", unconfirmed: true }]);
+    expect(log[0]?.tags).toHaveLength(1);
+  });
+
+  it("logs nothing unconfirmed when another match contradicts the Coach", () => {
+    const matches = [fix(man, "der Mann", "dem Mann", "den Mann"), lt(man.indexOf("der"), 3, { categoryId: "TYPOS", replacements: ["die"] })];
+    expect(merge(man, [coach("der Mann", "den Mann")], matches).log).toEqual([]);
+  });
+
+  it("logs nothing unconfirmed when the grammar match does not list the Coach's fix", () => {
+    const matches = [fix(man, "der Mann", "dem Mann", "des Mannes")];
+    expect(merge(man, [coach("der Mann", "den Mann")], matches).log).toEqual([]);
   });
 
   it("is sure when a grammar match's replacements all come to the same fix", () => {

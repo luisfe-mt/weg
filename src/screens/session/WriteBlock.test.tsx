@@ -1447,3 +1447,20 @@ describe("WriteBlock: a typed text is never lost", () => {
     expect(items()).toHaveLength(2);
   });
 });
+
+describe("WriteBlock: unconfirmed mistakes", () => {
+  it("still logs the first sure correction after a check with only an unconfirmed one", async () => {
+    // Two suggestions from a grammar rule: the kind is agreed, the form is not.
+    const unsure = createFakeGrammarCheck();
+    const agreed = match(TEXT, "ich muss arbeiten", "ich arbeiten muss");
+    unsure.check = async () => [{ ...agreed, replacements: ["ich arbeiten muss", "ich arbeite"] }];
+    const { services } = setup({ grammarCheck: unsure, ai: coach([ORDER], [ORDER]) });
+    await submit(TEXT);
+    await soon();
+    expect((await services.errors.list()).map((e) => e.unconfirmed)).toEqual([true]);
+    unsure.check = async () => [agreed];
+    await submit(`${TEXT} Danke.`);
+    await soon();
+    expect((await services.errors.list()).map((e) => e.unconfirmed)).toEqual([true, undefined]);
+  });
+});

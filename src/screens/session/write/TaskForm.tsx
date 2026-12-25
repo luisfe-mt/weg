@@ -332,8 +332,11 @@ export function TaskForm(props: TaskFormProps) {
     // Only a changed text uses up the resubmit.
     if (!same) setChecks((n) => n + 1);
     // A second check finds the same mistakes again, so only one of the two goes into the log.
-    if (result.log.length > 0 && !logged.current) {
-      logged.current = true;
+    // Unconfirmed entries alone go in from the first check only, and do not use up that one turn:
+    // the second check may be the first with a sure correction.
+    const sure = result.log.some((entry) => !entry.unconfirmed);
+    if (!logged.current && (sure || (checks === 0 && result.log.length > 0))) {
+      logged.current = sure;
       services.errors.add(result.log).catch(() => setLogFailed(true));
     }
     await save(text, storedFeedback(result));

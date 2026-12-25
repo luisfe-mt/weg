@@ -270,6 +270,16 @@ describe("error log", () => {
   });
 });
 
+describe("error log, unconfirmed entries", () => {
+  it("keeps the mark, and has none on the others", async () => {
+    const t = createTestDb();
+    const log = createErrorLog(t.db);
+    const unconfirmed: ErrorEntry = { ...error, at: LATER, right: "", unconfirmed: true };
+    await log.add([error, unconfirmed]);
+    expect(await log.list()).toStrictEqual([error, unconfirmed]);
+  });
+});
+
 describe("text store", () => {
   it("assigns string ids and lists one sublevel, newest first", async () => {
     const t = createTestDb();
