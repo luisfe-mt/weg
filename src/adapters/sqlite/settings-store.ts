@@ -4,7 +4,7 @@ import type { L1 } from "../../ports/ai-gateway";
 import type { CoachFailure, ShownCorrection, WritingState } from "../../ports/session";
 import type { Settings, SettingsStore } from "../../ports/settings-store";
 import type { GetDb } from "./database";
-import { ERROR_TAGS, readRow, type Reader } from "./rows";
+import { ERROR_TAGS, MalformedRowError, readRow, type OnDamaged, type Reader } from "./rows";
 
 const LANGUAGES: Record<L1, true> = { en: true, es: true };
 
@@ -126,13 +126,33 @@ const DECODERS: { [K in keyof Settings]: (r: Reader) => Settings[K] } = {
   },
 };
 
-export function createSettingsStore(db: GetDb = getDb): SettingsStore {
+/** Copied once under another key, so that the next save of this setting destroys nothing. */
+const KEEP_COPY = `INSERT INTO app_meta (key, value)
+  SELECT 'damaged:' || key || ':' || (SELECT count(*) FROM app_meta), value FROM app_meta AS m
+   WHERE key = $1
+     AND NOT EXISTS (SELECT 1 FROM app_meta AS d
+                      WHERE d.key LIKE 'damaged:' || m.key || ':%' AND d.value = m.value)`;
+
+/**
+ * With `onDamaged`, a stored value that cannot be read is kept aside and reads as never set, so
+ * that it does not stop the app. Offline mode is the exception and stays an error: unread, it
+ * must not count as off.
+ */
+export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): SettingsStore {
   return {
     get: async <K extends keyof Settings>(key: K) => {
       const rows = await (await db()).select<unknown[]>("SELECT value FROM app_meta WHERE key = $1", [key]);
       if (rows.length === 0) return undefined;
-      const value = readRow("app_meta", rows[0]).json("value");
-      return DECODERS[key](readRow("app_meta", { [key]: value }));
+      try {
+        const value = readRow("app_meta", rows[0]).json("value");
+        return DECODERS[key](readRow("app_meta", { [key]: value }));
+      } catch (e) {
+        if (!onDamaged || !(e instanceof MalformedRowError)) throw e;
+        await (await db()).execute(KEEP_COPY, [key]);
+        onDamaged("app_meta");
+        if (key === "offlineMode") throw e;
+        return undefined;
+      }
     },
     set: async (key, value) => {
       await (await db()).execute(

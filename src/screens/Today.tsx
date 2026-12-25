@@ -26,6 +26,10 @@ const TEXT = {
     en: "Saving did not finish, so your last changes may be missing.",
     es: "No se ha terminado de guardar, así que pueden faltar tus últimos cambios.",
   },
+  damaged: {
+    en: "Some stored entries could not be read, so Weg goes on without them. Nothing was deleted. Before anything else, close Weg and copy the folder io.github.luisfe-mt.weg (press Windows+R and type %APPDATA%), then report this.",
+    es: "No se han podido leer algunos datos guardados, así que Weg sigue sin ellos. No se ha borrado nada. Antes de nada, cierra Weg y copia la carpeta io.github.luisfe-mt.weg (pulsa Windows+R y escribe %APPDATA%); después avisa del problema.",
+  },
   finished: { en: "Today's session is done.", es: "La sesión de hoy está hecha." },
   gateUnlocked: {
     en: `You have done ${GATE_UNLOCK_PERCENT}% of the hours, so the gate of this sublevel is unlocked. The gate test itself is not built yet.`,
@@ -148,8 +152,16 @@ export function Today({ services, plan, sublevel, error, onStart, onRetry }: Tod
       progress.sublevelId === plan.sublevelId &&
       (progress.blockIndex > 0 || progress.secondsDone > 0));
 
+  const damaged = services.damaged?.() ?? [];
+
   return (
     <Page>
+      {damaged.length > 0 && (
+        <div role="alert">
+          <Explain id="damaged" l1={l1} />
+          <p className="text-sm text-muted-foreground">{damaged.join(", ")}</p>
+        </div>
+      )}
       <Card>
         <CardHeader>
           <CardTitle>

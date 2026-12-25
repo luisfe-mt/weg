@@ -1,7 +1,7 @@
 import { getDb } from "../../lib/db";
 import type { StoredText, TextStore } from "../../ports/text-store";
 import type { GetDb } from "./database";
-import { readRow } from "./rows";
+import { readRow, readRows, type OnDamaged } from "./rows";
 
 function toText(row: unknown): StoredText {
   const r = readRow("texts", row);
@@ -22,7 +22,7 @@ function toText(row: unknown): StoredText {
   };
 }
 
-export function createTextStore(db: GetDb = getDb): TextStore {
+export function createTextStore(db: GetDb = getDb, onDamaged?: OnDamaged): TextStore {
   return {
     save: async (text) => {
       const { lastInsertId } = await (await db()).execute(
@@ -51,7 +51,7 @@ export function createTextStore(db: GetDb = getDb): TextStore {
            FROM texts WHERE sublevel_id = $1 ORDER BY created_at DESC, id DESC`,
         [filter.sublevelId],
       );
-      return rows.map(toText);
+      return readRows(rows, toText, onDamaged);
     },
   };
 }
