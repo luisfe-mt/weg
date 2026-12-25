@@ -343,7 +343,7 @@ describe("Today: a conversation whose save does not return", () => {
     vi.useFakeTimers();
     fireEvent.click(done());
     await limit();
-    expect(screen.getByRole("alert")).toHaveTextContent("This could not be saved.");
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether this was saved");
     expect(done()).toBeEnabled();
     vi.useRealTimers();
   });

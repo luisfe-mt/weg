@@ -9,6 +9,7 @@ import { loadQueue, type Queue } from "./srs/load";
 import { TEXT } from "./srs/messages";
 import { Production } from "./srs/Production";
 import { Recognition } from "./srs/Recognition";
+import { notSaved } from "./record";
 import { giveUp, saveOf, unsaved, type Save } from "./srs/saving";
 import { WordDetails } from "./srs/WordDetails";
 import type { BlockProps } from "./types";
@@ -43,6 +44,8 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   /** Where the answer to the card on screen stands; undefined while there is none. */
   const [answer, setAnswer] = useState<"saving" | "saved" | "failed" | "partly">();
   const [saveError, setSaveError] = useState<string>();
+  /** The save that failed last was only given up on: it may still arrive. */
+  const [unsure, setUnsure] = useState(false);
   const [voice, setVoice] = useState(false);
   const [playFailed, setPlayFailed] = useState(false);
 
@@ -62,7 +65,11 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         setQueue(loaded);
         if (loaded.entries.length && outOfTime()) setTimeUp(true);
       },
-      (e: unknown) => !left && setLoadError(String(e)),
+      (e: unknown) => {
+        if (left) return;
+        setUnsure(notSaved(e, false, true));
+        setLoadError(String(e));
+      },
     );
     return () => {
       left = true;
@@ -115,6 +122,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       await current.save.run();
     } catch (e) {
       setSaveError(String(e));
+      setUnsure(notSaved(e, false, true));
       setAnswer(current.save.started() ? "partly" : "failed");
       return;
     }
@@ -188,14 +196,14 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       return (
         <>
           <div role="alert">
-            <p lang={l1}>{(old ? TEXT.oldUnsaved : TEXT.loadFailed)[l1]}</p>
+            <p lang={l1}>{(old ? (unsure ? TEXT.oldUnsure : TEXT.oldUnsaved) : TEXT.loadFailed)[l1]}</p>
             <p className="text-sm text-muted-foreground">{loadError}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             {button("Try again", retry, true)}
             {old &&
               button(
-                "Go on without it",
+                unsure ? "Go on without waiting" : "Go on without it",
                 () => {
                   giveUp(services);
                   retry();
@@ -257,13 +265,13 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         {answer === "failed" || answer === "partly" ? (
           <>
             <div role="alert">
-              <p lang={l1}>{(answer === "partly" ? TEXT.partlySaved : TEXT.saveFailed)[l1]}</p>
+              <p lang={l1}>{(unsure ? TEXT.saveUnsure : answer === "partly" ? TEXT.partlySaved : TEXT.saveFailed)[l1]}</p>
               <p className="text-sm text-muted-foreground">{saveError}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               {button("Try again", () => void store(), true)}
               {button(
-                answer === "partly" ? "Go on without the rest" : "Go on without saving",
+                unsure ? "Go on without waiting" : answer === "partly" ? "Go on without the rest" : "Go on without saving",
                 () => {
                   // What is stored happened, so the summary counts it.
                   if (answer === "partly") pending.current!.counted();

@@ -1042,6 +1042,7 @@ describe("Settings: a save that does not return", () => {
     saveKey("gsk_new");
     await limit();
     expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was saved");
+    expect(screen.getByRole("alert")).toHaveTextContent("If you were replacing a key, paste the new one again");
     click("Delete key");
     await limit();
     expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was deleted");
