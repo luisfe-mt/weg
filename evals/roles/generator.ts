@@ -14,6 +14,7 @@ import { sanitizeAiText } from "../../src/lib/sanitize.ts";
 import { LEVELS, curriculum, gold, lemmas, root, sample, type GoldText, type Spec } from "../lib/data.ts";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { RequestTooLarge } from "../lib/client.ts";
 import { pct } from "./coach.ts";
 import type { RoleContext, RoleResult } from "./types.ts";
 
@@ -59,6 +60,8 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
   const failures: string[] = [];
   let passFirst = 0;
   let passed = 0;
+  let passedOneRepair = 0;
+  let tooLarge = 0;
   let invalid = 0;
   let done = 0;
 
@@ -82,34 +85,46 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
       });
 
       const drafts: Array<{ share: number; length: number; unknown: string[]; text: string }> = [];
+      let refused = false;
       const measure = { readable: task.readable, tables: data, names };
       const written = await writeText(task.request, measure, async (request, attempt) => {
-        const reply = await ctx.client.chatJson(
-          [
-            { role: "system", content: ctx.prompt.system },
-            { role: "user", content: JSON.stringify(request) },
-          ],
-          3000,
-          // What the app's gateway accepts.
-          (o) => [o.title, o.text].every((value) => sanitizeAiText(value).trim() !== ""),
-          // The app asks the model again even when the request is the same, so the cache must not answer.
-          attempt,
-        );
+        let reply: Record<string, unknown> | undefined;
+        try {
+          reply = await ctx.client.chatJson(
+            [
+              { role: "system", content: ctx.prompt.system },
+              { role: "user", content: JSON.stringify(request) },
+            ],
+            3000,
+            // What the app's gateway accepts.
+            (o) => [o.title, o.text].every((value) => sanitizeAiText(value).trim() !== ""),
+            // The app asks the model again even when the request is the same, so the cache must not answer.
+            attempt,
+          );
+        } catch (error) {
+          // Any other error, the daily cap too, stops the run.
+          if (!(error instanceof RequestTooLarge)) throw error;
+          refused = true;
+        }
         if (!reply) return undefined;
         const output = { title: sanitizeAiText(reply.title), text: sanitizeAiText(reply.text) };
         const result = checkCoverage(output.text, task.readable, data, names);
         drafts.push({ share: result.knownShare, length: wordsIn(output.text), unknown: result.unknown.map((u) => u.lemma), text: output.text });
         return { output };
       });
-      if (!drafts.length) invalid++;
+      if (refused) tooLarge++;
+      else if (!drafts.length) invalid++;
       if (written) {
         passed++;
+        // North star section 7 counts one repair; the app tries twice more (#92).
+        if (drafts.length <= 2) passedOneRepair++;
         if (drafts.length === 1) passFirst++;
       } else {
         const tries = drafts.map((d) => `${pct(d.share)} of ${d.length} words`).join(", ") || "no text";
-        failures.push(`${t.id} (${id}, asked ${task.request.words}): ${tries}; unknown: ${drafts.at(-1)?.unknown.slice(0, 8).join(", ") ?? ""}`);
+        const why = refused ? "request too large; " : "";
+        failures.push(`${t.id} (${id}, asked ${task.request.words}): ${why}${tries}; unknown: ${drafts.at(-1)?.unknown.slice(0, 8).join(", ") ?? ""}`);
       }
-      records.push({ id: t.id, sublevel: id, pass: !!written, tries: drafts });
+      records.push({ id: t.id, sublevel: id, pass: !!written, failed: refused ? "request too large" : undefined, tries: drafts });
       if (++done % 10 === 0) ctx.log(`generator ${done}/${items.length}`);
     }),
   );
@@ -123,7 +138,11 @@ export async function runGenerator(ctx: RoleContext): Promise<RoleResult> {
     pass: score >= GENERATOR_BAR,
     items: items.length,
     invalid,
-    extra: { "first attempt": pct(passFirst / items.length) },
+    extra: {
+      "first attempt": pct(passFirst / items.length),
+      "after one repair, for information": pct(passedOneRepair / items.length),
+      ...(tooLarge > 0 && { "request too large": String(tooLarge) }),
+    },
     ...(atEnd && { learnerAtEnd: true }),
     failures: failures.sort().slice(0, 10),
     records: records.sort((a, b) => String((a as { id: string }).id).localeCompare(String((b as { id: string }).id))),

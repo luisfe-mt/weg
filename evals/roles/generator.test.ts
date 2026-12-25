@@ -8,6 +8,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { GeneratorInput } from "../../src/ports/ai-gateway.ts";
 import { RateLimitedClient } from "../lib/client.ts";
 import { gold, loadPrompt, loadSpecs } from "../lib/data.ts";
+import { resultsFile, runOptions } from "../lib/options.ts";
 import { renderScoreboard, servingModel, type Summary } from "../scoreboard.ts";
 import { GENERATOR_BAR, runGenerator } from "./generator.ts";
 
@@ -140,6 +141,124 @@ describe("the learner", () => {
   });
 });
 
+describe("the score after one repair", () => {
+  const good = { title: "Ich", text: "Ich bin in Berlin. ".repeat(16) };
+  const bad = { title: "Ich", text: "ich" };
+
+  it.each([
+    ["the first try", [good], "100.0%"],
+    ["the second try", [bad, good], "100.0%"],
+    ["the third try", [bad, bad, good], "0.0%"],
+  ])("counts a case passed on %s as %s, and admits by all tries", async (_, replies, share) => {
+    let turn = 0;
+    const client = { chatJson: async () => replies[turn++] } as unknown as RateLimitedClient;
+    const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample: 1, log: () => {} });
+
+    expect(result).toMatchObject({ score: 1, pass: true, extra: { "after one repair, for information": share } });
+  });
+});
+
+describe("a request the provider refuses as too large", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const answer = (status: number, message: string) => new Response(JSON.stringify({ error: { message } }), { status });
+
+  /** One case on the real client, against these responses in turn. */
+  async function runAgainst(...responses: Response[]) {
+    const fetch = vi.fn(async () => responses.shift() ?? answer(500, "not expected"));
+    vi.stubGlobal("fetch", fetch);
+    const cache = mkdtempSync(path.join(tmpdir(), "weg-evals-"));
+    const model = { id: "m", provider: "p", baseUrl: "https://x.invalid", free: true, tokensPerMinute: 1e12 };
+    try {
+      const client = new RateLimitedClient(model, "not-a-key", cache);
+      const result = await runGenerator({ client, prompt: loadPrompt("generator"), specs, sample: 1, log: () => {} });
+      return { result, fetch };
+    } finally {
+      rmSync(cache, { recursive: true, force: true });
+    }
+  }
+
+  const tooLarge = () => answer(413, "Request too large on tokens per minute (TPM): Limit 8000, Requested 8100");
+
+  it("fails that case with its reason and lets the run finish", async () => {
+    const { result, fetch } = await runAgainst(tooLarge());
+
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(result).toMatchObject({ score: 0, invalid: 0, extra: { "request too large": "1" } });
+    expect(result.failures[0]).toContain("request too large");
+    expect(result.records).toMatchObject([{ pass: false, failed: "request too large" }]);
+  });
+
+  it("keeps the drafts it had when a repair is the request refused", async () => {
+    const draft = { choices: [{ message: { content: JSON.stringify({ title: "Ich", text: "ich" }) } }] };
+    const { result } = await runAgainst(new Response(JSON.stringify(draft)), tooLarge());
+
+    expect(result.records).toMatchObject([{ failed: "request too large", tries: [{ text: "ich" }] }]);
+  });
+
+  it.each([413, 429])("still stops the run at the daily cap (HTTP %i)", async (status) => {
+    await expect(runAgainst(answer(status, "Limit 200000 tokens per day (TPD)"))).rejects.toThrow("daily limit");
+  });
+
+  it("still stops the run on any other error", async () => {
+    await expect(runAgainst(answer(401, "no"))).rejects.toThrow("no");
+  });
+});
+
+describe("the command line", () => {
+  const roles = ["coach", "generator"];
+  const options = (line: string) => runOptions(line.split(" "), roles);
+
+  it.each(["--learner-at-end", "--learner-at-end --role coach", "--learner-at-end --role generator,coach"])(
+    "refuses %s",
+    (line) => expect(() => options(line)).toThrow("--role generator only"),
+  );
+
+  it("takes the learner at the end with the Generator alone, and roles without it", () => {
+    expect(options("--role generator --learner-at-end --sample 30")).toMatchObject({ learnerAtEnd: true, sample: 30 });
+    expect(options("--role coach,generator")).toMatchObject({ learnerAtEnd: false, roles: ["coach", "generator"] });
+  });
+
+  it.each([
+    [{}, "g__a-b__v1.2.0.json"],
+    [{ sample: 30 }, "samples/g__a-b__v1.2.0__n30.json"],
+    [{ learnerAtEnd: true }, "samples/g__a-b__v1.2.0__end.json"],
+    [{ sample: 30, learnerAtEnd: true }, "samples/g__a-b__v1.2.0__n30__end.json"],
+  ])("writes a run of %o to %s", (change, file) => {
+    const run = { role: "g", model: "a/b", promptVersion: "1.2.0", learnerAtEnd: false, ...change };
+    expect(resultsFile("results", run)).toBe(path.join("results", file));
+  });
+});
+
+describe("the model that serves a role", () => {
+  const run: Summary = {
+    role: "generator",
+    model: "m",
+    promptVersion: "1.2.0",
+    date: "2026-01-15",
+    sample: null,
+    metric: "texts",
+    score: 1,
+    bar: 0.9,
+    pass: true,
+    items: 100,
+    invalid: 0,
+    extra: {},
+    failures: [],
+  };
+
+  it.each([
+    ["a full passing run of the current prompt", {}, "m"],
+    ["a sample", { sample: 30 }, undefined],
+    ["a run of an older prompt", { promptVersion: "1.1.0" }, undefined],
+    ["a failed run", { pass: false }, undefined],
+    ["a run of another role", { role: "coach" }, undefined],
+    ["a model that is not listed", { model: "x" }, undefined],
+  ])("after %s is %s", (_, change, serves) => {
+    expect(servingModel([{ ...run, ...change }], "generator", "1.2.0", ["m"])).toBe(serves);
+  });
+});
+
 describe("the bar", () => {
   it.each([
     [9, true],
@@ -178,6 +297,21 @@ describe("a sample", () => {
 
 describe("the eval's reply cache", () => {
   afterEach(() => vi.unstubAllGlobals());
+
+  // An unusable reply is asked for once more, so each turn takes two places in the cache.
+  it("shares no cached reply between the second attempt of a turn and the next turn", async () => {
+    const fetch = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
+    vi.stubGlobal("fetch", fetch);
+    const cache = mkdtempSync(path.join(tmpdir(), "weg-evals-"));
+    const model = { id: "m", provider: "p", baseUrl: "https://x.invalid", free: true, tokensPerMinute: 1e12 };
+    const client = new RateLimitedClient(model, "not-a-key", cache);
+    try {
+      for (const turn of [0, 1]) await client.chatJson([{ role: "user", content: "x" }], 10, () => false, turn);
+      expect(fetch).toHaveBeenCalledTimes(4);
+    } finally {
+      rmSync(cache, { recursive: true, force: true });
+    }
+  });
 
   it("answers the same request again only for the same turn", async () => {
     const fetch = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: "{}" } }] })));
