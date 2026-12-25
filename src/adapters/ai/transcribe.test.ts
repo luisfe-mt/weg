@@ -94,7 +94,7 @@ describe("transcribe", () => {
     await expect(hear()).resolves.toEqual({ text: "Hallo", confidence });
   });
 
-  it.each(["", "   \n ", "\u200B\u0000\u202E"])("is not sure of the empty transcript %j", async (said) => {
+  it.each(["", "   \n ", "\u200B\u0000\u202E", "...", " - ? "])("is not sure of the empty transcript %j", async (said) => {
     const { hear } = setUp(answers(said, [CLEAR]));
 
     await expect(hear()).resolves.toMatchObject({ confidence: "unknown" });

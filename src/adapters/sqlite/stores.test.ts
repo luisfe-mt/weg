@@ -355,6 +355,14 @@ describe("known lemmas", () => {
   });
 });
 
+describe("a damaged gate run", () => {
+  it("stays an error, so that it never reads as a gate not yet started", async () => {
+    const t = createTestDb();
+    await t.db().then((db) => db.execute("INSERT INTO app_meta (key, value) VALUES ($1, $2)", ["gateRun", "{"]));
+    await expect(createSettingsStore(t.db, () => {}).get("gateRun")).rejects.toThrow();
+  });
+});
+
 describe("settings store", () => {
   const settings: Settings = {
     currentSublevelId: NASTY,
@@ -383,6 +391,13 @@ describe("settings store", () => {
         shown: [
           { offset: 0, length: 3, wrong: NASTY, tag: "grammar", status: "unsure", hint: "h", right: "", rule: "r", languageToolSays: [{ wrong: "a", right: "b" }] },
         ],
+      },
+    },
+    gateRun: {
+      sublevelId: "A2.2",
+      gateId: "gate-a2-2",
+      tasks: {
+        w: { startedAt: AT, handedInAt: AT, seenAt: AT, technicalFailure: true, text: NASTY, keyed: { q: NASTY }, plays: 2, recordings: [{ path: NASTY }, { path: "p", text: NASTY, confidence: "unsure", confirmed: false }] },
       },
     },
     specVersionsSeen: { "A2.2": 3 },

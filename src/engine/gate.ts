@@ -40,10 +40,42 @@ export function nextTask(gate: GateTest, doneTaskIds: readonly string[]): TimedT
   return gateTasks(gate).find(({ task }) => !doneTaskIds.includes(task.id));
 }
 
-export function secondsLeft(task: Pick<GateTask, "minutes">, startedAt: IsoTime, clock: Clock): number {
+/** Small corrections of the computer's clock are not the learner winding it back. */
+const CLOCK_SLACK_MS = 5000;
+
+/**
+ * `seenAt` is the last time the task was seen running. A clock before that, or before the start, was
+ * set back: the task is over, as the time used cannot be known any more.
+ */
+export function secondsLeft(
+  task: Pick<GateTask, "minutes">,
+  startedAt: IsoTime,
+  clock: Clock,
+  seenAt: IsoTime = startedAt,
+): number {
   const limit = Math.round(task.minutes * 60);
-  const left = Math.ceil(limit - (clock.now().getTime() - Date.parse(startedAt)) / 1000);
+  const now = clock.now().getTime();
+  if (now < Math.max(Date.parse(startedAt), Date.parse(seenAt)) - CLOCK_SLACK_MS) return 0;
+  const left = Math.ceil(limit - (now - Date.parse(startedAt)) / 1000);
   return Number.isFinite(left) ? Math.min(limit, Math.max(0, left)) : 0;
+}
+
+/**
+ * Whether the whole gate may be sat anew: only when a technical failure left a task that was handed
+ * in with nothing. A sitting that merely went badly is never started again.
+ */
+export function maySitAgain(
+  gate: GateTest,
+  tasks: Readonly<
+    Record<string, { handedInAt?: IsoTime; technicalFailure?: boolean; recordings?: readonly unknown[]; plays?: number }>
+  >,
+): boolean {
+  return gate.tasks.some(({ id, skill }) => {
+    const run = tasks[id];
+    if (!run?.handedInAt || !run.technicalFailure) return false;
+    if (skill === "speaking") return !run.recordings?.length;
+    return skill === "listening" && !run.plays;
+  });
 }
 
 /**

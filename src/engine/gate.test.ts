@@ -4,7 +4,7 @@ import type { GateTest, Rubric, Sublevel } from "../content/types";
 import type { ExaminerOutput } from "../ports/ai-gateway";
 import type { Clock } from "../ports/clock";
 import type { LedgerEntry } from "../ports/ledger-store";
-import { gateState, gateTasks, nextTask, scoreGate, secondsLeft, type TaskAnswers } from "./gate";
+import { gateState, gateTasks, maySitAgain, nextTask, scoreGate, secondsLeft, type TaskAnswers } from "./gate";
 import { GATE_UNLOCK_PERCENT } from "./ledger";
 
 const clockAt = (iso: string): Clock => ({
@@ -274,8 +274,13 @@ describe("secondsLeft", () => {
     expect(secondsLeft(task, start, clockAt("2026-12-01T13:00:00.000Z"))).toBe(0);
   });
 
-  it("gives no extra time for a clock set back, and none for an unreadable start", () => {
-    expect(secondsLeft(task, start, clockAt("2026-12-01T11:00:00.000Z"))).toBe(120);
+  // Was "120 again": that let a learner wind the clock back for a fresh limit.
+  it("ends a task whose clock was set back, and one with an unreadable start", () => {
+    expect(secondsLeft(task, start, clockAt("2026-12-01T11:00:00.000Z"))).toBe(0);
+    expect(secondsLeft(task, start, clockAt("2026-12-01T11:59:58.000Z"))).toBe(120);
+    const seen = "2026-12-01T12:01:00.000Z";
+    expect(secondsLeft(task, start, clockAt("2026-12-01T12:00:30.000Z"), seen)).toBe(0);
+    expect(secondsLeft(task, start, clockAt(seen), seen)).toBe(60);
     expect(secondsLeft(task, "nonsense", clockAt(start))).toBe(0);
   });
 });
@@ -293,5 +298,21 @@ describe("a spoken answer and its transcript", () => {
     expect(result.reviewReasons).toEqual(
       gate.tasks.filter((t) => t.skill === "speaking").map((t) => ({ taskId: t.id, reason: "low-confidence" })),
     );
+  });
+});
+
+describe("maySitAgain", () => {
+  const [speaking, writing, listening] = a22.gate.tasks;
+  const done = { handedInAt: "2026-12-01T12:00:00.000Z" };
+  const may = (id: string, run: object) => maySitAgain(a22.gate, { [id]: run });
+
+  it("allows a new sitting only when a technical failure left a handed-in task with nothing", () => {
+    expect(may(speaking!.id, { ...done, technicalFailure: true })).toBe(true);
+    expect(may(listening!.id, { ...done, technicalFailure: true, plays: 0 })).toBe(true);
+    expect(may(speaking!.id, done)).toBe(false);
+    expect(may(speaking!.id, { technicalFailure: true })).toBe(false);
+    expect(may(speaking!.id, { ...done, technicalFailure: true, recordings: [{}] })).toBe(false);
+    expect(may(listening!.id, { ...done, technicalFailure: true, plays: 1 })).toBe(false);
+    expect(may(writing!.id, { ...done, technicalFailure: true })).toBe(false);
   });
 });

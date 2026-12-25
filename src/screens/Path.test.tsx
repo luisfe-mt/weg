@@ -58,7 +58,7 @@ describe("Path", () => {
     expect(row("A2.2")).toHaveTextContent("Estás aquí");
     expect(row("B1.1")).toHaveTextContent("Todavía no está abierto");
     expect(row("B1.1")).not.toHaveTextContent("Not open yet");
-    expect(screen.getByText(/La prueba final todavía no está en la aplicación/)).toBeInTheDocument();
+    expect(screen.getByText(/Abre Gate en el menú/)).toBeInTheDocument();
     expect(within(canDos("A2.2")).queryByText(/I can explain a problem/)).not.toBeInTheDocument();
   });
 
@@ -70,13 +70,13 @@ describe("Path", () => {
     expect(within(row("A2.2")).getByText("Estás aquí")).toHaveAttribute("lang", "es");
   });
 
-  it("says after a failed attempt that the test is not in the app, without asking for a retake", async () => {
+  it("points after a failed attempt to the gate, without asking for a retake", async () => {
     const services = await servicesWith({ ...sitting("A2.2", 40, "2026-01-12T10:00:00.000Z"), outcome: "fail" });
     await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: 90 * 3600, sublevelId: "A2.2", skill: "srs" });
     render(<Path services={services} />);
 
     await screen.findByRole("list", { name: "Sublevels" });
-    expect(screen.getByText(/The gate test is not in the app yet, so you cannot take it/)).toBeInTheDocument();
+    expect(screen.getByText(/Open Gate in the menu to take the gate test/)).toBeInTheDocument();
     expect(screen.queryByText(/Next step|retake|remedial/i)).not.toBeInTheDocument();
   });
 

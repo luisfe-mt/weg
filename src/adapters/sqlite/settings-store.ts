@@ -1,7 +1,7 @@
 // Settings live in app_meta, one row per setting, the value written as JSON.
 import { getDb } from "../../lib/db";
 import type { L1 } from "../../ports/ai-gateway";
-import type { CoachFailure, ShownCorrection, WritingState } from "../../ports/session";
+import type { CoachFailure, GateRun, GateTaskRun, ShownCorrection, WritingState } from "../../ports/session";
 import type { Settings, SettingsStore } from "../../ports/settings-store";
 import type { GetDb } from "./database";
 import { ERROR_TAGS, MalformedRowError, readRow, type OnDamaged, type Reader } from "./rows";
@@ -75,6 +75,46 @@ function toWriting(value: unknown): WritingState {
   return state;
 }
 
+const CONFIDENCE = { sure: true, unsure: true, unknown: true } as const;
+
+/** Every value of an object with its own keys, such as answers by item id. */
+function record<T>(value: unknown, read: (r: Reader, key: string) => T): Record<string, T> {
+  const r = obj(value);
+  return Object.fromEntries(Object.keys(r.values).map((key) => [key, read(r, key)]));
+}
+
+function toTaskRun(value: unknown): GateTaskRun {
+  const t = obj(value);
+  const run: GateTaskRun = { startedAt: t.time("startedAt") };
+  if (t.values.seenAt !== undefined) run.seenAt = t.time("seenAt");
+  if (t.values.technicalFailure !== undefined) run.technicalFailure = t.boolean("technicalFailure");
+  if (t.values.handedInAt !== undefined) run.handedInAt = t.time("handedInAt");
+  if (t.values.text !== undefined) run.text = t.text("text");
+  if (t.values.plays !== undefined) run.plays = t.integer("plays");
+  if (t.values.keyed !== undefined) run.keyed = record(t.values.keyed, (r, id) => r.text(id));
+  if (t.values.recordings !== undefined) {
+    run.recordings = t.list("recordings").map((value) => {
+      const r = obj(value);
+      return {
+        path: r.text("path"),
+        ...(r.values.text !== undefined && { text: r.text("text") }),
+        ...(r.values.confidence !== undefined && { confidence: r.oneOf("confidence", CONFIDENCE) }),
+        ...(r.values.confirmed !== undefined && { confirmed: r.boolean("confirmed") }),
+      };
+    });
+  }
+  return run;
+}
+
+function toGateRun(value: unknown): GateRun {
+  const g = obj(value);
+  return {
+    sublevelId: g.text("sublevelId"),
+    gateId: g.text("gateId"),
+    tasks: record(g.values.tasks, (r, id) => toTaskRun(r.values[id])),
+  };
+}
+
 /** How each stored value is checked. `r` reads an object that holds it under its own key. */
 const DECODERS: { [K in keyof Settings]: (r: Reader) => Settings[K] } = {
   currentSublevelId: (r) => r.text("currentSublevelId"),
@@ -120,6 +160,7 @@ const DECODERS: { [K in keyof Settings]: (r: Reader) => Settings[K] } = {
     };
   },
   writing: (r) => toWriting(r.values.writing),
+  gateRun: (r) => toGateRun(r.values.gateRun),
   practiceWriting: (r) => toWriting(r.values.practiceWriting),
   specVersionsSeen: (r) => {
     const seen = readRow("app_meta", r.values.specVersionsSeen);
@@ -136,8 +177,9 @@ const KEEP_COPY = `INSERT INTO app_meta (key, value)
 
 /**
  * With `onDamaged`, a stored value that cannot be read is kept aside and reads as never set, so
- * that it does not stop the app. Two stay an error: offline mode, which unread must not count as
- * off, and the current sublevel, which unread must not become another one.
+ * that it does not stop the app. Three stay an error: offline mode, which unread must not count as
+ * off, the current sublevel, which unread must not become another one, and a gate run, which unread
+ * would start the gate over with fresh clocks.
  */
 export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): SettingsStore {
   return {
@@ -151,7 +193,7 @@ export function createSettingsStore(db: GetDb = getDb, onDamaged?: OnDamaged): S
         if (!onDamaged || !(e instanceof MalformedRowError)) throw e;
         await (await db()).execute(KEEP_COPY, [key]);
         onDamaged("app_meta");
-        if (key === "offlineMode" || key === "currentSublevelId") throw e;
+        if (key === "offlineMode" || key === "currentSublevelId" || key === "gateRun") throw e;
         return undefined;
       }
     },
