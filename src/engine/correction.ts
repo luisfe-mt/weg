@@ -114,6 +114,7 @@ const NOT_ERRORS = new Set([
 
 const LANGUAGETOOL_TAGS: Record<string, LanguageToolTag> = {
   TYPOS: "spelling",
+  MULTITOKEN_SPELLING: "spelling",
   CASING: "spelling",
   COMPOUNDING: "spelling",
   CONFUSED_WORDS: "lexical",
@@ -250,9 +251,10 @@ interface LanguageToolFinding {
   /** One for each replacement that changes anything. */
   fixes: Array<{ replacement: string; changed: Set<string> }>;
   /**
-   * Whether it proposes one thing. For a grammar mistake LanguageTool lists every form that would be
-   * correct German ("dem Mann", "den Mann", "des Mannes"), so one of several matching the Coach says
-   * nothing. Spelling and other suggestions are different words, and any of them can match.
+   * Whether it proposes one thing. For a grammar mistake LanguageTool often lists several forms
+   * ("dem Mann", "den Mann", "des Mannes"), sorted by spelling and not by what the sentence needs,
+   * so one of several matching the Coach says nothing. Spelling and other suggestions are different
+   * words, and any of them can match.
    */
   decided: boolean;
 }
