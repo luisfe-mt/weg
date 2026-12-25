@@ -3,6 +3,7 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { createSystemClock } from "@/adapters/clock";
 import { createAiGateway } from "@/adapters/ai/gateway";
+import { createDataExport } from "@/adapters/export";
 import { createGrammarCheck } from "@/adapters/grammar-check";
 import { createLemmaSource } from "@/adapters/lemma-tables";
 import { createProviderSettings } from "@/adapters/provider-settings";
@@ -65,7 +66,9 @@ export function createServices({
   const speech = createWindowsSpeech(invoke);
   const ai = createAiGateway({ callLog: createAiCallLog(db), settings, invoke, now: () => clock.now() });
   const notYet = () => Promise.reject(new Error("Recording is not built yet (#44)"));
+  const provider = createProviderSettings(invoke);
   return {
+    dataExport: createDataExport({ provider, db, invoke }),
     damaged: () => [...damaged].sort(),
     clock,
     settings,
@@ -79,7 +82,7 @@ export function createServices({
     known: createKnownLemmas(db),
     lemmas: createLemmaSource(),
     ai: { complete: ai.complete, transcribe: notYet },
-    provider: createProviderSettings(invoke),
+    provider,
     grammarCheck: createGrammarCheck(invoke),
     speech: { ...speech, record: notYet },
   };

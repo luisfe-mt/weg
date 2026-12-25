@@ -1,0 +1,95 @@
+// @vitest-environment node
+import { describe, expect, it } from "vitest";
+import type { VocabularyItem } from "@/content/types";
+import { createFakeProviderSettings } from "@/test/fakes/provider-settings";
+import { createDataExport } from "./export";
+import { createTestDb } from "./sqlite/test-db";
+
+const ADDRESS = "https://api.groq.com/openai/v1";
+const KEY = "test-key-not-real";
+
+const flat = {
+  id: "v-wohnung",
+  lemma: "Wohnung",
+  pos: "noun",
+  article: "die",
+  plural: "Wohnungen",
+  sublevel: "A2.2",
+  frequencyRank: 1,
+  translations: { en: ["flat <b>"], es: ["piso", "apartamento"] },
+  example: { de: "Die Wohnung ist\tklein.", en: "", es: "" },
+} as VocabularyItem;
+
+async function setUp() {
+  const t = createTestDb();
+  const provider = createFakeProviderSettings(ADDRESS);
+  await provider.saveKey(ADDRESS, KEY);
+  const written: { kind: string; contents: string }[] = [];
+  const invoke = (async (command: string, args: { kind: string; contents: string }) => {
+    expect(command).toBe("save_export");
+    written.push(args);
+    return "C:\\Downloads\\file";
+  }) as never;
+  const data = createDataExport({ provider, db: t.db, invoke, vocabulary: () => [flat] });
+  const card = (item: string, direction: string) =>
+    t.sqlite
+      .prepare("INSERT INTO cards VALUES (?, ?, 'x', 'new', '2026-01-01T00:00:00.000Z', 0, 0, 0, 0, 0, 0, NULL, 0)")
+      .run(item, direction);
+  return { ...t, data, written, card };
+}
+
+describe("JSON export", () => {
+  it("names every table of the migrations", async () => {
+    const t = await setUp();
+    await t.data.json();
+    const inDatabase = t.sqlite
+      .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
+      .all()
+      .map((row) => row.name);
+    expect(Object.keys(JSON.parse(t.written[0]!.contents).tables).sort()).toEqual(inDatabase);
+  });
+
+  it("holds the rows, the settings and the provider's address, and no key", async () => {
+    const t = await setUp();
+    t.card("v-wohnung", "production");
+    t.sqlite.exec("INSERT INTO app_meta (key, value) VALUES ('dailyMinutes', '60')");
+    expect(await t.data.json()).toBe("C:\\Downloads\\file");
+    const { kind, contents } = t.written[0]!;
+    expect(kind).toBe("json");
+    const file = JSON.parse(contents);
+    expect(file.providerAddress).toBe(ADDRESS);
+    expect(file.tables.cards).toHaveLength(1);
+    expect(file.tables.app_meta).toContainEqual({ key: "dailyMinutes", value: "60" });
+    expect(contents).not.toContain(KEY);
+  });
+});
+
+describe("Anki export", () => {
+  it("writes one escaped line for each card, asked the way the card asks", async () => {
+    const t = await setUp();
+    t.card("v-wohnung", "production");
+    t.card("v-wohnung", "recognition");
+    t.card("v-gone", "production");
+    expect(await t.data.anki("en")).toEqual({ path: "C:\\Downloads\\file", cards: 2, skipped: 1 });
+    const word = "die Wohnung, die Wohnungen<br><i>Die Wohnung ist klein.</i>";
+    expect(t.written[0]).toEqual({
+      kind: "anki",
+      contents: [
+        "#separator:tab",
+        "#html:true",
+        "#deck:Weg",
+        "#guid column:1",
+        `weg-v-wohnung-production\tflat &lt;b&gt;\t${word}`,
+        `weg-v-wohnung-recognition\t${word}\tflat &lt;b&gt;`,
+        "",
+      ].join("\n"),
+    });
+  });
+
+  it("uses the learner's language", async () => {
+    const t = await setUp();
+    t.card("v-wohnung", "production");
+    await t.data.anki("es");
+    expect(t.written[0]!.contents).toContain("\tpiso, apartamento\t");
+  });
+});

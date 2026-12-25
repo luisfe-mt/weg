@@ -5,6 +5,7 @@ import { sanitizeAiText } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
 import { numberSave, useKeyFailures } from "./keyFailures";
 import { failureOf, PROVIDER_PROBLEMS, type Failure } from "./provider-problem";
+import { YourData } from "./settings/YourData";
 import type { Services } from "./session/types";
 
 const GROQ_URL = "https://api.groq.com/openai/v1";
@@ -672,6 +673,7 @@ export function Settings({ services }: { services?: Services }) {
       <DailyMinutes services={services} l1={l1} say={say} />
       <OfflineMode services={services} l1={l1} say={say} />
       <AiProvider services={services} l1={l1} say={say} setCheckRunning={setCheckRunning} />
+      <YourData services={services} l1={l1} />
 
       {/* Always in the page, so that screen readers announce what is put in it. */}
       <div role="status" className="sticky bottom-0 bg-background py-2 font-medium">
