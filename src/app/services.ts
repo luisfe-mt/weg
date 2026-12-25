@@ -68,7 +68,7 @@ export function createServices({
   const recorder = createRecorder(invoke);
   const speech = createWindowsSpeech(invoke, recorder.sound);
   const callLog = createAiCallLog(db);
-  const ai = createAiGateway({ callLog, settings, invoke, now: () => clock.now() });
+  const ai = createAiGateway({ callLog, settings, invoke, clock });
   const { transcribe } = createTranscriber({
     callLog,
     settings,
@@ -91,7 +91,7 @@ export function createServices({
     lemmas: createLemmaSource(),
     ai: { complete: ai.complete, transcribe },
     provider: createProviderSettings(invoke),
-    grammarCheck: createGrammarCheck(invoke),
+    grammarCheck: createGrammarCheck(settings, invoke),
     speech: { ...speech, record: recorder.record },
   };
 }
