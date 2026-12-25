@@ -32,7 +32,10 @@ export interface SpeechOutput {
 export interface ActiveRecording {
   /** Ends the recording and saves the file. */
   stop(): Promise<Recording>;
-  /** Switches the microphone off and saves nothing. For a screen that is left mid-recording. */
+  /**
+   * Switches the microphone off. Saves nothing if `stop` was not called yet; a save already under
+   * way is not undone. For a screen that is left mid-recording.
+   */
   cancel(): void;
   /**
    * Resolves when the microphone goes off, also when nobody asked: the recording grew too long or

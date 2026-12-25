@@ -11,13 +11,24 @@ use std::{
     time::{SystemTime, UNIX_EPOCH},
 };
 
+use serde::Serialize;
 use tauri::{AppHandle, Manager};
 
 use crate::{anki, audio::today};
 
-const FAILED: &str = "The file could not be written to the Downloads folder.";
+/// Why there is no file; the screen words it.
+#[derive(Debug, PartialEq, Serialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum ExportError {
+    /// The Anki package could not be put together.
+    NotBuilt,
+    /// Nothing could be written to the Downloads folder.
+    NotWritten,
+}
 
-fn save(folder: &Path, kind: &str, contents: &[u8], day: &str) -> Result<String, &'static str> {
+const FAILED: ExportError = ExportError::NotWritten;
+
+fn save(folder: &Path, kind: &str, contents: &[u8], day: &str) -> Result<String, ExportError> {
     let (stem, extension) = match kind {
         "json" => ("weg-data", "json"),
         "anki" => ("weg-anki", "apkg"),
@@ -53,15 +64,16 @@ pub async fn save_export(
     app: AppHandle,
     kind: String,
     contents: String,
-) -> Result<String, &'static str> {
+) -> Result<String, ExportError> {
     let folder = app.path().download_dir().map_err(|_| FAILED)?;
     let bytes = match kind.as_str() {
         "anki" => {
             let now = SystemTime::now()
                 .duration_since(UNIX_EPOCH)
                 .map_err(|_| FAILED)?;
-            let notes: Vec<anki::Note> = serde_json::from_str(&contents).map_err(|_| FAILED)?;
-            anki::package(&notes, now.as_secs() as i64).ok_or(FAILED)?
+            let notes: Vec<anki::Note> =
+                serde_json::from_str(&contents).map_err(|_| ExportError::NotBuilt)?;
+            anki::package(&notes, now.as_secs() as i64).ok_or(ExportError::NotBuilt)?
         }
         _ => contents.into_bytes(),
     };

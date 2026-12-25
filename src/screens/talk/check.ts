@@ -21,6 +21,8 @@ export async function checkSpoken(
   text: string,
   context: { services: Services; sublevel: Sublevel; l1: L1 },
   signal: AbortSignal,
+  /** Words of the scenario's own German. "Demir" is one the checker need not know. */
+  scenarioWords: ReadonlySet<string> = new Set(),
 ): Promise<Check> {
   const { services } = context;
   // Left out before the engine picks the three to show, so that they take none of the places.
@@ -34,7 +36,12 @@ export async function checkSpoken(
     ai: { ...services.ai, complete },
     grammarCheck: {
       check: async (checked) =>
-        (await services.grammarCheck.check(checked)).filter((m) => !WRITTEN_CATEGORIES.has(m.categoryId)),
+        (await services.grammarCheck.check(checked)).filter(
+          (m) =>
+            !WRITTEN_CATEGORIES.has(m.categoryId) &&
+            // Left out here, so that a name takes none of the three places.
+            !(m.categoryId === "TYPOS" && scenarioWords.has(checked.slice(m.offset, m.offset + m.length))),
+        ),
     },
   };
   const check = await checkText(text, { ...context, services: spoken }, signal);

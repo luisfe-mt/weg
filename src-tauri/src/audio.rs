@@ -57,7 +57,7 @@ pub(crate) fn today() -> String {
 
 /// True when `folder`, with every link resolved, is exactly `parts` below the data folder. A
 /// symlink or junction anywhere on the way makes it false.
-fn really_is(folder: &Path, data_dir: &Path, parts: &[&str]) -> bool {
+pub(crate) fn really_is(folder: &Path, data_dir: &Path, parts: &[&str]) -> bool {
     let (Ok(real), Ok(mut expected)) = (fs::canonicalize(folder), fs::canonicalize(data_dir))
     else {
         return false;
