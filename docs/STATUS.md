@@ -2,9 +2,9 @@
 
 The orchestrator reads this file first after an interruption. The orchestrator updates it after every merge; the rules are in `CLAUDE.md`, section Autonomy.
 
-**Current milestone:** Core loop. **First priority:** A2.2 lesson 1 visible and usable on screen (#41).
+**Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last comment on #41.
 
-**In progress:** #41 (lesson 1 end to end, PR #157, first review) and #92 (Generator request and evals, PR #144, third and last round, approved by LuisFe). **Next up:** #146 (once PR #157 is merged, although #41 stays open), #162, #148, #130, #116, #160, #97 and #101.
+**In progress:** #146 (gaps after lesson 1), #162 (adjective cards) and #92 (Generator request and evals, PR #144, in the third round that LuisFe approved, third review). **Next up:** #148, #130, #116, #160, #97 and #101.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -37,7 +37,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #38 | Session: write block with Coach and LanguageTool (hints first, unsure in grey) | #23, #29, #31, #102 | done (PR #118) |
 | #39 | Today screen: sublevel, hours bar, five blocks, one Start button | #22, #30, #31 | done (PR #108) |
 | #40 | Settings: AI provider and key, explanation language, daily minutes | #26, #27, #31 | done (PR #99) |
-| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | in progress; stays open until LuisFe has done one real session |
+| #41 | Vertical slice: A2.2 lesson 1 end to end | #18 to #40, #91, #100, #102, #105, #112, #119, #134, #145 | in progress: built (PR #157); open until LuisFe has done one real session |
 | #91 | Engine: minimum length for reading texts, no endings on closed-class words | #28 | done (PR #139) |
 | #92 | Generator: same request in app and evals, and a list of real names | #28, #32, #140, #152, #154, #158 | in progress |
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
@@ -55,13 +55,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | done (PR #156) |
 | #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
-| #146 | After lesson 1: closing the app, offline switch and other gaps | #41 | todo |
+| #146 | After lesson 1: closing the app, offline switch and other gaps | PR #157 | in progress |
 | #148 | Time spent keeps its own day after a time zone change | #145 | todo |
 | #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | done (PR #153) |
 | #154 | Known words: count the words inside a taught phrase, and two missing reading tests | #145, #152 | done (PR #159) |
 | #158 | Content: erste is missing beside zweite and dritte | none | done (PR #161) |
 | #160 | Curriculum coverage check: same rule for known words as the app | #154 | todo |
-| #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | todo |
+| #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | in progress |
 
 ## Speak + write
 
@@ -106,7 +106,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, failed review twice, and is in a third and last round that LuisFe approved. No tokens were spent. Before a full run of about 3 days, the evals must measure a learner at the start of a sublevel. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, before #140 and #154 changed which words count as known, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, failed review twice, and is in a third round that LuisFe approved. No tokens were spent. Before a full run of 2 to 6 days, the evals must measure a learner at the start of a sublevel. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
 
 ## Open questions for LuisFe
 
