@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { MenschCard } from "@/components/MenschCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
@@ -73,7 +74,7 @@ interface TodayProps {
 export function Today({ services, plan, sublevel, error, onStart, onRetry }: TodayProps) {
   const [stored, setStored] = useState<Stored>();
   const [readError, setReadError] = useState<string>();
-  /** Counts the presses of "Try again" after a failed read. */
+  /** Raised to read the store again: by "Try again", and after a conversation was saved. */
   const [reads, setReads] = useState(0);
 
   useEffect(() => {
@@ -213,6 +214,14 @@ export function Today({ services, plan, sublevel, error, onStart, onRetry }: Tod
           )}
         </CardContent>
       </Card>
+      <MenschCard
+        sublevelId={sublevel.id}
+        entries={stored.entries}
+        clock={services.clock}
+        ledger={services.ledger}
+        l1={l1}
+        onSaved={() => setReads((n) => n + 1)}
+      />
     </Page>
   );
 }
