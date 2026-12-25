@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import type { CoachOutput, L1 } from "../ports/ai-gateway";
 import type { GrammarMatch } from "../ports/grammar-check";
-import { mergeCorrections } from "./correction";
+import { mergeCorrections, placeOf } from "./correction";
 
 const clock = { now: () => new Date("2026-03-01T09:30:00.000Z"), localDay: () => ({ key: "2026-03-01", utcOffsetMinutes: 60 }) };
 
@@ -739,6 +739,40 @@ describe("a remark that cannot be placed", () => {
     expect(merge("Ich gehe heutein Kino.", [coach("heute in", "heute ins")], []).unplaced).toBe(1);
   });
 
+  it("takes the words across a line break when LanguageTool flags them there", () => {
+    const text = "Ich gehe heim. Dann ich\ngehe heim.";
+    const second = text.indexOf("ich\ngehe");
+    const flagged = lt(second, "ich\ngehe".length, { replacements: ["gehe ich"] });
+    expect(merge(text, [coach("ich gehe", "gehe ich")], [flagged]).shown[0]).toMatchObject({ offset: second });
+    // Also with a proposal of its own, and the words that stand on one line are left alone.
+    const exact = "Nun ich gehe. Dann ich\ngehe.";
+    const other = lt(exact.indexOf("ich\ngehe"), 8, { replacements: ["x"] });
+    expect(merge(exact, [coach("ich gehe", "gehe ich")], [other]).shown[0]).toMatchObject({ offset: 19 });
+  });
+
+  /** How often a text was split into tokens, which is twice for every place compared. */
+  function splits(run: () => unknown) {
+    const spy = vi.spyOn(String.prototype, "match");
+    try {
+      run();
+      // Only the split that keeps punctuation: the hints are checked with another one.
+      return spy.mock.calls.filter(([pattern]) => String(pattern).includes("|[^")).length;
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const long = Array<string>(1000).fill("a").join(" ");
+  const quote = long.slice(0, 999);
+  const everywhere = Array.from({ length: 1000 }, (_, i) => lt(2 * i, 1, { replacements: ["o"] }));
+
+  it.each([
+    ["no match", []],
+    ["a match on every word", everywhere],
+  ])("limits the work for a long quote in a text that repeats one word, with %s", (_name, matches) => {
+    const count = splits(() => merge(long, [coach(quote, `o ${quote.slice(2, -2)} o`)], matches));
+    expect(count).toBeLessThan(100 + 2 * matches.length);
+  });
+
   it("finds repetitions that overlap", () => {
     const { shown } = merge("na  na  na", [coach("na na", "nein"), coach("na na", "doch")], []);
     expect(shown.map((c) => c.offset)).toEqual([0, 4]);
@@ -764,5 +798,14 @@ describe("a remark that cannot be placed", () => {
   it("does not count the same remark once more, or one that another one includes", () => {
     const errors = [coach("ein", "einen"), coach("ein", "einen"), coach("ein Apfel", "einen Apfel")];
     expect(merge(apple, errors, []).unplaced).toBe(0);
+  });
+});
+
+describe("placeOf", () => {
+  it("counts the words before a place and names the last two, punctuation alone not counting", () => {
+    const text = "Hallo - ich komme\nheute nicht.";
+    expect(placeOf(text, 0)).toEqual({ words: 0, after: "" });
+    expect(placeOf(text, text.indexOf("komme"))).toEqual({ words: 2, after: "Hallo ich" });
+    expect(placeOf(text, text.indexOf("nicht"))).toEqual({ words: 4, after: "komme heute" });
   });
 });

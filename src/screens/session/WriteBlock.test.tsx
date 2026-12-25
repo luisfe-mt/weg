@@ -537,6 +537,61 @@ describe("WriteBlock: the ways out, when saving goes wrong", () => {
     expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
   });
 
+  it("drops the warning when the save that hung stores the text after all", async () => {
+    vi.useFakeTimers();
+    const real = createFakeServices().attempts;
+    let release = () => {};
+    const attempts: Services["attempts"] = {
+      ...real,
+      // The text hangs, and saving it again with its feedback fails.
+      save: async (a) => {
+        if (a.feedback) throw new Error("full");
+        await new Promise<void>((resolve) => (release = resolve));
+        return real.save(a);
+      },
+    };
+    setup({ attempts });
+    await submit(TEXT);
+    await wait(5000);
+    expect(screen.getByText(NOT_SAVED)).toBeInTheDocument();
+    await act(async () => release());
+    expect(screen.queryByText(NOT_SAVED)).not.toBeInTheDocument();
+  });
+
+  it("does not store a text again because an older save answered late", async () => {
+    const real = createFakeServices().attempts;
+    let release = () => {};
+    const attempts: Services["attempts"] = {
+      ...real,
+      save: async (a) => {
+        if (a.response === TEXT) await new Promise<void>((resolve) => (release = resolve));
+        return real.save(a);
+      },
+    };
+    const { rerender, props } = setup({ attempts });
+    type(TEXT);
+    rerender(<WriteBlock {...props} paused />);
+    rerender(<WriteBlock {...props} />);
+    type(`${TEXT} Neu.`);
+    rerender(<WriteBlock {...props} paused />);
+    await soon();
+    await act(async () => release());
+    rerender(<WriteBlock {...props} />);
+    await press("Finish block");
+    expect((await real.list()).map((a) => a.response).sort()).toEqual([TEXT, `${TEXT} Neu.`]);
+  });
+
+  it("says that the check was stopped when Finish cannot save the text", async () => {
+    const slow = slowCoach();
+    setup({ ai: slow.ai, attempts: store({ failures: 9 }).attempts });
+    await submit(TEXT);
+    await press("Finish block");
+    expect(screen.getByText(FINISH_ANYWAY)).toBeInTheDocument();
+    expect(screen.getByText("Se ha parado la revisión. Envía tu texto otra vez para que se revise.")).toBeInTheDocument();
+    await press("Submit (Ctrl+Enter)");
+    expect(screen.queryByText(/Se ha parado la revisión/)).not.toBeInTheDocument();
+  });
+
   it("does not warn when an older save fails after a newer text was saved", async () => {
     vi.useFakeTimers();
     const real = createFakeServices().attempts;
@@ -761,7 +816,7 @@ describe("WriteBlock: the task", () => {
     }
   });
 
-  it("counts the task's time down from what was already spent, stops while paused, and never blocks", async () => {
+  it("counts the block's time down from what was already spent, stops while paused, and never blocks", async () => {
     vi.useFakeTimers();
     const { rerender, props } = setup({}, { secondsDone: 597 });
     const timer = () => screen.getByRole("timer");
@@ -1059,6 +1114,24 @@ describe("WriteBlock: feedback", () => {
       // false: the default action, which is the click, was prevented.
       expect(fireEvent.keyDown(screen.getByRole("button", { name: button }), { key: "Enter", repeat: true })).toBe(false);
     }
+  });
+
+  it.each([
+    ["en", "After word 9 of your text: “ich muss”."],
+    ["es", "Después de la palabra 9 de tu texto: «ich muss»."],
+  ] as const)("says in words where an error is (%s)", async (l1, sentence) => {
+    setup({ ai: coach([{ ...ORDER, wrong: "arbeiten", right: "arbeiten gehen" }]), grammarCheck: createFakeGrammarCheck() }, { l1 });
+    await submit(TEXT);
+    expect(items()[0]).toHaveTextContent(sentence);
+  });
+
+  it.each([
+    ["en", "At the start of your text."],
+    ["es", "Al principio de tu texto."],
+  ] as const)("says that an error is at the start (%s)", async (l1, sentence) => {
+    setup({ ai: coach([{ ...ORDER, wrong: "Am", right: "An" }]), grammarCheck: createFakeGrammarCheck() }, { l1 });
+    await submit(TEXT);
+    expect(items()[0]).toHaveTextContent(sentence);
   });
 
   it("sends one check at a time", async () => {

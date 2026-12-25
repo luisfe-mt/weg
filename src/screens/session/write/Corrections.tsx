@@ -1,6 +1,19 @@
-import type { Correction } from "@/engine/correction";
+import { placeOf, type Correction } from "@/engine/correction";
 import type { L1 } from "@/ports/ai-gateway";
 import { TEXT } from "./messages";
+
+/** In words, so that the place can be found without seeing the text marked. */
+function Where({ l1, text, offset }: { l1: L1; text: string; offset: number }) {
+  const { words, after } = placeOf(text, offset);
+  if (words === 0) return <p lang={l1}>{TEXT.atStart[l1]}</p>;
+  return (
+    <p lang={l1}>
+      {l1 === "es" ? `Después de la palabra ${words} de tu texto: «` : `After word ${words} of your text: “`}
+      <span lang="de">{after}</span>
+      {l1 === "es" ? "»." : "”."}
+    </p>
+  );
+}
 
 /** LanguageTool names one of possibly several corrections, so it is "for example". */
 function LanguageToolSays({ l1, wrong, right }: { l1: L1; wrong: string; right: string }) {
@@ -34,6 +47,8 @@ function LanguageToolSays({ l1, wrong, right }: { l1: L1; wrong: string; right: 
 }
 
 interface CorrectionsProps {
+  /** The text that was checked: the corrections count their places in it. */
+  text: string;
   shown: Correction[];
   more: number;
   l1: L1;
@@ -42,7 +57,7 @@ interface CorrectionsProps {
 }
 
 /** Every string here is plain text in a React text node. */
-export function Corrections({ shown, more, l1, revealed }: CorrectionsProps) {
+export function Corrections({ text, shown, more, l1, revealed }: CorrectionsProps) {
   return (
     <>
       {shown.some((c) => c.status === "unsure") && <p lang={l1}>{TEXT.unsure[l1]}</p>}
@@ -59,6 +74,7 @@ export function Corrections({ shown, more, l1, revealed }: CorrectionsProps) {
             <p lang="de" className="text-2xl">
               {correction.wrong}
             </p>
+            <Where l1={l1} text={text} offset={correction.offset} />
             <p lang={l1} className="text-lg">
               {correction.hint}
             </p>
