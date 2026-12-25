@@ -154,6 +154,72 @@ describe("partnerTurn", () => {
     expect((await partnerTurn(scenario, history, deps)).say).toBe("Gut.");
   });
 
+  it.each(["am 3. Mai", "z. B.", "um ca.", "zu Dr.", "Zimmer Nr.", "Hauptstr.", "usw.", "bzw.", "inkl.", "evtl."])(
+    "does not cut a sentence at the full stop in \"%s\"",
+    async (stop) => {
+      const reply = `Gut. Hier ${stop} schwierig.`;
+      const { deps } = setup(reply, reply);
+      const turn = await partnerTurn({ ...scenario, partnerFacts: [`Hier ${stop}`] }, history, deps);
+      expect(turn.say).toBe("Gut.");
+    },
+  );
+
+  it("never ends a cut on an abbreviation", async () => {
+    const reply = "Gut. Hier zu Dr.\nSchwierig.";
+    const { deps } = setup(reply, reply);
+    const turn = await partnerTurn({ ...scenario, partnerFacts: ["Hier zu Dr."] }, history, deps);
+    expect(turn.say).toBe("Gut.");
+  });
+
+  it("falls back when the first sentence alone is too long", async () => {
+    const long = `${"gut ".repeat(9)}. Heute.`;
+    const { deps } = setup(long, long);
+    expect((await partnerTurn(scenario, history, deps)).say).toBe(FALLBACK_TURN);
+  });
+
+  it("uses the cut first reply when asking again fails", async () => {
+    const reply = "Gut. Schwierig.";
+    const { deps } = setup(reply, aiError("network"));
+    expect(await partnerTurn(scenario, history, deps)).toEqual({
+      say: "Gut.",
+      cut: { reply, problems: [{ kind: "above-level", unknown: ["schwierig"] }] },
+      model: "fake-model",
+      promptVersion: "0.0.0",
+    });
+  });
+
+  it("still rejects when aborted while asking again", async () => {
+    const { deps } = setup("Schwierig.");
+    const abort = new AbortController();
+    const complete = deps.gateway.complete.bind(deps.gateway);
+    deps.gateway.complete = async (role, input, opts) => {
+      const done = await complete(role, input, opts);
+      abort.abort();
+      return done;
+    };
+    await expect(partnerTurn(scenario, history, { ...deps, signal: abort.signal })).rejects.toMatchObject({
+      name: "AbortError",
+    });
+  });
+
+  it("accepts a turn that is only a number", async () => {
+    const { deps, cards } = setup("3,50.");
+    expect((await partnerTurn(scenario, history, deps)).say).toBe("3,50.");
+    expect(cards()).toHaveLength(1);
+  });
+
+  it("asks again when a reply has no word at all, saying why", async () => {
+    const { deps, cards } = setup("...", GOOD);
+    await partnerTurn(scenario, history, deps);
+    expect(cards()[1]!.situation).toContain("it said nothing");
+  });
+
+  it("does not take a question about wording for a correction", async () => {
+    const { deps, cards } = setup("Wie sagt man das?");
+    await partnerTurn({ ...scenario, partnerFacts: ["Wie sagt man das?"] }, history, deps);
+    expect(cards()).toHaveLength(1);
+  });
+
   it("rejects when the gateway fails", async () => {
     const { deps } = setup(aiError("offline"));
     await expect(partnerTurn(scenario, history, deps)).rejects.toMatchObject({ kind: "offline" });

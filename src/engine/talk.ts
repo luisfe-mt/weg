@@ -30,11 +30,12 @@ const ENGLISH = new Set(
 );
 
 // The Partner answers what the learner meant; these phrases correct the German instead.
-const CORRECTION = /(?<!\p{L})(man sagt|sagt man|richtig (ist|heißt|wäre)|du meinst wohl|sie meinen wohl)(?!\p{L})/iu;
+const CORRECTION = /(?<!\p{L})(man sagt|(?<!wie )sagt man|richtig (ist|heißt|wäre)|du meinst wohl|sie meinen wohl)(?!\p{L})/iu;
 
 export type TalkTurn = PartnerInput["history"][number];
 
 export type TurnProblem =
+  | { kind: "empty" }
   | { kind: "too-long"; words: number; maxWords: number }
   | { kind: "above-level"; unknown: string[] }
   | { kind: "english" }
@@ -60,9 +61,14 @@ export interface PartnerDeps {
 const wordsIn = (text: string) => text.split(/\s+/).filter((part) => /[\p{L}\p{N}]/u.test(part)).length;
 const tokensOf = (text: string): string[] => text.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [];
 
-/** As in ./reading: a full stop after a number or a single letter ("am 3. Mai") ends no sentence. */
-const sentencesOf = (text: string) =>
-  text.split(/(?<!\d\.|(?<!\p{L})\p{L}\.)(?<=[.!?…]["“”«»]?)\s+|\n+/u).filter((sentence) => wordsIn(sentence) > 0);
+// A full stop after a single letter ("z. B.") or a common abbreviation ("Dr.", "Hauptstr.") ends
+// no sentence.
+const ABBREVIATION = /(?:(?<!\p{L})(?:\p{L}|Dr|Prof|Nr|ca|usw|bzw|inkl|evtl|ggf|etc|vgl|Tel)|str)\./u.source;
+const ENDS_ABBREVIATED = new RegExp(`${ABBREVIATION}$`, "iu");
+// Nor does one after a number ("am 3. Mai"). The first part is the rule of shadowLines in ./reading.
+const SENTENCE_END = new RegExp(`(?<!\\d\\.|${ABBREVIATION})(?<=[.!?…]["“”«»]?)\\s+|\\n+`, "iu");
+
+const sentencesOf = (text: string) => text.split(SENTENCE_END).filter((sentence) => wordsIn(sentence) > 0);
 
 function isEnglish(sentence: string): boolean {
   const words = tokensOf(sentence.toLowerCase());
@@ -81,9 +87,11 @@ interface Rules {
 function problemsOf(say: string, { maxWords, known, names, tables }: Rules): TurnProblem[] {
   const problems: TurnProblem[] = [];
   const words = wordsIn(say);
+  if (words === 0) return [{ kind: "empty" }];
   if (words > maxWords) problems.push({ kind: "too-long", words, maxWords });
   const coverage = checkCoverage(say, known, tables, names);
-  if (!isShowable(coverage)) problems.push({ kind: "above-level", unknown: coverage.unknown.map((u) => u.lemma) });
+  // A turn of only numbers ("3,50.") has no word to judge, so nothing in it is above the level.
+  if (coverage.unknown.length > 0 && !isShowable(coverage)) problems.push({ kind: "above-level", unknown: coverage.unknown.map((u) => u.lemma) });
   if (sentencesOf(say).some(isEnglish)) problems.push({ kind: "english" });
   if (CORRECTION.test(say)) problems.push({ kind: "correction" });
   return problems;
@@ -91,6 +99,8 @@ function problemsOf(say: string, { maxWords, known, names, tables }: Rules): Tur
 
 function reasonFor(problem: TurnProblem): string {
   switch (problem.kind) {
+    case "empty":
+      return "it said nothing";
     case "too-long":
       return `it had ${problem.words} words, the limit is ${problem.maxWords}`;
     case "above-level":
@@ -107,6 +117,8 @@ function cutToFit(reply: string, rules: Rules): string {
   const sentences = sentencesOf(reply);
   for (let end = sentences.length; end > 0; end--) {
     const say = sentences.slice(0, end).join(" ");
+    // A line break can leave "... zu Dr." at the end: half a sentence.
+    if (ENDS_ABBREVIATED.test(say)) continue;
     if (problemsOf(say, rules).length === 0) return say;
   }
   return FALLBACK_TURN;
@@ -171,20 +183,28 @@ export async function partnerTurn(
   if (problems.length === 0) {
     return { say: first.output.say, model: first.model, promptVersion: first.promptVersion };
   }
+  const cutTurn = ({ output, model, promptVersion }: typeof first, left: TurnProblem[]): PartnerTurn => ({
+    say: cutToFit(output.say, rules),
+    cut: { reply: output.say, problems: left },
+    model,
+    promptVersion,
+  });
   // The card has no field for a reason (that would be a new prompt version and eval run), so it
   // goes with the situation. The second reply is checked like the first.
-  const second = await ask(
-    `${card.situation}\nYour last answer could not be used: ${problems.map(reasonFor).join("; ")}. ` +
-      "Answer again, shorter and simpler, in German.",
-  );
-  const reply = second.output.say;
-  const left = problemsOf(reply, rules);
-  return {
-    say: left.length === 0 ? reply : cutToFit(reply, rules),
-    ...(left.length > 0 && { cut: { reply, problems: left } }),
-    model: second.model,
-    promptVersion: second.promptVersion,
-  };
+  let second: typeof first;
+  try {
+    second = await ask(
+      `${card.situation}\nYour last answer could not be used: ${problems.map(reasonFor).join("; ")}. ` +
+        "Answer again, shorter and simpler, in German.",
+    );
+  } catch {
+    signal?.throwIfAborted();
+    // The conversation goes on with what there is of the first reply.
+    return cutTurn(first, problems);
+  }
+  const left = problemsOf(second.output.say, rules);
+  if (left.length > 0) return cutTurn(second, left);
+  return { say: second.output.say, model: second.model, promptVersion: second.promptVersion };
 }
 
 export interface FeedbackDeps {
