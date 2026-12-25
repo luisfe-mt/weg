@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 2,
   "cefrLevel": "A1",
-  "specVersion": 1,
+  "specVersion": 2,
   "status": "draft",
   "hoursBudget": 55,
   "summary": {
@@ -11741,5 +11741,141 @@
       }
     ],
     "sublevel": "A1.2"
-  }
+  },
+  "writeTasks": [
+    {
+      "id": "wt-a12-jacke-kaufen",
+      "theme": "wetter-kleidung",
+      "grammar": [
+        "g-accusative-definite",
+        "g-accusative-pronouns"
+      ],
+      "format": "Nachricht an eine Mitbewohnerin",
+      "instructions": "Es ist kalt, und Sie haben keine Winterjacke. Schreiben Sie Ihrer Mitbewohnerin Mira. Wie ist das Wetter? Was suchen Sie? Wann wollen Sie einkaufen? Fragen Sie auch: Kommt Mira mit? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Mira“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "It is cold and you do not have a winter jacket. Write to your flatmate Mira. What is the weather like? What are you looking for? When do you want to go shopping? Also ask whether Mira will come along. Write 60 to 70 words. Begin with 'Liebe Mira' and end with 'Viele Grüße'.",
+        "es": "Hace frío y no tienes chaqueta de invierno. Escribe a tu compañera de piso Mira. ¿Qué tiempo hace? ¿Qué buscas? ¿Cuándo quieres ir de compras? Pregunta también si Mira te acompaña. Escribe entre 60 y 70 palabras. Empieza con «Liebe Mira» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-arzttermin-verschieben",
+      "theme": "termine",
+      "grammar": [
+        "g-modal-koennen-muessen"
+      ],
+      "format": "E-Mail an eine Arztpraxis",
+      "instructions": "Sie haben am Dienstag um zehn Uhr einen Termin bei Frau Dr. Braun. Sie können nicht kommen, denn Sie müssen eine Prüfung schreiben. Schreiben Sie eine E-Mail an die Praxis. Warum können Sie nicht kommen? Wann können Sie kommen? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructionsGloss": {
+        "en": "You have an appointment with Dr Braun on Tuesday at ten. You cannot come because you have to take an exam. Write an email to the practice. Why can't you come? When can you come? Write 60 to 70 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
+        "es": "Tienes cita con la doctora Braun el martes a las diez. No puedes ir porque tienes un examen. Escribe un correo a la consulta. ¿Por qué no puedes ir? ¿Cuándo puedes ir? Escribe entre 60 y 70 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-kino-einladung",
+      "theme": "freizeit-verabredungen",
+      "grammar": [
+        "g-modal-wollen-duerfen-sollen",
+        "g-separable-verbs"
+      ],
+      "format": "Nachricht an einen Freund",
+      "instructions": "Sie wollen am Sonntag mit Ihrem Freund David ins Kino gehen. Schreiben Sie David eine Einladung. Welchen Film wollen Sie sehen? Wann fängt der Film an? Wo wollen Sie sich treffen? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo David“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You want to go to the cinema with your friend David on Sunday. Write David an invitation. Which film do you want to see? When does the film start? Where do you want to meet? Write 60 to 70 words. Begin with 'Hallo David' and end with 'Viele Grüße'.",
+        "es": "Quieres ir al cine el domingo con tu amigo David. Escríbele una invitación. ¿Qué película quieres ver? ¿Cuándo empieza? ¿Dónde queréis quedar? Escribe entre 60 y 70 palabras. Empieza con «Hallo David» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-besuch-weg",
+      "theme": "wege-verkehr",
+      "grammar": [
+        "g-imperative",
+        "g-separable-verbs"
+      ],
+      "format": "Nachricht mit einer Wegbeschreibung",
+      "instructions": "Ihre Freundin Nora besucht Sie. Sie kommt am Samstag am Bahnhof an. Schreiben Sie Nora den Weg zu Ihrer Wohnung. Welchen Bus nimmt sie? Wo steigt sie aus? Wohin geht sie dann? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Nora“ und schreiben Sie am Ende „Bis Samstag“.",
+      "instructionsGloss": {
+        "en": "Your friend Nora is visiting you. She arrives at the station on Saturday. Write Nora the way to your flat. Which bus does she take? Where does she get off? Where does she go then? Write 60 to 70 words. Begin with 'Liebe Nora' and end with 'Bis Samstag'.",
+        "es": "Tu amiga Nora viene a verte. Llega a la estación el sábado. Escríbele cómo llegar a tu casa. ¿Qué autobús coge? ¿Dónde se baja? ¿Adónde va después? Escribe entre 60 y 70 palabras. Empieza con «Liebe Nora» y termina con «Bis Samstag»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-zimmer-beschreiben",
+      "theme": "wohnung-moebel",
+      "grammar": [
+        "g-location-in-an-auf-dative"
+      ],
+      "format": "E-Mail an eine Freundin",
+      "instructions": "Sie haben ein neues Zimmer im Wohnheim. Schreiben Sie Ihrer Freundin Emma. Wie ist das Zimmer? Wo stehen das Bett, der Tisch und der Schrank? Was brauchen Sie noch? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Emma“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You have a new room in a student hall. Write to your friend Emma. What is the room like? Where are the bed, the table and the wardrobe? What do you still need? Write 60 to 70 words. Begin with 'Liebe Emma' and end with 'Viele Grüße'.",
+        "es": "Tienes una habitación nueva en una residencia. Escribe a tu amiga Emma. ¿Cómo es la habitación? ¿Dónde están la cama, la mesa y el armario? ¿Qué te falta? Escribe entre 60 y 70 palabras. Empieza con «Liebe Emma» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-restaurant-planen",
+      "theme": "restaurant-cafe",
+      "grammar": [
+        "g-conjunctions-und-aber-oder-denn",
+        "g-dative-after-mit-zu-bei"
+      ],
+      "format": "Nachricht an die Lerngruppe",
+      "instructions": "Ihre Lerngruppe will zusammen essen. Schreiben Sie der Gruppe eine Nachricht. Schlagen Sie ein Café oder ein Restaurant vor. Warum ist es gut? Wann gehen Sie hin? Wer kommt mit? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo zusammen“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your study group wants to eat together. Write the group a message. Suggest a café or a restaurant. Why is it good? When will you go there? Who is coming along? Write 60 to 70 words. Begin with 'Hallo zusammen' and end with 'Viele Grüße'.",
+        "es": "Tu grupo de estudio quiere comer juntos. Escribe un mensaje al grupo. Propón una cafetería o un restaurante. ¿Por qué está bien? ¿Cuándo vais? ¿Quién viene? Escribe entre 60 y 70 palabras. Empieza con «Hallo zusammen» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-kurs-krank",
+      "theme": "koerper-apotheke",
+      "grammar": [
+        "g-praeteritum-sein-haben",
+        "g-modal-koennen-muessen"
+      ],
+      "format": "E-Mail an die Dozentin",
+      "instructions": "Sie waren gestern krank und waren nicht im Kurs. Schreiben Sie Ihrer Dozentin, Frau Weber, eine E-Mail. Was hatten Sie? Müssen Sie noch zu Hause bleiben? Was war die Hausaufgabe? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Liebe Frau Weber“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "You were ill yesterday and were not in class. Write your lecturer, Ms Weber, an email. What was wrong with you? Do you still have to stay at home? What was the homework? Write 60 to 70 words. Begin with 'Liebe Frau Weber' and end with 'Viele Grüße'.",
+        "es": "Ayer estabas enfermo y no fuiste a clase. Escribe un correo a tu profesora, la señora Weber. ¿Qué tenías? ¿Todavía tienes que quedarte en casa? ¿Cuáles eran los deberes? Escribe entre 60 y 70 palabras. Empieza con «Liebe Frau Weber» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    },
+    {
+      "id": "wt-a12-wochenende",
+      "theme": "freizeit-verabredungen",
+      "grammar": [
+        "g-perfekt-haben-regular",
+        "g-perfekt-sein-common"
+      ],
+      "format": "Nachricht an einen Freund",
+      "instructions": "Ihr Freund Jan fragt: Wie war dein Wochenende? Schreiben Sie Jan. Was haben Sie am Samstag gemacht? Wohin sind Sie gegangen? Wie war es? Schreiben Sie 60 bis 70 Wörter. Beginnen Sie mit „Hallo Jan“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructionsGloss": {
+        "en": "Your friend Jan asks how your weekend was. Write to Jan. What did you do on Saturday? Where did you go? How was it? Write 60 to 70 words. Begin with 'Hallo Jan' and end with 'Viele Grüße'.",
+        "es": "Tu amigo Jan pregunta qué tal tu fin de semana. Escríbele. ¿Qué hiciste el sábado? ¿Adónde fuiste? ¿Qué tal estuvo? Escribe entre 60 y 70 palabras. Empieza con «Hallo Jan» y termina con «Viele Grüße»."
+      },
+      "minWords": 60,
+      "maxWords": 70,
+      "minutes": 10
+    }
+  ]
 }
