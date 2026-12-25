@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { sanitizeAiText } from "@/lib/sanitize";
 import type { L1 } from "@/ports/ai-gateway";
 import type { ExportFailure } from "@/ports/data-export";
 import type { Services } from "@/screens/session/types";
@@ -27,6 +28,18 @@ const TEXT = {
   cards: { en: "Cards in the file:", es: "Tarjetas en el archivo:" },
   skipped: { en: "Left out, no longer in the course:", es: "Sin incluir, ya no están en el curso:" },
 };
+
+/** What an unexpected error says, without anything that could be a key or name the user. */
+function detail(message: string): string {
+  return (
+    sanitizeAiText(message)
+      // Drive and server paths, to the end of the line or a double quote: a user name may hold
+      // spaces and apostrophes.
+      .replace(/(?:[A-Za-z]:|\\|\/)[\\/][^\n"]*/g, "[path]")
+      .replace(/[\w-]{20,}/g, "[…]")
+      .slice(0, 300)
+  );
+}
 
 type Result = { path: string; cards?: number; skipped?: number } | { error: string };
 
@@ -92,6 +105,11 @@ export function YourData({ services, l1 }: { services?: Services; l1?: L1 }) {
               {Object.hasOwn(FAILURES, result.error) && <p>{FAILURES[result.error as ExportFailure][lang]}</p>}
             </div>
           ))}
+          {!Object.hasOwn(FAILURES, result.error) && (
+            <p lang="en" className="text-sm break-all text-muted-foreground">
+              {detail(result.error)}
+            </p>
+          )}
         </div>
       )}
       <DeleteAll data={data} l1={l1} />
