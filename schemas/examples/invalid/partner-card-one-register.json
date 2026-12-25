@@ -1,0 +1,6 @@
+{
+  "schema": "partner-card",
+  "why": "a scenario may be du or Sie, so both need a line",
+  "expect": "Sie",
+  "patch": { "register": { "du": "Im Rollenspiel sagt ihr du." } }
+}

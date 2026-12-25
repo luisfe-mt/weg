@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { listSublevels } from "@/content/curriculum";
+import { partnerCard } from "@/content/partner-card";
 import { conversationEntry, weeklySlot } from "@/engine/mensch";
 import type { L1 } from "@/ports/ai-gateway";
 import type { Clock } from "@/ports/clock";
@@ -12,14 +13,9 @@ const TEXT = {
     en: "Once a week, talk in German for 30 minutes with a person, for example a tandem partner or a tutor. Weg cannot find that person for you. If a week does not work out, nothing happens.",
     es: "Una vez a la semana, habla en alemán 30 minutos con una persona, por ejemplo en un tándem o con un profesor particular. Weg no puede buscarte a esa persona. Si una semana no puede ser, no pasa nada.",
   },
-  // Said by the learner while the German part has no headings of its own: around the partner's role.
   handOver: {
-    en: "Show your partner the German part below and tell them which role they play:",
-    es: "Enseña a la otra persona la parte en alemán de abajo y dile qué papel tiene:",
-  },
-  handOverRest: {
-    en: "The sentence in quotation marks is their first line, and the facts in the list are theirs.",
-    es: "La frase entre comillas es lo primero que dice, y los datos de la lista son los suyos.",
+    en: "Show your partner the German part below. It tells them their role, what to do and what they know.",
+    es: "Enseña a la otra persona la parte en alemán de abajo. Ahí pone su papel, qué tiene que hacer y qué sabe.",
   },
   notRecorded: {
     en: "Weg does not record or listen to the conversation.",
@@ -129,23 +125,29 @@ export function MenschCard({ sublevelId, entries, clock, ledger, save, l1, onSav
             </section>
           ))}
           <div>
-            {langs.map((lang) => (
-              <p key={lang} lang={lang}>
-                {TEXT.handOver[lang]} <span lang="de">„{scenario.partnerRole}“</span>. {TEXT.handOverRest[lang]}
-              </p>
-            ))}
+            {explain("handOver")}
             {explain("notRecorded")}
           </div>
-          {/* German only, and only sentences from curriculum/: this part is read by the partner. */}
+          {/* German only, and only texts from curriculum/: this part is read by the partner. */}
           <section lang="de" aria-labelledby="mensch-partner" className="flex flex-col gap-2 border-l-4 pl-4 text-lg">
-            <h3 id="mensch-partner" lang="en" className="text-base text-muted-foreground">
-              For your partner
+            <h3 id="mensch-partner" className="font-semibold">
+              {partnerCard.title}
             </h3>
-            <p className="font-semibold">{scenario.partnerRole}</p>
-            <p>
-              {scenario.learnerRole} · {scenario.register}
-            </p>
+            <p>{partnerCard.instruction}</p>
+            <h4 className="font-semibold">{partnerCard.yourRole}</h4>
+            <p>{scenario.partnerRole}</p>
+            <h4 className="font-semibold">{partnerCard.otherRole}</h4>
+            <p>{scenario.learnerRole}</p>
+            <p>{partnerCard.register[scenario.register]}</p>
+            {scenario.situationDe && (
+              <>
+                <h4 className="font-semibold">{partnerCard.otherTask}</h4>
+                <p>{scenario.situationDe}</p>
+              </>
+            )}
+            <h4 className="font-semibold">{partnerCard.opening}</h4>
             <p>„{scenario.partnerOpening}“</p>
+            <h4 className="font-semibold">{partnerCard.facts}</h4>
             <ul className="list-disc pl-5">
               {scenario.partnerFacts?.map((fact) => (
                 <li key={fact}>{fact}</li>

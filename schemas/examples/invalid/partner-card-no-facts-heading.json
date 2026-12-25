@@ -1,0 +1,15 @@
+{
+  "schema": "partner-card",
+  "why": "the card has a heading above the facts",
+  "expect": "facts",
+  "data": {
+    "teacherChecked": false,
+    "title": "Für dich",
+    "instruction": "Bitte sprich nur Deutsch.",
+    "yourRole": "Deine Rolle",
+    "otherRole": "Die andere Rolle",
+    "register": { "du": "Ihr sagt du.", "Sie": "Ihr sagt Sie." },
+    "otherTask": "Die Aufgabe der anderen Person",
+    "opening": "So kannst du beginnen:"
+  }
+}

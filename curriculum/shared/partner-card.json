@@ -1,0 +1,15 @@
+{
+  "$schema": "../../schemas/partner-card.schema.json",
+  "teacherChecked": false,
+  "title": "Für dich als Gesprächspartnerin oder Gesprächspartner",
+  "instruction": "Ihr spielt zusammen ein Gespräch. Bitte sprich nur Deutsch. Korrigiere Fehler erst nach dem Gespräch.",
+  "yourRole": "Deine Rolle",
+  "otherRole": "Die andere Rolle",
+  "register": {
+    "du": "Im Rollenspiel sagt ihr du.",
+    "Sie": "Im Rollenspiel sagt ihr Sie."
+  },
+  "otherTask": "Die Aufgabe der anderen Person",
+  "opening": "So kannst du beginnen:",
+  "facts": "Das weißt du:"
+}

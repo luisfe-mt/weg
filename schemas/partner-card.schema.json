@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luisfe-mt/weg/schemas/partner-card.schema.json",
+  "title": "Partner card",
+  "description": "curriculum/shared/partner-card.json: the fixed German texts of the weekly conversation card for the person the learner talks to. The same for every sublevel. That person may never have seen the app, so they are addressed with du and everything is in German.",
+  "type": "object",
+  "properties": {
+    "$schema": { "type": "string" },
+    "teacherChecked": { "description": "False until a German teacher has read the texts.", "type": "boolean" },
+    "title": { "$ref": "common.schema.json#/$defs/text" },
+    "instruction": { "description": "What to do during the talk.", "$ref": "common.schema.json#/$defs/text" },
+    "yourRole": { "description": "Above the scenario's partnerRole.", "$ref": "common.schema.json#/$defs/text" },
+    "otherRole": { "description": "Above the scenario's learnerRole.", "$ref": "common.schema.json#/$defs/text" },
+    "register": {
+      "description": "One line for each value of the scenario's register.",
+      "type": "object",
+      "properties": {
+        "du": { "$ref": "common.schema.json#/$defs/text" },
+        "Sie": { "$ref": "common.schema.json#/$defs/text" }
+      },
+      "required": ["du", "Sie"],
+      "additionalProperties": false
+    },
+    "otherTask": { "description": "Above the scenario's situationDe.", "$ref": "common.schema.json#/$defs/text" },
+    "opening": { "description": "Above the scenario's partnerOpening.", "$ref": "common.schema.json#/$defs/text" },
+    "facts": { "description": "Above the scenario's partnerFacts.", "$ref": "common.schema.json#/$defs/text" }
+  },
+  "required": ["teacherChecked", "title", "instruction", "yourRole", "otherRole", "register", "otherTask", "opening", "facts"],
+  "additionalProperties": false
+}

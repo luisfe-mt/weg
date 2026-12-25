@@ -59,7 +59,7 @@ The dependency direction is one way: screens → engine → ports ← adapters. 
 
 ## 4. Data
 
-**Content is data, not code** ([ADR 0006](adr/0006-content-as-json.md)). A sublevel is one JSON file in `curriculum/` that validates against `schemas/sublevel.schema.json`. The gold test bank is JSON Lines in `gold/`. Prompts are Markdown files in `prompts/`, each with a version in its front matter. All three are plain text under version control, reviewed in pull requests and validated in CI.
+**Content is data, not code** ([ADR 0006](adr/0006-content-as-json.md)). A sublevel is one JSON file in `curriculum/` that validates against `schemas/sublevel.schema.json`; `curriculum/shared/` holds fixed texts that belong to no sublevel, each file with its own schema. The gold test bank is JSON Lines in `gold/`. Prompts are Markdown files in `prompts/`, each with a version in its front matter. All three are plain text under version control, reviewed in pull requests and validated in CI.
 
 **Learner state is SQLite** ([ADR 0004](adr/0004-sqlite.md)), one file, `weg.db`, in the app's data folder (`%APPDATA%\io.github.luisfe-mt.weg\`). Tables arrive with the tickets that need them, each as one append-only migration in `src-tauri/migrations/`. The planned set:
 

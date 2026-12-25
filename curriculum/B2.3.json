@@ -256,6 +256,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened for this spec, so no chapter could be matched to these grammar points. All grammar explanations are original.",
     "Frequency window 2801-3300: 315 lemmas are taught here and 76 by earlier sublevels (391 of 500). The 109 left out are almost all names, sport, military, crime and politics from the news corpus (Münster, Streitkraft, Haftbefehl, Sanktion, Champion, Halbfinale, Panzer, Hubschrauber, Geisel, erschießen, verhaften, Innenminister, Bundestrainer, Siemens, Mercedes and the like), letters (O, W, T), adjectives of nationality and participles used as adjectives (griechisch, schwedisch, niederländisch, erklärt, angelegt, stehend), plus a few learner words left out for space: Willkommen, Gut, Rollen, Los, Drogen, jeglicher, Ortsteil, Zentralbank, Spital, Gros, Top, Game, News, Gesetze, nieder, Schwarzer, Brite, Italiener, Österreicher, verbuchen, verhängen, vollziehen, büßen, verbrennen, einfahren, ausverkaufen, scheiden, breiten, solid. Share of the 424 not taught earlier: 74%; of the learner-relevant ones about 90%.",
     "Theme words (about 100) were added outside the window: phone, complaint, procedure and register vocabulary and the idiom words Strang, Schlauch, Nagel. Most are not in the frequency list and carry rank 15001 (Rückruf, Anrufbeantworter, Kulanz, Umgangston, Tippfehler and others).",
@@ -13138,9 +13139,10 @@
         "es": "Atiende la llamada de queja de un cliente"
       },
       "situation": {
-        "en": "You work in the customer service of a small online shop for office supplies, called Bürowelt Nord (an invented company). Herr Brandt calls because his desk lamp arrived with a broken cable and he has already waited two weeks for a reply. He is annoyed but not rude. Listen, apologise, find out the details, say what the company can offer and agree on the next step. Use Sie. Everything about the company is invented for this exercise.",
-        "es": "Trabajas en el servicio de atención al cliente de una pequeña tienda en línea de material de oficina llamada Bürowelt Nord (una empresa inventada). El señor Brandt llama porque su lámpara de escritorio llegó con el cable roto y ya ha esperado dos semanas una respuesta. Está molesto pero no es grosero. Escucha, pide disculpas, averigua los detalles, di qué puede ofrecer la empresa y acordad el siguiente paso. Usa Sie. Todo lo que se dice de la empresa es inventado para este ejercicio."
+        "en": "You work in the customer service of a small online shop for office supplies, called Bürowelt Nord (an invented company). Herr Brandt calls because the desk lamp he ordered two weeks ago arrived with a broken cable, and he has had no reply to the e-mail he sent a week ago. He is annoyed but not rude. Listen, apologise, find out the details, say what the company can offer and agree on the next step. Use Sie. Everything about the company is invented for this exercise.",
+        "es": "Trabajas en el servicio de atención al cliente de una pequeña tienda en línea de material de oficina llamada Bürowelt Nord (una empresa inventada). El señor Brandt llama porque la lámpara de escritorio que pidió hace dos semanas llegó con el cable roto y no ha recibido respuesta al correo que envió hace una semana. Está molesto pero no es grosero. Escucha, pide disculpas, averigua los detalles, di qué puede ofrecer la empresa y acordad el siguiente paso. Usa Sie. Todo lo que se dice de la empresa es inventado para este ejercicio."
       },
+      "situationDe": "Sie arbeiten im Kundenservice eines kleinen Online-Shops für Bürosachen. Herr Brandt ruft an: Die neue Lampe, die er vor zwei Wochen bestellt hat, ist kaputt angekommen, und er hat noch keine Antwort auf seine E-Mail bekommen. Er ist unzufrieden, aber höflich. Hören Sie zu, entschuldigen Sie sich, fragen Sie nach den Einzelheiten, sagen Sie, was die Firma anbieten kann, und vereinbaren Sie den nächsten Schritt.",
       "learnerRole": "Mitarbeiterin oder Mitarbeiter im Kundenservice von Bürowelt Nord",
       "partnerRole": "Herr Brandt, Kunde, verärgert, aber höflich und sachlich",
       "register": "Sie",
@@ -13274,6 +13276,7 @@
         "en": "You work part-time in the office of a small company. Your colleague Jonas has agreed three times to prepare the weekly list of orders but has twice handed it over late, so you had to work in the evening. Today you ask him for a short talk. State the problem without blaming him, listen to his side and agree on a solution. Use du. Everything about the company is invented for this exercise.",
         "es": "Trabajas a media jornada en la oficina de una empresa pequeña. Tu compañero Jonas se ha comprometido tres veces a preparar la lista semanal de pedidos, pero la ha entregado tarde dos veces, de modo que tuviste que trabajar por la tarde. Hoy le pides una conversación breve. Expón el problema sin culparlo, escucha su versión y acordad una solución. Usa du. Todo lo que se dice de la empresa es inventado para este ejercicio."
       },
+      "situationDe": "Du arbeitest in Teilzeit im Büro einer kleinen Firma. Dein Kollege Jonas hat dreimal zugesagt, die wöchentliche Liste der Bestellungen vorzubereiten, sie aber zweimal zu spät abgegeben, sodass du am Abend arbeiten musstest. Heute bittest du ihn um ein kurzes Gespräch. Beschreib das Problem, ohne ihm Vorwürfe zu machen, hör dir seine Sicht an und finde mit ihm eine Lösung.",
       "learnerRole": "Studentin oder Student mit einem Teilzeitjob im Büro",
       "partnerRole": "Jonas, Kollege im Büro, freundlich, aber etwas defensiv und viel beschäftigt",
       "register": "du",
@@ -13401,6 +13404,7 @@
         "en": "You work part-time in a small bookshop called Lesezeichen (an invented shop). Today a new student helper, Mira, starts, and you are asked to explain the end-of-day cash procedure. Explain the steps in order, check that Mira understood and answer her questions, including one about an exception. Use du. Everything about the shop is invented for this exercise.",
         "es": "Trabajas a media jornada en una pequeña librería llamada Lesezeichen (una tienda inventada). Hoy empieza una nueva ayudante, Mira, y te piden que le expliques el cierre de caja. Explica los pasos en orden, comprueba que Mira ha entendido y responde a sus preguntas, también a una sobre una excepción. Usa du. Todo lo que se dice de la tienda es inventado para este ejercicio."
       },
+      "situationDe": "Du arbeitest in Teilzeit in einem kleinen Laden für Bücher. Heute fängt Mira als neue Aushilfe an, und du sollst ihr erklären, wie man am Abend die Kasse abrechnet. Erklär alles Schritt für Schritt, prüf, ob Mira alles verstanden hat, und beantworte ihre Fragen, auch eine Frage zu einer Ausnahme.",
       "learnerRole": "Studentische Aushilfe, die die neue Kollegin einarbeitet",
       "partnerRole": "Mira, neue Aushilfe, aufmerksam und freundlich, stellt Rückfragen",
       "register": "du",
@@ -13528,6 +13532,7 @@
         "en": "You work in the customer service team of a small company. In the weekly meeting the team has to agree on who is on duty during the last two weeks of August, because three colleagues want to be on holiday then. You and the team leader, Frau Wagner, talk about a fair solution. Make proposals, react to objections and agree on a plan. Use du with Frau Wagner, as the team does. Everything about the company is invented for this exercise.",
         "es": "Trabajas en el equipo de atención al cliente de una empresa pequeña. En la reunión semanal el equipo tiene que acordar quién está de guardia durante las dos últimas semanas de agosto, porque tres compañeros quieren estar de vacaciones. Tú y la jefa de equipo, la señora Wagner, habláis de una solución justa. Haz propuestas, reacciona a las objeciones y acordad un plan. Usa du con la señora Wagner, como hace el equipo. Todo lo que se dice de la empresa es inventado para este ejercicio."
       },
+      "situationDe": "Du arbeitest im Kundenservice einer kleinen Firma. In der Besprechung am Montag muss das Team entscheiden, wer in den letzten beiden Wochen im August Dienst hat, denn drei Personen möchten dann Urlaub machen. Du sprichst mit der Chefin des Teams, Frau Wagner, über eine faire Lösung. Mach Vorschläge, reagiere auf Einwände und einige dich mit ihr auf einen Plan. Wie alle im Team sagst du zu Frau Wagner du.",
       "learnerRole": "Mitarbeiterin oder Mitarbeiter im Kundenservice",
       "partnerRole": "Frau Wagner, Teamleiterin, sachlich und freundlich, möchte eine faire Lösung",
       "register": "du",
@@ -13548,7 +13553,7 @@
       "partnerOpening": "Gut, dann kommen wir zum letzten Punkt: die Urlaubsvertretung im August. Drei von uns wollen in den letzten zwei Wochen weg, aber zwei Leute müssen immer erreichbar sein. Hast du einen Vorschlag?",
       "partnerFacts": [
         "Alles in diesem Gespräch ist für die Übung erfunden.",
-        "Das Team besteht aus sechs Personen: Frau Wagner, der Lerner, Jonas, Leyla, Murat und Sven.",
+        "Das Team besteht aus sechs Personen: Frau Wagner, die andere Person, Jonas, Leyla, Murat und Sven.",
         "Jonas, Leyla und Murat wollen in den letzten zwei Augustwochen Urlaub nehmen: Jonas in der ersten Woche, Leyla und Murat in der zweiten.",
         "In jeder Woche müssen mindestens zwei Personen für den Kundenservice erreichbar sein.",
         "Sven hat in diesen Wochen keinen Urlaub, aber Frau Wagner möchte ihn nicht allein lassen.",
@@ -13655,6 +13660,7 @@
         "en": "You are doing a six-month internship in the marketing department of a company called Nordlicht (an invented company). In the Monday round, your team leader Frau Demir asks how your project is going: a customer survey that you evaluate. Say what is done, what is delayed and why, and what you need. Answer her follow-up questions. Use Sie. Everything about the company is invented for this exercise.",
         "es": "Haces unas prácticas de seis meses en el departamento de marketing de una empresa llamada Nordlicht (una empresa inventada). En la ronda del lunes tu jefa de equipo, la señora Demir, pregunta cómo va tu proyecto: una encuesta a clientes que estás evaluando. Di qué está hecho, qué se ha retrasado y por qué, y qué necesitas. Responde a sus preguntas. Usa Sie. Todo lo que se dice de la empresa es inventado para este ejercicio."
       },
+      "situationDe": "Sie machen ein Praktikum von sechs Monaten in der Marketingabteilung einer Firma. In der Runde am Montag fragt Ihre Chefin, Frau Demir, nach dem Stand Ihres Projekts. Es geht um eine Befragung von Kunden. Sagen Sie, was fertig ist, was länger dauert und warum, und was Sie brauchen. Beantworten Sie auch ihre Nachfragen.",
       "learnerRole": "Praktikantin oder Praktikant in der Marketingabteilung",
       "partnerRole": "Frau Demir, Teamleiterin Marketing, sachlich, stellt konkrete Rückfragen",
       "register": "Sie",

@@ -161,6 +161,11 @@ function checkSublevel(spec, file, { isFixture }) {
   for (const s of spec.talkScenarios) {
     if (s.theme && !themes.has(s.theme)) fail(file, `talkScenarios: ${s.id} names unknown theme ${s.theme}`);
   }
+  // The weekly conversation card (from A2.1) shows the situation in German; gate scenarios are not on it.
+  const inGate = new Set(spec.gate.tasks.map((t) => t.talkScenario));
+  for (const s of spec.talkScenarios) {
+    if (spec.cefrLevel !== "A1" && !inGate.has(s.id) && !s.situationDe) fail(file, `talkScenarios: ${s.id} needs situationDe`);
+  }
   const grammar = new Set(spec.grammar.map((g) => g.id));
   for (const w of spec.writeTasks ?? []) {
     if (!themes.has(w.theme)) fail(file, `writeTasks: ${w.id} names unknown theme ${w.theme}`);
@@ -282,6 +287,9 @@ for (const file of gates) {
   if (validate("gate-test", data, file)) checkGate(data, file);
 }
 counts["gold/gates"] = gates.length;
+
+const partnerCard = path.join(root, "curriculum", "shared", "partner-card.json");
+validate("partner-card", readJson(partnerCard), partnerCard);
 
 // Its test hands in a changed copy of the list, to see that a gap in it is reported.
 const pairsFile = process.argv[2] ?? path.join(root, "data", "word-pairs", "pairs.json");
