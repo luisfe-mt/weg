@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { SessionPlan } from "@/ports/session";
 import { listSublevels } from "@/content/curriculum";
+import { partnerCard } from "../content/partner-card";
 import { createFakeServices } from "@/test/fakes/services";
 import { Today } from "./Today";
 
@@ -253,20 +254,21 @@ describe("the weekly conversation on Today", () => {
     expect(screen.queryByRole("button", DONE)).not.toBeInTheDocument();
     fireEvent.click(summary);
 
-    const partner = await screen.findByRole("region", { name: "For your partner" });
+    const partner = await screen.findByRole("region", { name: partnerCard.title });
     expect(partner).toHaveAttribute("lang", "de");
-    expect(within(partner).getByRole("heading", { name: "For your partner" })).toHaveAttribute("lang", "en");
-    for (const [lang, start, rest] of [
-      ["en", "tell them which role they play", "their first line, and the facts in the list are theirs"],
-      ["es", "dile qué papel tiene", "lo primero que dice, y los datos de la lista son los suyos"],
-    ]) {
-      const line = screen.getByText(new RegExp(start!), { selector: "p" });
+    // Each heading is followed by what it announces.
+    const after = (heading: string) => within(partner).getByRole("heading", { name: heading }).nextElementSibling;
+    expect(after(partnerCard.title)).toHaveTextContent(partnerCard.instruction);
+    expect(after(partnerCard.yourRole)).toHaveTextContent(scenario.partnerRole);
+    expect(after(partnerCard.otherRole)).toHaveTextContent(scenario.learnerRole);
+    expect(within(partner).getByText(partnerCard.register[scenario.register])).toBeInTheDocument();
+    expect(after(partnerCard.otherTask)).toHaveTextContent(scenario.situationDe!);
+    expect(after(partnerCard.opening)).toHaveTextContent(`„${scenario.partnerOpening}“`);
+    expect(after(partnerCard.facts)).toHaveTextContent(scenario.partnerFacts![0]!);
+    for (const lang of ["en", "es"]) {
+      const line = screen.getByText(lang === "en" ? /Show your partner/ : /Enseña a la otra persona/);
       expect(line).toHaveAttribute("lang", lang);
-      expect(line).toHaveTextContent(scenario.partnerRole);
-      expect(line).toHaveTextContent(rest!);
     }
-    expect(within(partner).getByText(scenario.partnerRole)).toBeInTheDocument();
-    expect(within(partner).getByText(scenario.partnerFacts![0]!)).toBeInTheDocument();
     // Both languages until one is chosen.
     for (const lang of ["en", "es"] as const) {
       expect(screen.getByText(scenario.situation[lang])).toBeInTheDocument();

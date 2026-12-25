@@ -234,6 +234,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on near-synonyms, style and register shifts, paraphrasing sources, cleft sentences, concessive structures at C1, irony or technical word formation, so all 12 grammar explanations are original. No chapter could be matched.",
     "Frequency window 3801-4300: of 500 lemmas, 67 are taught by earlier sublevels and 433 were free; 318 are taught here (73 percent of the free ones). About 80 of the rest are not learner words: names and places (Thüringer, Augsburger, Dortmunder, Kieler, Dresdner, Manchester, Audi, Kreml, Mecklenburg-Vorpommer), nationality adjectives (indisch, asiatisch, afrikanisch, dänisch, kanadisch, brasilianisch, US-amerikanisch), sport and entertainment (Derby, Pokal, Trikot, Spitzenreiter, Mittelfeldspieler, Klassenerhalt, Kicker, Fußballer, Hit, Model, Feature), crime, war and politics (Haftstrafe, Ermittlungsverfahren, Sicherungsverwahrung, Munition, Fahndung, Bundesgerichtshof, Rechtsextrem, Antisemitismus, Liberaler, Demokrat) and forms that are not lemmas (geschätzt, angestrebt, vorgestellt, abgelehnt, aufgenommen, vorgelegt). By this reading 318 of about 355 learner-relevant lemmas (about 90 percent) are taught; a reviewer may count differently. Learner-relevant but not taught: Erbe (gender unclear), Finanz, Ostern, Anbau, Ferne, Gesang, Abgang, Bundesstraße, Wahlbeteiligung, Gesamtjahr, Verfolgung, Geständnis, Strafanzeige, Mama, Dom, Kapelle, Frame, ausliefern, verdächtigen, besiegen, punkten, toben, stürmen, bellen, überfahren.",
     "The vocabulary has 432 items: 318 from the window, then about 114 theme words, phrases and connectors (economy, health, environment, education, administration, careers, criticism, irony). Several theme words are not in the frequency list and carry rank 15001 (for example Wertschöpfung, Lieferkette, Kostendruck, Zielkonflikt, Verständnisfrage, Euphemismus, Untertreibung) and so do all multi-word phrases. Window items were entered as single lemmas without checking whether Wiktionary lists several senses; the example sentences for Notruf, Alarm, Beifall and similar words are everyday and not field-specific.",
@@ -13092,6 +13093,7 @@
         "en": "You have just presented a small survey about how students use the library. Prof. Lehmann, the seminar leader, asks critical questions about your method and your conclusion. State your main finding, admit the limits of your data, defend what you can and say what you will check. The survey and the people are invented for the exercise.",
         "es": "Acabas de presentar una pequeña encuesta sobre cómo usan los estudiantes la biblioteca. El profesor Lehmann, que dirige el seminario, hace preguntas críticas sobre tu método y tu conclusión. Expón tu hallazgo principal, admite los límites de tus datos, defiende lo que puedas y di qué vas a comprobar. La encuesta y las personas son inventadas para el ejercicio."
       },
+      "situationDe": "Sie haben gerade eine kleine Umfrage dazu vorgestellt, wie Studierende die Bibliothek nutzen. Der Leiter des Seminars, Prof. Lehmann, stellt kritische Fragen zu Ihrer Methode und Ihrer Schlussfolgerung. Nennen Sie Ihr wichtigstes Ergebnis, räumen Sie die Grenzen Ihrer Daten ein, verteidigen Sie, was sich verteidigen lässt, und sagen Sie, was Sie noch prüfen werden.",
       "learnerRole": "Studentin oder Student, der oder die gerade im Seminar eine kleine Umfrage vorgestellt hat",
       "partnerRole": "Prof. Dr. Lehmann, Leiter des Seminars, sachlich, genau, stellt kritische Rückfragen, ist aber fair",
       "register": "Sie",
@@ -13126,7 +13128,7 @@
         "Es gibt keine Daten aus früheren Jahren; ein Vergleich mit früher ist mit dieser Umfrage nicht möglich.",
         "Die Umfrage fragt nach der Nutzung, nicht nach den Gründen.",
         "Prof. Lehmann akzeptiert offen genannte Grenzen und eine klare Ankündigung, was als Nächstes geprüft wird.",
-        "Prof. Lehmann macht keine Aussagen über Gesetze oder Hochschulregeln."
+        "In deiner Rolle sagst du nichts über Gesetze oder Hochschulregeln."
       ],
       "targetGrammar": [
         "g-concessive-restrictive-c1",
@@ -13225,6 +13227,7 @@
         "en": "You lead a team of four in a mid-sized software company. In your annual review with the managing director, Dr. Kaiser, you want to report the team's results with facts, criticise how a new reporting duty was introduced without asking the team, propose concrete support with a condition and ask about a development step. Dr. Kaiser listens but wants concrete proposals. The company and the facts are invented for the exercise.",
         "es": "Diriges un equipo de cuatro personas en una empresa de software mediana. En tu evaluación anual con la directora general, la doctora Kaiser, quieres exponer con hechos los resultados del equipo, criticar cómo se introdujo una nueva obligación de informes sin consultar al equipo, proponer un apoyo concreto con una condición y preguntar por un paso de desarrollo. La doctora Kaiser escucha, pero quiere propuestas concretas. La empresa y los datos son inventados para el ejercicio."
       },
+      "situationDe": "Sie leiten ein Team von vier Personen in einer Firma für Software. Im Gespräch am Ende des Jahres mit der Geschäftsführerin, Dr. Kaiser, wollen Sie die Ergebnisse Ihres Teams mit Fakten darstellen, kritisieren, dass eine neue Pflicht zum Bericht eingeführt wurde, ohne das Team zu fragen, eine konkrete Unterstützung mit einer Bedingung vorschlagen und nach einem nächsten Schritt für Ihre Entwicklung fragen. Dr. Kaiser hört zu, erwartet aber konkrete Vorschläge.",
       "learnerRole": "Leiterin oder Leiter eines Teams mit vier Personen in einer mittelgroßen Softwarefirma",
       "partnerRole": "Dr. Kaiser, Geschäftsführerin, freundlich, aber knapp in der Zeit, möchte konkrete Vorschläge hören",
       "register": "Sie",
@@ -13253,12 +13256,12 @@
       "partnerOpening": "Schön, dass wir uns Zeit nehmen. Ich habe nur eine halbe Stunde. Wie ist das Jahr für Ihr Team gelaufen, und wo sehen Sie Handlungsbedarf?",
       "partnerFacts": [
         "Alles in diesem Gespräch ist für die Übung erfunden.",
-        "Das Team der Gesprächspartnerin oder des Gesprächspartners hat vier Personen und in diesem Jahr zwei Kundenprojekte abgeschlossen; ein drittes wurde sechs Wochen später fertig als geplant.",
+        "Das Team der anderen Person hat vier Personen und in diesem Jahr zwei Kundenprojekte abgeschlossen; ein drittes wurde sechs Wochen später fertig als geplant.",
         "Seit dem Herbst muss das Team jeden Monat einen Bericht für die Geschäftsführung schreiben; die Pflicht wurde ohne Rücksprache mit dem Team eingeführt.",
         "Dr. Kaiser kann entweder den Bericht auf einen Rhythmus von drei Monaten umstellen oder für sechs Monate eine halbe Stelle zur Unterstützung genehmigen, aber nicht beides.",
         "Intern gibt es im Frühjahr eine Fortbildung für Führungskräfte; die Anmeldung läuft über Dr. Kaiser.",
         "Dr. Kaiser stimmt einer Änderung zu, wenn der Vorschlag konkret ist und sich nach einem halben Jahr überprüfen lässt.",
-        "Dr. Kaiser macht keine Aussagen über Gesetze, Gehaltszahlen oder Arbeitsrecht."
+        "In deiner Rolle sagst du nichts über Gesetze, Gehaltszahlen oder Arbeitsrecht."
       ],
       "targetGrammar": [
         "g-konjunktiv2-criticism-hypothesis",
@@ -13357,6 +13360,7 @@
         "en": "At a university forum you take part in a short one-to-one debate with Ms. Reuter, a student representative of a degree that has no compulsory practical phase. The topic: should degrees contain more compulsory practical phases? Ms. Reuter argues the other side, asks pointed questions and sometimes makes an ironic remark. State your position, concede one point, react to the irony without losing your calm and sum up. The forum and the people are invented for the exercise.",
         "es": "En un foro universitario participas en un breve debate cara a cara con la señora Reuter, representante estudiantil de un grado sin fase práctica obligatoria. El tema: ¿deberían los estudios incluir más fases prácticas obligatorias? La señora Reuter defiende la postura contraria, hace preguntas incisivas y a veces un comentario irónico. Expón tu postura, concede un punto, reacciona a la ironía sin perder la calma y resume. El foro y las personas son inventados para el ejercicio."
       },
+      "situationDe": "Bei einem Forum an der Hochschule führen Sie eine kurze Debatte mit Frau Reuter, die die Studierenden eines Studiengangs vertritt, in dem man kein Praktikum machen muss. Die Frage lautet: Sollte man im Studium mehr Zeit in der Praxis verbringen müssen? Frau Reuter ist dagegen, fragt genau nach und ist manchmal ironisch. Legen Sie Ihre Position dar, gestehen Sie einen Punkt zu, reagieren Sie gelassen auf die Ironie und fassen Sie am Ende das Wichtigste zusammen.",
       "learnerRole": "Studentische Vertreterin oder studentischer Vertreter eines Studiengangs mit Praxisphase",
       "partnerRole": "Frau Reuter, studentische Vertreterin eines anderen Studiengangs, vertritt die Gegenposition, sachlich und genau, macht gelegentlich eine ironische Bemerkung",
       "register": "Sie",
@@ -13390,7 +13394,7 @@
         "Ein Vorschlag sieht zwölf Wochen vor; die Gegner sagen, das würde das Studium verlängern.",
         "Frau Reuter macht nach etwa der Hälfte des Gesprächs die ironische Bemerkung: 'Praxis ist ja immer gut, solange andere sie bezahlen.'",
         "Frau Reuter akzeptiert eine sachliche oder humorvolle Antwort und fragt dann nach einem Kompromiss.",
-        "Frau Reuter macht keine Aussagen über Gesetze oder Hochschulregeln."
+        "In deiner Rolle sagst du nichts über Gesetze oder Hochschulregeln."
       ],
       "targetGrammar": [
         "g-concessive-restrictive-c1",
@@ -13489,6 +13493,7 @@
         "en": "You and your colleague Hanna work in the same student project team. She has written a draft report, and you were asked to give feedback before it goes to the project lead. The report has good data but a weak structure and a personal tone. Say what is good, criticise politely with Konjunktiv II, suggest changes and check that she accepts them. You use du with each other. The project and the people are invented for the exercise.",
         "es": "Tú y tu colega Hanna trabajáis en el mismo equipo de un proyecto de estudiantes. Ella ha escrito el borrador de un informe y te han pedido que le des tu opinión antes de que llegue a la jefa del proyecto. El informe tiene buenos datos, pero una estructura débil y un tono personal. Di qué está bien, critica con cortesía con Konjunktiv II, sugiere cambios y comprueba que los acepta. Os tuteáis. El proyecto y las personas son inventados para el ejercicio."
       },
+      "situationDe": "Du und deine Kollegin Hanna arbeitet im selben studentischen Projektteam. Hanna hat einen Entwurf für einen Bericht geschrieben, und du sollst ihr eine Rückmeldung geben, bevor er an die Projektleitung geht. Die Daten im Bericht sind gut, aber der Aufbau ist schwach und der Ton persönlich. Sag, was gut ist, kritisiere höflich, mach Vorschläge für Änderungen und prüf, ob Hanna sie annimmt. Ihr duzt euch.",
       "learnerRole": "Kollegin oder Kollege im Projektteam, der oder die Feedback zum Bericht gibt",
       "partnerRole": "Hanna, Kollegin im Projektteam, hat den Berichtsentwurf geschrieben, etwas stolz und leicht verunsichert, aber offen für gute Argumente",
       "register": "du",
@@ -13523,7 +13528,7 @@
         "Das Fazit steht in der Mitte des Berichts, nicht am Ende.",
         "Der Bericht muss am Donnerstag bei der Projektleitung sein.",
         "Hanna verteidigt zuerst den persönlichen Ton ('So lesen es die Leute lieber'), lässt sich aber von einem Argument überzeugen.",
-        "Hanna macht keine Aussagen über Gesetze oder Regeln der Hochschule."
+        "In deiner Rolle sagst du nichts über Gesetze oder Regeln der Hochschule."
       ],
       "targetGrammar": [
         "g-konjunktiv2-criticism-hypothesis",
@@ -13621,6 +13626,7 @@
         "en": "You apply for the position of head of a small data team at a city research institute. Mr. Hofmann, the director of the institute, interviews you. Describe your leadership experience precisely, talk about a decision that turned out wrong and what you would decide differently, say how you give and take criticism and ask two questions of your own. The institute and the position are invented for the exercise.",
         "es": "Te presentas al puesto de responsable de un pequeño equipo de datos en un instituto municipal de investigación. El señor Hofmann, director del instituto, te entrevista. Describe con precisión tu experiencia de dirección, habla de una decisión que resultó equivocada y de lo que decidirías de otra manera, di cómo das y recibes críticas y haz dos preguntas propias. El instituto y el puesto son inventados para el ejercicio."
       },
+      "situationDe": "Sie bewerben sich auf die Leitung eines kleinen Datenteams an einem Forschungsinstitut einer Stadt. Der Leiter des Instituts, Herr Hofmann, führt das Gespräch. Beschreiben Sie Ihre Erfahrung in der Führung genau, sprechen Sie über eine Entscheidung, die sich als falsch erwiesen hat, und darüber, was Sie anders entscheiden würden, erklären Sie, wie Sie mit Kritik umgehen, und stellen Sie zwei eigene Fragen.",
       "learnerRole": "Bewerberin oder Bewerber auf eine Stelle als Leiterin oder Leiter eines kleinen Datenteams",
       "partnerRole": "Herr Hofmann, Leiter eines Instituts für Stadtforschung, höflich, aufmerksam, stellt gezielte Nachfragen",
       "register": "Sie",
@@ -13654,7 +13660,7 @@
         "Die Leitung berichtet einmal im Quartal an den Institutsleiter.",
         "Eine Fortbildung für Führungskräfte ist im ersten Jahr möglich.",
         "Herr Hofmann fragt nach einer Entscheidung, die sich als falsch erwiesen hat, und nach dem Umgang mit Kritik im Team.",
-        "Herr Hofmann nennt kein Gehalt und macht keine Aussagen über Gesetze oder Verträge."
+        "In deiner Rolle nennst du kein Gehalt und sagst nichts über Gesetze oder Verträge."
       ],
       "targetGrammar": [
         "g-word-choice-synonyms-collocations",

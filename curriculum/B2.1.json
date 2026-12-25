@@ -234,6 +234,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Frequency window 1801-2300 (500 lemmas): 108 are taught by earlier sublevels and 307 here, so 415 of 500 (83.0%); 307 of the 392 lemmas no earlier sublevel teaches (78%), and about 96% of those that are learner words. The other 211 items are 38 connectors taught in the grammar and frequent words below rank 1801 that no earlier sublevel teaches (sofern, wohingegen, folglich, dennoch, andernfalls, somit, infolgedessen, hingegen, jedoch, demnach, Umsatz and others), and 173 theme words for applications, meetings, argument, lectures and the labour market; 62 of them are compounds the list does not rank (frequencyRank 15001).",
     "Left out of the window (85): names and places (Schwede, Pole, Kölner, Kiel, Schalk, Sachs, Klaus, Mare), news vocabulary on crime, courts, politics and sport (Mord, Anklage, Landgericht, Amtsgericht, Fraktion, Kanzler, Bundeskanzler, Bundesrat, Landtag, Landesregierung, Oberbürgermeister, Wahlkampf, Außenminister, EU-Kommission, Gefängnis, Haft, tatverdächtig, Verdächtiger, Spieltag, Halbzeit, Angreifer, Verteidiger, Kapitän, Duell, Favorit, Eintracht, Militär, Weltkrieg), inflected forms and participles that are not lemmas to learn (eingesetzt, geschlossen, ausgewählt, gewünscht, angeboten, erhöht, fehlend, umfasst, unterer, diesjährig, damalig, Rechte, Papiere, Kleiner, Rote, Freie, Unbekannte, Verantwortlicher, Beteiligter, Erster), the modal particle halt (B2.3), and rare or sensitive words (heuer, Aus, Bord, Promille, Schmied, Fischer, weichen, tauchen, Premiere, Album, Hundert, sexuell, jüdisch, katholisch).",
     "Deutsch im Blick is not cited as a source: no chapter was matched to these grammar points in this pass, so all grammar explanations are original. The Konjunktiv I and reported speech explanations in particular should be compared with a Boise State grammar companion chapter before the sublevel is validated.",
@@ -16530,6 +16531,7 @@
         "en": "You work part-time in a small marketing team. The weekly meeting is on Monday at nine, but you have a lecture then. In the meeting Mr Wagner, the team leader, asks if anyone wants to bring up a point. Propose a different time, answer his objections, accept a fair point and agree on a solution. The firm, the team and all times are invented for the exercise.",
         "es": "Trabajas a tiempo parcial en un pequeño equipo de marketing. La reunión semanal es el lunes a las nueve, pero a esa hora tienes clase. En la reunión el señor Wagner, jefe del equipo, pregunta si alguien quiere plantear un punto. Propón otro horario, responde a sus objeciones, admite un punto justo y acordad una solución. La empresa, el equipo y todos los horarios son inventados para el ejercicio."
       },
+      "situationDe": "Sie arbeiten in Teilzeit in einem kleinen Team einer Firma. Die Besprechung im Team ist jeden Montag um neun Uhr, aber dann haben Sie eine Vorlesung. In der Besprechung fragt der Teamleiter, Herr Wagner, nach Ihrem Anliegen. Schlagen Sie einen anderen Termin vor, antworten Sie auf seine Einwände, geben Sie ihm in einem Punkt recht und einigen Sie sich auf eine Lösung.",
       "learnerRole": "Werkstudentin oder Werkstudent im Marketingteam",
       "partnerRole": "Herr Wagner, Teamleiter, sachlich und offen für gute Argumente",
       "register": "Sie",
@@ -16672,6 +16674,7 @@
         "en": "You applied for a part-time job in customer service and got a short rejection e-mail. You call Ms Demir in the HR department, as the e-mail suggested. Ask politely why you were not chosen, find out what you could improve and ask whether your documents can be considered for other jobs. The firm and the job are invented for the exercise.",
         "es": "Te presentaste a un trabajo a tiempo parcial en atención al cliente y recibiste un correo breve con una respuesta negativa. Llamas a la señora Demir, del departamento de personal, como sugería el correo. Pregunta con cortesía por qué no te eligieron, averigua qué podrías mejorar y pregunta si tu documentación puede tenerse en cuenta para otros puestos. La empresa y el puesto son inventados para el ejercicio."
       },
+      "situationDe": "Sie haben sich um einen Job in Teilzeit im Kundenservice beworben und eine kurze Absage per E-Mail bekommen. Wie in der E-Mail vorgeschlagen, rufen Sie Frau Demir in der Personalabteilung an. Fragen Sie höflich, warum man Sie nicht ausgewählt hat, was Sie verbessern könnten und ob man Ihre Unterlagen für andere Stellen berücksichtigen kann.",
       "learnerRole": "Bewerberin oder Bewerber für eine Teilzeitstelle im Kundenservice",
       "partnerRole": "Frau Demir, Mitarbeiterin der Personalabteilung, freundlich und professionell",
       "register": "Sie",
@@ -16702,7 +16705,7 @@
         "Frau Demir sagt, dass Kenntnisse in Englisch wünschenswert gewesen wären.",
         "Im Mai wird im Marketingteam eine neue Stelle für Werkstudenten ausgeschrieben.",
         "Frau Demir kann die Unterlagen an die Kollegin im Marketing weiterleiten, sofern die Person einverstanden ist.",
-        "Sie nennt keine Namen anderer Bewerber und sagt nichts über Gehälter."
+        "In deiner Rolle nennst du keine Namen anderer Bewerber und sagst nichts über Gehälter."
       ],
       "targetGrammar": [
         "g-konjunktiv2-past",
@@ -16813,6 +16816,7 @@
         "en": "After a lecture on learning with videos you meet your fellow student Jonas in the café. He missed the last ten minutes and asks what Professor Lenz said. Report what she said, say what you are sure about and what you are not, and give your own opinion on one of her claims. The lecture, the professor and the study are invented for the exercise.",
         "es": "Después de una clase sobre aprender con vídeos te encuentras con tu compañero Jonas en la cafetería. Se perdió los últimos diez minutos y pregunta qué dijo la profesora Lenz. Cuéntale lo que dijo, di de qué estás seguro y de qué no, y da tu propia opinión sobre una de sus afirmaciones. La clase, la profesora y el estudio son inventados para el ejercicio."
       },
+      "situationDe": "Nach einer Vorlesung über das Lernen mit Videos triffst du deinen Kommilitonen Jonas im Café. Er hat die letzten zehn Minuten verpasst und fragt, was Professorin Lenz gesagt hat. Gib wieder, was sie gesagt hat, sag, was du sicher weißt und was nicht, und sag deine eigene Meinung zu einer ihrer Thesen.",
       "learnerRole": "Studentin oder Student, war die ganze Vorlesung da",
       "partnerRole": "Jonas, Kommilitone, locker und neugierig",
       "register": "du",
@@ -16950,6 +16954,7 @@
         "en": "You work part-time in the customer service of an online furniture shop. Ms Albrecht calls because her desk has not arrived. Apologise, explain the reason without blaming anyone, offer what you are allowed to offer and agree to confirm it by e-mail. The shop, the order and all amounts are invented for the exercise.",
         "es": "Trabajas a tiempo parcial en el servicio de atención al cliente de una tienda de muebles en línea. La señora Albrecht llama porque su escritorio no ha llegado. Pide disculpas, explica el motivo sin culpar a nadie, ofrece lo que tienes permitido ofrecer y acordad confirmarlo por correo. La tienda, el pedido y todas las cantidades son inventados para el ejercicio."
       },
+      "situationDe": "Sie arbeiten in Teilzeit im Kundenservice eines Geschäfts, das Möbel im Internet verkauft. Frau Albrecht ruft an, denn ihr Schreibtisch ist nicht angekommen. Entschuldigen Sie sich, erklären Sie den Grund, ohne jemanden zu kritisieren, bieten Sie an, was Sie anbieten dürfen, und versprechen Sie eine Bestätigung per E-Mail.",
       "learnerRole": "Werkstudentin oder Werkstudent im Kundenservice eines Möbel-Onlineshops",
       "partnerRole": "Frau Albrecht, Kundin, ungeduldig aber höflich",
       "register": "Sie",

@@ -242,6 +242,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on nominal style, extended participles, Funktionsverbgefüge or reports, so all 12 grammar explanations are original. No chapter could be matched.",
     "Frequency window 2301-2800: of 500 lemmas, 72 are taught by earlier sublevels, 13 by B2.1 (it took Stellung, Widerspruch, Begründung, Bewerber and others) and 324 here. 91 are left out as no learner words: names and places (Johannes, Wagner, Bernd, Leipziger, Stuttgarter, Nordrhein-Westfale), nationalities and religion (Franzose, Russe, Ungar, polnisch, hessisch, palästinensisch, evangelisch, Jude, Papst, Pfarrer, Gottesdienst), sport (Weltmeister, Stürmer, Kader, Heimspiel, Schiedsrichter, Nationalmannschaft, olympisch, Held), crime, court and war news (Tatort, Straftat, Verbrechen, Festnahme, Untersuchungshaft, Körperverletzung, Kläger, Explosion, Rakete), politics (Republik, Kanton, Bundesrepublik, Regierungschef, Aktivist, Aktionär, Fonds), single letters (N, I, o), forms that are not lemmas (schlechter, halben, mittel, Beste, Gute, Letzter, Großes, Inneres, Ja, Rot, sechste, participles such as angegeben, entstanden, gegründet, gewählt, eingeführt, versehen, berufen) and a few rare words (angehen, angreifen, begehen, kassieren, prallen, fällen, ehren, jubeln, einkommen, austragen, letzen, Krone, Reich, Mission, Landwirt, Feuerwehrmann, Sänger, Sängerin, Schauspielerin, Justiz, Verteidigung, Corona-Pandemie, Hektar, Unfallstelle, City, Front, Prinz, Jury). This is 324 of about 345 learner-relevant lemmas (94%) by this reading; a reviewer may count differently.",
     "The vocabulary has 428 items: 324 from the window, then theme words (interview, negotiating, figures, internal texts, university reports) and the prepositions and phrases the grammar points teach. 42 items have rank 15001 because the frequency list does not hold them (compounds such as Gehaltserhöhung and Balkendiagramm, and phrases). Words that B2.1 already teaches (Stellenbeschreibung, Gehaltsvorstellung, Fazit, Schulung, Protokoll-related nouns, andernfalls and about 55 more) were removed from this spec.",
@@ -13454,6 +13455,7 @@
         "en": "You help organise the orientation week of a student council. Four hundred printed programme booklets are due on Friday, but the print shop has just called to say they will be late. Explain why this is a problem, ask for a solution, react to the offers and confirm at the end what was agreed. The print shop, the order and all figures are invented.",
         "es": "Ayudas a organizar la semana de orientación de una asociación de estudiantes. Los cuatrocientos programas impresos tienen que llegar el viernes, pero la imprenta acaba de llamar para decir que se retrasan. Explica por qué es un problema, pide una solución, reacciona a las ofertas y confirma al final lo acordado. La imprenta, el pedido y todas las cifras son inventados."
       },
+      "situationDe": "Sie helfen der Fachschaft, die Woche für die neuen Studierenden zu organisieren. Am Freitag sollen 400 Hefte mit dem Programm kommen, aber die Firma, die die Hefte druckt, hat gerade angerufen: Die Hefte werden später fertig. Erklären Sie, warum das ein Problem ist, bitten Sie um eine Lösung, reagieren Sie auf die Angebote und wiederholen Sie am Ende, was vereinbart wurde.",
       "learnerRole": "Helferin oder Helfer im Büro der Fachschaft",
       "partnerRole": "Herr Roth, Kundenberater einer Druckerei, höflich, aber auf sein Angebot bedacht",
       "register": "Sie",
@@ -13591,6 +13593,7 @@
         "en": "You work 8 hours a week as a student assistant in the dispatch team of an online shop. From next month a lab course takes place every Monday and Wednesday afternoon, exactly when you work now. Ask your team leader, Mr Steiner, to change your shifts, react to what he can offer and agree on a compromise. The shop, the rules and all numbers are invented.",
         "es": "Trabajas 8 horas por semana como ayudante estudiantil en el equipo de envíos de una tienda en línea. A partir del mes que viene hay un curso de laboratorio todos los lunes y miércoles por la tarde, justo cuando trabajas ahora. Pide a tu jefe de equipo, el señor Steiner, que cambie tus turnos, reacciona a lo que pueda ofrecerte y acordad un compromiso. La tienda, las normas y todos los números son inventados."
       },
+      "situationDe": "Sie arbeiten acht Stunden pro Woche als Hilfskraft im Versand einer Firma. Ab nächstem Monat haben Sie jeden Montag und Mittwoch am Nachmittag ein Praktikum im Labor, genau während Ihrer Arbeitszeit. Bitten Sie Ihren Teamleiter, Herrn Steiner, Ihre Schichten zu ändern, reagieren Sie auf sein Angebot und einigen Sie sich auf einen Kompromiss.",
       "learnerRole": "Studentische Hilfskraft im Versandteam eines Online-Shops",
       "partnerRole": "Herr Steiner, Teamleiter im Versand, entgegenkommend, aber auf die Besetzung am Vormittag bedacht",
       "register": "Sie",
@@ -13727,6 +13730,7 @@
         "en": "You and two other students are doing a survey project for a company as part of your studies. Your supervisor, Dr Engel, asks for an interim report. Say what has been done, show the figures of the bar chart, name the main risk and suggest how to solve it. The project and all numbers are invented.",
         "es": "Tú y otros dos estudiantes hacéis un proyecto de encuesta para una empresa como parte de vuestros estudios. Tu tutora, la doctora Engel, pide un informe intermedio. Di qué se ha hecho, muestra las cifras del gráfico de barras, nombra el riesgo principal y propón cómo resolverlo. El proyecto y todos los números son inventados."
       },
+      "situationDe": "Sie machen im Studium mit zwei anderen ein Projekt für eine Firma: eine Umfrage. Ihre Betreuerin, Frau Dr. Engel, möchte einen Zwischenbericht. Sagen Sie, was schon gemacht wurde, erklären Sie die Zahlen aus dem Balkendiagramm, nennen Sie das größte Risiko und schlagen Sie eine Lösung vor.",
       "learnerRole": "Studentin oder Student, Mitglied im Projektteam",
       "partnerRole": "Frau Dr. Engel, Betreuerin des Projekts, sachlich und kritisch, fragt genau nach",
       "register": "Sie",
@@ -13863,6 +13867,7 @@
         "en": "After a team meeting your colleague Tobias sent round the minutes. You see that a deadline next to your task is wrong and that you are overloaded this week. Talk to him: clarify what was decided, ask him to correct the minutes and agree a realistic deadline. The team and the tasks are invented.",
         "es": "Después de una reunión de equipo, tu compañero Tobias ha enviado el acta. Ves que el plazo junto a tu tarea es incorrecto y que esta semana estás sobrecargado. Habla con él: aclarad lo que se decidió, pídele que corrija el acta y acordad un plazo realista. El equipo y las tareas son inventados."
       },
+      "situationDe": "Nach einer Besprechung im Team hat dein Kollege Tobias das Protokoll verschickt. Du siehst, dass die Frist bei deiner Aufgabe nicht stimmt, und du hast diese Woche zu viel zu tun. Sprich mit ihm: Klär, was beschlossen wurde, bitte ihn, das Protokoll zu korrigieren, und vereinbare mit ihm eine realistische Frist.",
       "learnerRole": "Mitglied im Team, hat das Protokoll gelesen",
       "partnerRole": "Tobias, Kollege und Protokollführer, freundlich, etwas gestresst",
       "register": "du",

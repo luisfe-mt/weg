@@ -250,6 +250,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Vocabulary band holds the core 402 lemmas; about 398 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
     "Deutsch im Blick is not cited as a source: only the grammar list of chapter 1 could be opened, so the chapters that match these grammar points were not verified. The grammar explanations are original.",
     "29 lemmas of the frequency window 701-1000 are left out (271 of 300 included): no learner words (M, V, Mio), words for other sublevels (dein, euer, nachdem, bevor, Vorsitzender, Neues) and news vocabulary above the level (hingegen, Partie, Staatsanwaltschaft, geraten, Vorjahr, töten, laufend, bekennen, Bund, entschieden, lehnen, greifen, Mark, erleiden, Soldat, stoßen, jeweilig, betreiben, rücken, verstärken).",
@@ -12847,6 +12848,7 @@
         "en": "You cannot find your bank card. You think you lost it yesterday at the supermarket. You go to your bank branch and talk to Mr Demir at the counter: you want the card blocked, a new one ordered, and some cash for the next few days. The bank's rules in this exercise are invented.",
         "es": "No encuentras tu tarjeta del banco. Crees que la perdiste ayer en el supermercado. Vas a tu sucursal y hablas con el señor Demir en la ventanilla: quieres que bloqueen la tarjeta, pedir una nueva y conseguir algo de efectivo para los próximos días. Las normas del banco en este ejercicio son inventadas."
       },
+      "situationDe": "Sie finden Ihre Bankkarte nicht. Sie glauben, dass Sie die Karte gestern im Supermarkt verloren haben. Jetzt sind Sie bei Ihrer Bank und sprechen mit Herrn Demir. Er soll die Karte sperren und eine neue Karte bestellen. Sie brauchen auch Bargeld für die nächsten Tage.",
       "learnerRole": "Kundin oder Kunde von der Bank",
       "partnerRole": "Herr Demir, Mitarbeiter in der Bank, freundlich und genau",
       "register": "Sie",
@@ -12987,6 +12989,7 @@
         "en": "It is January and the heating in your room has not worked for four days. You phone the property management and speak to Ms Albrecht. Say what the problem is and since when, and agree a time for the technician.",
         "es": "Es enero y la calefacción de tu habitación no funciona desde hace cuatro días. Llamas a la administración del edificio y hablas con la señora Albrecht. Di cuál es el problema y desde cuándo, y acuerda una hora para el técnico."
       },
+      "situationDe": "Es ist Januar. Die Heizung in Ihrem Zimmer funktioniert seit vier Tagen nicht. Sie rufen bei der Hausverwaltung an und sprechen mit Frau Albrecht. Sagen Sie, was das Problem ist und seit wann. Finden Sie einen Termin für den Techniker.",
       "learnerRole": "Mieterin oder Mieter im dritten Stock",
       "partnerRole": "Frau Albrecht, Mitarbeiterin in der Hausverwaltung, freundlich, aber in Eile",
       "register": "Sie",
@@ -13118,6 +13121,7 @@
         "en": "Two weeks ago you bought black headphones in an electronics shop. Now the left side makes no sound. You go back with the receipt and talk to the shop assistant, Mr Vogel. Decide whether you want an exchange or your money back.",
         "es": "Hace dos semanas compraste unos auriculares negros en una tienda de electrónica. Ahora el lado izquierdo no suena. Vuelves con el recibo y hablas con el dependiente, el señor Vogel. Decide si quieres un cambio o que te devuelvan el dinero."
       },
+      "situationDe": "Vor zwei Wochen haben Sie in einem Geschäft schwarze Kopfhörer gekauft. Jetzt hören Sie links nichts mehr. Sie gehen mit der Quittung in den Laden und sprechen dort mit Herrn Vogel. Was möchten Sie: neue Kopfhörer oder Ihr Geld?",
       "learnerRole": "Kundin oder Kunde mit Kopfhörern und Quittung",
       "partnerRole": "Herr Vogel, Verkäufer in einem Laden für Elektronik, hilfsbereit",
       "register": "Sie",
@@ -13248,6 +13252,7 @@
         "en": "Last night your flatmate had a birthday party in your shared flat, and the music was loud until one o'clock. This afternoon the neighbour from the flat below, Ms Brandt, rings your doorbell. Apologise, explain what happened and agree how to avoid the problem next time. She also has a parcel for you.",
         "es": "Anoche tu compañero de piso celebró su cumpleaños en vuestro piso compartido, y la música estuvo alta hasta la una. Esta tarde la vecina del piso de abajo, la señora Brandt, llama a tu puerta. Discúlpate, explica lo que pasó y acordad cómo evitar el problema la próxima vez. Además, ella tiene un paquete para ti."
       },
+      "situationDe": "Gestern Abend hat in Ihrer WG jemand Geburtstag gefeiert. Die Musik war bis ein Uhr sehr laut. Heute Nachmittag klingelt die Nachbarin von unten, Frau Brandt. Entschuldigen Sie sich und erklären Sie, warum es so laut war. Sprechen Sie darüber, was Sie beim nächsten Mal anders machen. Frau Brandt hat auch ein Paket für Sie.",
       "learnerRole": "Mieterin oder Mieter in einer WG im zweiten Stock",
       "partnerRole": "Frau Brandt, Nachbarin aus dem ersten Stock, müde und ein bisschen verärgert, aber fair",
       "register": "Sie",
@@ -13276,7 +13281,7 @@
         "In der Hausordnung von diesem Haus steht in dieser Übung: Ab 22 Uhr ist Ruhe.",
         "Frau Brandt möchte vor der nächsten Party Bescheid bekommen, zum Beispiel mit einem Zettel an der Tür.",
         "Frau Brandt hat am Vormittag ein Paket für die WG angenommen. Es liegt in ihrer Wohnung.",
-        "Wenn sich die Lernerin oder der Lerner entschuldigt, ist Frau Brandt wieder freundlich."
+        "Wenn sich die andere Person entschuldigt, ist Frau Brandt wieder freundlich."
       ],
       "targetGrammar": [
         "g-reflexive-accusative",

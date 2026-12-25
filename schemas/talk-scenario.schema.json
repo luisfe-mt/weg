@@ -16,6 +16,10 @@
       "description": "What the learner is told before starting: where they are, who they talk to, what has happened.",
       "$ref": "common.schema.json#/$defs/explanation"
     },
+    "situationDe": {
+      "description": "The situation in German, at the sublevel's level, addressing the learner with the scenario's register. The weekly conversation card shows it to the person the learner talks to. Needed from A2.1 on for every scenario no gate task uses (checked by npm run validate). Not sent to the AI Partner.",
+      "$ref": "common.schema.json#/$defs/text"
+    },
     "learnerRole": { "$ref": "common.schema.json#/$defs/text" },
     "partnerRole": {
       "description": "Who the AI plays, in German: 'Herr Krause, Vermieter, freundlich aber in Eile'.",

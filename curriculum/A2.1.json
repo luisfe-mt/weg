@@ -250,6 +250,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Vocabulary band holds the core 334 lemmas; about 466 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened, so no chapter could be matched to these grammar points. All explanations are original.",
     "Frequency window 401-700: 234 of 300 lemmas are taught here and 33 more by A1.2 (267, 89 percent). Left out: no learner words (Bayer, amtshandeln, Grüne, Ich, Du, Es, B, U), structures of later sublevels (trotz, aufgrund, innerhalb, zufolge, Beamter) and news vocabulary above the level (Verfügung, weisen, sogenannt, somit, ergeben, Umsatz, Bundesregierung, ermitteln, Angriff, äußern, hinzu, Urteil, herrschen, Verfahren, Union, Vorwurf, einsetzen, demnach, Ermittlung, erheblich).",
@@ -12029,6 +12030,7 @@
         "en": "It is Monday lunchtime in the university cafeteria. Your classmate Jonas sits down with you and asks about your weekend. Tell him what you did on Saturday and Sunday, in order, and ask about his weekend too.",
         "es": "Es lunes a mediodía en el comedor de la universidad. Tu compañero Jonas se sienta contigo y te pregunta por tu fin de semana. Cuéntale qué hiciste el sábado y el domingo, en orden, y pregúntale también por el suyo."
       },
+      "situationDe": "Es ist Montagmittag. Du sitzt in der Mensa. Jonas aus deinem Kurs kommt an deinen Tisch und fragt nach deinem Wochenende. Erzähl ihm: Was hast du am Samstag und am Sonntag gemacht? Frag auch nach seinem Wochenende.",
       "learnerRole": "Studentin oder Student im zweiten Semester",
       "partnerRole": "Jonas, Kommilitone, neugierig und freundlich",
       "register": "du",
@@ -12052,7 +12054,7 @@
       ],
       "partnerOpening": "Hallo! Na, wie war dein Wochenende? Was hast du gemacht?",
       "partnerFacts": [
-        "Jonas und die Lernerin oder der Lerner studieren zusammen.",
+        "Jonas und die andere Person studieren zusammen.",
         "Jonas war am Samstag bei seinen Eltern in Kassel. Er ist mit dem Zug gefahren.",
         "Am Samstagabend haben die Eltern gegrillt. Das Essen war sehr gut.",
         "Am Sonntag musste Jonas für die Klausur in Statistik lernen. Deshalb war der Sonntag langweilig.",
@@ -12160,6 +12162,7 @@
         "en": "You have felt ill for three days. You are now in the consulting room of a general practice. The doctor, Dr. Hoffmann, asks what is wrong. Explain your symptoms, say since when you have them and what you have already taken, and find out what you should do. Everything in this practice is invented for the exercise.",
         "es": "Llevas tres días encontrándote mal. Ahora estás en la consulta de un médico de cabecera. La doctora Hoffmann te pregunta qué te pasa. Explica tus síntomas, desde cuándo los tienes y qué has tomado ya, y averigua qué tienes que hacer. Todo lo de esta consulta es inventado para el ejercicio."
       },
+      "situationDe": "Sie sind seit drei Tagen krank. Jetzt sind Sie in der Praxis bei Frau Dr. Hoffmann. Die Ärztin fragt: Was fehlt Ihnen? Erzählen Sie: Was tut weh? Seit wann? Was haben Sie schon genommen? Fragen Sie auch: Was sollen Sie jetzt machen?",
       "learnerRole": "Patientin oder Patient, Studentin oder Student",
       "partnerRole": "Dr. Hoffmann, Ärztin in einer Hausarztpraxis, ruhig und freundlich",
       "register": "Sie",
@@ -12188,7 +12191,7 @@
         "Es ist eine Erkältung, keine Grippe.",
         "Die Ärztin gibt ein Rezept für ein Medikament gegen Halsschmerzen: dreimal am Tag eine Tablette nach dem Essen.",
         "Rat der Ärztin: viel Tee und Wasser trinken, im Bett bleiben, nicht rauchen.",
-        "Die Ärztin schreibt die Lernerin oder den Lerner bis Freitag krank. Die Krankmeldung bekommt man an der Anmeldung.",
+        "Die Ärztin schreibt die andere Person bis Freitag krank. Die Krankmeldung bekommt man an der Anmeldung.",
         "Bei Fieber über 39 Grad soll man wieder in die Praxis kommen."
       ],
       "targetGrammar": [
@@ -12297,6 +12300,7 @@
         "en": "You live in a shared flat with three people. The kitchen was a mess last week and nobody cleaned the bathroom. Your flatmate Mia wants to make a cleaning rota with you. Say what went wrong, agree who does what this week and where new things go in the kitchen.",
         "es": "Vives en un piso compartido con tres personas. La semana pasada la cocina estaba hecha un desastre y nadie limpió el baño. Tu compañera Mia quiere hacer contigo un plan de limpieza. Di qué salió mal, acordad quién hace qué esta semana y dónde van las cosas nuevas en la cocina."
       },
+      "situationDe": "Du wohnst in einer WG mit drei Leuten. Letzte Woche war die Küche sehr schmutzig, und niemand hat das Bad geputzt. Mia möchte mit dir einen Putzplan machen. Sag: Was war nicht gut? Wer macht diese Woche was? Wohin kommen die neuen Sachen in der Küche?",
       "learnerRole": "Mitbewohnerin oder Mitbewohner in einer WG mit drei Leuten",
       "partnerRole": "Mia, Mitbewohnerin, direkt aber fair",
       "register": "du",
@@ -12320,7 +12324,7 @@
       ],
       "partnerOpening": "Hey, hast du kurz Zeit? Wir müssen über die Küche und das Bad sprechen.",
       "partnerFacts": [
-        "In der WG wohnen Mia, Paul und die Lernerin oder der Lerner.",
+        "In der WG wohnen Mia, Paul und die andere Person.",
         "Letzte Woche hat niemand das Bad geputzt. Das Geschirr hat drei Tage in der Küche gestanden.",
         "Paul war eine Woche bei seiner Familie in Polen und kommt am Mittwoch zurück.",
         "Die Aufgaben: Bad putzen, Küche putzen, staubsaugen, Müll rausbringen.",
@@ -12430,6 +12434,7 @@
         "en": "You work part-time in a café. On Saturday you have a shift, but you have an exam on Monday and want to study. Your colleague Jonas could work on Saturday instead of you. Call your boss, Ms Schulz, explain the problem and ask to swap shifts.",
         "es": "Trabajas a tiempo parcial en un café. El sábado tienes turno, pero el lunes tienes un examen y quieres estudiar. Tu compañero Jonas podría trabajar el sábado en tu lugar. Llama a tu jefa, la señora Schulz, explícale el problema y pídele cambiar el turno."
       },
+      "situationDe": "Sie arbeiten in einem Café. Am Samstag müssen Sie arbeiten, aber am Montag haben Sie eine Prüfung und möchten lernen. Ihr Kollege Jonas kann am Samstag für Sie arbeiten. Rufen Sie Ihre Chefin, Frau Schulz, an. Erklären Sie das Problem und fragen Sie: Darf ich die Schicht mit Jonas tauschen?",
       "learnerRole": "Aushilfe im Café Lindenblatt, Studentin oder Student",
       "partnerRole": "Frau Schulz, Chefin im Café Lindenblatt, beschäftigt aber verständnisvoll",
       "register": "Sie",
@@ -12457,7 +12462,7 @@
         "Die Schicht am Samstag ist von 9 bis 15 Uhr.",
         "Jonas kann am Samstag arbeiten. Er hat mit Frau Schulz nicht gesprochen.",
         "Frau Schulz ist einverstanden, aber Jonas soll ihr heute eine Nachricht schicken.",
-        "Die Lernerin oder der Lerner übernimmt dafür die Schicht von Jonas am Dienstag von 16 bis 21 Uhr.",
+        "Die andere Person übernimmt dafür die Schicht von Jonas am Dienstag von 16 bis 21 Uhr.",
         "Der neue Plan hängt ab Donnerstag im Café an der Wand."
       ],
       "targetGrammar": [
@@ -12561,6 +12566,7 @@
         "en": "Your friend Lea from your German course calls you. She is having a birthday party and wants to invite you. Accept the invitation, find out when and where it is and how to get there, ask what you should bring, and say that you will arrive a little later.",
         "es": "Tu amiga Lea, del curso de alemán, te llama. Va a hacer una fiesta de cumpleaños y quiere invitarte. Acepta la invitación, averigua cuándo y dónde es y cómo llegar, pregunta qué llevas y di que llegarás un poco más tarde."
       },
+      "situationDe": "Deine Freundin Lea aus dem Deutschkurs ruft dich an. Sie macht eine Party zum Geburtstag und lädt dich ein. Sag Ja. Frag nach dem Tag, der Uhrzeit und der Adresse. Frag auch: Wie komme ich zu dir? Was soll ich mitbringen? Sag auch: Du kommst ein bisschen später.",
       "learnerRole": "Freundin oder Freund von Lea aus dem Deutschkurs",
       "partnerRole": "Lea, Freundin aus dem Deutschkurs, fröhlich und gesprächig",
       "register": "du",

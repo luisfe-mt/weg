@@ -234,6 +234,7 @@
     }
   ],
   "gaps": [
+    "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on participial clauses, information structure, hedging, citing sources or chairing meetings, so all 13 grammar explanations are original. No chapter could be matched.",
     "Frequency window 3301-3800: of 500 lemmas, 84 are taught by earlier sublevels and 416 were free; 316 are taught here (76 percent of the free ones). About 100 are left out as no learner words: names (Benjamin, Fritz, Porst, Opel, Telekom, Bonner), nationalities and religion (arabisch, iranisch, tschechisch, sächsisch, islamisch, christlich, Spanier, Kloster, Heiliger, Engel), politics, crime and war (Landtagswahl, Bundespräsident, Bundesverfassungsgericht, Verteidigungsminister, Staatsanwalt, Terrorist, Angriffskrieg, Überfall, Dieb, entführen, evakuieren, explodieren), sport (Torwart, Torhüter, Mittelfeld, Viertelfinale, Medaille), forms that are not lemmas (verloren, geschädigt, aufgeführt, verstorben, abgelaufen, lebend, geführt, sinkend, das, J, Rande) and a few rare or very informal words (Story, Deal, Match, Duo, Ensemble, Fuchs, Bär, stechen, krachen, wehen, jagen, grauen, Missbrauch, Sex). By this reading 316 of about 345 learner-relevant lemmas (92 percent) are taught; a reviewer may count differently. Learner-relevant but not taught: Silber, Flagge, Regie, Areal, Schwarz, Nord, West, Krebs, stationär, ambulant, legendär, humanitär.",
     "The vocabulary has 515 items: 316 from the window, then prepositions and connectors the grammar uses, theme words (meetings and committees, academic writing, statements, talks, negotiating and mediating, formal letters, theses) and 13 phrases. 118 items have rank 15001 because the frequency list does not hold them (compounds such as Beschlussvorlage and Schreibblockade, adjectival nouns and phrases). A few theme words have a rank below 2801 (erheben); none lies in the windows of B2.1 to B2.3.",
@@ -15309,6 +15310,7 @@
         "en": "Two members of your seminar project group disagree: Mara wants to hand in early, Florian wants more time to improve the data. You have been asked to mediate. In this role-play you talk to Mara. Find out her interests, check what she can accept and suggest a compromise with a condition. The group and the seminar are invented for the exercise.",
         "es": "Dos miembros de tu grupo de proyecto del seminario no se ponen de acuerdo: Mara quiere entregar pronto, Florian quiere más tiempo para mejorar los datos. Te han pedido que medies. En este juego de rol hablas con Mara. Averigua sus intereses, comprueba qué puede aceptar y propón un compromiso con una condición. El grupo y el seminario son inventados para el ejercicio."
       },
+      "situationDe": "In deinem Seminar arbeitest du in einer Gruppe. Zwei Mitglieder haben verschiedene Meinungen: Mara will früh abgeben, Florian möchte mehr Zeit, um die Daten zu verbessern. Man hat dich gebeten zu vermitteln. Jetzt sprichst du mit Mara. Finde heraus, worum es ihr geht, prüf, was sie akzeptieren kann, und schlag einen Kompromiss mit einer Bedingung vor.",
       "learnerRole": "Vermittlerin oder Vermittler in der Projektgruppe",
       "partnerRole": "Mara Raabe, Studentin im Projektseminar, unter Zeitdruck, höflich, aber nicht kompromissbereit am Anfang",
       "register": "du",
@@ -15337,7 +15339,7 @@
         "Mara hat in der Woche danach ein Praktikum und kann dann kaum arbeiten.",
         "Mara fürchtet vor allem Zeitnot, nicht eine bessere Analyse.",
         "Mara würde drei zusätzliche Tage für die Daten akzeptieren, wenn Florian die Auswertung selbst übernimmt.",
-        "Mara spricht nicht über Prüfungsregeln oder Noten-Gesetze."
+        "In deiner Rolle sprichst du nicht über Prüfungsregeln oder über Gesetze zu Noten."
       ],
       "targetGrammar": [
         "g-text-cohesion-references",
@@ -15435,6 +15437,7 @@
         "en": "You have just given a talk in a seminar on how students travel to campus. Dr Hartmann, the lecturer, asks critical questions about your sample and your conclusion. Defend what you can, admit limits and keep your distance from claims you cannot prove. The study and the figures are invented for the exercise.",
         "es": "Acabas de dar una exposición en un seminario sobre cómo llegan los estudiantes al campus. El doctor Hartmann, el docente, hace preguntas críticas sobre tu muestra y tu conclusión. Defiende lo que puedas, admite los límites y toma distancia de lo que no puedas demostrar. El estudio y las cifras son inventados para el ejercicio."
       },
+      "situationDe": "Sie haben gerade in einem Seminar einen Vortrag darüber gehalten, wie Studierende zum Campus kommen. Der Dozent, Dr. Hartmann, stellt kritische Fragen zu Ihrer Stichprobe und zu Ihrer Schlussfolgerung. Verteidigen Sie, was sich verteidigen lässt, räumen Sie Grenzen ein und distanzieren Sie sich von Behauptungen, die Sie nicht belegen können.",
       "learnerRole": "Studentin oder Student, hat im Seminar einen Vortrag gehalten",
       "partnerRole": "Dr. Hartmann, Dozent im Seminar, sachlich, stellt gezielte kritische Fragen",
       "register": "Sie",
@@ -15463,7 +15466,7 @@
         "Dr. Hartmann hält sechzig Befragte für knapp, akzeptiert sie aber für eine erste Untersuchung.",
         "Er fragt außerdem, ob die Ergebnisse für alle Städte gelten.",
         "Er fragt, woher eine Zahl aus dem Vortrag stammt, und möchte eine Quelle hören.",
-        "Dr. Hartmann nennt keine Regeln der Universität und keine Fristen."
+        "In deiner Rolle nennst du keine Regeln der Universität und keine Fristen."
       ],
       "targetGrammar": [
         "g-citing-sources-distance",
@@ -15551,6 +15554,7 @@
         "en": "A faculty committee is discussing a draft change to the study regulations of a fictional degree programme. You speak for the students. State your position, give two reasons, answer an objection and ask for a concrete step. Professor Vogt chairs the committee. The draft and all details are invented for the exercise.",
         "es": "Un comité de facultad discute un borrador de cambio del reglamento de estudios de un grado ficticio. Hablas en nombre de los estudiantes. Expón tu postura, da dos razones, responde a una objeción y pide un paso concreto. La profesora Vogt preside el comité. El borrador y todos los detalles son inventados para el ejercicio."
       },
+      "situationDe": "Ein Ausschuss der Fakultät berät über einen Entwurf zur Änderung der Studienordnung eines Studiengangs. Sie sprechen für die Studierenden. Nennen Sie Ihre Position, begründen Sie sie mit zwei Argumenten, gehen Sie auf einen Einwand ein und bitten Sie um einen konkreten nächsten Schritt. Den Vorsitz hat Professorin Vogt.",
       "learnerRole": "Vertreterin oder Vertreter der Studierenden im Gremium",
       "partnerRole": "Prof. Dr. Vogt, Vorsitzende des Fakultätsausschusses, höflich, genau, stellt Nachfragen",
       "register": "Sie",
@@ -15579,7 +15583,7 @@
         "Die Studierenden möchten die Verschiebung nicht, weil viele im fünften Semester ein Praktikum machen.",
         "Prof. Vogt wendet ein, dass im dritten Semester der Raum fehlt.",
         "Sie kann zusagen, dass das Thema in der nächsten Sitzung noch einmal behandelt wird.",
-        "Prof. Vogt macht keine Aussage zu Gesetzen oder zu echten Regeln anderer Hochschulen."
+        "In deiner Rolle sagst du nichts über Gesetze oder über echte Regeln anderer Hochschulen."
       ],
       "targetGrammar": [
         "g-prepositions-genitive-c1",
@@ -15663,6 +15667,7 @@
         "en": "You wrote an opinion piece about the semester ticket for the student newspaper. The editor, Ms Kessler, has read it and has three comments: the thesis is not clear, one argument is one-sided and a source is missing. Respond to each comment, say what you will change and agree on the next step. The newspaper and the facts are invented for the exercise.",
         "es": "Has escrito un artículo de opinión sobre el abono semestral para el periódico estudiantil. La redactora, la señora Kessler, lo ha leído y tiene tres comentarios: la tesis no está clara, un argumento es parcial y falta una fuente. Responde a cada comentario, di qué cambiarás y acordad el siguiente paso. El periódico y los datos son inventados para el ejercicio."
       },
+      "situationDe": "Sie haben für die Zeitung der Studierenden einen Meinungsbeitrag über das Semesterticket geschrieben. Die Redakteurin, Frau Kessler, hat ihn gelesen und hat drei Anmerkungen: Die These ist nicht klar, ein Argument ist einseitig und eine Quelle fehlt. Gehen Sie auf jede Anmerkung ein, sagen Sie, was Sie ändern werden, und vereinbaren Sie den nächsten Schritt.",
       "learnerRole": "Autorin oder Autor eines Meinungsbeitrags für die Studierendenzeitung",
       "partnerRole": "Frau Kessler, Redakteurin der Studierendenzeitung, freundlich, direkt, achtet auf klare Thesen",
       "register": "Sie",
@@ -15691,7 +15696,7 @@
         "Frau Kessler findet, dass die Gegenseite im Text gar nicht vorkommt.",
         "Eine Zahl im Text hat keine Quelle.",
         "Die überarbeitete Fassung kann bis nächsten Freitag eingereicht werden.",
-        "Frau Kessler macht keine Aussagen über echte Preise oder Gesetze."
+        "In deiner Rolle sagst du nichts über echte Preise oder Gesetze."
       ],
       "targetGrammar": [
         "g-text-cohesion-references",
