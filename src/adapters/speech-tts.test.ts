@@ -96,6 +96,15 @@ describe("Windows speech adapter", () => {
     await expect(setUp(async () => "text").speech.synthesize("Hallo")).rejects.toThrow("no sound");
   });
 
+  it("replays one of the learner's recordings", async () => {
+    const take = new Blob([new Uint8Array(3)], { type: "audio/webm" });
+    const speech = createWindowsSpeech(vi.fn() as never, (path) => (path === "a.webm" ? take : undefined));
+    const playing = speech.play({ path: "a.webm" });
+    expect(blobs).toEqual([take]);
+    FakeAudio.all[0]?.onended?.();
+    await playing;
+  });
+
   it("stops at once when aborted", async () => {
     const { speech } = setUp();
     const stop = new AbortController();
