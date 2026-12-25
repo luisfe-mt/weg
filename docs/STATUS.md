@@ -2,9 +2,9 @@
 
 The orchestrator reads this file first after an interruption. The orchestrator updates it after every merge; the rules are in `CLAUDE.md`, section Autonomy.
 
-**Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last comment on #41.
+**Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #146 (gaps after lesson 1), #162 (adjective cards) and #92 (Generator request and evals, PR #144, in the third round that LuisFe approved, third review). **Next up:** #148, #130, #116, #160, #97 and #101.
+**In progress:** #146 (second part; the first is PR #166), #101 (sentence set for the word lookup) and #92 (PR #144 is approved for the eval run; a sample of 30 with gpt-oss-120b is running, from the worktree `.claude/worktrees/evals-run`; keep that folder, its `evals/.cache/` holds the replies). **Next up:** #148, #130, #116, #160 and #97.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -43,7 +43,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #96 | AI gateway: retry Groq's invalid-JSON 400, tell a wrong key from an outage | #32 | done (PR #135) |
 | #97 | Evals: nightly run rebuilds the admitted models, results record parameters | #32 | todo |
 | #100 | Engine: another right word on a vocabulary card | #24 | done (PR #109) |
-| #101 | Word lookup: sentence set checked against published sources | #28 | todo |
+| #101 | Word lookup: sentence set checked against published sources | #28 | in progress |
 | #102 | Engine: corrections that disagree show as one item, stricter agreement | #29 | done (PR #111) |
 | #105 | Settings: privacy text, empty key message and small fixes | #40 | done (PR #129) |
 | #112 | Vocabulary: checked list of words that mean the same | #100 | done (PR #127) |
@@ -55,13 +55,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #134 | Vocabulary cards: gerne for gern, nouns declined like adjectives, and checks of the pairs file | #112 | done (PR #137) |
 | #140 | Coverage check: hard words that count as known through an ending | #91 | done (PR #156) |
 | #145 | Groundwork for lesson 1: today's lesson, known words, time spent | #26, #30 | done (PR #147) |
-| #146 | After lesson 1: closing the app, offline switch and other gaps | PR #157 | in progress |
+| #146 | After lesson 1: closing the app, offline switch and other gaps | PR #157 | in progress: first part done (PR #166) |
 | #148 | Time spent keeps its own day after a time zone change | #145 | todo |
 | #152 | Reading text: at most 900 known words, the ones nearest to today first | #145 | done (PR #153) |
 | #154 | Known words: count the words inside a taught phrase, and two missing reading tests | #145, #152 | done (PR #159) |
 | #158 | Content: erste is missing beside zweite and dritte | none | done (PR #161) |
 | #160 | Curriculum coverage check: same rule for known words as the app | #154 | todo |
-| #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | in progress |
+| #162 | Vocabulary cards: accept an adjective with its article and its other endings | #158 | done (PR #165) |
 
 ## Speak + write
 
@@ -106,10 +106,12 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 
 ## Known problem
 
-The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, before #140 and #154 changed which words count as known, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, failed review twice, and is in a third round that LuisFe approved. No tokens were spent. Before a full run of 2 to 6 days, the evals must measure a learner at the start of a sublevel. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
+The Generator score on the scoreboard (97 of 100 for qwen3.8-27b, bar 90) is too good. The evals do not check the length of a text, but the app does. Counted again on the stored replies with the rules of the app, before #140 and #154 changed which words count as known, 70 to 77 of 100 pass. The app tries up to three times, so a learner should see a better result; that has not been measured. No model has been measured with the learner that matters most: one who starts a sublevel. The evals offer the model all 404 words of A2.2 and count them as known, but on day 1 the learner does not know 391 of them. In the stored replies (older prompt, so only an indication), 0 of 10 A2.2 texts per model would pass for that learner. The app itself offers only known words; how well that works has not been measured. PR #144 (#92) corrects much of the request and the scoring of the evals, failed review twice, and is in a third round that LuisFe approved. No tokens were spent. The evals on that branch now measure a learner at the start of a sublevel. A full run takes 2 to 6 days and starts only after the sample has been read. #41 does not wait for the run; how often its reading block finds a text on day 1 has not been measured.
 
 ## Open questions for LuisFe
 
+- **Reading texts at A1.1 (#92).** On day 1 a learner knows 56 words and no noun, too few for a real text. The orchestrator recommends that the app makes no text there until the learner knows enough words. What should the evals then score at A1.1?
+- **One repair or two (#92)?** The north star asks for 95% known words "after one repair"; the app and the evals allow two. The orchestrator recommends changing the north star to two, because that is what a learner gets. The bar of 90% stays.
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
 - **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.
