@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 4,
   "cefrLevel": "A2",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -250,7 +250,7 @@
     }
   ],
   "gaps": [
-    "Vocabulary band holds the core 398 lemmas; about 402 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds the core 402 lemmas; about 398 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
     "Deutsch im Blick is not cited as a source: only the grammar list of chapter 1 could be opened, so the chapters that match these grammar points were not verified. The grammar explanations are original.",
     "29 lemmas of the frequency window 701-1000 are left out (271 of 300 included): no learner words (M, V, Mio), words for other sublevels (dein, euer, nachdem, bevor, Vorsitzender, Neues) and news vocabulary above the level (hingegen, Partie, Staatsanwaltschaft, geraten, Vorjahr, töten, laufend, bekennen, Bund, entschieden, lehnen, greifen, Mark, erleiden, Soldat, stoßen, jeweilig, betreiben, rücken, verstärken).",
     "Window words that an earlier sublevel probably teaches too (Freund, Arzt, wohnen, bezahlen, wann, Wetter, Herr, neun, zwölf, links, oben and others) are included here because the earlier specs could not be read; the duplicate pass must remove them.",
@@ -12582,6 +12582,92 @@
         "de": "Ich hole das Paket bei der Post ab.",
         "en": "I am picking up the parcel at the post office.",
         "es": "Recojo el paquete en correos."
+      }
+    },
+    {
+      "id": "v-damit",
+      "lemma": "damit",
+      "pos": "adverb",
+      "frequencyRank": 89,
+      "sublevel": "A2.2",
+      "translations": {
+        "en": [
+          "with it"
+        ],
+        "es": [
+          "con ello",
+          "con eso"
+        ]
+      },
+      "example": {
+        "de": "Hier ist ein Stift. Sie können damit das Formular ausfüllen.",
+        "en": "Here is a pen. You can fill in the form with it.",
+        "es": "Aquí tiene un bolígrafo. Con él puede rellenar el formulario."
+      }
+    },
+    {
+      "id": "v-dafuer",
+      "lemma": "dafür",
+      "pos": "adverb",
+      "frequencyRank": 134,
+      "sublevel": "A2.2",
+      "translations": {
+        "en": [
+          "for it"
+        ],
+        "es": [
+          "para ello",
+          "por ello"
+        ]
+      },
+      "example": {
+        "de": "Ich brauche eine Bestätigung. Was muss ich dafür tun?",
+        "en": "I need a confirmation. What do I have to do for it?",
+        "es": "Necesito un justificante. ¿Qué tengo que hacer para eso?"
+      }
+    },
+    {
+      "id": "v-davon",
+      "lemma": "davon",
+      "pos": "adverb",
+      "frequencyRank": 261,
+      "sublevel": "A2.2",
+      "translations": {
+        "en": [
+          "of it",
+          "about it"
+        ],
+        "es": [
+          "de ello",
+          "de eso"
+        ]
+      },
+      "example": {
+        "de": "Das Fenster ist kaputt. Ich habe dem Vermieter schon davon erzählt.",
+        "en": "The window is broken. I have already told the landlord about it.",
+        "es": "La ventana está rota. Ya se lo he contado al casero."
+      }
+    },
+    {
+      "id": "v-darauf",
+      "lemma": "darauf",
+      "pos": "adverb",
+      "frequencyRank": 313,
+      "sublevel": "A2.2",
+      "translations": {
+        "en": [
+          "on it",
+          "(waiting) for it"
+        ],
+        "es": [
+          "a ello",
+          "en ello"
+        ]
+      },
+      "example": {
+        "de": "Der Brief von der Bank kommt bald. Ich warte darauf.",
+        "en": "The letter from the bank is coming soon. I am waiting for it.",
+        "es": "La carta del banco llega pronto. La estoy esperando."
       }
     },
     {
