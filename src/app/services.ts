@@ -12,6 +12,7 @@ import { createAttemptStore } from "@/adapters/sqlite/attempt-store";
 import { createCardStore } from "@/adapters/sqlite/card-store";
 import type { GetDb } from "@/adapters/sqlite/database";
 import { createErrorLog } from "@/adapters/sqlite/error-log";
+import { createGateStore } from "@/adapters/sqlite/gate-store";
 import { createKnownLemmas } from "@/adapters/sqlite/known-lemmas";
 import { createLedgerStore } from "@/adapters/sqlite/ledger-store";
 import { createReviewLog } from "@/adapters/sqlite/review-log";
@@ -74,6 +75,7 @@ export function createServices({
     errors: createErrorLog(db, onDamaged),
     texts: createTextStore(db, onDamaged),
     attempts: awaitingSaves(createAttemptStore(db, onDamaged)),
+    gates: createGateStore(db, onDamaged),
     known: createKnownLemmas(db),
     lemmas: createLemmaSource(),
     ai: { complete: ai.complete, transcribe: notYet },
