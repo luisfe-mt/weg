@@ -9,10 +9,14 @@ import sources from "../../data/lookup-set/sources.json";
 import { checkCoverage, type CoverageTables } from "../engine/coverage";
 import { createLemmaSource } from "./lemma-tables";
 
-/** Lowest share of confirmed words the lookup reaches by their base word (measured: see below). */
-const MIN_RIGHT_SHARE = 0.0;
-/** Most confirmed words it may count as known to a learner who lacks exactly their base words. */
-const MAX_WRONGLY_KNOWN = 0;
+// Measured on the confirmed words when the set was written (#101): 460 of 460 counted as known to a
+// learner who has the base word, 441 of 460 given the right base word when the learner lacks it,
+// and 70 counted as known to a learner who knows every base word but theirs. The last is the worst
+// case there is, and mostly the lenience ADR 0007 chose. A change to the lookup or to data/lemma/
+// may not do worse.
+const MIN_REACHED_SHARE = 0.99;
+const MIN_NAMED_SHARE = 0.95;
+const MAX_WRONGLY_KNOWN = 70;
 
 type Kind = "missed" | "named wrongly" | "wrongly known";
 interface Result {
@@ -89,9 +93,25 @@ describe("the word lookup on the sentence set", () => {
     }
   }, 60_000);
 
+  it("reports the numbers for each class", () => {
+    const share = (of: Result[], passes: (r: Result) => boolean) => `${of.filter(passes).length} of ${of.length}`;
+    for (const name of ["confirmed", "one source", "rule only", "sources differ"]) {
+      const of = measured(name);
+      console.info(
+        `${name}: reached ${share(of, (r) => r.right)}, named ${share(of, (r) => r.namedRight)}, ` +
+          `wrongly known ${share(of, (r) => r.wronglyKnown)}`,
+      );
+    }
+  });
+
   it("reaches the base word of the confirmed words often enough", () => {
     const confirmed = measured("confirmed");
-    expect(confirmed.filter((r) => r.right).length / confirmed.length).toBeGreaterThanOrEqual(MIN_RIGHT_SHARE);
+    expect(confirmed.filter((r) => r.right).length / confirmed.length).toBeGreaterThanOrEqual(MIN_REACHED_SHARE);
+  });
+
+  it("gives the right base word for an unknown confirmed word often enough", () => {
+    const confirmed = measured("confirmed");
+    expect(confirmed.filter((r) => r.namedRight).length / confirmed.length).toBeGreaterThanOrEqual(MIN_NAMED_SHARE);
   });
 
   it("counts no more confirmed words as known by mistake than measured", () => {

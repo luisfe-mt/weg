@@ -5,6 +5,7 @@
 //      A drill gap is filled with its answers first, so a drill that completes to a gold sentence counts.
 //   2. No gate anchor copies a practice script: an anchor sample shares no run of 6 or more words with a
 //      learner line or useful phrase of a talk scenario that a session practises (one no gate task uses).
+//   3. No sentence of the word lookup's set (data/lookup-set/) comes from gold/ or curriculum/.
 //
 // Reviewed fixed formulas (greetings, letter formulas) are exempt through data/leak-allow.json.
 //
@@ -91,6 +92,17 @@ for (const { file, spec } of specs) {
       });
     }
   }
+}
+
+// ---- 3. The lookup's sentence set -----------------------------------------
+const lookupFile = process.argv[2] ?? path.join(root, "data", "lookup-set", "sentences.json");
+const taught = goldIndex(
+  specs.flatMap(({ file, spec }) => [...strings(spec, "")].map(({ text }) => ({ id: file, text }))),
+  GOLD_MIN_WORDS,
+);
+for (const { id, text } of JSON.parse(readFileSync(lookupFile, "utf8")).sentences) {
+  for (const hit of goldCopies(text, index)) errors.push(`lookup set ${id} uses gold ${hit.id}: "${hit.sentence}"`);
+  for (const hit of goldCopies(text, taught)) errors.push(`lookup set ${id} copies ${hit.id}: "${hit.sentence}"`);
 }
 
 console.log(`Leak check: ${index.size} gold sentences against ${files.length} specs; ${practiceLines.length} practice lines against gate anchors.`);
