@@ -40,12 +40,12 @@ describe("separable verbs", () => {
   it.each([
     ["Ich sehe das Haus an der Ecke.", "sehe", ["sehen"]],
     ["Er nimmt das Buch an der Kasse.", "nimmt", ["nehmen"]],
-    ["Ich sehe das Haus an.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an, sagt er.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an und warte.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an (heute).", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an – morgen.", "sehe", ["sehen", "ansehen"]],
-    ["Ich sehe das an - morgen.", "sehe", ["sehen", "ansehen"]],
+    ["Ich sehe das Haus an.", "sehe", ["ansehen"]],
+    ["Ich sehe das an, sagt er.", "sehe", ["ansehen"]],
+    ["Ich sehe das an und warte.", "sehe", ["ansehen"]],
+    ["Ich sehe das an (heute).", "sehe", ["ansehen"]],
+    ["Ich sehe das an – morgen.", "sehe", ["ansehen"]],
+    ["Ich sehe das an - morgen.", "sehe", ["ansehen"]],
     ["Ich gehe vor und nach der Arbeit.", "gehe", ["gehen"]],
     // The prefix of another clause does not belong to this verb.
     ["Ich sehe, er kommt an.", "sehe", ["sehen"]],

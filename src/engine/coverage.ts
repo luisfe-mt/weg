@@ -1,5 +1,6 @@
 // The 95% rule (north star P3) as pure code. The word rules repeat scripts/lib/lemma.mjs,
 // which checks the curriculum; the parity test keeps the two from drifting apart (ADR 0007).
+import { CLAUSE_PUNCTUATION, splitVerbs, verbWithZu } from "./separable";
 
 /** North star section 2, P3: a generated text has 95% or more words the learner knows. */
 export const MIN_KNOWN_SHARE = 0.95;
@@ -23,12 +24,6 @@ export interface CoverageResult {
   names: string[];
 }
 
-// Prefixes a separable verb leaves at the end of the clause: "Ich rufe dich an."
-const SEPARABLE_PREFIXES = new Set([
-  "ab", "an", "auf", "aus", "bei", "ein", "fest", "her", "hin", "los", "mit", "nach", "statt", "teil",
-  "um", "vor", "weg", "weiter", "zu", "zurück", "zusammen", "vorbei", "heraus", "herein", "hinaus",
-  "hinein", "herunter", "hinunter", "kennen", "spazieren", "fern", "frei", "hoch", "rein", "raus",
-]);
 // Endings tried on a taught word Wiktionary has no table for (a new compound). When the tables do
 // know the longer word, see isKnownWithEnding.
 const ENDINGS = ["ern", "en", "es", "er", "se", "e", "n", "s"];
@@ -39,11 +34,16 @@ const CLOSED_CLASS_POS = new Set(["article", "det", "pron", "prep", "postp", "co
 const lower = (word: string) => word.toLocaleLowerCase("de");
 const isCapitalised = (word: string) => word.charAt(0) !== lower(word.charAt(0));
 
-/** Sentences of word tokens. Digits and punctuation are dropped. */
-function tokenize(text: string): string[][] {
+/** Sentences of clauses of word tokens. Digits and punctuation are dropped. */
+function tokenize(text: string): string[][][] {
   return text
     .split(/[.!?:;…\n]+|_{2,}/u)
-    .map((sentence): string[] => sentence.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+    .map((sentence) =>
+      sentence
+        .split(CLAUSE_PUNCTUATION)
+        .map((clause): string[] => clause.match(/\p{L}+(?:-\p{L}+)*/gu) ?? [])
+        .filter((clause) => clause.length > 0),
+    )
     .filter((sentence) => sentence.length > 0);
 }
 
@@ -51,8 +51,13 @@ function tokenize(text: string): string[][] {
 function candidates(token: string, tables: CoverageTables, sentenceInitial: boolean): readonly string[] {
   const lookUp = (word: string) => tables.forms.get(word) ?? (tables.lemmas.has(word) ? [word] : []);
   const exact = lookUp(token);
-  if (!isCapitalised(token) || (exact.length > 0 && !sentenceInitial)) return exact;
-  return [...new Set([...exact, ...lookUp(lower(token))])];
+  const found =
+    !isCapitalised(token) || (exact.length > 0 && !sentenceInitial)
+      ? exact
+      : [...new Set([...exact, ...lookUp(lower(token))])];
+  if (found.length > 0) return found;
+  const withZu = verbWithZu(lower(token), tables);
+  return withZu ? [withZu] : [];
 }
 
 /** An unknown capitalised word ending in a noun is an untaught compound, not a name. */
@@ -100,7 +105,8 @@ function isKnownWithEnding(
 }
 
 /**
- * Share of the words of `text` whose base word is in `known`. An ambiguous form
+ * Share of the words of `text` whose base word is in `known`. A split verb counts once, as the
+ * joined verb. An ambiguous form
  * counts as known when any of its lemmas is known. Closed-class words get no
  * free pass: they must be in `known` like any other word.
  *
@@ -113,30 +119,62 @@ export function checkCoverage(
   known: ReadonlySet<string>,
   tables: CoverageTables,
   declaredNames?: ReadonlySet<string>,
+  /** Told of every word in order, for the measurement of data/lookup-set/. */
+  onWord?: (word: { known: boolean; lemma?: string; counted: boolean; joinedTo?: number }) => void,
 ): CoverageResult {
   let tokenCount = 0;
   let knownCount = 0;
   const unknown = new Map<string, number>();
   const names: string[] = [];
 
-  for (const sentence of tokenize(text)) {
+  let position = 0;
+  for (const clauses of tokenize(text)) {
+    const sentence = clauses.flat();
+    // Positions in the sentence: of a split verb, the joined verb; of its prefix, that verb.
+    const joined = new Map<number, string>();
+    const prefixOf = new Map<number, number>();
+    let start = 0;
+    for (const clause of clauses) {
+      const found = splitVerbs(
+        clause,
+        (i) => candidates(clause[i]!, tables, start + i === 0),
+        start === 0,
+        (lemma) => isClosedClass(lemma, tables),
+        known,
+        tables,
+      );
+      for (const split of found) {
+        joined.set(start + split.verb, split.lemma);
+        prefixOf.set(start + split.prefix, position + start + split.verb);
+      }
+      start += clause.length;
+    }
+    position += sentence.length;
+
     sentence.forEach((token, i) => {
-      const lemmas = candidates(token, tables, i === 0);
-      const isKnown =
-        known.has(token) ||
-        known.has(lower(token)) ||
-        lemmas.some((lemma) => known.has(lemma)) ||
-        // "rufe ... an" -> anrufen
-        sentence.slice(i + 1).some((p) => SEPARABLE_PREFIXES.has(p) && lemmas.some((l) => known.has(p + l))) ||
-        isFormOfClosedWord(token, lemmas, known, tables) ||
-        isKnownWithEnding(token, lemmas, known, tables);
+      const joinedTo = prefixOf.get(i);
+      if (joinedTo !== undefined) {
+        onWord?.({ known: false, counted: false, joinedTo });
+        return;
+      }
+      const verb = joined.get(i);
+      const lemmas = verb ? [verb] : candidates(token, tables, i === 0);
+      const isKnown = verb
+        ? known.has(verb)
+        : known.has(token) ||
+          known.has(lower(token)) ||
+          lemmas.some((lemma) => known.has(lemma)) ||
+          isFormOfClosedWord(token, lemmas, known, tables) ||
+          isKnownWithEnding(token, lemmas, known, tables);
       const looksLikeName = !isKnown && lemmas.length === 0 && isCapitalised(token) && !endsInNoun(token, tables);
       if (looksLikeName && (declaredNames?.has(token) ?? true)) {
         names.push(token);
+        onWord?.({ known: false, counted: false });
         return;
       }
 
       tokenCount++;
+      onWord?.({ known: isKnown, lemma: lemmas[0] ?? token, counted: true });
       if (isKnown) {
         knownCount++;
         return;
