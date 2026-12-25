@@ -52,8 +52,8 @@
       "prompt": "Ich kaufe Brötchen in der ___.",
       "options": [
         "Bäckerei",
-        "Bibliothek",
-        "Vorlesung"
+        "Vorlesung",
+        "Bibliothek"
       ],
       "answers": [
         "Bäckerei"
@@ -70,9 +70,9 @@
       "tests": "v-unterschrift",
       "prompt": "Hier ist das Formular. Wir brauchen noch Ihre ___.",
       "options": [
-        "Unterschrift",
+        "Flasche",
         "Suppe",
-        "Flasche"
+        "Unterschrift"
       ],
       "answers": [
         "Unterschrift"
@@ -87,15 +87,15 @@
       "sublevel": "A1.1",
       "skill": "reading",
       "tests": "v-miete",
-      "prompt": "Wie viel Euro ist die Miete?",
+      "prompt": "Wie hoch ist die Miete?",
       "text": "Das Zimmer ist klein, aber schön. Die Miete ist 400 Euro.",
       "options": [
-        "40",
-        "400",
-        "4"
+        "300 Euro",
+        "400 Euro",
+        "500 Euro"
       ],
       "answers": [
-        "400"
+        "400 Euro"
       ],
       "source": {
         "name": "Weg",
@@ -110,9 +110,9 @@
       "prompt": "Wo ist Ana heute Mittag?",
       "text": "Hallo Paul! Ich bin heute Mittag in der Mensa. Viele Grüße, Ana",
       "options": [
+        "zu Hause",
         "in der Mensa",
-        "in der Bibliothek",
-        "zu Hause"
+        "in der Bibliothek"
       ],
       "answers": [
         "in der Mensa"
@@ -128,11 +128,11 @@
       "skill": "listening",
       "tests": "g-time-expressions-inversion",
       "prompt": "Wann beginnt der Kurs?",
-      "script": "Guten Morgen! Der Kurs beginnt heute um neun Uhr.",
+      "script": "Guten Morgen! Heute beginnt der Kurs um neun Uhr, nicht um acht Uhr.",
       "options": [
-        "um acht Uhr",
         "um neun Uhr",
-        "um zehn Uhr"
+        "um zehn Uhr",
+        "um acht Uhr"
       ],
       "answers": [
         "um neun Uhr"
@@ -191,9 +191,9 @@
       "tests": "v-apotheke",
       "prompt": "Das Medikament kaufe ich in der ___.",
       "options": [
+        "Kreuzung",
         "Apotheke",
-        "Ampel",
-        "Kreuzung"
+        "Ampel"
       ],
       "answers": [
         "Apotheke"
@@ -210,9 +210,9 @@
       "tests": "v-absagen",
       "prompt": "Ich bin krank. Ich muss den Termin ___.",
       "options": [
-        "absagen",
         "anziehen",
-        "aussteigen"
+        "aussteigen",
+        "absagen"
       ],
       "answers": [
         "absagen"
@@ -226,16 +226,16 @@
       "id": "pl-a1-2-06",
       "sublevel": "A1.2",
       "skill": "reading",
-      "tests": "v-wartezimmer",
-      "prompt": "Wo wartet man?",
-      "text": "Bitte warten Sie im Wartezimmer. Wir brauchen auch Ihre Versichertenkarte.",
+      "tests": "v-versichertenkarte",
+      "prompt": "Was soll man mitbringen?",
+      "text": "Bitte bringen Sie nächste Woche Ihre Versichertenkarte mit. Das Rezept bekommen Sie dann bei uns.",
       "options": [
-        "im Wartezimmer",
-        "an der Haltestelle",
-        "im Wohnzimmer"
+        "die Tabletten",
+        "das Rezept",
+        "die Versichertenkarte"
       ],
       "answers": [
-        "im Wartezimmer"
+        "die Versichertenkarte"
       ],
       "source": {
         "name": "Weg",
@@ -248,9 +248,9 @@
       "skill": "reading",
       "tests": "g-separable-verbs",
       "prompt": "Wann kommt der Zug an?",
-      "text": "Mein Zug fährt um 13 Uhr. Er kommt um 15 Uhr an. Holst du mich ab?",
+      "text": "Mein Zug fährt um 13 Uhr. Er kommt um 15 Uhr an.",
       "options": [
-        "um 14 Uhr",
+        "um 13 Uhr",
         "um 15 Uhr",
         "um 16 Uhr"
       ],
@@ -271,8 +271,8 @@
       "script": "Gehen Sie zuerst geradeaus und dann an der Ampel links.",
       "options": [
         "geradeaus",
-        "links",
-        "rechts"
+        "rechts",
+        "links"
       ],
       "answers": [
         "geradeaus"
@@ -332,8 +332,8 @@
       "prompt": "Am Montag schreiben wir eine ___.",
       "options": [
         "Klausur",
-        "Schublade",
-        "Grippe"
+        "Grippe",
+        "Schublade"
       ],
       "answers": [
         "Klausur"
@@ -350,8 +350,8 @@
       "tests": "v-akku",
       "prompt": "Mein Handy ist aus, denn der ___ ist leer.",
       "options": [
-        "Akku",
         "Strand",
+        "Akku",
         "Koffer"
       ],
       "answers": [
@@ -370,9 +370,9 @@
       "prompt": "Was muss Paul am Freitag machen?",
       "text": "Unser Putzplan: Am Freitag putzt Paul die Küche und Mia putzt das Bad.",
       "options": [
-        "die Küche putzen",
         "das Bad putzen",
-        "einkaufen"
+        "einkaufen",
+        "die Küche putzen"
       ],
       "answers": [
         "die Küche putzen"
@@ -390,9 +390,9 @@
       "prompt": "Warum war Sara nicht im Seminar?",
       "text": "Ich hatte eine Grippe. Deshalb bin ich nicht zum Seminar gekommen. Sara",
       "options": [
+        "Sie musste arbeiten.",
         "Sie war krank.",
-        "Sie hatte Urlaub.",
-        "Sie musste arbeiten."
+        "Sie hatte Urlaub."
       ],
       "answers": [
         "Sie war krank."
@@ -410,9 +410,9 @@
       "prompt": "Seit wann wohnt die Person in Leipzig?",
       "script": "Ich wohne seit zwei Monaten in Leipzig und suche einen Nebenjob.",
       "options": [
-        "seit zwei Monaten",
         "seit zwei Jahren",
-        "seit einer Woche"
+        "seit einer Woche",
+        "seit zwei Monaten"
       ],
       "answers": [
         "seit zwei Monaten"
@@ -476,8 +476,8 @@
       "tests": "v-kaution",
       "prompt": "Der Vermieter bekommt von mir Geld. Wenn ich ausziehe, bekomme ich es zurück. Das ist die ___.",
       "options": [
-        "Kaution",
         "Sendungsnummer",
+        "Kaution",
         "Laufzeit"
       ],
       "answers": [
@@ -495,9 +495,9 @@
       "tests": "v-frist",
       "prompt": "Sie müssen den Antrag bis Freitag abgeben. Verpassen Sie die ___ nicht!",
       "options": [
+        "Heizung",
         "Frist",
-        "Filiale",
-        "Heizung"
+        "Filiale"
       ],
       "answers": [
         "Frist"
@@ -517,7 +517,7 @@
       "options": [
         "die Unterlagen und den Pass",
         "nur das Geld",
-        "den Mietvertrag der Eltern"
+        "nur den Mietvertrag"
       ],
       "answers": [
         "die Unterlagen und den Pass"
@@ -533,11 +533,11 @@
       "skill": "reading",
       "tests": "v-paket",
       "prompt": "Wo ist das Paket?",
-      "text": "Wir haben Sie nicht zu Hause getroffen. Ihr Paket ist bei Ihrer Nachbarin, Frau Keller.",
+      "text": "Sie waren nicht zu Hause. Ihr Paket ist bei Ihrer Nachbarin, Frau Keller.",
       "options": [
-        "bei der Nachbarin",
         "bei der Post",
-        "vor der Tür"
+        "vor der Tür",
+        "bei der Nachbarin"
       ],
       "answers": [
         "bei der Nachbarin"
@@ -555,9 +555,9 @@
       "prompt": "Was möchte die Person?",
       "script": "Guten Tag, ich kann am Montag leider nicht kommen. Könnte ich bitte einen neuen Termin bekommen?",
       "options": [
-        "einen neuen Termin",
         "ein neues Konto",
-        "eine neue Wohnung"
+        "eine neue Wohnung",
+        "einen neuen Termin"
       ],
       "answers": [
         "einen neuen Termin"
@@ -574,7 +574,8 @@
       "tests": "g-relative-clauses-nominative-accusative",
       "prompt": "Die Kollegin, ___ neben mir sitzt, kommt aus Kolumbien.",
       "answers": [
-        "die"
+        "die",
+        "welche"
       ],
       "source": {
         "name": "Weg",
@@ -619,11 +620,11 @@
       "sublevel": "B1.1",
       "skill": "vocabulary",
       "tests": "v-muelltrennung",
-      "prompt": "Papier, Glas und Essen kommen nicht zusammen in den Müll. Das ist ___.",
+      "prompt": "Papier, Glas und Essen wirft man nicht zusammen weg. Das nennt man ___.",
       "options": [
+        "Gemeinschaft",
         "Mülltrennung",
-        "Berufserfahrung",
-        "Besprechung"
+        "Verpackung"
       ],
       "answers": [
         "Mülltrennung"
@@ -638,11 +639,11 @@
       "sublevel": "B1.1",
       "skill": "vocabulary",
       "tests": "v-missverstaendnis",
-      "prompt": "Wir haben uns falsch verstanden. Es war ein ___.",
+      "prompt": "Paul meinte Montag, aber Mia dachte an Dienstag. Das war ein ___.",
       "options": [
-        "Missverständnis",
-        "Fitnessstudio",
-        "Radweg"
+        "Vorurteil",
+        "Kompromiss",
+        "Missverständnis"
       ],
       "answers": [
         "Missverständnis"
@@ -660,9 +661,9 @@
       "prompt": "Was macht Nora heute Abend?",
       "text": "Obwohl ich morgen eine Prüfung habe, gehe ich heute Abend zur Party. Nora",
       "options": [
-        "Sie geht zur Party.",
+        "Sie schläft früh.",
         "Sie lernt zu Hause.",
-        "Sie schläft früh."
+        "Sie geht zur Party."
       ],
       "answers": [
         "Sie geht zur Party."
@@ -698,10 +699,10 @@
       "skill": "listening",
       "tests": "g-lassen",
       "prompt": "Was passiert mit dem Fahrrad?",
-      "script": "Mein Fahrrad ist kaputt. Deshalb lasse ich mein Fahrrad morgen reparieren.",
+      "script": "Mein Fahrrad ist kaputt. Deshalb lasse ich es morgen reparieren.",
       "options": [
-        "Jemand repariert es für die Person.",
         "Die Person repariert es selbst.",
+        "Jemand repariert es für die Person.",
         "Die Person verkauft es."
       ],
       "answers": [
@@ -717,7 +718,7 @@
       "sublevel": "B1.2",
       "skill": "grammar",
       "tests": "g-passive-present",
-      "prompt": "Die Aufgaben ___ in der Besprechung verteilt.",
+      "prompt": "Die Aufgaben ___ jeden Montag in der Besprechung verteilt.",
       "options": [
         "werden",
         "haben",
@@ -752,9 +753,9 @@
       "tests": "g-um-zu-damit",
       "prompt": "Ich arbeite im Café, ___ mein Studium zu finanzieren.",
       "options": [
-        "um",
         "damit",
-        "weil"
+        "weil",
+        "um"
       ],
       "answers": [
         "um"
@@ -772,8 +773,8 @@
       "prompt": "Den Job habe ich in einer ___ im Internet gefunden.",
       "options": [
         "Stellenanzeige",
-        "Durchsage",
-        "Abfahrt"
+        "Abfahrt",
+        "Durchsage"
       ],
       "answers": [
         "Stellenanzeige"
@@ -790,9 +791,9 @@
       "tests": "v-hochladen",
       "prompt": "Bitte ___ Sie Ihren Lebenslauf auf unserer Website hoch.",
       "options": [
+        "sehen",
         "laden",
-        "rufen",
-        "sehen"
+        "rufen"
       ],
       "answers": [
         "laden"
@@ -810,9 +811,9 @@
       "prompt": "Braucht man einen Termin?",
       "text": "Sie brauchen keinen Termin zu machen. Kommen Sie dienstags einfach vorbei.",
       "options": [
-        "Nein.",
         "Ja, immer.",
-        "Nur am Dienstag."
+        "Nur am Dienstag.",
+        "Nein."
       ],
       "answers": [
         "Nein."
@@ -830,9 +831,9 @@
       "prompt": "Bis wann muss man den Bericht abgeben?",
       "text": "Der Bericht muss bis Freitag abgegeben werden. Am Montag wird er besprochen.",
       "options": [
-        "bis Montag",
         "bis Freitag",
-        "bis Sonntag"
+        "bis Sonntag",
+        "bis Montag"
       ],
       "answers": [
         "bis Freitag"
@@ -850,9 +851,9 @@
       "prompt": "Warum kommt die Person später?",
       "script": "Hallo, ich stehe im Stau und komme etwas später zur Besprechung.",
       "options": [
+        "Sie hat lange geschlafen.",
         "Sie steht im Stau.",
-        "Sie muss eine Prüfung schreiben.",
-        "Sie hat lange geschlafen."
+        "Sie muss eine Prüfung schreiben."
       ],
       "answers": [
         "Sie steht im Stau."
@@ -883,9 +884,9 @@
       "tests": "g-relative-dessen-deren",
       "prompt": "Der Nachbar, ___ Hund sehr laut ist, hat sich entschuldigt.",
       "options": [
-        "dessen",
+        "dem",
         "deren",
-        "dem"
+        "dessen"
       ],
       "answers": [
         "dessen"
@@ -900,14 +901,14 @@
       "sublevel": "B2.1",
       "skill": "grammar",
       "tests": "g-relative-wer",
-      "prompt": "___ Fragen hat, kann sich jederzeit melden.",
+      "prompt": "___ das nicht gefällt, der kann gehen.",
       "options": [
-        "Wer",
+        "Wem",
         "Wen",
-        "Was"
+        "Wer"
       ],
       "answers": [
-        "Wer"
+        "Wem"
       ],
       "source": {
         "name": "Weg",
@@ -921,9 +922,9 @@
       "tests": "v-kuendigungsfrist",
       "prompt": "Wer den Vertrag beenden will, muss die ___ beachten.",
       "options": [
-        "Kündigungsfrist",
-        "Fußnote",
-        "Grußformel"
+        "Einarbeitung",
+        "Gleitzeit",
+        "Kündigungsfrist"
       ],
       "answers": [
         "Kündigungsfrist"
@@ -940,9 +941,9 @@
       "tests": "v-betriebsrat",
       "prompt": "Die Mitarbeiter einer Firma wählen den ___.",
       "options": [
+        "Fachbereich",
         "Betriebsrat",
-        "Befund",
-        "Rückblick"
+        "Arbeitsmarkt"
       ],
       "answers": [
         "Betriebsrat"
@@ -957,15 +958,15 @@
       "sublevel": "B2.1",
       "skill": "reading",
       "tests": "g-zustandspassiv",
-      "prompt": "Wann kann man noch ins Büro gehen?",
-      "text": "Unser Büro ist von Montag bis Freitag bis 16 Uhr geöffnet. Danach ist es geschlossen.",
+      "prompt": "Wer hat gesehen, wie jemand das Büro geschlossen hat?",
+      "text": "Als Mia kam, wurde das Büro geschlossen. Als Paul kam, war das Büro geschlossen.",
       "options": [
-        "um 15 Uhr",
-        "um 17 Uhr",
-        "um 19 Uhr"
+        "niemand",
+        "Mia",
+        "Paul"
       ],
       "answers": [
-        "um 15 Uhr"
+        "Mia"
       ],
       "source": {
         "name": "Weg",
@@ -977,15 +978,15 @@
       "sublevel": "B2.1",
       "skill": "reading",
       "tests": "g-connectors-condition",
-      "prompt": "Wann bekommt man die Stelle?",
-      "text": "Sie bekommen die Stelle, sofern alle Unterlagen vollständig sind.",
+      "prompt": "Was passiert, wenn man die Unterlagen pünktlich schickt?",
+      "text": "Schicken Sie die Unterlagen bis Freitag, andernfalls verlieren Sie Ihren Platz.",
       "options": [
-        "wenn alle Unterlagen vollständig sind",
-        "auch ohne Unterlagen",
-        "erst nach dem Studium"
+        "Man verliert den Platz.",
+        "Man behält den Platz.",
+        "Man muss sie noch einmal schicken."
       ],
       "answers": [
-        "wenn alle Unterlagen vollständig sind"
+        "Man behält den Platz."
       ],
       "source": {
         "name": "Weg",
@@ -997,15 +998,15 @@
       "sublevel": "B2.1",
       "skill": "listening",
       "tests": "g-reported-speech",
-      "prompt": "Was hat die Chefin gesagt?",
-      "script": "Ich habe mit der Chefin gesprochen. Sie sagte, sie habe heute keine Zeit für die Besprechung.",
+      "prompt": "Woher kommt die Information, dass Herr Arndt krank ist?",
+      "script": "Herr Arndt ist heute nicht da. Er sei krank.",
       "options": [
-        "Sie hat heute keine Zeit.",
-        "Sie kommt heute früher.",
-        "Sie ist heute krank."
+        "Jemand anderes hat das gesagt.",
+        "Die Person hat ihn selbst untersucht.",
+        "Die Person wünscht es sich."
       ],
       "answers": [
-        "Sie hat heute keine Zeit."
+        "Jemand anderes hat das gesagt."
       ],
       "source": {
         "name": "Weg",
@@ -1019,9 +1020,9 @@
       "tests": "g-prepositions-cause-concession-condition",
       "prompt": "___ der gestiegenen Kosten muss das Projekt später beginnen.",
       "options": [
-        "Infolge",
         "Während",
-        "Zwecks"
+        "Zwecks",
+        "Infolge"
       ],
       "answers": [
         "Infolge"
@@ -1052,7 +1053,8 @@
       "tests": "g-als-ob-unreal-comparison",
       "prompt": "Er tut so, als ob er alles ___. (wissen)",
       "answers": [
-        "wüsste"
+        "wüsste",
+        "wisse"
       ],
       "source": {
         "name": "Weg",
@@ -1067,8 +1069,8 @@
       "prompt": "Sie verdient jetzt mehr, denn sie hat eine ___ bekommen.",
       "options": [
         "Gehaltserhöhung",
-        "Zielsetzung",
-        "Erhebung"
+        "Erhebung",
+        "Zielsetzung"
       ],
       "answers": [
         "Gehaltserhöhung"
@@ -1083,11 +1085,11 @@
       "sublevel": "B2.2",
       "skill": "vocabulary",
       "tests": "v-lieferschein",
-      "prompt": "Mit dem Paket kommt ein ___. Darauf steht, was geliefert wurde.",
+      "prompt": "Mit dem Paket kommt ein ___. Darauf steht, welche Waren im Paket sein sollen.",
       "options": [
         "Lieferschein",
-        "Meilenstein",
-        "Engpass"
+        "Preisnachlass",
+        "Abmachung"
       ],
       "answers": [
         "Lieferschein"
@@ -1102,15 +1104,15 @@
       "sublevel": "B2.2",
       "skill": "reading",
       "tests": "g-describing-figures",
-      "prompt": "Wie hat sich der Anteil verändert?",
-      "text": "In unserer Umfrage ist der Anteil der Studierenden mit Nebenjob von 40 auf 55 Prozent gestiegen.",
+      "prompt": "Wie viele Bewerbungen waren es vorher?",
+      "text": "Die Zahl der Bewerbungen ist um 40 auf 140 gestiegen.",
       "options": [
-        "Er ist gestiegen.",
-        "Er ist gesunken.",
-        "Er ist gleich geblieben."
+        "40",
+        "100",
+        "180"
       ],
       "answers": [
-        "Er ist gestiegen."
+        "100"
       ],
       "source": {
         "name": "Weg",
@@ -1122,15 +1124,15 @@
       "sublevel": "B2.2",
       "skill": "reading",
       "tests": "v-verbindlich",
-      "prompt": "Muss man auch bei Krankheit bezahlen?",
-      "text": "Ihre Anmeldung zum Kurs ist verbindlich. Die Gebühr muss auch bei Krankheit bezahlt werden.",
+      "prompt": "Kann Frau Keller einfach wieder absagen?",
+      "text": "Frau Keller, bitte beachten Sie: Ihre Anmeldung ist verbindlich.",
       "options": [
-        "Ja.",
-        "Nein.",
-        "Nur die Hälfte."
+        "Ja, jederzeit und ohne Kosten.",
+        "Nein, die Anmeldung gilt fest.",
+        "Ja, aber nur am Telefon."
       ],
       "answers": [
-        "Ja."
+        "Nein, die Anmeldung gilt fest."
       ],
       "source": {
         "name": "Weg",
@@ -1142,15 +1144,15 @@
       "sublevel": "B2.2",
       "skill": "listening",
       "tests": "g-nominal-style-clause-to-noun-phrase",
-      "prompt": "Wie lange dauert die Prüfung der Unterlagen?",
-      "script": "Vielen Dank für Ihren Antrag. Die Prüfung der Unterlagen dauert etwa zwei Wochen.",
+      "prompt": "Wer hat die Fragen gestellt?",
+      "script": "Die Befragung der Professorin durch die Studierenden dauerte zwei Stunden.",
       "options": [
-        "etwa zwei Tage",
-        "etwa zwei Wochen",
-        "etwa zwei Monate"
+        "die Universität",
+        "die Professorin",
+        "die Studierenden"
       ],
       "answers": [
-        "etwa zwei Wochen"
+        "die Studierenden"
       ],
       "source": {
         "name": "Weg",
@@ -1162,9 +1164,14 @@
       "sublevel": "B2.3",
       "skill": "grammar",
       "tests": "g-register-address-and-greeting",
-      "prompt": "___ geehrte Frau Keller, vielen Dank für Ihre Antwort.",
+      "prompt": "Wir arbeiten seit Jahren zusammen und sagen noch immer Sie. Sollen wir uns nicht ___?",
+      "options": [
+        "begrüßen",
+        "duzen",
+        "siezen"
+      ],
       "answers": [
-        "Sehr"
+        "duzen"
       ],
       "source": {
         "name": "Weg",
@@ -1176,14 +1183,14 @@
       "sublevel": "B2.3",
       "skill": "grammar",
       "tests": "g-word-formation-verbs",
-      "prompt": "Ich habe Ihre Anfrage erhalten und werde sie heute ___.",
+      "prompt": "Der Text hat noch viele Fehler. Bitte ___ Sie ihn noch einmal.",
       "options": [
-        "beantworten",
-        "antworten",
-        "verantworten"
+        "überarbeiten",
+        "verarbeiten",
+        "erarbeiten"
       ],
       "answers": [
-        "beantworten"
+        "überarbeiten"
       ],
       "source": {
         "name": "Weg",
@@ -1195,14 +1202,9 @@
       "sublevel": "B2.3",
       "skill": "grammar",
       "tests": "g-word-formation-adjectives",
-      "prompt": "Ich bin morgen telefonisch leider nicht ___.",
-      "options": [
-        "erreichbar",
-        "erreicht",
-        "erreichend"
-      ],
+      "prompt": "Das neue Gerät funktioniert nicht richtig, es ist ___. (der Fehler)",
       "answers": [
-        "erreichbar"
+        "fehlerhaft"
       ],
       "source": {
         "name": "Weg",
@@ -1216,9 +1218,9 @@
       "tests": "v-versandkosten",
       "prompt": "Die Lieferung ist nicht kostenlos: Sie bezahlen auch die ___.",
       "options": [
-        "Versandkosten",
-        "Spesen",
-        "Schulden"
+        "Rückerstattung",
+        "Gutschrift",
+        "Versandkosten"
       ],
       "answers": [
         "Versandkosten"
@@ -1235,9 +1237,9 @@
       "tests": "v-datensicherung",
       "prompt": "Damit keine Datei verloren geht, machen wir jeden Abend eine ___.",
       "options": [
-        "Datensicherung",
+        "Tagung",
         "Zeiterfassung",
-        "Tagung"
+        "Datensicherung"
       ],
       "answers": [
         "Datensicherung"
@@ -1252,15 +1254,15 @@
       "sublevel": "B2.3",
       "skill": "reading",
       "tests": "g-idioms-at-work",
-      "prompt": "Was möchte die Chefin?",
-      "text": "Bitte halten Sie mich auf dem Laufenden, falls sich beim Projekt etwas ändert. Ihre Chefin",
+      "prompt": "Was ist mit der Feier?",
+      "text": "Die Weihnachtsfeier ist leider ins Wasser gefallen.",
       "options": [
-        "Informationen über Änderungen",
-        "eine Einladung",
-        "eine Pause"
+        "Bei der Feier hat es geregnet.",
+        "Sie findet am See statt.",
+        "Sie findet nicht statt."
       ],
       "answers": [
-        "Informationen über Änderungen"
+        "Sie findet nicht statt."
       ],
       "source": {
         "name": "Weg",
@@ -1272,15 +1274,15 @@
       "sublevel": "B2.3",
       "skill": "reading",
       "tests": "v-kulanz",
-      "prompt": "Gibt die Firma das Geld freiwillig zurück?",
-      "text": "Die Garantie ist leider abgelaufen. Aus Kulanz erhalten Sie trotzdem Ihr Geld zurück.",
+      "prompt": "Warum bekommt man das Geld zurück?",
+      "text": "Sie bekommen Ihr Geld aus Kulanz zurück.",
       "options": [
-        "Ja.",
-        "Nein, sie muss es.",
-        "Nein, sie gibt kein Geld zurück."
+        "Die Firma ist freundlich, sie muss es nicht.",
+        "Die Garantie gilt noch.",
+        "Ein Gericht hat so entschieden."
       ],
       "answers": [
-        "Ja."
+        "Die Firma ist freundlich, sie muss es nicht."
       ],
       "source": {
         "name": "Weg",
@@ -1292,15 +1294,15 @@
       "sublevel": "B2.3",
       "skill": "listening",
       "tests": "g-modal-particles-eben-halt-schon-wohl-eigentlich",
-      "prompt": "Was schlägt die Person vor?",
-      "script": "Der Zug ist weg. Dann nehmen wir eben den nächsten.",
+      "prompt": "Ist Herr Aydin krank?",
+      "script": "Herr Aydin ist heute nicht da. Er ist wohl krank.",
       "options": [
-        "den nächsten Zug nehmen",
-        "zu Fuß gehen",
-        "zu Hause bleiben"
+        "Die Person weiß es genau.",
+        "Die Person vermutet es nur.",
+        "Herr Aydin hat es selbst gesagt."
       ],
       "answers": [
-        "den nächsten Zug nehmen"
+        "Die Person vermutet es nur."
       ],
       "source": {
         "name": "Weg",
@@ -1314,9 +1316,9 @@
       "tests": "g-prepositions-genitive-c1",
       "prompt": "___ der hohen Kosten hält die Hochschule am Projekt fest.",
       "options": [
-        "Ungeachtet",
+        "Mithilfe",
         "Mangels",
-        "Mithilfe"
+        "Ungeachtet"
       ],
       "answers": [
         "Ungeachtet"
@@ -1331,9 +1333,9 @@
       "sublevel": "C1.1",
       "skill": "grammar",
       "tests": "g-conditionals-without-wenn",
-      "prompt": "___ Sie Fragen, wenden Sie sich bitte an uns. (haben)",
+      "prompt": "___ Sie am Montag verhindert sein, schreiben Sie uns bitte eine E-Mail. (sollen)",
       "answers": [
-        "Haben"
+        "Sollten"
       ],
       "source": {
         "name": "Weg",
@@ -1347,9 +1349,9 @@
       "tests": "g-modal-alternatives-formal",
       "prompt": "Die Teilnehmer ___ die Unterlagen bis Montag einzureichen.",
       "options": [
-        "haben",
+        "dürfen",
         "werden",
-        "dürfen"
+        "haben"
       ],
       "answers": [
         "haben"
@@ -1367,8 +1369,8 @@
       "prompt": "Wir haben keine Zeit mehr. Die Abstimmung müssen wir leider ___.",
       "options": [
         "vertagen",
-        "schlichten",
-        "anmahnen"
+        "anmahnen",
+        "schlichten"
       ],
       "answers": [
         "vertagen"
@@ -1382,15 +1384,15 @@
       "id": "pl-c1-1-05",
       "sublevel": "C1.1",
       "skill": "vocabulary",
-      "tests": "v-plagiat",
-      "prompt": "Diese Sätze sind aus einem anderen Buch, aber die Quelle fehlt. Das ist ein ___.",
+      "tests": "v-forschungsluecke",
+      "prompt": "Noch niemand hat diese Frage untersucht. Hier gibt es eine ___.",
       "options": [
-        "Plagiat",
-        "Podium",
-        "Abkommen"
+        "Gewichtung",
+        "Forschungslücke",
+        "Literaturangabe"
       ],
       "answers": [
-        "Plagiat"
+        "Forschungslücke"
       ],
       "source": {
         "name": "Weg",
@@ -1402,15 +1404,15 @@
       "sublevel": "C1.1",
       "skill": "reading",
       "tests": "g-citing-sources-distance",
-      "prompt": "Was darf man laut Schneider nicht tun?",
-      "text": "Schneider betont, dass die Ergebnisse der Studie nicht verallgemeinert werden dürfen.",
+      "prompt": "Wer meint, dass die Methode ungeeignet ist?",
+      "text": "Schneider zufolge sei die Methode, die Meyer und Arndt entwickelt haben, für kleine Gruppen ungeeignet.",
       "options": [
-        "die Ergebnisse verallgemeinern",
-        "die Ergebnisse lesen",
-        "die Studie zitieren"
+        "Schneider",
+        "Meyer",
+        "Arndt"
       ],
       "answers": [
-        "die Ergebnisse verallgemeinern"
+        "Schneider"
       ],
       "source": {
         "name": "Weg",
@@ -1423,10 +1425,10 @@
       "skill": "reading",
       "tests": "g-hedging-scheinen-gelten",
       "prompt": "Wie sicher ist die Aussage?",
-      "text": "Die neue Methode scheint zuverlässig zu sein. Weitere Untersuchungen sind jedoch nötig.",
+      "text": "Die neue Methode scheint zuverlässig zu sein.",
       "options": [
-        "Sie ist vorsichtig formuliert.",
         "Sie ist völlig sicher.",
+        "Sie ist vorsichtig formuliert.",
         "Sie ist eindeutig falsch."
       ],
       "answers": [
@@ -1442,15 +1444,15 @@
       "sublevel": "C1.1",
       "skill": "listening",
       "tests": "g-connectors-insofern-zumal-geschweige",
-      "prompt": "Hat die Person Zeit für einen Urlaub?",
-      "script": "Ich habe nicht einmal Zeit für eine Pause, geschweige denn für einen Urlaub.",
+      "prompt": "Was ist für ihn noch weniger möglich?",
+      "script": "Für ein Hobby hat er kaum Zeit, geschweige denn zum Schlafen.",
       "options": [
-        "Nein.",
-        "Ja, viel.",
-        "Ja, am Wochenende."
+        "genug schlafen",
+        "ein Hobby haben",
+        "beides gleich wenig"
       ],
       "answers": [
-        "Nein."
+        "genug schlafen"
       ],
       "source": {
         "name": "Weg",
@@ -1462,11 +1464,11 @@
       "sublevel": "C1.2",
       "skill": "grammar",
       "tests": "g-verbs-fixed-prepositions-c1",
-      "prompt": "Das Ergebnis beruht ___ einer sorgfältigen Auswertung der Daten.",
+      "prompt": "Der Betriebsrat besteht ___ einer schriftlichen Zusage.",
       "options": [
+        "aus",
         "auf",
-        "an",
-        "über"
+        "in"
       ],
       "answers": [
         "auf"
@@ -1481,14 +1483,9 @@
       "sublevel": "C1.2",
       "skill": "grammar",
       "tests": "g-konjunktiv2-criticism-hypothesis",
-      "prompt": "Man hätte die Daten genauer prüfen ___.",
-      "options": [
-        "sollen",
-        "gesollt",
-        "sollten"
-      ],
+      "prompt": "Würde man die Frist verlängern, ___ sich der Fehler vermeiden. (lassen)",
       "answers": [
-        "sollen"
+        "ließe"
       ],
       "source": {
         "name": "Weg",
@@ -1500,14 +1497,14 @@
       "sublevel": "C1.2",
       "skill": "grammar",
       "tests": "g-word-choice-synonyms-collocations",
-      "prompt": "Nach langer Diskussion hat die Leiterin eine Entscheidung ___.",
+      "prompt": "An dem Plan wurde heftige Kritik ___.",
       "options": [
-        "getroffen",
         "gemacht",
-        "genommen"
+        "getan",
+        "geübt"
       ],
       "answers": [
-        "getroffen"
+        "geübt"
       ],
       "source": {
         "name": "Weg",
@@ -1522,8 +1519,8 @@
       "prompt": "Die Gewerkschaft und die Arbeitgeber haben einen neuen ___ unterschrieben.",
       "options": [
         "Tarifvertrag",
-        "Feinstaub",
-        "Algorithmus"
+        "Leistungsdruck",
+        "Kostendruck"
       ],
       "answers": [
         "Tarifvertrag"
@@ -1540,9 +1537,9 @@
       "tests": "v-zielkonflikt",
       "prompt": "Wir wollen billig und zugleich sehr gut sein. Das ist ein ___.",
       "options": [
+        "Lösungsvorschlag",
         "Zielkonflikt",
-        "Zwischenton",
-        "Ausbruch"
+        "Zwischenergebnis"
       ],
       "answers": [
         "Zielkonflikt"
@@ -1560,9 +1557,9 @@
       "prompt": "Wie findet die Person die Idee?",
       "text": "Das war ja eine tolle Idee. Jetzt haben wir zwei Wochen verloren.",
       "options": [
+        "neu und klug",
         "schlecht",
-        "sehr gut",
-        "neu und klug"
+        "sehr gut"
       ],
       "answers": [
         "schlecht"
@@ -1577,15 +1574,15 @@
       "sublevel": "C1.2",
       "skill": "reading",
       "tests": "g-concessive-restrictive-c1",
-      "prompt": "Wurde der Bericht pünktlich abgegeben?",
-      "text": "Obgleich die Frist sehr knapp war, hat das Team den Bericht rechtzeitig abgegeben.",
+      "prompt": "Was passiert, wenn die Stadt zahlt?",
+      "text": "Wir beenden das Projekt, es sei denn, die Stadt zahlt.",
       "options": [
-        "Ja.",
-        "Nein.",
-        "Er wurde nie geschrieben."
+        "Das Projekt geht weiter.",
+        "Das Projekt wird beendet.",
+        "Die Stadt beendet das Projekt."
       ],
       "answers": [
-        "Ja."
+        "Das Projekt geht weiter."
       ],
       "source": {
         "name": "Weg",
@@ -1597,15 +1594,15 @@
       "sublevel": "C1.2",
       "skill": "listening",
       "tests": "g-emphasis-cleft-es-ist",
-      "prompt": "Wer entscheidet am Ende?",
-      "script": "Wir dürfen alle etwas sagen, aber es ist der Chef, der am Ende entscheidet.",
+      "prompt": "Wer sollte laut der Person das Lob bekommen?",
+      "script": "So sehr der Chef auch gelobt wird: Es ist das Team, das die ganze Arbeit gemacht hat.",
       "options": [
         "der Chef",
-        "das Team",
-        "die Kundin"
+        "alle zusammen",
+        "das Team"
       ],
       "answers": [
-        "der Chef"
+        "das Team"
       ],
       "source": {
         "name": "Weg",

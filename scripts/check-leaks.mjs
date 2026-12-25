@@ -97,7 +97,9 @@ for (const { file, spec } of specs) {
 }
 
 // ---- 3. Placement items ---------------------------------------------------
-const placement = JSON.parse(readFileSync(path.join(root, "curriculum", "placement", "placement.json"), "utf8"));
+// Its test hands in a changed copy of the file, to see that a copied sentence is rejected.
+const placementFile = process.argv[2] ?? path.join(root, "curriculum", "placement", "placement.json");
+const placement = JSON.parse(readFileSync(placementFile, "utf8"));
 const gateTexts = specs.flatMap(({ spec }) =>
   spec.gate.tasks.flatMap((t) =>
     [

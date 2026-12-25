@@ -37,6 +37,16 @@ export function placementProblems(doc, { specs, data, levels = [] }) {
     if (own.length < MIN_ITEMS) problems.push(`${level} has ${own.length} items, at least ${MIN_ITEMS} needed`);
     for (const skill of SKILLS) if (!own.some((i) => i.skill === skill)) problems.push(`${level} has no ${skill} item`);
   }
+  // A learner must not pass by picking one position. Per sublevel and over the file.
+  const groups = [["the file", doc.items], ...LEVELS.map((l) => [l, doc.items.filter((i) => i.sublevel === l)])];
+  for (const [name, list] of groups) {
+    const positions = list.filter((i) => i.options).map((i) => i.options.indexOf(i.answers[0]));
+    if (positions.length < 4) continue;
+    for (const p of new Set(positions)) {
+      const count = positions.filter((q) => q === p).length;
+      if (p >= 0 && count * 2 > positions.length) problems.push(`${name}: option ${p + 1} is the answer in ${count} of ${positions.length} items`);
+    }
+  }
   const known = new Map(LEVELS.map((l) => [l, knownUpTo(specs, l, data)]));
   for (const item of doc.items) {
     const fail = (message) => problems.push(`${item.id}: ${message}`);
