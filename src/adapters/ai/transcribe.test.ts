@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { AiCall } from "../../ports/ai-call-log";
+import { transcriptConfidence } from "../../engine/transcript-confidence";
 import { createTranscriber } from "./transcribe";
 
 const RECORDING = { path: "recordings/2026-12-25/a.webm" };
@@ -13,18 +14,20 @@ function setUp(reply: () => Promise<unknown>, offline: () => Promise<boolean> = 
     settings: { get: offline as never },
     callLog: { add: async (call) => void calls.push(call), list: async () => calls },
     now: () => new Date((time += 500)),
+    rate: transcriptConfidence,
   });
   const hear = () => transcriber.transcribe(RECORDING, { language: "de" });
   return { hear, invoke, calls };
 }
 
-const answers = (body: string) => async () => ({ status: 200, body });
+const answers = (text: unknown, segments: unknown = null) => async () => ({ text, segments });
+const CLEAR = { avgLogprob: -0.2, noSpeechProb: 0.01, compressionRatio: 1.3 };
 
 describe("transcribe", () => {
   it("sends only the path to Rust, cleans the text and logs the call", async () => {
-    const { hear, invoke, calls } = setUp(answers(JSON.stringify({ text: "Ich\u202E bin\u0000 hier." })));
+    const { hear, invoke, calls } = setUp(answers("Ich\u202E bin\u0000 hier."));
 
-    await expect(hear()).resolves.toEqual({ text: "Ich bin hier." });
+    await expect(hear()).resolves.toEqual({ text: "Ich bin hier.", confidence: "unknown" });
     expect(invoke).toHaveBeenCalledExactlyOnceWith("transcribe", { path: RECORDING.path });
     expect(calls).toEqual([
       {
@@ -40,9 +43,9 @@ describe("transcribe", () => {
   });
 
   it("sends nothing in offline mode, or when the setting cannot be read", async () => {
-    const on = setUp(answers("{}"), async () => true);
+    const on = setUp(answers(""), async () => true);
     await expect(on.hear()).rejects.toMatchObject({ kind: "offline" });
-    const unreadable = setUp(answers("{}"), () => Promise.reject(new Error("unreadable")));
+    const unreadable = setUp(answers(""), () => Promise.reject(new Error("unreadable")));
     await expect(unreadable.hear()).rejects.toThrow("unreadable");
 
     expect(on.invoke).not.toHaveBeenCalled();
@@ -74,13 +77,31 @@ describe("transcribe", () => {
 
   it("keeps the whole transcript of a long recording", async () => {
     const text = "a".repeat(100_000);
-    const { hear } = setUp(answers(JSON.stringify({ text })));
+    const { hear } = setUp(answers(text));
 
-    await expect(hear()).resolves.toEqual({ text });
+    await expect(hear()).resolves.toMatchObject({ text });
   });
 
-  it.each(["not json", "null", "{}", '{"text":7}'])("refuses the answer %s", async (body) => {
-    const { hear } = setUp(answers(body));
+  it.each([
+    [[CLEAR], "sure"],
+    [[CLEAR, { ...CLEAR, avgLogprob: -2 }], "unsure"],
+    [null, "unknown"],
+    [[CLEAR, { avgLogprob: -0.2 }], "unknown"],
+    [[{ ...CLEAR, noSpeechProb: "0" }], "unknown"],
+  ])("says how sure the recogniser was of %j", async (segments, confidence) => {
+    const { hear } = setUp(answers("Hallo", segments));
+
+    await expect(hear()).resolves.toEqual({ text: "Hallo", confidence });
+  });
+
+  it.each([null, {}, { text: 7 }])("refuses the answer %j", async (reply) => {
+    const { hear } = setUp(async () => reply);
+
+    await expect(hear()).rejects.toMatchObject({ kind: "invalid-output" });
+  });
+
+  it("maps a reply without text from Rust", async () => {
+    const { hear } = setUp(() => Promise.reject({ kind: "no_text" }));
 
     await expect(hear()).rejects.toMatchObject({ kind: "invalid-output" });
   });

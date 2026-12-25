@@ -3,7 +3,7 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { sanitizeAiText } from "../../lib/sanitize";
 import type { AiCallLog } from "../../ports/ai-call-log";
-import type { AiFailureKind, AiGateway } from "../../ports/ai-gateway";
+import type { AiFailureKind, AiGateway, SegmentStats, TranscriptConfidence } from "../../ports/ai-gateway";
 import type { SettingsStore } from "../../ports/settings-store";
 import { AiGatewayError } from "./gateway";
 
@@ -23,15 +23,13 @@ const RUST_KINDS: Record<string, AiFailureKind> = {
   http: "http",
   network: "network",
   too_large: "invalid-output",
+  no_text: "invalid-output",
 };
 
-function readText(body: string): string | undefined {
-  try {
-    const text = (JSON.parse(body) as { text?: unknown } | null)?.text;
-    return typeof text === "string" ? sanitizeAiText(text, MAX_TRANSCRIPT_LENGTH) : undefined;
-  } catch {
-    return undefined;
-  }
+/** Rust has checked the numbers; this only holds what it returns to the form expected. */
+function isStats(value: unknown): value is SegmentStats {
+  const s = value as Partial<SegmentStats> | null;
+  return [s?.avgLogprob, s?.noSpeechProb, s?.compressionRatio].every(Number.isFinite);
 }
 
 export function createTranscriber(deps: {
@@ -40,8 +38,10 @@ export function createTranscriber(deps: {
   settings: Pick<SettingsStore, "get">;
   invoke?: typeof tauriInvoke;
   now?: () => Date;
+  /** The rule of src/engine/transcript-confidence.ts, handed in: adapters do not import the engine. */
+  rate: (segments: readonly SegmentStats[] | null) => TranscriptConfidence;
 }): Pick<AiGateway, "transcribe"> {
-  const { callLog, settings, invoke = tauriInvoke, now = () => new Date() } = deps;
+  const { callLog, settings, rate, invoke = tauriInvoke, now = () => new Date() } = deps;
 
   return {
     transcribe: async (recording) => {
@@ -67,9 +67,9 @@ export function createTranscriber(deps: {
         }
       };
 
-      let reply: { body: string };
+      let reply: { text?: unknown; segments?: unknown } | null;
       try {
-        reply = await invoke<{ body: string }>("transcribe", { path: recording.path });
+        reply = await invoke<typeof reply>("transcribe", { path: recording.path });
       } catch (reason) {
         const { kind, status } = (reason ?? {}) as { kind?: unknown; status?: unknown };
         // The file was refused on this computer: nothing was sent, and the provider is not at fault.
@@ -85,11 +85,14 @@ export function createTranscriber(deps: {
         );
       }
       await log();
-      const text = readText(reply.body);
-      if (text === undefined) {
+      if (typeof reply?.text !== "string") {
         throw new AiGatewayError("invalid-output", "The provider did not give a usable transcript");
       }
-      return { text };
+      const { segments } = reply;
+      return {
+        text: sanitizeAiText(reply.text, MAX_TRANSCRIPT_LENGTH),
+        confidence: rate(Array.isArray(segments) && segments.every(isStats) ? segments : null),
+      };
     },
   };
 }

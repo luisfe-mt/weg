@@ -9,6 +9,7 @@ import { createLemmaSource } from "@/adapters/lemma-tables";
 import { createProviderSettings } from "@/adapters/provider-settings";
 import { createRecorder } from "@/adapters/recorder";
 import { createWindowsSpeech } from "@/adapters/speech-tts";
+import { transcriptConfidence } from "@/engine/transcript-confidence";
 import { createAiCallLog } from "@/adapters/sqlite/ai-call-log";
 import { createAttemptStore } from "@/adapters/sqlite/attempt-store";
 import { createCardStore } from "@/adapters/sqlite/card-store";
@@ -68,7 +69,13 @@ export function createServices({
   const speech = createWindowsSpeech(invoke, recorder.sound);
   const callLog = createAiCallLog(db);
   const ai = createAiGateway({ callLog, settings, invoke, now: () => clock.now() });
-  const { transcribe } = createTranscriber({ callLog, settings, invoke, now: () => clock.now() });
+  const { transcribe } = createTranscriber({
+    callLog,
+    settings,
+    invoke,
+    now: () => clock.now(),
+    rate: transcriptConfidence,
+  });
   return {
     damaged: () => [...damaged].sort(),
     clock,

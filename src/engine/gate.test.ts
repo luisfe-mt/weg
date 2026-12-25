@@ -37,12 +37,23 @@ function answers(gate: GateTest, band: number, share: number): Record<string, Ta
   return Object.fromEntries(
     gate.tasks.map((task) => {
       if (task.skill === "speaking" || task.skill === "writing") {
-        return [task.id, { examiner: examined(rubricOf(gate, task.rubricId), band) }];
+        const examiner = examined(rubricOf(gate, task.rubricId), band);
+        return [task.id, task.skill === "speaking" ? { examiner, transcript: "sure" as const } : { examiner }];
       }
       const right = Math.round(task.items.length * share);
       return [task.id, { keyed: Object.fromEntries(task.items.slice(0, right).map((i) => [i.id, i.answer[0]!])) }];
     }),
   );
+}
+
+/** Every speaking answer with the recogniser this sure of it, or not saying. */
+function heardAs(gate: GateTest, transcript: "unsure" | "unknown" | undefined) {
+  const given = answers(gate, 3, 1);
+  for (const task of gate.tasks.filter((t) => t.skill === "speaking")) {
+    const { examiner } = given[task.id] as { examiner: ExaminerOutput };
+    given[task.id] = { examiner, transcript };
+  }
+  return given;
 }
 
 const firstRubricTask = (gate: GateTest) => gate.tasks.find((t) => t.skill === "speaking")!;
@@ -52,7 +63,7 @@ function withSpeaking(gate: GateTest, change: (o: ExaminerOutput) => unknown) {
   const given = answers(gate, 3, 1);
   const id = firstRubricTask(gate).id;
   const output = (given[id] as { examiner: ExaminerOutput }).examiner;
-  given[id] = { examiner: change(output) as ExaminerOutput };
+  given[id] = { examiner: change(output) as ExaminerOutput, transcript: "sure" };
   return given;
 }
 
@@ -188,7 +199,7 @@ describe("the A2.2 pass limits", () => {
       if (task.skill !== "speaking" && task.skill !== "writing") continue;
       const output = examined(rubricOf(gate, task.rubricId), 3);
       output.criteria.find((c) => c.id.startsWith("vocabulary"))!.band = 1;
-      given[task.id] = { examiner: output };
+      given[task.id] = { examiner: output, transcript: "sure" };
     }
     const result = scoreGate(gate, given);
     expect(result.status).toBe("fail");
@@ -266,5 +277,21 @@ describe("secondsLeft", () => {
   it("gives no extra time for a clock set back, and none for an unreadable start", () => {
     expect(secondsLeft(task, start, clockAt("2026-12-01T11:00:00.000Z"))).toBe(120);
     expect(secondsLeft(task, "nonsense", clockAt(start))).toBe(0);
+  });
+});
+
+describe("a spoken answer and its transcript", () => {
+  const { gate } = a22;
+
+  it("passes when the recogniser was sure", () => {
+    expect(scoreGate(gate, answers(gate, 3, 1)).status).toBe("pass");
+  });
+
+  it.each(["unsure", "unknown", undefined] as const)("needs review when it is %s", (transcript) => {
+    const result = scoreGate(gate, heardAs(gate, transcript));
+    expect(result.status).toBe("needs-review");
+    expect(result.reviewReasons).toEqual(
+      gate.tasks.filter((t) => t.skill === "speaking").map((t) => ({ taskId: t.id, reason: "low-confidence" })),
+    );
   });
 });

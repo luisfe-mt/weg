@@ -61,12 +61,49 @@ pub enum NetError {
     InvalidJson,
     /// The path does not name a recording that can be read.
     BadRecording,
+    /// The transcription reply holds no text.
+    NoText,
 }
 
 #[derive(Debug, PartialEq, Serialize)]
 pub struct Reply {
     status: u16,
     body: String,
+}
+
+/// What Whisper says about one stretch of the sound; src/engine/transcript-confidence.ts reads it.
+#[derive(Debug, PartialEq, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Segment {
+    avg_logprob: f64,
+    no_speech_prob: f64,
+    compression_ratio: f64,
+}
+
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Heard {
+    text: String,
+    /// `None` unless the provider gave all three numbers for every segment.
+    segments: Option<Vec<Segment>>,
+}
+
+fn read_segment(segment: &serde_json::Value) -> Option<Segment> {
+    let number = |name: &str| segment[name].as_f64().filter(|n| n.is_finite());
+    Some(Segment {
+        avg_logprob: number("avg_logprob")?,
+        no_speech_prob: number("no_speech_prob")?,
+        compression_ratio: number("compression_ratio")?,
+    })
+}
+
+fn read_heard(body: &str) -> Result<Heard, NetError> {
+    let reply: serde_json::Value = serde_json::from_str(body).map_err(|_| NetError::NoText)?;
+    let text = reply["text"].as_str().ok_or(NetError::NoText)?.to_string();
+    let segments = reply["segments"]
+        .as_array()
+        .filter(|all| !all.is_empty())
+        .and_then(|all| all.iter().map(read_segment).collect());
+    Ok(Heard { text, segments })
 }
 
 /// Checks a provider's base URL and returns it in the one form that is stored and compared.
@@ -186,36 +223,46 @@ async fn chat(
 }
 
 /// Sends one recording, and nothing else of the learner's, to be written down as German.
+///
+/// `verbose_json` is asked for because it says how sure the recogniser is. A provider that refuses
+/// the request (400 or 422) is asked once more for plain `json`, so that it still gives the text.
 async fn transcribe_recording(
     net: &Net,
     keys: &dyn KeyStore,
     config_dir: &Path,
     data_dir: &Path,
     path: &str,
-) -> Result<Reply, NetError> {
+) -> Result<Heard, NetError> {
     let base = load_provider(config_dir).ok_or(NetError::NoKey)?;
     let key = keys.get(&base).ok().flatten().ok_or(NetError::NoKey)?;
     let audio = read_recording(data_dir, path).map_err(|error| match error {
         AudioError::TooLong => NetError::TooLong,
         AudioError::BadRequest | AudioError::Failed => NetError::BadRecording,
     })?;
-    // A fixed file name: the provider learns nothing from it.
-    let file = Part::bytes(audio)
-        .file_name("recording.webm")
-        .mime_str("audio/webm")
-        .map_err(|_| NetError::Network)?;
-    let form = Form::new()
-        .part("file", file)
-        .text("model", TRANSCRIBE_MODEL)
-        .text("language", "de")
-        .text("response_format", "json");
-    let request = client(net.timeout)?
-        .post(format!("{base}/audio/transcriptions"))
-        .bearer_auth(&key)
-        .multipart(form);
-    let mut reply = send(request).await?;
-    reply.body = reply.body.replace(&key, "[key]");
-    Ok(reply)
+    let url = format!("{base}/audio/transcriptions");
+    let ask = |format: &'static str, audio: Vec<u8>| {
+        // A fixed file name: the provider learns nothing from it.
+        let file = Part::bytes(audio)
+            .file_name("recording.webm")
+            .mime_str("audio/webm")
+            .map_err(|_| NetError::Network)?;
+        let form = Form::new()
+            .part("file", file)
+            .text("model", TRANSCRIBE_MODEL)
+            .text("language", "de")
+            .text("response_format", format);
+        Ok::<_, NetError>(
+            client(net.timeout)?
+                .post(&url)
+                .bearer_auth(&key)
+                .multipart(form),
+        )
+    };
+    let reply = match send(ask("verbose_json", audio.clone())?).await {
+        Err(NetError::Http { status: 400 | 422 }) => send(ask("json", audio)?).await?,
+        other => other?,
+    };
+    read_heard(&reply.body.replace(&key, "[key]"))
 }
 
 async fn check_grammar(net: &Net, text: &str) -> Result<String, NetError> {
@@ -266,7 +313,7 @@ pub async fn transcribe(
     net: State<'_, Net>,
     keys: State<'_, Keys>,
     path: String,
-) -> Result<Reply, NetError> {
+) -> Result<Heard, NetError> {
     let config_dir = app.path().app_config_dir().map_err(|_| NetError::NoKey)?;
     let data_dir = app
         .path()
@@ -509,7 +556,7 @@ mod tests {
         fs::write(file, bytes).unwrap();
     }
 
-    fn hear(keys: &FakeKeys, dir: &Dir, path: &str) -> Result<Reply, NetError> {
+    fn hear(keys: &FakeKeys, dir: &Dir, path: &str) -> Result<Heard, NetError> {
         block_on(transcribe_recording(
             &Net::default(),
             keys,
@@ -535,7 +582,7 @@ mod tests {
             .match_body(Matcher::AllOf(vec![
                 field("model", "whisper-large-v3-turbo"),
                 field("language", "de"),
-                field("response_format", "json"),
+                field("response_format", "verbose_json"),
                 Matcher::Regex(r#"name="file"; filename="recording.webm""#.into()),
                 Matcher::Regex("the-sound".into()),
             ]))
@@ -544,9 +591,65 @@ mod tests {
         let (dir, keys) = set_up("transcribe", &format!("{}/v1", server.url()));
         record(&dir, b"the-sound");
 
-        let reply = hear(&keys, &dir, RECORDING).unwrap();
-        assert_eq!(reply.body, r#"{"text":"Hallo [key]"}"#);
+        let heard = hear(&keys, &dir, RECORDING).unwrap();
+        assert_eq!(heard.text, "Hallo [key]");
+        assert_eq!(heard.segments, None);
         mock.assert();
+    }
+
+    #[test]
+    fn segment_numbers_are_returned_only_when_all_are_there() {
+        let good = r#"{"avg_logprob":-0.2,"no_speech_prob":0.01,"compression_ratio":1.3,"id":0}"#;
+        let segment = Segment {
+            avg_logprob: -0.2,
+            no_speech_prob: 0.01,
+            compression_ratio: 1.3,
+        };
+        let read = |segments: &str| {
+            read_heard(&format!(r#"{{"text":"Hallo","segments":{segments}}}"#))
+                .unwrap()
+                .segments
+        };
+        assert_eq!(read(&format!("[{good}]")), Some(vec![segment]));
+        for bad in [
+            "[]".to_string(),
+            "null".to_string(),
+            "7".to_string(),
+            format!("[{good},{{}}]"),
+            format!("[{}]", good.replace("-0.2", r#""-0.2""#)),
+            format!("[{}]", good.replace("0.01", "null")),
+            format!("[{}]", good.replace("compression_ratio", "other")),
+        ] {
+            assert_eq!(read(&bad), None, "{bad}");
+        }
+        for body in ["not json", "{}", r#"{"text":7}"#] {
+            assert_eq!(read_heard(body), Err(NetError::NoText), "{body}");
+        }
+    }
+
+    #[test]
+    fn a_provider_that_refuses_verbose_json_is_asked_for_json() {
+        for status in [400, 422] {
+            let mut server = Server::new();
+            let refused = server
+                .mock("POST", "/v1/audio/transcriptions")
+                .match_body(Matcher::Regex("verbose_json".into()))
+                .with_status(status)
+                .create();
+            let plain = server
+                .mock("POST", "/v1/audio/transcriptions")
+                .match_body(Matcher::Regex(
+                    r#"name="response_format"\r\n\r\njson\r\n"#.into(),
+                ))
+                .with_body(r#"{"text":"Hallo"}"#)
+                .create();
+            let (dir, keys) = set_up("transcribe-plain", &format!("{}/v1", server.url()));
+            record(&dir, b"sound");
+            let heard = hear(&keys, &dir, RECORDING).unwrap();
+            assert_eq!((heard.text.as_str(), heard.segments), ("Hallo", None));
+            refused.assert();
+            plain.assert();
+        }
     }
 
     #[test]

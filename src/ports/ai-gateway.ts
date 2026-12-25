@@ -103,8 +103,23 @@ export interface Completion<R extends Role> {
   promptVersion: string;
 }
 
+/**
+ * How far a transcript can be trusted (src/engine/transcript-confidence.ts). "unknown": the
+ * provider did not say. Only "sure" may be judged by a gate.
+ */
+export type TranscriptConfidence = "sure" | "unsure" | "unknown";
+
+/** What Whisper says about one stretch of the sound. All finite numbers. */
+export interface SegmentStats {
+  avgLogprob: number;
+  noSpeechProb: number;
+  compressionRatio: number;
+}
+
 export interface Transcript {
   text: string;
+  /** Absent means "unknown". */
+  confidence?: TranscriptConfidence;
 }
 
 export type AiFailureKind =
