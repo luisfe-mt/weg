@@ -2,6 +2,7 @@
 import type { Services } from "../../screens/session/types";
 import { createScriptedAiGateway } from "./ai-gateway";
 import { createFixedClock } from "./clock";
+import { createFakeGateStore } from "./gate-store";
 import { createFakeGrammarCheck } from "./grammar-check";
 import { createFakeProviderSettings } from "./provider-settings";
 import { createFakeSpeech } from "./speech";
@@ -18,6 +19,7 @@ export function createFakeServices(): Services {
     errors: stores.createErrorLog(),
     texts: stores.createTextStore(),
     attempts: stores.createAttemptStore(),
+    gates: createFakeGateStore(),
     known: stores.createKnownLemmas(),
     lemmas: stores.createLemmaSource(),
     ai: createScriptedAiGateway(),
