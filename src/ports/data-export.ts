@@ -9,6 +9,9 @@ export interface Leftover {
   name: string;
 }
 
+/** Why Rust wrote no file. A rejected export has it as the message of its Error. */
+export type ExportFailure = "not-built" | "not-written";
+
 export interface DataExport {
   /** Every stored entry and setting, as JSON. Resolves to the path of the file. */
   json(): Promise<string>;

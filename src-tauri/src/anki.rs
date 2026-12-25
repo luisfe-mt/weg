@@ -51,16 +51,18 @@ CREATE INDEX ix_revlog_cid ON revlog (cid);
 CREATE INDEX ix_notes_csum ON notes (csum);
 ";
 
-/// A number from a text: the same every time, in the range of the millisecond times Anki uses.
+/// A number from a text: the same every time. Anki reads an id as the millisecond the card was
+/// added, so all of them lie between September 2001 and September 2020, never in the future.
 fn number(text: &str) -> i64 {
     let hash = Sha1::digest(text.as_bytes());
     let mut eight = [0; 8];
     eight.copy_from_slice(&hash[..8]);
-    1_000_000_000_000 + (u64::from_be_bytes(eight) % 1_000_000_000_000) as i64
+    1_000_000_000_000 + (u64::from_be_bytes(eight) % 600_000_000_000) as i64
 }
 
-/// Anki's checksum of the first field, to find duplicates: the first 32 bits of the SHA-1 of its
-/// text without tags.
+/// The checksum of the first field, to find duplicates: the first 8 hex digits of its SHA-1. The
+/// public description does not say what is done with tags or entities; tags are left out here,
+/// entities stay.
 fn checksum(text: &str) -> i64 {
     let hash = Sha1::digest(text.as_bytes());
     i64::from(u32::from_be_bytes([hash[0], hash[1], hash[2], hash[3]]))
@@ -261,6 +263,27 @@ mod tests {
         );
         let decks: String = one(&db, "SELECT decks FROM col");
         assert!(decks.contains(r#""name":"Weg""#), "{decks}");
+    }
+
+    #[test]
+    fn the_sort_field_and_checksum_are_of_the_front_without_tags() {
+        let db = open(&package(&[note("weg-x", "<i>abc</i>", "d")], 100).unwrap());
+        assert_eq!(one::<String>(&db, "SELECT sfld FROM notes"), "abc");
+        // SHA-1 of "abc" begins a9993e36.
+        assert_eq!(one::<i64>(&db, "SELECT csum FROM notes"), 0xa999_3e36);
+    }
+
+    #[test]
+    fn a_field_cannot_bring_the_separator() {
+        let db = open(&package(&[note("weg-x", "a\u{1f}b", "c\u{1f}d")], 100).unwrap());
+        assert_eq!(one::<String>(&db, "SELECT flds FROM notes"), "a b\u{1f}c d");
+    }
+
+    #[test]
+    fn no_card_is_added_in_the_future() {
+        for id in ["", "weg-v-haus-production", "weg-v-tuer-recognition"] {
+            assert!((1_000_000_000_000..1_600_000_000_000).contains(&number(id)));
+        }
     }
 
     #[test]

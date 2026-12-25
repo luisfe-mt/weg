@@ -27,7 +27,7 @@ describe("delete all data", () => {
     expect(data.deleteAll).not.toHaveBeenCalled();
     type("DELETE");
     submit();
-    expect(await screen.findByRole("status")).toHaveTextContent("Your data in Weg was deleted.");
+    expect(await screen.findByText("Your data in Weg was deleted. Weg restarts.")).toBeInTheDocument();
     expect(data.deleteAll).toHaveBeenCalledOnce();
   });
 
@@ -48,6 +48,8 @@ describe("delete all data", () => {
     expect(dialog).toHaveTextContent("Not everything could be deleted.");
     expect(dialog).toHaveTextContent("The file weg.db");
     expect(dialog).toHaveTextContent("API keys may remain");
+    expect(dialog).toHaveTextContent("ends in .io.github.luisfe-mt.weg");
+    expect(screen.getByRole("button", { name: "Restart now" })).toHaveFocus();
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(screen.getAllByRole("button")).toEqual([screen.getByRole("button", { name: "Restart now" })]);
     fireEvent.click(screen.getByRole("button", { name: "Restart now" }));
@@ -61,6 +63,20 @@ describe("delete all data", () => {
     const dialog = await screen.findByRole("alertdialog");
     expect(dialog).toHaveTextContent("Nothing was deleted.");
     expect(dialog).not.toHaveTextContent("Not everything");
+  });
+
+  it("is a dialog with the focus inside while the deletion runs", async () => {
+    let finish!: (left: Leftover[]) => void;
+    const running = new Promise<Leftover[]>((resolve) => (finish = resolve));
+    const { type, submit } = open([], vi.fn().mockReturnValue(running));
+    type("DELETE");
+    submit();
+    const dialog = await screen.findByRole("alertdialog");
+    expect(dialog).toHaveTextContent("Deleting your data.");
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
+    finish([{ kind: "file", name: "weg.db" }]);
+    expect(await screen.findByRole("button", { name: "Restart now" })).toHaveFocus();
   });
 
   it("is left with Escape, and the focus goes back to the button", () => {

@@ -15,14 +15,23 @@ describe("Settings: your data", () => {
     expect(screen.getByText("Cards in the file: 0")).toBeInTheDocument();
   });
 
+  it("words the result in Spanish", async () => {
+    render(<YourData services={createFakeServices()} l1="es" />);
+    click("Export words to Anki");
+    expect(await screen.findByText("Guardado: weg-anki.apkg")).toBeInTheDocument();
+    expect(screen.getByText("Tarjetas en el archivo: 0")).toBeInTheDocument();
+  });
+
   it("says that an export failed, in both languages before one is picked", async () => {
     const services = createFakeServices();
-    services.dataExport.json = vi.fn().mockRejectedValue(new Error("disk full"));
+    services.dataExport.json = vi.fn().mockRejectedValue(new Error("not-written"));
     render(<YourData services={services} />);
     click("Export all data (JSON)");
     const alert = await screen.findByRole("alert");
     expect(alert).toHaveTextContent("The export did not work.");
     expect(alert).toHaveTextContent("La exportación no ha funcionado.");
-    expect(alert).toHaveTextContent("disk full");
+    expect(alert).toHaveTextContent("The file could not be written to the Downloads folder.");
+    expect(alert).toHaveTextContent("No se ha podido escribir el archivo en la carpeta Descargas.");
+    expect(alert).not.toHaveTextContent("not-written");
   });
 });

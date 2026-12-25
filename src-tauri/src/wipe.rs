@@ -19,7 +19,7 @@ use crate::{
 const ADDRESSES: &str = "key-addresses.json";
 /// The list is written here first and renamed, so that it is never half written.
 const NEW_ADDRESSES: &str = "key-addresses.tmp";
-/// A list that could not be read, kept: it says that there are keys nobody can name.
+/// A list that could not be read, kept until "delete all" has told the learner about it.
 const DAMAGED_ADDRESSES: &str = "key-addresses.damaged";
 /// The preset in Settings, tried even if no list was ever written.
 const GROQ: &str = "https://api.groq.com/openai/v1";
@@ -114,9 +114,15 @@ fn wipe(dir: &Path, keys: &dyn KeyStore, current: Option<String>) -> Vec<Left> {
         }
     }
 
-    // Kept while a key is left or cannot be named, so that the next try still knows it.
-    if keys_gone && known {
-        for name in [ADDRESSES, NEW_ADDRESSES, net::PROVIDER_FILE] {
+    // Kept while a key is left, so that the next try still knows its address. A damaged list
+    // goes too: the learner has been told, and a later run must be able to finish.
+    if keys_gone {
+        for name in [
+            ADDRESSES,
+            NEW_ADDRESSES,
+            DAMAGED_ADDRESSES,
+            net::PROVIDER_FILE,
+        ] {
             let file = dir.join(name);
             if !gone(fs::remove_file(&file)) {
                 left.push(Left::File(file.display().to_string()));
@@ -193,14 +199,22 @@ mod tests {
     }
 
     #[test]
-    fn a_damaged_list_is_kept_and_reported_also_after_another_key_was_saved() {
+    fn a_damaged_list_is_reported_once_and_then_gone() {
         let (dir, keys) = (temp(), with_keys());
         fs::write(dir.join(ADDRESSES), "[\"https://ol").unwrap();
         assert_eq!(wipe(&dir, &keys, None), [Left::OldKeys(String::new())]);
-        assert!(dir.join(ADDRESSES).exists());
+        assert_eq!(wipe(&dir, &keys, None), []);
+        fs::remove_dir_all(&dir).unwrap();
+    }
+
+    #[test]
+    fn a_damaged_list_is_still_reported_after_another_key_was_saved() {
+        let (dir, keys) = (temp(), with_keys());
+        fs::write(dir.join(ADDRESSES), "not a list").unwrap();
         remember(&dir, GROQ).unwrap();
         assert!(dir.join(DAMAGED_ADDRESSES).exists());
         assert_eq!(wipe(&dir, &keys, None), [Left::OldKeys(String::new())]);
+        assert!(!dir.join(DAMAGED_ADDRESSES).exists());
         fs::remove_dir_all(&dir).unwrap();
     }
 

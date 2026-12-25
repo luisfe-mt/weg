@@ -15,6 +15,7 @@ const TEXT = {
     en: "Files you exported stay in your Downloads folder. Recordings are in no export, so they are gone for good. The cache of the Weg window stays on this computer. A key you saved for an older provider address before this version may stay in the Windows Credential Manager. Close any other Weg window first.",
     es: "Los archivos que has exportado se quedan en la carpeta Descargas. Las grabaciones no están en ninguna exportación, así que se pierden para siempre. La caché de la ventana de Weg se queda en este equipo. Una clave que guardaste para una dirección de proveedor anterior, antes de esta versión, puede quedarse en el Administrador de credenciales de Windows. Cierra antes cualquier otra ventana de Weg.",
   },
+  deleting: { en: "Deleting your data. Wait a moment.", es: "Borrando tus datos. Espera un momento." },
   type: { en: `Type ${WORD} to confirm.`, es: `Escribe ${WORD} para confirmar.` },
   left: {
     en: "Not everything could be deleted. Restart Weg, then try once more. This is left:",
@@ -32,8 +33,8 @@ const LEFT: Record<Leftover["kind"], { en: string; es: string }> = {
   folder: { en: "The folder", es: "La carpeta" },
   file: { en: "The file", es: "El archivo" },
   "old-keys": {
-    en: "API keys may remain in the Windows Credential Manager: the list of their addresses could not be read.",
-    es: "Puede que queden claves API en el Administrador de credenciales de Windows: no se ha podido leer la lista de sus direcciones.",
+    en: "API keys may remain, because the list of their addresses could not be read. In Windows, open Credential Manager, then Windows Credentials, and remove every entry whose name ends in .io.github.luisfe-mt.weg. Weg does not report this again.",
+    es: "Puede que queden claves API, porque no se ha podido leer la lista de sus direcciones. En Windows, abre el Administrador de credenciales, luego Credenciales de Windows, y quita todas las entradas cuyo nombre termine en .io.github.luisfe-mt.weg. Weg no volverá a avisar de esto.",
   },
 };
 
@@ -46,6 +47,7 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
   const field = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
+  const dialog = useRef<HTMLDivElement>(null);
 
   // The keyboard stays where the learner is working.
   useEffect(() => {
@@ -109,15 +111,25 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
           Cancel
         </Button>
       </div>
-      {Array.isArray(left) && left.length === 0 && <div role="status">{say("done")}</div>}
-      {/* Modal: with the database closed, no other part of Weg may be used. */}
-      <AlertDialog.Root open={left === "nothing" || !!left?.length}>
+      {/* Modal from the first moment: the database is closing, and no other part of Weg may be
+          used or lose what is left by being left. */}
+      <AlertDialog.Root open={busy}>
         <AlertDialog.Portal>
           <AlertDialog.Overlay className="fixed inset-0 z-40 bg-background" />
-          <AlertDialog.Content className="fixed inset-0 z-50 flex flex-col items-start gap-3 overflow-auto p-8 break-all">
-            <AlertDialog.Title className="text-xl font-semibold">Restart Weg</AlertDialog.Title>
+          <AlertDialog.Content
+            ref={dialog}
+            className="fixed inset-0 z-50 flex flex-col items-start gap-3 overflow-auto p-8 break-all"
+            // With no button yet, the focus would stay behind the dialog.
+            onOpenAutoFocus={(event) => {
+              event.preventDefault();
+              dialog.current?.focus();
+            }}
+          >
+            <AlertDialog.Title className="text-xl font-semibold">{left ? "Restart Weg" : "Deleting…"}</AlertDialog.Title>
             <AlertDialog.Description asChild>
-              <div>{say(left === "nothing" ? "nothing" : "left")}</div>
+              <div aria-live="polite">
+                {say(!left ? "deleting" : left === "nothing" ? "nothing" : left.length ? "left" : "done")}
+              </div>
             </AlertDialog.Description>
             <ul className="list-disc pl-5">
               {Array.isArray(left) &&
@@ -129,11 +141,13 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
                   )),
                 )}
             </ul>
-            <AlertDialog.Action asChild>
-              <Button type="button" onClick={() => void data?.restart()}>
-                Restart now
-              </Button>
-            </AlertDialog.Action>
+            {left && (
+              <AlertDialog.Action asChild>
+                <Button type="button" autoFocus onClick={() => void data?.restart()}>
+                  Restart now
+                </Button>
+              </AlertDialog.Action>
+            )}
           </AlertDialog.Content>
         </AlertDialog.Portal>
       </AlertDialog.Root>
