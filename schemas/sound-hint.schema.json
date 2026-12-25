@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/luisfe-mt/weg/schemas/sound-hint.schema.json",
+  "title": "Weg sound hints",
+  "description": "curriculum/sounds/hints.json: what to do with mouth and voice for a German sound, shown in shadowing. A hint is about a sound and is never a score.",
+  "type": "object",
+  "properties": {
+    "notice": { "const": "written by agents, not checked by a German teacher" },
+    "licence": { "const": "original" },
+    "hints": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/hint" } }
+  },
+  "required": ["notice", "licence", "hints"],
+  "additionalProperties": false,
+  "$defs": {
+    "hint": {
+      "type": "object",
+      "properties": {
+        "id": { "$ref": "common.schema.json#/$defs/slug" },
+        "sound": { "$ref": "#/$defs/plain" },
+        "patterns": {
+          "description": "Plain lower-case letter sequences, matched against a word in lower case. Where patterns of two hints overlap, the longer one wins.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-zäöüß]{1,5}$" }
+        },
+        "position": {
+          "description": "Where the patterns count; anywhere if absent. start: at the start of the word. end: at the end of the word. beforeVowel: the next letter is a vowel, and the letter before is a vowel, l, m, n, r or nothing.",
+          "enum": ["start", "end", "beforeVowel"]
+        },
+        "speakers": {
+          "description": "One hint per first language of the learner, each written in both explanation languages.",
+          "type": "object",
+          "properties": {
+            "en": { "$ref": "#/$defs/plain" },
+            "es": { "$ref": "#/$defs/plain" }
+          },
+          "required": ["en", "es"],
+          "additionalProperties": false
+        },
+        "examples": {
+          "description": "Words taught in A1 or A2: a card's lemma or plural, without the article.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": { "$ref": "common.schema.json#/$defs/text" }
+        }
+      },
+      "required": ["id", "sound", "patterns", "speakers", "examples"],
+      "additionalProperties": false
+    },
+    "plain": {
+      "description": "A short text in both explanation languages, without Markdown or HTML.",
+      "type": "object",
+      "properties": {
+        "en": { "$ref": "#/$defs/line" },
+        "es": { "$ref": "#/$defs/line" }
+      },
+      "required": ["en", "es"],
+      "additionalProperties": false
+    },
+    "line": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 240,
+      "pattern": "^[^\\s<>*_`#\\[\\]]([^\\n<>*_`#\\[\\]]*[^\\s<>*_`#\\[\\]])?$"
+    }
+  }
+}

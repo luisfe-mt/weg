@@ -1,0 +1,487 @@
+{
+  "notice": "written by agents, not checked by a German teacher",
+  "licence": "original",
+  "hints": [
+    {
+      "id": "u-umlaut",
+      "sound": {
+        "en": "ü",
+        "es": "ü"
+      },
+      "patterns": [
+        "ü"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Say the Spanish i and keep your tongue there. Now round your lips tightly, as for u.",
+          "es": "Di una i y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+        },
+        "en": {
+          "en": "Say ee as in see and keep your tongue there. Now round your lips tightly, as for oo.",
+          "es": "Di la ee del inglés see y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+        }
+      },
+      "examples": [
+        "für",
+        "fünf",
+        "Tür",
+        "Schlüssel"
+      ]
+    },
+    {
+      "id": "o-umlaut",
+      "sound": {
+        "en": "ö",
+        "es": "ö"
+      },
+      "patterns": [
+        "ö"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Say the Spanish e and keep your tongue there. Now round your lips, as for o.",
+          "es": "Di una e y deja la lengua donde está. Ahora redondea los labios, como para una o."
+        },
+        "en": {
+          "en": "Say the vowel of day without letting it glide, then round your lips, as for o. Do not pull the tongue back.",
+          "es": "Di la vocal del inglés day sin que se deslice y redondea los labios como para una o. No eches la lengua hacia atrás."
+        }
+      },
+      "examples": [
+        "schön",
+        "zwölf",
+        "können",
+        "Möbel"
+      ]
+    },
+    {
+      "id": "a-umlaut",
+      "sound": {
+        "en": "ä",
+        "es": "ä"
+      },
+      "patterns": [
+        "ä"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Say a Spanish e with your mouth a little more open than usual. Hold it longer when the vowel is long.",
+          "es": "Di una e con la boca un poco más abierta de lo normal. Alárgala cuando la vocal sea larga."
+        },
+        "en": {
+          "en": "Say the e of bed. When the vowel is long, hold it without gliding towards ee.",
+          "es": "Di la e del inglés bed. Cuando la vocal sea larga, alárgala sin deslizarte hacia una i."
+        }
+      },
+      "examples": [
+        "spät",
+        "Käse",
+        "März",
+        "Mädchen"
+      ]
+    },
+    {
+      "id": "eu-aeu",
+      "sound": {
+        "en": "eu and äu",
+        "es": "eu y äu"
+      },
+      "patterns": [
+        "eu",
+        "äu"
+      ],
+      "speakers": {
+        "es": {
+          "en": "eu and äu sound like oy in the Spanish word hoy. Do not say e and then u.",
+          "es": "eu y äu suenan como el oy de hoy. No pronuncies una e seguida de una u."
+        },
+        "en": {
+          "en": "eu and äu sound like oy in boy.",
+          "es": "eu y äu suenan como el oy del inglés boy."
+        }
+      },
+      "examples": [
+        "neu",
+        "heute",
+        "Leute",
+        "Gebäude"
+      ]
+    },
+    {
+      "id": "ich-laut",
+      "sound": {
+        "en": "ch as in ich",
+        "es": "ch de ich"
+      },
+      "patterns": [
+        "ich",
+        "ech",
+        "äch",
+        "öch",
+        "üch",
+        "euch",
+        "äuch",
+        "lch",
+        "nch",
+        "rch",
+        "dchen"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Put your tongue where it is for i and blow air without using your voice. It is much softer and further forward than the Spanish jota.",
+          "es": "Pon la lengua como para una i y sopla sin usar la voz. Es mucho más suave y más adelantado que la jota."
+        },
+        "en": {
+          "en": "Start the word huge and stretch its first sound into a hiss. Do not say k or sh.",
+          "es": "Empieza a decir la palabra inglesa huge y alarga su primer sonido como un soplo. No digas k ni sh."
+        }
+      },
+      "examples": [
+        "ich",
+        "nicht",
+        "Milch",
+        "durch"
+      ]
+    },
+    {
+      "id": "ig-ending",
+      "sound": {
+        "en": "ig at the end of a word",
+        "es": "ig al final de palabra"
+      },
+      "patterns": [
+        "ig"
+      ],
+      "position": "end",
+      "speakers": {
+        "es": {
+          "en": "At the end of a word, say ig like ich, with soft air and no g.",
+          "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin g."
+        },
+        "en": {
+          "en": "At the end of a word, say ig like ich, with a soft hiss and no hard g.",
+          "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin una g fuerte."
+        }
+      },
+      "examples": [
+        "zwanzig",
+        "fertig",
+        "billig",
+        "günstig"
+      ]
+    },
+    {
+      "id": "ach-laut",
+      "sound": {
+        "en": "ch as in ach",
+        "es": "ch de ach"
+      },
+      "patterns": [
+        "ach",
+        "och",
+        "uch",
+        "auch"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Raise the back of your tongue and let the air scrape, without voice. It is close to a strong jota from Spain, so do not let it fade into a soft h.",
+          "es": "Levanta la parte de atrás de la lengua y deja que el aire roce, sin voz. Se parece a una jota fuerte de España: no la dejes en una simple aspiración."
+        },
+        "en": {
+          "en": "Raise the back of your tongue close to the roof of your mouth and push air through, as in Scottish loch. Do not say k.",
+          "es": "Acerca la parte de atrás de la lengua al paladar y deja salir el aire rozando, como en la palabra escocesa loch. No digas k."
+        }
+      },
+      "examples": [
+        "auch",
+        "Nacht",
+        "Buch",
+        "machen"
+      ]
+    },
+    {
+      "id": "chs",
+      "sound": {
+        "en": "chs said as ks",
+        "es": "chs pronunciado ks"
+      },
+      "patterns": [
+        "achs",
+        "echs",
+        "ochs",
+        "uchs"
+      ],
+      "speakers": {
+        "es": {
+          "en": "In these words chs sounds like x in taxi: k and then s.",
+          "es": "En estas palabras, chs suena como la x de taxi: k y después s."
+        },
+        "en": {
+          "en": "In these words chs sounds like x in box.",
+          "es": "En estas palabras, chs suena como la x del inglés box."
+        }
+      },
+      "examples": [
+        "sechs",
+        "wachsen",
+        "aufwachsen"
+      ]
+    },
+    {
+      "id": "r",
+      "sound": {
+        "en": "r",
+        "es": "r"
+      },
+      "patterns": [
+        "r"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Do not tap or roll it: keep the tongue tip down and make a soft, voiced scrape far back in the throat. After a vowel at the end of a syllable it becomes a very short a.",
+          "es": "No la des con la punta de la lengua: déjala abajo y haz un roce suave y sonoro muy atrás, en la garganta. Tras una vocal, al final de sílaba, queda como una a muy breve."
+        },
+        "en": {
+          "en": "Do not curl your tongue: keep its tip down and make a light gargle at the back. After a vowel at the end of a syllable it becomes a short uh.",
+          "es": "No curves la lengua: deja la punta abajo y haz una gárgara suave atrás. Tras una vocal, al final de sílaba, queda como una vocal neutra y breve."
+        }
+      },
+      "examples": [
+        "Regen",
+        "Reis",
+        "Tür",
+        "Uhr"
+      ]
+    },
+    {
+      "id": "vowel-length",
+      "sound": {
+        "en": "long and short vowels",
+        "es": "vocales largas y cortas"
+      },
+      "patterns": [
+        "aa",
+        "ee",
+        "oo",
+        "ah",
+        "eh",
+        "oh",
+        "uh",
+        "ih",
+        "ff",
+        "ll",
+        "mm",
+        "nn",
+        "pp",
+        "ss",
+        "tt"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Spanish has no long and short vowels, so exaggerate: hold a long vowel about twice as long. Before a double consonant, cut the vowel short and do not lengthen the consonant.",
+          "es": "El español no distingue vocales largas y cortas, así que exagera: alarga la larga más o menos el doble. Ante consonante doble, corta la vocal y no alargues la consonante."
+        },
+        "en": {
+          "en": "An h after a vowel or a double vowel means long: hold one steady sound without gliding. Before a double consonant, keep the vowel short and clipped.",
+          "es": "Una h tras la vocal o una vocal doble indican vocal larga: mantén un solo sonido sin deslizarlo. Ante consonante doble, la vocal es corta y seca."
+        }
+      },
+      "examples": [
+        "Jahr",
+        "Sohn",
+        "Mann",
+        "kommen"
+      ]
+    },
+    {
+      "id": "final-devoicing",
+      "sound": {
+        "en": "b, d, g at the end of a word",
+        "es": "b, d, g al final de palabra"
+      },
+      "patterns": [
+        "b",
+        "d",
+        "g"
+      ],
+      "position": "end",
+      "speakers": {
+        "es": {
+          "en": "At the end of a word say b, d, g as p, t, k. Close fully and release the air: do not soften or drop the sound as in ciudad.",
+          "es": "Al final de palabra, b, d, g suenan p, t, k. Cierra del todo y suelta el aire: no suavices ni te comas el sonido como en ciudad."
+        },
+        "en": {
+          "en": "At the end of a word say b, d, g as p, t, k, with no voice. Tag ends like tack.",
+          "es": "Al final de palabra, b, d, g suenan p, t, k, sin voz. Tag termina como la palabra inglesa tack."
+        }
+      },
+      "examples": [
+        "Tag",
+        "Abend",
+        "Geld",
+        "halb"
+      ]
+    },
+    {
+      "id": "ng",
+      "sound": {
+        "en": "ng",
+        "es": "ng"
+      },
+      "patterns": [
+        "ng"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Say only the nasal sound, with the back of the tongue against the palate. Do not add a g after it, as you would in tengo.",
+          "es": "Haz solo el sonido nasal, con la parte de atrás de la lengua contra el paladar. No añadas una g después, como harías en tengo."
+        },
+        "en": {
+          "en": "Say ng as in singer, not as in finger: no g sound after it.",
+          "es": "Di ng como en el inglés singer, no como en finger: sin ninguna g después."
+        }
+      },
+      "examples": [
+        "lang",
+        "lange",
+        "Wohnung",
+        "Hunger"
+      ]
+    },
+    {
+      "id": "z",
+      "sound": {
+        "en": "z and tz",
+        "es": "z y tz"
+      },
+      "patterns": [
+        "z",
+        "tz"
+      ],
+      "speakers": {
+        "es": {
+          "en": "German z is not the Spanish z: say t and s as one quick sound, as in tsunami. This also applies at the start of a word.",
+          "es": "La z alemana no es la española: di t y s en un solo golpe, como en tsunami. También al principio de palabra."
+        },
+        "en": {
+          "en": "Say ts as in cats, also at the start of a word. It never sounds like the English z.",
+          "es": "Di ts como en el inglés cats, también al principio de palabra. Nunca suena como la z inglesa."
+        }
+      },
+      "examples": [
+        "zu",
+        "Zeit",
+        "Zug",
+        "Platz"
+      ]
+    },
+    {
+      "id": "ei-ie",
+      "sound": {
+        "en": "ei and ie",
+        "es": "ei y ie"
+      },
+      "patterns": [
+        "ei",
+        "ie"
+      ],
+      "speakers": {
+        "es": {
+          "en": "ei sounds like ai in hay. ie is one long i, not the two vowels of bien.",
+          "es": "ei suena como el ay de hay. ie es una sola i larga, no las dos vocales de bien."
+        },
+        "en": {
+          "en": "ei sounds like the word eye. ie sounds like ee in see.",
+          "es": "ei suena como la palabra inglesa eye. ie suena como la ee de see."
+        }
+      },
+      "examples": [
+        "nein",
+        "drei",
+        "vier",
+        "Spiel"
+      ]
+    },
+    {
+      "id": "s-before-vowel",
+      "sound": {
+        "en": "s before a vowel",
+        "es": "s antes de vocal"
+      },
+      "patterns": [
+        "s"
+      ],
+      "position": "beforeVowel",
+      "speakers": {
+        "es": {
+          "en": "Make your vocal cords buzz, like a bee. It is the s that many people say in mismo, not the s of sopa.",
+          "es": "Haz vibrar las cuerdas vocales, como una abeja. Es la s que muchos hacen en mismo, no la de sopa."
+        },
+        "en": {
+          "en": "Say it like the English z in zoo.",
+          "es": "Pronúnciala como la z inglesa de zoo."
+        }
+      },
+      "examples": [
+        "sie",
+        "sehen",
+        "lesen",
+        "Gemüse"
+      ]
+    },
+    {
+      "id": "sp-st",
+      "sound": {
+        "en": "sp and st at the start of a word",
+        "es": "sp y st al principio de palabra"
+      },
+      "patterns": [
+        "sp",
+        "st"
+      ],
+      "position": "start",
+      "speakers": {
+        "es": {
+          "en": "Say sh, with rounded lips as when asking for silence, then p or t. Do not put an e in front of it.",
+          "es": "Di sh, con los labios redondeados como al pedir silencio, y luego p o t. No pongas una e delante."
+        },
+        "en": {
+          "en": "Say shp and sht: the s sounds like sh in shoe, with rounded lips.",
+          "es": "Di shp y sht: la s suena como la sh del inglés shoe, con los labios redondeados."
+        }
+      },
+      "examples": [
+        "Sprache",
+        "spät",
+        "Stadt",
+        "Straße"
+      ]
+    },
+    {
+      "id": "w",
+      "sound": {
+        "en": "w",
+        "es": "w"
+      },
+      "patterns": [
+        "w"
+      ],
+      "speakers": {
+        "es": {
+          "en": "Rest your upper teeth on your lower lip and use your voice. Do not close both lips as for the Spanish b or v, and do not say gu.",
+          "es": "Apoya los dientes de arriba en el labio inferior y usa la voz. No juntes los dos labios como para la b o la v, ni digas gu."
+        },
+        "en": {
+          "en": "Say it like the English v in van, not like the English w.",
+          "es": "Pronúnciala como la v inglesa de van, no como la w inglesa."
+        }
+      },
+      "examples": [
+        "wo",
+        "wie",
+        "Wasser",
+        "Wetter"
+      ]
+    }
+  ]
+}
