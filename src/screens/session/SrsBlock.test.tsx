@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSublevel, listSublevels } from "@/content/curriculum";
 import type { L1, Sublevel, VocabularyItem } from "@/content/types";
 import { cardsFor, germanForm } from "@/engine/scheduler";
@@ -11,6 +11,7 @@ import { createKnownLemmas } from "@/test/fakes/stores";
 import { Session } from "../Session";
 import { SrsBlock } from "./SrsBlock";
 import type { Lesson, Services } from "./types";
+import { SAVE_LIMIT_MS } from "./record";
 
 const all = listSublevels().flatMap((s) => s.vocabulary);
 const word = (id: string) => all.find((item) => item.id === id)!;
@@ -879,5 +880,30 @@ describe("SrsBlock in the session", () => {
     await click("Leave session");
     expect(onExit).toHaveBeenCalled();
     expect(await ratings(services)).toEqual(["good"]);
+  });
+});
+
+describe("SrsBlock, when a save does not return", () => {
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+  afterEach(() => vi.useRealTimers());
+
+  it("says so after the limit, and logs the review once when it arrives late", async () => {
+    const services = createFakeServices();
+    const store = services.reviews.appendWithCard;
+    let arrive = () => {};
+    services.reviews.appendWithCard = vi.fn(
+      (card, review) => new Promise<void>((resolve) => (arrive = () => void store(card, review).then(resolve))),
+    );
+    await reviewing(wohnung, { services });
+    vi.useFakeTimers();
+    await answer("das Haus");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("Your answer could not be saved.");
+    await click("Try again");
+    await act(async () => arrive());
+    await limit();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(services.reviews.appendWithCard).toHaveBeenCalledTimes(1);
+    expect(await ratings(services)).toEqual(["again"]);
   });
 });

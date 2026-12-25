@@ -31,6 +31,11 @@ export interface CardStore {
   all(): Promise<Card[]>;
   /** Cards that are not suspended and have `due` at or before `at`, earliest first. */
   due(at: IsoTime): Promise<Card[]>;
+  /**
+   * Inserts cards that were never answered and leaves existing ones alone: such a write can arrive
+   * late, after the card was made again and answered.
+   */
+  addNew(cards: readonly Card[]): Promise<void>;
   /** Inserts new cards and replaces existing ones with the same item and direction. */
   save(cards: readonly Card[]): Promise<void>;
 }

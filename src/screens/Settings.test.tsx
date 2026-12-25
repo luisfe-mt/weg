@@ -1,5 +1,6 @@
-import { act, fireEvent, render, screen, cleanup } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen, cleanup, renderHook } from "@testing-library/react";
+import { useKeyFailures } from "./keyFailures";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { AiFailureKind } from "@/ports/ai-gateway";
 import type { ProviderSettings } from "@/ports/provider-settings";
 import { aiError, createScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
@@ -8,6 +9,7 @@ import { createFakeServices } from "@/test/fakes/services";
 import { KeyNotSaved } from "./KeyNotSaved";
 import { Settings } from "./Settings";
 import source from "./Settings.tsx?raw";
+import { SAVE_LIMIT_MS } from "./session/record";
 
 const GROQ = "https://api.groq.com/openai/v1";
 const OTHER = "https://ai.example.org/v1";
@@ -999,5 +1001,59 @@ describe("Settings: a key save that fails late", () => {
     await announced(/saved/);
     await settle();
     expect(screen.getByRole("alert")).toHaveTextContent(/earlier provider was not saved/);
+  });
+});
+
+describe("Settings: a save that does not return", () => {
+  const never = () => new Promise<never>(() => {});
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+  afterEach(() => vi.useRealTimers());
+
+  it.each([
+    ["the language", () => fireEvent.click(screen.getByRole("radio", { name: "Español" }))],
+    ["the minutes", () => click("Save minutes")],
+    ["offline mode", () => fireEvent.click(screen.getByRole("checkbox", { name: "Offline mode" }))],
+  ])("says after the limit that %s was not saved", async (_name, press) => {
+    const { services } = await setUp();
+    services.settings.set = never;
+    await settle();
+    vi.useFakeTimers();
+    press();
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether this was saved");
+  });
+
+  it("frees the provider form after the limit", async () => {
+    const { provider } = await setUp();
+    provider.setProvider = never;
+    chooseCustom("https://ai.example.org/v1");
+    vi.useFakeTimers();
+    click("Save provider");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the provider was saved");
+    expect(button("Save provider")).toBeEnabled();
+  });
+
+  it("says after the limit that a key was not saved or deleted", async () => {
+    const { provider } = await setUp({ address: "https://api.groq.com/openai/v1", key: true });
+    provider.saveKey = never;
+    provider.deleteKey = never;
+    vi.useFakeTimers();
+    saveKey("gsk_new");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was saved");
+    click("Delete key");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("does not know yet whether the key was deleted");
+  });
+});
+
+describe("the notice for a key save that was given up on", () => {
+  it("does not claim that the key was not saved", async () => {
+    const services = createFakeServices();
+    const { result } = renderHook(() => useKeyFailures(services.provider));
+    act(() => result.current[1](() => ({ "https://ai.example.org/v1": { detail: "late", unsure: true } })));
+    render(<KeyNotSaved services={services} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("does not know yet whether your API key was saved");
   });
 });

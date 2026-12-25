@@ -351,7 +351,7 @@ export function TaskForm(props: TaskFormProps) {
     if (fresh.length > 0) {
       for (const entry of fresh) loggedMistakes.current.add(mistakeOf(entry));
       logged.current = fresh.some((entry) => !entry.unconfirmed);
-      services.errors.add(fresh).catch(() => setLogFailed(true));
+      record(services, () => services.errors.add(fresh)).catch(() => setLogFailed(true));
     }
     await save(text, storedFeedback(result));
   }

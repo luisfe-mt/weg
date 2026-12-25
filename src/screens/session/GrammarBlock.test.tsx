@@ -8,6 +8,7 @@ import { Session } from "../Session";
 import { GrammarBlock } from "./GrammarBlock";
 import { checkAnswer, GAP, gluedTo } from "./grammar/gaps";
 import type { Lesson, Services } from "./types";
+import { SAVE_LIMIT_MS } from "./record";
 
 const sublevel = getSublevel("A2.2");
 const point = (id: string) => sublevel.grammar.find((g) => g.id === id)!;
@@ -507,5 +508,19 @@ describe("GrammarBlock, when something is missing or fails", () => {
     click("Leave session");
     expect(onExit).toHaveBeenCalled();
     expect(await logged(services)).toHaveLength(1);
+  });
+});
+
+describe("GrammarBlock: a save that does not return", () => {
+  it("says so after the limit", async () => {
+    const services = createFakeServices();
+    services.errors.add = () => new Promise<never>(() => {});
+    show({ grammar: withDrills(transform("Ich warte.")), services });
+    start();
+    vi.useFakeTimers();
+    answer("Er geht.");
+    await act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+    expect(screen.getByText(/did not finish in time/)).toBeInTheDocument();
+    vi.useRealTimers();
   });
 });

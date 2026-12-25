@@ -4,6 +4,12 @@ import type { SessionPlan } from "@/ports/session";
 import { listSublevels } from "@/content/curriculum";
 import { createFakeServices } from "@/test/fakes/services";
 import { Today } from "./Today";
+import { SAVE_LIMIT_MS } from "./session/record";
+import { createLedgerStore as createSqlLedger } from "@/adapters/sqlite/ledger-store";
+import type { LedgerStore } from "@/ports/ledger-store";
+import { createFixedClock, type FixedClock } from "@/test/fakes/clock";
+import { createLedgerStore } from "@/test/fakes/stores";
+import { createTestDb } from "@/adapters/sqlite/test-db";
 
 // The fake clock stands at 15 Jan 2026, 10:00 local.
 const DAY = "2026-01-15";
@@ -313,5 +319,51 @@ describe("the weekly conversation on Today", () => {
     show({ services: await servicesWith(1, "A1.2"), sublevel: { id: "A1.2", hoursBudget: 55 } });
     await screen.findByRole("button", { name: "Start" });
     expect(screen.queryByText("Weekly conversation")).not.toBeInTheDocument();
+  });
+});
+
+describe("Today: a conversation whose save does not return", () => {
+  const never = () => new Promise<never>(() => {});
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+
+  async function card(ledger: LedgerStore, clock: FixedClock) {
+    show({ services: { ...createFakeServices(), ledger, clock } });
+    fireEvent.click(await screen.findByText("Weekly conversation"));
+    const done = () => screen.getByRole("button", { name: "Done: we talked for 30 minutes" });
+    await screen.findByRole("button", { name: "Done: we talked for 30 minutes" });
+    return done;
+  }
+
+  it("says so after the limit and lets the learner press again", async () => {
+    const ledger = createLedgerStore();
+    ledger.append = never;
+    const done = await card(ledger, createFixedClock());
+    vi.useFakeTimers();
+    fireEvent.click(done());
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("This could not be saved.");
+    expect(done()).toBeEnabled();
+    vi.useRealTimers();
+  });
+
+  it("counts the conversation once when the first save arrives after the second press", async () => {
+    const clock = createFixedClock();
+    const ledger = createSqlLedger(clock, createTestDb().db);
+    const append = ledger.append;
+    let arrive = () => {};
+    ledger.append = (entry) =>
+      new Promise<void>((resolve) => (arrive = () => void append(entry).then(resolve)));
+    const done = await card(ledger, clock);
+    vi.useFakeTimers();
+    fireEvent.click(done());
+    await limit();
+    ledger.append = append;
+    clock.advance(60_000);
+    fireEvent.click(done());
+    await limit();
+    await act(async () => arrive());
+    await limit();
+    expect((await ledger.list()).filter((e) => e.skill === "mensch")).toHaveLength(1);
+    vi.useRealTimers();
   });
 });

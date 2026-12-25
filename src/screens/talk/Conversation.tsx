@@ -13,6 +13,7 @@ import type { Services } from "../session/types";
 import { failureText, TEXT } from "./messages";
 import { TurnHints } from "./TurnHints";
 import { useMic } from "./useMic";
+import { record } from "../session/record";
 
 interface ConversationProps {
   scenario: TalkScenario;
@@ -91,9 +92,8 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
     booked.current = now;
     const seconds = Math.round((now - from) / 1000);
     if (seconds <= 0) return;
-    services.ledger
-      .append({ startedAt: new Date(from).toISOString(), seconds, sublevelId: scenario.sublevel, skill: "speaking" })
-      .catch(() => setTimeNotSaved(true));
+    const entry = { startedAt: new Date(from).toISOString(), seconds, sublevelId: scenario.sublevel, skill: "speaking" as const };
+    record(services, () => services.ledger.append(entry)).catch(() => setTimeNotSaved(true));
   }
 
   async function reply(history: Turn[]) {

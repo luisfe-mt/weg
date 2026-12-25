@@ -13,6 +13,7 @@ import { createFakeSpeech } from "@/test/fakes/speech";
 import { createKnownLemmas, createLemmaSource } from "@/test/fakes/stores";
 import { ReadBlock } from "./ReadBlock";
 import type { Services } from "./types";
+import { SAVE_LIMIT_MS } from "./record";
 
 const TEXT =
   "Ich gehe heute zum Amt. Ich rufe dich an.\n" +
@@ -442,8 +443,8 @@ describe("ReadBlock: words", () => {
   it("saves both of two quick clicks on different words, and leaves the focus where it is", async () => {
     const { services } = setup();
     const gate = held();
-    const save = services.cards.save;
-    services.cards.save = async (all) => {
+    const save = services.cards.addNew;
+    services.cards.addNew = async (all) => {
       await gate.promise;
       await save(all);
     };
@@ -464,8 +465,8 @@ describe("ReadBlock: words", () => {
   it("saves once for two quick clicks on the same word", async () => {
     const { services } = setup();
     const gate = held();
-    const save = vi.fn(services.cards.save);
-    services.cards.save = async (all) => {
+    const save = vi.fn(services.cards.addNew);
+    services.cards.addNew = async (all) => {
       await gate.promise;
       await save(all);
     };
@@ -504,7 +505,7 @@ describe("ReadBlock: words", () => {
 
   it("says when a card could not be saved, and can try again", async () => {
     const { services } = setup();
-    vi.spyOn(services.cards, "save").mockRejectedValueOnce(new Error("locked"));
+    vi.spyOn(services.cards, "addNew").mockRejectedValueOnce(new Error("locked"));
     open(services);
     await titled();
     openWord("Amt");
@@ -1026,5 +1027,54 @@ describe("ReadBlock: audio", () => {
     await titled();
     fireEvent.click(await screen.findByRole("button", { name: "Listen" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("could not be played");
+  });
+});
+
+describe("ReadBlock: saves that do not return", () => {
+  const never = () => new Promise<never>(() => {});
+  const limit = () => act(() => vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS));
+  const save = () => click("Save summary (Ctrl+Enter)");
+
+  async function summarise(services: Services) {
+    open(services);
+    await titled();
+    click("Retell the text");
+    fireEvent.change(screen.getByRole("textbox", { name: "Your summary" }), { target: { value: "Ich gehe zum Amt." } });
+  }
+
+  it("says after the limit that the summary was not saved, and keeps one copy when it arrives late", async () => {
+    const { services } = setup();
+    const store = services.attempts.save;
+    let arrive = () => {};
+    services.attempts.save = vi.fn(
+      (attempt: Parameters<typeof store>[0]) =>
+        new Promise<Awaited<ReturnType<typeof store>>>((resolve) => (arrive = () => void store(attempt).then(resolve))),
+    );
+    await summarise(services);
+    vi.useFakeTimers();
+    save();
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent("did not finish in time");
+    save();
+    await act(async () => arrive());
+    await limit();
+    expect(services.attempts.save).toHaveBeenCalledTimes(1);
+    expect(await services.attempts.list()).toHaveLength(1);
+    vi.useRealTimers();
+  });
+
+  it("gives up on a card after the limit", async () => {
+    const { services } = setup();
+    const saveCards = vi.fn(never);
+    services.cards.addNew = saveCards;
+    open(services);
+    await titled();
+    openWord("Kaution");
+    vi.useFakeTimers();
+    click("Add card");
+    await vi.waitFor(() => expect(saveCards).toHaveBeenCalled());
+    await limit();
+    expect(button("Add card")).toBeEnabled();
+    vi.useRealTimers();
   });
 });
