@@ -988,17 +988,17 @@ describe("ratingWhenShown", () => {
 });
 
 describe("knownLemmas", () => {
-  it("counts a lemma only while its production card is in the review state", () => {
+  it("counts a lemma once its production card has reached review, also after a lapse", () => {
     const [card] = newCardsForToday(course, [], new Set(), createFixedClock(), []);
     const cards: Card[] = [
       { ...card!, lemma: "new" },
       { ...card!, lemma: "learning", state: "learning" },
-      { ...card!, lemma: "relearning", state: "relearning" },
+      { ...card!, lemma: "forgotten", state: "relearning", lapses: 1 },
       { ...card!, lemma: "recognised", state: "review", direction: "recognition" },
       { ...card!, lemma: "known", state: "review" },
       { ...card!, lemma: "dropped from content", state: "review", suspended: true },
     ];
-    expect(knownLemmas(cards)).toEqual(new Set(["known", "dropped from content"]));
+    expect(knownLemmas(cards)).toEqual(new Set(["forgotten", "known", "dropped from content"]));
   });
 });
 

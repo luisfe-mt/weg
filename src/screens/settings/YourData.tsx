@@ -1,7 +1,17 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import type { L1 } from "@/ports/ai-gateway";
+import type { ExportFailure } from "@/ports/data-export";
 import type { Services } from "@/screens/session/types";
+import { DeleteAll } from "./DeleteAll";
+
+const FAILURES: Record<ExportFailure, { en: string; es: string }> = {
+  "not-built": { en: "The Anki file could not be put together.", es: "No se ha podido crear el archivo de Anki." },
+  "not-written": {
+    en: "The file could not be written to the Downloads folder.",
+    es: "No se ha podido escribir el archivo en la carpeta Descargas.",
+  },
+};
 
 const TEXT = {
   about: {
@@ -13,6 +23,9 @@ const TEXT = {
     es: "El archivo de Anki contiene tus palabras. En Anki, elige Archivo y después Importar. Las fechas de repaso no se copian.",
   },
   failed: { en: "The export did not work.", es: "La exportación no ha funcionado." },
+  saved: { en: "Saved:", es: "Guardado:" },
+  cards: { en: "Cards in the file:", es: "Tarjetas en el archivo:" },
+  skipped: { en: "Left out, no longer in the course:", es: "Sin incluir, ya no están en el curso:" },
 };
 
 type Result = { path: string; cards?: number; skipped?: number } | { error: string };
@@ -51,24 +64,37 @@ export function YourData({ services, l1 }: { services?: Services; l1?: L1 }) {
       </div>
       {/* Always in the page, so that screen readers announce what is put in it. */}
       <div aria-live="polite" className="break-all">
-        {result && "path" in result && (
-          <>
-            <p>Saved: {result.path}</p>
-            {result.cards !== undefined && <p>Cards in the file: {result.cards}</p>}
-            {!!result.skipped && <p>Left out, no longer in the course: {result.skipped}</p>}
-          </>
-        )}
+        {result &&
+          "path" in result &&
+          languages.map((lang) => (
+            <div key={lang} lang={lang}>
+              <p>
+                {TEXT.saved[lang]} {result.path}
+              </p>
+              {result.cards !== undefined && (
+                <p>
+                  {TEXT.cards[lang]} {result.cards}
+                </p>
+              )}
+              {!!result.skipped && (
+                <p>
+                  {TEXT.skipped[lang]} {result.skipped}
+                </p>
+              )}
+            </div>
+          ))}
       </div>
       {result && "error" in result && (
         <div role="alert" className="rounded-md border-2 border-destructive p-3">
           {languages.map((lang) => (
-            <p key={lang} lang={lang}>
-              {TEXT.failed[lang]}
-            </p>
+            <div key={lang} lang={lang}>
+              <p>{TEXT.failed[lang]}</p>
+              {Object.hasOwn(FAILURES, result.error) && <p>{FAILURES[result.error as ExportFailure][lang]}</p>}
+            </div>
           ))}
-          <p>{result.error}</p>
         </div>
       )}
+      <DeleteAll data={data} l1={l1} />
     </section>
   );
 }

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { listSublevels } from "@/content/curriculum";
 import type { GrammarMatch } from "@/ports/grammar-check";
@@ -231,6 +231,36 @@ describe("Talk", () => {
     expect(screen.queryByText("Thermin")).not.toBeInTheDocument();
     expect(screen.queryByText(/Fix:/)).not.toBeInTheDocument();
     expect(screen.getByText("No fix is suggested.")).toBeInTheDocument();
+  });
+
+  it("gives a name from the scenario no hint place", async () => {
+    const name = /\p{Lu}\p{L}+/u.exec(scenario.partnerRole)![0];
+    const heard = `Hallo ${name}, ich habe gegeht.`;
+    const at = (word: string): GrammarMatch => ({
+      offset: heard.indexOf(word),
+      length: word.length,
+      message: "m",
+      replacements: ["x"],
+      ruleId: "R",
+      categoryId: "TYPOS",
+    });
+    const { services } = setup({ transcripts: [{ text: heard }], coach: [{ errors: [] }] });
+    services.grammarCheck = { check: async () => [at(name), at("gegeht")] };
+    await start();
+    await say();
+    await press("Send");
+    await press("Show hints for this turn");
+    const items = within(screen.getByRole("list", { name: "Corrections" })).getAllByRole("listitem");
+    expect(items).toHaveLength(1);
+    expect(items[0]).toHaveTextContent("gegeht");
+  });
+
+  it("disables both play buttons while the microphone is on, and says why", async () => {
+    await hints([ERROR], [match("GRAMMAR", "ein Termin", "einen Termin")]);
+    await press("Start speaking");
+    expect(screen.getByRole("button", { name: "Play your recording" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Hear it corrected" })).toBeDisabled();
+    expect(screen.getByText(/nothing can be played now/)).toBeInTheDocument();
   });
 
   /** A microphone that comes on when the test says so. */
