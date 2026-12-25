@@ -40,7 +40,8 @@ function german(item: VocabularyItem): string {
 /**
  * Words that mean the same would give the same question. The hint gives the first letters that
  * tell the word apart, and a dot for each other letter. Where that would take more than about
- * half of the word, the card's example sentence in the learner's language tells them apart.
+ * half of the word, it gives the first letter and each first letter that differs from another of
+ * the words, and the card's example sentence in the learner's language.
  */
 function hint(item: VocabularyItem, others: VocabularyItem[], l1: L1): { inline: string; below: string } {
   const word = item.lemma.toLowerCase();
@@ -48,12 +49,19 @@ function hint(item: VocabularyItem, others: VocabularyItem[], l1: L1): { inline:
   while (shown < word.length && others.some((o) => o.lemma.toLowerCase().startsWith(word.slice(0, shown)))) shown++;
   // The word is the start of another: then the number of dots, or a noun's capital, has to do.
   if (shown === word.length) shown = 1;
-  if (shown <= Math.ceil(word.length / 2)) {
-    return { inline: ` (${item.lemma.slice(0, shown)}${"·".repeat(item.lemma.length - shown)})`, below: "" };
-  }
+  const half = Math.ceil(word.length / 2);
+  /** The word with a dot for every letter but those at `at`. */
+  const dotted = (at: Set<number>) => ` (${[...item.lemma].map((letter, i) => (at.has(i) ? letter : "·")).join("")})`;
+  if (shown <= half) return { inline: dotted(new Set(Array.from({ length: shown }, (_, i) => i))), below: "" };
+  const differing = others.map((o) => {
+    const other = o.lemma.toLowerCase();
+    return [...word].findIndex((letter, i) => letter !== other[i]);
+  });
+  // -1: the word is the start of that other one, and no letter of its own differs.
+  const telling = new Set([0, ...differing.filter((i) => i >= 0)]);
   // A borrowed word can stand in the translation too, and must not give itself away there.
   const literal = item.lemma.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return { inline: "", below: item.example[l1].replace(new RegExp(literal, "gi"), "…") };
+  return { inline: dotted(telling.size <= half ? telling : new Set([0])), below: item.example[l1].replace(new RegExp(literal, "gi"), "…") };
 }
 
 export function createDataExport({

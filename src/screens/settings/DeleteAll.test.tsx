@@ -79,6 +79,17 @@ describe("delete all data", () => {
     expect(dialog).not.toHaveTextContent("does not report");
   });
 
+  it("says that old keys are not reported again when only a file failed besides", async () => {
+    const { type, submit } = open([
+      { kind: "file", name: "weg.db" },
+      { kind: "old-keys", name: "" },
+    ]);
+    type("DELETE");
+    submit();
+    await screen.findByRole("button", { name: "Restart now" });
+    expect(screen.getByRole("alertdialog")).toHaveTextContent("Weg does not report it again.");
+  });
+
   it("does not say that something was deleted when nothing was", async () => {
     const { type, submit } = open([], vi.fn().mockRejectedValue(new Error("No data folder.")));
     type("DELETE");

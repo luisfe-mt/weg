@@ -99,7 +99,7 @@ describe("Anki export", () => {
     expect(notes[1]!.back).toBe("now");
   });
 
-  it("shows the example sentence instead where the letters would give the word away", async () => {
+  it("shows the letters that differ and the example sentence where the first letters would give too much", async () => {
     const word = (lemma: string, en: string) =>
       ({ ...flat, id: `v-${lemma}`, lemma, pos: "noun", translations: { en: ["police"], es: ["policía"] }, example: { de: "x", en, es: "" } }) as VocabularyItem;
     const t = await setUp([word("Polizei", "Call the <police>."), word("Polizist", "A Polizist helps.")]);
@@ -107,7 +107,7 @@ describe("Anki export", () => {
     t.card("v-Polizist", "production");
     await t.data.anki("en");
     const fronts = (JSON.parse(t.written[0]!.contents) as { front: string }[]).map((note) => note.front);
-    expect(fronts).toEqual(["police<br><i>Call the &lt;police&gt;.</i>", "police<br><i>A … helps.</i>"]);
+    expect(fronts).toEqual(["police (P····e·)<br><i>Call the &lt;police&gt;.</i>", "police (P····i··)<br><i>A … helps.</i>"]);
   });
 
   it("gives no word of the course away on the side that asks for it, and tells all apart", async () => {
@@ -126,8 +126,11 @@ describe("Anki export", () => {
       const shared = notes.filter((note) => meanings.get(byId.get(note.id)!.translations[l1].join(", "))! > 1);
       expect(shared.length).toBeGreaterThan(100);
       for (const { id, front } of shared) {
-        const letters = /\(([^()·]*)·+\)$/.exec(front)?.[1];
-        if (letters !== undefined) expect(letters.length, front).toBeLessThanOrEqual(Math.ceil(byId.get(id)!.lemma.length / 2));
+        const lemma = byId.get(id)!.lemma;
+        const [question, sentence = ""] = front.split("<br>");
+        expect(sentence.toLowerCase(), front).not.toContain(lemma.toLowerCase());
+        const dotted = /\(([^()]*·[^()]*)\)$/.exec(question!)?.[1];
+        if (dotted !== undefined) expect(dotted.replaceAll("·", "").length, front).toBeLessThanOrEqual(Math.ceil(lemma.length / 2));
       }
       expect(new Set(shared.map((note) => note.front)).size).toBe(shared.length);
     }

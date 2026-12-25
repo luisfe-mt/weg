@@ -22,8 +22,8 @@ const TEXT = {
     es: "No se ha podido borrar todo. Reinicia Weg e inténtalo otra vez. Queda esto:",
   },
   onlyOldKeys: {
-    en: "Your data in Weg was deleted. One thing is left for you to do, and Weg does not report it again. Then restart Weg.",
-    es: "Se han borrado tus datos en Weg. Te queda una cosa por hacer, y Weg no volverá a avisar de ella. Después, reinicia Weg.",
+    en: "Your data in Weg was deleted. One thing is left for you to do. Then restart Weg.",
+    es: "Se han borrado tus datos en Weg. Te queda una cosa por hacer. Después, reinicia Weg.",
   },
   nothing: {
     en: "Nothing was deleted. Restart Weg, then try once more.",
@@ -41,6 +41,9 @@ const LEFT: Record<Leftover["kind"], { en: string; es: string }> = {
     es: "Puede que queden claves API, porque no se ha podido leer la lista de sus direcciones. En Windows, abre el Administrador de credenciales, luego Credenciales de Windows, y quita todas las entradas cuyo nombre termine en .io.github.luisfe-mt.weg.",
   },
 };
+
+/** Added to "old-keys" when the list of addresses is gone, so no later run can mention them. */
+const NOT_AGAIN = { en: "Weg does not report it again.", es: "Weg no volverá a avisar de ello." };
 
 export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
   const [open, setOpen] = useState(false);
@@ -148,6 +151,10 @@ export function DeleteAll({ data, l1 }: { data?: DataExport; l1?: L1 }) {
                   languages.map((lang) => (
                     <li key={lang + kind + name} lang={lang}>
                       {LEFT[kind][lang]} {name}
+                      {/* The list is kept while a key is left, or if it could not be deleted. */}
+                      {kind === "old-keys" &&
+                        !left.some((other) => other.kind === "key" || other.name.includes("key-addresses.")) &&
+                        ` ${NOT_AGAIN[lang]}`}
                     </li>
                   )),
                 )}

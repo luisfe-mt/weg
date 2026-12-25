@@ -33,8 +33,9 @@ const TEXT = {
 function detail(message: string): string {
   return (
     sanitizeAiText(message)
-      // To the end of the line or a quote: a user name may hold spaces.
-      .replace(/(?:[A-Za-z]:|\\)[\\/][^\n"']*/g, "[path]")
+      // Drive and server paths, to the end of the line or a double quote: a user name may hold
+      // spaces and apostrophes.
+      .replace(/(?:[A-Za-z]:|\\|\/)[\\/][^\n"]*/g, "[path]")
       .replace(/[\w-]{20,}/g, "[…]")
       .slice(0, 300)
   );
