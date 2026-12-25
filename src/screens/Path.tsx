@@ -63,7 +63,7 @@ async function read(services: Services) {
     services.settings.get("currentSublevelId"),
     services.settings.get("explanationLanguage"),
     services.ledger.list(),
-    services.gates?.list() ?? [],
+    services.gates.list(),
   ]);
   return {
     l1,

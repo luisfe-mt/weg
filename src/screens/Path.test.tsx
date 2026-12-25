@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import type { GateStore, NewGateResult } from "@/ports/gate-store";
+import type { NewGateResult } from "@/ports/gate-store";
 import { createFakeServices } from "@/test/fakes/services";
 import { Path } from "./Path";
 
@@ -12,13 +12,10 @@ const sitting = (sublevelId: string, totalPercent: number, at: string): NewGateR
   scores: [],
 });
 
-/** Only what the screen calls. */
-function gates(results: NewGateResult[]): GateStore {
-  return {
-    list: async () => results.map((r, i) => ({ ...r, id: String(i), scores: [] })),
-    save: () => Promise.reject(new Error("not used")),
-    rate: () => Promise.reject(new Error("not used")),
-  };
+async function servicesWith(...results: NewGateResult[]) {
+  const services = createFakeServices();
+  for (const result of results) await services.gates.save(result);
+  return services;
 }
 
 const row = (id: string) => screen.getByRole("heading", { name: id }).closest("li")!;
@@ -45,14 +42,13 @@ describe("Path", () => {
   });
 
   it("ticks the two passed gates of a learner at A2.2 with score and date, in the chosen language", async () => {
-    const services = createFakeServices();
+    const services = await servicesWith(
+      sitting("A1.2", 72.9, "2025-09-01T10:00:00.000Z"),
+      sitting("A2.1", 64, "2025-12-20T10:00:00.000Z"),
+    );
     await services.settings.set("currentSublevelId", "A1.2");
     await services.settings.set("explanationLanguage", "es");
     await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: 90 * 3600, sublevelId: "A2.2", skill: "srs" });
-    services.gates = gates([
-      sitting("A1.2", 72.9, "2025-09-01T10:00:00.000Z"),
-      sitting("A2.1", 64, "2025-12-20T10:00:00.000Z"),
-    ]);
     render(<Path services={services} />);
 
     await screen.findByRole("list", { name: "Sublevels" });
@@ -75,9 +71,8 @@ describe("Path", () => {
   });
 
   it("says after a failed attempt that the test is not in the app, without asking for a retake", async () => {
-    const services = createFakeServices();
+    const services = await servicesWith({ ...sitting("A2.2", 40, "2026-01-12T10:00:00.000Z"), outcome: "fail" });
     await services.ledger.append({ startedAt: "2026-01-10T08:00:00.000Z", seconds: 90 * 3600, sublevelId: "A2.2", skill: "srs" });
-    services.gates = gates([{ ...sitting("A2.2", 40, "2026-01-12T10:00:00.000Z"), outcome: "fail" }]);
     render(<Path services={services} />);
 
     await screen.findByRole("list", { name: "Sublevels" });

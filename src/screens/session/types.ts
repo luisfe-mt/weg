@@ -1,4 +1,3 @@
-import type { GateStore } from "@/ports/gate-store";
 import type { GrammarPoint, Sublevel } from "@/content/types";
 import type { AiGateway, L1 } from "@/ports/ai-gateway";
 import type { AttemptStore } from "@/ports/attempt-store";
@@ -39,8 +38,6 @@ export interface Services {
   /** The tables with stored entries that could not be read and were left out. */
   damaged?(): string[];
   speech: Speech;
-  /** Optional until the app has the SQLite store behind it (#42): without one, no gate is passed. */
-  gates?: GateStore;
 }
 
 /** The name of each block, on Today and as the heading of the block. */
