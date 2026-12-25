@@ -24,6 +24,17 @@ export function createFakeSpeech(initial: VoiceStatus = { state: "ready" }): Fak
     play: async (clip, opts) => {
       if (!opts?.signal?.aborted) played.push(clip);
     },
-    record: async (kind) => ({ stop: async () => ({ path: `recordings/${kind}-${++recordings}.webm` }) }),
+    record: async (kind) => {
+      let end = () => {};
+      const ended = new Promise<void>((resolve) => (end = resolve));
+      return {
+        stop: async () => {
+          end();
+          return { path: `recordings/${kind}-${++recordings}.webm` };
+        },
+        cancel: () => end(),
+        ended,
+      };
+    },
   };
 }
