@@ -1,0 +1,142 @@
+{
+  "schema": "sound-hint",
+  "why": "an example shows the sound",
+  "expect": "the hint does not apply to nein",
+  "data": {
+    "notice": "written by agents, not checked by a German teacher",
+    "licence": "original",
+    "hints": [
+      {
+        "id": "u-umlaut",
+        "sound": {
+          "en": "ü",
+          "es": "ü"
+        },
+        "patterns": [
+          "ü"
+        ],
+        "speakers": {
+          "es": {
+            "en": "Say the Spanish i and keep your tongue there. Now round your lips tightly, as for u.",
+            "es": "Di una i y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+          },
+          "en": {
+            "en": "Say ee as in see and keep your tongue there. Now round your lips tightly, as for oo.",
+            "es": "Di la ee del inglés see y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+          }
+        },
+        "examples": [
+          "für",
+          "nein"
+        ]
+      },
+      {
+        "id": "ig-ending",
+        "sound": {
+          "en": "ig at the end of a word",
+          "es": "ig al final de palabra"
+        },
+        "patterns": [
+          "ig"
+        ],
+        "position": "end",
+        "speakers": {
+          "es": {
+            "en": "At the end of a word, say ig like ich, with soft air and no g.",
+            "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin g."
+          },
+          "en": {
+            "en": "At the end of a word, say ig like ich, with a soft hiss and no hard g.",
+            "es": "Al final de una palabra, ig se pronuncia como ich: con un soplo suave y sin una g fuerte."
+          }
+        },
+        "examples": [
+          "zwanzig",
+          "fertig",
+          "billig",
+          "günstig"
+        ],
+        "exceptions": [
+          "eig"
+        ]
+      },
+      {
+        "id": "s-before-vowel",
+        "sound": {
+          "en": "s before a vowel",
+          "es": "s antes de vocal"
+        },
+        "patterns": [
+          "s"
+        ],
+        "position": "beforeVowel",
+        "speakers": {
+          "es": {
+            "en": "Make your vocal cords buzz, like a bee. It is the s that many people say in mismo, not the s of sopa.",
+            "es": "Haz vibrar las cuerdas vocales, como una abeja. Es la s que muchos hacen en mismo, no la de sopa."
+          },
+          "en": {
+            "en": "Say it like the English z in zoo.",
+            "es": "Pronúnciala como la z inglesa de zoo."
+          }
+        },
+        "examples": [
+          "sie",
+          "sehen",
+          "lesen",
+          "Gemüse"
+        ],
+        "exceptions": [
+          "ausa",
+          "ausä",
+          "ausei",
+          "ausü",
+          "auso",
+          "gesord",
+          "resab",
+          "resan",
+          "resein",
+          "resend",
+          "nsab",
+          "desint",
+          "song",
+          "single",
+          "softw",
+          "service",
+          "sight"
+        ]
+      },
+      {
+        "id": "sp-st",
+        "sound": {
+          "en": "sp and st at the start of a word",
+          "es": "sp y st al principio de palabra"
+        },
+        "patterns": [
+          "sp",
+          "st"
+        ],
+        "position": "start",
+        "speakers": {
+          "es": {
+            "en": "Say sh, with rounded lips as when asking for silence, then p or t. Do not put an e in front of it.",
+            "es": "Di sh, con los labios redondeados como al pedir silencio, y luego p o t. No pongas una e delante."
+          },
+          "en": {
+            "en": "Say shp and sht: the s sounds like sh in shoe, with rounded lips.",
+            "es": "Di shp y sht: la s suena como la sh del inglés shoe, con los labios redondeados."
+          }
+        },
+        "examples": [
+          "Sprache",
+          "spät",
+          "Stadt",
+          "Straße"
+        ],
+        "exceptions": [
+          "steak"
+        ]
+      }
+    ]
+  }
+}

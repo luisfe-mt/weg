@@ -68,7 +68,7 @@ describe("unjudgedPairs", () => {
   });
 
   it("finds nothing unjudged or changed in today's curriculum", () => {
-    const vocabulary = readdirSync("curriculum").flatMap(
+    const vocabulary = readdirSync("curriculum").filter((file) => file.endsWith(".json")).flatMap(
       (file) => JSON.parse(readFileSync(`curriculum/${file}`, "utf8")).vocabulary,
     );
     const cards = new Map(vocabulary.map((c) => [c.id, c]));

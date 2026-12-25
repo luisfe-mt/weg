@@ -9,6 +9,7 @@ import process from "node:process";
 import { fileURLToPath } from "node:url";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import { soundHintProblems } from "./lib/sound-hints.mjs";
 import { changedPairs, pairProblems, unjudgedPairs } from "./lib/word-pairs.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -216,15 +217,18 @@ const cards = new Map(
   list(path.join(root, "curriculum"), ".json").flatMap((file) => (readJson(file).vocabulary ?? []).map((v) => [v.id, v])),
 );
 const checkWordPairs = (data, file) => pairProblems(data, cards).forEach((p) => fail(file, p));
+const checkSoundHints = (data, file) => soundHintProblems(data, cards.values()).forEach((p) => fail(file, p));
 
 // ---- 3. Fixtures: valid ones pass, invalid ones fail ----------------------
 const exampleDir = path.join(schemaDir, "examples");
 for (const file of list(exampleDir, ".valid.json")) {
-  const name = path.basename(file, ".valid.json");
+  // The sound-hint schema describes the whole file of hints, so its fixture is named in the plural.
+  const name = path.basename(file, ".valid.json").replace(/^sound-hints$/, "sound-hint");
   const data = readJson(file);
   if (!validate(name, data, file)) continue;
   if (name === "sublevel") checkSublevel(data, file, { isFixture: true });
   if (name === "word-pairs") checkWordPairs(data, file);
+  if (name === "sound-hint") checkSoundHints(data, file);
 }
 for (const file of list(exampleDir, ".valid.jsonl")) {
   const name = path.basename(file, ".valid.jsonl");
@@ -249,6 +253,7 @@ for (const file of list(path.join(exampleDir, "invalid"), ".json")) {
     // Rules a schema cannot express are checked in code: what it reports counts as rejection.
     if (schema === "sublevel") checkSublevel(doc, file, { isFixture: true });
     if (schema === "word-pairs") checkWordPairs(doc, file);
+    if (schema === "sound-hint") checkSoundHints(doc, file);
     reasons = errors.splice(before);
   }
   if (!reasons.length) fail(file, `should be rejected (${why}) but validates`);
@@ -282,6 +287,10 @@ for (const file of gates) {
   if (validate("gate-test", data, file)) checkGate(data, file);
 }
 counts["gold/gates"] = gates.length;
+
+const hintsFile = path.join(root, "curriculum", "sounds", "hints.json");
+const soundHints = readJson(hintsFile);
+if (validate("sound-hint", soundHints, hintsFile)) checkSoundHints(soundHints, hintsFile);
 
 // Its test hands in a changed copy of the list, to see that a gap in it is reported.
 const pairsFile = process.argv[2] ?? path.join(root, "data", "word-pairs", "pairs.json");

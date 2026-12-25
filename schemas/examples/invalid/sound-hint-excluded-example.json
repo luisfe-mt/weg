@@ -1,0 +1,147 @@
+{
+  "schema": "sound-hint",
+  "why": "an example is not excluded by an exception",
+  "expect": "the hint does not apply to für",
+  "data": {
+    "notice": "written by agents, not checked by a German teacher",
+    "licence": "original",
+    "hints": [
+      {
+        "id": "u-umlaut",
+        "sound": {
+          "en": "ü",
+          "es": "ü"
+        },
+        "patterns": [
+          "ü"
+        ],
+        "speakers": {
+          "es": {
+            "en": "Say the Spanish i and keep your tongue there. Now round your lips tightly, as for u.",
+            "es": "Di una i y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+          },
+          "en": {
+            "en": "Say ee as in see and keep your tongue there. Now round your lips tightly, as for oo.",
+            "es": "Di la ee del inglés see y deja la lengua donde está. Ahora redondea mucho los labios, como para una u."
+          }
+        },
+        "examples": [
+          "für",
+          "fünf",
+          "Tür",
+          "Schlüssel"
+        ],
+        "exceptions": [
+          "für"
+        ]
+      },
+      {
+        "id": "ig-ending",
+        "sound": {
+          "en": "ig at the end of a word",
+          "es": "ig al final de palabra"
+        },
+        "patterns": [
+          "ig"
+        ],
+        "position": "end",
+        "exceptions": [
+          "eig"
+        ],
+        "speakers": {
+          "es": {
+            "en": "At the end of a word, ig is usually said like ich, with soft air and no g.",
+            "es": "Al final de una palabra, ig suele pronunciarse como ich: con un soplo suave y sin g."
+          },
+          "en": {
+            "en": "At the end of a word, ig is usually said like ich, with a soft hiss and no hard g.",
+            "es": "Al final de una palabra, ig suele pronunciarse como ich: con un soplo suave y sin una g fuerte."
+          }
+        },
+        "examples": [
+          "zwanzig",
+          "fertig",
+          "billig",
+          "günstig"
+        ]
+      },
+      {
+        "id": "s-before-vowel",
+        "sound": {
+          "en": "s before a vowel",
+          "es": "s antes de vocal"
+        },
+        "patterns": [
+          "s"
+        ],
+        "position": "beforeVowel",
+        "exceptions": [
+          "ausa",
+          "ausä",
+          "ausei",
+          "ausü",
+          "auso",
+          "gesord",
+          "resab",
+          "resan",
+          "resein",
+          "resend",
+          "nsab",
+          "desint",
+          "song",
+          "single",
+          "softw",
+          "service",
+          "sight"
+        ],
+        "speakers": {
+          "es": {
+            "en": "Here s usually buzzes: make your vocal cords vibrate, like a bee. It is the s that many people say in mismo, not the s of sopa.",
+            "es": "Aquí la s suele zumbar: haz vibrar las cuerdas vocales, como una abeja. Es la s que muchos hacen en mismo, no la de sopa."
+          },
+          "en": {
+            "en": "Here s is usually said like the English z in zoo.",
+            "es": "Aquí la s suele pronunciarse como la z inglesa de zoo."
+          }
+        },
+        "examples": [
+          "sie",
+          "sehen",
+          "lesen",
+          "Gemüse"
+        ]
+      },
+      {
+        "id": "sp-st",
+        "sound": {
+          "en": "sp and st at the start of a word",
+          "es": "sp y st al principio de palabra"
+        },
+        "patterns": [
+          "sp",
+          "st"
+        ],
+        "position": "start",
+        "exceptions": [
+          "steak"
+        ],
+        "speakers": {
+          "es": {
+            "en": "At the start of a word, usually say sh with rounded lips, then p or t. Do not put an e in front of it.",
+            "es": "Al principio de palabra, di normalmente sh con los labios redondeados y luego p o t. No pongas una e delante."
+          },
+          "en": {
+            "en": "At the start of a word, the s usually sounds like sh in shoe: say shp and sht.",
+            "es": "Al principio de palabra, la s suele sonar como la sh del inglés shoe: di shp y sht."
+          }
+        },
+        "examples": [
+          "Sprache",
+          "spät",
+          "Stadt",
+          "Straße"
+        ]
+      }
+    ]
+  }
+}
