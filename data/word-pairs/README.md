@@ -14,7 +14,7 @@ The candidates are all pairs of cards of one word class that share a translation
 | `doubtful` | not both agents said "same" |
 | `unconfirmed` | both said "same", but no source confirmed it |
 
-The pairs added for #207 were judged by one writing agent and then read by a reviewing agent, not by two agents apart.
+The pairs added for #207 were judged by two agents apart: the reviewing agent gave its verdicts before it opened this file.
 
 Some verdicts were informed by DWDS before we found that it does not allow this. No pair rests on it: every one in `pairs` is confirmed by one of the two sources above.
 

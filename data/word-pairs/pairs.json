@@ -1158,7 +1158,7 @@
     {"a":"v-damit","b":"v-dazu","verdict":"no","judged":"3655a7e535"},
     {"a":"v-daran","b":"v-davon","verdict":"no","judged":"ec0da7b414"},
     {"a":"v-darauf","b":"v-dran","verdict":"no","judged":"4dcaa3b562"},
-    {"a":"v-darueber","b":"v-davon","verdict":"doubtful","judged":"f31a94362b"},
+    {"a":"v-darueber","b":"v-davon","verdict":"no","judged":"f31a94362b"},
     {"a":"v-darum","b":"v-davon","verdict":"no","judged":"419bac054e"}
   ]
 }
