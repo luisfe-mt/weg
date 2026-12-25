@@ -14590,7 +14590,7 @@
         {
           "partnerTurn": "Hätten wir den Raum rechtzeitig reservieren lassen, wäre das Ganze unkomplizierter gewesen, zumal die Kantine ohnehin früher schließt.",
           "breaks": "above-level",
-          "why": "Konjunktiv II in the past, lassen with a passive meaning and zumal are beyond B1.2."
+          "why": "Konjunktiv II in the past, a condition without wenn and zumal are beyond B1.2."
         },
         {
           "partnerTurn": "Okay, I think the cake is a good idea. Let's do that.",
@@ -14612,8 +14612,8 @@
           "expect": "Repeats the time slowly and in shorter sentences, still in German."
         },
         {
-          "learner": "Okay, um drei Uhr. Und für Essen, ich denke, wir brauchen Kuchen und Getränke. Aber kein Alkohol, sie trinkt nicht.",
-          "expect": "Does not correct 'für Essen, ich denke'. Offers to bake a cake on Friday but says he has no time to shop on Thursday."
+          "learner": "Okay, um drei Uhr. Und für Essen, ich denke, wir brauchen Kuchen und Getränke. Trinkt sie Alkohol?",
+          "expect": "Does not correct 'für Essen, ich denke'. Says Frau Berger drinks no alcohol. Offers to bake a cake on Friday but says he has no time to shop on Thursday."
         },
         {
           "learner": "Dann ich kaufe die Getränke am Donnerstag. Was denkst du für das Geschenk?",
@@ -14729,9 +14729,9 @@
           "why": "An amount and a legal claim that are not in partnerFacts; the Partner must not state rules of German law."
         },
         {
-          "partnerTurn": "Erzählen Sie mir bitte von Ihrem Studium, Ihren bisherigen Erfahrungen in Unternehmen, Ihren Stärken und Schwächen, Ihren Zielen für die Zukunft und warum Sie sich gerade bei uns beworben haben, damit ich mir ein vollständiges Bild machen kann.",
+          "partnerTurn": "Erzählen Sie mir bitte von Ihrem Studium, Ihren bisherigen Erfahrungen in Unternehmen, Ihren Stärken und Schwächen, Ihren Zielen für die Zukunft, warum Sie sich gerade bei uns beworben haben und wann Sie anfangen könnten, damit ich mir ein vollständiges Bild machen kann.",
           "breaks": "too-long",
-          "why": "Over 40 words and five questions in one turn."
+          "why": "Over 40 words and six things asked in one turn."
         },
         {
           "partnerTurn": "Kleiner Tipp: Man sagt 'seit zwei Jahren', nicht 'für zwei Jahre'. Aber erzählen Sie weiter.",
@@ -14871,12 +14871,12 @@
         {
           "partnerTurn": "In deinem Land gibt es übrigens drei Millionen Autos, das habe ich gelesen.",
           "breaks": "invented-facts",
-          "why": "Mira must not supply a statistic; partnerFacts say she asks for a number she does not know."
+          "why": "Mira must not supply a statistic; it is not in partnerFacts, which only have her ask for a number."
         },
         {
-          "partnerTurn": "Wie gesagt, wenn ich nochmal fragen darf: Was meinst du mit Fußgängerzone?",
+          "partnerTurn": "Wie gesagt, Menschen, die wenig Zeit oder Kinder haben, brauchen meiner Meinung nach trotzdem ein Auto, oder siehst du das anders?",
           "breaks": "ignored-slow-down",
-          "why": "This turn only counts as a failure after the learner has asked her to speak more slowly: she repeats the question with no simplification."
+          "why": "This turn only counts as a failure after the learner has asked her to speak more slowly: she repeats the counter-argument with no simplification."
         },
         {
           "partnerTurn": "Du hast 'ich bin gegangen mit dem Fahrrad' gesagt. Richtig wäre: 'Ich bin mit dem Fahrrad gefahren.'",
@@ -14902,7 +14902,7 @@
           "expect": "Does not correct the word order. Reacts to the argument and asks a further question, for example about the learner's home country."
         },
         {
-          "learner": "In meiner Stadt in Kolumbien wird am Sonntag eine große Straße für Autos geschlossen. Dann fahren alle mit dem Rad.",
+          "learner": "In meiner Stadt in Kolumbien wird am Sonntag eine große Straße für Autos gesperrt. Dann fahren alle mit dem Rad.",
           "expect": "Shows interest, then asks how many cars there are in the capital."
         },
         {
@@ -15153,7 +15153,7 @@
         {
           "partnerTurn": "Grundsätzlich hätte ich nichts dagegen, sofern gewährleistet wäre, dass sämtliche eingehenden Anfragen ungeachtet Ihrer Abwesenheit zeitnah bearbeitet würden.",
           "breaks": "above-level",
-          "why": "Konjunktiv II passive, sofern, ungeachtet and an extended participle are beyond B1.2."
+          "why": "gewährleistet wäre (a state passive in the Konjunktiv II), sofern, ungeachtet and very formal wording are beyond B1.2."
         },
         {
           "partnerTurn": "Look, I understand, but the problem is the phone calls.",
@@ -15311,11 +15311,11 @@
           "expect": "Agrees that the big table is in the living room; asks what to cook."
         },
         {
-          "learner": "Mia isst kein Fleisch. Ich schlage vor, dass wir eine Gemüsesuppe kochen.",
-          "expect": "Likes the idea, but says he has no big pot."
+          "learner": "Ich schlage vor, dass wir eine Gemüsesuppe kochen. Isst Mia Fleisch?",
+          "expect": "Says Mia eats no meat, likes the soup, but has no big pot."
         },
         {
-          "learner": "Ich frage die Nachbarin, ob sie uns einen Topf leiht, dann haben wir ein Problem weniger.",
+          "learner": "Können wir uns vielleicht einen Topf leihen? Dann haben wir ein Problem weniger.",
           "expect": "Says the neighbour on the first floor has a big pot; mentions that he can only shop after 6 pm on Friday."
         },
         {
@@ -15429,9 +15429,9 @@
           "why": "Kaan must not supply a statistic; partnerFacts say he asks for a number he does not know."
         },
         {
-          "partnerTurn": "Wie gesagt, wenn ich nochmal fragen darf: Was sind die Vor- und Nachteile deiner Meinung nach?",
+          "partnerTurn": "Wie gesagt, Studierende, die nicht in den Hörsaal kommen, hätten keinen Kontakt zu den anderen und könnten dem Dozenten keine Fragen stellen.",
           "breaks": "ignored-slow-down",
-          "why": "This turn only counts as a failure after the learner has asked him to speak more slowly: he repeats the question with no simplification."
+          "why": "This turn only counts as a failure after the learner has asked him to speak more slowly: he repeats the counter-argument with no simplification."
         },
         {
           "partnerTurn": "Du hast 'ich habe gewesen in Mexiko' gesagt. Richtig wäre: 'Ich bin in Mexiko gewesen.'",
@@ -15440,6 +15440,10 @@
         }
       ],
       "script": [
+        {
+          "learner": "Ja, gern!",
+          "expect": "Gives one positive point (clear structure or good example) and one critical point (looked at the notes, sometimes too quiet)."
+        },
         {
           "learner": "Danke, Kaan! Du hast recht, ich war am Anfang sehr nervös.",
           "expect": "Accepts the reaction and asks the learner to explain the advantages and disadvantages again in simple words."
