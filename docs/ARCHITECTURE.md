@@ -78,7 +78,7 @@ The dependency direction is one way: screens → engine → ports ← adapters. 
 
 Ids in content files (`v-…`, `g-…`, `ts-…`, `gate-…`) are stable and are the foreign keys from the database into the curriculum. A content change that alters what is taught raises the sublevel's `specVersion`; the app reconciles stored state against it on start.
 
-**Files on disk.** Recordings (`recordings/`), optional speech models (`models/`) and exports sit next to the database. "Delete all data" removes that folder and the stored keys.
+**Files on disk.** Recordings (`recordings/`) and optional speech models (`models/`) sit next to the database; exports go to the Downloads folder. "Delete all data" removes the stored keys and, by name, the database, those two folders and the provider files. Exports and the WebView cache stay.
 
 ## 5. AI gateway
 

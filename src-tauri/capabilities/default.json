@@ -8,6 +8,7 @@
     "opener:default",
     "sql:default",
     "sql:allow-execute",
+    "sql:allow-close",
     "allow-set-api-key",
     "allow-has-api-key",
     "allow-delete-api-key",
@@ -18,6 +19,8 @@
     "allow-transcribe",
     "allow-save-recording",
     "allow-save-export",
+    "allow-delete-all-data",
+    "allow-restart-app",
     "allow-voice-status",
     "allow-synthesize-speech"
   ]
