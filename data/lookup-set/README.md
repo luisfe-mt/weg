@@ -19,6 +19,6 @@ For the word lookup of ADR 0007 (#101). **Checked against published sources by a
 
 A word is `confirmed` when both sources give an expected base word, `one source` when one does and the other cannot answer, `rule only` when neither can, and `sources differ` when one gives something else. Words of the last class are not measured and are listed in ADR 0007. No text of a source is copied here: the sources are linked.
 
-**Second check.** A separate agent gave the base words of 541 words without seeing the first one's answers and differed on 42. Three were corrected (`zufrieren`, `gebrauchen`, `erste`). The rest are the conventions above, or lists that share a base word. Two sentences were reworded afterwards; their new words were checked against the sources only.
+**Second check.** A separate agent gave the base words of 541 words without seeing the first one's answers and differed on 42. Two were corrected (`zufrieren`, `gebrauchen`), and `ersten` (`erste` or `erst`) stayed in dispute and is not measured. The rest are the conventions above, or lists that share a base word. Two sentences were reworded afterwards; their new words were checked against the sources only.
 
 `npm run validate` fails when an entry lacks its links or a sentence comes from `gold/` or `curriculum/`. `src/adapters/lookup-set.test.ts` measures the lookup.
