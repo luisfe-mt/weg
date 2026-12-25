@@ -13486,10 +13486,10 @@
         "g-dative-pronouns"
       ],
       "format": "Nachricht an einen Freund",
-      "instructions": "Ihre Mitbewohnerin hat bald Geburtstag. Schreiben Sie Ihrem Freund Leon. Was wollen Sie ihr schenken? Warum gefällt ihr das? Kann Leon Ihnen helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Hallo Leon“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructions": "Ihre Mitbewohnerin hat bald Geburtstag. Schreiben Sie Ihrem Freund Leon. Was wollen Sie ihr schenken? Warum gefällt ihr das? Fragen Sie auch: Kannst du mir helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Hallo Leon“ und schreiben Sie am Ende „Viele Grüße“.",
       "instructionsGloss": {
-        "en": "It will soon be your flatmate's birthday. Write to your friend Leon. What do you want to give her? Why will she like it? Can Leon help you? Write 60 to 75 words. Begin with 'Hallo Leon' and end with 'Viele Grüße'.",
-        "es": "Pronto es el cumpleaños de tu compañera de piso. Escribe a tu amigo Leon. ¿Qué quieres regalarle? ¿Por qué le va a gustar? ¿Puede ayudarte Leon? Escribe entre 60 y 75 palabras. Empieza con «Hallo Leon» y termina con «Viele Grüße»."
+        "en": "It will soon be your flatmate's birthday. Write to your friend Leon. What do you want to give her? Why will she like it? Also ask: 'Kannst du mir helfen?' Write 60 to 75 words. Begin with 'Hallo Leon' and end with 'Viele Grüße'.",
+        "es": "Pronto es el cumpleaños de tu compañera de piso. Escribe a tu amigo Leon. ¿Qué quieres regalarle? ¿Por qué le va a gustar? Pregunta también: «Kannst du mir helfen?». Escribe entre 60 y 75 palabras. Empieza con «Hallo Leon» y termina con «Viele Grüße»."
       },
       "minWords": 60,
       "maxWords": 75,
@@ -13520,10 +13520,10 @@
         "g-ordinals-dates"
       ],
       "format": "Nachricht an eine Kollegin",
-      "instructions": "Sie arbeiten in einem Café. Am dritten Mai haben Sie eine Prüfung und auch eine Schicht. Schreiben Sie Ihrer Kollegin Sina. Warum fragen Sie? Von wann bis wann ist die Schicht? Wann können Sie für Sina arbeiten? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Hallo Sina“ und schreiben Sie am Ende „Danke und viele Grüße“.",
+      "instructions": "Sie arbeiten in einem Café. Am dritten Mai haben Sie eine Prüfung und auch eine Schicht. Schreiben Sie Ihrer Kollegin Sina. Warum können Sie nicht arbeiten? Von wann bis wann ist die Schicht? Fragen Sie Sina: Kann sie die Schicht übernehmen? Wann können Sie für Sina arbeiten? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Hallo Sina“ und schreiben Sie am Ende „Danke und viele Grüße“.",
       "instructionsGloss": {
-        "en": "You work in a café. On 3 May you have both an exam and a shift. Write to your colleague Sina. Why are you asking? From when to when is the shift? When can you work for Sina? Write 60 to 75 words. Begin with 'Hallo Sina' and end with 'Danke und viele Grüße'.",
-        "es": "Trabajas en una cafetería. El tres de mayo tienes un examen y también un turno. Escribe a tu compañera Sina. ¿Por qué se lo pides? ¿De qué hora a qué hora es el turno? ¿Cuándo puedes trabajar tú por Sina? Escribe entre 60 y 75 palabras. Empieza con «Hallo Sina» y termina con «Danke und viele Grüße»."
+        "en": "You work in a café. On 3 May you have both an exam and a shift. Write to your colleague Sina. Why can't you work? From when to when is the shift? Ask Sina whether she can take over the shift. When can you work for Sina? Write 60 to 75 words. Begin with 'Hallo Sina' and end with 'Danke und viele Grüße'.",
+        "es": "Trabajas en una cafetería. El tres de mayo tienes un examen y también un turno. Escribe a tu compañera Sina. ¿Por qué no puedes trabajar? ¿De qué hora a qué hora es el turno? Pregunta a Sina si puede hacer ella ese turno. ¿Cuándo puedes trabajar tú por Sina? Escribe entre 60 y 75 palabras. Empieza con «Hallo Sina» y termina con «Danke und viele Grüße»."
       },
       "minWords": 60,
       "maxWords": 75,
@@ -13553,7 +13553,7 @@
         "g-indefinite-pronouns"
       ],
       "format": "E-Mail an die Bibliothek",
-      "instructions": "Sie brauchen für ein Referat ein Buch, aber im Regal haben Sie nichts gefunden. Schreiben Sie an die Bibliothek. Welches Buch suchen Sie? Bis wann brauchen Sie es? Kann jemand Ihnen helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
+      "instructions": "Sie brauchen für ein Referat ein Buch, aber im Regal haben Sie nichts gefunden. Schreiben Sie an die Bibliothek. Welches Buch suchen Sie? Bis wann brauchen Sie es? Kann Ihnen jemand helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Sehr geehrte Damen und Herren“ und schreiben Sie am Ende „Mit freundlichen Grüßen“.",
       "instructionsGloss": {
         "en": "You need a book for a presentation, but you found nothing on the shelf. Write to the library. Which book are you looking for? By when do you need it? Can somebody help you? Write 60 to 75 words. Begin with 'Sehr geehrte Damen und Herren' and end with 'Mit freundlichen Grüßen'.",
         "es": "Necesitas un libro para una exposición, pero en la estantería no has encontrado nada. Escribe a la biblioteca. ¿Qué libro buscas? ¿Para cuándo lo necesitas? ¿Puede ayudarte alguien? Escribe entre 60 y 75 palabras. Empieza con «Sehr geehrte Damen und Herren» y termina con «Mit freundlichen Grüßen»."
@@ -13570,10 +13570,10 @@
         "g-dative-verbs"
       ],
       "format": "Nachricht an einen Freund",
-      "instructions": "Ihr Freund Nico schreibt: Sein Hals tut ihm weh, und er hat morgen ein Referat. Antworten Sie ihm. Wie geht es ihm wahrscheinlich? Was sollte er tun? Wie können Sie ihm helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Lieber Nico“ und schreiben Sie am Ende „Gute Besserung“.",
+      "instructions": "Ihr Freund Nico schreibt: Er hat Halsschmerzen, und er hat morgen ein Referat. Antworten Sie ihm. Was sollte er heute tun, und was sollte er nicht tun? Fragen Sie auch: Wie kann ich dir helfen? Schreiben Sie 60 bis 75 Wörter. Beginnen Sie mit „Lieber Nico“ und schreiben Sie am Ende „Gute Besserung“.",
       "instructionsGloss": {
-        "en": "Your friend Nico writes that his throat hurts and he has a presentation tomorrow. Answer him. How is he probably feeling? What should he do? How can you help him? Write 60 to 75 words. Begin with 'Lieber Nico' and end with 'Gute Besserung'.",
-        "es": "Tu amigo Nico escribe que le duele la garganta y que mañana tiene una exposición. Contéstale. ¿Cómo estará? ¿Qué debería hacer? ¿Cómo puedes ayudarle? Escribe entre 60 y 75 palabras. Empieza con «Lieber Nico» y termina con «Gute Besserung»."
+        "en": "Your friend Nico writes that he has a sore throat and a presentation tomorrow. Answer him. What should he do today, and what should he not do? Also ask: 'Wie kann ich dir helfen?' Write 60 to 75 words. Begin with 'Lieber Nico' and end with 'Gute Besserung'.",
+        "es": "Tu amigo Nico escribe que le duele la garganta y que mañana tiene una exposición. Contéstale. ¿Qué debería hacer hoy y qué no debería hacer? Pregunta también: «Wie kann ich dir helfen?». Escribe entre 60 y 75 palabras. Empieza con «Lieber Nico» y termina con «Gute Besserung»."
       },
       "minWords": 60,
       "maxWords": 75,

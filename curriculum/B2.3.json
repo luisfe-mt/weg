@@ -15620,9 +15620,9 @@
         "g-modal-subjective-deepened"
       ],
       "format": "Telefonnotiz an eine Kollegin",
-      "instructions": "Ein Kunde, Herr Albrecht, hat angerufen: Seine Rechnung soll doppelt abgebucht worden sein, und er will heute noch zurückgerufen werden. Sie müssen weg. Schreiben Sie Ihrer Kollegin Marta eine Notiz. Trennen Sie, was sicher ist, von dem, was der Kunde nur behauptet, und sagen Sie, was zu tun ist. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Liebe Marta“ und schreiben Sie am Ende „Danke und viele Grüße“.",
+      "instructions": "Ein Kunde, Herr Albrecht, hat angerufen: Der Rechnungsbetrag soll doppelt abgebucht worden sein, und er will heute noch zurückgerufen werden. Sie müssen weg. Schreiben Sie Ihrer Kollegin Marta eine Notiz. Trennen Sie, was sicher ist, von dem, was der Kunde nur behauptet, und sagen Sie, was zu tun ist. Schreiben Sie 140 bis 180 Wörter. Beginnen Sie mit „Liebe Marta“ und schreiben Sie am Ende „Danke und viele Grüße“.",
       "instructionsGloss": {
-        "en": "A customer, Mr Albrecht, has called: he says his bill was debited twice and he wants a call back today. You have to leave. Write your colleague Marta a note. Separate what is certain from what the customer merely claims, and say what needs to be done. Write 140 to 180 words. Begin with 'Liebe Marta' and end with 'Danke und viele Grüße'.",
+        "en": "A customer, Mr Albrecht, has called: he says he was charged twice for his bill and he wants a call back today. You have to leave. Write your colleague Marta a note. Separate what is certain from what the customer merely claims, and say what needs to be done. Write 140 to 180 words. Begin with 'Liebe Marta' and end with 'Danke und viele Grüße'.",
         "es": "Ha llamado un cliente, el señor Albrecht: dice que le han cobrado dos veces la factura y quiere que le devuelvan la llamada hoy. Tienes que irte. Escribe una nota a tu compañera Marta. Separa lo que es seguro de lo que el cliente solo afirma y di qué hay que hacer. Escribe entre 140 y 180 palabras. Empieza con «Liebe Marta» y termina con «Danke und viele Grüße»."
       },
       "minWords": 140,

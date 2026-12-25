@@ -14920,16 +14920,16 @@
       "minutes": 20
     },
     {
-      "id": "wt-b22-stunden-aendern",
+      "id": "wt-b22-stundenlohn",
       "theme": "verhandeln-arbeit",
       "grammar": [
         "g-prepositions-cause-concession-condition"
       ],
       "format": "E-Mail an die Teamleiterin",
-      "instructions": "Sie möchten in der Prüfungszeit weniger Stunden arbeiten. Schreiben Sie an Ihre Teamleiterin, Frau Vogel. Begründen Sie den Wunsch, machen Sie einen Vorschlag, wie die Arbeit trotzdem erledigt wird, und bitten Sie um ein Gespräch. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Liebe Frau Vogel“ und schreiben Sie am Ende „Viele Grüße“.",
+      "instructions": "Sie arbeiten seit einem Jahr als Werkstudentin oder Werkstudent und haben neue Aufgaben übernommen. Jetzt möchten Sie einen höheren Stundenlohn. Schreiben Sie an Ihre Teamleiterin, Frau Kühn. Begründen Sie den Wunsch mit zwei Beispielen, machen Sie einen Vorschlag, sagen Sie, unter welcher Bedingung auch eine andere Lösung für Sie in Frage käme, und bitten Sie um ein Gespräch. Schreiben Sie 130 bis 170 Wörter. Beginnen Sie mit „Liebe Frau Kühn“ und schreiben Sie am Ende „Viele Grüße“.",
       "instructionsGloss": {
-        "en": "You want to work fewer hours during the exam period. Write to your team leader, Ms Vogel. Give reasons for your wish, propose how the work will still get done and ask for a meeting. Write 130 to 170 words. Begin with 'Liebe Frau Vogel' and end with 'Viele Grüße'.",
-        "es": "Quieres trabajar menos horas en época de exámenes. Escribe a tu responsable de equipo, la señora Vogel. Justifica tu petición, propón cómo se hará el trabajo de todos modos y pide una reunión. Escribe entre 130 y 170 palabras. Empieza con «Liebe Frau Vogel» y termina con «Viele Grüße»."
+        "en": "You have had a working-student job for a year and have taken on new tasks. Now you would like a higher hourly wage. Write to your team leader, Ms Kühn. Give two examples to justify your wish, make a proposal, say on what condition another solution would also be acceptable to you, and ask for a meeting. Write 130 to 170 words. Begin with 'Liebe Frau Kühn' and end with 'Viele Grüße'.",
+        "es": "Llevas un año con un empleo de estudiante a tiempo parcial y has asumido tareas nuevas. Ahora quieres cobrar más por hora. Escribe a tu responsable de equipo, la señora Kühn. Justifica tu petición con dos ejemplos, haz una propuesta, di con qué condición aceptarías también otra solución y pide una reunión. Escribe entre 130 y 170 palabras. Empieza con «Liebe Frau Kühn» y termina con «Viele Grüße»."
       },
       "minWords": 130,
       "maxWords": 170,
