@@ -8,6 +8,7 @@ import type { Db } from "./database";
 
 // Asked of Node at run time: under jsdom an import is bundled as browser code, and on Node 22 that
 // fails for "node:sqlite".
+// eslint-disable-next-line no-restricted-globals -- only tests load this file, and they run under Node.
 const { DatabaseSync } = process.getBuiltinModule("node:sqlite") as typeof Sqlite;
 
 export interface Call {
