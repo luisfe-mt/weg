@@ -72,6 +72,13 @@ describe("transcribe", () => {
     expect(calls).toHaveLength(0);
   });
 
+  it("keeps the whole transcript of a long recording", async () => {
+    const text = "a".repeat(100_000);
+    const { hear } = setUp(answers(JSON.stringify({ text })));
+
+    await expect(hear()).resolves.toEqual({ text });
+  });
+
   it.each(["not json", "null", "{}", '{"text":7}'])("refuses the answer %s", async (body) => {
     const { hear } = setUp(answers(body));
 

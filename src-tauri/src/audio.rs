@@ -52,7 +52,8 @@ fn date(days_since_1970: u64) -> String {
 /// True when `folder`, with every link resolved, is exactly `parts` below the data folder. A
 /// symlink or junction anywhere on the way makes it false.
 fn really_is(folder: &Path, data_dir: &Path, parts: &[&str]) -> bool {
-    let (Ok(real), Ok(mut expected)) = (fs::canonicalize(folder), fs::canonicalize(data_dir)) else {
+    let (Ok(real), Ok(mut expected)) = (fs::canonicalize(folder), fs::canonicalize(data_dir))
+    else {
         return false;
     };
     expected.extend(parts);
@@ -202,7 +203,10 @@ mod tests {
     #[test]
     fn refuses_an_unknown_kind_nothing_and_too_much() {
         let dir = Dir::new("refuse");
-        assert_eq!(save(&dir.0, "other", b"x", DAY), Err(AudioError::BadRequest));
+        assert_eq!(
+            save(&dir.0, "other", b"x", DAY),
+            Err(AudioError::BadRequest)
+        );
         assert_eq!(save(&dir.0, "talk", b"", DAY), Err(AudioError::BadRequest));
         assert_eq!(MAX_RECORDING_BYTES, 10_485_760);
         let mut bytes = vec![0; MAX_RECORDING_BYTES + 1];
@@ -210,7 +214,10 @@ mod tests {
         assert!(!dir.0.join(FOLDER).exists());
         bytes.pop();
         let path = save(&dir.0, "talk", &bytes, DAY).unwrap();
-        assert_eq!(read_recording(&dir.0, &path).map(|b| b.len()), Ok(bytes.len()));
+        assert_eq!(
+            read_recording(&dir.0, &path).map(|b| b.len()),
+            Ok(bytes.len())
+        );
         // A file that grew after it was saved is still not read.
         bytes.push(0);
         fs::write(dir.0.join(&path), &bytes).unwrap();

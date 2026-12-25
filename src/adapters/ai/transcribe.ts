@@ -7,6 +7,12 @@ import type { AiFailureKind, AiGateway } from "../../ports/ai-gateway";
 import type { SettingsStore } from "../../ports/settings-store";
 import { AiGatewayError } from "./gateway";
 
+/**
+ * Far above the largest recording audio.rs takes: 10 MiB is about 45 minutes, some 50,000
+ * characters. The default limit of `sanitizeAiText` would cut such a transcript without a word.
+ */
+const MAX_TRANSCRIPT_LENGTH = 200_000;
+
 /** For the call log. Rust chooses the model that is really asked (net.rs). */
 const MODEL = "whisper-large-v3-turbo";
 
@@ -22,7 +28,7 @@ const RUST_KINDS: Record<string, AiFailureKind> = {
 function readText(body: string): string | undefined {
   try {
     const text = (JSON.parse(body) as { text?: unknown } | null)?.text;
-    return typeof text === "string" ? sanitizeAiText(text) : undefined;
+    return typeof text === "string" ? sanitizeAiText(text, MAX_TRANSCRIPT_LENGTH) : undefined;
   } catch {
     return undefined;
   }

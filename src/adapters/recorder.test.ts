@@ -14,8 +14,10 @@ class FakeRecorder {
   ) {
     FakeRecorder.last = this;
   }
-  start() {
+  timeslice?: number;
+  start(timeslice?: number) {
     if (FakeRecorder.refuse) throw new Error("cannot record");
+    this.timeslice = timeslice;
     this.state = "recording";
   }
   stop() {
@@ -66,6 +68,29 @@ describe("recorder", () => {
     FakeRecorder.last.stop();
 
     await expect(recording.stop()).resolves.toEqual({ path: PATH });
+  });
+
+  it("keeps the sound when saving fails, so that stop can try again", async () => {
+    const invoke = vi.fn().mockRejectedValueOnce({ kind: "failed" }).mockResolvedValue(PATH);
+    const recording = await createRecorder(invoke as never).record("talk");
+
+    await expect(recording.stop()).rejects.toThrow("Recording failed: failed");
+    await expect(recording.stop()).resolves.toEqual({ path: PATH });
+    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(invoke.mock.calls[1]).toEqual(invoke.mock.calls[0]);
+  });
+
+  it("stops by itself before the file is too big to save", async () => {
+    const invoke = vi.fn(async () => PATH);
+    await createRecorder(invoke as never).record("talk");
+    const recorder = FakeRecorder.last;
+    expect(recorder.timeslice).toBe(1000);
+    const piece = (size: number) => recorder.ondataavailable?.({ data: { size } as Blob });
+
+    piece(9 * 1024 * 1024);
+    expect(recorder.state).toBe("recording");
+    piece(512 * 1024);
+    expect(recorder.state).toBe("inactive");
   });
 
   it("switches the microphone off when recording cannot start", async () => {

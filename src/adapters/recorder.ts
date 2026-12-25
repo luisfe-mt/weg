@@ -5,6 +5,11 @@ import type { SpeechInput } from "../ports/speech";
 
 /** Enough for speech, and small: about a quarter of a megabyte a minute. */
 const BITS_PER_SECOND = 32_000;
+/**
+ * Rust refuses a file over 10 MiB (`MAX_RECORDING_BYTES` in audio.rs), and the whole take would
+ * be lost. Recording ends by itself half a MiB earlier, after some 40 minutes.
+ */
+const STOP_AT_BYTES = 9.5 * 1024 * 1024;
 
 export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): SpeechInput {
   return {
@@ -21,7 +26,12 @@ export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Speech
           mimeType: "audio/webm",
           audioBitsPerSecond: BITS_PER_SECOND,
         });
-        recorder.ondataavailable = (event) => chunks.push(event.data);
+        let size = 0;
+        recorder.ondataavailable = (event) => {
+          chunks.push(event.data);
+          size += event.data.size;
+          if (size >= STOP_AT_BYTES && recorder.state !== "inactive") recorder.stop();
+        };
         // Set up before the start: a recorder also stops by itself when the microphone is pulled out.
         stopped = new Promise((resolve) => {
           recorder.onstop = () => {
@@ -29,7 +39,8 @@ export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Speech
             resolve();
           };
         });
-        recorder.start();
+        // A piece every second, so that the size is known while recording.
+        recorder.start(1000);
       } catch (error) {
         release();
         throw error;
@@ -49,9 +60,16 @@ export function createRecorder(invoke: typeof tauriInvoke = tauriInvoke): Speech
         if (typeof path !== "string") throw new Error("Recording failed: unknown");
         return { path };
       };
-      // Letting go of the button twice saves one file.
+      // Letting go of the button twice saves one file. A failed save is forgotten, so that the
+      // next `stop` tries again with the same sound.
       let saved: ReturnType<typeof save> | undefined;
-      return { stop: () => (saved ??= save()) };
+      return {
+        stop: () =>
+          (saved ??= save().catch((error: unknown) => {
+            saved = undefined;
+            throw error;
+          })),
+      };
     },
   };
 }
