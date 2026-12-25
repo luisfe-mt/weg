@@ -18,6 +18,9 @@ interface TurnHintsProps {
   sublevel: Sublevel;
   l1: L1;
   services: Services;
+  scenarioWords: ReadonlySet<string>;
+  /** Nothing is played while the microphone is on. */
+  micOn: boolean;
   onPlay(source: Recording | string): void;
 }
 
@@ -36,7 +39,8 @@ function corrected(text: string, shown: readonly Correction[]): string {
   return out === text ? text : out.replace(/ {2,}/g, " ").trim();
 }
 
-export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: TurnHintsProps) {
+export function TurnHints(props: TurnHintsProps) {
+  const { text, recording, sublevel, l1, services, scenarioWords, micOn, onPlay } = props;
   const [check, setCheck] = useState<Check>();
   const [busy, setBusy] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -52,7 +56,7 @@ export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: T
     const { signal } = abort.current;
     setBusy(true);
     try {
-      const done = await checkSpoken(text, { services, sublevel, l1 }, signal);
+      const done = await checkSpoken(text, { services, sublevel, l1 }, signal, scenarioWords);
       if (signal.aborted) return;
       setCheck(done);
       const log = done.result.kind === "feedback" ? done.result.log : [];
@@ -96,17 +100,28 @@ export function TurnHints({ text, recording, sublevel, l1, services, onPlay }: T
         )}
         {revealed && result && (
           <>
-            <Button variant="outline" className="focus-visible:ring-ring" onClick={() => onPlay(recording)}>
+            <Button
+              variant="outline"
+              className="focus-visible:ring-ring"
+              disabled={micOn}
+              onClick={() => onPlay(recording)}
+            >
               Play your recording
             </Button>
             {fixed !== text && (
-              <Button variant="outline" className="focus-visible:ring-ring" onClick={() => onPlay(fixed)}>
+              <Button
+                variant="outline"
+                className="focus-visible:ring-ring"
+                disabled={micOn}
+                onClick={() => onPlay(fixed)}
+              >
                 Hear it corrected
               </Button>
             )}
           </>
         )}
       </div>
+      {revealed && micOn && <p lang={l1}>{TEXT.noPlayback[l1]}</p>}
     </div>
   );
 }

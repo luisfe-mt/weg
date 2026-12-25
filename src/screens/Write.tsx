@@ -14,6 +14,8 @@ import { Practice } from "./write/Practice";
 interface Loaded {
   sublevel: Sublevel;
   chosen: boolean;
+  /** The local day the list was made for. */
+  day: string;
   l1?: L1;
   /** The tasks not yet written, without the one today's session asks for. */
   open: WriteTask[];
@@ -38,7 +40,10 @@ async function load(services: Services): Promise<Loaded> {
   const attempts = await services.attempts.list({ sublevelId: sublevel.id, kind: "writing" });
   const done = new Set(attempts.filter(isWritten).map((a) => a.taskId));
   const today = todaysLesson({ sublevel, clock: services.clock, dailyMinutes, ledger, progress, attempts });
-  const planned = today.plan.writeTaskId;
+  // Once today's write block is finished the session asks no more, so a task it left unwritten
+  // (under 10 words) is open for practice here.
+  const asked = today.plan.blocks.some((block) => block.kind === "write" && !block.done);
+  const planned = asked ? today.plan.writeTaskId : undefined;
   const unwritten = sublevel.writeTasks.filter((t) => !done.has(t.id));
   const open = unwritten.filter((t) => t.id !== planned);
   // Today's grammar point counts as taught, as it does for the session's choice of task.
@@ -47,6 +52,7 @@ async function load(services: Services): Promise<Loaded> {
   return {
     sublevel,
     chosen: storedId !== undefined,
+    day: today.plan.day,
     l1,
     open,
     todayOpen: open.length < unwritten.length,
@@ -55,11 +61,13 @@ async function load(services: Services): Promise<Loaded> {
 }
 
 /** Both languages until the learner has chosen one. */
-function Explain({ id, l1 }: { id: keyof typeof TEXT; l1?: L1 }) {
+/** `inline` is for inside a button, where a paragraph is not allowed. */
+function Explain({ id, l1, inline }: { id: keyof typeof TEXT; l1?: L1; inline?: boolean }) {
+  const Tag = inline ? "span" : "p";
   return (l1 ? [l1] : (["en", "es"] as const)).map((lang) => (
-    <p key={lang} lang={lang}>
+    <Tag key={lang} lang={lang} className={inline ? "block" : undefined}>
       {TEXT[id][lang]}
-    </p>
+    </Tag>
   ));
 }
 
@@ -162,6 +170,8 @@ export function Write({ services }: { services?: Services }) {
                     variant="outline"
                     className="h-auto w-full flex-col items-start text-left whitespace-normal focus-visible:ring-ring"
                     onClick={() => {
+                      // Left open over midnight, the list may offer what today's session asks for.
+                      if (services.clock.localDay().key !== loaded.day) return reload();
                       setLine(undefined);
                       setPicked(task);
                     }}
@@ -170,7 +180,7 @@ export function Write({ services }: { services?: Services }) {
                       {task.format}: {loaded.sublevel.themes.find((t) => t.id === task.theme)?.title.de}
                     </span>
                     <span className="text-muted-foreground">{size(task.minWords, task.maxWords, task.minutes)}</span>
-                    {loaded.ahead.has(task.id) && <Explain id="notTaught" l1={l1} />}
+                    {loaded.ahead.has(task.id) && <Explain id="notTaught" l1={l1} inline />}
                   </Button>
                 </li>
               ))}
