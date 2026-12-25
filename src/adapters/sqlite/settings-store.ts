@@ -60,6 +60,9 @@ function toWriting(value: unknown): WritingState {
     revealed: w.boolean("revealed"),
     logged: w.boolean("logged"),
   };
+  if (w.values.loggedMistakes !== undefined) {
+    state.loggedMistakes = w.list("loggedMistakes").map((mistake) => obj({ mistake }).text("mistake"));
+  }
   if (w.values.submitted !== undefined) state.submitted = w.text("submitted");
   if (w.values.feedback !== undefined) {
     const f = obj(w.values.feedback);

@@ -386,6 +386,7 @@ describe("settings store", () => {
       checks: 1,
       revealed: false,
       logged: true,
+      loggedMistakes: ["case der Mann"],
       feedback: {
         text: NASTY,
         more: 1,
