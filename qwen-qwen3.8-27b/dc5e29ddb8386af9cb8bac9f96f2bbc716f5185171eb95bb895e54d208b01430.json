@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"Heute ich\", \"right\": \"Heute gehe ich\", \"tag\": \"word-order\", \"hint\": \"In a main clause with a time expression at the start, the verb must come second.\", \"rule\": \"The finite verb occupies the second position in the sentence, so 'gehe' moves before 'ich'.\"}]}","tokens":644}

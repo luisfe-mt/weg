@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"Während die Ferien\", \"right\": \"Während der Ferien\", \"tag\": \"case\", \"hint\": \"Check the case required by the preposition 'während' and the article for 'Ferien'.\", \"rule\": \"The preposition 'während' requires the genitive case, so 'die Ferien' becomes 'der Ferien'.\"}]}","tokens":653}

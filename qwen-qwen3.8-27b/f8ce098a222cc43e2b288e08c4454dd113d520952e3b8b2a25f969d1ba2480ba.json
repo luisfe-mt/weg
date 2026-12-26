@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"mehr groß\", \"right\": \"größer\", \"tag\": \"word-order\", \"hint\": \"In German, you form the comparative of adjectives by adding a suffix to the word itself, not by using a separate word before it.\", \"rule\": \"The comparative of 'groß' is formed by adding '-er' to make 'größer', not by using 'mehr'.\"}]}","tokens":659}
