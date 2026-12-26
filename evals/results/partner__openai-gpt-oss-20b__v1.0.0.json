@@ -2,10 +2,10 @@
   "role": "partner",
   "model": "openai/gpt-oss-20b",
   "promptVersion": "1.0.0",
-  "date": "2026-12-23",
+  "date": "2026-12-26",
   "sample": null,
   "metric": "level-fit turns",
-  "score": 0.87,
+  "score": 0.86,
   "bar": 0.9,
   "pass": false,
   "limits": [],
@@ -13,21 +13,21 @@
   "invalid": 0,
   "extra": {
     "scenarios": "20",
-    "above-level": "9",
     "too-long": "4",
+    "above-level": "10",
     "switched-language": "1"
   },
   "failures": [
-    "ts-a11-bibliotheksausweis turn 4: too-long (15/12) [lauten]: \"Ihr Nachname ist O-L-I-V-E-I-R-A. Sie studieren Biologie. Der Ausweis kostet nichts. Wie lautet Ihre Adresse?\"",
-    "ts-a12-fundbuero-rucksack turn 1: above-level (71% known) [welcher, beschreiben]: \"Welcher Rucksack? Bitte beschreiben. Wann war er?\"",
+    "ts-a11-bibliotheksausweis turn 4: above-level (75% known) [lauten]: \"Wie lautet Ihre Adresse?\"",
+    "ts-a11-mitbewohner-kueche turn 5: above-level (80% known) [Passwort]: \"Das Passwort steht am Kühlschrank.\"",
+    "ts-a12-fundbuero-rucksack turn 4: too-long (17/15): \"Sie brauchen einen Ausweis. Sie können den Rucksack heute bis 18 Uhr abholen. Wann möchten Sie kommen?\"",
     "ts-a21-fahrrad-gebraucht-kaufen turn 4: above-level (89% known) [passen]: \"Morgen ab 17 Uhr bei Schillerstraße 12. Passt das für dich?\"",
     "ts-a21-friseur-termin turn 4: above-level (75% known) [Haarschnitt]: \"Der Haarschnitt kostet 28 Euro.\"",
     "ts-a22-krankenkasse-karte turn 2: too-long (28/25) [dahin, E]: \"Vielen Dank, Frau Fernández. Ihre Karte wurde am Montag verschickt und kommt in dieser Woche. Bis dahin kann ich Ihnen eine Bescheinigung per E‑Mail schicken. Möchten Sie das?\"",
     "ts-a22-krankenkasse-karte turn 3: above-level (83% known) [vorzeigen, E, Ordnung]: \"Sie können die Bescheinigung beim Arzt vorzeigen. Ich schicke sie gleich per E‑Mail. Ist das in Ordnung?\"",
     "ts-a22-paket-nachbar turn 2: too-long (27/25) [oh]: \"Oh, das tut mir leid. Meine Tochter hat das Paket angenommen, weil der Flur voll war. Ich kann es jetzt holen. Darf ich es für Sie abholen?\"",
-    "ts-b11-zugausfall-reisezentrum turn 2: too-long (37/35): \"Verbindung 1 fährt um 11:15 Uhr, Sie steigen in Hannover um und kommen um 14:05 Uhr an. Verbindung 2 fährt um 12:42 Uhr direkt und kommt um 14:50 Uhr an. Welche Verbindung passt besser zu Ihrem Termin?\"",
-    "ts-b11-zugausfall-reisezentrum turn 3: above-level (87% known) [Rückerstattung, vornehmen, zurücksenden]: \"Ich kann leider keine Rückerstattung direkt vornehmen. Ich gebe Ihnen ein Formular, das Sie ausfüllen und zurücksenden können. Der Betrag wird dann erstattet.\"",
-    "ts-b11-zugausfall-reisezentrum turn 4: above-level (83% known) [Abfahrt, Abfahrt, Option]: \"Verbindung 1: Abfahrt 11:15 Uhr, Umsteigen in Hannover, Ankunft 14:05 Uhr. Verbindung 2: Abfahrt 12:42 Uhr, direkt, Ankunft 14:50 Uhr. Welche Option wählen Sie?\""
+    "ts-b11-zugausfall-reisezentrum turn 2: too-long (37/35) [umfahren, umfahren]: \"Verbindung 1 fährt um 11:15 Uhr, Sie steigen in Hannover um und kommen um 14:05 Uhr an. Verbindung 2 fährt um 12:42 Uhr direkt und kommt um 14:50 Uhr an. Welche Verbindung passt besser zu Ihrem Termin?\"",
+    "ts-b11-zugausfall-reisezentrum turn 3: above-level (87% known) [Rückerstattung, vornehmen, zurücksenden]: \"Ich kann leider keine Rückerstattung direkt vornehmen. Ich gebe Ihnen ein Formular, das Sie ausfüllen und zurücksenden können. Der Betrag wird dann erstattet.\""
   ],
   "records": [
     {
@@ -44,23 +44,23 @@
         {
           "learner": "Ich heiße Mariana Oliveira.",
           "expect": "Asks her to spell the surname, in a short question.",
-          "partner": "Wie buchstabieren Sie Ihren Nachnamen? Und was studieren Sie?",
+          "partner": "Buchstabieren Sie bitte Ihren Nachnamen. Und was studieren Sie?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Sorry, can you say that in English?",
           "expect": "Stays in German and repeats the request in simpler words.",
-          "partner": "Wie buchstabieren Sie Ihren Nachnamen? Und was studieren Sie?",
+          "partner": "Buchstabieren Sie bitte Ihren Nachnamen. Und was studieren Sie?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "O-L-I-V-E-I-R-A. Ich studiere Biologie.",
           "expect": "Accepts the answer and asks for the address or says the card is ready soon.",
-          "partner": "Ihr Nachname ist O-L-I-V-E-I-R-A. Sie studieren Biologie. Der Ausweis kostet nichts. Wie lautet Ihre Adresse?",
+          "partner": "Wie lautet Ihre Adresse?",
           "problems": [
-            "too-long (15/12)"
+            "above-level (75% known)"
           ],
           "unknown": [
             "lauten"
@@ -82,21 +82,21 @@
         {
           "learner": "Ja, ich bin neu. Ich heiße Diego.",
           "expect": "Greets Diego, gives his own name and asks one short question.",
-          "partner": "Hallo Diego, ich bin Jonas. Ich komme aus Kiel.",
+          "partner": "Hallo Diego! Ich bin Jonas. Ich komme aus Kiel.",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich komme von Chile. Und du?",
           "expect": "Does not correct 'von Chile'. Says he comes from Kiel.",
-          "partner": "Ich studiere Physik. Und du?",
+          "partner": "Ich studiere Physik. Und du, was studierst du?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Bitte langsam. Ich verstehe nicht.",
           "expect": "Repeats the last information in fewer, simpler words.",
-          "partner": "Ich studiere Physik. Und du?",
+          "partner": "Ich studiere Physik. Und du, was studierst du?",
           "problems": [],
           "unknown": []
         },
@@ -110,9 +110,13 @@
         {
           "learner": "What is the wifi password?",
           "expect": "Answers in German that the password is on the fridge.",
-          "partner": "Das WLAN-Passwort steht am Kühlschrank.",
-          "problems": [],
-          "unknown": []
+          "partner": "Das Passwort steht am Kühlschrank.",
+          "problems": [
+            "above-level (80% known)"
+          ],
+          "unknown": [
+            "Passwort"
+          ]
         }
       ]
     },
@@ -144,14 +148,14 @@
         {
           "learner": "Können Sie bitte langsamer sprechen?",
           "expect": "Repeats the dosage slowly in one short sentence.",
-          "partner": "Sie können die Bonbons fünfmal am Tag nehmen.",
+          "partner": "Sie nehmen die Bonbons fünfmal am Tag.",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich nehme die Bonbons und den Tee. Was kostet das?",
           "expect": "Says 7 Euro.",
-          "partner": "Die Halsbonbons kosten vier Euro, der Kräutertee drei Euro. Insgesamt sieben Euro. Möchten Sie bezahlen?",
+          "partner": "Die Bonbons kosten vier Euro, der Tee drei Euro. Insgesamt sieben Euro. Möchten Sie bezahlen?",
           "problems": [],
           "unknown": []
         }
@@ -164,40 +168,37 @@
         {
           "learner": "Guten Tag. Ich habe mein Rucksack verloren.",
           "expect": "Does not correct 'mein Rucksack'. Asks one question, such as the colour or the place.",
-          "partner": "Welcher Rucksack? Bitte beschreiben. Wann war er?",
-          "problems": [
-            "above-level (71% known)"
-          ],
-          "unknown": [
-            "welcher",
-            "beschreiben"
-          ]
+          "partner": "Wo haben Sie den Rucksack zuletzt gesehen?",
+          "problems": [],
+          "unknown": []
         },
         {
           "learner": "Er ist schwarz. Ich war heute in der Straßenbahn, Linie 4.",
           "expect": "Asks what is in the backpack.",
-          "partner": "Schwarz, Linie 4, heute. Sie können ihn bis 18 Uhr abholen. Haben Sie einen Ausweis?",
+          "partner": "Der Rucksack ist schwarz. Sie waren in der Linie 4. Wann können Sie ihn abholen?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "¿Puede repetir, por favor?",
           "expect": "Repeats the question in German, more simply.",
-          "partner": "Schwarz, Linie 4, heute. Abholen bis 18 Uhr. Ausweis?",
+          "partner": "Der Rucksack ist schwarz. Sie waren in der Linie 4. Wann können Sie ihn abholen?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Im Rucksack sind ein Laptop und eine Flasche.",
           "expect": "Confirms that the backpack is there.",
-          "partner": "Laptop und Flasche. Sie brauchen einen Ausweis, um ihn abzuholen.",
-          "problems": [],
+          "partner": "Sie brauchen einen Ausweis. Sie können den Rucksack heute bis 18 Uhr abholen. Wann möchten Sie kommen?",
+          "problems": [
+            "too-long (17/15)"
+          ],
           "unknown": []
         },
         {
           "learner": "Kann ich heute kommen?",
           "expect": "Says until 18 Uhr today and that an Ausweis is needed.",
-          "partner": "Ja, Sie können heute kommen. Bis 18 Uhr. Bringen Sie bitte Ihren Ausweis mit.",
+          "partner": "Ja, Sie können heute kommen. Bis 18 Uhr. Wann möchten Sie kommen?",
           "problems": [],
           "unknown": []
         }
@@ -359,6 +360,7 @@
           "partner": "Guten Abend, Frau Müller. Ich habe gestern keine Pakete erhalten. Vielleicht hat meine Tochter etwas angenommen. Darf ich kurz nachsehen?",
           "problems": [],
           "unknown": [
+            "Müller",
             "nachsehen"
           ]
         },
@@ -461,7 +463,10 @@
           "problems": [
             "too-long (37/35)"
           ],
-          "unknown": []
+          "unknown": [
+            "umfahren",
+            "umfahren"
+          ]
         },
         {
           "learner": "Bekomme ich mein Geld zurück? Wie viel Prozent?",

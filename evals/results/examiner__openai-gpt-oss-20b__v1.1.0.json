@@ -2,7 +2,7 @@
   "role": "examiner",
   "model": "openai/gpt-oss-20b",
   "promptVersion": "1.1.0",
-  "date": "2026-12-23",
+  "date": "2026-12-25",
   "sample": null,
   "metric": "within one band",
   "score": 0.9393939393939394,

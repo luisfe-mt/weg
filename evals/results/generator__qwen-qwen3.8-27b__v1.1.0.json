@@ -2,88 +2,97 @@
   "role": "generator",
   "model": "qwen/qwen3.8-27b",
   "promptVersion": "1.1.0",
-  "date": "2026-12-23",
+  "date": "2026-12-25",
   "sample": null,
   "metric": "texts at 95% known (with one retry)",
-  "score": 0.97,
+  "score": 0.95,
   "bar": 0.9,
   "pass": true,
   "limits": [],
   "items": 100,
   "invalid": 1,
   "extra": {
-    "first attempt": "78.0%"
+    "first attempt": "75.0%"
   },
   "failures": [
-    "lt-b1-003 (B1.1): 94.4% then 94.4%; unknown: begegnen, Unsicherheit, Beste, respektieren, loben, Atmosphäre, verbringen, fair",
-    "lt-b1-019 (B1.2): 90.3% then 90.3%; unknown: reformieren, Carsharing-Angebot, einführen, Stadtverwaltung, Straßenverkehr, Radverkehr, Luftqualität, überwachen",
-    "lt-b2-018 (B2.1): 0.0% then 0.0%; unknown: no text"
+    "lt-a1-014 (A1.2): 82.1% then 82.9%; unknown: aufräumen, sauber, öffnen, Tonne, Müll, raus",
+    "lt-b1-003 (B1.1): 93.6% then 93.6%; unknown: begegnen, Unsicherheit, Beste, respektieren, loben, Atmosphäre, verbringen, fair",
+    "lt-b1-019 (B1.2): 90.1% then 90.1%; unknown: reformieren, Carsharing-Angebot, einführen, Stadtverwaltung, Straßenverkehr, Radverkehr, Luftqualität, überwachen",
+    "lt-b2-018 (B2.1): 0.0% then 0.0%; unknown: no text",
+    "lt-c1-004 (C1.2): 94.0% then 94.0%; unknown: Klärung, Logik, zusenden"
   ],
   "records": [
     {
       "id": "lt-a1-001",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.961038961038961,
+        "share": 0.9615384615384616,
         "unknown": [
           "Ingenieur",
           "Arzt",
           "lieben"
         ],
-        "text": "Hallo! Ich heiße Anna. Ich bin Studentin. Ich habe eine kleine Familie. Mein Vater heißt Thomas. Er ist Ingenieur. Meine Mutter heißt Lisa. Sie ist Ärztin. Ich habe einen Bruder. Er heißt Ben. Er ist Student. Ich habe eine Schwester. Sie heißt Mia. Sie ist jung. Wir wohnen in Berlin. Wir haben ein Haus. Das Haus ist groß. Wir haben einen Hund. Er heißt Max. Max ist nett. Ich liebe meine Familie. Sie sind sehr wichtig für mich. Wir essen oft zusammen. Das ist schön."
+        "text": "Hallo! Ich heiße Anna. Ich bin Studentin. Ich habe eine kleine Familie. Mein Vater heißt Thomas. Er ist Ingenieur. Meine Mutter heißt Lisa. Sie ist Ärztin. Ich habe einen Bruder. Er heißt Ben. Er ist Student. Ich habe eine Schwester. Sie heißt Mia. Sie ist jung. Wir wohnen in Berlin. Wir haben ein Haus. Das Haus ist groß. Wir haben auch einen Hund. Er heißt Max. Max ist nett. Ich liebe meine Familie. Sie sind sehr wichtig für mich. Wir essen oft zusammen. Das ist schön."
       }
     },
     {
       "id": "lt-a1-002",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9629629629629629,
+        "share": 0.9809523809523809,
         "unknown": [
           "zweiundzwanzig",
-          "Müller",
-          "Schmied"
+          "einundzwanzig"
         ],
-        "text": "– Hallo! Wie heißt du?\n– Ich heiße Anna. Und du?\n– Ich bin Tom. Woher kommst du?\n– Ich komme aus Spanien. Und du?\n– Ich komme aus Deutschland. Wo wohnst du?\n– Ich wohne in Berlin. Und du?\n– Ich wohne in München. Was ist dein Beruf?\n– Ich bin Studentin. Und du?\n– Ich bin Student. Was studierst du?\n– Ich studiere Medizin. Und du?\n– Ich studiere Informatik. Wie alt bist du?\n– Ich bin zweiundzwanzig Jahre alt. Und du?\n– Ich bin zweiundzwanzig Jahre alt. Hast du eine Familie?\n– Ja, ich habe eine Schwester. Und du?\n– Ich habe einen Bruder. Wie ist dein Name?\n– Mein Name ist Anna Müller. Und du?\n– Mein Name ist Tom Schmidt. Freut mich!\n– Freut mich auch. Tschüss!"
+        "text": "– Hallo! Wie heißt du?\n– Ich heiße Anna. Und du?\n– Ich bin Tom. Woher kommst du?\n– Ich komme aus Spanien. Und du?\n– Ich komme aus Deutschland. Wo wohnst du?\n– Ich wohne in Berlin. Und du?\n– Ich wohne in München. Was ist dein Beruf?\n– Ich bin Studentin. Und du?\n– Ich bin Student. Was studierst du?\n– Ich studiere Medizin. Und du?\n– Ich studiere Informatik. Wie alt bist du?\n– Ich bin zweiundzwanzig Jahre alt. Und du?\n– Ich bin einundzwanzig Jahre alt. Hast du eine Familie?\n– Ja, ich habe eine Schwester. Und du?\n– Ich habe einen Bruder. Wie geht es dir?\n– Mir geht es gut. Und dir?\n– Mir geht es auch gut. Danke. Tschüss!"
       }
     },
     {
       "id": "lt-a1-003",
       "sublevel": "A1.1",
       "first": {
-        "share": 1,
-        "unknown": [],
-        "text": "Hallo Anna, wie geht es dir? Ich habe Hunger. Hast du Hunger? Ich esse Pizza. Du trinkst Wasser. Wir essen zusammen. Das ist gut. Ich mag Pizza. Du magst Suppe. Wir trinken Kaffee. Der Kaffee ist warm. Das Brot ist frisch. Ich habe Durst. Du hast Durst. Wir gehen in die Mensa. Wann? Um zwölf Uhr. Ja, das ist gut. Ich komme. Du kommst auch. Wir sehen uns. Tschüss."
+        "share": 0.9651162790697675,
+        "unknown": [
+          "bestellen",
+          "zahlen",
+          "Nachricht"
+        ],
+        "text": "Hallo Anna, wie geht es dir? Ich habe Hunger. Hast du Hunger? Ich esse Pizza. Du trinkst Wasser. Wir essen zusammen. Das ist gut. Ich mag Pizza. Du magst Salat. Wir trinken Kaffee. Der Kaffee ist warm. Der Preis ist gut. Ich habe Durst. Du hast Durst. Wir gehen zum Café. Das Café ist klein. Der Kellner ist nett. Wir bestellen Pizza und Salat. Das Essen ist lecker. Der Kaffee ist frisch. Wir zahlen mit Karte. Das ist einfach. Danke für die Nachricht. Bis morgen. Viele Grüße, Tom"
       }
     },
     {
       "id": "lt-a1-004",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9836065573770492,
+        "share": 0.9746835443037974,
         "unknown": [
+          "hellen",
           "froh"
         ],
-        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist neu und schön. Ich habe ein Zimmer. Das Zimmer ist groß. Ich habe einen Tisch und einen Stuhl. Der Tisch ist nicht klein. Ich habe auch einen Hund. Der Hund ist nett. Ich mag meinen Hund. Die Miete ist nicht teuer. Ich bin froh. Die Wohnung ist gemütlich. Ich wohne hier gern."
+        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist neu und sehr schön. Ich habe ein großes Zimmer. Das Zimmer ist hell. Ich habe einen Tisch und einen Stuhl. Der Tisch ist groß. Ich habe auch einen Hund. Der Hund ist klein und nett. Er heißt Max. Max ist nicht groß. Er ist nur klein. Ich bin sehr froh. Die Miete ist nicht teuer. Das ist gut. Ich wohne hier mit meiner Freundin. Sie heißt Anna. Wir sind zusammen. Das ist schön."
       }
     },
     {
       "id": "lt-a1-005",
       "sublevel": "A1.1",
       "first": {
-        "share": 1,
-        "unknown": [],
-        "text": "Hallo! Wir haben Zeit. Am Samstag spielen wir Fußball. Am Sonntag lesen wir Bücher. Wir sind in der Stadt. Das Wetter ist gut. Wir essen Pizza. Wir trinken Kaffee. Wir sind müde. Wir gehen nach Hause. Wir schlafen. Das ist schön. Wir freuen uns. Bis Samstag!"
+        "share": 0.9591836734693877,
+        "unknown": [
+          "Park",
+          "froh"
+        ],
+        "text": "Hallo! Wir haben Zeit. Am Samstag spielen wir Fußball. Am Sonntag lesen wir Bücher. Wir sind in der Stadt. Der Park ist schön. Wir essen Pizza. Wir trinken Kaffee. Das Wetter ist gut. Wir sind froh. Wir sehen viele Leute. Wir sind müde. Wir gehen nach Hause. Gute Nacht!"
       }
     },
     {
       "id": "lt-a1-006",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9887640449438202,
+        "share": 0.9859154929577465,
         "unknown": [
-          "zweiundzwanzig"
+          "aufstehen"
         ],
-        "text": "Guten Morgen! Ich stehe um sieben Uhr auf. Dann dusche ich. Um acht Uhr frühstücke ich. Ich esse Brot und trinke Kaffee. Um neun Uhr fahre ich zur Uni. Ich habe eine Vorlesung. Um zwölf Uhr esse ich in der Mensa. Ich esse Suppe. Um vierzehn Uhr habe ich eine Pause. Ich trinke Tee. Um sechzehn Uhr bin ich fertig. Ich gehe nach Hause. Um achtzehn Uhr koche ich. Ich esse mit meiner Familie. Um zwanzig Uhr lese ich ein Buch. Um zweiundzwanzig Uhr gehe ich schlafen. Gute Nacht!"
+        "text": "Guten Morgen! Ich stehe um sechs Uhr auf. Dann dusche ich. Um sieben Uhr frühstücke ich. Ich esse Brot und trinke Kaffee. Um acht Uhr fahre ich zur Uni. Ich habe eine Vorlesung. Um zwölf Uhr esse ich in der Mensa. Ich esse Suppe. Um vier Uhr bin ich fertig. Ich gehe nach Hause. Um sechs Uhr koche ich. Ich esse mit meiner Freundin. Um zehn Uhr gehe ich schlafen. Gute Nacht!"
       }
     },
     {
@@ -92,73 +101,66 @@
       "first": {
         "share": 1,
         "unknown": [],
-        "text": "– Hallo! Möchtest du Kaffee?\n– Ja, bitte. Und du?\n– Nein, danke. Ich trinke Wasser.\n– Hast du Hunger?\n– Ja, ich habe Hunger. Ich möchte ein Brötchen.\n– Gut. Ich möchte eine Pizza.\n– Ist das teuer?\n– Nein, es ist günstig.\n– Super. Wir essen zusammen."
+        "text": "– Hallo! Möchtest du Kaffee?\n– Ja, bitte. Und du?\n– Nein, danke. Ich trinke Wasser.\n– Hast du Hunger?\n– Ja, ich habe Hunger. Ich möchte ein Brötchen.\n– Hast du Durst?\n– Nein, ich habe keinen Durst.\n– Möchtest du ein Stück Kuchen?\n– Ja, sehr gern. Der Kuchen ist lecker.\n– Wir essen zusammen.\n– Super! Danke."
       }
     },
     {
       "id": "lt-a1-008",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9361702127659575,
+        "share": 0.9555555555555556,
         "unknown": [
-          "Müller",
           "froh",
           "bald"
         ],
-        "text": "Hallo Anna, wie geht es dir? Ich bin im Deutschkurs. Der Kurs ist sehr gut. Wir lernen viel. Die Lehrerin heißt Frau Müller. Sie ist nett. Wir sprechen und lesen. Ich habe ein Buch und ein Heft. Der Kurs beginnt um neun Uhr. Ich bin froh. Bis bald, Tom"
-      },
-      "retry": {
-        "share": 0.9791666666666666,
-        "unknown": [
-          "Schmied"
-        ],
-        "text": "Hallo Anna, wie geht es dir? Ich bin im Deutschkurs. Der Kurs ist sehr gut. Wir lernen viel. Die Lehrerin heißt Frau Schmidt. Sie ist nett. Wir sprechen und lesen. Ich habe ein Buch und ein Heft. Der Kurs beginnt um neun Uhr. Ich bin sehr gut. Bis morgen, Tom"
+        "text": "Hallo Anna, wie geht es dir? Ich bin im Deutschkurs. Der Kurs ist sehr gut. Wir lernen viel. Ich habe ein Buch und ein Heft. Der Lehrer ist nett. Wir sprechen Deutsch. Ich verstehe alles. Der Kurs beginnt um neun Uhr. Ich bin froh. Bis bald, Tom"
       }
     },
     {
       "id": "lt-a1-009",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9782608695652174,
+        "share": 0.98,
         "unknown": [
           "froh"
         ],
-        "text": "Ich habe zwei Freunde. Mein Freund heißt Tom. Er ist aus Spanien. Tom ist sehr nett. Wir sind zusammen in der Stadt. Wir trinken Kaffee. Mein Freund ist jung. Er studiert Informatik. Wir spielen Fußball. Das ist gut. Ich bin froh. Wir sind immer zusammen. Das ist schön."
+        "text": "Ich heiße Anna. Ich bin Studentin. Ich habe zwei Freunde. Mein Freund heißt Tom. Er ist aus Deutschland. Meine Freundin heißt Lisa. Sie ist aus Spanien. Wir sind zusammen. Wir sprechen Deutsch. Tom ist nett. Lisa ist auch nett. Wir essen Pizza. Wir trinken Kaffee. Das ist gut. Ich bin froh. Sie sind meine Familie."
       }
     },
     {
       "id": "lt-a1-010",
       "sublevel": "A1.1",
       "first": {
-        "share": 0.9775280898876404,
+        "share": 0.975,
         "unknown": [
-          "breit",
+          "Nähe",
           "froh"
         ],
-        "text": "Ich wohne in einer großen Stadt. Die Stadt hat viele Häuser und viele Straßen. Es gibt auch kleine Straßen. Die Straßen sind nicht breit. Ich habe eine Wohnung. Die Wohnung ist klein, aber sie ist schön. Ich habe zwei Zimmer. In der Stadt gibt es viele Menschen. Die Menschen sind nett. Ich gehe oft in die Stadt. Ich kaufe Brot und Käse. Der Supermarkt ist nah. Ich fahre mit dem Bus. Der Bus ist schnell. Ich bin müde. Ich gehe nach Hause. Ich bin froh. Die Stadt ist gut."
+        "text": "Ich wohne in Berlin. Berlin ist eine große Stadt. Die Stadt hat viele Menschen. Es gibt viele Häuser und viele Straßen. Die Häuser sind alt und neu. Ich habe eine kleine Wohnung. Die Wohnung ist gemütlich. Es gibt ein Café in der Nähe. Das Café ist offen. Ich trinke dort Kaffee. Der Kaffee ist gut. Ich fahre mit dem Bus zur Uni. Die Uni ist weit. Ich bin müde. Aber ich bin froh. Die Stadt ist schön. Ich mag die Stadt sehr."
       }
     },
     {
       "id": "lt-a1-011",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9795918367346939,
+        "share": 0.9508196721311475,
         "unknown": [
+          "grün",
+          "reden",
           "froh"
         ],
-        "text": "Gestern war Samstag. Das Wetter war schön. Ich hatte Zeit. Ich bin mit Anna in den Park gegangen. Wir haben Fußball gespielt. Das war toll. Dann sind wir nach Hause gegangen. Ich habe Pizza gegessen. Das war lecker. Ich war müde. Aber ich war froh. Es war ein guter Tag."
+        "text": "Gestern war das Wetter schön. Ich hatte Zeit. Ich bin mit Anna spazieren gegangen. Wir sind im Park gelaufen. Der Park war groß und grün. Wir haben viel geredet. Dann sind wir in ein Café gegangen. Wir haben Kaffee getrunken. Der Kaffee war gut. Anna hat ein Stück Kuchen gegessen. Der Kuchen war lecker. Wir waren sehr froh. Es war ein schöner Tag."
       }
     },
     {
       "id": "lt-a1-012",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9615384615384616,
+        "share": 0.975,
         "unknown": [
-          "Müller",
-          "Doktor"
+          "Müller"
         ],
-        "text": "– Guten Morgen, Herr Müller. Was fehlt Ihnen?\n– Ich habe Kopfschmerzen und Fieber.\n– Sie müssen heute zu Hause bleiben.\n– Kann ich morgen arbeiten?\n– Nein, Sie dürfen nicht arbeiten.\n– Ich muss eine Tablette nehmen.\n– Ja, das ist wichtig.\n– Ich muss auch viel Wasser trinken.\n– Sie können Tee trinken.\n– Danke, Frau Doktor.\n– Bitte. Gute Besserung!"
+        "text": "– Guten Morgen, Frau Müller.\n– Guten Morgen. Ich bin krank.\n– Was fehlt Ihnen?\n– Mein Kopf tut weh.\n– Haben Sie Fieber?\n– Ja, ich muss bleiben.\n– Sie können schlafen.\n– Ich muss Tabletten nehmen.\n– Bitte trinken Sie viel Wasser.\n– Danke. Ich muss gehen.\n– Gute Besserung!"
       }
     },
     {
@@ -167,76 +169,87 @@
       "first": {
         "share": 1,
         "unknown": [],
-        "text": "Hallo Anna, ich komme heute nicht. Der Bus ist kaputt. Ich muss mit dem Fahrrad fahren. Das ist schwer. Ich kann nicht schnell fahren. Bitte warte auf mich. Ich bin um 18 Uhr da. Tschüss, Max"
+        "text": "Hallo Anna, ich komme heute nicht mit dem Auto. Ich muss mit dem Bus fahren. Der Bus ist schnell. Ich kann um 8 Uhr kommen. Wir treffen uns am Bahnhof. Bitte warte auf mich. Ich habe ein Problem mit der Fahrkarte. Ich muss das Ticket kaufen. Es kostet fünf Euro. Ich bin pünktlich. Bis später, Tom"
       }
     },
     {
       "id": "lt-a1-014",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.875,
+        "share": 0.8205128205128205,
         "unknown": [
-          "dieser",
-          "Regel",
-          "sauber",
-          "wenn",
-          "räumen",
+          "aufräumen",
+          "wischen",
+          "öffnen",
           "Mülltonne",
-          "rausstellen",
-          "bewegen",
-          "Hilfe"
+          "Müll",
+          "raus",
+          "sauber"
         ],
-        "text": "Hallo zusammen! Bitte lesen Sie diese Regeln. Sie dürfen hier nicht rauchen. Sie sollen die Wohnung sauber halten. Bitte machen Sie das Fenster auf, wenn Sie duschen. Sie müssen die Miete am ersten Tag im Monat zahlen. Wir wollen zusammen kochen. Sie dürfen den Kühlschrank nicht voll stellen. Bitte räumen Sie die Küche auf. Sie sollen die Mülltonne am Samstag rausstellen. Wir dürfen die Möbel nicht bewegen. Bitte rufen Sie mich an, wenn etwas kaputt ist. Danke für Ihre Hilfe!"
+        "text": "Hallo zusammen! Bitte räumen die Küche auf. Die Tische sind voll. Bitte wischen Sie die Tische. Die Fenster sind zu. Bitte öffnen Sie die Fenster. Die Mülltonne ist voll. Bitte bringen Sie den Müll raus. Die Wohnung ist sauber. Danke!"
       },
       "retry": {
-        "share": 0.9583333333333334,
+        "share": 0.8292682926829268,
         "unknown": [
+          "aufräumen",
+          "sauber",
+          "öffnen",
+          "Tonne",
           "Müll",
-          "rausbringen",
-          "wenn"
+          "raus"
         ],
-        "text": "Hallo zusammen! Bitte lesen Sie das. Sie dürfen hier nicht rauchen. Sie sollen die Wohnung halten. Bitte machen Sie das Fenster auf. Sie müssen die Miete am ersten Tag im Monat zahlen. Wir wollen zusammen kochen. Sie dürfen den Kühlschrank nicht voll stellen. Bitte machen Sie die Küche frei. Sie sollen den Müll am Samstag rausbringen. Wir dürfen die Möbel nicht tragen. Bitte rufen Sie mich an, wenn etwas kaputt ist. Danke!"
+        "text": "Hallo zusammen! Bitte räumen Sie die Küche auf. Die Tische sind voll. Bitte machen Sie die Tische sauber. Die Fenster sind zu. Bitte öffnen Sie die Fenster. Die Tonne ist voll. Bitte bringen Sie den Müll raus. Die Wohnung ist sauber. Danke!"
       }
     },
     {
       "id": "lt-a1-015",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9833333333333333,
-        "unknown": [
-          "froh"
-        ],
-        "text": "Hallo Anna, wie geht es dir? Ich wohne jetzt in einer neuen Wohnung. Sie ist klein, aber sehr hell. Das Zimmer ist neben der Küche. Ich muss die Miete jeden Monat zahlen. Kannst du am Samstag kommen? Wir können zusammen die Möbel stellen. Die Wohnung ist in der Stadt, aber nicht laut. Ich bin sehr froh. Bitte schreib mir. Viele Grüße, Tom"
+        "share": 1,
+        "unknown": [],
+        "text": "Hallo Anna, wie geht es dir? Ich wohne jetzt in einer neuen Wohnung. Sie ist klein, aber sehr hell. Das Zimmer ist neben der Küche. Ich muss die Miete jeden Monat zahlen. Kannst du am Samstag kommen? Wir können zusammen die Möbel stellen. Die Wohnung ist in der Stadt, aber nicht laut. Ich freue mich auf dich. Viele Grüße, Tom"
       }
     },
     {
       "id": "lt-a1-016",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9878048780487805,
+        "share": 0.9230769230769231,
         "unknown": [
-          "Fahrt"
+          "weiterfahren",
+          "Büro",
+          "dritte",
+          "Stock",
+          "froh"
         ],
-        "text": "Ich wohne in einer kleinen Stadt. Meine Wohnung ist nah an der Uni. Jeden Morgen fahre ich mit dem Bus zur Uni. Der Bus hält an der Haltestelle vor meinem Haus. Ich steige ein und fahre durch die Stadt. Die Fahrt dauert etwa zwanzig Minuten. Ich sitze auf meinem Platz und lese ein Buch. Dann steige ich an der Ecke aus. Ich gehe zu Fuß zur Uni. Die Uni ist groß und schön. Ich komme pünktlich an. Das ist gut für mich."
+        "text": "Ich wohne in Berlin. Mein Haus ist groß. Ich fahre mit dem Bus zur Arbeit. Der Bus ist schnell. Ich steige an der Haltestelle ein. Die Haltestelle ist neben dem Park. Ich fahre durch die Stadt. Die Ampel ist rot. Ich warte. Dann fahre ich weiter. Ich komme um acht Uhr an. Mein Büro ist im dritten Stock. Ich bin müde, aber ich bin froh. Der Tag beginnt gut."
+      },
+      "retry": {
+        "share": 0.9538461538461539,
+        "unknown": [
+          "Arbeitsplatz",
+          "dritte",
+          "Stock"
+        ],
+        "text": "Ich wohne in Berlin. Mein Haus ist groß. Ich fahre mit dem Bus zur Arbeit. Der Bus ist schnell. Ich steige an der Haltestelle ein. Die Haltestelle ist neben dem Park. Ich fahre durch die Stadt. Die Ampel ist rot. Ich warte. Dann fahre ich. Ich komme um acht Uhr an. Mein Arbeitsplatz ist im dritten Stock. Ich bin müde, aber ich bin gut. Der Tag beginnt gut."
       }
     },
     {
       "id": "lt-a1-017",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9375,
+        "share": 0.9387755102040817,
         "unknown": [
           "Firma",
           "Chef",
-          "froh",
-          "glücklich"
+          "froh"
         ],
-        "text": "Gestern war ich in der Firma. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe viele Fragen gestellt. Der Chef hat mir alles erklärt. Es war ein guter Tag. Ich war sehr froh. Jetzt bin ich müde. Aber ich bin glücklich. Morgen arbeite ich wieder. Ich freue mich auf den neuen Tag."
+        "text": "Gestern war ich in der Firma. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe Fragen gestellt. Der Chef hat mir alles erklärt. Es war ein guter Tag. Ich bin müde, aber froh. Morgen arbeite ich wieder."
       },
       "retry": {
         "share": 1,
         "unknown": [],
-        "text": "Gestern war ich bei der Arbeit. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe viele Fragen gestellt. Der Mann hat mir alles erklärt. Es war ein guter Tag. Ich war sehr gut. Jetzt bin ich müde. Aber ich bin super. Morgen arbeite ich wieder. Ich freue mich auf den neuen Tag."
+        "text": "Gestern war ich bei der Arbeit. Ich hatte einen neuen Job. Um acht Uhr bin ich gekommen. Die Leute waren nett. Wir haben viel gesprochen. Ich habe Fragen gestellt. Der Mann hat mir alles erklärt. Es war ein guter Tag. Ich bin müde, aber gut. Morgen arbeite ich wieder."
       }
     },
     {
@@ -245,90 +258,97 @@
       "first": {
         "share": 1,
         "unknown": [],
-        "text": "– Hallo Anna. Wo wohnst du?\n– Ich wohne in der Stadt. Mein Haus ist klein.\n– Kannst du zu Fuß gehen?\n– Ja, ich kann. Der Weg ist kurz.\n– Muss du den Bus nehmen?\n– Nein, ich muss nicht. Ich fahre mit dem Fahrrad.\n– Das ist gut. Sei pünktlich!\n– Okay. Ich komme um acht Uhr.\n– Wo ist die Haltestelle?\n– Sie ist links. Geh geradeaus.\n– Danke. Bis später!"
+        "text": "– Hallo Anna. Wo wohnst du?\n– Ich wohne in der Stadt. Mein Haus ist klein.\n– Kannst du zu Fuß gehen?\n– Ja, ich kann. Der Weg ist kurz.\n– Muss du den Bus nehmen?\n– Nein, ich muss nicht. Ich fahre mit dem Fahrrad.\n– Das ist gut. Fahr langsam!\n– Danke. Ich komme um acht Uhr.\n– Wir treffen uns bei der Uni.\n– Okay. Bis später."
       }
     },
     {
       "id": "lt-a1-019",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9464285714285714,
+        "share": 0.9444444444444444,
         "unknown": [
           "anfangen",
           "aufräumen",
           "bald"
         ],
-        "text": "Hallo Anna, ich lade dich zu einem Fest ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 18 Uhr anfangen. Ich muss das Haus aufräumen. Kannst du helfen? Wir möchten Musik hören. Das ist wichtig. Ich freue mich sehr. Bitte antworte mir. Danke und bis bald."
+        "text": "Hallo Anna, ich lade dich ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 19 Uhr anfangen. Ich muss das Haus aufräumen. Kannst du helfen? Wir tanzen und spielen Musik. Es ist sehr schön. Ich freue mich auf dich. Bitte antworte mir. Danke und bis bald."
       },
       "retry": {
-        "share": 0.9824561403508771,
+        "share": 0.9818181818181818,
         "unknown": [
           "sauber"
         ],
-        "text": "Hallo Anna, ich lade dich zu einem Fest ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 18 Uhr starten. Ich muss das Haus sauber machen. Kannst du helfen? Wir möchten Musik hören. Das ist wichtig. Ich freue mich sehr. Bitte antworte mir. Danke und bis später."
+        "text": "Hallo Anna, ich lade dich ein. Wir feiern am Samstag. Wir wollen zusammen essen und trinken. Du darfst kommen. Bitte bringe Kuchen mit. Wir sollen um 19 Uhr beginnen. Ich muss das Haus sauber machen. Kannst du helfen? Wir tanzen und spielen Musik. Es ist sehr schön. Ich freue mich auf dich. Bitte antworte mir. Danke und bis später."
       }
     },
     {
       "id": "lt-a1-020",
       "sublevel": "A1.2",
       "first": {
-        "share": 0.9662921348314607,
+        "share": 0.9905660377358491,
         "unknown": [
-          "Pflanze",
-          "Lage",
-          "froh"
+          "öffnen"
         ],
-        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist hell und schön. Ich habe ein Zimmer und eine Küche. Die Küche ist klein, aber sie ist gemütlich. Ich kann dort kochen. Ich möchte einen Balkon. Ich brauche einen Platz für meine Pflanzen. Die Miete ist teuer, aber die Lage ist gut. Ich fahre mit dem Bus zur Uni. Das ist schnell und einfach. Ich lerne Deutsch. Ich muss viel lesen und schreiben. Ich bin müde, aber ich bin froh. Ich habe nette Mitbewohner. Wir essen zusammen. Das ist schön."
+        "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist hell und schön. Ich habe ein großes Zimmer. Das Zimmer ist gemütlich. Ich möchte hier bleiben. Ich kann hier gut schlafen. Ich muss die Miete zahlen. Die Miete ist nicht teuer. Ich brauche einen neuen Stuhl. Ich will den Stuhl kaufen. Ich darf nicht rauchen. Ich soll die Fenster öffnen. Das ist wichtig. Ich habe einen Freund. Er wohnt bei mir. Wir sind zusammen. Wir essen gern zusammen. Ich mag die Küche. Die Küche ist klein, aber gut. Ich koche oft. Ich trinke Kaffee. Der Kaffee ist heiß. Ich bin müde. Ich gehe ins Bett. Gute Nacht."
       }
     },
     {
       "id": "lt-a2-001",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9689119170984456,
+        "share": 0.975,
         "unknown": [
-          "besteigen",
-          "anstrengend",
-          "Luft",
           "froh",
-          "Plan",
-          "werden"
+          "erholen",
+          "glücklich"
         ],
-        "text": "Ich habe im Sommer nach Italien gereist. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Der Flug war schnell. Ich bin am Flughafen angekommen. Danach habe ich mein Gepäck geholt. Ich habe ein Taxi genommen. Das Hotel war sehr schön. Ich habe am Strand gelegen. Das Wasser war warm. Ich habe viel gegessen. Das Essen hat gut geschmeckt. Am zweiten Tag habe ich die Stadt besucht. Ich habe viele Sehenswürdigkeiten gesehen. Es war sehr schön. Am dritten Tag habe ich einen Berg bestiegen. Es war anstrengend, aber toll. Ich habe viele Fotos gemacht. Am letzten Tag habe ich meine Sachen gepackt. Ich habe das Hotel verlassen. Ich bin zum Flughafen gefahren. Der Flug nach Hause war lang. Ich habe das Fenster geöffnet. Die Luft war frisch. Ich habe meine Tante angerufen. Ich habe ihr von meiner Reise erzählt. Sie war sehr froh. Ich habe ihr ein Bild geschickt. Ich habe mich sehr gefreut. Die Reise war eine gute Erfahrung. Ich habe viel gelernt. Ich möchte bald wieder reisen. Vielleicht gehe ich nächstes Jahr an das Meer. Ich habe schon einen Plan. Ich werde das Hotel buchen. Ich freue mich sehr darauf."
+        "text": "Ich habe im Sommer nach Italien gereist. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Der Flug war schnell. Ich bin am Flughafen angekommen. Danach habe ich mein Gepäck geholt. Ich habe ein Taxi genommen. Das Hotel war schön. Ich habe am Strand gelegen. Das Wasser war warm. Ich habe viel gegessen. Das Essen hat geschmeckt. Ich habe Fotos gemacht. Meine Tante hat mich angerufen. Sie hat mich vermisst. Ich habe ihr von meinem Urlaub erzählt. Sie war froh. Am letzten Tag habe ich das Hotel verlassen. Ich habe den Flug zurück gebucht. Ich bin nach Hause geflogen. Es war ein schöner Urlaub. Ich habe mich gut erholt. Deshalb war ich sehr glücklich. Ich möchte bald wieder reisen."
       }
     },
     {
       "id": "lt-a2-002",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.989247311827957,
+        "share": 0.9753086419753086,
         "unknown": [
+          "Garten",
           "ob"
         ],
-        "text": "Hallo Anna, ich schreibe dir eine kurze E-Mail. Mein Bruder hat morgen Geburtstag. Wir planen eine kleine Feier in der Wohnung. Ich brauche deine Hilfe. Kannst du mir bitte ein Geschenk bringen? Mein Geschenk ist ein Buch. Das Buch ist sehr schön. Ich lade dich herzlich ein. Die Feier beginnt um 18 Uhr. Wir essen Kuchen und trinken Kaffee. Das Essen schmeckt immer gut. Bitte komm nicht allein. Nimm deine Schwester mit. Sie ist auch eingeladen. Wir freuen uns sehr auf dich. Sag mir, ob du kommen kannst. Ich warte auf deine Antwort. Viele Grüße, Tom"
+        "text": "Hallo Anna, ich schreibe dir eine kurze E-Mail. Ich plane eine kleine Feier für meinen Geburtstag. Es ist am Samstag. Ich lade dich gerne ein. Du kannst kommen. Ich brauche deine Hilfe. Kannst du mir helfen? Ich habe eine Idee. Wir grillen im Garten. Das ist schön. Ich kaufe das Fleisch. Du bringst die Getränke mit. Bitte bringe auch Kuchen mit. Das ist wichtig. Ich danke dir sehr. Ich freue mich auf dich. Sag mir, ob du kommst. Ich warte auf deine Antwort. Bis bald, Tom"
       }
     },
     {
       "id": "lt-a2-003",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9855072463768116,
+        "share": 0.9285714285714286,
         "unknown": [
-          "Büro"
+          "Büro",
+          "ruhen",
+          "Schlaf",
+          "ausruhen",
+          "krankgeschrieben"
         ],
-        "text": "– Hallo, ich bin erkältet.\n– Seit wann?\n– Seit drei Tagen.\n– Wo hast du das?\n– Im Büro.\n– Du solltest zu Hause bleiben.\n– Ich muss arbeiten.\n– Das ist schlecht für dich.\n– Ich habe Fieber.\n– Du solltest trinken.\n– Was soll ich trinken?\n– Tee oder Wasser.\n– Ich bin müde.\n– Du solltest schlafen.\n– Ich kann nicht schlafen.\n– Nimm eine Tablette.\n– Wo ist die Apotheke?\n– Hier in der Stadt.\n– Danke für die Hilfe.\n– Bitte. Gute Besserung."
+        "text": "– Hallo, ich bin erkältet.\n– Seit wann?\n– Seit drei Tagen.\n– Wo hast du das?\n– Im Büro.\n– Du solltest zu Hause bleiben.\n– Ich muss arbeiten.\n– Nein, du musst ruhen.\n– Ich bin müde.\n– Du solltest viel trinken.\n– Ich trinke Tee.\n– Gut. Und Schlaf?\n– Ich schlafe schlecht.\n– Du solltest früh ins Bett gehen.\n– Ich kann nicht.\n– Du musst dich ausruhen.\n– Ich bin krankgeschrieben.\n– Sehr gut. Bleib zu Hause.\n– Danke. Ich gehe jetzt.\n– Gute Besserung."
+      },
+      "retry": {
+        "share": 0.9726027397260274,
+        "unknown": [
+          "ausruhen",
+          "krankgeschrieben"
+        ],
+        "text": "– Hallo, ich bin erkältet.\n– Seit wann?\n– Seit drei Tagen.\n– Wo hast du das?\n– Im Haus.\n– Du solltest zu Hause bleiben.\n– Ich muss arbeiten.\n– Nein, du musst liegen.\n– Ich bin müde.\n– Du solltest viel trinken.\n– Ich trinke Tee.\n– Gut. Und wie geht es dir?\n– Ich schlafe schlecht.\n– Du solltest früh ins Bett gehen.\n– Ich kann nicht.\n– Du musst dich ausruhen.\n– Ich bin krankgeschrieben.\n– Sehr gut. Bleib zu Hause.\n– Danke. Ich gehe jetzt.\n– Gute Besserung."
       }
     },
     {
       "id": "lt-a2-004",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9609375,
+        "share": 0.9682539682539683,
         "unknown": [
           "Kissen",
           "Boden",
           "staubsauge",
-          "herunter",
           "froh"
         ],
         "text": "Ich wohne in einer kleinen Wohnung. Die Wohnung ist sehr schön. Mein Zimmer ist groß. Das Bett steht in der Mitte. Auf dem Bett liegen zwei Kissen. Der Teppich liegt auf dem Boden. Ich putze den Teppich jeden Tag. Die Schublade ist voll. Ich räume die Schublade auf. Das Messer liegt in der Schublade. Der Staubsauger steht in der Ecke. Ich staubsauge den Teppich. Das Geschirr ist in der Spülmaschine. Ich spüle das Geschirr. Die Spülmaschine ist voll. Ich öffne die Spülmaschine. Das Wasser ist heiß. Ich trage das Geschirr in die Küche. Die Küche ist klein. Der Kühlschrank steht an der Wand. Das WLAN funktioniert gut. Ich lade die App herunter. Das Passwort ist schwer. Ich vergesse das Passwort oft. Die Wohnung ist sauber. Ich bin froh."
@@ -338,77 +358,62 @@
       "id": "lt-a2-005",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9433962264150944,
+        "share": 0.9836065573770492,
         "unknown": [
-          "Kollege",
-          "froh",
-          "werden"
+          "Kollege"
         ],
-        "text": "Ich habe gestern lange gearbeitet. Der Chef hat mir die Aufgabe gegeben. Ich habe sie schnell gemacht. Danach habe ich den Kollegen angerufen. Er hat mir gedankt. Wir haben über das Projekt gesprochen. Es war schwierig, aber wir haben es gelöst. Ich bin müde, aber froh. Morgen habe ich frei. Ich werde schlafen."
-      },
-      "retry": {
-        "share": 0.9622641509433962,
-        "unknown": [
-          "Kollege",
-          "werden"
-        ],
-        "text": "Ich habe gestern lange gearbeitet. Der Chef hat mir die Aufgabe gegeben. Ich habe sie schnell gemacht. Danach habe ich den Kollegen angerufen. Er hat mir gedankt. Wir haben über das Projekt gesprochen. Es war schwierig, aber wir haben es gelöst. Ich bin müde, aber gut. Morgen habe ich frei. Ich werde schlafen."
+        "text": "Ich habe gestern lange gearbeitet. Der Chef hat mir die Aufgabe gegeben. Ich habe sie schnell gemacht. Danach habe ich den Kollegen angerufen. Er hat mir gedankt. Wir haben über die neue Stelle gesprochen. Es war eine gute Chance. Ich habe mich sehr gefreut. Morgen fahre ich in den Urlaub. Ich habe das Hotel gebucht. Ich freue mich auf den Strand."
       }
     },
     {
       "id": "lt-a2-006",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9285714285714286,
+        "share": 0.9296875,
         "unknown": [
           "Brandenburger",
-          "ausruhen",
-          "prüfen",
-          "fühlen",
-          "sich",
-          "beschließen",
-          "Plan",
+          "verdienen",
+          "froh",
+          "Pläne",
           "werden",
-          "dass",
+          "Energie",
+          "Angst",
           "optimistisch",
-          "umsetzen",
-          "vorbereiten",
-          "ordnen",
-          "entspannen",
+          "gespannt",
+          "Zuhause",
           "glücklich",
-          "stolz"
+          "Ankunft",
+          "zufrieden",
+          "stolz",
+          "anstrengend",
+          "dankbar",
+          "durchstarten"
         ],
-        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Brandenburger Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Am Abend habe ich mich ausgeruht. Ich war müde. Am nächsten Morgen habe ich meinen Stundenplan geprüft. Ich habe eine E-Mail geschrieben. Ich habe meinen Dozenten informiert. Er hat mir geantwortet. Ich habe mich gefreut. Die Situation war gut. Ich habe mich sicher gefühlt. Berlin ist eine große Stadt. Ich habe viele Menschen gesehen. Ich habe ein Foto gemacht. Ich habe es meiner Familie geschickt. Sie haben sich gefreut. Ich habe beschlossen, hier zu bleiben. Es ist eine gute Entscheidung. Ich habe viele Chancen. Ich möchte meine Erfahrung nutzen. Ich habe einen Plan. Ich werde hart arbeiten. Ich hoffe, dass alles gut wird. Ich bin optimistisch. Die Zukunft ist offen. Ich habe viele Ideen. Ich werde sie umsetzen. Ich bin bereit. Ich habe alles vorbereitet. Ich habe meine Sachen geordnet. Ich habe meine Notizen gemacht. Ich bin entspannt. Ich habe Spaß. Ich bin glücklich. Ich habe ein neues Leben begonnen. Es ist ein neuer Schritt. Ich bin stolz. Ich habe es geschafft. Ich habe mein Ziel erreicht. Ich bin angekommen."
+        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Brandenburger Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Jetzt wohne ich in einer WG. Meine Mitbewohner sind nett. Wir haben einen Putzplan. Ich muss die Küche putzen. Das ist nicht schwer. Ich habe auch einen Nebenjob. Ich arbeite in einem Geschäft. Der Chef ist freundlich. Ich verdiene genug Geld. Ich bin froh, hier zu sein. Berlin ist eine tolle Stadt. Ich habe viele Pläne. Ich möchte die Sehenswürdigkeiten sehen. Ich möchte auch Freunde finden. Das wird bestimmt gelingen. Ich habe viel Energie. Ich bin bereit für die Zukunft. Die Situation ist gut. Ich habe keine Angst. Ich bin optimistisch. Mein Leben beginnt neu. Ich bin gespannt, was passiert. Ich habe viele Ideen. Ich möchte alles erleben. Berlin ist mein neues Zuhause. Ich bin glücklich hier. Ich habe eine gute Erfahrung gemacht. Die Ankunft war erfolgreich. Ich bin zufrieden. Ich habe alles richtig gemacht. Ich bin stolz auf mich. Die Reise war anstrengend, aber schön. Ich habe viel gelernt. Ich bin dankbar. Ich habe eine neue Chance. Ich werde sie nutzen. Ich bin bereit. Ich starte durch. Berlin, ich komme. Ich bin da. Ich bin angekommen."
       },
       "retry": {
-        "share": 0.970954356846473,
+        "share": 0.9609375,
         "unknown": [
-          "fühlen",
-          "sich",
+          "froh",
           "werden",
-          "dass",
-          "froh"
+          "Sorge",
+          "gespannt",
+          "glücklich",
+          "Ankunft",
+          "zufrieden",
+          "stolz",
+          "dankbar"
         ],
-        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Am Abend habe ich geschlafen. Ich war müde. Am nächsten Morgen habe ich meinen Stundenplan geschaut. Ich habe eine E-Mail geschrieben. Ich habe meinen Dozenten informiert. Er hat mir geantwortet. Ich habe mich gefreut. Die Situation war gut. Ich habe mich sicher gefühlt. Berlin ist eine große Stadt. Ich habe viele Menschen gesehen. Ich habe ein Foto gemacht. Ich habe es meiner Familie geschickt. Sie haben sich gefreut. Ich habe entschieden, hier zu bleiben. Es ist eine gute Entscheidung. Ich habe viele Chancen. Ich möchte meine Erfahrung nutzen. Ich habe eine Idee. Ich werde hart arbeiten. Ich hoffe, dass alles gut wird. Ich bin froh. Die Zukunft ist offen. Ich habe viele Ideen. Ich werde sie machen. Ich bin bereit. Ich habe alles gemacht. Ich habe meine Sachen gelegt. Ich habe meine Notizen gemacht. Ich habe Spaß. Ich habe ein neues Leben begonnen. Es ist ein neuer Schritt. Ich habe es geschafft. Ich habe mein Ziel erreicht. Ich bin angekommen."
+        "text": "Am 15. Mai bin ich in Berlin angekommen. Zuvor habe ich meinen Koffer gepackt. Ich habe das Hotel gebucht. Es war nicht teuer. Am ersten Tag habe ich die Stadt besucht. Ich habe das Tor gesehen. Es ist sehr schön. Am zweiten Tag habe ich meine Tante besucht. Sie wohnt in einer Wohnung. Wir haben zusammen gegessen. Das Essen hat gut geschmeckt. Am dritten Tag habe ich den Flughafen verlassen. Ich habe ein Taxi genommen. Der Fahrer hat mir geholfen. Ich habe ihm gedankt. Jetzt wohne ich in einer WG. Meine Mitbewohner sind nett. Wir haben einen Putzplan. Ich muss die Küche putzen. Das ist nicht schwer. Ich habe auch einen Nebenjob. Ich arbeite in einem Geschäft. Der Chef ist freundlich. Ich habe genug Geld. Ich bin froh, hier zu sein. Berlin ist eine tolle Stadt. Ich habe viele Ideen. Ich möchte die Sehenswürdigkeiten sehen. Ich möchte auch Freunde finden. Das wird bestimmt gelingen. Ich habe viel Kraft. Ich bin bereit für die Zukunft. Die Situation ist gut. Ich habe keine Sorge. Ich bin positiv. Mein Leben beginnt neu. Ich bin gespannt, was passiert. Ich habe viele Ideen. Ich möchte alles erleben. Berlin ist mein neues Haus. Ich bin glücklich hier. Ich habe eine gute Erfahrung gemacht. Die Ankunft war erfolgreich. Ich bin zufrieden. Ich habe alles richtig gemacht. Ich bin stolz auf mich. Die Reise war hart, aber schön. Ich habe viel gelernt. Ich bin dankbar. Ich habe eine neue Chance. Ich werde sie nutzen. Ich bin bereit. Ich starte neu. Berlin, ich komme. Ich bin da. Ich bin angekommen."
       }
     },
     {
       "id": "lt-a2-007",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9344262295081968,
-        "unknown": [
-          "gültig",
-          "benutzen",
-          "Ruhe",
-          "anmelden"
-        ],
-        "text": "Liebe Mitbewohner, wir haben eine wichtige Sache. Der Putzplan ist ab dem 1. Mai gültig. Bitte spült euer Geschirr sofort. Der Staubsauger ist in der Küche. Bitte benutzt ihn nicht. Wir brauchen Ruhe. Der Vertrag endet am 30. Juni. Wir müssen uns anmelden. Das ist wichtig. Bitte schaut in die Notiz. Danke für eure Hilfe. Wir freuen uns auf den Sommer. Alles Gute."
-      },
-      "retry": {
         "share": 1,
         "unknown": [],
-        "text": "Liebe Mitbewohner, wir haben eine wichtige Sache. Der Putzplan ist ab dem 1. Mai da. Bitte spült euer Geschirr sofort. Der Staubsauger ist in der Küche. Bitte macht ihn nicht an. Wir brauchen Zeit. Der Vertrag endet am 30. Juni. Wir müssen das machen. Das ist wichtig. Bitte schaut in die Notiz. Danke für eure Hilfe. Wir freuen uns auf den Sommer. Alles Gute."
+        "text": "Liebe Mitbewohner, wir müssen den Putzplan ändern. Der erste Tag ist der 1. Mai. Du musst am 2. Mai die Küche putzen. Am 3. Mai ist die Wohnung frei. Bitte spüle das Geschirr sofort. Der Staubsauger ist in der Schublade. Wir brauchen Hilfe. Bitte rufe mich an. Danke für deine Unterstützung. Wir freuen uns auf den Sommer. Alles Gute."
       }
     },
     {
@@ -437,11 +442,13 @@
       "id": "lt-a2-010",
       "sublevel": "A2.1",
       "first": {
-        "share": 0.9875,
+        "share": 0.968421052631579,
         "unknown": [
-          "waschen"
+          "Holz",
+          "froh",
+          "lieben"
         ],
-        "text": "Meine Familie ist groß. Mein Vater hat ein neues Auto. Er fährt es gerne. Meine Mutter kocht ein warmes Essen. Das Essen schmeckt sehr gut. Ich helfe ihr in der Küche. Ich wasche das Geschirr. Meine Schwester ist jung. Sie hat ein kleines Zimmer. Sie spielt mit ihren Tieren. Mein Bruder studiert in Berlin. Er braucht viel Zeit für seine Klausur. Er ist oft müde. Wir treffen uns am Wochenende. Wir essen zusammen. Das ist schön. Ich liebe meine Familie sehr."
+        "text": "Ich habe eine kleine Familie. Mein Vater ist ein guter Mann. Er hat ein altes Auto. Das Auto ist sehr schön. Meine Mutter kocht gerne. Sie macht ein gutes Essen. Ich esse das Essen mit meiner Familie. Wir sitzen am Tisch. Der Tisch ist aus Holz. Meine Schwester ist jung. Sie hat ein neues Handy. Das Handy ist teuer. Ich schenke ihr ein Buch. Das Buch ist interessant. Wir lesen das Buch zusammen. Meine Eltern sind froh. Sie haben viel Zeit. Wir spielen oft zusammen. Das ist ein schöner Tag. Ich liebe meine Familie sehr."
       }
     },
     {
@@ -486,7 +493,7 @@
       "id": "lt-a2-014",
       "sublevel": "A2.2",
       "first": {
-        "share": 0.9439252336448598,
+        "share": 0.9433962264150944,
         "unknown": [
           "überraschen",
           "versprechen",
@@ -498,7 +505,7 @@
         "text": "Mein neuer Nachbar wohnt im dritten Stock. Er ist sehr laut. Ich bin nicht mehr zufrieden, weil er jeden Abend Musik macht. Ich rufe ihn an. Ich sage, dass er leise sein muss. Er ist überrascht. Er fühlt sich schlecht. Er verspricht, dass er sich ändert. Am nächsten Tag klingelt er bei mir. Er bringt mir ein Geschenk. Ich bin froh. Wir trinken zusammen Kaffee. Ich merke, dass er ein netter Mensch ist. Wir sprechen über die Wohnung. Er fragt, ob ich die Heizung regulieren kann. Ich sage, dass ich das nicht kann. Er lacht. Wir sind jetzt gute Freunde. Ich bin glücklich, dass ich ihn habe."
       },
       "retry": {
-        "share": 0.9626168224299065,
+        "share": 0.9622641509433962,
         "unknown": [
           "schockieren",
           "froh",
@@ -511,8 +518,9 @@
       "id": "lt-a2-015",
       "sublevel": "A2.2",
       "first": {
-        "share": 0.9428571428571428,
+        "share": 0.9285714285714286,
         "unknown": [
+          "Müller",
           "benutzen",
           "streiten",
           "Verständnis",
@@ -521,19 +529,20 @@
         "text": "Hallo Frau Müller, ich schreibe Ihnen, weil der Lärm im Treppenhaus mich stört. Ich weiß, dass Sie die Waschmaschine benutzen. Bitte machen Sie das nur, wenn es nicht zu laut ist. Ich bin müde und muss morgen früh arbeiten. Es ist wichtig, dass wir ruhig bleiben. Ich möchte nicht, dass wir streiten. Bitte achten Sie darauf, dass die Musik leise ist. Danke für Ihr Verständnis. Mit freundlichen Grüßen, Herr Schmidt"
       },
       "retry": {
-        "share": 0.971830985915493,
+        "share": 0.9577464788732394,
         "unknown": [
+          "Weber",
           "Ärger",
           "Schmied"
         ],
-        "text": "Hallo Frau Müller, ich schreibe Ihnen, weil der Lärm im Treppenhaus mich stört. Ich weiß, dass Sie die Waschmaschine nutzen. Bitte machen Sie das nur, wenn es nicht zu laut ist. Ich bin müde und muss morgen früh arbeiten. Es ist wichtig, dass wir ruhig bleiben. Ich möchte nicht, dass wir Ärger haben. Bitte achten Sie darauf, dass die Musik leise ist. Danke für Ihre Hilfe. Mit freundlichen Grüßen, Herr Schmidt"
+        "text": "Hallo Frau Weber, ich schreibe Ihnen, weil der Lärm im Treppenhaus mich stört. Ich weiß, dass Sie die Waschmaschine nutzen. Bitte machen Sie das nur, wenn es nicht zu laut ist. Ich bin müde und muss morgen früh arbeiten. Es ist wichtig, dass wir ruhig bleiben. Ich möchte nicht, dass wir Ärger haben. Bitte achten Sie darauf, dass die Musik leise ist. Danke für Ihre Hilfe. Mit freundlichen Grüßen, Herr Schmidt"
       }
     },
     {
       "id": "lt-a2-016",
       "sublevel": "A2.2",
       "first": {
-        "share": 0.9438202247191011,
+        "share": 0.9431818181818182,
         "unknown": [
           "froh",
           "nervös",
@@ -549,7 +558,7 @@
         "text": "Ich suche eine neue Arbeit. Ich bewerbe mich bei einem großen Konzern. Die Stelle ist dort sehr gut. Ich verdiene dort mehr Geld. Das ist besser als vorher. Ich bin sehr froh. Ich melde mich beim Bürgeramt an. Ich brauche eine Bescheinigung. Ich muss den Antrag unterschreiben. Ich gebe die Kopie ab. Die Mitarbeiterin hilft mir. Sie ist sehr nett. Ich vereinbare einen Termin. Ich warte auf den Bescheid. Das dauert manchmal lange. Ich bin etwas nervös. Aber ich habe Hoffnung. Ich will dort arbeiten. Die Kollegen sind freundlich. Ich fühle mich dort wohl. Ich lerne viel Neues. Die Arbeit ist interessant. Ich bin zufrieden. Das ist mein Ziel. Ich arbeite regelmäßig. Ich komme pünktlich. Ich mache meine Sache gut. Ich bin stolz. Ich genieße die Zeit. Das ist wichtig für mich. Ich bin dankbar. Ich habe Glück. Die Zukunft ist hell. Ich bin optimistisch. Ich freue mich. Das ist schön. Ich bin glücklich. Ich bin frei. Ich bin stark. Ich bin mutig. Ich bin klug. Ich bin gut. Ich bin hier. Ich bin da. Ich bin ich."
       },
       "retry": {
-        "share": 0.9935483870967742,
+        "share": 0.9934640522875817,
         "unknown": [
           "genießen"
         ],
@@ -585,13 +594,21 @@
       "id": "lt-a2-018",
       "sublevel": "A2.2",
       "first": {
-        "share": 0.9583333333333334,
+        "share": 0.9436619718309859,
         "unknown": [
           "Aufenthaltserlaubnis",
           "vorbereiten",
+          "vorliegen",
           "dankbar"
         ],
         "text": "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil meine Aufenthaltserlaubnis bald abläuft. Ich brauche eine Verlängerung, weil ich meine Studie noch nicht abgeschlossen habe. Ich habe alle Unterlagen vorbereitet. Ich möchte Sie höflich bitten, den Antrag zu prüfen. Ich würde gern einen Termin vereinbaren, wenn das möglich ist. Ich habe die Gebühr bereits auf mein Konto überwiesen. Die Bestätigung liegt vor. Ich bin sehr dankbar für Ihre Hilfe. Mit freundlichen Grüßen, Anna"
+      },
+      "retry": {
+        "share": 0.9859154929577465,
+        "unknown": [
+          "froh"
+        ],
+        "text": "Sehr geehrte Damen und Herren,\n\nich schreibe Ihnen, weil mein Visum bald abläuft. Ich brauche eine Verlängerung, weil ich meine Studie noch nicht abgeschlossen habe. Ich habe alle Unterlagen. Ich möchte Sie höflich bitten, den Antrag zu prüfen. Ich würde gern einen Termin vereinbaren, wenn das möglich ist. Ich habe die Gebühr bereits auf mein Konto überwiesen. Die Bestätigung ist da. Ich bin sehr froh für Ihre Hilfe. Mit freundlichen Grüßen, Anna"
       }
     },
     {
@@ -635,8 +652,9 @@
       "id": "lt-b1-002",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9802631578947368,
+        "share": 0.9733333333333334,
         "unknown": [
+          "kennenlernen",
           "integrieren",
           "neugierig",
           "gespannt"
@@ -648,7 +666,7 @@
       "id": "lt-b1-003",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9436619718309859,
+        "share": 0.9361702127659575,
         "unknown": [
           "begegnen",
           "Unsicherheit",
@@ -657,12 +675,13 @@
           "loben",
           "Atmosphäre",
           "verbringen",
-          "fair"
+          "fair",
+          "aussehen"
         ],
         "text": "Ich begann im Januar mit meiner neuen Arbeit. Die Firma, in der ich arbeite, ist sehr groß. Der Chef, dem ich täglich begegne, ist freundlich. Wegen des hohen Budgets, das wir haben, können wir viel lernen. Während der ersten Woche war ich sehr nervös. Trotz der Unsicherheit, die ich hatte, gab ich mein Bestes. Ich diskutierte mit meinem Kollegen, der sehr erfahren ist, über die Aufgaben. Die Besprechung, an der ich teilnahm, war wichtig. Ich erstellte einen Plan, der die Ziele klar beschrieb. Der Vorgesetzte, dessen Meinung ich respektiere, lobte meine Arbeit. Ich war glücklich, weil ich einen guten Eindruck machte. Die Atmosphäre, in der wir arbeiten, ist entspannt. Ich genieße die Zeit, die ich mit dem Team verbringe. Mein Gehalt, das ich monatlich erhalte, ist fair. Ich plane, meine Karriere langfristig auszubauen. Die Zukunft, die vor mir liegt, sieht gut aus."
       },
       "retry": {
-        "share": 0.9436619718309859,
+        "share": 0.9361702127659575,
         "unknown": [
           "begegnen",
           "Unsicherheit",
@@ -671,7 +690,8 @@
           "loben",
           "Atmosphäre",
           "verbringen",
-          "fair"
+          "fair",
+          "aussehen"
         ],
         "text": "Ich begann im Januar mit meiner neuen Arbeit. Die Firma, in der ich arbeite, ist sehr groß. Der Chef, dem ich täglich begegne, ist freundlich. Wegen des hohen Budgets, das wir haben, können wir viel lernen. Während der ersten Woche war ich sehr nervös. Trotz der Unsicherheit, die ich hatte, gab ich mein Bestes. Ich diskutierte mit meinem Kollegen, der sehr erfahren ist, über die Aufgaben. Die Besprechung, an der ich teilnahm, war wichtig. Ich erstellte einen Plan, der die Ziele klar beschrieb. Der Vorgesetzte, dessen Meinung ich respektiere, lobte meine Arbeit. Ich war glücklich, weil ich einen guten Eindruck machte. Die Atmosphäre, in der wir arbeiten, ist entspannt. Ich genieße die Zeit, die ich mit dem Team verbringe. Mein Gehalt, das ich monatlich erhalte, ist fair. Ich plane, meine Karriere langfristig auszubauen. Die Zukunft, die vor mir liegt, sieht gut aus."
       }
@@ -680,7 +700,7 @@
       "id": "lt-b1-004",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9714285714285714,
+        "share": 0.9712230215827338,
         "unknown": [
           "Abgas",
           "verschmutzen",
@@ -703,10 +723,10 @@
       "id": "lt-b1-006",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9617834394904459,
+        "share": 0.9615384615384616,
         "unknown": [
           "Neues",
-          "schalten",
+          "umschalten",
           "prägen",
           "Kommunikation",
           "froh",
@@ -719,8 +739,9 @@
       "id": "lt-b1-007",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9910714285714286,
+        "share": 0.9821428571428571,
         "unknown": [
+          "wegen",
           "Erinnerung"
         ],
         "text": "– Hallo! Kommst du zur Feier?\n– Ja, ich komme. Es ist eine große Feier im Garten.\n– Der Garten ist schön. Die Pflanze dort ist neu.\n– Ja, die Pflanze, die wir gestern gekauft haben, ist groß.\n– Wir haben wegen der Hitze eine Alternative gesucht.\n– Trotz der Kälte war die Stimmung gut.\n– Während des Essens haben wir viel diskutiert.\n– Die Gäste, die wir eingeladen haben, sind alle da.\n– Der Mann, dem ich den Becher gegeben habe, lacht.\n– Die Frau, mit der ich gesprochen habe, ist meine Nachbarin.\n– Wir genießen die Zeit. Es ist entspannt.\n– Die Dekoration, die wir erstellt haben, ist perfekt.\n– Alle freuen sich über die Einladung.\n– Es ist eine schöne Erinnerung für uns."
@@ -747,8 +768,9 @@
       "id": "lt-b1-009",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9914529914529915,
+        "share": 0.9829059829059829,
         "unknown": [
+          "Müller",
           "dankbar"
         ],
         "text": "Hallo Frau Müller, ich schreibe Ihnen, weil ich eine Frage habe. Ich studiere im dritten Semester. Mein Schwerpunkt ist Wirtschaft. Ich habe eine Idee für mein Praktikum. Ich möchte bei einer Firma arbeiten, die sich mit Umwelt beschäftigt. Die Firma ist in Berlin. Ich habe die Stelle auf der Homepage gesehen. Die Stelle ist sehr interessant. Ich denke, dass die Arbeit dort wichtig ist. Ich habe schon Erfahrung. Ich habe letztes Jahr ein Praktikum gemacht. Das war gut. Ich war dort sehr glücklich. Ich habe viel gelernt. Ich möchte diese Erfahrung fortsetzen. Ich werde nächste Woche anrufen. Ich werde mich bewerben. Ich brauche Ihre Hilfe. Können Sie mir einen Tipp geben? Ich bin Ihnen dankbar. Mit freundlichen Grüßen, Anna"
@@ -758,10 +780,11 @@
       "id": "lt-b1-010",
       "sublevel": "B1.1",
       "first": {
-        "share": 0.9801324503311258,
+        "share": 0.9733333333333334,
         "unknown": [
           "wunderschön",
           "begegnen",
+          "aussehen",
           "froh"
         ],
         "text": "Ich wohne in einem Haus, das in der Innenstadt steht. Die Wohnung, in der ich lebe, ist klein, aber sie ist gemütlich. Ich mag die Stadt, weil sie viel Leben hat. Der Park, in dem ich oft spazieren gehe, ist wunderschön. Dort sitzen viele Menschen, die ihre Zeit genießen. Ich fahre mit dem Bus, der mich zur Arbeit bringt. Die Fahrt, die ich jeden Tag mache, ist lang, aber ich höre Musik. Mein Chef, dem ich täglich begegne, ist sehr freundlich. Er gibt mir Aufgaben, die ich gerne mache. Ich habe Kollegen, mit denen ich oft diskutiere. Wir sprechen über Politik, die uns alle betrifft. Die Debatte, die wir führen, ist interessant. Ich lerne viel, weil ich offen bin. Die Stadt, in der ich wohne, verändert sich ständig. Neue Gebäude, die entstehen, sehen modern aus. Ich bin froh, dass ich hier lebe. Das Leben, das ich führe, ist einfach und gut."
@@ -771,9 +794,10 @@
       "id": "lt-b1-011",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.9824561403508771,
+        "share": 0.9642857142857143,
         "unknown": [
-          "senden"
+          "senden",
+          "Müller"
         ],
         "text": "Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle als Aushilfe. Ich bin flexibel und belastbar. Damit ich die Arbeit gut erledigen kann, bringe ich Teamfähigkeit mit. Falls Sie mich einstellen, arbeite ich zuverlässig. Ich würde mich freuen, wenn ich Sie im Vorstellungsgespräch überzeugen könnte. Bitte senden Sie mir eine Rückmeldung. Mit freundlichen Grüßen, Anna Müller"
       }
@@ -812,7 +836,7 @@
       "id": "lt-b1-013",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.9354838709677419,
+        "share": 0.9349593495934959,
         "unknown": [
           "messen",
           "beitragen",
@@ -826,7 +850,7 @@
         "text": "Viele Menschen sind stolz auf ihre Stadt. Die Luft wird täglich gemessen, damit die Werte stabil bleiben. Müll wird sortiert, indem jeder seinen Anteil beiträgt. Das ist selbstverständlich. Sobald der Frühling kommt, werden Bäume gepflanzt. Die Anwohner freuen sich über die grüne Umgebung. Viele Bürger engagieren sich ehrenamtlich. Sie sammeln Müll ein, falls er auf dem Boden liegt. So wird die Stadt sauberer. Die Bürgermeisterin lobt dieses Engagement. Es ist wichtig, dass wir zusammenarbeiten. Jeder kann helfen, indem er sparsam mit Wasser umgeht. Die Energie wird erneuerbar erzeugt. Das ist ein großer Fortschritt. Wir müssen die Natur schützen, damit sie überlebt. Die Zukunft wird besser, wenn wir heute handeln. Jeder Schritt zählt. Die Gemeinschaft wächst, indem sie sich austauscht. Das ist ein starkes Signal."
       },
       "retry": {
-        "share": 0.9838709677419355,
+        "share": 0.983739837398374,
         "unknown": [
           "setzen",
           "unterhalten"
@@ -850,8 +874,9 @@
       "id": "lt-b1-015",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.9658119658119658,
+        "share": 0.9572649572649573,
         "unknown": [
+          "Müller",
           "Arbeitsalltag",
           "Meeting",
           "zusammenarbeiten",
@@ -879,7 +904,7 @@
       "id": "lt-b1-017",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.991869918699187,
+        "share": 0.9917355371900827,
         "unknown": [
           "hilfreich"
         ],
@@ -905,7 +930,7 @@
       "id": "lt-b1-019",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.902834008097166,
+        "share": 0.9012178619756428,
         "unknown": [
           "reformieren",
           "Carsharing-Angebot",
@@ -931,6 +956,7 @@
           "Tendenz",
           "Mühe",
           "Anstrengung",
+          "auszahlen",
           "Belohnung",
           "spürbar",
           "Dankbarkeit",
@@ -974,7 +1000,7 @@
         "text": "Die Mobilität in unserer Stadt wird derzeit umfassend reformiert. Viele Pendler pendeln täglich zur Arbeit, was oft zu einem großen Stau führt. Um die Situation zu verbessern, wird ein neues Carsharing-Angebot eingeführt. Dieses Projekt wird von der Stadtverwaltung finanziert, sodass die Kosten für die Bürger sinken. Die Anwohner sind zufrieden, indem sie mehr Platz im Straßenverkehr haben. Außerdem wird der Radverkehr gefördert. Viele Menschen fahren jetzt mit dem Rad, weil es gesund und schnell ist. Die Zahl der Autos nimmt ab, was die Luftqualität verbessert. Es ist wichtig, dass die Regeln eingehalten werden. Die Polizei überwacht die Zonen, um die Sicherheit zu gewährleisten. Die neuen Stationen werden überall in der Stadt aufgebaut. Die Nutzung ist einfach und flexibel. Man kann das Rad jederzeit mieten. Die App ist sehr nützlich. Die Nutzer bewerten das Angebot positiv. Die Zufriedenheit steigt, da die Wege kürzer werden. Die Stadt plant weitere Maßnahmen. Die Finanzierung erfolgt über verschiedene Quellen. Die Umsetzung wird sorgfältig geplant. Die Bürger werden informiert. Die Kommunikation ist offen. Die Zusammenarbeit mit den Vereinen ist gut. Die Sportvereine nutzen die neuen Wege. Die Schülerin fährt auch mit dem Rad. Die Eltern sind stolz. Die Zukunft der Mobilität ist hell. Die Reform ist ein Erfolg. Die Stadt wird grüner. Die Luft wird sauberer. Die Menschen sind gesünder. Die Lebensqualität steigt. Die Stadt ist attraktiver. Die Besucher kommen gerne. Die Wirtschaft profitiert. Die Geschäfte verkaufen mehr. Die Stimmung ist gut. Die Stadt lebt. Die Mobilität ist modern. Die Technik hilft. Die Apps sind smart. Die Daten werden gesichert. Die Privatsphäre wird geschützt. Die Sicherheit ist hoch. Die Qualität ist gut. Die Preise sind fair. Die Angebote sind vielfältig. Die Auswahl ist groß. Die Entscheidung ist leicht. Die Nutzung ist einfach. Die Bedienung ist klar. Die Hilfe ist da. Die Beratung ist gut. Die Unterstützung ist stark. Die Gemeinschaft wächst. Die Stadt wird besser. Die Zukunft ist nah. Die Zeit ist jetzt. Die Chance ist da. Die Handlung ist klar. Die Tat folgt. Die Wirkung ist sichtbar. Die Veränderung ist real. Die Entwicklung ist positiv. Die Tendenz ist steigend. Die Prognose ist gut. Die Aussicht ist hell. Die Perspektive ist klar. Die Strategie ist stark. Die Methode ist gut. Die Technik ist neu. Die Lösung ist smart. Die Antwort ist klar. Die Frage ist beantwortet. Die Aufgabe ist erledigt. Die Arbeit ist getan. Die Mühe lohnt sich. Die Anstrengung zahlt sich aus. Die Belohnung ist groß. Die Freude ist echt. Die Zufriedenheit ist spürbar. Die Dankbarkeit ist da. Die Wertschätzung ist groß. Die Anerkennung ist verdient. Die Ehre ist hoch. Die Würde ist gewahrt. Die Freiheit ist gesichert. Die Gerechtigkeit ist da. Die Ordnung ist gut. Die Ruhe ist da. Die Harmonie ist spürbar. Die Balance ist gehalten. Die Mitte ist gefunden. Der Weg ist frei. Das Ziel ist erreicht. Die Reise ist beendet. Die Ankunft ist da. Die Heimat ist erreicht. Die Ruhe ist da. Die Entspannung ist spürbar. Die Erholung ist da. Die Kraft ist zurück. Die Energie ist da. Die Motivation ist hoch. Die Begeisterung ist groß. Die Leidenschaft ist da. Die Liebe ist spürbar. Die Verbundenheit ist stark. Die Gemeinschaft ist da. Die Familie ist zusammen. Die Freunde sind da. Die Nachbarn sind freundlich. Die Stadt ist schön. Die Natur ist da. Die Luft ist rein. Die Sonne scheint. Der Himmel ist blau. Die Vögel singen. Die Blumen blühen. Die Bäume wachsen. Die Erde ist grün. Die Welt ist schön. Das Leben ist gut. Die Zeit ist schön. Die Momente sind wertvoll. Die Erinnerungen sind da. Die Geschichten sind da. Die Lieder sind da. Die Musik ist da. Die Kunst ist da. Die Kultur ist da. Die Tradition ist da. Die Geschichte ist da. Die Zukunft ist da. Die Gegenwart ist da. Die Vergangenheit ist da. Die Zeit ist ewig. Die Ewigkeit ist da. Die Unendlichkeit ist da. Die Freiheit ist da. Die Liebe ist da. Die Hoffnung ist da. Der Glaube ist da. Die Kraft ist da. Die Stärke ist da. Die Mut ist da. Die Courage ist da. Die Tapferkeit ist da. Die Ehre ist da. Die Würde ist da. Die Menschlichkeit ist da. Die Güte ist da. Die Freundlichkeit ist da. Die Hilfsbereitschaft ist da. Die Großzügigkeit ist da. Die Offenheit ist da. Die Ehrlichkeit ist da. Die Aufrichtigkeit ist da. Die Treue ist da. Die Loyalität ist da. Die Verlässlichkeit ist da. Die Zuverlässigkeit ist da. Die Verantwortung ist da. Die Pflicht ist da. Die Ehre ist da. Die Ehre ist da."
       },
       "retry": {
-        "share": 0.902834008097166,
+        "share": 0.9012178619756428,
         "unknown": [
           "reformieren",
           "Carsharing-Angebot",
@@ -1000,6 +1026,7 @@
           "Tendenz",
           "Mühe",
           "Anstrengung",
+          "auszahlen",
           "Belohnung",
           "spürbar",
           "Dankbarkeit",
@@ -1047,9 +1074,10 @@
       "id": "lt-b1-020",
       "sublevel": "B1.2",
       "first": {
-        "share": 0.9859154929577465,
+        "share": 0.9714285714285714,
         "unknown": [
-          "senden"
+          "zusenden",
+          "Müller"
         ],
         "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, um mich für den Kurs anzumelden. Der Kurs soll am Montag beginnen. Ich möchte meine Deutschkenntnisse verbessern, um besser zu arbeiten. Es ist wichtig, dass die Teilnahme an der Prüfung möglich ist. Die Kosten wurden bereits besprochen. Ich brauche eine Bestätigung, damit ich den Termin einhalten kann. Bitte senden Sie mir die Unterlagen zu. Ich freue mich auf Ihre Antwort. Mit freundlichen Grüßen, Anna Müller"
       }
@@ -1058,7 +1086,7 @@
       "id": "lt-b2-001",
       "sublevel": "B2.1",
       "first": {
-        "share": 0.9558441558441558,
+        "share": 0.9557291666666666,
         "unknown": [
           "Aufwand",
           "logisch",
@@ -1154,7 +1182,7 @@
       "id": "lt-b2-004",
       "sublevel": "B2.2",
       "first": {
-        "share": 0.9885931558935361,
+        "share": 0.9885496183206107,
         "unknown": [
           "Vorjahr",
           "Lehre",
@@ -1167,9 +1195,10 @@
       "id": "lt-b2-005",
       "sublevel": "B2.1",
       "first": {
-        "share": 0.9253112033195021,
+        "share": 0.9227557411273486,
         "unknown": [
           "angemessen",
+          "angehören",
           "minimal",
           "Weiterleitung",
           "Berechtigung",
@@ -1202,8 +1231,9 @@
         "text": "Die Firma hat die Arbeitszeit geändert. Die Belegschaft muss sich anpassen. Viele Mitarbeiter sind überrascht. Der Betriebsrat hat die neue Regelung kommentiert. Er sagt, die Änderung sei fair. Die Arbeitnehmer müssen ihre Zeit besser planen. Es gibt weniger Überlastung. Der Zeitdruck ist geringer. Die Einarbeitung neuer Kollegen läuft ordentlich. Die Personalabteilung hat die Unterlagen aktualisiert. Die Stellenbeschreibung wurde angepasst. Die Anforderungsprofile sind klarer. Die Gehaltsvorstellungen werden besprochen. Die Verhandlungen verlaufen ruhig. Die Zufriedenheit steigt. Die Bezahlung ist angemessen. Die Gleitzeit wird genutzt. Die Schichtarbeit entfällt. Die Dienstreisen werden reduziert. Die Schulungen finden online statt. Die Weiterbildung ist wichtig. Die Fachkräfte bleiben motiviert. Die Teamleiter unterstützen die Belegschaft. Die Ansprechpartner sind erreichbar. Die Vertretung bei Abwesenheit funktioniert. Die Korrekturen werden schnell erledigt. Die Fehlermeldungen sind selten. Die Verzögerungen gehören der Vergangenheit an. Die Verschiebungen sind minimal. Die Mahnungen entfallen. Die Anliegen werden gehört. Die Unterlagen sind vollständig. Die Anrede ist höflich. Die Betreffzeile ist klar. Die Grußformel ist passend. Die Weiterleitung erfolgt umgehend. Die Erstattung ist geregelt. Das Einverständnis liegt vor. Die Verpflichtung ist klar. Die Berechtigung ist gegeben. Die Verpflichtung wird erfüllt. Die Hinweise sind nützlich. Der Besprechungsraum ist frei. Die Teilnehmerin ist pünktlich. Das Ergebnisprotokoll ist vollständig. Der Tagesordnungspunkt ist erledigt. Der Gesprächspartner ist freundlich. Die Vorgehensweise ist logisch. Der Zwischenstand ist gut. Der Verbesserungsvorschlag wird angenommen. Der Projektleiter ist zufrieden. Die Mitschrift ist sauber. Das Stichwort ist klar. Der Einwand wird geprüft. Die These ist stark. Das Gegenargument ist schwach. Die Kernaussage ist deutlich. Die Fragestellung ist relevant. Die Hypothese wird getestet. Die Theorie ist bekannt. Der Befund ist eindeutig. Die Schlussfolgerung ist logisch. Das Fazit ist positiv. Die Behauptung wird belegt. Der Beleg ist stark. Das Zitat ist korrekt. Die Fußnote ist vorhanden. Das Literaturverzeichnis ist vollständig. Der Fachbegriff ist definiert. Die Definition ist klar. Die Gegenposition wird gehört. Die Überzeugung ist stark. Die Argumentation ist logisch. Die Begründung ist nachvollziehbar. Der Widerspruch wird gelöst. Der Konsens ist erreicht. Der Streitpunkt ist geklärt. Der Redner ist eloquent. Die Redezeit ist eingehalten. Die Wortmeldung ist erlaubt. Die Einleitung ist spannend. Der Hauptteil ist informativ. Die Veranschaulichung ist hilfreich. Die Verdeutlichung ist klar. Die Hervorhebung ist wichtig. Die Erwähnung ist nötig. Die Anführung ist korrekt. Die Entgegnung ist fair. Die Erwiderung ist ruhig. Der Einwand wird geprüft. Die Bemängelung ist konstruktiv. Das Bedauern ist aufrichtig. Die Widerlegung ist stark. Die Schlussfolgerung ist logisch. Die Ableitung ist korrekt. Die Wiedergabe ist genau. Die Schilderung ist lebendig. Die Beurteilung ist fair. Das Abwägen ist sorgfältig. Die Gegenüberstellung ist klar. Die Andeutung ist subtil. Das Einräumen ist ehrlich. Das Zugeständnis ist fair. Die Bekräftigung ist stark. Die Ankündigung ist wichtig. Die Unterstreichung ist deutlich. Die Äußerung ist klar. Die Leugnung ist unnötig. Die Anmerkung ist hilfreich. Die Stellung ist klar. Die Tendenz ist positiv. Die Annahme ist richtig. Der Grundsatz ist wichtig. Der Gesichtspunkt ist relevant. Die Sichtweise ist breit. Die Gerechtigkeit wird gewahrt. Die Chancengleichheit ist gegeben. Die Einwanderer sind willkommen. Die Vielfalt ist wertvoll."
       },
       "retry": {
-        "share": 0.9772256728778468,
+        "share": 0.975,
         "unknown": [
+          "angehören",
           "Weiterleitung",
           "Berechtigung",
           "Erwähnung",
@@ -1242,8 +1272,9 @@
       "id": "lt-b2-007",
       "sublevel": "B2.3",
       "first": {
-        "share": 0.9663865546218487,
+        "share": 0.957983193277311,
         "unknown": [
+          "Müller",
           "Projektmanager",
           "IT-Branche",
           "Teamführung",
@@ -1295,7 +1326,7 @@
       "id": "lt-b2-011",
       "sublevel": "B2.2",
       "first": {
-        "share": 0.9642857142857143,
+        "share": 0.963963963963964,
         "unknown": [
           "ausgeschrieben",
           "Projektmanagement",
@@ -1330,7 +1361,7 @@
       "id": "lt-b2-013",
       "sublevel": "B2.1",
       "first": {
-        "share": 0.8982035928143712,
+        "share": 0.8978978978978979,
         "unknown": [
           "Lehre",
           "Digitalisierung",
@@ -1377,7 +1408,7 @@
       "id": "lt-b2-014",
       "sublevel": "B2.3",
       "first": {
-        "share": 0.9676898222940227,
+        "share": 0.9659090909090909,
         "unknown": [
           "Spaziergang",
           "unkonzentriert",
@@ -1385,6 +1416,7 @@
           "meiden",
           "Treppe",
           "Aufzug",
+          "auswirken",
           "Luxus",
           "Sorgfalt",
           "bereuen",
@@ -1406,9 +1438,10 @@
       "id": "lt-b2-015",
       "sublevel": "B2.2",
       "first": {
-        "share": 0.97165991902834,
+        "share": 0.9673469387755103,
         "unknown": [
           "Vorjahr",
+          "ansteigen",
           "Studiengebühr",
           "moderat",
           "verlässlich",
@@ -1423,9 +1456,10 @@
       "id": "lt-b2-016",
       "sublevel": "B2.1",
       "first": {
-        "share": 0.9868421052631579,
+        "share": 0.9736842105263158,
         "unknown": [
-          "dankbar"
+          "dankbar",
+          "Müller"
         ],
         "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, weil ich mit meinem neuen Laptop nicht zufrieden bin. Das Gerät ist leider defekt. Ich habe es gestern erhalten. Der Bildschirm zeigt nur schwarze Punkte. Ich habe es mehrfach neu gestartet. Es funktioniert nicht. Ich möchte den Laptop umtauschen. Oder ich möchte eine Erstattung. Bitte senden Sie mir eine Antwort. Ich hoffe, Sie können das Problem lösen. Ich bin Ihnen dankbar für Ihre Hilfe. Mit freundlichen Grüßen, Anna Müller"
       }
@@ -1466,7 +1500,7 @@
       "id": "lt-b2-020",
       "sublevel": "B2.1",
       "first": {
-        "share": 0.9047619047619048,
+        "share": 0.9041095890410958,
         "unknown": [
           "erlassen",
           "beschleunigen",
@@ -1494,7 +1528,7 @@
       "id": "lt-c1-001",
       "sublevel": "C1.1",
       "first": {
-        "share": 0.9714285714285714,
+        "share": 0.9712643678160919,
         "unknown": [
           "nachvollziehen",
           "Publikation",
@@ -1546,10 +1580,20 @@
       "id": "lt-c1-004",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9607843137254902,
+        "share": 0.94,
         "unknown": [
           "Klärung",
-          "Logik"
+          "Logik",
+          "zusenden"
+        ],
+        "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, um eine Klärung meiner Situation zu verlangen. Die aktuelle Verordnung ist mir unklar. Ich bitte um eine differenzierte Auskunft. Die Kosten sind beträchtlich. Ich verstehe die Logik nicht. Bitte senden Sie mir die Unterlagen zu. Ich warte auf Ihre Antwort. Mit freundlichen Grüßen, Max Mustermann"
+      },
+      "retry": {
+        "share": 0.94,
+        "unknown": [
+          "Klärung",
+          "Logik",
+          "zusenden"
         ],
         "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen, um eine Klärung meiner Situation zu verlangen. Die aktuelle Verordnung ist mir unklar. Ich bitte um eine differenzierte Auskunft. Die Kosten sind beträchtlich. Ich verstehe die Logik nicht. Bitte senden Sie mir die Unterlagen zu. Ich warte auf Ihre Antwort. Mit freundlichen Grüßen, Max Mustermann"
       }
@@ -1558,7 +1602,7 @@
       "id": "lt-c1-005",
       "sublevel": "C1.1",
       "first": {
-        "share": 0.9770992366412213,
+        "share": 0.9768339768339769,
         "unknown": [
           "vergehen",
           "Ewigkeit",
@@ -1586,7 +1630,7 @@
       "id": "lt-c1-007",
       "sublevel": "C1.1",
       "first": {
-        "share": 0.9516908212560387,
+        "share": 0.9466019417475728,
         "unknown": [
           "veraltet",
           "puristische",
@@ -1596,18 +1640,28 @@
           "begreifen",
           "bereichern",
           "Neues",
+          "abhängen",
           "Dynamik",
           "inspirieren"
         ],
         "text": "Die deutsche Sprache scheint sich allmählich zu verändern. Viele Wörter gelten als veraltet, während neue Begriffe sich rasch durchsetzen. Dieses Phänomen ist nicht neu, doch es wirkt heute besonders dynamisch. Sozusagen erleben wir eine Blüte der digitalen Kommunikation. Die Nutzung von Emojis und Abkürzungen ist zumeist akzeptiert, auch wenn puristische Kreise dies ablehnen. Es ist wichtig, die Differenz zwischen formeller und informeller Sprache zu verstehen. In der Wissenschaft muss man streng auf die Quellenkritik achten. Jeder Aufsatz sollte eine klare Kernthese enthalten, die schlüssig begründet ist. Die Argumentationskette muss nachvollziehbar sein, damit die Aussagekraft nicht leidet. Oft wird die Forschungslücke erst durch eine gründliche Literaturrecherche sichtbar. Man sollte die Primärquellen sorgfältig auswerten, um die Tragweite der Ergebnisse zu prüfen. Gleichwohl bleibt die Sprache ein lebendiges Wesen, das sich weiterentwickelt. Neue Wörter entstehen, alte verschwinden. Dieser Übergang ist natürlich und unvermeidbar. Wir müssen die Veränderungen hinnehmen und sie als Chance begreifen. Die Vielfalt der Ausdrücke bereichert unsere Kommunikation. Es ist hilfreich, die herkömmlichen Regeln zu kennen, aber auch offen für Neues zu sein. So bleibt die Sprache verständlich und zugleich kreativ. Die Zukunft der Sprache hängt von uns allen ab. Wir sind die Gestalter dieses Prozesses. Lassen wir uns von der Dynamik inspirieren und gestalten wir die Sprache mit."
+      },
+      "retry": {
+        "share": 0.9903381642512077,
+        "unknown": [
+          "Neues",
+          "inspirieren"
+        ],
+        "text": "Die deutsche Sprache scheint sich allmählich zu verändern. Viele Wörter gelten als alt, während neue Begriffe sich rasch durchsetzen. Dieses Phänomen ist nicht neu, doch es wirkt heute besonders dynamisch. Sozusagen erleben wir eine Blüte der digitalen Kommunikation. Die Nutzung von Emojis und Abkürzungen ist zumeist akzeptiert, auch wenn strenge Kreise dies ablehnen. Es ist wichtig, die Differenz zwischen offizieller und lockerer Sprache zu verstehen. In der Wissenschaft muss man streng auf die Quellenkritik achten. Jeder Aufsatz sollte eine klare Kernthese enthalten, die schlüssig begründet ist. Die Argumentationskette muss nachvollziehbar sein, damit die Aussagekraft nicht leidet. Oft wird die Forschungslücke erst durch eine gründliche Literaturrecherche sichtbar. Man sollte die Primärquellen sorgfältig auswerten, um die Tragweite der Ergebnisse zu prüfen. Gleichwohl bleibt die Sprache ein lebendiges Wesen, das sich weiterentwickelt. Neue Wörter entstehen, alte verschwinden. Dieser Übergang ist natürlich und klar. Wir müssen die Veränderungen hinnehmen und sie als Chance sehen. Die Vielfalt der Ausdrücke macht unsere Kommunikation reicher. Es ist hilfreich, die herkömmlichen Regeln zu kennen, aber auch offen für Neues zu sein. So bleibt die Sprache verständlich und zugleich kreativ. Die Zukunft der Sprache liegt in unseren Händen. Wir sind die Gestalter dieses Prozesses. Lassen wir uns von der Bewegung inspirieren und gestalten wir die Sprache mit."
       }
     },
     {
       "id": "lt-c1-008",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9831649831649831,
+        "share": 0.9455782312925171,
         "unknown": [
+          "Müller",
           "delegiert",
           "Aufforderung",
           "nicken",
@@ -1615,13 +1669,20 @@
           "respektieren"
         ],
         "text": "Herr Müller ist der neue Teamleiter. Er wirkt auf den ersten Blick sehr ruhig. Die Mitarbeiter sind überrascht. Sie erwarten viel Druck. Doch Herr Müller bleibt gelassen. Er spricht leise. Seine Worte sind klar. Er nutzt viel Ironie. Er sagt: „Das ist ja ein kleines Problem.“ Gemeint ist: Das ist ein gravierendes Hindernis. Die Mitarbeiter lernen schnell. Sie müssen zwischen den Zeilen lesen. Ein Unterton ist wichtig. Herr Müller unterstreicht nichts. Er deutet an. Er spielt an. Die Stimmung im Büro ist entspannt. Aber die Arbeitsbelastung ist hoch. Herr Müller delegiert Aufgaben. Er vertraut dem Team. Er stellt keine Zwischenfragen. Er wartet auf Ergebnisse. Die Dynamik im Büro verändert sich. Die Kollegen arbeiten zusammen. Sie kommunizieren offen. Herr Müller schweigt oft. Sein Schweigen hat Gewicht. Es ist kein Tadel. Es ist eine Aufforderung. Die Mitarbeiter fühlen sich frei. Sie entwickeln Lösungen. Herr Müller lobt selten. Ein kurzes Nicken genügt. Das ist ein starkes Zeichen. Er setzt Maßstäbe. Er bleibt auf Augenhöhe. Die Zusammenarbeit ist konstruktiv. Die Produktivität steigt. Die Stimmung ist gut. Herr Müller ist ein Vorbild. Er zeigt: Ruhe ist Kraft. Er ist kein lauter Chef. Er ist ein intelligenter Führer. Die Mitarbeiter respektieren ihn. Sie verstehen seine Art. Es ist eine neue Kultur. Sie ist leise. Sie ist wirksam. Herr Müller bleibt im Hintergrund. Er lässt das Team wirken. Das ist seine Strategie. Sie ist erfolgreich. Die Ergebnisse sind beeindruckend. Herr Müller ist zufrieden. Er lächelt selten. Aber er ist froh. Das Team ist stolz. Sie haben viel gelernt. Sie lesen die Zeichen. Sie verstehen die Ironie. Sie arbeiten besser. Herr Müller ist ein Meister. Er führt mit wenig Worten. Das ist seine Kunst. Sie ist einzigartig. Sie ist wirksam. Das Team wächst. Die Ziele werden erreicht. Herr Müller ist ein Gewinn. Für alle. Immer."
+      },
+      "retry": {
+        "share": 0.9625850340136054,
+        "unknown": [
+          "Weber"
+        ],
+        "text": "Herr Weber ist der neue Teamleiter. Er wirkt auf den ersten Blick sehr ruhig. Die Mitarbeiter sind überrascht. Sie erwarten viel Druck. Doch Herr Weber bleibt gelassen. Er spricht leise. Seine Worte sind klar. Er nutzt viel Ironie. Er sagt: „Das ist ja ein kleines Problem.“ Gemeint ist: Das ist ein gravierendes Hindernis. Die Mitarbeiter lernen schnell. Sie müssen zwischen den Zeilen lesen. Ein Unterton ist wichtig. Herr Weber unterstreicht nichts. Er deutet an. Er spielt an. Die Stimmung im Büro ist entspannt. Aber die Arbeitsbelastung ist hoch. Herr Weber verteilt Aufgaben. Er vertraut dem Team. Er stellt keine Zwischenfragen. Er wartet auf Ergebnisse. Die Dynamik im Büro verändert sich. Die Kollegen arbeiten zusammen. Sie kommunizieren offen. Herr Weber schweigt oft. Sein Schweigen hat Gewicht. Es ist kein Tadel. Es ist eine Bitte. Die Mitarbeiter fühlen sich frei. Sie entwickeln Lösungen. Herr Weber lobt selten. Ein kurzes Lächeln genügt. Das ist ein starkes Zeichen. Er setzt Maßstäbe. Er bleibt auf Augenhöhe. Die Zusammenarbeit ist konstruktiv. Die Produktivität steigt. Die Stimmung ist gut. Herr Weber ist ein Vorbild. Er zeigt: Ruhe ist Kraft. Er ist kein lauter Chef. Er ist ein intelligenter Leiter. Die Mitarbeiter schätzen ihn. Sie verstehen seine Art. Es ist eine neue Kultur. Sie ist leise. Sie ist wirksam. Herr Weber bleibt im Hintergrund. Er lässt das Team wirken. Das ist seine Strategie. Sie ist erfolgreich. Die Ergebnisse sind beeindruckend. Herr Weber ist zufrieden. Er lächelt selten. Aber er ist froh. Das Team ist stolz. Sie haben viel gelernt. Sie lesen die Zeichen. Sie verstehen die Ironie. Sie arbeiten besser. Herr Weber ist ein Meister. Er führt mit wenig Worten. Das ist seine Kunst. Sie ist einzigartig. Sie ist wirksam. Das Team wächst. Die Ziele werden erreicht. Herr Weber ist ein Gewinn. Für alle. Immer."
       }
     },
     {
       "id": "lt-c1-009",
       "sublevel": "C1.1",
       "first": {
-        "share": 0.9824561403508771,
+        "share": 0.9823943661971831,
         "unknown": [
           "Wohnprojekt",
           "Hit",
@@ -1634,9 +1695,10 @@
       "id": "lt-c1-010",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9895833333333334,
+        "share": 0.9789473684210527,
         "unknown": [
-          "dazulernen"
+          "dazulernen",
+          "Müller"
         ],
         "text": "Sehr geehrte Damen und Herren, ich bewerbe mich um die Stelle als Projektleiter. Wenngleich meine bisherige Erfahrung im Marketing liegt, bringe ich doch eine hohe Motivation mit. So unterschiedlich meine Aufgaben auch waren, habe ich stets Verantwortung übernommen. Mag der Wechsel auch groß erscheinen, bin ich überzeugt, dass ich schnell dazulernen werde. Ich möchte meine Fähigkeiten in Ihrem Team einbringen und die Weiterentwicklung unterstützen. Dabei ist es mir wichtig, auf Augenhöhe zu kommunizieren und ein Zeichen zu setzen. Ich freue mich auf ein persönliches Gespräch und stehe für Rückfragen gerne zur Verfügung. Mit freundlichen Grüßen, Anna Müller"
       }
@@ -1645,10 +1707,11 @@
       "id": "lt-c1-011",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9770992366412213,
+        "share": 0.9692307692307692,
         "unknown": [
           "Komplexität",
           "Medienkompetenz",
+          "abhängen",
           "anpacken"
         ],
         "text": "Die gesellschaftliche Dynamik ist derzeit enorm. Viele Bürger fühlen sich durch die politischen Entscheidungen verunsichert. Es ist zwingend, dass wir auf Augenhöhe kommunizieren. Wir dürfen die Komplexität der Themen nicht unterschätzen. Stattdessen sollten wir differenziert argumentieren. Ein konstruktiver Dialog ist die Basis für jede Lösung. Wir müssen die Interessen aller Gruppen einbeziehen. Sonst entsteht ein gravierender Interessenkonflikt. Die Medien spielen dabei eine zentrale Rolle. Sie können Meinungen prägen oder verfälschen. Deshalb ist Medienkompetenz so wichtig. Wir sollten kritisch hinterfragen, was wir lesen und hören. Nur so können wir uns ein eigenes Bild machen. Die Zukunft hängt von unserer Bereitschaft ab, zusammenzuarbeiten. Wir müssen anpacken und Verantwortung übernehmen. Jeder kann ein Zeichen setzen. Kleine Schritte führen oft zu großen Veränderungen. Lasst uns optimistisch in die Zukunft blicken. Gemeinsam können wir viel bewegen."
@@ -1702,7 +1765,7 @@
       "id": "lt-c1-015",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9370860927152318,
+        "share": 0.9351081530782029,
         "unknown": [
           "Inszenierung",
           "Präzision",
@@ -1712,6 +1775,7 @@
           "unvergesslich",
           "Ästhetik",
           "interpretieren",
+          "zusammenbringen",
           "Juwel",
           "Magnet",
           "Einheimischer",
@@ -1736,11 +1800,11 @@
         "text": "Die neue Oper in der Landeshauptstadt ist ein herausragendes Kunstwerk. Die Architektur ist vielseitig und beeindruckt jeden Besucher. Man spürt die Dynamik der Stadt. Die Inszenierung des Dramas war genial. Das Orchester spielte mit großer Präzision. Die Stimmung im Saal war elektrisierend. Viele Menschen kamen, um die Aufführung zu sehen. Die Kritik war überwiegend positiv. Einige fanden die Musik zu laut, andere zu leise. Die Regie war taktisch klug. Die Schauspieler zeigten viel Leidenschaft. Die Bühne war mit modernen Lichteffekten beleuchtet. Die Zuschauer klatschten begeistert. Es war ein unvergesslicher Abend. Die Kultur in dieser Stadt lebt. Man merkt, dass hier viel Wert auf Ästhetik gelegt wird. Die Oper zieht Menschen aus dem ganzen Land an. Sie ist ein Symbol für kulturelle Vielfalt. Die Stadtwerke unterstützen das Projekt finanziell. Die Zusammenarbeit mit lokalen Künstlern ist wichtig. So bleibt die Kunst lebendig und relevant. Die Zukunft der Oper sieht vielversprechend aus. Neue Stücke werden entwickelt. Alte Klassiker werden neu interpretiert. Die Mischung aus Alt und Neu funktioniert gut. Die Oper ist ein Ort der Begegnung. Hier treffen sich Menschen mit unterschiedlichen Hintergründen. Sie teilen ihre Leidenschaft für die Künste. Die Oper fördert den Dialog. Sie bringt Menschen zusammen. Sie schafft Gemeinschaft. Die Kultur ist ein wichtiger Teil des Stadtlebens. Sie gibt der Stadt ihr Gesicht. Die Oper ist ein Juwel. Sie strahlt über die Stadtgrenzen hinaus. Sie ist ein Magnet für Touristen. Sie ist ein Stolz für die Einheimischen. Die Oper ist mehr als nur ein Gebäude. Sie ist ein Erlebnis. Sie ist eine Erfahrung. Sie ist ein Moment der Stille und des Staunens. Sie ist ein Ort, an dem die Seele ruht. Die Oper ist ein Geschenk an die Stadt. Sie ist ein Versprechen für die Zukunft. Sie ist ein Zeichen der Hoffnung. Sie ist ein Beweis dafür, dass Kultur lebt. Sie ist ein Herzschlag der Stadt. Sie ist ein Atemzug der Kultur. Sie ist ein Funke der Inspiration. Sie ist ein Licht in der Dunkelheit. Sie ist ein Wegweiser in die Zukunft. Sie ist ein Anker in der Zeit. Sie ist ein Spiegel der Seele. Sie ist ein Fenster zur Welt. Sie ist ein Tor zur Freiheit. Sie ist ein Schlüssel zum Verständnis. Sie ist ein Brücke zwischen den Menschen. Sie ist ein Band der Verbundenheit. Sie ist ein Faden der Erinnerung. Sie ist ein Strahl der Hoffnung. Sie ist ein Funke der Kreativität. Sie ist ein Tropfen der Inspiration. Sie ist ein Atemzug der Freiheit. Sie ist ein Herzschlag der Kultur. Sie ist ein Licht der Hoffnung. Sie ist ein Weg in die Zukunft. Sie ist ein Schritt in die Freiheit. Sie ist ein Sprung in die Zukunft. Sie ist ein Flug in die Freiheit. Sie ist ein Tanz in der Freiheit. Sie ist ein Lied in der Freiheit. Sie ist ein Gedicht in der Freiheit. Sie ist ein Traum in der Freiheit. Sie ist ein Wunsch in der Freiheit. Sie ist ein Gebet in der Freiheit. Sie ist ein Dank in der Freiheit. Sie ist ein Gruß in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Augenzwinkern in der Freiheit. Sie ist ein Nicken in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Augenzwinkern in der Freiheit. Sie ist ein Nicken in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit."
       },
       "retry": {
-        "share": 0.9746543778801844,
+        "share": 0.9741784037558685,
         "unknown": [
-          "Sorgfalt",
           "Regie",
           "besondere",
+          "zusammenbringen",
           "Schatz",
           "Anziehungspunkt",
           "Puls",
@@ -1750,18 +1814,19 @@
           "Umarmung",
           "Kuss"
         ],
-        "text": "Die neue Oper in der Landeshauptstadt ist ein herausragendes Kunstwerk. Die Architektur ist vielseitig und beeindruckt jeden Besucher. Man spürt die Dynamik der Stadt. Die Aufführung des Dramas war genial. Das Orchester spielte mit großer Sorgfalt. Die Stimmung im Saal war intensiv. Viele Menschen kamen, um die Aufführung zu sehen. Die Kritik war überwiegend positiv. Einige fanden die Musik zu laut, andere zu leise. Die Regie war taktisch klug. Die Schauspieler zeigten viel Leidenschaft. Die Bühne war mit modernen Lichteffekten beleuchtet. Die Zuschauer zeigten ihren Beifall. Es war ein besonderer Abend. Die Kultur in dieser Stadt lebt. Man merkt, dass hier viel Wert auf Schönheit gelegt wird. Die Oper zieht Menschen aus dem ganzen Land an. Sie ist ein Symbol für kulturelle Vielfalt. Die Stadtwerke unterstützen das Projekt finanziell. Die Zusammenarbeit mit lokalen Künstlern ist wichtig. So bleibt die Kunst lebendig und relevant. Die Zukunft der Oper sieht vielversprechend aus. Neue Stücke werden entwickelt. Alte Klassiker werden neu gestaltet. Die Mischung aus Alt und Neu funktioniert gut. Die Oper ist ein Ort der Begegnung. Hier treffen sich Menschen mit unterschiedlichen Hintergründen. Sie teilen ihre Leidenschaft für die Künste. Die Oper fördert den Dialog. Sie bringt Menschen zusammen. Sie schafft Gemeinschaft. Die Kultur ist ein wichtiger Teil des Stadtlebens. Sie gibt der Stadt ihr Gesicht. Die Oper ist ein Schatz. Sie strahlt über die Stadtgrenzen hinaus. Sie ist ein Anziehungspunkt für Touristen. Sie ist ein Stolz für die Bewohner. Die Oper ist mehr als nur ein Gebäude. Sie ist ein Erlebnis. Sie ist eine Erfahrung. Sie ist ein Moment der Stille und des Erstaunens. Sie ist ein Ort, an dem die Seele ruht. Die Oper ist ein Geschenk an die Stadt. Sie ist ein Versprechen für die Zukunft. Sie ist ein Zeichen der Hoffnung. Sie ist ein Beweis dafür, dass Kultur lebt. Sie ist ein Puls der Stadt. Sie ist ein Atem der Kultur. Sie ist ein Funken der Kreativität. Sie ist ein Licht in der Nacht. Sie ist ein Weg in die Zukunft. Sie ist ein Schritt in die Freiheit. Sie ist ein Sprung in die Zukunft. Sie ist ein Flug in die Freiheit. Sie ist ein Tanz in der Freiheit. Sie ist ein Lied in der Freiheit. Sie ist ein Gedicht in der Freiheit. Sie ist ein Traum in der Freiheit. Sie ist ein Wunsch in der Freiheit. Sie ist ein Dank in der Freiheit. Sie ist ein Gruß in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit."
+        "text": "Die neue Oper in der Landeshauptstadt ist ein herausragendes Kunstwerk. Die Architektur ist vielseitig und beeindruckt jeden Besucher. Man spürt die Dynamik der Stadt. Das Drama war genial. Das Orchester spielte sehr gut. Die Stimmung im Saal war intensiv. Viele Menschen kamen, um die Aufführung zu sehen. Die Kritik war überwiegend positiv. Einige fanden die Musik zu laut, andere zu leise. Die Regie war taktisch klug. Die Schauspieler zeigten viel Leidenschaft. Die Bühne war mit modernen Lichteffekten beleuchtet. Die Zuschauer zeigten ihren Beifall. Es war ein besonderer Abend. Die Kultur in dieser Stadt lebt. Man merkt, dass hier viel Wert auf Gestaltung gelegt wird. Die Oper zieht Menschen aus dem ganzen Land an. Sie ist ein Symbol für kulturelle Vielfalt. Die Stadtwerke unterstützen das Projekt finanziell. Die Zusammenarbeit mit lokalen Künstlern ist wichtig. So bleibt die Kunst lebendig und relevant. Die Zukunft der Oper sieht vielversprechend aus. Neue Stücke werden entwickelt. Alte Klassiker werden neu gestaltet. Die Mischung aus Alt und Neu funktioniert gut. Die Oper ist ein Ort der Begegnung. Hier treffen sich Menschen mit unterschiedlichen Hintergründen. Sie teilen ihre Leidenschaft für die Künste. Die Oper fördert den Dialog. Sie bringt Menschen zusammen. Sie schafft Gemeinschaft. Die Kultur ist ein wichtiger Teil des Stadtlebens. Sie gibt der Stadt ihr Gesicht. Die Oper ist ein Schatz. Sie strahlt über die Stadtgrenzen hinaus. Sie ist ein Anziehungspunkt für Touristen. Sie ist ein Stolz für die Bewohner. Die Oper ist mehr als nur ein Gebäude. Sie ist ein Erlebnis. Sie ist eine Erfahrung. Sie ist ein Moment der Stille. Sie ist ein Ort, an dem die Seele ruht. Die Oper ist ein Geschenk an die Stadt. Sie ist ein Versprechen für die Zukunft. Sie ist ein Zeichen der Hoffnung. Sie ist ein Beweis dafür, dass Kultur lebt. Sie ist ein Puls der Stadt. Sie ist ein Atem der Kultur. Sie ist ein Funke der Kreativität. Sie ist ein Licht in der Nacht. Sie ist ein Weg in die Zukunft. Sie ist ein Schritt in die Freiheit. Sie ist ein Sprung in die Zukunft. Sie ist ein Flug in die Freiheit. Sie ist ein Tanz in der Freiheit. Sie ist ein Lied in der Freiheit. Sie ist ein Gedicht in der Freiheit. Sie ist ein Traum in der Freiheit. Sie ist ein Wunsch in der Freiheit. Sie ist ein Dank in der Freiheit. Sie ist ein Gruß in der Freiheit. Sie ist ein Lächeln in der Freiheit. Sie ist ein Winken in der Freiheit. Sie ist ein Händedruck in der Freiheit. Sie ist ein Umarmung in der Freiheit. Sie ist ein Kuss in der Freiheit."
       }
     },
     {
       "id": "lt-c1-016",
       "sublevel": "C1.1",
       "first": {
-        "share": 0.9666666666666667,
+        "share": 0.9555555555555556,
         "unknown": [
           "Studienorganisation",
           "Verwirrung",
-          "Erhalt"
+          "Erhalt",
+          "Müller"
         ],
         "text": "Sehr geehrte Damen und Herren, ich schreibe Ihnen diesbezüglich bezüglich meiner aktuellen Studienorganisation. Die aktuelle Situation ist für mich problematisch, da die Fristen sehr eng gesetzt sind. Ich bitte Sie höflich, die Abgabetermine für die Masterarbeit zu überprüfen. Es ist mir wichtig, dass die Vorgaben transparent und nachvollziehbar bleiben. Die bisherige Kommunikation war leider nicht ausreichend, was zu Verwirrung geführt hat. Ich erwarte eine klare Rückmeldung, um meine Planung anzupassen. Bitte bestätigen Sie den Erhalt dieses Schreibens. Ich danke Ihnen für Ihre Bemühungen und Ihre Zeit. Mit freundlichen Grüßen, Anna Müller"
       }
@@ -1770,7 +1835,7 @@
       "id": "lt-c1-017",
       "sublevel": "C1.2",
       "first": {
-        "share": 0.9619047619047619,
+        "share": 0.9615384615384616,
         "unknown": [
           "B",
           "Komfort",
