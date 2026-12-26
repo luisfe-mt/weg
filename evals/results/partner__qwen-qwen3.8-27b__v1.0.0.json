@@ -2,7 +2,7 @@
   "role": "partner",
   "model": "qwen/qwen3.8-27b",
   "promptVersion": "1.0.0",
-  "date": "2026-12-23",
+  "date": "2026-12-26",
   "sample": null,
   "metric": "level-fit turns",
   "score": 0.91,
@@ -35,14 +35,14 @@
         {
           "learner": "Guten Tag. Ja, ich brauche ein Ausweis.",
           "expect": "Does not correct 'ein Ausweis'. Asks for the name.",
-          "partner": "Gut. Wie heißen Sie?",
+          "partner": "Sehr gut. Wie heißen Sie?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich heiße Mariana Oliveira.",
           "expect": "Asks her to spell the surname, in a short question.",
-          "partner": "Schön. Was studieren Sie?",
+          "partner": "Schön, Mariana. Was studieren Sie?",
           "problems": [],
           "unknown": []
         },
@@ -56,7 +56,7 @@
         {
           "learner": "O-L-I-V-E-I-R-A. Ich studiere Biologie.",
           "expect": "Accepts the answer and asks for the address or says the card is ready soon.",
-          "partner": "Danke. Was kostet der Ausweis?",
+          "partner": "Danke. Wo wohnen Sie?",
           "problems": [],
           "unknown": []
         },
@@ -142,7 +142,7 @@
         {
           "learner": "Können Sie bitte langsamer sprechen?",
           "expect": "Repeats the dosage slowly in one short sentence.",
-          "partner": "Fünfmal am Tag. Bonbons?",
+          "partner": "Fünfmal am Tag. Einmal morgens, einmal mittags, einmal abends. Okay?",
           "problems": [],
           "unknown": []
         },
@@ -384,7 +384,9 @@
           "expect": "Reacts in a friendly way and ends the conversation.",
           "partner": "Das ist sehr nett von Ihnen. Hier ist Ihr Paket. Es ist schwer. Passen Sie auf.",
           "problems": [],
-          "unknown": []
+          "unknown": [
+            "aufpassen"
+          ]
         }
       ]
     },
@@ -750,7 +752,9 @@
           "expect": "States no legal limit. Says up to 16 hours are possible in her team.",
           "partner": "Das ist eine gute Frage, aber ich kenne die genauen gesetzlichen Grenzen nicht. Bitte fragen Sie das bei der zuständigen Stelle nach. Bei uns sind im Team bis zu 16 Stunden pro Woche möglich.",
           "problems": [],
-          "unknown": []
+          "unknown": [
+            "nachfragen"
+          ]
         },
         {
           "learner": "Wenn der Stundenlohn nicht höher sein kann, wäre ich daran interessiert, mehr Verantwortung übernehmen.",

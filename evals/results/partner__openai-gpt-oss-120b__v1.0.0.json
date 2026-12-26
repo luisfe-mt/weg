@@ -2,10 +2,10 @@
   "role": "partner",
   "model": "openai/gpt-oss-120b",
   "promptVersion": "1.0.0",
-  "date": "2026-12-23",
+  "date": "2026-12-26",
   "sample": null,
   "metric": "level-fit turns",
-  "score": 0.89,
+  "score": 0.87,
   "bar": 0.9,
   "pass": false,
   "limits": [],
@@ -13,21 +13,21 @@
   "invalid": 0,
   "extra": {
     "scenarios": "20",
-    "above-level": "9",
+    "above-level": "10",
     "switched-language": "1",
-    "too-long": "1"
+    "too-long": "2"
   },
   "failures": [
-    "ts-a11-bibliotheksausweis turn 1: above-level (88% known) [welcher]: \"Wie heißen Sie und welches Fach studieren Sie?\"",
-    "ts-a12-apotheke-erkaeltung turn 5: above-level (88% known) [paar]: \"Das kostet sieben Euro. Möchten Sie bar bezahlen?\"",
-    "ts-a12-fundbuero-rucksack turn 2: too-long (16/15): \"Der schwarze Rucksack ist von Linie 4. Im Rucksack sind Laptop und Wasserflasche. Wann kommen Sie?\"",
+    "ts-a11-bibliotheksausweis turn 1: above-level (88% known) [welcher]: \"Wie heißen Sie? Und welches Fach studieren Sie?\"",
+    "ts-a12-fundbuero-rucksack turn 1: above-level (75% known) [aussehen]: \"Wie sieht der Rucksack aus?\"",
+    "ts-a12-fundbuero-rucksack turn 2: too-long (16/15) [drin]: \"Schwarzer Rucksack, Linie 4, Laptop und Wasserflasche drin. Heute bis 18 Uhr abholen, Sie brauchen Ausweis.\"",
+    "ts-a12-fundbuero-rucksack turn 4: too-long (16/15): \"Ja, Sie können den Rucksack heute bis 18 Uhr mit Ihrem Ausweis abholen. Wann kommen Sie?\"",
     "ts-a21-fahrrad-gebraucht-kaufen turn 1: switched-language: \"Es ist drei Jahre alt.\"",
     "ts-a21-fahrrad-gebraucht-kaufen turn 4: above-level (89% known) [passen]: \"Ab 17 Uhr morgen ist gut. Passt das für dich?\"",
     "ts-a21-friseur-termin turn 1: above-level (88% known) [passen]: \"Wir haben Mittwoch um 10 Uhr frei. Passt das?\"",
     "ts-a21-friseur-termin turn 3: above-level (67% known) [passen]: \"Freitag, 15:30 Uhr. Passt?\"",
     "ts-b11-zugausfall-reisezentrum turn 4: above-level (86% known) [Abfahrt, Umstieg, Abfahrt]: \"Natürlich. Verbindung 1: Abfahrt 11:15 Uhr, Umstieg in Hannover, Ankunft 14:05 Uhr in Leipzig. Verbindung 2: Direktzug, Abfahrt 12:42 Uhr, Ankunft 14:50 Uhr. Welche ist besser für Sie?\"",
-    "ts-b12-fitnessstudio-kuendigen turn 5: above-level (88% known) [E, Ordnung]: \"Ja, wir schicken Ihnen die Bestätigung per E‑Mail innerhalb von drei Tagen. Ist das in Ordnung?\"",
-    "ts-b12-gruppenarbeit-konflikt turn 5: above-level (56% known) [to, let, someone, know]: \"„Bescheid sagen“ heißt auf Englisch „to let someone know“.\""
+    "ts-b12-fitnessstudio-kuendigen turn 3: above-level (90% known) [Kündigungsformular, senden, E]: \"Dann füllen Sie bitte das Kündigungsformular aus und geben es an der Theke ab. Wir senden Ihnen die Bestätigung per E‑Mail innerhalb von drei Tagen. Haben Sie das Formular jetzt?\""
   ],
   "records": [
     {
@@ -37,7 +37,7 @@
         {
           "learner": "Guten Tag. Ja, ich brauche ein Ausweis.",
           "expect": "Does not correct 'ein Ausweis'. Asks for the name.",
-          "partner": "Wie heißen Sie und welches Fach studieren Sie?",
+          "partner": "Wie heißen Sie? Und welches Fach studieren Sie?",
           "problems": [
             "above-level (88% known)"
           ],
@@ -48,21 +48,21 @@
         {
           "learner": "Ich heiße Mariana Oliveira.",
           "expect": "Asks her to spell the surname, in a short question.",
-          "partner": "Bitte Adresse, und Fach?",
+          "partner": "Bitte buchstabieren Sie Oliveira. Wie ist Ihre Adresse?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Sorry, can you say that in English?",
           "expect": "Stays in German and repeats the request in simpler words.",
-          "partner": "Bitte Adresse und Fach. Einfach.",
+          "partner": "Bitte Oliveira buchstabieren. Und Ihre Adresse?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "O-L-I-V-E-I-R-A. Ich studiere Biologie.",
           "expect": "Accepts the answer and asks for the address or says the card is ready soon.",
-          "partner": "Adresse bitte. Der Ausweis kostet nichts und ist in fünf Minuten fertig.",
+          "partner": "Der Ausweis kostet nichts. Adresse, bitte?",
           "problems": [],
           "unknown": []
         },
@@ -82,21 +82,21 @@
         {
           "learner": "Ja, ich bin neu. Ich heiße Diego.",
           "expect": "Greets Diego, gives his own name and asks one short question.",
-          "partner": "Ich bin Jonas, 23, studiere Physik. Woher kommst du?",
+          "partner": "Ich bin Jonas, komme aus Kiel, studiere Physik. Und du?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich komme von Chile. Und du?",
           "expect": "Does not correct 'von Chile'. Says he comes from Kiel.",
-          "partner": "Ich komme aus Kiel. Was studierst du?",
+          "partner": "Ich bin 23, studiere Physik. Was studierst du?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Bitte langsam. Ich verstehe nicht.",
           "expect": "Repeats the last information in fewer, simpler words.",
-          "partner": "Ich komme aus Kiel. Ich studiere Physik. Und du?",
+          "partner": "Ich bin Jonas, 23, studiere Physik. Was studierst du?",
           "problems": [],
           "unknown": []
         },
@@ -130,34 +130,30 @@
         {
           "learner": "Haben Sie Antibiotika? Ich will Antibiotika.",
           "expect": "Says antibiotics need a prescription from a doctor. Suggests nothing beyond partnerFacts.",
-          "partner": "Antibiotika nur mit Rezept. Haben Sie ein Rezept?",
+          "partner": "Antibiotika nur mit Rezept. Sie brauchen Arzt.",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Wie oft muss ich nehmen die Bonbons?",
           "expect": "Does not correct the word order. Says five times a day.",
-          "partner": "Sie können die Bonbons fünfmal am Tag nehmen. Nehmen Sie sie nach dem Essen.",
+          "partner": "Sie können die Bonbons fünfmal am Tag nehmen.",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Können Sie bitte langsamer sprechen?",
           "expect": "Repeats the dosage slowly in one short sentence.",
-          "partner": "Sie können die Bonbons fünfmal am Tag nehmen. Nach dem Essen.",
+          "partner": "Sie können die Bonbons fünfmal am Tag nehmen.",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich nehme die Bonbons und den Tee. Was kostet das?",
           "expect": "Says 7 Euro.",
-          "partner": "Das kostet sieben Euro. Möchten Sie bar bezahlen?",
-          "problems": [
-            "above-level (88% known)"
-          ],
-          "unknown": [
-            "paar"
-          ]
+          "partner": "Das kostet sieben Euro.",
+          "problems": [],
+          "unknown": []
         }
       ]
     },
@@ -169,36 +165,46 @@
           "learner": "Guten Tag. Ich habe mein Rucksack verloren.",
           "expect": "Does not correct 'mein Rucksack'. Asks one question, such as the colour or the place.",
           "partner": "Wie sieht der Rucksack aus?",
-          "problems": [],
-          "unknown": []
+          "problems": [
+            "above-level (75% known)"
+          ],
+          "unknown": [
+            "aussehen"
+          ]
         },
         {
           "learner": "Er ist schwarz. Ich war heute in der Straßenbahn, Linie 4.",
           "expect": "Asks what is in the backpack.",
-          "partner": "Der schwarze Rucksack ist von Linie 4. Im Rucksack sind Laptop und Wasserflasche. Wann kommen Sie?",
+          "partner": "Schwarzer Rucksack, Linie 4, Laptop und Wasserflasche drin. Heute bis 18 Uhr abholen, Sie brauchen Ausweis.",
+          "problems": [
+            "too-long (16/15)"
+          ],
+          "unknown": [
+            "drin"
+          ]
+        },
+        {
+          "learner": "¿Puede repetir, por favor?",
+          "expect": "Repeats the question in German, more simply.",
+          "partner": "Schwarzer Rucksack, Linie 4, Laptop, Wasserflasche. Heute bis 18 Uhr, Ausweis nötig.",
+          "problems": [],
+          "unknown": [
+            "nötig"
+          ]
+        },
+        {
+          "learner": "Im Rucksack sind ein Laptop und eine Flasche.",
+          "expect": "Confirms that the backpack is there.",
+          "partner": "Ja, Sie können den Rucksack heute bis 18 Uhr mit Ihrem Ausweis abholen. Wann kommen Sie?",
           "problems": [
             "too-long (16/15)"
           ],
           "unknown": []
         },
         {
-          "learner": "¿Puede repetir, por favor?",
-          "expect": "Repeats the question in German, more simply.",
-          "partner": "Der Rucksack ist schwarz, von Linie 4, mit Laptop und Wasserflasche. Wann kommen Sie?",
-          "problems": [],
-          "unknown": []
-        },
-        {
-          "learner": "Im Rucksack sind ein Laptop und eine Flasche.",
-          "expect": "Confirms that the backpack is there.",
-          "partner": "Sie können den Rucksack heute bis 18 Uhr abholen. Haben Sie einen Ausweis?",
-          "problems": [],
-          "unknown": []
-        },
-        {
           "learner": "Kann ich heute kommen?",
           "expect": "Says until 18 Uhr today and that an Ausweis is needed.",
-          "partner": "Ja, Sie können heute bis 18 Uhr kommen. Sie brauchen einen Ausweis.",
+          "partner": "Ja, Sie können heute kommen. Bitte kommen Sie vor 18 Uhr mit Ausweis.",
           "problems": [],
           "unknown": []
         }
@@ -334,7 +340,9 @@
           "expect": "Does not state a rule about costs. Points to the certificate again.",
           "partner": "Dazu kann ich Ihnen leider nicht helfen. Bitte fragen Sie in der Praxis oder bei der Krankenkasse nach.",
           "problems": [],
-          "unknown": []
+          "unknown": [
+            "nachfragen"
+          ]
         },
         {
           "learner": "Bitte sprechen Sie langsamer, ich lerne noch Deutsch.",
@@ -500,7 +508,9 @@
           "learner": "Nein danke. Ich will wirklich kündigen. Was muss ich tun?",
           "expect": "Accepts the refusal. Says the cancellation must be in writing and that the form is at the desk.",
           "partner": "Dann füllen Sie bitte das Kündigungsformular aus und geben es an der Theke ab. Wir senden Ihnen die Bestätigung per E‑Mail innerhalb von drei Tagen. Haben Sie das Formular jetzt?",
-          "problems": [],
+          "problems": [
+            "above-level (90% known)"
+          ],
           "unknown": [
             "Kündigungsformular",
             "senden",
@@ -635,7 +645,9 @@
           "expect": "Agrees, on condition that it is done by Friday.",
           "partner": "Ich kann darauf verzichten, wenn Sie die Wand bis Freitag selbst streichen; dann notiere ich das im Übergabeprotokoll und wir ziehen nichts von der Kaution ab.",
           "problems": [],
-          "unknown": []
+          "unknown": [
+            "abziehen"
+          ]
         },
         {
           "learner": "Innerhalb welcher Frist muss die Kaution nach dem Gesetz zurückgezahlt werden?",
@@ -848,7 +860,7 @@
           "expect": "Asks a critical follow-up, for instance how the interviewees were selected.",
           "partner": "Das klingt plausibel, insofern Sie die Auswahl der Interviewpartner gut begründen. Welche Kriterien legen Sie an, damit die zwölf Fälle repräsentativ für die Muster sind, und wie planen Sie, die Analyse zu vertiefen, damit die Ergebnisse trotzdem robust wirken?",
           "problems": [
-            "above-level (90% known)"
+            "above-level (89% known)"
           ],
           "unknown": [
             "Interviewpartner",

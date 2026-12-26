@@ -2,7 +2,7 @@
   "role": "generator",
   "model": "openai/gpt-oss-120b",
   "promptVersion": "1.1.0",
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "sample": null,
   "metric": "texts at 95% known (with one retry)",
   "score": 0.99,
