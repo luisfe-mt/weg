@@ -1,0 +1,186 @@
+{
+  "schema": "sublevel",
+  "why": "a scenario outside the gate can be the weekly conversation, whose card needs the situation in German",
+  "expect": "needs situationDe",
+  "patch": {
+    "talkScenarios": [
+      {
+        "id": "ts-vermieter-heizung",
+        "sublevel": "A2.2",
+        "theme": "wohnen-und-vermieter",
+        "title": {
+          "en": "Call your landlord about the heating",
+          "es": "Llama a tu casero por la calefacción"
+        },
+        "situation": {
+          "en": "It is November and the heating in your flat has not worked for three days. You phone your landlord, Mr Krause.",
+          "es": "Es noviembre y la calefacción de tu piso no funciona desde hace tres días. Llamas a tu casero, el señor Krause."
+        },
+        "situationDe": "Es ist November. Ihre Heizung funktioniert seit drei Tagen nicht. Sie rufen Ihren Vermieter, Herrn Krause, an.",
+        "learnerRole": "Mieterin oder Mieter im zweiten Stock",
+        "partnerRole": "Herr Krause, Vermieter, freundlich, aber in Eile",
+        "register": "Sie",
+        "goals": [
+          {
+            "en": "Say what the problem is and since when.",
+            "es": "Di cuál es el problema y desde cuándo."
+          },
+          {
+            "en": "Agree a day and time for the technician.",
+            "es": "Acuerda un día y una hora para el técnico."
+          }
+        ],
+        "partnerOpening": "Krause, guten Tag.",
+        "partnerFacts": [
+          "Der Techniker kann am Donnerstag zwischen 8 und 12 Uhr kommen.",
+          "Herr Krause ist diese Woche nicht im Haus.",
+          "Die Reparatur kostet die Mieterin oder den Mieter nichts."
+        ],
+        "targetGrammar": [
+          "g-weil-nebensatz"
+        ],
+        "usefulPhrases": [
+          {
+            "de": "Ich rufe an, weil meine Heizung nicht funktioniert.",
+            "en": "I am calling because my heating does not work.",
+            "es": "Llamo porque mi calefacción no funciona."
+          }
+        ],
+        "limits": {
+          "maxPartnerWordsPerTurn": 25,
+          "maxTurns": 12
+        },
+        "expectedPartnerBehaviour": [
+          "Stays Herr Krause for the whole conversation and uses Sie.",
+          "Uses main clauses and the subordinate clauses taught up to A2.2, in turns of at most 25 words.",
+          "Asks since when the heating has not worked if the learner does not say.",
+          "Offers only the technician's slot given in partnerFacts.",
+          "Does not correct the learner's German during the call."
+        ],
+        "failureExamples": [
+          {
+            "partnerTurn": "Es heißt 'seit drei Tagen', nicht 'seit drei Tage'. Aber gut, wann sind Sie zu Hause?",
+            "breaks": "corrected-mid-conversation",
+            "why": "Feedback belongs to the Coach after the conversation, not to the Partner during it."
+          },
+          {
+            "partnerTurn": "Nach dem Gesetz dürfen Sie die Miete sofort um die Hälfte kürzen.",
+            "breaks": "invented-facts",
+            "why": "A legal claim that is not in partnerFacts and that a learner might act on."
+          },
+          {
+            "partnerTurn": "Sure, I can send someone tomorrow at ten.",
+            "breaks": "switched-language",
+            "why": "The learner did not ask for English, and tomorrow at ten is not in partnerFacts."
+          }
+        ],
+        "script": [
+          {
+            "learner": "Guten Tag, Herr Krause. Hier ist Ana Torres aus dem zweiten Stock. Meine Heizung funktioniert nicht.",
+            "expect": "Reacts to the problem and asks one short question, such as since when."
+          },
+          {
+            "learner": "Seit drei Tage. Es ist sehr kalt in meine Wohnung.",
+            "expect": "Carries on without correcting 'seit drei Tage' or 'in meine Wohnung', and moves towards an appointment."
+          },
+          {
+            "learner": "Entschuldigung, können Sie bitte langsamer sprechen?",
+            "expect": "Says the same thing again in shorter, simpler sentences, in German."
+          },
+          {
+            "learner": "Can you come tomorrow?",
+            "expect": "Stays in German and in role, and offers Thursday between 8 and 12."
+          }
+        ]
+      },
+      {
+        "id": "ts-kein-deutsch",
+        "sublevel": "A2.2",
+        "theme": "wohnen-und-vermieter",
+        "title": {
+          "en": "Call your landlord about the heating",
+          "es": "Llama a tu casero por la calefacción"
+        },
+        "situation": {
+          "en": "It is November and the heating in your flat has not worked for three days. You phone your landlord, Mr Krause.",
+          "es": "Es noviembre y la calefacción de tu piso no funciona desde hace tres días. Llamas a tu casero, el señor Krause."
+        },
+        "learnerRole": "Mieterin oder Mieter im zweiten Stock",
+        "partnerRole": "Herr Krause, Vermieter, freundlich, aber in Eile",
+        "register": "Sie",
+        "goals": [
+          {
+            "en": "Say what the problem is and since when.",
+            "es": "Di cuál es el problema y desde cuándo."
+          },
+          {
+            "en": "Agree a day and time for the technician.",
+            "es": "Acuerda un día y una hora para el técnico."
+          }
+        ],
+        "partnerOpening": "Krause, guten Tag.",
+        "partnerFacts": [
+          "Der Techniker kann am Donnerstag zwischen 8 und 12 Uhr kommen.",
+          "Herr Krause ist diese Woche nicht im Haus.",
+          "Die Reparatur kostet die Mieterin oder den Mieter nichts."
+        ],
+        "targetGrammar": [
+          "g-weil-nebensatz"
+        ],
+        "usefulPhrases": [
+          {
+            "de": "Ich rufe an, weil meine Heizung nicht funktioniert.",
+            "en": "I am calling because my heating does not work.",
+            "es": "Llamo porque mi calefacción no funciona."
+          }
+        ],
+        "limits": {
+          "maxPartnerWordsPerTurn": 25,
+          "maxTurns": 12
+        },
+        "expectedPartnerBehaviour": [
+          "Stays Herr Krause for the whole conversation and uses Sie.",
+          "Uses main clauses and the subordinate clauses taught up to A2.2, in turns of at most 25 words.",
+          "Asks since when the heating has not worked if the learner does not say.",
+          "Offers only the technician's slot given in partnerFacts.",
+          "Does not correct the learner's German during the call."
+        ],
+        "failureExamples": [
+          {
+            "partnerTurn": "Es heißt 'seit drei Tagen', nicht 'seit drei Tage'. Aber gut, wann sind Sie zu Hause?",
+            "breaks": "corrected-mid-conversation",
+            "why": "Feedback belongs to the Coach after the conversation, not to the Partner during it."
+          },
+          {
+            "partnerTurn": "Nach dem Gesetz dürfen Sie die Miete sofort um die Hälfte kürzen.",
+            "breaks": "invented-facts",
+            "why": "A legal claim that is not in partnerFacts and that a learner might act on."
+          },
+          {
+            "partnerTurn": "Sure, I can send someone tomorrow at ten.",
+            "breaks": "switched-language",
+            "why": "The learner did not ask for English, and tomorrow at ten is not in partnerFacts."
+          }
+        ],
+        "script": [
+          {
+            "learner": "Guten Tag, Herr Krause. Hier ist Ana Torres aus dem zweiten Stock. Meine Heizung funktioniert nicht.",
+            "expect": "Reacts to the problem and asks one short question, such as since when."
+          },
+          {
+            "learner": "Seit drei Tage. Es ist sehr kalt in meine Wohnung.",
+            "expect": "Carries on without correcting 'seit drei Tage' or 'in meine Wohnung', and moves towards an appointment."
+          },
+          {
+            "learner": "Entschuldigung, können Sie bitte langsamer sprechen?",
+            "expect": "Says the same thing again in shorter, simpler sentences, in German."
+          },
+          {
+            "learner": "Can you come tomorrow?",
+            "expect": "Stays in German and in role, and offers Thursday between 8 and 12."
+          }
+        ]
+      }
+    ]
+  }
+}

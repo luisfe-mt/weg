@@ -115,6 +115,8 @@ export interface TalkScenario {
   theme?: string;
   title: Explanation;
   situation: Explanation;
+  /** German, for the weekly conversation card. */
+  situationDe?: string;
   learnerRole: string;
   partnerRole: string;
   register: "du" | "Sie";
@@ -207,6 +209,20 @@ export interface GateTest {
   passRule: { minTotalPercent: number; minPerSkillPercent: number };
   rubrics: Rubric[];
   tasks: GateTask[];
+}
+
+/** curriculum/shared/partner-card.json: the German the weekly conversation card says to the partner. */
+export interface PartnerCard {
+  $schema?: string;
+  teacherChecked: boolean;
+  title: string;
+  instruction: string;
+  yourRole: string;
+  otherRole: string;
+  register: Record<"du" | "Sie", string>;
+  otherTask: string;
+  opening: string;
+  facts: string;
 }
 
 /** A short exam-format task for the daily Write block. */
