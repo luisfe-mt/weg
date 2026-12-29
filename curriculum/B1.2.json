@@ -14546,7 +14546,7 @@
       ],
       "translations": {
         "en": [
-          "to honour"
+          "to honour (a person)"
         ],
         "es": [
           "honrar",
@@ -14636,9 +14636,9 @@
         ]
       },
       "example": {
-        "de": "Die Karten für das Konzert sind leider schon ausverkauft.",
-        "en": "Unfortunately the tickets for the concert are already sold out.",
-        "es": "Lamentablemente las entradas para el concierto ya están agotadas."
+        "de": "Die Karten für das Konzert wurden schon nach einer Stunde ausverkauft.",
+        "en": "The concert tickets sold out after just an hour.",
+        "es": "Las entradas para el concierto se agotaron en apenas una hora."
       },
       "sublevel": "B1.2",
       "frequencyRank": 3084
@@ -14786,9 +14786,9 @@
         ]
       },
       "example": {
-        "de": "Die Bundesstraße ist wegen Bauarbeiten eine Woche lang gesperrt.",
-        "en": "The federal highway is closed for a week because of roadworks.",
-        "es": "La carretera federal está cerrada una semana por obras."
+        "de": "Die Bundesstraße wird wegen Bauarbeiten eine Woche lang gesperrt.",
+        "en": "The federal highway will be closed for a week because of roadworks.",
+        "es": "La carretera federal se cerrará una semana por obras."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4195
@@ -15323,7 +15323,7 @@
       "translations": {
         "en": [
           "drive (that powers a machine)",
-          "motivation"
+          "motivation (inner drive)"
         ],
         "es": [
           "propulsión",
@@ -15358,7 +15358,7 @@
       "example": {
         "de": "Mit dem Semesterticket kann ich den Nahverkehr in der ganzen Region nutzen.",
         "en": "With the semester ticket I can use local public transport in the whole region.",
-        "es": "Con el abono del semestre puedo usar el transporte público en toda la región."
+        "es": "Con el pase del semestre puedo usar el transporte público en toda la región."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4802
@@ -15634,7 +15634,7 @@
         ],
         "es": [
           "homenaje",
-          "reconocimiento"
+          "reconocimiento (público a una persona)"
         ]
       },
       "example": {
@@ -15742,9 +15742,9 @@
         ]
       },
       "example": {
-        "de": "Der Reiz des Flohmarkts liegt darin, dass man Unerwartetes findet.",
-        "en": "The appeal of the flea market is that you find unexpected things.",
-        "es": "El atractivo del mercado de pulgas está en que uno encuentra cosas inesperadas."
+        "de": "Der Reiz des Flohmarkts ist, dass man dort oft Überraschungen findet.",
+        "en": "The appeal of the flea market is that you often find surprises there.",
+        "es": "El atractivo del mercado de pulgas es que allí uno suele encontrar sorpresas."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4999
@@ -15770,7 +15770,7 @@
           "to irritate"
         ],
         "es": [
-          "atraer",
+          "atraer (despertar las ganas)",
           "tentar",
           "irritar"
         ]
@@ -15795,11 +15795,11 @@
           "graphic"
         ],
         "es": [
-          "gráfico"
+          "gráfico (en forma de dibujo o diagrama)"
         ]
       },
       "example": {
-        "de": "Die Ergebnisse sind auf der letzten Folie grafisch dargestellt.",
+        "de": "Auf der letzten Folie werden die Ergebnisse grafisch dargestellt.",
         "en": "The results are shown graphically on the last slide.",
         "es": "Los resultados están representados de forma gráfica en la última diapositiva."
       },
@@ -16015,7 +16015,7 @@
         ],
         "es": [
           "grabación (de una clase)",
-          "anotación"
+          "anotación (registro escrito)"
         ]
       },
       "example": {
@@ -16088,8 +16088,8 @@
           "country road"
         ],
         "es": [
-          "carretera comarcal",
-          "carretera secundaria"
+          "carretera secundaria",
+          "carretera regional"
         ]
       },
       "example": {
@@ -16116,13 +16116,13 @@
         ],
         "es": [
           "iniciativa ciudadana",
-          "plataforma vecinal"
+          "grupo vecinal"
         ]
       },
       "example": {
         "de": "Eine Bürgerinitiative kämpft für mehr Radwege in der Innenstadt.",
         "en": "A citizens' initiative is campaigning for more cycle paths in the city centre.",
-        "es": "Una iniciativa ciudadana lucha por más carriles bici en el centro."
+        "es": "Una iniciativa ciudadana lucha por más ciclovías en el centro."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5431
@@ -16222,7 +16222,7 @@
           "genuine"
         ],
         "es": [
-          "auténtico"
+          "auténtico (fiel a uno mismo)"
         ]
       },
       "example": {
@@ -16300,7 +16300,7 @@
         ],
         "es": [
           "de bajo costo",
-          "rentable"
+          "rentable (que cuesta poco)"
         ]
       },
       "example": {
@@ -17072,11 +17072,11 @@
       "translations": {
         "en": [
           "to keep safe",
-          "to store"
+          "to store (documents, for later)"
         ],
         "es": [
           "guardar (para más tarde)",
-          "archivar"
+          "archivar (guardar para más tarde)"
         ]
       },
       "example": {
@@ -17164,7 +17164,7 @@
         ],
         "es": [
           "propagarse",
-          "extenderse"
+          "extenderse (una enfermedad o un incendio)"
         ]
       },
       "example": {
@@ -17343,9 +17343,9 @@
         ]
       },
       "example": {
-        "de": "Der Schlüssel ist beim Hausmeister hinterlegt.",
-        "en": "The key has been left with the caretaker.",
-        "es": "La llave está depositada con el conserje."
+        "de": "Ich habe den Schlüssel beim Hausmeister hinterlegt.",
+        "en": "I have left the key with the caretaker.",
+        "es": "Dejé la llave con el conserje."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6229
@@ -17502,7 +17502,7 @@
           "to connect (ideas, data)"
         ],
         "es": [
-          "vincular",
+          "vincular (ideas o datos)",
           "enlazar"
         ]
       },
@@ -17530,11 +17530,11 @@
       ],
       "translations": {
         "en": [
-          "to obtain",
-          "to procure"
+          "to obtain (get what you need)",
+          "to procure (for yourself)"
         ],
         "es": [
-          "procurarse",
+          "procurarse (algo que se necesita)",
           "agenciarse"
         ]
       },
@@ -17612,7 +17612,7 @@
         ],
         "es": [
           "enlace (de transporte)",
-          "acceso"
+          "acceso (a una red)"
         ]
       },
       "example": {
@@ -17635,11 +17635,11 @@
       "translations": {
         "en": [
           "order of magnitude",
-          "scale"
+          "scale (rough size of a number)"
         ],
         "es": [
           "orden de magnitud",
-          "escala"
+          "escala (tamaño aproximado)"
         ]
       },
       "example": {
@@ -17717,9 +17717,9 @@
         ]
       },
       "example": {
-        "de": "Ich finde es ungerecht, dass nur einige einen Zuschuss bekommen.",
-        "en": "I think it is unfair that only some people get a grant.",
-        "es": "Me parece injusto que solo algunos reciban una ayuda."
+        "de": "Nur einige bekommen einen Zuschuss, und das finde ich ungerecht.",
+        "en": "Only some people get a grant, and I think that is unfair.",
+        "es": "Solo algunos reciben una ayuda, y eso me parece injusto."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6399
@@ -17851,9 +17851,9 @@
         ]
       },
       "example": {
-        "de": "Wir haben einen Umweg gemacht, weil die Brücke gesperrt war.",
-        "en": "We made a detour because the bridge was closed.",
-        "es": "Dimos un rodeo porque el puente estaba cerrado."
+        "de": "Wir haben einen Umweg gemacht, weil die Stadt die Brücke gesperrt hatte.",
+        "en": "We made a detour because the city had closed the bridge.",
+        "es": "Dimos un rodeo porque la ciudad había cerrado el puente."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6469
@@ -17972,7 +17972,7 @@
       "translations": {
         "en": [
           "interplay",
-          "teamwork"
+          "teamwork (how parts work together)"
         ],
         "es": [
           "interacción",
@@ -18151,7 +18151,7 @@
         ],
         "es": [
           "fragmento",
-          "extracto"
+          "extracto (de una película o imagen)"
         ]
       },
       "example": {
@@ -18294,7 +18294,7 @@
       ],
       "translations": {
         "en": [
-          "on schedule",
+          "on schedule (as timetabled)",
           "according to plan"
         ],
         "es": [
@@ -18394,10 +18394,10 @@
       ],
       "translations": {
         "en": [
-          "academic"
+          "academic (university style)"
         ],
         "es": [
-          "académico"
+          "académico (propio de la universidad)"
         ]
       },
       "example": {
@@ -18467,7 +18467,7 @@
       ],
       "translations": {
         "en": [
-          "railway",
+          "railway (the rail system)",
           "railroad"
         ],
         "es": [
@@ -18583,9 +18583,9 @@
         ]
       },
       "example": {
-        "de": "Die Umleitung ist gut ausgeschildert.",
-        "en": "The diversion is well signposted.",
-        "es": "El desvío está bien señalizado."
+        "de": "Die Stadt hat die Umleitung gut ausgeschildert.",
+        "en": "The city has signposted the diversion well.",
+        "es": "La ciudad ha señalizado bien el desvío."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6781
@@ -18811,10 +18811,10 @@
       ],
       "translations": {
         "en": [
-          "coordination"
+          "coordination (organising tasks)"
         ],
         "es": [
-          "coordinación"
+          "coordinación (de tareas)"
         ]
       },
       "example": {
@@ -18861,7 +18861,7 @@
       ],
       "translations": {
         "en": [
-          "bonus"
+          "bonus (extra for a customer or employee)"
         ],
         "es": [
           "bonificación",
@@ -18887,11 +18887,11 @@
       ],
       "translations": {
         "en": [
-          "manual",
+          "manual (book)",
           "handbook"
         ],
         "es": [
-          "manual"
+          "manual (libro)"
         ]
       },
       "example": {
@@ -19028,7 +19028,7 @@
         ],
         "es": [
           "representar (en una imagen)",
-          "reproducir"
+          "reproducir (en una imagen)"
         ]
       },
       "example": {
@@ -19500,7 +19500,7 @@
           "showing solidarity"
         ],
         "es": [
-          "solidario"
+          "solidario (que apoya a otros)"
         ]
       },
       "example": {
@@ -19603,7 +19603,7 @@
       ],
       "translations": {
         "en": [
-          "layout"
+          "layout (of a page)"
         ],
         "es": [
           "diseño (de página)",
@@ -19863,7 +19863,7 @@
           "words written on something"
         ],
         "es": [
-          "letrero",
+          "letrero (el texto escrito)",
           "rótulo"
         ]
       },
@@ -20230,9 +20230,9 @@
         ]
       },
       "example": {
-        "de": "Im Sommer ist das Wohnheim nicht voll ausgelastet.",
-        "en": "In summer the hall of residence is not filled to capacity.",
-        "es": "En verano la residencia no está ocupada del todo."
+        "de": "Im Sommer können wir die Räume nicht voll auslasten.",
+        "en": "In summer we cannot use the rooms to full capacity.",
+        "es": "En verano no podemos aprovechar las salas al máximo."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7752
@@ -20324,7 +20324,7 @@
       "translations": {
         "en": [
           "change (of trains or buses)",
-          "switch"
+          "switch (from one thing to another)"
         ],
         "es": [
           "transbordo",
@@ -20503,11 +20503,11 @@
       ],
       "translations": {
         "en": [
-          "headquarters",
-          "head office"
+          "headquarters (main site)",
+          "head office (main site)"
         ],
         "es": [
-          "sede central"
+          "sede central (de una empresa)"
         ]
       },
       "example": {
@@ -20664,14 +20664,14 @@
           "shop window"
         ],
         "es": [
-          "escaparate",
-          "vitrina"
+          "vitrina",
+          "escaparate"
         ]
       },
       "example": {
         "de": "Im Schaufenster habe ich eine schöne Jacke gesehen.",
         "en": "I saw a nice jacket in the shop window.",
-        "es": "He visto una chaqueta bonita en el escaparate."
+        "es": "He visto una chaqueta bonita en la vitrina."
       },
       "sublevel": "B1.2",
       "frequencyRank": 8528
@@ -20690,8 +20690,8 @@
           "clearance sale"
         ],
         "es": [
-          "liquidación",
-          "rebajas por cierre"
+          "liquidación (venta de todo)",
+          "remate"
         ]
       },
       "example": {
@@ -20856,7 +20856,7 @@
         ],
         "es": [
           "pasar (el tiempo)",
-          "transcurrir"
+          "transcurrir (el tiempo)"
         ]
       },
       "example": {
@@ -21133,7 +21133,7 @@
       "translations": {
         "en": [
           "to travel there",
-          "to arrive"
+          "to arrive (from another place)"
         ],
         "es": [
           "llegar (de viaje)",
@@ -21162,7 +21162,7 @@
           "interruption"
         ],
         "es": [
-          "interrupción"
+          "interrupción (pausa no prevista)"
         ]
       },
       "example": {
@@ -21193,7 +21193,7 @@
       "example": {
         "de": "Im Verein helfe ich Teenagern bei den Hausaufgaben.",
         "en": "At the club I help teenagers with their homework.",
-        "es": "En la asociación ayudo a adolescentes con los deberes."
+        "es": "En la asociación ayudo a adolescentes con las tareas."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5673
@@ -21312,7 +21312,7 @@
       "translations": {
         "en": [
           "cloth",
-          "scarf"
+          "headscarf or neck cloth"
         ],
         "es": [
           "paño",
@@ -21442,9 +21442,9 @@
         ]
       },
       "example": {
-        "de": "Ich hasse es, früh aufzustehen.",
-        "en": "I hate getting up early.",
-        "es": "Odio levantarme temprano."
+        "de": "Ich hasse den Lärm in unserer Straße.",
+        "en": "I hate the noise in our street.",
+        "es": "Odio el ruido de nuestra calle."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5424
@@ -21486,11 +21486,11 @@
       ],
       "translations": {
         "en": [
-          "stop",
+          "stop (break in a journey)",
           "halt (in a journey or process)"
         ],
         "es": [
-          "parada",
+          "parada (alto en el camino)",
           "alto"
         ]
       },
@@ -21539,7 +21539,7 @@
       ],
       "translations": {
         "en": [
-          "to deduct",
+          "to deduct (from an amount)",
           "to subtract"
         ],
         "es": [
@@ -21598,9 +21598,9 @@
         ]
       },
       "example": {
-        "de": "Ist es moralisch richtig, so billige Kleidung zu kaufen?",
-        "en": "Is it morally right to buy such cheap clothes?",
-        "es": "¿Es moralmente correcto comprar ropa tan barata?"
+        "de": "Findest du so billige Kleidung moralisch richtig?",
+        "en": "Do you think such cheap clothes are morally right?",
+        "es": "¿Te parece moralmente correcta una ropa tan barata?"
       },
       "sublevel": "B1.2",
       "frequencyRank": 4765
@@ -21615,7 +21615,7 @@
           "evenly"
         ],
         "es": [
-          "uniforme",
+          "uniforme (regular)",
           "por igual"
         ]
       },
@@ -21657,11 +21657,11 @@
       ],
       "translations": {
         "en": [
-          "proper",
+          "proper (following the rules)",
           "in accordance with the rules"
         ],
         "es": [
-          "como es debido",
+          "como es debido (según las normas)",
           "reglamentario"
         ]
       },
@@ -21789,7 +21789,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "deliberate",
+          "deliberate (not by accident)",
           "on purpose"
         ],
         "es": [
@@ -21818,7 +21818,7 @@
         ]
       },
       "example": {
-        "de": "Das Schwimmbad ist ganzjährig geöffnet.",
+        "de": "Das Schwimmbad hat ganzjährig geöffnet.",
         "en": "The swimming pool is open all year round.",
         "es": "La piscina está abierta todo el año."
       },
@@ -21889,7 +21889,7 @@
       "example": {
         "de": "Wir treffen uns im Eingangsbereich der Bibliothek.",
         "en": "We will meet in the entrance area of the library.",
-        "es": "Quedamos en la entrada de la biblioteca."
+        "es": "Nos vemos en la entrada de la biblioteca."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6910
@@ -21911,7 +21911,7 @@
           "to top up"
         ],
         "es": [
-          "rellenar",
+          "rellenar (un recipiente)",
           "reponer"
         ]
       },
@@ -22051,7 +22051,7 @@
         ],
         "es": [
           "confuso",
-          "poco claro"
+          "poco claro (mal organizado)"
         ]
       },
       "example": {
@@ -22102,9 +22102,9 @@
         ]
       },
       "example": {
-        "de": "In der Prüfung sind keine Hilfsmittel erlaubt.",
-        "en": "No aids are allowed in the exam.",
-        "es": "En el examen no se permite ningún material de apoyo."
+        "de": "In der Prüfung darf man keine Hilfsmittel benutzen.",
+        "en": "You may not use any aids in the exam.",
+        "es": "En el examen no se puede usar ningún material de apoyo."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7082
