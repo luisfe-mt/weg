@@ -13768,7 +13768,7 @@
       "translations": {
         "en": [
           "odd (surprising and amusing)",
-          "curious"
+          "curious (strange)"
         ],
         "es": [
           "curioso (llamativo)"
@@ -13900,7 +13900,7 @@
           "prestigious"
         ],
         "es": [
-          "de renombre",
+          "de renombre (por su calidad)",
           "prestigioso"
         ]
       },
@@ -14901,7 +14901,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "structural",
+          "structural (of a building)",
           "relating to construction"
         ],
         "es": [
@@ -14997,11 +14997,11 @@
       "translations": {
         "en": [
           "restart",
-          "fresh start"
+          "fresh start (starting over)"
         ],
         "es": [
           "reinicio",
-          "nuevo comienzo"
+          "nuevo comienzo (volver a empezar)"
         ]
       },
       "example": {
@@ -15776,7 +15776,7 @@
           "to absorb (a blow or cost)"
         ],
         "es": [
-          "soportar",
+          "soportar (un golpe o una carga)",
           "superar",
           "asumir (un gasto)"
         ]
@@ -16348,11 +16348,11 @@
       "translations": {
         "en": [
           "initial situation",
-          "starting point"
+          "starting point (the situation at the start)"
         ],
         "es": [
           "situación inicial",
-          "punto de partida"
+          "punto de partida (la situación al empezar)"
         ]
       },
       "example": {
@@ -16913,10 +16913,10 @@
       "plural": null,
       "translations": {
         "en": [
-          "spread"
+          "spread (over an area)"
         ],
         "es": [
-          "propagación"
+          "propagación (extensión a más zonas)"
         ]
       },
       "example": {

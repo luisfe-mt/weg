@@ -80,6 +80,10 @@ export const TEXT = {
     en: "An answer you gave before is saved. Weg does not know yet whether the note about the mistake was saved. Wait a moment and try again. If you go on, it may still be saved.",
     es: "Una respuesta que diste antes está guardada. Weg todavía no sabe si se ha guardado la nota sobre el error. Espera un momento y vuelve a intentarlo. Si sigues, puede que se guarde igualmente.",
   },
+  clockSetBack: {
+    en: "Some words were last answered on a later date than this computer shows. If the date is wrong now, correct it before you go on. If it was wrong before and is right now, just go on: answering those words puts them right.",
+    es: "Algunas palabras se respondieron por última vez en una fecha posterior a la que marca este ordenador. Si la fecha está mal ahora, corrígela antes de seguir. Si estuvo mal antes y ahora está bien, sigue sin más: al responder esas palabras se arregla.",
+  },
   playFailed: { en: "The word could not be played.", es: "No se ha podido reproducir la palabra." },
 } satisfies Record<string, Explanation>;
 

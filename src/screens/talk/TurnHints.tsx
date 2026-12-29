@@ -23,6 +23,7 @@ interface TurnHintsProps {
   /** Nothing is played while the microphone is on. */
   micOn: boolean;
   onPlay(source: Recording | string): void;
+  askLabel?: string;
 }
 
 /**
@@ -42,6 +43,7 @@ function corrected(text: string, shown: readonly Correction[]): string {
 
 export function TurnHints(props: TurnHintsProps) {
   const { text, recording, sublevel, l1, services, scenarioWords, micOn, onPlay } = props;
+  const { askLabel = "Show hints for this turn" } = props;
   const [check, setCheck] = useState<Check>();
   const [busy, setBusy] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -91,7 +93,7 @@ export function TurnHints(props: TurnHintsProps) {
       <div className="flex flex-wrap gap-2">
         {again && (
           <Button variant="outline" className="focus-visible:ring-ring" aria-disabled={busy} onClick={() => void ask()}>
-            {check ? "Check again" : "Show hints for this turn"}
+            {check ? "Check again" : askLabel}
           </Button>
         )}
         {result && result.shown.length > 0 && !revealed && (
