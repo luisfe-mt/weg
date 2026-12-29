@@ -8,24 +8,19 @@
 //
 // Out: de-frequency.tsv  rank, lemma, count per million, parts of speech, noun genders, plurals
 //      de-forms.tsv      word form -> base word(s), for every form of a ranked lemma
-import { createHash } from "node:crypto";
 import { createReadStream, existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { createInterface } from "node:readline";
 import { fileURLToPath } from "node:url";
 import { createGunzip } from "node:zlib";
+import { checkInput, KAIKKI } from "./lib/kaikki.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = path.join(root, "data", "lemma");
 
-// Pinned inputs. A changed checksum means the source was republished: review
-// the diff of the output before committing it, then update the checksum here.
-const KAIKKI = {
-  url: "https://kaikki.org/dictionary/German/kaikki.org-dictionary-German.jsonl.gz",
-  file: path.join(root, ".cache", "kaikki", "kaikki.org-dictionary-German.jsonl.gz"),
-  sha256: "e16ea346863a1d0bc9e0533f83015b3847ec8b0a065ad2620b76a19bb005b520",
-};
+// Pinned inputs (Wiktionary: lib/kaikki.mjs). A changed checksum means the source was republished: review
+// the diff of the output before committing it, then update the checksum.
 // Two corpora, averaged. News alone ranks "Prozent" and "Polizei" too high and
 // has little everyday speech; the "typical" corpus is short everyday sentences
 // but almost no subordinate clauses ("weil" is rare in it). Each archive is
@@ -50,25 +45,6 @@ const SKIP_POS = new Set([
 // Entries in a form list that are labels of the table, not word forms.
 const SKIP_FORM_TAGS = new Set(["table-tags", "inflection-template", "class", "auxiliary", "alternative", "obsolete", "archaic"]);
 const WORD = /^\p{L}[\p{L}-]*$/u;
-
-function sha256(file) {
-  return new Promise((resolve, reject) => {
-    const hash = createHash("sha256");
-    createReadStream(file).on("data", (d) => hash.update(d)).on("end", () => resolve(hash.digest("hex"))).on("error", reject);
-  });
-}
-
-async function checkInput(src, file) {
-  if (!existsSync(file)) {
-    console.error(`Missing ${path.relative(root, file)}.\nDownload ${src.url} to that path and run again.`);
-    process.exit(1);
-  }
-  const got = await sha256(file);
-  if (got !== src.sha256) {
-    console.error(`${path.relative(root, file)}: checksum ${got} is not the pinned ${src.sha256}.`);
-    process.exit(1);
-  }
-}
 
 // ---- 1. Wiktionary: lemmas and their forms ---------------------------------
 const lemmaPos = new Map(); // lemma -> Set(pos)
