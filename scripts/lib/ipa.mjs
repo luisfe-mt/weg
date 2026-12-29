@@ -195,6 +195,23 @@ export const SHOWN_INSTEAD = {
   Dienstagabend: { ipa: "[ˌdiːnstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
   Donnerstagabend: { ipa: "[ˌdɔnɐstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
   Sonntagabend: { ipa: "[ˌzɔntaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  // the first line would mislead
+  nichts: { ipa: "[nɪçt͡s]", why: "the first line is the colloquial \"nix\"" },
+  besonders: { ipa: "[bəˈzɔndɐs]", why: "the first line is southern" },
+  regnen: { ipa: "/ˈʁeː.ɡnən/", why: "the first line has a southern ending" },
+  gegen: { ipa: "[ˈɡeː.ɡn̩]", why: "the first line lacks the long vowel" },
+  gucken: { ipa: "/ˈɡʊkən/", why: "the first line is \"kucken\"" },
+  vierzehn: { ipa: "/ˈfɪʁt͡seːn/", why: "the first line shortens -zehn" },
+  sechzehn: { ipa: "/ˈzɛçt͡seːn/", why: "the first line shortens -zehn" },
+  beurteilen: { ipa: "[bəˈʔʊʁtaɪ̯lən]", why: "the first line is southern" },
+  Herstellung: { ipa: "[ˈheːɐ̯ˌʃtɛlʊŋ]", why: "\"her-\" has a long vowel" },
+  // stress pairs where one line is not the standard one
+  Büro: { ipa: "/byˈroː/", why: "the other stress is Swiss" },
+  Charakter: { ipa: "/kaˈraktər/", why: "the other line is not the standard singular" },
+  Tunnel: { ipa: "/ˈtʊnəl/", why: "the other stress is southern" },
+  national: { ipa: "/ˌnatsi̯oˈnaːl/", why: "first-syllable stress is only for contrast" },
+  Objekt: { ipa: "/ɔpˈjɛkt/", why: "the other stress is not the German standard" },
+  Konsens: { ipa: "/kɔnˈzɛns/", why: "the other stress is not the standard one" },
 };
 
 // A vowel that carries a syllable, or a consonant marked as carrying one.
