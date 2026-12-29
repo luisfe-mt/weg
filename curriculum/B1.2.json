@@ -14528,6 +14528,1278 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 10992
+    },
+    {
+      "id": "v-ehren",
+      "lemma": "ehren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ehrt",
+        "praeteritum3sg": "ehrte",
+        "partizip2": "geehrt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "to honour"
+        ],
+        "es": [
+          "honrar",
+          "rendir homenaje a"
+        ]
+      },
+      "example": {
+        "de": "Der Verein ehrt jedes Jahr Menschen, die freiwillig helfen.",
+        "en": "Every year the club honours people who help as volunteers.",
+        "es": "Cada año la asociación rinde homenaje a personas que ayudan como voluntarias."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 2497
+    },
+    {
+      "id": "v-unfallstelle",
+      "lemma": "Unfallstelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Unfallstellen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "scene of an accident"
+        ],
+        "es": [
+          "lugar del accidente"
+        ]
+      },
+      "example": {
+        "de": "Nach wenigen Minuten war der Krankenwagen an der Unfallstelle.",
+        "en": "After a few minutes the ambulance was at the scene of the accident.",
+        "es": "A los pocos minutos la ambulancia estaba en el lugar del accidente."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 2667
+    },
+    {
+      "id": "v-rettungskraft",
+      "lemma": "Rettungskraft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Rettungskräfte",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "rescue worker",
+          "emergency responder"
+        ],
+        "es": [
+          "socorrista",
+          "miembro de los equipos de rescate"
+        ]
+      },
+      "example": {
+        "de": "Die Rettungskräfte haben dem verletzten Radfahrer sofort geholfen.",
+        "en": "The rescue workers helped the injured cyclist immediately.",
+        "es": "Los equipos de rescate ayudaron enseguida al ciclista herido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 2858
+    },
+    {
+      "id": "v-ausverkaufen",
+      "lemma": "ausverkaufen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verkauft aus",
+        "praeteritum3sg": "verkaufte aus",
+        "partizip2": "ausverkauft",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to sell out"
+        ],
+        "es": [
+          "agotar (las entradas o existencias)"
+        ]
+      },
+      "example": {
+        "de": "Die Karten für das Konzert sind leider schon ausverkauft.",
+        "en": "Unfortunately the tickets for the concert are already sold out.",
+        "es": "Lamentablemente las entradas para el concierto ya están agotadas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 3084
+    },
+    {
+      "id": "v-hubschrauber",
+      "lemma": "Hubschrauber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hubschrauber",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "helicopter"
+        ],
+        "es": [
+          "helicóptero"
+        ]
+      },
+      "example": {
+        "de": "Der Verletzte wurde mit dem Hubschrauber ins Krankenhaus gebracht.",
+        "en": "The injured man was taken to hospital by helicopter.",
+        "es": "Llevaron al herido al hospital en helicóptero."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 3188
+    },
+    {
+      "id": "v-beifahrer",
+      "lemma": "Beifahrer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Beifahrer",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "front-seat passenger"
+        ],
+        "es": [
+          "copiloto",
+          "acompañante (en un vehículo)"
+        ]
+      },
+      "example": {
+        "de": "Als Beifahrer kannst du während der Fahrt die Route suchen.",
+        "en": "As the front-seat passenger you can look for the route during the journey.",
+        "es": "Como copiloto puedes buscar la ruta durante el viaje."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 3923
+    },
+    {
+      "id": "v-motorradfahrer",
+      "lemma": "Motorradfahrer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Motorradfahrer",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "motorcyclist"
+        ],
+        "es": [
+          "motociclista"
+        ]
+      },
+      "example": {
+        "de": "Der Motorradfahrer trug zum Glück einen guten Helm.",
+        "en": "Luckily the motorcyclist was wearing a good helmet.",
+        "es": "Por suerte el motociclista llevaba un buen casco."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 3946
+    },
+    {
+      "id": "v-lenker",
+      "lemma": "Lenker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Lenker",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "handlebars"
+        ],
+        "es": [
+          "manubrio",
+          "manillar"
+        ]
+      },
+      "example": {
+        "de": "Halte den Lenker mit beiden Händen fest, wenn die Straße nass ist.",
+        "en": "Hold the handlebars firmly with both hands when the road is wet.",
+        "es": "Sujeta bien el manubrio con las dos manos cuando la calle esté mojada."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4073
+    },
+    {
+      "id": "v-befahren",
+      "lemma": "befahren",
+      "pos": "adjective",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "busy (road, with a lot of traffic)"
+        ],
+        "es": [
+          "transitado"
+        ]
+      },
+      "example": {
+        "de": "Mein Zimmer liegt an einer stark befahrenen Straße, deshalb ist es oft laut.",
+        "en": "My room is on a very busy street, so it is often noisy.",
+        "es": "Mi habitación da a una calle muy transitada, por eso a menudo hay ruido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4080
+    },
+    {
+      "id": "v-bundesstrasse",
+      "lemma": "Bundesstraße",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bundesstraßen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "federal highway (main road)"
+        ],
+        "es": [
+          "carretera federal"
+        ]
+      },
+      "example": {
+        "de": "Die Bundesstraße ist wegen Bauarbeiten eine Woche lang gesperrt.",
+        "en": "The federal highway is closed for a week because of roadworks.",
+        "es": "La carretera federal está cerrada una semana por obras."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4195
+    },
+    {
+      "id": "v-monatelang",
+      "lemma": "monatelang",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "for months"
+        ],
+        "es": [
+          "durante meses",
+          "de meses"
+        ]
+      },
+      "example": {
+        "de": "Ich habe monatelang nach einem bezahlbaren Zimmer gesucht.",
+        "en": "I searched for an affordable room for months.",
+        "es": "Estuve meses buscando una habitación asequible."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4307
+    },
+    {
+      "id": "v-vertrieb",
+      "lemma": "Vertrieb",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Vertriebe",
+      "themes": [
+        "bewerbung",
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "sales (department)",
+          "distribution (of products)"
+        ],
+        "es": [
+          "departamento de ventas",
+          "distribución (de productos)"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Studium möchte er im Vertrieb eines Unternehmens arbeiten.",
+        "en": "After his degree he would like to work in the sales department of a company.",
+        "es": "Después de la carrera quiere trabajar en el departamento de ventas de una empresa."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4309
+    },
+    {
+      "id": "v-menschenrechte",
+      "lemma": "Menschenrechte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Menschenrechte",
+      "pluralOnly": true,
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "human rights"
+        ],
+        "es": [
+          "derechos humanos"
+        ]
+      },
+      "example": {
+        "de": "Die Organisation setzt sich seit vielen Jahren für die Menschenrechte ein.",
+        "en": "The organisation has campaigned for human rights for many years.",
+        "es": "La organización lleva muchos años luchando por los derechos humanos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4327
+    },
+    {
+      "id": "v-reibungslos",
+      "lemma": "reibungslos",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "smooth (without hitches)",
+          "trouble-free"
+        ],
+        "es": [
+          "sin contratiempos",
+          "sin tropiezos"
+        ]
+      },
+      "example": {
+        "de": "Der Umzug ins neue Büro ist reibungslos verlaufen.",
+        "en": "The move to the new office went smoothly.",
+        "es": "La mudanza a la nueva oficina transcurrió sin contratiempos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4420
+    },
+    {
+      "id": "v-nachtraeglich",
+      "lemma": "nachträglich",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "belated",
+          "added afterwards"
+        ],
+        "es": [
+          "con retraso",
+          "posterior"
+        ]
+      },
+      "example": {
+        "de": "Ich wünsche dir nachträglich alles Gute zum Geburtstag!",
+        "en": "I wish you a belated happy birthday!",
+        "es": "¡Te deseo con retraso un feliz cumpleaños!"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4432
+    },
+    {
+      "id": "v-kollision",
+      "lemma": "Kollision",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kollisionen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "collision (formal word)"
+        ],
+        "es": [
+          "colisión"
+        ]
+      },
+      "example": {
+        "de": "Bei der Kollision zwischen Auto und Bus wurde niemand verletzt.",
+        "en": "Nobody was injured in the collision between the car and the bus.",
+        "es": "En el choque entre el auto y el autobús nadie resultó herido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4446
+    },
+    {
+      "id": "v-organ",
+      "lemma": "Organ",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Organe",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "organ (of the body)"
+        ],
+        "es": [
+          "órgano (del cuerpo)"
+        ]
+      },
+      "example": {
+        "de": "Die Leber ist ein wichtiges Organ des Menschen.",
+        "en": "The liver is an important human organ.",
+        "es": "El hígado es un órgano importante del ser humano."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4453
+    },
+    {
+      "id": "v-behindert",
+      "lemma": "behindert",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "disabled"
+        ],
+        "es": [
+          "discapacitado",
+          "con discapacidad"
+        ]
+      },
+      "example": {
+        "de": "Der neue Eingang hilft auch behinderten Menschen.",
+        "en": "The new entrance also helps disabled people.",
+        "es": "La nueva entrada también ayuda a las personas con discapacidad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4462
+    },
+    {
+      "id": "v-produzent",
+      "lemma": "Produzent",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Produzenten",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "producer"
+        ],
+        "es": [
+          "productor"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Markt kaufst du das Gemüse direkt beim Produzenten.",
+        "en": "At the market you buy vegetables directly from the producer.",
+        "es": "En el mercado compras la verdura directamente al productor."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4463
+    },
+    {
+      "id": "v-chemisch",
+      "lemma": "chemisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "chemical"
+        ],
+        "es": [
+          "químico"
+        ]
+      },
+      "example": {
+        "de": "Im Labor lernen wir, wie man mit chemischen Stoffen arbeitet.",
+        "en": "In the lab we learn how to work with chemical substances.",
+        "es": "En el laboratorio aprendemos a trabajar con sustancias químicas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4483
+    },
+    {
+      "id": "v-konsument",
+      "lemma": "Konsument",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Konsumenten",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "consumer (formal word)"
+        ],
+        "es": [
+          "consumidor (palabra formal)"
+        ]
+      },
+      "example": {
+        "de": "Viele Konsumenten achten heute mehr auf die Umwelt.",
+        "en": "Many consumers today pay more attention to the environment.",
+        "es": "Hoy muchos consumidores se fijan más en el medio ambiente."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4496
+    },
+    {
+      "id": "v-code",
+      "lemma": "Code",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Codes",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "code"
+        ],
+        "es": [
+          "código"
+        ]
+      },
+      "example": {
+        "de": "Geben Sie den Code ein, den Sie per SMS bekommen haben.",
+        "en": "Enter the code that you received by text message.",
+        "es": "Introduzca el código que ha recibido por SMS."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4514
+    },
+    {
+      "id": "v-roboter",
+      "lemma": "Roboter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Roboter",
+      "themes": [
+        "digitalisierung",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "robot"
+        ],
+        "es": [
+          "robot"
+        ]
+      },
+      "example": {
+        "de": "In der Bibliothek bringt ein Roboter die Bücher ins Lager.",
+        "en": "In the library a robot takes the books to the storeroom.",
+        "es": "En la biblioteca un robot lleva los libros al depósito."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4562
+    },
+    {
+      "id": "v-programmieren",
+      "lemma": "programmieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "programmiert",
+        "praeteritum3sg": "programmierte",
+        "partizip2": "programmiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "to program"
+        ],
+        "es": [
+          "programar"
+        ]
+      },
+      "example": {
+        "de": "In diesem Kurs lernt man, eine einfache App zu programmieren.",
+        "en": "In this course you learn to program a simple app.",
+        "es": "En este curso se aprende a programar una aplicación sencilla."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4576
+    },
+    {
+      "id": "v-entwerfen",
+      "lemma": "entwerfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "entwirft",
+        "praeteritum3sg": "entwarf",
+        "partizip2": "entworfen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to draft",
+          "to design (a first version)"
+        ],
+        "es": [
+          "bosquejar",
+          "diseñar (un primer boceto)"
+        ]
+      },
+      "example": {
+        "de": "Unsere Gruppe soll ein Plakat für das Sommerfest entwerfen.",
+        "en": "Our group is supposed to design a poster for the summer party.",
+        "es": "Nuestro grupo tiene que diseñar un cartel para la fiesta de verano."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4612
+    },
+    {
+      "id": "v-interaktiv",
+      "lemma": "interaktiv",
+      "pos": "adjective",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "interactive"
+        ],
+        "es": [
+          "interactivo"
+        ]
+      },
+      "example": {
+        "de": "Die Ausstellung ist interaktiv, man darf alles selbst ausprobieren.",
+        "en": "The exhibition is interactive; you can try everything yourself.",
+        "es": "La exposición es interactiva; uno puede probarlo todo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4678
+    },
+    {
+      "id": "v-gen",
+      "lemma": "Gen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gene",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "gene"
+        ],
+        "es": [
+          "gen"
+        ]
+      },
+      "example": {
+        "de": "Manche Krankheiten werden durch ein einziges Gen verursacht.",
+        "en": "Some diseases are caused by a single gene.",
+        "es": "Algunas enfermedades se deben a un solo gen."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4683
+    },
+    {
+      "id": "v-chemie",
+      "lemma": "Chemie",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "chemistry"
+        ],
+        "es": [
+          "química"
+        ]
+      },
+      "example": {
+        "de": "Meine Mitbewohnerin studiert Chemie und ist oft bis abends im Labor.",
+        "en": "My flatmate studies chemistry and is often in the lab until evening.",
+        "es": "Mi compañera de piso estudia química y suele estar en el laboratorio hasta la noche."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4727
+    },
+    {
+      "id": "v-gemeinnuetzig",
+      "lemma": "gemeinnützig",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "non-profit",
+          "charitable"
+        ],
+        "es": [
+          "sin ánimo de lucro",
+          "de utilidad pública"
+        ]
+      },
+      "example": {
+        "de": "Ich mache mein Praktikum bei einem gemeinnützigen Verein.",
+        "en": "I am doing my internship at a non-profit association.",
+        "es": "Hago mis prácticas en una asociación sin ánimo de lucro."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4755
+    },
+    {
+      "id": "v-entstehung",
+      "lemma": "Entstehung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Entstehungen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "emergence",
+          "coming into being"
+        ],
+        "es": [
+          "formación (cómo surge algo)",
+          "surgimiento"
+        ]
+      },
+      "example": {
+        "de": "In der Vorlesung geht es um die Entstehung der Alpen.",
+        "en": "The lecture is about how the Alps were formed.",
+        "es": "La clase trata sobre la formación de los Alpes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4775
+    },
+    {
+      "id": "v-antrieb",
+      "lemma": "Antrieb",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "studium-forschung",
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "drive (that powers a machine)",
+          "motivation"
+        ],
+        "es": [
+          "propulsión",
+          "impulso (motivación)"
+        ]
+      },
+      "example": {
+        "de": "Immer mehr Busse in der Stadt fahren mit elektrischem Antrieb.",
+        "en": "More and more buses in the city run on electric drive.",
+        "es": "Cada vez más autobuses de la ciudad funcionan con propulsión eléctrica."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4788
+    },
+    {
+      "id": "v-nahverkehr",
+      "lemma": "Nahverkehr",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "local public transport"
+        ],
+        "es": [
+          "transporte público local"
+        ]
+      },
+      "example": {
+        "de": "Mit dem Semesterticket kann ich den Nahverkehr in der ganzen Region nutzen.",
+        "en": "With the semester ticket I can use local public transport in the whole region.",
+        "es": "Con el abono del semestre puedo usar el transporte público en toda la región."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4802
+    },
+    {
+      "id": "v-anordnung",
+      "lemma": "Anordnung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Anordnungen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "official order",
+          "arrangement (how things are placed)"
+        ],
+        "es": [
+          "orden (oficial)",
+          "disposición (colocación)"
+        ]
+      },
+      "example": {
+        "de": "Die Anordnung der Tische im Seminarraum wurde geändert.",
+        "en": "The arrangement of the tables in the seminar room has been changed.",
+        "es": "Han cambiado la disposición de las mesas en el aula del seminario."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4810
+    },
+    {
+      "id": "v-eigens",
+      "lemma": "eigens",
+      "pos": "adverb",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "specially",
+          "expressly"
+        ],
+        "es": [
+          "expresamente"
+        ]
+      },
+      "example": {
+        "de": "Die Uni hat eigens für die neuen Studierenden eine App entwickelt.",
+        "en": "The university developed an app specially for the new students.",
+        "es": "La universidad ha desarrollado una aplicación expresamente para los nuevos estudiantes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4826
+    },
+    {
+      "id": "v-verungluecken",
+      "lemma": "verunglücken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verunglückt",
+        "praeteritum3sg": "verunglückte",
+        "partizip2": "verunglückt",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to have an accident"
+        ],
+        "es": [
+          "sufrir un accidente",
+          "accidentarse"
+        ]
+      },
+      "example": {
+        "de": "Ein Freund von mir ist letztes Jahr mit dem Fahrrad verunglückt.",
+        "en": "A friend of mine had a bicycle accident last year.",
+        "es": "Un amigo mío sufrió un accidente en bicicleta el año pasado."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4827
+    },
+    {
+      "id": "v-vorwiegend",
+      "lemma": "vorwiegend",
+      "pos": "adverb",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "predominantly"
+        ],
+        "es": [
+          "predominantemente",
+          "en su mayoría"
+        ]
+      },
+      "example": {
+        "de": "In diesem Büro wird vorwiegend auf Englisch gesprochen.",
+        "en": "In this office mainly English is spoken.",
+        "es": "En esta oficina se habla principalmente en inglés."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4834
+    },
+    {
+      "id": "v-umleiten",
+      "lemma": "umleiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "leitet um",
+        "praeteritum3sg": "leitete um",
+        "partizip2": "umgeleitet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to divert",
+          "to redirect"
+        ],
+        "es": [
+          "desviar"
+        ]
+      },
+      "example": {
+        "de": "Wegen des Stadtfestes werden die Busse heute umgeleitet.",
+        "en": "Because of the city festival the buses are being diverted today.",
+        "es": "Hoy desvían los autobuses por la fiesta de la ciudad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4840
+    },
+    {
+      "id": "v-verlosen",
+      "lemma": "verlosen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verlost",
+        "praeteritum3sg": "verloste",
+        "partizip2": "verlost",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to raffle",
+          "to give away by lottery"
+        ],
+        "es": [
+          "sortear",
+          "rifar"
+        ]
+      },
+      "example": {
+        "de": "Zur Eröffnung verlost das Café zehn Gutscheine.",
+        "en": "For its opening the café is raffling ten vouchers.",
+        "es": "Para la inauguración, la cafetería sortea diez vales."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4885
+    },
+    {
+      "id": "v-zusammenschluss",
+      "lemma": "Zusammenschluss",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zusammenschlüsse",
+      "themes": [
+        "arbeitsalltag",
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "alliance (of several groups)",
+          "union (of groups)"
+        ],
+        "es": [
+          "unión (de varios grupos)",
+          "agrupación"
+        ]
+      },
+      "example": {
+        "de": "Unsere Initiative ist ein Zusammenschluss von Studierenden und Nachbarn.",
+        "en": "Our initiative is an association of students and neighbours.",
+        "es": "Nuestra iniciativa es una unión de estudiantes y vecinos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4900
+    },
+    {
+      "id": "v-schwaermen",
+      "lemma": "schwärmen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schwärmt",
+        "praeteritum3sg": "schwärmte",
+        "partizip2": "geschwärmt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "von + Dat"
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to rave",
+          "to be enthusiastic"
+        ],
+        "es": [
+          "hablar maravillas",
+          "entusiasmarse"
+        ]
+      },
+      "example": {
+        "de": "Alle schwärmen von dem neuen Restaurant am Bahnhof.",
+        "en": "Everyone is raving about the new restaurant at the station.",
+        "es": "Todos hablan maravillas del nuevo restaurante de la estación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4903
+    },
+    {
+      "id": "v-zeitnah",
+      "lemma": "zeitnah",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "promptly",
+          "soon (office language)"
+        ],
+        "es": [
+          "a la brevedad",
+          "en breve"
+        ]
+      },
+      "example": {
+        "de": "Bitte geben Sie uns zeitnah eine Rückmeldung.",
+        "en": "Please give us feedback promptly.",
+        "es": "Por favor, envíenos una respuesta en breve."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4924
+    },
+    {
+      "id": "v-ehrung",
+      "lemma": "Ehrung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ehrungen",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "tribute",
+          "award ceremony"
+        ],
+        "es": [
+          "homenaje",
+          "reconocimiento"
+        ]
+      },
+      "example": {
+        "de": "Bei der Ehrung bekamen alle freiwilligen Helfer Blumen.",
+        "en": "At the award ceremony all the volunteers received flowers.",
+        "es": "En el homenaje todos los voluntarios recibieron flores."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4940
+    },
+    {
+      "id": "v-aussteller",
+      "lemma": "Aussteller",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Aussteller",
+      "themes": [
+        "bewerbung",
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "exhibitor"
+        ],
+        "es": [
+          "expositor (empresa o persona)"
+        ]
+      },
+      "example": {
+        "de": "Auf der Jobmesse kann man mit über hundert Ausstellern sprechen.",
+        "en": "At the job fair you can talk to over a hundred exhibitors.",
+        "es": "En la feria de empleo se puede hablar con más de cien expositores."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4948
+    },
+    {
+      "id": "v-prototyp",
+      "lemma": "Prototyp",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Prototypen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "prototype"
+        ],
+        "es": [
+          "prototipo"
+        ]
+      },
+      "example": {
+        "de": "Die Studierenden haben einen Prototyp für ein billiges Messgerät gebaut.",
+        "en": "The students have built a prototype for a cheap measuring device.",
+        "es": "Los estudiantes han construido un prototipo de un aparato de medición barato."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4971
+    },
+    {
+      "id": "v-erfindung",
+      "lemma": "Erfindung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Erfindungen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "invention"
+        ],
+        "es": [
+          "invento",
+          "invención"
+        ]
+      },
+      "example": {
+        "de": "Das Fahrrad ist für mich eine der besten Erfindungen.",
+        "en": "For me the bicycle is one of the best inventions.",
+        "es": "Para mí, la bicicleta es uno de los mejores inventos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4995
+    },
+    {
+      "id": "v-reiz",
+      "lemma": "Reiz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Reize",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "appeal (attraction)",
+          "allure"
+        ],
+        "es": [
+          "atractivo",
+          "encanto"
+        ]
+      },
+      "example": {
+        "de": "Der Reiz des Flohmarkts liegt darin, dass man Unerwartetes findet.",
+        "en": "The appeal of the flea market is that you find unexpected things.",
+        "es": "El atractivo del mercadillo está en que uno encuentra cosas inesperadas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4999
+    },
+    {
+      "id": "v-reizen",
+      "lemma": "reizen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "reizt",
+        "praeteritum3sg": "reizte",
+        "partizip2": "gereizt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to appeal to",
+          "to tempt",
+          "to irritate"
+        ],
+        "es": [
+          "atraer",
+          "tentar",
+          "irritar"
+        ]
+      },
+      "example": {
+        "de": "Mich reizt die Idee, ein Semester im Ausland zu verbringen.",
+        "en": "The idea of spending a semester abroad appeals to me.",
+        "es": "Me atrae la idea de pasar un semestre en el extranjero."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5020
+    },
+    {
+      "id": "v-grafisch",
+      "lemma": "grafisch",
+      "pos": "adjective",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "graphic"
+        ],
+        "es": [
+          "gráfico"
+        ]
+      },
+      "example": {
+        "de": "Die Ergebnisse sind auf der letzten Folie grafisch dargestellt.",
+        "en": "The results are shown graphically on the last slide.",
+        "es": "Los resultados están representados de forma gráfica en la última diapositiva."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5055
     }
   ],
   "talkScenarios": [
