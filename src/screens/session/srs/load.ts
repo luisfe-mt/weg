@@ -2,7 +2,7 @@
 // (scheduler.ts); this only asks it in the right order and sets out the order on screen.
 import { listSublevels } from "@/content/curriculum";
 import type { Sublevel, VocabularyItem } from "@/content/types";
-import { newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
+import { clockLooksSetBack, dueBounds, newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
 import type { Card } from "@/ports/card-store";
 import type { Services } from "../types";
 import { record } from "../record";
@@ -18,6 +18,27 @@ export interface Queue {
   /** Both as `gradeTyped` wants them. */
   others: Set<string>;
   course: VocabularyItem[];
+}
+
+/** The starts of the app, known by their services, in which the learner chose to go on. */
+const goingOn = new WeakSet<Services>();
+
+/** Asks no more until the app is started again. Nothing is stored. */
+export function goOnDespiteClock(services: Services): void {
+  goingOn.add(services);
+}
+
+/** The words the block can show: the sublevel's own and those of the ones before it. */
+const reachedWords = (sublevel: Sublevel) =>
+  [...listSublevels().filter((s) => s.order < sublevel.order), sublevel].flatMap((s) => s.vocabulary);
+
+/** Asked before loading, which already saves cards under the computer's date. */
+export async function isClockSetBack(sublevel: Sublevel, services: Services): Promise<boolean> {
+  if (goingOn.has(services)) return false;
+  const ids = new Set(reachedWords(sublevel).map((item) => item.id));
+  // A card without a word cannot be answered, so it would raise the question for good.
+  const due = await services.cards.due(...dueBounds(services.clock));
+  return clockLooksSetBack(due.filter((card) => ids.has(card.itemId)), services.clock);
 }
 
 export async function loadQueue(sublevel: Sublevel, services: Services): Promise<Queue> {
@@ -37,7 +58,7 @@ export async function loadQueue(sublevel: Sublevel, services: Services): Promise
   const made = newCardsForToday(sublevel, stored, knownLemmas, clock, log);
   if (made.length) await record(services, () => cards.addNew(made));
   const all = [...stored, ...made];
-  const due = (await cards.due(clock.now().toISOString())).filter((card) => card.state !== "new");
+  const due = (await cards.due(...dueBounds(clock))).filter((card) => card.state !== "new");
 
   const started = new Set(all.filter((card) => card.state !== "new").map((card) => card.itemId));
   const rank = (card: Card) => items.get(card.itemId)?.frequencyRank ?? 0;

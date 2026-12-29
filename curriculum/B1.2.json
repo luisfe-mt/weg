@@ -16142,7 +16142,7 @@
       ],
       "translations": {
         "en": [
-          "to research",
+          "to research (as a scientist)",
           "to explore scientifically"
         ],
         "es": [
@@ -17468,7 +17468,7 @@
           "right of way"
         ],
         "es": [
-          "preferencia",
+          "preferencia (quién pasa primero)",
           "prioridad de paso"
         ]
       },
@@ -17840,11 +17840,11 @@
       ],
       "translations": {
         "en": [
-          "detour"
+          "detour (a longer way round)"
         ],
         "es": [
           "rodeo",
-          "desvío"
+          "desvío (camino más largo)"
         ]
       },
       "example": {
@@ -20477,7 +20477,7 @@
           "communal"
         ],
         "es": [
-          "conjunto",
+          "conjunto (hecho entre varios)",
           "comunitario"
         ]
       },
@@ -21593,7 +21593,7 @@
           "morally"
         ],
         "es": [
-          "moral",
+          "moral (adjetivo)",
           "moralmente"
         ]
       },

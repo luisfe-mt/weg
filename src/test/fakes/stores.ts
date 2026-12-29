@@ -25,8 +25,10 @@ export function createCardStore(): CardStore {
   return {
     get: async (itemId, direction) => copy(cards.get(key(itemId, direction))),
     all: async () => copy([...cards.values()]),
-    due: async (at) =>
-      copy([...cards.values()].filter((c) => !c.suspended && c.due <= at)).sort((a, b) => a.due.localeCompare(b.due)),
+    due: async (at, reviewedAfter) =>
+      copy(
+        [...cards.values()].filter((c) => !c.suspended && (c.due <= at || (c.lastReview ?? "") > reviewedAfter)),
+      ).sort((a, b) => a.due.localeCompare(b.due)),
     addNew: async (added) => {
       for (const c of added) if (!cards.has(key(c.itemId, c.direction))) cards.set(key(c.itemId, c.direction), copy(c));
     },
@@ -48,7 +50,11 @@ export function createReviewLog(cards: CardStore): ReviewLog {
   return {
     append,
     appendWithCard: async (card, review) => {
-      await cards.save([card]);
+      // As the real store: fewer answers, or as many and an earlier last one, leaves the card.
+      const old = await cards.get(card.itemId, card.direction);
+      const older =
+        old && (card.reps < old.reps || (card.reps === old.reps && (card.lastReview ?? "") < (old.lastReview ?? "")));
+      if (!older) await cards.save([card]);
       await append(review);
     },
     list: async (filter) => {
