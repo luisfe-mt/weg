@@ -1,5 +1,6 @@
 // Shadowing: where does what was heard differ from the line that was to be said? A comparison of
 // words, never a score (north star, section 6, module 4).
+import { saysNumber } from "./number-words";
 
 export interface MarkedWord {
   /** As written, with its punctuation. */
@@ -15,9 +16,12 @@ export interface Comparison {
   line: MarkedWord[];
 }
 
+/** The recogniser writes these as signs. */
+const SIGNS: Record<string, string> = { "€": "euro", "%": "prozent" };
+
 /** Capitals and punctuation say nothing about what was spoken. Umlauts and ß stay. */
 const key = (word: string) =>
-  word
+  (SIGNS[word.replace(/[.,!?;:]+$/, "")] ?? word)
     .normalize("NFC")
     .toLocaleLowerCase("de")
     .replace(/[^\p{L}\p{N}]/gu, "");
@@ -29,6 +33,10 @@ const words = (text: string) =>
     .map((word) => ({ word, key: key(word) }))
     .filter((token) => token.key !== "");
 
+type Token = ReturnType<typeof words>[number];
+/** The same spoken word, also when one side has it in digits. */
+const same = (a: Token, b: Token) => a.key === b.key || saysNumber(a.key, b.word) || saysNumber(b.key, a.word);
+
 export function compareWithLine(line: string, heard: string): Comparison {
   const a = words(line);
   const b = words(heard);
@@ -38,13 +46,13 @@ export function compareWithLine(line: string, heard: string): Comparison {
   for (let i = a.length - 1; i >= 0; i--) {
     for (let j = b.length - 1; j >= 0; j--) {
       common[i]![j] =
-        a[i]!.key === b[j]!.key ? common[i + 1]![j + 1]! + 1 : Math.max(common[i + 1]![j]!, common[i]![j + 1]!);
+        same(a[i]!, b[j]!) ? common[i + 1]![j + 1]! + 1 : Math.max(common[i + 1]![j]!, common[i]![j + 1]!);
     }
   }
   const inLine = new Set<number>();
   const inHeard = new Set<number>();
   for (let i = 0, j = 0; i < a.length && j < b.length; ) {
-    if (a[i]!.key === b[j]!.key) {
+    if (same(a[i]!, b[j]!)) {
       inLine.add(i++);
       inHeard.add(j++);
     } else if (common[i + 1]![j]! >= common[i]![j + 1]!) i++;

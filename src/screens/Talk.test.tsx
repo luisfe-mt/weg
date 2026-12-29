@@ -59,6 +59,16 @@ describe("Talk", () => {
     expect(screen.getByRole("checkbox", { name: scenario.goals[0]!.en })).not.toBeChecked();
   });
 
+  it("says before the first recording where the audio goes", async () => {
+    const { ai } = setup();
+    await start();
+    expect(screen.getByText(/sent to your AI provider.*stays on this computer/)).toBeInTheDocument();
+    expect(ai.calls).toEqual([]);
+    await say();
+    await press("Send");
+    expect(screen.queryByText(/sent to your AI provider/)).not.toBeInTheDocument();
+  });
+
   it("shows the transcript before anything is sent, and Redo throws it away", async () => {
     const { ai } = setup({ transcripts: [{ text: HEARD }, { text: "Hallo." }] });
     await start();

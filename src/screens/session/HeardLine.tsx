@@ -19,6 +19,10 @@ const NEEDS_CONNECTION: Explanation = {
   en: "Writing down what you said needs a connection. You can play your recording and go on shadowing.",
   es: "Para escribir lo que has dicho hace falta conexión. Puedes escuchar tu grabación y seguir repitiendo.",
 };
+const OFFLINE_MODE: Explanation = {
+  en: "Offline mode is on, so your recording was not sent and was not written down. You can turn it off in Settings. You can play your recording and go on shadowing.",
+  es: "El modo sin conexión está activado, así que tu grabación no se ha enviado ni escrito. Puedes desactivarlo en Settings. Puedes escuchar tu grabación y seguir repitiendo.",
+};
 const UNSURE: Explanation = {
   en: "The app is not sure what it heard, so no word is marked. Record the line again if you like.",
   es: "La aplicación no está segura de lo que ha oído, así que no marca ninguna palabra. Graba la frase otra vez si quieres.",
@@ -89,7 +93,6 @@ interface HeardLineProps {
 
 export function HeardLine({ line, take, l1, onRetry, onPlay }: HeardLineProps) {
   const why = take?.failure && failureOf(take.failure.error);
-  const noConnection = why === "offline" || why === "provider-fault";
   return (
     // Always there, so that a screen reader announces what appears in it.
     <div aria-live="polite" className="flex flex-col items-start gap-3">
@@ -97,9 +100,10 @@ export function HeardLine({ line, take, l1, onRetry, onPlay }: HeardLineProps) {
         <>
           {take.heard && <Result line={line} heard={take.heard} l1={l1} />}
           {!take.heard && !take.failure && <p lang={l1}>{TALK.transcribing[l1]}</p>}
-          {/* Talk's offline message speaks of Talk, so it is left out here. */}
+          {/* Talk's offline message speaks of Talk, so shadowing has its own. */}
+          {why === "offline" && <p lang={l1}>{OFFLINE_MODE[l1]}</p>}
           {take.failure && why !== "offline" && <p lang={l1}>{failureText(why)[l1]}</p>}
-          {noConnection && <p lang={l1}>{NEEDS_CONNECTION[l1]}</p>}
+          {why === "provider-fault" && <p lang={l1}>{NEEDS_CONNECTION[l1]}</p>}
           <div className="flex gap-2" onMouseDown={(event) => event.preventDefault()}>
             {take.failure && (
               <Button className="focus-visible:ring-ring" onClick={() => onRetry(take.recording)}>
