@@ -16,6 +16,7 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run validate",
     "build:lemma": "node scripts/build-lemma-data.mjs",
     "build:models": "node scripts/allowed-models.mjs",
+    "notices": "node scripts/notices.mjs",
     "lemma": "node scripts/lemma.mjs"
   },
   "dependencies": {

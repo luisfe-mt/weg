@@ -46,6 +46,8 @@ jobs:
         with:
           workspaces: src-tauri
       - run: npm ci
+      # Fails when THIRD_PARTY_NOTICES.md is out of date or a shipped package is off the allow-list.
+      - run: node scripts/notices.mjs --check
       # The Rust build embeds dist/, so the front end is built first.
       - run: npm run build
       # --locked: a Cargo.lock that does not match Cargo.toml fails the job instead of being rewritten.
