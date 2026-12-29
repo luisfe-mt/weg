@@ -19842,6 +19842,993 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 7525
+    },
+    {
+      "id": "v-aufschrift",
+      "lemma": "Aufschrift",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Aufschriften",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "lettering",
+          "words written on something"
+        ],
+        "es": [
+          "letrero",
+          "rótulo"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Schild steht die Aufschrift «Nur für Studierende».",
+        "en": "The sign bears the words \"Students only\".",
+        "es": "En el cartel pone «Solo para estudiantes»."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7557
+    },
+    {
+      "id": "v-strassenrand",
+      "lemma": "Straßenrand",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Straßenränder",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "roadside"
+        ],
+        "es": [
+          "borde de la calle",
+          "orilla de la carretera"
+        ]
+      },
+      "example": {
+        "de": "Am Straßenrand stehen viele geparkte Fahrräder.",
+        "en": "There are many parked bicycles at the roadside.",
+        "es": "Al borde de la calle hay muchas bicicletas aparcadas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7561
+    },
+    {
+      "id": "v-laie",
+      "lemma": "Laie",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Laien",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "layperson",
+          "non-expert"
+        ],
+        "es": [
+          "profano",
+          "persona no experta"
+        ]
+      },
+      "example": {
+        "de": "Erklär es bitte so, dass auch ein Laie es versteht.",
+        "en": "Please explain it so that even a layperson understands it.",
+        "es": "Explícalo, por favor, de modo que hasta alguien que no es experto lo entienda."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7564
+    },
+    {
+      "id": "v-autohaus",
+      "lemma": "Autohaus",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Autohäuser",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "car dealership"
+        ],
+        "es": [
+          "concesionario"
+        ]
+      },
+      "example": {
+        "de": "Das Autohaus verkauft auch gebrauchte Autos.",
+        "en": "The car dealership also sells used cars.",
+        "es": "El concesionario también vende autos usados."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7583
+    },
+    {
+      "id": "v-zusammensetzen",
+      "lemma": "zusammensetzen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "setzt zusammen",
+        "praeteritum3sg": "setzte zusammen",
+        "partizip2": "zusammengesetzt",
+        "auxiliary": "haben",
+        "separable": true,
+        "reflexive": true,
+        "governs": "aus + Dat"
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to consist of (sich zusammensetzen aus)",
+          "to put together"
+        ],
+        "es": [
+          "componerse (de)",
+          "armar"
+        ]
+      },
+      "example": {
+        "de": "Die Endnote setzt sich aus der Klausur und dem Referat zusammen.",
+        "en": "The final mark is made up of the exam and the presentation.",
+        "es": "La nota final se compone del examen y la exposición."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7601
+    },
+    {
+      "id": "v-heranziehen",
+      "lemma": "heranziehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zieht heran",
+        "praeteritum3sg": "zog heran",
+        "partizip2": "herangezogen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to draw on",
+          "to consult (a source)"
+        ],
+        "es": [
+          "recurrir a",
+          "tener en cuenta (una fuente)"
+        ]
+      },
+      "example": {
+        "de": "Für die Hausarbeit habe ich auch englische Studien herangezogen.",
+        "en": "For the term paper I also drew on English studies.",
+        "es": "Para el trabajo recurrí también a estudios en inglés."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7602
+    },
+    {
+      "id": "v-konfiguration",
+      "lemma": "Konfiguration",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Konfigurationen",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "configuration (of a device)"
+        ],
+        "es": [
+          "configuración (de un equipo)"
+        ]
+      },
+      "example": {
+        "de": "Bei der Konfiguration des Routers hat mir mein Mitbewohner geholfen.",
+        "en": "My flatmate helped me configure the router.",
+        "es": "Mi compañero de piso me ayudó con la configuración del router."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7613
+    },
+    {
+      "id": "v-durcheinander",
+      "lemma": "durcheinander",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "in a mess",
+          "confused"
+        ],
+        "es": [
+          "desordenado",
+          "confundido"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Umzug ist bei uns noch alles durcheinander.",
+        "en": "After the move everything at our place is still in a mess.",
+        "es": "Después de la mudanza en casa todavía está todo desordenado."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7635
+    },
+    {
+      "id": "v-minderjaehrige",
+      "lemma": "Minderjährige",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Minderjährige",
+      "adjectival": true,
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "minor (under age)"
+        ],
+        "es": [
+          "menor de edad"
+        ]
+      },
+      "example": {
+        "de": "Eine Minderjährige darf diesen Vertrag nicht allein unterschreiben.",
+        "en": "A minor may not sign this contract on her own.",
+        "es": "Una menor de edad no puede firmar sola este contrato."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7640
+    },
+    {
+      "id": "v-experimentieren",
+      "lemma": "experimentieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "experimentiert",
+        "praeteritum3sg": "experimentierte",
+        "partizip2": "experimentiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to experiment"
+        ],
+        "es": [
+          "experimentar (hacer experimentos)"
+        ]
+      },
+      "example": {
+        "de": "Im Labor dürfen die Studierenden selbst experimentieren.",
+        "en": "In the lab the students are allowed to experiment themselves.",
+        "es": "En el laboratorio los estudiantes pueden experimentar por sí mismos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7643
+    },
+    {
+      "id": "v-paedagoge",
+      "lemma": "Pädagoge",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Pädagogen",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "educator",
+          "education specialist"
+        ],
+        "es": [
+          "pedagogo"
+        ]
+      },
+      "example": {
+        "de": "Ein Pädagoge betreut die Jugendlichen am Nachmittag.",
+        "en": "An educator looks after the young people in the afternoon.",
+        "es": "Un pedagogo atiende a los jóvenes por la tarde."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7685
+    },
+    {
+      "id": "v-simulieren",
+      "lemma": "simulieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "simuliert",
+        "praeteritum3sg": "simulierte",
+        "partizip2": "simuliert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "digitalisierung",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to simulate"
+        ],
+        "es": [
+          "simular"
+        ]
+      },
+      "example": {
+        "de": "Das Programm simuliert den Verkehr in der ganzen Stadt.",
+        "en": "The program simulates the traffic in the whole city.",
+        "es": "El programa simula el tráfico de toda la ciudad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7736
+    },
+    {
+      "id": "v-rektor",
+      "lemma": "Rektor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rektoren",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "rector (head of a university or school)"
+        ],
+        "es": [
+          "rector"
+        ]
+      },
+      "example": {
+        "de": "Der Rektor begrüßt die neuen Studierenden in der Aula.",
+        "en": "The rector welcomes the new students in the main hall.",
+        "es": "El rector da la bienvenida a los nuevos estudiantes en el salón de actos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7750
+    },
+    {
+      "id": "v-auslasten",
+      "lemma": "auslasten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "lastet aus",
+        "praeteritum3sg": "lastete aus",
+        "partizip2": "ausgelastet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to use to full capacity"
+        ],
+        "es": [
+          "aprovechar al máximo la capacidad de"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer ist das Wohnheim nicht voll ausgelastet.",
+        "en": "In summer the hall of residence is not filled to capacity.",
+        "es": "En verano la residencia no está ocupada del todo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7752
+    },
+    {
+      "id": "v-simulation",
+      "lemma": "Simulation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Simulationen",
+      "themes": [
+        "digitalisierung",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "simulation"
+        ],
+        "es": [
+          "simulación"
+        ]
+      },
+      "example": {
+        "de": "Die Simulation zeigt, wie sich die Stadt verändern könnte.",
+        "en": "The simulation shows how the city could change.",
+        "es": "La simulación muestra cómo podría cambiar la ciudad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7755
+    },
+    {
+      "id": "v-akustisch",
+      "lemma": "akustisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "acoustic",
+          "as regards hearing"
+        ],
+        "es": [
+          "acústico"
+        ]
+      },
+      "example": {
+        "de": "Ich habe die Frage akustisch nicht verstanden.",
+        "en": "I did not catch the question (I could not hear it properly).",
+        "es": "No he oído bien la pregunta."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7797
+    },
+    {
+      "id": "v-dreieck",
+      "lemma": "Dreieck",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Dreiecke",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "triangle"
+        ],
+        "es": [
+          "triángulo"
+        ]
+      },
+      "example": {
+        "de": "Das Dreieck auf der Folie zeigt die drei Ziele des Projekts.",
+        "en": "The triangle on the slide shows the project's three goals.",
+        "es": "El triángulo de la diapositiva muestra los tres objetivos del proyecto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7803
+    },
+    {
+      "id": "v-umstieg",
+      "lemma": "Umstieg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Umstiege",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "change (of trains or buses)",
+          "switch"
+        ],
+        "es": [
+          "transbordo",
+          "cambio"
+        ]
+      },
+      "example": {
+        "de": "Bei dieser Verbindung ist nur ein Umstieg nötig.",
+        "en": "With this connection only one change is necessary.",
+        "es": "Con esta conexión solo hace falta un transbordo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7821
+    },
+    {
+      "id": "v-evolution",
+      "lemma": "Evolution",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Evolutionen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "evolution"
+        ],
+        "es": [
+          "evolución (biológica)"
+        ]
+      },
+      "example": {
+        "de": "Das Buch erklärt die Evolution des Menschen sehr verständlich.",
+        "en": "The book explains human evolution very clearly.",
+        "es": "El libro explica de forma muy clara la evolución humana."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7823
+    },
+    {
+      "id": "v-zusammenstossen",
+      "lemma": "zusammenstoßen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stößt zusammen",
+        "praeteritum3sg": "stieß zusammen",
+        "partizip2": "zusammengestoßen",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to collide"
+        ],
+        "es": [
+          "chocar (entre sí)"
+        ]
+      },
+      "example": {
+        "de": "An der Kreuzung sind ein Auto und ein Radfahrer zusammengestoßen.",
+        "en": "A car and a cyclist collided at the junction.",
+        "es": "En el cruce chocaron un auto y un ciclista."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7830
+    },
+    {
+      "id": "v-archaeologisch",
+      "lemma": "archäologisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "archaeological"
+        ],
+        "es": [
+          "arqueológico"
+        ]
+      },
+      "example": {
+        "de": "Das archäologische Museum ist für Studierende kostenlos.",
+        "en": "The archaeological museum is free for students.",
+        "es": "El museo arqueológico es gratuito para estudiantes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7837
+    },
+    {
+      "id": "v-physikalisch",
+      "lemma": "physikalisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "physical (relating to physics)"
+        ],
+        "es": [
+          "físico (de la física)"
+        ]
+      },
+      "example": {
+        "de": "Das Experiment zeigt ein wichtiges physikalisches Gesetz.",
+        "en": "The experiment demonstrates an important law of physics.",
+        "es": "El experimento muestra una importante ley física."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7849
+    },
+    {
+      "id": "v-fahrradfahrer",
+      "lemma": "Fahrradfahrer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fahrradfahrer",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "cyclist",
+          "bike rider"
+        ],
+        "es": [
+          "ciclista",
+          "persona que va en bicicleta"
+        ]
+      },
+      "example": {
+        "de": "Für Fahrradfahrer ist diese Kreuzung besonders gefährlich.",
+        "en": "This junction is particularly dangerous for cyclists.",
+        "es": "Para los ciclistas este cruce es especialmente peligroso."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7858
+    },
+    {
+      "id": "v-gemeinschaftlich",
+      "lemma": "gemeinschaftlich",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "joint",
+          "communal"
+        ],
+        "es": [
+          "conjunto",
+          "comunitario"
+        ]
+      },
+      "example": {
+        "de": "Der Garten wird von allen Mietern gemeinschaftlich gepflegt.",
+        "en": "The garden is looked after jointly by all the tenants.",
+        "es": "Todos los inquilinos cuidan el jardín de forma conjunta."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7875
+    },
+    {
+      "id": "v-hauptsitz",
+      "lemma": "Hauptsitz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hauptsitze",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "headquarters",
+          "head office"
+        ],
+        "es": [
+          "sede central"
+        ]
+      },
+      "example": {
+        "de": "Die Firma hat ihren Hauptsitz in Hamburg.",
+        "en": "The company has its head office in Hamburg.",
+        "es": "La empresa tiene su sede central en Hamburgo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7904
+    },
+    {
+      "id": "v-kooperativ",
+      "lemma": "kooperativ",
+      "pos": "adjective",
+      "themes": [
+        "bewerbung"
+      ],
+      "translations": {
+        "en": [
+          "cooperative (willing to work together)"
+        ],
+        "es": [
+          "cooperativo",
+          "dispuesto a colaborar"
+        ]
+      },
+      "example": {
+        "de": "Unsere neue Kollegin ist sehr kooperativ und hilfsbereit.",
+        "en": "Our new colleague is very cooperative and helpful.",
+        "es": "Nuestra nueva compañera es muy cooperativa y servicial."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7936
+    },
+    {
+      "id": "v-abhaken",
+      "lemma": "abhaken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "hakt ab",
+        "praeteritum3sg": "hakte ab",
+        "partizip2": "abgehakt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to tick off"
+        ],
+        "es": [
+          "marcar como hecho",
+          "tachar (de una lista)"
+        ]
+      },
+      "example": {
+        "de": "Die ersten drei Aufgaben kann ich schon abhaken.",
+        "en": "I can already tick off the first three tasks.",
+        "es": "Ya puedo marcar como hechas las tres primeras tareas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7946
+    },
+    {
+      "id": "v-aktionstag",
+      "lemma": "Aktionstag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Aktionstage",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "day of action",
+          "campaign day"
+        ],
+        "es": [
+          "jornada (de actividades o de campaña)"
+        ]
+      },
+      "example": {
+        "de": "Am Aktionstag sammeln wir gemeinsam Müll im Park.",
+        "en": "On the day of action we collect litter in the park together.",
+        "es": "En la jornada recogemos juntos basura en el parque."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7951
+    },
+    {
+      "id": "v-schmuckstueck",
+      "lemma": "Schmuckstück",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schmuckstücke",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "piece of jewellery",
+          "gem"
+        ],
+        "es": [
+          "joya"
+        ]
+      },
+      "example": {
+        "de": "Dieses Schmuckstück habe ich von meiner Großmutter.",
+        "en": "I got this piece of jewellery from my grandmother.",
+        "es": "Esta joya me la dio mi abuela."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7984
+    },
+    {
+      "id": "v-zusammenleben",
+      "lemma": "Zusammenleben",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "living together"
+        ],
+        "es": [
+          "convivencia"
+        ]
+      },
+      "example": {
+        "de": "Für das Zusammenleben in der WG braucht man ein paar Regeln.",
+        "en": "Living together in a flat share requires a few rules.",
+        "es": "Para la convivencia en un piso compartido hacen falta algunas reglas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7992
+    },
+    {
+      "id": "v-schaufenster",
+      "lemma": "Schaufenster",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schaufenster",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "shop window"
+        ],
+        "es": [
+          "escaparate",
+          "vitrina"
+        ]
+      },
+      "example": {
+        "de": "Im Schaufenster habe ich eine schöne Jacke gesehen.",
+        "en": "I saw a nice jacket in the shop window.",
+        "es": "He visto una chaqueta bonita en el escaparate."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 8528
+    },
+    {
+      "id": "v-ausverkauf",
+      "lemma": "Ausverkauf",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "clearance sale"
+        ],
+        "es": [
+          "liquidación",
+          "rebajas por cierre"
+        ]
+      },
+      "example": {
+        "de": "Der Laden schließt und macht einen großen Ausverkauf.",
+        "en": "The shop is closing down and having a big clearance sale.",
+        "es": "La tienda cierra y hace una gran liquidación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 9182
+    },
+    {
+      "id": "v-errungenschaft",
+      "lemma": "Errungenschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Errungenschaften",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "achievement (of a society or science)"
+        ],
+        "es": [
+          "logro",
+          "conquista"
+        ]
+      },
+      "example": {
+        "de": "Das Internet ist eine der wichtigsten Errungenschaften unserer Zeit.",
+        "en": "The internet is one of the most important achievements of our time.",
+        "es": "Internet es uno de los logros más importantes de nuestra época."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 10152
+    },
+    {
+      "id": "v-tram",
+      "lemma": "Tram",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Trams",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "tram (regional and Swiss word)"
+        ],
+        "es": [
+          "tranvía (palabra regional)"
+        ]
+      },
+      "example": {
+        "de": "Die Tram hält direkt vor der Bibliothek.",
+        "en": "The tram stops right in front of the library.",
+        "es": "El tranvía para justo delante de la biblioteca."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 11281
+    },
+    {
+      "id": "v-mitbuerger",
+      "lemma": "Mitbürger",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Mitbürger",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "fellow citizen"
+        ],
+        "es": [
+          "conciudadano"
+        ]
+      },
+      "example": {
+        "de": "Die Initiative bittet alle Mitbürger um Hilfe.",
+        "en": "The initiative is asking all fellow citizens for help.",
+        "es": "La iniciativa pide ayuda a todos los conciudadanos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 12005
+    },
+    {
+      "id": "v-ausgrabung",
+      "lemma": "Ausgrabung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ausgrabungen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "excavation"
+        ],
+        "es": [
+          "excavación (arqueológica)"
+        ]
+      },
+      "example": {
+        "de": "In den Ferien hat er bei einer Ausgrabung mitgeholfen.",
+        "en": "In the holidays he helped out at an excavation.",
+        "es": "En las vacaciones colaboró en una excavación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 12209
+    },
+    {
+      "id": "v-hacken",
+      "lemma": "hacken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "hackt",
+        "praeteritum3sg": "hackte",
+        "partizip2": "gehackt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "to hack (a computer)",
+          "to chop"
+        ],
+        "es": [
+          "hackear",
+          "picar (en la cocina)"
+        ]
+      },
+      "example": {
+        "de": "Jemand hat mein Konto gehackt, deshalb habe ich das Passwort geändert.",
+        "en": "Someone hacked my account, so I changed the password.",
+        "es": "Alguien me hackeó la cuenta, así que cambié la contraseña."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 12861
     }
   ],
   "talkScenarios": [
