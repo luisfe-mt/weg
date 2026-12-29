@@ -12964,11 +12964,11 @@
       },
       "translations": {
         "en": [
-          "to consume",
+          "to consume (use something up)",
           "to use up"
         ],
         "es": [
-          "consumir",
+          "consumir (gastar algo)",
           "gastar (energía)"
         ]
       },
@@ -13342,7 +13342,7 @@
       },
       "translations": {
         "en": [
-          "to carry on"
+          "to carry on (not stop)"
         ],
         "es": [
           "seguir (sin parar)",
@@ -16119,11 +16119,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "liquid",
+          "liquid (not solid)",
           "fluent"
         ],
         "es": [
-          "líquido",
+          "líquido (no sólido)",
           "fluido"
         ]
       },
@@ -18306,10 +18306,10 @@
       ],
       "translations": {
         "en": [
-          "consumption"
+          "consumption (amount used up)"
         ],
         "es": [
-          "consumo"
+          "consumo (cantidad gastada)"
         ]
       },
       "example": {
@@ -19214,7 +19214,7 @@
           "prize draw"
         ],
         "es": [
-          "sorteo",
+          "sorteo (juego con premios)",
           "concurso con premios"
         ]
       },
@@ -19971,7 +19971,7 @@
           "extra charge"
         ],
         "es": [
-          "recargo"
+          "recargo (precio extra)"
         ]
       },
       "example": {
