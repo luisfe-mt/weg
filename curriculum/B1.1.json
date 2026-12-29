@@ -16714,6 +16714,1362 @@
       },
       "sublevel": "B1.1",
       "frequencyRank": 5254
+    },
+    {
+      "id": "v-hauptrolle",
+      "lemma": "Hauptrolle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hauptrollen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "main role",
+          "leading role"
+        ],
+        "es": [
+          "papel principal"
+        ]
+      },
+      "example": {
+        "de": "In dem Stück spielt meine Freundin die Hauptrolle.",
+        "en": "My friend plays the leading role in the play.",
+        "es": "En la obra, mi amiga hace el papel principal."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5257
+    },
+    {
+      "id": "v-rubrik",
+      "lemma": "Rubrik",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Rubriken",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "section (in a newspaper or website)",
+          "column"
+        ],
+        "es": [
+          "sección (de un periódico o sitio web)"
+        ]
+      },
+      "example": {
+        "de": "Die Wohnungsanzeigen findest du in der Rubrik rechts oben.",
+        "en": "You can find the flat adverts in the section at the top right.",
+        "es": "Los anuncios de pisos están en la sección de arriba a la derecha."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5286
+    },
+    {
+      "id": "v-leinwand",
+      "lemma": "Leinwand",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Leinwände",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "screen (in a cinema)",
+          "canvas"
+        ],
+        "es": [
+          "pantalla de cine",
+          "lienzo"
+        ]
+      },
+      "example": {
+        "de": "Wir zeigen den Film auf einer großen Leinwand im Hof.",
+        "en": "We are showing the film on a big screen in the courtyard.",
+        "es": "Proyectamos la película en una pantalla grande en el patio."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5288
+    },
+    {
+      "id": "v-arbeitsgemeinschaft",
+      "lemma": "Arbeitsgemeinschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Arbeitsgemeinschaften",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "study or working group (short: AG)"
+        ],
+        "es": [
+          "grupo de trabajo o de actividades (abreviado AG)"
+        ]
+      },
+      "example": {
+        "de": "Ich bin in einer Arbeitsgemeinschaft, die sich jeden Mittwoch trifft.",
+        "en": "I am in a working group that meets every Wednesday.",
+        "es": "Estoy en un grupo de trabajo que se reúne todos los miércoles."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5289
+    },
+    {
+      "id": "v-einplanen",
+      "lemma": "einplanen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "plant ein",
+        "praeteritum3sg": "plante ein",
+        "partizip2": "eingeplant",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to plan for",
+          "to allow for (time or money)"
+        ],
+        "es": [
+          "prever (al planificar)",
+          "contar con (tiempo o dinero)"
+        ]
+      },
+      "example": {
+        "de": "Für den Weg zum Amt musst du eine halbe Stunde einplanen.",
+        "en": "You have to allow half an hour to get to the office.",
+        "es": "Para llegar a la oficina pública tienes que contar con media hora."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5291
+    },
+    {
+      "id": "v-organisatorisch",
+      "lemma": "organisatorisch",
+      "pos": "adjective",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "organisational"
+        ],
+        "es": [
+          "organizativo",
+          "de organización"
+        ]
+      },
+      "example": {
+        "de": "Bevor wir anfangen, müssen wir ein paar organisatorische Fragen klären.",
+        "en": "Before we start, we have to sort out a few organisational questions.",
+        "es": "Antes de empezar tenemos que aclarar algunas cuestiones de organización."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5330
+    },
+    {
+      "id": "v-mental",
+      "lemma": "mental",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "mental (relating to mental strength)"
+        ],
+        "es": [
+          "mental (psicológicamente)"
+        ]
+      },
+      "example": {
+        "de": "Die Prüfungszeit war für mich mental sehr schwer.",
+        "en": "The exam period was mentally very hard for me.",
+        "es": "La época de exámenes fue mentalmente muy dura para mí."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5332
+    },
+    {
+      "id": "v-anstreben",
+      "lemma": "anstreben",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "strebt an",
+        "praeteritum3sg": "strebte an",
+        "partizip2": "angestrebt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "to aim for",
+          "to strive for"
+        ],
+        "es": [
+          "aspirar a (un objetivo)"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Bachelor strebt sie einen Master in Physik an.",
+        "en": "After her bachelor's she is aiming for a master's in physics.",
+        "es": "Después del grado aspira a hacer un máster en Física."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5336
+    },
+    {
+      "id": "v-spektakel",
+      "lemma": "Spektakel",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "spectacle",
+          "big show"
+        ],
+        "es": [
+          "espectáculo llamativo"
+        ]
+      },
+      "example": {
+        "de": "Das Feuerwerk am Fluss war ein tolles Spektakel.",
+        "en": "The fireworks by the river were a great spectacle.",
+        "es": "Los fuegos artificiales junto al río fueron un espectáculo estupendo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5342
+    },
+    {
+      "id": "v-wohlstand",
+      "lemma": "Wohlstand",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "prosperity",
+          "affluence"
+        ],
+        "es": [
+          "prosperidad",
+          "bienestar económico"
+        ]
+      },
+      "example": {
+        "de": "Meine Eltern haben für ein Leben in Wohlstand lange gearbeitet.",
+        "en": "My parents worked for a long time for a life of prosperity.",
+        "es": "Mis padres trabajaron mucho tiempo por una vida de prosperidad."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5347
+    },
+    {
+      "id": "v-weiterfuehren",
+      "lemma": "weiterführen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "führt weiter",
+        "praeteritum3sg": "führte weiter",
+        "partizip2": "weitergeführt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to continue (something)",
+          "to carry on"
+        ],
+        "es": [
+          "seguir adelante con",
+          "dar continuidad a"
+        ]
+      },
+      "example": {
+        "de": "Nach meinem Praktikum führt eine andere Studentin das Projekt weiter.",
+        "en": "After my internship another student will carry on the project.",
+        "es": "Después de mis prácticas, otra estudiante sigue adelante con el proyecto."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5358
+    },
+    {
+      "id": "v-vorverkauf",
+      "lemma": "Vorverkauf",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "advance ticket sales"
+        ],
+        "es": [
+          "venta anticipada de entradas"
+        ]
+      },
+      "example": {
+        "de": "Im Vorverkauf sind die Karten billiger.",
+        "en": "The tickets are cheaper in advance sales.",
+        "es": "En la venta anticipada las entradas son más baratas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5366
+    },
+    {
+      "id": "v-gemaelde",
+      "lemma": "Gemälde",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gemälde",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "painting (picture)"
+        ],
+        "es": [
+          "cuadro (pintado)",
+          "pintura (obra)"
+        ]
+      },
+      "example": {
+        "de": "Das Gemälde, vor dem wir standen, war über vierhundert Jahre alt.",
+        "en": "The painting we were standing in front of was over four hundred years old.",
+        "es": "El cuadro ante el que estábamos tenía más de cuatrocientos años."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5387
+    },
+    {
+      "id": "v-debuet",
+      "lemma": "Debüt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Debüts",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "debut"
+        ],
+        "es": [
+          "debut"
+        ]
+      },
+      "example": {
+        "de": "Mit diesem Konzert gab die junge Sängerin ihr Debüt.",
+        "en": "With this concert the young singer made her debut.",
+        "es": "Con este concierto, la joven cantante hizo su debut."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5399
+    },
+    {
+      "id": "v-fremde",
+      "lemma": "Fremde",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "foreign parts",
+          "life abroad"
+        ],
+        "es": [
+          "tierra extraña",
+          "el extranjero (literario)"
+        ]
+      },
+      "example": {
+        "de": "In der Fremde vermisst man oft das Essen von zu Hause.",
+        "en": "Abroad you often miss the food from home.",
+        "es": "En tierra extraña se echa de menos a menudo la comida de casa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5416
+    },
+    {
+      "id": "v-mittelstand",
+      "lemma": "Mittelstand",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "small and medium-sized businesses",
+          "middle class"
+        ],
+        "es": [
+          "pequeñas y medianas empresas",
+          "clase media"
+        ]
+      },
+      "example": {
+        "de": "Viele Praktikumsplätze gibt es im Mittelstand.",
+        "en": "There are many internships in small and medium-sized businesses.",
+        "es": "Hay muchas plazas de prácticas en las pequeñas y medianas empresas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5423
+    },
+    {
+      "id": "v-vegan",
+      "lemma": "vegan",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "vegan"
+        ],
+        "es": [
+          "vegano"
+        ]
+      },
+      "example": {
+        "de": "Zum Fest bringe ich einen veganen Kuchen mit.",
+        "en": "I am bringing a vegan cake to the party.",
+        "es": "A la fiesta llevo un pastel vegano."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5463
+    },
+    {
+      "id": "v-interpretation",
+      "lemma": "Interpretation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Interpretationen",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "interpretation (of a text or work)"
+        ],
+        "es": [
+          "interpretación (de un texto u obra)"
+        ]
+      },
+      "example": {
+        "de": "Deine Interpretation des Gedichts finde ich interessant.",
+        "en": "I find your interpretation of the poem interesting.",
+        "es": "Me parece interesante tu interpretación del poema."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5475
+    },
+    {
+      "id": "v-sonnenschein",
+      "lemma": "Sonnenschein",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "sunshine"
+        ],
+        "es": [
+          "luz del sol",
+          "tiempo soleado"
+        ]
+      },
+      "example": {
+        "de": "Bei Sonnenschein lernen wir lieber draußen.",
+        "en": "When the sun is shining, we prefer to study outside.",
+        "es": "Cuando hace sol preferimos estudiar fuera."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5484
+    },
+    {
+      "id": "v-nahrungsmittel",
+      "lemma": "Nahrungsmittel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Nahrungsmittel",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "food item",
+          "foodstuff"
+        ],
+        "es": [
+          "producto alimenticio"
+        ]
+      },
+      "example": {
+        "de": "In unserer WG wirft niemand gern Nahrungsmittel weg.",
+        "en": "In our flat share nobody likes throwing food away.",
+        "es": "En nuestro piso a nadie le gusta tirar alimentos."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5487
+    },
+    {
+      "id": "v-klimakrise",
+      "lemma": "Klimakrise",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Klimakrisen",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "climate crisis"
+        ],
+        "es": [
+          "crisis climática"
+        ]
+      },
+      "example": {
+        "de": "Über die Klimakrise diskutieren wir oft im Seminar.",
+        "en": "We often discuss the climate crisis in the seminar.",
+        "es": "En el seminario debatimos a menudo sobre la crisis climática."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5507
+    },
+    {
+      "id": "v-zuversicht",
+      "lemma": "Zuversicht",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "confidence (about the future)",
+          "hopefulness"
+        ],
+        "es": [
+          "confianza en el futuro",
+          "esperanza confiada"
+        ]
+      },
+      "example": {
+        "de": "Trotz der schlechten Note blickt er mit Zuversicht auf das nächste Semester.",
+        "en": "Despite the bad grade he looks to next semester with confidence.",
+        "es": "A pesar de la mala nota, mira el próximo semestre con optimismo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5518
+    },
+    {
+      "id": "v-gewerbe",
+      "lemma": "Gewerbe",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gewerbe",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "business (registered commercial activity)",
+          "trade (as a legal category)"
+        ],
+        "es": [
+          "actividad comercial (registrada)",
+          "negocio registrado"
+        ]
+      },
+      "example": {
+        "de": "Wer ein Café eröffnen will, muss ein Gewerbe anmelden.",
+        "en": "If you want to open a café, you have to register a business.",
+        "es": "Quien quiera abrir una cafetería tiene que registrar una actividad comercial."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5548
+    },
+    {
+      "id": "v-eintrittskarte",
+      "lemma": "Eintrittskarte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Eintrittskarten",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "admission ticket"
+        ],
+        "es": [
+          "boleto de entrada"
+        ]
+      },
+      "example": {
+        "de": "Vergiss deine Eintrittskarte nicht!",
+        "en": "Don't forget your admission ticket!",
+        "es": "¡No olvides tu boleto de entrada!"
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5549
+    },
+    {
+      "id": "v-staunen",
+      "lemma": "staunen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "staunt",
+        "praeteritum3sg": "staunte",
+        "partizip2": "gestaunt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "to be amazed"
+        ],
+        "es": [
+          "asombrarse",
+          "quedarse sorprendido"
+        ]
+      },
+      "example": {
+        "de": "Meine Eltern staunten, als sie meine kleine Küche sahen.",
+        "en": "My parents were amazed when they saw my tiny kitchen.",
+        "es": "Mis padres se asombraron cuando vieron mi cocina diminuta."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5560
+    },
+    {
+      "id": "v-traktor",
+      "lemma": "Traktor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Traktoren",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "tractor"
+        ],
+        "es": [
+          "tractor"
+        ]
+      },
+      "example": {
+        "de": "Auf der Landstraße mussten wir lange hinter einem Traktor fahren.",
+        "en": "On the country road we had to drive behind a tractor for a long time.",
+        "es": "En la carretera rural tuvimos que ir mucho rato detrás de un tractor."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5568
+    },
+    {
+      "id": "v-erfuellung",
+      "lemma": "Erfüllung",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "fulfilment"
+        ],
+        "es": [
+          "realización personal",
+          "cumplimiento"
+        ]
+      },
+      "example": {
+        "de": "In ihrer Arbeit mit Kindern findet sie Erfüllung.",
+        "en": "She finds fulfilment in her work with children.",
+        "es": "En su trabajo con niños encuentra realización personal."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5571
+    },
+    {
+      "id": "v-neuanfang",
+      "lemma": "Neuanfang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Neuanfänge",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "fresh start",
+          "new beginning"
+        ],
+        "es": [
+          "nuevo comienzo",
+          "empezar de cero"
+        ]
+      },
+      "example": {
+        "de": "Der Umzug nach Deutschland war für mich ein Neuanfang.",
+        "en": "The move to Germany was a fresh start for me.",
+        "es": "La mudanza a Alemania fue para mí un nuevo comienzo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5572
+    },
+    {
+      "id": "v-schneefall",
+      "lemma": "Schneefall",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schneefälle",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "snowfall"
+        ],
+        "es": [
+          "nevada"
+        ]
+      },
+      "example": {
+        "de": "Wegen des starken Schneefalls fuhren keine Busse.",
+        "en": "Because of the heavy snowfall there were no buses.",
+        "es": "Por la fuerte nevada no circulaban autobuses."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5579
+    },
+    {
+      "id": "v-vermutung",
+      "lemma": "Vermutung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Vermutungen",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "guess",
+          "presumption"
+        ],
+        "es": [
+          "conjetura",
+          "sospecha (suposición)"
+        ]
+      },
+      "example": {
+        "de": "Meine Vermutung war richtig: Die Heizung ist kaputt.",
+        "en": "My guess was right: the heating is broken.",
+        "es": "Mi suposición era correcta: la calefacción está averiada."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5585
+    },
+    {
+      "id": "v-muslimisch",
+      "lemma": "muslimisch",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Muslim"
+        ],
+        "es": [
+          "musulmán"
+        ]
+      },
+      "example": {
+        "de": "Meine muslimische Mitbewohnerin hat uns zum Essen eingeladen.",
+        "en": "My Muslim flatmate invited us to a meal.",
+        "es": "Mi compañera de piso musulmana nos invitó a comer."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5595
+    },
+    {
+      "id": "v-kunststoff",
+      "lemma": "Kunststoff",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kunststoffe",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "plastic (technical word)",
+          "synthetic material"
+        ],
+        "es": [
+          "material plástico",
+          "material sintético"
+        ]
+      },
+      "example": {
+        "de": "Diese Flaschen sind aus recyceltem Kunststoff.",
+        "en": "These bottles are made of recycled plastic.",
+        "es": "Estas botellas son de plástico reciclado."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5622
+    },
+    {
+      "id": "v-taetig",
+      "lemma": "tätig",
+      "pos": "adjective",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "active (in a field)",
+          "working (as something)"
+        ],
+        "es": [
+          "activo (en un campo)",
+          "que trabaja"
+        ]
+      },
+      "example": {
+        "de": "Mein Onkel ist seit Jahren als Berater tätig.",
+        "en": "My uncle has been working as a consultant for years.",
+        "es": "Mi tío trabaja como asesor desde hace años."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5662
+    },
+    {
+      "id": "v-lockern",
+      "lemma": "lockern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "lockert",
+        "praeteritum3sg": "lockerte",
+        "partizip2": "gelockert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "to loosen",
+          "to relax (muscles or rules)"
+        ],
+        "es": [
+          "aflojar",
+          "relajar"
+        ]
+      },
+      "example": {
+        "de": "Diese Übung lockert die Muskeln im Nacken.",
+        "en": "This exercise loosens the muscles in your neck.",
+        "es": "Este ejercicio relaja los músculos del cuello."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5663
+    },
+    {
+      "id": "v-asylbewerber",
+      "lemma": "Asylbewerber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Asylbewerber",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "asylum seeker"
+        ],
+        "es": [
+          "solicitante de asilo"
+        ]
+      },
+      "example": {
+        "de": "Sie gibt Asylbewerbern kostenlos Deutschunterricht.",
+        "en": "She gives asylum seekers free German lessons.",
+        "es": "Da clases de alemán gratis a solicitantes de asilo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5664
+    },
+    {
+      "id": "v-ritual",
+      "lemma": "Ritual",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Rituale",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "ritual"
+        ],
+        "es": [
+          "ritual"
+        ]
+      },
+      "example": {
+        "de": "Der Kaffee am Morgen ist für mich ein festes Ritual.",
+        "en": "Morning coffee is a fixed ritual for me.",
+        "es": "El café de la mañana es para mí un ritual fijo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5665
+    },
+    {
+      "id": "v-empoeren",
+      "lemma": "empören",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "empört",
+        "praeteritum3sg": "empörte",
+        "partizip2": "empört",
+        "auxiliary": "haben",
+        "separable": false,
+        "reflexive": true,
+        "governs": "über + Akk"
+      },
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "to be outraged"
+        ],
+        "es": [
+          "indignarse"
+        ]
+      },
+      "example": {
+        "de": "Viele Mieter empören sich über die neuen Kosten.",
+        "en": "Many tenants are outraged at the new costs.",
+        "es": "Muchos inquilinos se indignan por los nuevos costes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5688
+    },
+    {
+      "id": "v-ungewohnt",
+      "lemma": "ungewohnt",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "unfamiliar (not used to it)",
+          "unusual (for someone)"
+        ],
+        "es": [
+          "desacostumbrado",
+          "raro (para alguien)"
+        ]
+      },
+      "example": {
+        "de": "Am Anfang war das frühe Abendessen für mich ungewohnt.",
+        "en": "At first the early dinner was unfamiliar to me.",
+        "es": "Al principio, cenar temprano me resultaba raro."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5694
+    },
+    {
+      "id": "v-erwerb",
+      "lemma": "Erwerb",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "acquisition",
+          "purchase (formal)"
+        ],
+        "es": [
+          "adquisición (formal)"
+        ]
+      },
+      "example": {
+        "de": "Der Erwerb einer neuen Sprache braucht Zeit.",
+        "en": "Acquiring a new language takes time.",
+        "es": "La adquisición de un idioma nuevo requiere tiempo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5703
+    },
+    {
+      "id": "v-verpflegung",
+      "lemma": "Verpflegung",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "food provided",
+          "meals"
+        ],
+        "es": [
+          "manutención",
+          "comidas incluidas"
+        ]
+      },
+      "example": {
+        "de": "Beim Ausflug sind Fahrt und Verpflegung im Preis.",
+        "en": "On the trip, transport and meals are included in the price.",
+        "es": "En la excursión, el transporte y las comidas van incluidos en el precio."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5705
+    },
+    {
+      "id": "v-dienstleister",
+      "lemma": "Dienstleister",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Dienstleister",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "service provider"
+        ],
+        "es": [
+          "proveedor de servicios"
+        ]
+      },
+      "example": {
+        "de": "Die Uni arbeitet mit einem externen Dienstleister zusammen.",
+        "en": "The university works with an external service provider.",
+        "es": "La universidad trabaja con un proveedor de servicios externo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5790
+    },
+    {
+      "id": "v-gleichgewicht",
+      "lemma": "Gleichgewicht",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "balance (physical)",
+          "equilibrium"
+        ],
+        "es": [
+          "equilibrio (físico)"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Eis habe ich das Gleichgewicht verloren.",
+        "en": "I lost my balance on the ice.",
+        "es": "Perdí el equilibrio en el hielo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5777
+    },
+    {
+      "id": "v-gift",
+      "lemma": "Gift",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gifte",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "poison",
+          "toxin"
+        ],
+        "es": [
+          "veneno"
+        ]
+      },
+      "example": {
+        "de": "Manche Pilze enthalten ein starkes Gift.",
+        "en": "Some mushrooms contain a strong poison.",
+        "es": "Algunas setas contienen un veneno fuerte."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5810
+    },
+    {
+      "id": "v-cannabis",
+      "lemma": "Cannabis",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "cannabis"
+        ],
+        "es": [
+          "cannabis"
+        ]
+      },
+      "example": {
+        "de": "In der Vorlesung ging es um die Wirkung von Cannabis auf das Gehirn.",
+        "en": "The lecture was about the effect of cannabis on the brain.",
+        "es": "La clase trató del efecto del cannabis en el cerebro."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5823
+    },
+    {
+      "id": "v-zuspruch",
+      "lemma": "Zuspruch",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "encouragement",
+          "approval (from others)"
+        ],
+        "es": [
+          "palabras de ánimo",
+          "respaldo de otros"
+        ]
+      },
+      "example": {
+        "de": "Für meine Idee habe ich viel Zuspruch bekommen.",
+        "en": "I got a lot of encouragement for my idea.",
+        "es": "Recibí mucho apoyo para mi idea."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5831
+    },
+    {
+      "id": "v-darsteller",
+      "lemma": "Darsteller",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Darsteller",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "performer",
+          "actor (in a role)"
+        ],
+        "es": [
+          "intérprete (actor)"
+        ]
+      },
+      "example": {
+        "de": "Alle Darsteller in unserem Stück sind Studenten.",
+        "en": "All the performers in our play are students.",
+        "es": "Todos los intérpretes de nuestra obra son estudiantes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5838
+    },
+    {
+      "id": "v-erdgas",
+      "lemma": "Erdgas",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "natural gas"
+        ],
+        "es": [
+          "gas natural"
+        ]
+      },
+      "example": {
+        "de": "Unsere Heizung läuft mit Erdgas.",
+        "en": "Our heating runs on natural gas.",
+        "es": "Nuestra calefacción funciona con gas natural."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5842
+    },
+    {
+      "id": "v-psychiatrisch",
+      "lemma": "psychiatrisch",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "psychiatric"
+        ],
+        "es": [
+          "psiquiátrico"
+        ]
+      },
+      "example": {
+        "de": "Ihre Schwester arbeitet in einer psychiatrischen Klinik.",
+        "en": "Her sister works at a psychiatric clinic.",
+        "es": "Su hermana trabaja en una clínica psiquiátrica."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5856
+    },
+    {
+      "id": "v-rapper",
+      "lemma": "Rapper",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rapper",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "rapper"
+        ],
+        "es": [
+          "rapero"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Campusfest tritt ein bekannter Rapper auf.",
+        "en": "A well-known rapper is performing at the campus party.",
+        "es": "En la fiesta del campus actúa un rapero conocido."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5861
+    },
+    {
+      "id": "v-musical",
+      "lemma": "Musical",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Musicals",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "musical (stage show)"
+        ],
+        "es": [
+          "musical (obra de teatro)"
+        ]
+      },
+      "example": {
+        "de": "Zum Geburtstag habe ich Karten für ein Musical bekommen.",
+        "en": "I got tickets to a musical for my birthday.",
+        "es": "Por mi cumpleaños me regalaron entradas para un musical."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5865
+    },
+    {
+      "id": "v-anbauen",
+      "lemma": "anbauen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "baut an",
+        "praeteritum3sg": "baute an",
+        "partizip2": "angebaut",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "to grow (crops)",
+          "to cultivate (crops)"
+        ],
+        "es": [
+          "cultivar",
+          "sembrar"
+        ]
+      },
+      "example": {
+        "de": "Im Garten des Wohnheims bauen wir Tomaten an.",
+        "en": "We grow tomatoes in the garden of the hall of residence.",
+        "es": "En el huerto de la residencia cultivamos tomates."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5906
+    },
+    {
+      "id": "v-tennis",
+      "lemma": "Tennis",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "tennis"
+        ],
+        "es": [
+          "tenis"
+        ]
+      },
+      "example": {
+        "de": "Jeden Freitag spiele ich mit meiner Nachbarin Tennis.",
+        "en": "Every Friday I play tennis with my neighbour.",
+        "es": "Cada viernes juego al tenis con mi vecina."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5919
     }
   ],
   "talkScenarios": [
