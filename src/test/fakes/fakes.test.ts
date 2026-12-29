@@ -63,6 +63,30 @@ describe("fakes", () => {
     expect(await store.all()).toHaveLength(2);
   });
 
+  it("review log: keeps a newer card state, as the database does, and logs the answer all the same", async () => {
+    const cards = stores.createCardStore();
+    const log = stores.createReviewLog(cards);
+    const answer = {
+      itemId: "v-haus",
+      direction: "production",
+      rating: "good",
+      at,
+      day: "2026-01-15",
+      answeredBy: "self",
+      previousState: "review",
+    } as const;
+    const stored = { ...card, reps: 3, lastReview: later };
+    await cards.save([stored]);
+    // Fewer answers, and as many answers with an earlier last one.
+    await log.appendWithCard({ ...stored, reps: 2 }, answer);
+    await log.appendWithCard({ ...stored, lastReview: at, due: later }, answer);
+    expect(await cards.get("v-haus", "production")).toEqual(stored);
+    expect(await log.list()).toHaveLength(2);
+
+    await log.appendWithCard({ ...stored, reps: 4, lastReview: at }, answer);
+    expect((await cards.get("v-haus", "production"))?.reps).toBe(4);
+  });
+
   it("review log: lists oldest first from a time", async () => {
     const cards = stores.createCardStore();
     const log = stores.createReviewLog(cards);

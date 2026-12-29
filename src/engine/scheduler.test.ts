@@ -4,6 +4,7 @@ import type { Card } from "../ports/card-store";
 import type { Rating, Review } from "../ports/review-log";
 import { createFixedClock } from "../test/fakes/clock";
 import {
+  clockLooksSetBack,
   adjectiveForms,
   cardsFor,
   germanForm,
@@ -1019,6 +1020,21 @@ it("lets these adverbs in curriculum/ pass for another lemma", () => {
   }
   expect([...passed].sort()).toEqual(ADVERB_PAIRS);
 }, 30_000);
+
+describe("clockLooksSetBack", () => {
+  const clock = createFixedClock("2026-02-10T09:00:00.000Z");
+  const card = (lastReview: string | null, suspended = false) => ({ lastReview, suspended });
+
+  it.each([
+    ["no card", [], false],
+    ["cards never answered or answered before", [card(null), card("2026-02-09T09:00:00.000Z")], false],
+    ["a card answered exactly 24 hours after now", [card("2026-02-11T09:00:00.000Z")], false],
+    ["a card answered more than 24 hours after now", [card(null), card("2026-02-11T09:00:00.001Z")], true],
+    ["such a card that is suspended", [card("2027-02-11T09:00:00.000Z", true)], false],
+  ])("with %s", (_name, cards, expected) => {
+    expect(clockLooksSetBack(cards, clock)).toBe(expected);
+  });
+});
 
 describe("a card whose last review lies after now, because the clock was wrong", () => {
   const item = course.vocabulary[0]!;
