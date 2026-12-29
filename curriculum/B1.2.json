@@ -14636,7 +14636,7 @@
         ]
       },
       "example": {
-        "de": "Die Karten für das Konzert wurden schon nach einer Stunde ausverkauft.",
+        "de": "Die Karten für das Konzert waren schon nach einer Stunde ausverkauft.",
         "en": "The concert tickets sold out after just an hour.",
         "es": "Las entradas para el concierto se agotaron en apenas una hora."
       },
@@ -14909,14 +14909,14 @@
           "added afterwards"
         ],
         "es": [
-          "con retraso",
+          "atrasado (dicho o hecho después)",
           "posterior"
         ]
       },
       "example": {
         "de": "Ich wünsche dir nachträglich alles Gute zum Geburtstag!",
         "en": "I wish you a belated happy birthday!",
-        "es": "¡Te deseo con retraso un feliz cumpleaños!"
+        "es": "¡Feliz cumpleaños atrasado!"
       },
       "sublevel": "B1.2",
       "frequencyRank": 4432
@@ -15454,11 +15454,10 @@
       ],
       "translations": {
         "en": [
-          "predominantly"
+          "predominantly (adverb)"
         ],
         "es": [
-          "predominantemente",
-          "en su mayoría"
+          "predominantemente (adverbio)"
         ]
       },
       "example": {
@@ -15613,7 +15612,7 @@
       "example": {
         "de": "Bitte geben Sie uns zeitnah eine Rückmeldung.",
         "en": "Please give us feedback promptly.",
-        "es": "Por favor, envíenos una respuesta en breve."
+        "es": "Por favor, envíenos una respuesta a la brevedad."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4924
@@ -15860,7 +15859,7 @@
         ]
       },
       "example": {
-        "de": "Am Wochenende verkehrt diese Buslinie nur jede Stunde.",
+        "de": "Am Wochenende verkehrt diese Buslinie nur einmal pro Stunde.",
         "en": "At the weekend this bus line runs only once an hour.",
         "es": "El fin de semana esta línea de autobús solo circula cada hora."
       },
@@ -15908,8 +15907,8 @@
           "building block"
         ],
         "es": [
-          "pieza clave",
-          "componente básico"
+          "componente (de un proyecto o una idea)",
+          "pieza (de un conjunto)"
         ]
       },
       "example": {
@@ -16299,8 +16298,7 @@
           "low-cost"
         ],
         "es": [
-          "de bajo costo",
-          "rentable (que cuesta poco)"
+          "de bajo costo"
         ]
       },
       "example": {
@@ -16777,8 +16775,8 @@
           "accommodating"
         ],
         "es": [
-          "complaciente",
-          "dispuesto a ayudar"
+          "dispuesto a ceder",
+          "servicial"
         ]
       },
       "example": {
@@ -17075,8 +17073,8 @@
           "to store (documents, for later)"
         ],
         "es": [
-          "guardar (para más tarde)",
-          "archivar (guardar para más tarde)"
+          "guardar (documentos, para más tarde)",
+          "conservar (no tirar)"
         ]
       },
       "example": {
@@ -17534,8 +17532,7 @@
           "to procure (for yourself)"
         ],
         "es": [
-          "procurarse (algo que se necesita)",
-          "agenciarse"
+          "procurarse (algo que se necesita)"
         ]
       },
       "example": {
@@ -19456,7 +19453,7 @@
       },
       "example": {
         "de": "Vor dem Eingang hängt eine Überwachungskamera.",
-        "en": "There is a surveillance camera over the entrance.",
+        "en": "There is a surveillance camera in front of the entrance.",
         "es": "Delante de la entrada hay una cámara de vigilancia."
       },
       "sublevel": "B1.2",
@@ -19585,7 +19582,7 @@
         ]
       },
       "example": {
-        "de": "Die Bauarbeiter beginnen schon um sieben Uhr mit dem Lärm.",
+        "de": "Die Bauarbeiter machen schon ab sieben Uhr Lärm.",
         "en": "The construction workers start making noise at seven o'clock.",
         "es": "Los obreros empiezan a hacer ruido ya a las siete."
       },
@@ -19793,7 +19790,7 @@
       "example": {
         "de": "Viele Autohersteller werben heute für Elektroautos.",
         "en": "Many car manufacturers now advertise electric cars.",
-        "es": "Hoy muchos fabricantes de autos hacen publicidad de coches eléctricos."
+        "es": "Hoy muchos fabricantes de automóviles hacen publicidad de autos eléctricos."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7519
@@ -19863,14 +19860,14 @@
           "words written on something"
         ],
         "es": [
-          "letrero (el texto escrito)",
+          "texto (escrito en un objeto o letrero)",
           "rótulo"
         ]
       },
       "example": {
         "de": "Auf dem Schild steht die Aufschrift „Nur für Studierende“.",
         "en": "The sign bears the words \"Students only\".",
-        "es": "En el cartel pone «Solo para estudiantes»."
+        "es": "En el cartel dice «Solo para estudiantes»."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7557
@@ -20071,9 +20068,9 @@
     },
     {
       "id": "v-minderjaehrige",
-      "lemma": "Minderjährige",
+      "lemma": "Minderjähriger",
       "pos": "noun",
-      "article": "die",
+      "article": "der",
       "plural": "Minderjährige",
       "adjectival": true,
       "themes": [
@@ -20088,12 +20085,12 @@
         ]
       },
       "example": {
-        "de": "Für eine Minderjährige müssen die Eltern das Formular unterschreiben.",
+        "de": "Für einen Minderjährigen müssen die Eltern das Formular unterschreiben.",
         "en": "For a minor, the parents have to sign the form.",
-        "es": "En el caso de una menor de edad, los padres tienen que firmar el formulario."
+        "es": "En el caso de un menor de edad, los padres tienen que firmar el formulario."
       },
       "sublevel": "B1.2",
-      "frequencyRank": 7640
+      "frequencyRank": 15001
     },
     {
       "id": "v-experimentieren",
@@ -20751,7 +20748,11 @@
         "es": "El tranvía para justo delante de la biblioteca."
       },
       "sublevel": "B1.2",
-      "frequencyRank": 11281
+      "frequencyRank": 11281,
+      "notes": {
+        "en": "In Switzerland it is das Tram.",
+        "es": "En Suiza se dice das Tram."
+      }
     },
     {
       "id": "v-mitbuerger",
@@ -21043,14 +21044,14 @@
           "distinguishing mark"
         ],
         "es": [
-          "matrícula",
+          "placa (de un vehículo)",
           "señal distintiva"
         ]
       },
       "example": {
         "de": "Der Zeuge hat sich das Kennzeichen des Autos gemerkt.",
         "en": "The witness remembered the number plate of the car.",
-        "es": "El testigo memorizó la matrícula del auto."
+        "es": "El testigo memorizó la placa del auto."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4456
@@ -21490,8 +21491,7 @@
           "halt (in a journey or process)"
         ],
         "es": [
-          "parada (alto en el camino)",
-          "alto"
+          "parada (alto en el camino)"
         ]
       },
       "example": {
@@ -21794,7 +21794,7 @@
         ],
         "es": [
           "a propósito",
-          "intencionado"
+          "intencional"
         ]
       },
       "example": {
