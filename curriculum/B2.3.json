@@ -270,7 +270,7 @@
     "Open drills (say, transform with several possible wordings) list a few accepted answers only; the Coach or Generator should accept other natural answers.",
     "No IPA is given for any vocabulary item. No gold corrections were written for this sublevel. The gold bank already holds the scenario ts-b23-bewerbungsgespraech-trainee, which belongs to a different task and is not used in this gate.",
     "The gate's three speaking tasks use three scenarios that only the gate uses (ts-b23-gate-hotline-falsche-groesse, ts-b23-gate-infotag-plakate and ts-b23-gate-uebergabe-verspaetung). The five practice scenarios (ts-b23-kundenanruf-beschwerde, ts-b23-statusmeldung-teamleiterin, ts-b23-kollege-absprache-konflikt, ts-b23-teambesprechung-urlaubsplanung and ts-b23-neue-aushilfe-einarbeiten) are for the Talk screen only. The anchors of the three speaking tasks were written for the gate scenarios with the same bands as before, and a script checked that no anchor sentence equals or shares a run of six words with a line in any scenario's script or usefulPhrases.",
-    "Issue #11 added 211 cards outside that window, with ranks from about 1000 to 15000: conflict, complaint, opinion and report vocabulary. Of the 224 words allotted, 13 were left out: beschuldigt, abgelehnt, geschädigt, bedroht, ausgesetzt, anfallend and zurückliegend (participles that add too little to their verb; schädigen, anfallen and zurückliegen have no card anywhere), etlich (etliche is already taught), Rache, Anschuldigung and Unschuld (crime and court), Abschreibung (accounting) and Beschimpfung (beschimpfen and Beleidigung cover it).",
+    "Issue #11 added 211 cards, all but one (erschüttern) outside that window, with ranks from about 1000 to 15000: conflict, complaint, opinion and report vocabulary. Of the 224 words allotted, 13 were left out: beschuldigt, abgelehnt, geschädigt, bedroht, ausgesetzt, anfallend and zurückliegend (participles that add too little to their verb; schädigen, anfallen and zurückliegen have no card anywhere), etlich (etliche is already taught), Rache, Anschuldigung and Unschuld (crime and court), Abschreibung (accounting) and Beschimpfung (beschimpfen and Beleidigung cover it).",
     "The 211 cards of issue #11 are not checked by a teacher. To confirm first: verb forms and government (verbleiben with sein, ersticken with haben or sein, abhängen with abgehangen, verhelfen with Dativ and zu), the plurals Dilemmas, Rechtsstreite, Wertschätzungen, Witterungen and Missachtungen, gefühlt, zugrunde, zweifellos and abermals entered as adverbs, unweit as a preposition with the genitive, and verstorben as a card of its own although versterben has none."
   ],
   "id": "B2.3",
@@ -13155,9 +13155,9 @@
         ]
       },
       "example": {
-        "de": "Sein kurzer Ton am Telefon hat mich irritiert.",
-        "en": "His curt tone on the phone irritated me.",
-        "es": "Su tono cortante al teléfono me desconcertó."
+        "de": "Sein unfreundlicher Ton am Telefon hat mich irritiert.",
+        "en": "His unfriendly tone on the phone irritated me.",
+        "es": "Su tono poco amable al teléfono me desconcertó."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6068
@@ -13309,8 +13309,8 @@
           "to surprise (and puzzle)"
         ],
         "es": [
-          "extrañar",
-          "causar extrañeza"
+          "causar extrañeza",
+          "dejar intrigado"
         ]
       },
       "example": {
@@ -13413,13 +13413,14 @@
           "to let drag on (an illness or a task)"
         ],
         "es": [
-          "dejar arrastrar (una enfermedad o un asunto)"
+          "descuidar (una enfermedad)",
+          "dar largas a (un asunto)"
         ]
       },
       "example": {
         "de": "Wenn man eine Erkältung verschleppt, dauert sie noch länger.",
         "en": "If you let a cold drag on, it lasts even longer.",
-        "es": "Si uno deja arrastrar un resfriado, dura todavía más."
+        "es": "Si uno descuida un resfriado, dura todavía más."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6332
@@ -13558,7 +13559,7 @@
       "example": {
         "de": "Der Kellner in diesem Café ist wirklich flott.",
         "en": "The waiter in this café is really brisk.",
-        "es": "El camarero de esta cafetería es muy ágil."
+        "es": "El mesero de esta cafetería es muy ágil."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6456
@@ -13649,7 +13650,7 @@
       "example": {
         "de": "Bei schlechter Witterung findet die Feier im Haus statt.",
         "en": "In bad weather the party takes place indoors.",
-        "es": "Si hace mal tiempo, la fiesta se hace dentro."
+        "es": "Si hace mal tiempo, la fiesta se hace adentro."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6504
@@ -13710,7 +13711,7 @@
       "example": {
         "de": "Bitte öffne das Fenster, hier drin erstickt man ja!",
         "en": "Please open the window, you can't breathe in here!",
-        "es": "Por favor, abre la ventana, ¡aquí dentro se asfixia uno!"
+        "es": "Por favor, abre la ventana, ¡aquí adentro se asfixia uno!"
       },
       "sublevel": "B2.3",
       "frequencyRank": 6596
@@ -13791,7 +13792,7 @@
       "example": {
         "de": "Die Kontrolle hat mehrere Fehler in der Abrechnung aufgedeckt.",
         "en": "The check uncovered several errors in the billing.",
-        "es": "El control sacó a la luz varios errores en la liquidación."
+        "es": "El control sacó a la luz varios errores en la facturación."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6655
@@ -14140,7 +14141,7 @@
       "example": {
         "de": "Ein Gast hat die Kellnerin beschimpft, und der Chef hat sofort reagiert.",
         "en": "A guest shouted abuse at the waitress, and the boss reacted immediately.",
-        "es": "Un cliente insultó a la camarera y el jefe reaccionó enseguida."
+        "es": "Un cliente insultó a la mesera y el jefe reaccionó enseguida."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6888
@@ -14349,7 +14350,7 @@
       "example": {
         "de": "Ich werde sofort veranlassen, dass Sie eine neue Rechnung bekommen.",
         "en": "I will immediately arrange for you to get a new invoice.",
-        "es": "Haré enseguida que le envíen una factura nueva."
+        "es": "Enseguida me encargo de que le envíen una factura nueva."
       },
       "sublevel": "B2.3",
       "frequencyRank": 7092
@@ -14823,7 +14824,7 @@
         ],
         "es": [
           "charlar (sin prisa)",
-          "platicar"
+          "conversar"
         ]
       },
       "example": {
@@ -14967,7 +14968,7 @@
       "example": {
         "de": "Ein Fehler im System hat die ganze Abteilung lahmgelegt.",
         "en": "A fault in the system brought the whole department to a standstill.",
-        "es": "Un fallo del sistema paralizó todo el departamento."
+        "es": "Una falla del sistema paralizó todo el departamento."
       },
       "sublevel": "B2.3",
       "frequencyRank": 7452
@@ -15583,7 +15584,7 @@
           "to complain about"
         ],
         "es": [
-          "objetar (un fallo)",
+          "objetar (un punto concreto)",
           "poner reparos"
         ]
       },
@@ -15929,7 +15930,7 @@
           "or so it feels"
         ],
         "es": [
-          "según la sensación que da"
+          "o eso parece (sensación subjetiva)"
         ]
       },
       "example": {
@@ -15996,7 +15997,7 @@
       "translations": {
         "en": [
           "restraint",
-          "reserve"
+          "reserve (holding back)"
         ],
         "es": [
           "reserva (discreción)",
@@ -16441,7 +16442,7 @@
         ],
         "es": [
           "sin excepción",
-          "siempre"
+          "en todos los casos"
         ]
       },
       "example": {
@@ -17168,7 +17169,7 @@
       ],
       "translations": {
         "en": [
-          "to look into",
+          "to look into (a complaint)",
           "to follow up"
         ],
         "es": [
@@ -17939,8 +17940,7 @@
       "plural": "Blockaden",
       "translations": {
         "en": [
-          "mental block",
-          "blockade"
+          "mental block"
         ],
         "es": [
           "bloqueo (mental)"
@@ -18365,9 +18365,9 @@
         ]
       },
       "example": {
-        "de": "Seit dem Streit meidet er unsere Gespräche.",
-        "en": "Since the argument he has been avoiding our conversations.",
-        "es": "Desde la discusión evita nuestras conversaciones."
+        "de": "Seit dem Streit meidet er das Gespräch mit uns.",
+        "en": "Since the argument he has been avoiding talking to us.",
+        "es": "Desde la discusión evita hablar con nosotros."
       },
       "sublevel": "B2.3",
       "frequencyRank": 4959
@@ -18482,7 +18482,7 @@
           "speedy (happening soon)"
         ],
         "es": [
-          "pronto"
+          "pronto (adjetivo: una pronta respuesta)"
         ]
       },
       "example": {
