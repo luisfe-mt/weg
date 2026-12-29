@@ -57,9 +57,9 @@ describe("fakes", () => {
     mine.reps = 9;
     expect(await store.get("v-haus", "production")).toEqual(card);
     expect(await store.all()).toHaveLength(2);
-    expect(await store.due(at)).toHaveLength(1);
+    expect(await store.due(at, "9999-01-01T00:00:00.000Z")).toHaveLength(1);
     await store.save([{ ...card, suspended: true }]);
-    expect(await store.due(at)).toHaveLength(0);
+    expect(await store.due(at, "9999-01-01T00:00:00.000Z")).toHaveLength(0);
     expect(await store.all()).toHaveLength(2);
   });
 

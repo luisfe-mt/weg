@@ -1,0 +1,48 @@
+import { describe, expect, it } from "vitest";
+import { compareWithLine } from "./compare-line";
+
+const LINE = "Am Morgen fahre ich mit dem Rad.";
+const marked = (line: string, heard: string) => {
+  const result = compareWithLine(line, heard);
+  const pick = (words: typeof result.line) => words.filter((w) => w.differs).map((w) => w.word);
+  return { heard: pick(result.heard), line: pick(result.line) };
+};
+const NOTHING = { heard: [], line: [] };
+
+describe("compareWithLine", () => {
+  it("does not count capitals or punctuation", () => {
+    expect(marked(LINE, "am morgen, fahre ICH mit dem rad!")).toEqual(NOTHING);
+    expect(marked("Wie geht's – gut?", "Wie gehts gut")).toEqual(NOTHING);
+  });
+
+  it("counts umlauts and ß, however the umlaut is encoded", () => {
+    expect(marked("Das ist schön.", "Das ist schon.")).toEqual({ heard: ["schon."], line: ["schön."] });
+    expect(marked("Die Straße.", "Die Strasse.")).toEqual({ heard: ["Strasse."], line: ["Straße."] });
+    expect(marked("Das ist schön.".normalize("NFC"), "Das ist schön.".normalize("NFD"))).toEqual(NOTHING);
+  });
+
+  it("marks only the word left out, not the words after it", () => {
+    expect(marked(LINE, "Am Morgen fahre mit dem Rad")).toEqual({ heard: [], line: ["ich"] });
+  });
+
+  it("marks only the word added, not the words after it", () => {
+    expect(marked(LINE, "Am Morgen fahre ich gern mit dem Rad")).toEqual({ heard: ["gern"], line: [] });
+  });
+
+  it("marks a changed word on both sides", () => {
+    expect(marked(LINE, "Am Morgen fahre ich mit den Rad")).toEqual({ heard: ["den"], line: ["dem"] });
+  });
+
+  it("counts how often a word is said", () => {
+    expect(marked("Ich ich.", "Ich.")).toEqual({ heard: [], line: ["ich."] });
+  });
+
+  it("marks everything of the other side when one side is empty", () => {
+    expect(marked("Ja, gern.", "")).toEqual({ heard: [], line: ["Ja,", "gern."] });
+    expect(marked("", "Ja.")).toEqual({ heard: ["Ja."], line: [] });
+  });
+
+  it("keeps the words as they were written", () => {
+    expect(compareWithLine("Ja, gern.", "ja gern").heard.map((w) => w.word)).toEqual(["ja", "gern"]);
+  });
+});

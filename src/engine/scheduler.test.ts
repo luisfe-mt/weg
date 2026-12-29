@@ -1019,3 +1019,22 @@ it("lets these adverbs in curriculum/ pass for another lemma", () => {
   }
   expect([...passed].sort()).toEqual(ADVERB_PAIRS);
 }, 30_000);
+
+describe("a card whose last review lies after now, because the clock was wrong", () => {
+  const item = course.vocabulary[0]!;
+  const wrong = createFixedClock("2026-02-20T09:00:00.000Z");
+  const right = createFixedClock("2026-02-10T09:00:00.000Z");
+  const answered = () => review(cardsFor(item, wrong)[0]!, "easy", wrong, { item, answeredBy: "self" }).card;
+
+  it.each(["again", "hard", "good", "easy"] as const)("takes the answer %s and schedules it from now", (rating) => {
+    const card = answered();
+    const result = review(card, rating, right, { item, answeredBy: "self" });
+    // As if the last review had been just now: no negative interval.
+    const fromNow = review({ ...card, lastReview: right.now().toISOString() }, rating, right, { item, answeredBy: "self" });
+    expect(result.card).toEqual(fromNow.card);
+    expect(result.card.lastReview).toBe(right.now().toISOString());
+    expect(result.card.due > right.now().toISOString()).toBe(true);
+    expect(result.card.reps).toBe(card.reps + 1);
+    expect(result.review.at).toBe(right.now().toISOString());
+  });
+});

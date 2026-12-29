@@ -101,12 +101,12 @@ export function createCardStore(db: GetDb = getDb, onDamaged?: OnDamaged): CardS
         (row) => [placeholder(row)],
       ),
 
-    due: (at) =>
+    due: (at, reviewedAfter) =>
       select(
         `SELECT item_id, direction, lemma, state, due, stability, difficulty, scheduled_days,
                 learning_steps, reps, lapses, last_review, suspended
-           FROM cards WHERE suspended = 0 AND due <= $1 ORDER BY due, item_id, direction`,
-        [at],
+           FROM cards WHERE suspended = 0 AND (due <= $1 OR last_review > $2) ORDER BY due, item_id, direction`,
+        [at, reviewedAfter],
       ),
 
     addNew: (cards) => insert(cards, "DO NOTHING"),
