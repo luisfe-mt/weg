@@ -4,17 +4,29 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** #221 (time limit for every save from a screen, PR #222) and #220 (German headings for the weekly conversation card). #61 (PR #210) is approved and waits for LuisFe on money. The points left on #146 wait for #144. At most two builders at a time.
+**In progress:** about 2,500 new vocabulary cards for A1.2 to C1.2 (#6 and #11), one PR per sublevel:
+
+| Sublevel | PR | Sublevel | PR |
+| --- | --- | --- | --- |
+| A1.2 | #233 | B2.1 | #244 |
+| A2.1 | #245 | B2.2 | #242 |
+| A2.2 | #239 | B2.3 | #246 |
+| B1.1 | #234 | C1.1 | #237 |
+| B1.2 | #238 | C1.2 | #241 |
+
+They share `data/word-pairs/pairs.json`, `data/frequency-bands.json` and two pinned tests, so they merge one after another; each writer brings in the newest `main` first. Also open: pronunciation on the cards (PR #247), a clock set far back (#230, PR #240), shadowing follow-ups (PR #248), the speak block (#53, PR #249) and the installer groundwork (#64, PR #231). #61 (PR #210) waits for LuisFe on money. The points left on #146 wait for #144.
+
+**On 29 Dec 2026** LuisFe asked for as many agents as possible while they are away for the week. The limit of two builders does not apply until they are back. This did not answer the open questions below, so those stay on hold.
 
 **Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) and #170 (PR #206, ordinary A1 sentences count as unknown). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
-**Next up:** #6, then #11; both edit content, as #220 does, so one at a time. #160 and #97 share files with PRs #144 and #206. #48 waits for #45, #53 and #51 for #48, #59 for #54, #60 for #50, #62 for #50.
+**Next up:** #250 (Spanish for all Spanish speakers), only after the vocabulary PRs, because it edits the same files. After #11, one PR sets `topRank` in `data/frequency-bands.json` for the upper sublevels. #160 and #97 share files with PRs #144 and #206. #51 waits for #48 and #45, #59 for #54, #62 and the rest of #60 for #50.
 
 **Working on this computer:** the repo is on a slow hard disk (F:). Builders run only the test files, lint and validation that concern their change, and CI runs the full check for every push. Nothing is merged without it. On 25 Dec 2026 `main` failed its type check for a while: #180 was merged on a CI result from before #182, and the two did not fit together. PR #190 fixed it. Since then a branch is brought up to date with `main` and checked again before every merge.
 
 **Keep** the worktree `.claude/worktrees/evals-run`: its `evals/.cache/` holds the replies of the samples for #92.
 
-**Before opening the app on real data**, copy the folder `%APPDATA%\io.github.luisfe-mt.weg`: migrations 0003 to 0005 run at the next start and nobody has tried them on a real database. The steps are on #41.
+**Before opening the app on real data**, copy the folder `%APPDATA%\io.github.luisfe-mt.weg`: migrations 0003 to 0006 run at the next start and nobody has tried them on a real database. The steps are on #41.
 
 **LuisFe asked on 24 Dec 2026**, before going to sleep, that the orchestrator keep working until finished and use the option it recommends for any question. Such decisions are recorded on their issues. Without LuisFe the orchestrator spends no money, uses none of their accounts or keys for anything new, publishes no release and makes no licence exception.
 
@@ -89,13 +101,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | done (PRs #194 and #196); not tried with a real microphone |
 | #195 | Transcription: say how sure the recogniser is, so a gate never judges a guess | #44 | done (PR #201) |
 | #202 | Talk and Write: missing tests and small points from the reviews | #47, #49 | done (PR #209) |
-| #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | todo |
+| #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | in progress: recording and transcript done (PR #235), follow-ups in PR #248; sound hints wait for #45 |
 | #49 | Write screen: exam-format practice and gate writing tasks | #38 | done (PR #199) |
 | #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | blocked: PR #205 (part 1 of 3) failed review twice, waits for LuisFe's yes to a third round |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
 | #52 | Remedial week after a failed gate | #43, #30 | blocked: PR #198 failed review twice, waits for LuisFe's yes to a third round |
 | #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | done (PRs #213 and #216); on 39 entries, 4 were false (10.3%, rough interval 3 to 24%) |
-| #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | todo |
+| #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | in progress: engine done (PR #236), the block is PR #249 |
 | #184 | Gate: should an off-topic answer be able to pass? | #43 | blocked: waits for LuisFe's decision |
 
 ## Full path + release
@@ -109,21 +121,25 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #58 | Engine: reconcile learner state when a sublevel's specVersion changes | #18, #26 | done (PR #174) |
 | #59 | Placement test | #54, #56 | todo |
 | #207 | Content: damit, dafür, darauf and other da-/wo- words are not taught | none | done (PR #218); no teacher has checked it |
-| #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | todo |
+| #60 | Progress screen: hours per skill, gate results, error patterns, monthly speaking sample | #57, #50 | in progress: part 1 done (PR #229); the rest waits for #50 |
 | #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | blocked: PR #210 approved, waits for LuisFe's decision on the daily limit |
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
 | #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | in progress: the card is done (PR #219); recording waits for the consent wording |
-| #64 | Windows installer and v1.0 release | #41, #57, #61 | todo |
+| #64 | Windows installer and v1.0 release | #41, #57, #61 | in progress: part 1 is PR #231; then a test on a clean Windows 11 computer and the decisions below |
 | #124 | Content: verb cards whose example uses a separable verb | none | done (PR #214) |
 | #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | done (PRs #217 and #218) |
 | #149 | Known words follow a corrected sublevel | #145 | done (PR #212) |
 | #211 | Export and delete: hints on Anki cards, old keys message, error detail | #57 | in progress: built (PR #215); trying it by hand is left |
-| #220 | Content: German headings and situations for the weekly conversation card | #63, #141, #207 | in progress |
-| #221 | Saves outside the session have no time limit | #63 | in progress: PR #222 |
+| #220 | Content: German headings and situations for the weekly conversation card | #63, #141, #207 | done (PR #225); no teacher has checked it |
+| #221 | Saves outside the session have no time limit | #63 | done (PR #222) |
+| #224 | Late saves: an older card state can overwrite a newer one, and three texts | #221 | done (PR #226) |
+| #227 | Card review fails when the computer clock was set back | #224 | done (PR #228) |
+| #230 | Card store: index test for the new due query, and a clock set far back | #227 | in progress: PR #240 |
+| #250 | Content: Spanish for all Spanish speakers, not only for Spain | #6, #11 | todo |
 
 ## Without a milestone
 
-#5, #6, #8 and #11 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. #6 and #11 edit curriculum files, so they must not run alongside #220 or each other.
+#5, #6, #8, #11 and #243 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. For #6 the pronunciation table is on `main` (PR #232). #243 waits for LuisFe.
 
 ## Known problem
 
@@ -150,3 +166,6 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **German voice (#33): keep the one built into Windows?** The orchestrator chose it while LuisFe was asleep, because it needs no licence exception. Every learner needs German speech added in the Windows settings; this computer does not have it yet, so nobody has heard the German voice in the app. CSS10 (open licence point) and Thorsten (more work) remain possible; details are on the issue.
 - **Interface language.** Explanations are written in English and Spanish; buttons and menus are in English only. That is how the agents read coding rule 10. Say so if the menus should be in Spanish too.
 - **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.
+- **Installer (#64), none urgent.** Keep zlib compression (recommended, no licence exception)? Pay for code signing, without which Windows shows a warning? May the installer download Microsoft's WebView2 when it is missing (recommended)? Keep the present app identifier (ADR 0008, recommended)?
+- **Old recordings (#243).** Nothing removes them except "Delete all data". The proposal is to remove, after 7 days, recordings that no saved record points to, or to offer only a button in Settings.
+- **Wiktionary (#6, #11): anything more to do?** Its robots.txt disallows addresses under `/w/`. Three vocabulary writers used them anyway: one request each for B1.1 and C1.2, nine for C1.1. All writers are now told to open only normal pages under `/wiki/`.
