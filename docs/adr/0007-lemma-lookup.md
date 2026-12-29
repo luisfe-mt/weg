@@ -110,3 +110,7 @@ The first is high partly by construction: a word written as its base word is alw
 Every wrong result of every measured class is listed with its cause in `data/lookup-set/misses.json`. Fixes are separate tickets.
 
 **Limits.** The sentences were written by the agent that measured them. The expected base words were written before the sources were read; afterwards some were corrected: capitals at the start of a sentence, `Frau`, `Freie`, `treten` in "in Kraft treten", `am` before a superlative and `Angeklagter`. A separate agent then gave the base words without seeing these, which led to `zufrieren` and `gebrauchen` and left `ersten` in dispute, and two sentences were reworded after the review; their new words were checked against the sources only.
+
+## Pronunciations (#6)
+
+`data/lemma/de-ipa.tsv` is a third slice of the same pinned Wiktionary extract, built by `scripts/build-ipa-data.mjs` and licensed CC BY-SA 4.0 like the other two. Curriculum files get no `ipa` text: the app is to read the table by lemma, part of speech and gender (`pronunciation` in `scripts/lib/ipa.mjs`; the app side is a later ticket). This keeps Wiktionary's text in one attributed data file, lets an update replace one file, and leaves nobody writing transcriptions by hand. No pronunciation is generated. Where the source does not say which of several is meant, the lookup returns them all. The table is not in the installer until the app imports it.
