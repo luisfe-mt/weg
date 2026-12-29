@@ -4,7 +4,7 @@ import { Progress } from "@/components/ui/progress";
 import type { L1 } from "@/ports/ai-gateway";
 import { GrammarBlock } from "./session/GrammarBlock";
 import { ReadBlock } from "./session/ReadBlock";
-import { ShadowBlock } from "./session/ShadowBlock";
+import { SpeakBlock } from "./session/SpeakBlock";
 import { SrsBlock } from "./session/SrsBlock";
 import { WriteBlock } from "./session/WriteBlock";
 import { BLOCK_TITLES, type BlockProps, type Lesson, type Services } from "./session/types";
@@ -170,7 +170,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
         return <ReadBlock {...shared} grammar={grammar!} onShadowLines={takeLines} />;
       }
       case "speak":
-        return speak.lines && <ShadowBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
+        return speak.lines && <SpeakBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
       case "write":
         return <WriteBlock {...shared} />;
     }

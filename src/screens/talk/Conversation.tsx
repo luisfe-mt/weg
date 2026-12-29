@@ -21,6 +21,12 @@ interface ConversationProps {
   l1: L1;
   services: Services;
   onLeave(): void;
+  /** The session is paused: microphone and sound off, no keys. */
+  paused?: boolean;
+  /** Inside the speaking block, which books the time itself. */
+  inSession?: boolean;
+  /** The partner has answered a turn. */
+  onTurn?(): void;
 }
 
 type Turn = TalkTurn & { recording?: Recording };
@@ -33,7 +39,8 @@ interface Take {
   failure?: { why: Failure | undefined };
 }
 
-export function Conversation({ scenario, sublevel, l1, services, onLeave }: ConversationProps) {
+export function Conversation(props: ConversationProps) {
+  const { scenario, sublevel, l1, services, onLeave, paused = false, inSession, onTurn } = props;
   const { speech, clock } = services;
   const [turns, setTurns] = useState<Turn[]>([{ speaker: "partner", text: scenario.partnerOpening }]);
   const [take, setTake] = useState<Take>();
@@ -42,6 +49,10 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
   const [voice, setVoice] = useState<VoiceStatus>();
   const [playFailed, setPlayFailed] = useState(false);
   const [timeNotSaved, setTimeNotSaved] = useState(false);
+  const [turnNotSaved, setTurnNotSaved] = useState(false);
+  /** For what arrives later, such as a reply during a pause. */
+  const isPaused = useRef(paused);
+  isPaused.current = paused;
   const [finished, setFinished] = useState(false);
   const abort = useRef(new AbortController());
   const sound = useRef<AbortController>(undefined);
@@ -52,7 +63,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
 
   async function play(source: Recording | string) {
     // What the speakers say, the microphone records as the learner's turn.
-    if (mic.isOn()) return;
+    if (mic.isOn() || isPaused.current) return;
     sound.current?.abort();
     const { signal } = (sound.current = new AbortController());
     setPlayFailed(false);
@@ -87,6 +98,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
 
   /** The time since the last turn, without long pauses: an open screen is not practice. */
   function bookTime() {
+    if (inSession) return;
     const now = clock.now().getTime();
     const from = Math.max(booked.current, now - MAX_GAP_MS);
     booked.current = now;
@@ -94,6 +106,24 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
     if (seconds <= 0) return;
     const entry = { startedAt: new Date(from).toISOString(), seconds, sublevelId: scenario.sublevel, skill: "speaking" as const };
     record(services, () => services.ledger.append(entry)).catch(() => setTimeNotSaved(true));
+  }
+
+  /**
+   * Saved once the partner has answered, so that a partner that never does uses up no
+   * conversation day (src/engine/speaking.ts).
+   */
+  function saveTurn({ text, recording }: Turn) {
+    onTurn?.();
+    const attempt = {
+      at: clock.now().toISOString(),
+      sublevelId: scenario.sublevel,
+      kind: "speaking" as const,
+      taskId: scenario.id,
+      response: text,
+      audioPath: recording?.path,
+      feedback: null,
+    };
+    record(services, async () => void (await services.attempts.save(attempt))).catch(() => setTurnNotSaved(true));
   }
 
   async function reply(history: Turn[]) {
@@ -108,6 +138,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
       );
       if (signal.aborted) return;
       setTurns([...history, { speaker: "partner", text: say }]);
+      saveTurn(history[history.length - 1]!);
       void play(say);
     } catch (error) {
       if (signal.aborted) return;
@@ -155,6 +186,13 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
     };
   }, []);
 
+  useEffect(() => {
+    if (!paused) return;
+    held.current = false;
+    sound.current?.abort();
+    mic.leave();
+  }, [paused]);
+
   // Hold Space to talk. No dependency list: the handlers must see the latest render.
   useEffect(() => {
     const onControl = (target: EventTarget | null) =>
@@ -162,7 +200,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
     function down(event: KeyboardEvent) {
       if (event.key !== " " || event.ctrlKey || event.altKey || event.metaKey) return;
       // On a button or in a field, Space keeps its own meaning.
-      if (onControl(event.target) || !myTurn) return;
+      if (onControl(event.target) || !myTurn || paused) return;
       event.preventDefault();
       if (event.repeat) return;
       held.current = true;
@@ -239,6 +277,7 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
         {replying && <p>{TEXT.replying[l1]}</p>}
         {replyFailure && <p>{failureText(replyFailure.why)[l1]}</p>}
         {timeNotSaved && <p>{TEXT.timeNotSaved[l1]}</p>}
+        {turnNotSaved && <p>{TEXT.turnNotSaved[l1]}</p>}
         {finished && <p>{TEXT.done[l1]}</p>}
       </div>
 
