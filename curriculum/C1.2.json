@@ -13157,7 +13157,7 @@
       "translations": {
         "en": [
           "all of them",
-          "without exception"
+          "without exception (every single one)"
         ],
         "es": [
           "todos sin excepción"
@@ -13337,7 +13337,7 @@
           "high tide"
         ],
         "es": [
-          "inundación",
+          "inundación (de agua o de mensajes)",
           "marea alta"
         ]
       },
@@ -13402,7 +13402,7 @@
           "cruel"
         ],
         "es": [
-          "cruel"
+          "cruel (que hace sufrir)"
         ]
       },
       "example": {
@@ -13687,7 +13687,7 @@
           "equally"
         ],
         "es": [
-          "por igual"
+          "por igual (tanto unos como otros)"
         ]
       },
       "example": {
@@ -13800,11 +13800,11 @@
       "translations": {
         "en": [
           "turbulent",
-          "hectic"
+          "hectic (full of upheaval)"
         ],
         "es": [
           "turbulento",
-          "agitado"
+          "agitado (con muchos cambios)"
         ]
       },
       "example": {
@@ -13893,8 +13893,8 @@
           "distinctive"
         ],
         "es": [
-          "marcado",
-          "característico"
+          "marcado (que destaca)",
+          "característico (inconfundible)"
         ]
       },
       "example": {
@@ -14061,7 +14061,7 @@
           "bandwidth"
         ],
         "es": [
-          "abanico",
+          "abanico (de temas o valores)",
           "ancho de banda"
         ]
       },
@@ -14238,7 +14238,7 @@
           "highly sensitive (topic)"
         ],
         "es": [
-          "espinoso",
+          "espinoso (políticamente delicado)",
           "explosivo (tema)"
         ]
       },
@@ -14282,12 +14282,12 @@
       "plural": "Wertungen",
       "translations": {
         "en": [
-          "judgement",
+          "judgement (opinion on quality)",
           "scoring"
         ],
         "es": [
           "valoración (juicio)",
-          "puntuación"
+          "puntuación (que da un jurado)"
         ]
       },
       "example": {
@@ -14349,7 +14349,7 @@
           "undiminished"
         ],
         "es": [
-          "intacto",
+          "intacto (sin perder fuerza)",
           "que no decae"
         ]
       },
@@ -14820,7 +14820,7 @@
           "charm"
         ],
         "es": [
-          "encanto"
+          "encanto (atractivo propio)"
         ]
       },
       "example": {
@@ -15189,7 +15189,7 @@
       "frequencyRank": 6542
     },
     {
-      "id": "v-schrecken",
+      "id": "v-schrecken-verb",
       "lemma": "schrecken",
       "pos": "verb",
       "verb": {
@@ -15321,7 +15321,7 @@
           "harmony"
         ],
         "es": [
-          "armonía"
+          "armonía (entre personas)"
         ]
       },
       "example": {
@@ -15417,12 +15417,12 @@
       },
       "translations": {
         "en": [
-          "to spur on",
+          "to spur on (by encouragement)",
           "to give wings to"
         ],
         "es": [
           "dar alas a",
-          "espolear"
+          "espolear (con ánimos)"
         ]
       },
       "example": {
@@ -15484,7 +15484,7 @@
       "translations": {
         "en": [
           "at times (formal)",
-          "now and then"
+          "now and then (formal)"
         ],
         "es": [
           "en ocasiones (culto)"
@@ -15560,7 +15560,7 @@
         ],
         "es": [
           "estrafalario",
-          "extravagante"
+          "extravagante (curiosamente cómico)"
         ]
       },
       "example": {
@@ -15771,7 +15771,7 @@
       "translations": {
         "en": [
           "to avert (a danger)",
-          "to captivate"
+          "to captivate (to hold spellbound)"
         ],
         "es": [
           "conjurar (un peligro)",
@@ -16311,12 +16311,12 @@
       },
       "translations": {
         "en": [
-          "to astonish",
+          "to astonish (by the unexpected)",
           "to baffle"
         ],
         "es": [
           "dejar perplejo",
-          "asombrar"
+          "asombrar (con algo inesperado)"
         ]
       },
       "example": {
@@ -16684,7 +16684,7 @@
           "trail"
         ],
         "es": [
-          "sendero"
+          "sendero (estrecho)"
         ]
       },
       "example": {
@@ -16843,7 +16843,7 @@
         ],
         "es": [
           "contemplar con asombro",
-          "admirar"
+          "admirar (con asombro)"
         ]
       },
       "example": {
@@ -16944,7 +16944,7 @@
         ],
         "es": [
           "culminar",
-          "consumar"
+          "consumar (dar por terminada una obra)"
         ]
       },
       "example": {
@@ -17434,10 +17434,10 @@
       "translations": {
         "en": [
           "alarming",
-          "worrying"
+          "worrying (causing alarm)"
         ],
         "es": [
-          "preocupante",
+          "preocupante (que alarma)",
           "alarmante"
         ]
       },
@@ -17499,12 +17499,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "undisputed",
+          "undisputed (accepted by everyone)",
           "uncontroversial"
         ],
         "es": [
           "indiscutido",
-          "indiscutible"
+          "indiscutible (que nadie pone en duda)"
         ]
       },
       "example": {
@@ -17732,7 +17732,7 @@
           "good (a good deal of, colloquial)"
         ],
         "es": [
-          "considerable",
+          "considerable (en cantidad, coloquial)",
           "buena (una buena dosis)"
         ]
       },
@@ -17781,10 +17781,10 @@
       },
       "translations": {
         "en": [
-          "to paralyse"
+          "to paralyse (to leave unable to act)"
         ],
         "es": [
-          "paralizar"
+          "paralizar (dejar sin capacidad de actuar)"
         ]
       },
       "example": {
@@ -17924,7 +17924,7 @@
       "plural": "Auren",
       "translations": {
         "en": [
-          "aura"
+          "aura (special atmosphere)"
         ],
         "es": [
           "aura",
@@ -17977,11 +17977,11 @@
       "translations": {
         "en": [
           "mechanics",
-          "mechanism"
+          "mechanism (the way something works)"
         ],
         "es": [
           "mecánica",
-          "mecanismo"
+          "mecanismo (forma de funcionar)"
         ]
       },
       "example": {
@@ -18133,7 +18133,7 @@
       "translations": {
         "en": [
           "fuss (a stir)",
-          "stir",
+          "stir (commotion)",
           "vertebra"
         ],
         "es": [

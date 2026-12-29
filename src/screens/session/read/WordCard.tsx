@@ -1,7 +1,9 @@
+import { Pronunciation } from "@/components/Pronunciation";
 import { Button } from "@/components/ui/button";
 import type { VocabularyItem } from "@/content/types";
 import { germanForm } from "@/engine/scheduler";
 import type { L1 } from "@/ports/ai-gateway";
+import type { PronunciationSource } from "@/ports/pronunciation-source";
 import type { AddResult } from "./addCard";
 import { TEXT } from "./messages";
 
@@ -21,11 +23,12 @@ interface WordCardProps {
   /** By item id. */
   statuses: Record<string, CardStatus>;
   l1: L1;
+  pronunciations: PronunciationSource;
   onAdd(item: VocabularyItem): void;
   onClose(): void;
 }
 
-export function WordCard({ word, statuses, l1, onAdd, onClose }: WordCardProps) {
+export function WordCard({ word, statuses, l1, pronunciations, onAdd, onClose }: WordCardProps) {
   return (
     // Sticky, so that a word high up in a long text does not open its card out of sight.
     <section
@@ -49,6 +52,7 @@ export function WordCard({ word, statuses, l1, onAdd, onClose }: WordCardProps) 
               <p lang="de" className="text-2xl font-semibold">
                 {germanForm(item)}
               </p>
+              <Pronunciation item={item} l1={l1} source={pronunciations} />
               <p lang={l1} className="text-lg">
                 {item.translations[l1].join(", ")}
               </p>

@@ -283,18 +283,30 @@ mod tests {
     #[test]
     fn due_cards_and_ledger_days_use_their_indexes() {
         let db = latest();
-        for (query, index) in [
+        // The cards query is the one card-store.ts sends; stores.test.ts pins its text. Because of
+        // the OR it walks all unsuspended cards in due order. A second index on last_review is
+        // not used by SQLite here, and 10,000 cards, more than the course holds, take about 5 ms.
+        for (query, params, index) in [
             (
-                "SELECT * FROM cards WHERE suspended = 0 AND due <= '2026' ORDER BY due",
+                "SELECT item_id, direction, lemma, state, due, stability, difficulty, \
+                 scheduled_days, learning_steps, reps, lapses, last_review, suspended \
+                 FROM cards WHERE suspended = 0 AND (due <= $1 OR last_review > $2) \
+                 ORDER BY due, item_id, direction",
+                &["2026", "2027"][..],
                 "cards_due",
             ),
             (
                 "SELECT * FROM ledger WHERE day = '2026-01-01'",
+                &[][..],
                 "ledger_day",
             ),
         ] {
             let plan: String = db
-                .query_row(&format!("EXPLAIN QUERY PLAN {query}"), [], |row| row.get(3))
+                .query_row(
+                    &format!("EXPLAIN QUERY PLAN {query}"),
+                    rusqlite::params_from_iter(params),
+                    |row| row.get(3),
+                )
                 .unwrap();
             assert!(plan.contains(index), "{plan}");
         }
