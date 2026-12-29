@@ -13130,2781 +13130,6 @@
       "frequencyRank": 2813
     },
     {
-      "id": "v-anfaenglich",
-      "lemma": "anfänglich",
-      "pos": "adjective",
-      "themes": [
-        "kurzbericht-statusmeldung"
-      ],
-      "translations": {
-        "en": [
-          "initial",
-          "at first"
-        ],
-        "es": [
-          "inicial",
-          "al principio"
-        ]
-      },
-      "example": {
-        "de": "Die anfänglichen Probleme sind inzwischen gelöst.",
-        "en": "The initial problems have been solved by now.",
-        "es": "Los problemas iniciales ya se han resuelto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5233
-    },
-    {
-      "id": "v-gefuehlt",
-      "lemma": "gefühlt",
-      "pos": "adverb",
-      "translations": {
-        "en": [
-          "or so it feels"
-        ],
-        "es": [
-          "según la sensación que da"
-        ]
-      },
-      "example": {
-        "de": "Wir haben gefühlt drei Stunden auf den Bus gewartet.",
-        "en": "We waited for the bus for what felt like three hours.",
-        "es": "Esperamos el autobús lo que parecieron tres horas."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5249
-    },
-    {
-      "id": "v-formal",
-      "lemma": "formal",
-      "pos": "adjective",
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "formal (concerning form)"
-        ],
-        "es": [
-          "formal (en cuanto a la forma)"
-        ]
-      },
-      "example": {
-        "de": "Der Antrag hat einen formalen Fehler.",
-        "en": "The application has a formal error.",
-        "es": "La solicitud tiene un error de forma."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5259
-    },
-    {
-      "id": "v-ueberfaellig",
-      "lemma": "überfällig",
-      "pos": "adjective",
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "overdue"
-        ],
-        "es": [
-          "atrasado",
-          "vencido"
-        ]
-      },
-      "example": {
-        "de": "Die Zahlung ist seit zwei Wochen überfällig.",
-        "en": "The payment is two weeks overdue.",
-        "es": "El pago está atrasado desde hace dos semanas."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5263
-    },
-    {
-      "id": "v-zurueckhaltung",
-      "lemma": "Zurückhaltung",
-      "pos": "noun",
-      "article": "die",
-      "plural": null,
-      "translations": {
-        "en": [
-          "restraint",
-          "reserve"
-        ],
-        "es": [
-          "reserva (discreción)",
-          "moderación"
-        ]
-      },
-      "example": {
-        "de": "Am Anfang habe ich aus Zurückhaltung wenig gesagt.",
-        "en": "At the beginning I said little out of reserve.",
-        "es": "Al principio dije poco por reserva."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5325
-    },
-    {
-      "id": "v-geringfuegig",
-      "lemma": "geringfügig",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "slight",
-          "minor"
-        ],
-        "es": [
-          "leve",
-          "mínimo"
-        ]
-      },
-      "example": {
-        "de": "Der Preis ist nur geringfügig gestiegen.",
-        "en": "The price has risen only slightly.",
-        "es": "El precio ha subido solo levemente."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5355
-    },
-    {
-      "id": "v-klinisch",
-      "lemma": "klinisch",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "clinical"
-        ],
-        "es": [
-          "clínico"
-        ]
-      },
-      "example": {
-        "de": "Für ihre Arbeit nimmt sie an einer klinischen Studie teil.",
-        "en": "For her thesis she is taking part in a clinical study.",
-        "es": "Para su trabajo participa en un estudio clínico."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5362
-    },
-    {
-      "id": "v-weitreichend",
-      "lemma": "weitreichend",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "far-reaching"
-        ],
-        "es": [
-          "de gran alcance"
-        ]
-      },
-      "example": {
-        "de": "Die Änderung hat weitreichende Folgen für die Abteilung.",
-        "en": "The change has far-reaching consequences for the department.",
-        "es": "El cambio tiene consecuencias de gran alcance para el departamento."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5368
-    },
-    {
-      "id": "v-zugrunde",
-      "lemma": "zugrunde",
-      "pos": "adverb",
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "as a basis (zugrunde liegen: to underlie)"
-        ],
-        "es": [
-          "como base (zugrunde liegen: estar en la base de)"
-        ]
-      },
-      "example": {
-        "de": "Dem Konflikt liegt ein einfaches Missverständnis zugrunde.",
-        "en": "The conflict is based on a simple misunderstanding.",
-        "es": "En la base del conflicto hay un simple malentendido."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5369
-    },
-    {
-      "id": "v-sichten",
-      "lemma": "sichten",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "sichtet",
-        "praeteritum3sg": "sichtete",
-        "partizip2": "gesichtet",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "to look through",
-          "to sift"
-        ],
-        "es": [
-          "revisar (una cantidad de material)",
-          "examinar"
-        ]
-      },
-      "example": {
-        "de": "Ich muss erst die ganzen Unterlagen sichten.",
-        "en": "I first have to look through all the documents.",
-        "es": "Primero tengo que revisar todos los documentos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5372
-    },
-    {
-      "id": "v-auffinden",
-      "lemma": "auffinden",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "findet auf",
-        "praeteritum3sg": "fand auf",
-        "partizip2": "aufgefunden",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to locate (something missing)",
-          "to discover"
-        ],
-        "es": [
-          "localizar (algo perdido)",
-          "hallar"
-        ]
-      },
-      "example": {
-        "de": "Die Datei war auf dem Server nicht mehr aufzufinden.",
-        "en": "The file could no longer be located on the server.",
-        "es": "Ya no se podía localizar el archivo en el servidor."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5377
-    },
-    {
-      "id": "v-initiieren",
-      "lemma": "initiieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "initiiert",
-        "praeteritum3sg": "initiierte",
-        "partizip2": "initiiert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to initiate (a project)"
-        ],
-        "es": [
-          "iniciar (un proyecto)",
-          "promover"
-        ]
-      },
-      "example": {
-        "de": "Eine Studentin hat das Projekt initiiert.",
-        "en": "A student initiated the project.",
-        "es": "Una estudiante inició el proyecto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5389
-    },
-    {
-      "id": "v-zukommen",
-      "lemma": "zukommen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "kommt zu",
-        "praeteritum3sg": "kam zu",
-        "partizip2": "zugekommen",
-        "auxiliary": "sein",
-        "separable": true,
-        "governs": "auf + Akk"
-      },
-      "translations": {
-        "en": [
-          "to approach (come towards)",
-          "to be in store (for someone)"
-        ],
-        "es": [
-          "acercarse (venir hacia alguien)",
-          "venírsele encima (a alguien)"
-        ]
-      },
-      "example": {
-        "de": "In den nächsten Wochen kommt viel Arbeit auf uns zu.",
-        "en": "A lot of work is coming our way in the next few weeks.",
-        "es": "En las próximas semanas se nos viene mucho trabajo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5441
-    },
-    {
-      "id": "v-taktik",
-      "lemma": "Taktik",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Taktiken",
-      "translations": {
-        "en": [
-          "tactic",
-          "tactics"
-        ],
-        "es": [
-          "táctica"
-        ]
-      },
-      "example": {
-        "de": "Abwarten ist hier nicht die beste Taktik.",
-        "en": "Waiting is not the best tactic here.",
-        "es": "Esperar no es aquí la mejor táctica."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5446
-    },
-    {
-      "id": "v-umdenken",
-      "lemma": "umdenken",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "denkt um",
-        "praeteritum3sg": "dachte um",
-        "partizip2": "umgedacht",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to change one's thinking",
-          "to rethink"
-        ],
-        "es": [
-          "cambiar de mentalidad",
-          "replantearse las cosas"
-        ]
-      },
-      "example": {
-        "de": "Bei den Arbeitszeiten müssen wir umdenken.",
-        "en": "We have to change our thinking about working hours.",
-        "es": "Tenemos que cambiar de mentalidad en cuanto a los horarios de trabajo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5456
-    },
-    {
-      "id": "v-beleidigung",
-      "lemma": "Beleidigung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Beleidigungen",
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "insult"
-        ],
-        "es": [
-          "insulto",
-          "ofensa"
-        ]
-      },
-      "example": {
-        "de": "Kritik ist in Ordnung, aber keine Beleidigungen.",
-        "en": "Criticism is fine, but not insults.",
-        "es": "La crítica está bien, pero los insultos no."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5476
-    },
-    {
-      "id": "v-bedingen",
-      "lemma": "bedingen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "bedingt",
-        "praeteritum3sg": "bedingte",
-        "partizip2": "bedingt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to entail",
-          "to cause"
-        ],
-        "es": [
-          "conllevar",
-          "ocasionar"
-        ]
-      },
-      "example": {
-        "de": "Der Umzug der Firma bedingt neue Abläufe.",
-        "en": "The company's move entails new procedures.",
-        "es": "La mudanza de la empresa conlleva procesos nuevos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5483
-    },
-    {
-      "id": "v-unterbinden",
-      "lemma": "unterbinden",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "unterbindet",
-        "praeteritum3sg": "unterband",
-        "partizip2": "unterbunden",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to put a stop to",
-          "to prevent"
-        ],
-        "es": [
-          "impedir (poner fin a algo)"
-        ]
-      },
-      "example": {
-        "de": "Die Hausverwaltung will den Lärm in der Nacht unterbinden.",
-        "en": "The property management wants to put a stop to the noise at night.",
-        "es": "La administración del edificio quiere poner fin al ruido nocturno."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5497
-    },
-    {
-      "id": "v-entgegenwirken",
-      "lemma": "entgegenwirken",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "wirkt entgegen",
-        "praeteritum3sg": "wirkte entgegen",
-        "partizip2": "entgegengewirkt",
-        "auxiliary": "haben",
-        "separable": true,
-        "governs": "Dat"
-      },
-      "translations": {
-        "en": [
-          "to counteract"
-        ],
-        "es": [
-          "contrarrestar"
-        ]
-      },
-      "example": {
-        "de": "Regelmäßige Pausen wirken dem Stress entgegen.",
-        "en": "Regular breaks counteract stress.",
-        "es": "Las pausas regulares contrarrestan el estrés."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5522
-    },
-    {
-      "id": "v-ansprache",
-      "lemma": "Ansprache",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Ansprachen",
-      "translations": {
-        "en": [
-          "short speech",
-          "address"
-        ],
-        "es": [
-          "discurso breve",
-          "alocución"
-        ]
-      },
-      "example": {
-        "de": "Zum Jubiläum hat die Chefin eine kurze Ansprache gehalten.",
-        "en": "For the anniversary the boss gave a short speech.",
-        "es": "Por el aniversario, la jefa dio un breve discurso."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5535
-    },
-    {
-      "id": "v-klaerung",
-      "lemma": "Klärung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Klärungen",
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "clarification (of an open issue)",
-          "sorting out"
-        ],
-        "es": [
-          "aclaración (de un asunto pendiente)"
-        ]
-      },
-      "example": {
-        "de": "Bis zur Klärung der Frage warten wir mit der Bestellung.",
-        "en": "We will hold back the order until the question is sorted out.",
-        "es": "Esperamos con el pedido hasta la aclaración del asunto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5537
-    },
-    {
-      "id": "v-durchweg",
-      "lemma": "durchweg",
-      "pos": "adverb",
-      "themes": [
-        "kurzbericht-statusmeldung"
-      ],
-      "translations": {
-        "en": [
-          "without exception",
-          "consistently"
-        ],
-        "es": [
-          "sin excepción",
-          "en general y siempre"
-        ]
-      },
-      "example": {
-        "de": "Die Rückmeldungen waren durchweg positiv.",
-        "en": "The feedback was positive without exception.",
-        "es": "Los comentarios fueron positivos sin excepción."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5544
-    },
-    {
-      "id": "v-beeintraechtigung",
-      "lemma": "Beeinträchtigung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Beeinträchtigungen",
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "disruption",
-          "impairment"
-        ],
-        "es": [
-          "molestia (que afecta el funcionamiento)",
-          "perjuicio"
-        ]
-      },
-      "example": {
-        "de": "Wegen der Bauarbeiten kann es zu Beeinträchtigungen kommen.",
-        "en": "There may be disruption because of the building work.",
-        "es": "Puede haber molestias debido a las obras."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5551
-    },
-    {
-      "id": "v-frustrieren",
-      "lemma": "frustrieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "frustriert",
-        "praeteritum3sg": "frustrierte",
-        "partizip2": "frustriert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "telefon-kundenkontakt"
-      ],
-      "translations": {
-        "en": [
-          "to frustrate"
-        ],
-        "es": [
-          "frustrar"
-        ]
-      },
-      "example": {
-        "de": "Die lange Wartezeit am Telefon hat die Kundin frustriert.",
-        "en": "The long wait on the phone frustrated the customer.",
-        "es": "La larga espera al teléfono frustró a la clienta."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5573
-    },
-    {
-      "id": "v-minimieren",
-      "lemma": "minimieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "minimiert",
-        "praeteritum3sg": "minimierte",
-        "partizip2": "minimiert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "to minimise"
-        ],
-        "es": [
-          "minimizar"
-        ]
-      },
-      "example": {
-        "de": "Mit einer Checkliste können wir Fehler minimieren.",
-        "en": "With a checklist we can minimise mistakes.",
-        "es": "Con una lista de control podemos minimizar los errores."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5609
-    },
-    {
-      "id": "v-scheuen",
-      "lemma": "scheuen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "scheut",
-        "praeteritum3sg": "scheute",
-        "partizip2": "gescheut",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to shy away from"
-        ],
-        "es": [
-          "rehuir",
-          "evitar por miedo"
-        ]
-      },
-      "example": {
-        "de": "Er scheut keine Arbeit, wenn er den Kunden helfen kann.",
-        "en": "He does not shy away from any work if he can help the customers.",
-        "es": "No rehúye ningún trabajo si puede ayudar a los clientes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5650
-    },
-    {
-      "id": "v-entschaerfen",
-      "lemma": "entschärfen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "entschärft",
-        "praeteritum3sg": "entschärfte",
-        "partizip2": "entschärft",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "to defuse",
-          "to tone down"
-        ],
-        "es": [
-          "desactivar (una tensión)",
-          "suavizar"
-        ]
-      },
-      "example": {
-        "de": "Ein ruhiges Gespräch kann den Konflikt entschärfen.",
-        "en": "A calm talk can defuse the conflict.",
-        "es": "Una conversación tranquila puede suavizar el conflicto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5652
-    },
-    {
-      "id": "v-schwerwiegend",
-      "lemma": "schwerwiegend",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "serious (weighty)",
-          "grave"
-        ],
-        "es": [
-          "grave (de gran peso)",
-          "de peso"
-        ]
-      },
-      "example": {
-        "de": "Ein so schwerwiegender Fehler darf nicht noch einmal passieren.",
-        "en": "Such a serious mistake must not happen again.",
-        "es": "Un error tan grave no puede volver a ocurrir."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5678
-    },
-    {
-      "id": "v-provozieren",
-      "lemma": "provozieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "provoziert",
-        "praeteritum3sg": "provozierte",
-        "partizip2": "provoziert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "telefon-kundenkontakt"
-      ],
-      "translations": {
-        "en": [
-          "to provoke"
-        ],
-        "es": [
-          "provocar (buscar pelea)"
-        ]
-      },
-      "example": {
-        "de": "Lassen Sie sich am Telefon nicht provozieren.",
-        "en": "Do not let yourself be provoked on the phone.",
-        "es": "No se deje provocar por teléfono."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5711
-    },
-    {
-      "id": "v-verwirren",
-      "lemma": "verwirren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "verwirrt",
-        "praeteritum3sg": "verwirrte",
-        "partizip2": "verwirrt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "to confuse"
-        ],
-        "es": [
-          "confundir",
-          "desconcertar"
-        ]
-      },
-      "example": {
-        "de": "Die vielen Abkürzungen verwirren neue Mitarbeiter.",
-        "en": "The many abbreviations confuse new employees.",
-        "es": "Las muchas abreviaturas confunden a los empleados nuevos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5716
-    },
-    {
-      "id": "v-ueberdenken",
-      "lemma": "überdenken",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "überdenkt",
-        "praeteritum3sg": "überdachte",
-        "partizip2": "überdacht",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "besprechung-absprachen"
-      ],
-      "translations": {
-        "en": [
-          "to reconsider"
-        ],
-        "es": [
-          "reconsiderar",
-          "replantear"
-        ]
-      },
-      "example": {
-        "de": "Wir sollten unseren Zeitplan noch einmal überdenken.",
-        "en": "We should reconsider our schedule.",
-        "es": "Deberíamos replantear nuestro calendario."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5722
-    },
-    {
-      "id": "v-vehement",
-      "lemma": "vehement",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "vehement"
-        ],
-        "es": [
-          "vehemente",
-          "enérgico"
-        ]
-      },
-      "example": {
-        "de": "Sie hat dem Vorschlag vehement widersprochen.",
-        "en": "She objected to the suggestion vehemently.",
-        "es": "Se opuso enérgicamente a la propuesta."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5752
-    },
-    {
-      "id": "v-ausweg",
-      "lemma": "Ausweg",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Auswege",
-      "translations": {
-        "en": [
-          "way out"
-        ],
-        "es": [
-          "salida (de un problema)"
-        ]
-      },
-      "example": {
-        "de": "Gemeinsam haben wir einen Ausweg aus der schwierigen Lage gefunden.",
-        "en": "Together we found a way out of the difficult situation.",
-        "es": "Juntos encontramos una salida a la situación difícil."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5754
-    },
-    {
-      "id": "v-intensivieren",
-      "lemma": "intensivieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "intensiviert",
-        "praeteritum3sg": "intensivierte",
-        "partizip2": "intensiviert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to intensify",
-          "to step up"
-        ],
-        "es": [
-          "intensificar"
-        ]
-      },
-      "example": {
-        "de": "Beide Firmen wollen ihre Zusammenarbeit intensivieren.",
-        "en": "Both companies want to step up their cooperation.",
-        "es": "Las dos empresas quieren intensificar su colaboración."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5805
-    },
-    {
-      "id": "v-kooperieren",
-      "lemma": "kooperieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "kooperiert",
-        "praeteritum3sg": "kooperierte",
-        "partizip2": "kooperiert",
-        "auxiliary": "haben",
-        "separable": false,
-        "governs": "mit + Dat"
-      },
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "to cooperate"
-        ],
-        "es": [
-          "cooperar"
-        ]
-      },
-      "example": {
-        "de": "Unsere Hochschule kooperiert mit mehreren Betrieben.",
-        "en": "Our university cooperates with several companies.",
-        "es": "Nuestra universidad coopera con varias empresas."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5819
-    },
-    {
-      "id": "v-kurzerhand",
-      "lemma": "kurzerhand",
-      "pos": "adverb",
-      "translations": {
-        "en": [
-          "without further ado",
-          "on the spot"
-        ],
-        "es": [
-          "sin más",
-          "sobre la marcha"
-        ]
-      },
-      "example": {
-        "de": "Der Drucker war kaputt, also haben wir kurzerhand alles per E-Mail geschickt.",
-        "en": "The printer was broken, so without further ado we sent everything by e-mail.",
-        "es": "La impresora estaba averiada, así que sin más lo enviamos todo por correo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5825
-    },
-    {
-      "id": "v-manipulieren",
-      "lemma": "manipulieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "manipuliert",
-        "praeteritum3sg": "manipulierte",
-        "partizip2": "manipuliert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to manipulate",
-          "to tamper with"
-        ],
-        "es": [
-          "manipular"
-        ]
-      },
-      "example": {
-        "de": "Jemand hat die Zahlen in der Tabelle manipuliert.",
-        "en": "Someone has tampered with the figures in the table.",
-        "es": "Alguien ha manipulado las cifras de la tabla."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5827
-    },
-    {
-      "id": "v-verhelfen",
-      "lemma": "verhelfen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "verhilft",
-        "praeteritum3sg": "verhalf",
-        "partizip2": "verholfen",
-        "auxiliary": "haben",
-        "separable": false,
-        "governs": "Dat + zu + Dat"
-      },
-      "translations": {
-        "en": [
-          "to help (someone get something)"
-        ],
-        "es": [
-          "ayudar a conseguir"
-        ]
-      },
-      "example": {
-        "de": "Das Praktikum hat mir zu einer festen Stelle verholfen.",
-        "en": "The internship helped me to get a permanent job.",
-        "es": "Las prácticas me ayudaron a conseguir un puesto fijo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5834
-    },
-    {
-      "id": "v-ueberwaeltigen",
-      "lemma": "überwältigen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "überwältigt",
-        "praeteritum3sg": "überwältigte",
-        "partizip2": "überwältigt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to overwhelm"
-        ],
-        "es": [
-          "abrumar"
-        ]
-      },
-      "example": {
-        "de": "Die vielen Aufgaben haben mich am ersten Tag überwältigt.",
-        "en": "The many tasks overwhelmed me on the first day.",
-        "es": "Las muchas tareas me abrumaron el primer día."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5850
-    },
-    {
-      "id": "v-abschiebung",
-      "lemma": "Abschiebung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Abschiebungen",
-      "translations": {
-        "en": [
-          "deportation"
-        ],
-        "es": [
-          "deportación"
-        ]
-      },
-      "example": {
-        "de": "Im Seminar haben wir über die Regeln für eine Abschiebung gesprochen.",
-        "en": "In the seminar we talked about the rules for a deportation.",
-        "es": "En el seminario hablamos sobre las normas de una deportación."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5871
-    },
-    {
-      "id": "v-ausschoepfen",
-      "lemma": "ausschöpfen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "schöpft aus",
-        "praeteritum3sg": "schöpfte aus",
-        "partizip2": "ausgeschöpft",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to use to the full",
-          "to exhaust (options)"
-        ],
-        "es": [
-          "aprovechar al máximo",
-          "agotar (posibilidades)"
-        ]
-      },
-      "example": {
-        "de": "Wir haben noch nicht alle Möglichkeiten ausgeschöpft.",
-        "en": "We have not yet exhausted all the options.",
-        "es": "Todavía no hemos agotado todas las posibilidades."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5909
-    },
-    {
-      "id": "v-ahnen",
-      "lemma": "ahnen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "ahnt",
-        "praeteritum3sg": "ahnte",
-        "partizip2": "geahnt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to suspect (sense in advance)",
-          "to have a feeling"
-        ],
-        "es": [
-          "presentir",
-          "sospechar (intuir)"
-        ]
-      },
-      "example": {
-        "de": "Ich konnte nicht ahnen, dass die Besprechung so lange dauert.",
-        "en": "I could not have guessed that the meeting would take so long.",
-        "es": "No podía imaginarme que la reunión duraría tanto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5910
-    },
-    {
-      "id": "v-buendeln",
-      "lemma": "bündeln",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "bündelt",
-        "praeteritum3sg": "bündelte",
-        "partizip2": "gebündelt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "besprechung-absprachen"
-      ],
-      "translations": {
-        "en": [
-          "to bundle",
-          "to pool"
-        ],
-        "es": [
-          "agrupar",
-          "aunar"
-        ]
-      },
-      "example": {
-        "de": "Wir bündeln alle Fragen und schicken eine einzige E-Mail.",
-        "en": "We bundle all the questions and send one single e-mail.",
-        "es": "Agrupamos todas las preguntas y enviamos un solo correo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5913
-    },
-    {
-      "id": "v-kompensieren",
-      "lemma": "kompensieren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "kompensiert",
-        "praeteritum3sg": "kompensierte",
-        "partizip2": "kompensiert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to compensate for",
-          "to offset"
-        ],
-        "es": [
-          "compensar (una pérdida o falta)"
-        ]
-      },
-      "example": {
-        "de": "Die Überstunden werden mit freien Tagen kompensiert.",
-        "en": "The overtime is compensated with days off.",
-        "es": "Las horas extra se compensan con días libres."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5915
-    },
-    {
-      "id": "v-besagt",
-      "lemma": "besagt",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "said",
-          "aforementioned"
-        ],
-        "es": [
-          "mencionado",
-          "susodicho"
-        ]
-      },
-      "example": {
-        "de": "Am besagten Tag war ich gar nicht im Büro.",
-        "en": "On the day in question I was not in the office at all.",
-        "es": "El día mencionado ni siquiera estuve en la oficina."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5933
-    },
-    {
-      "id": "v-dazugehoerig",
-      "lemma": "dazugehörig",
-      "pos": "adjective",
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "corresponding (going with it)",
-          "belonging to it"
-        ],
-        "es": [
-          "correspondiente (que viene con ello)"
-        ]
-      },
-      "example": {
-        "de": "Schicken Sie bitte das Formular und die dazugehörigen Unterlagen.",
-        "en": "Please send the form and the documents that go with it.",
-        "es": "Envíe, por favor, el formulario y los documentos que lo acompañan."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5939
-    },
-    {
-      "id": "v-gegeneinander",
-      "lemma": "gegeneinander",
-      "pos": "adverb",
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "against each other"
-        ],
-        "es": [
-          "uno contra otro"
-        ]
-      },
-      "example": {
-        "de": "Wir sollten nicht gegeneinander arbeiten.",
-        "en": "We should not work against each other.",
-        "es": "No deberíamos trabajar unos contra otros."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5955
-    },
-    {
-      "id": "v-rechtsstreit",
-      "lemma": "Rechtsstreit",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Rechtsstreite",
-      "translations": {
-        "en": [
-          "legal dispute"
-        ],
-        "es": [
-          "litigio",
-          "pleito"
-        ]
-      },
-      "example": {
-        "de": "Ein Rechtsstreit mit dem Vermieter kann lange dauern.",
-        "en": "A legal dispute with the landlord can take a long time.",
-        "es": "Un pleito con el arrendador puede durar mucho."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5958
-    },
-    {
-      "id": "v-nachgehen",
-      "lemma": "nachgehen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "geht nach",
-        "praeteritum3sg": "ging nach",
-        "partizip2": "nachgegangen",
-        "auxiliary": "sein",
-        "separable": true,
-        "governs": "Dat"
-      },
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "to look into",
-          "to follow up"
-        ],
-        "es": [
-          "investigar (un asunto)",
-          "ocuparse de"
-        ]
-      },
-      "example": {
-        "de": "Wir gehen Ihrer Beschwerde sofort nach.",
-        "en": "We will look into your complaint immediately.",
-        "es": "Investigaremos su queja de inmediato."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5959
-    },
-    {
-      "id": "v-verwirrung",
-      "lemma": "Verwirrung",
-      "pos": "noun",
-      "article": "die",
-      "plural": null,
-      "translations": {
-        "en": [
-          "confusion"
-        ],
-        "es": [
-          "confusión"
-        ]
-      },
-      "example": {
-        "de": "Die zwei Termine am selben Tag haben für Verwirrung gesorgt.",
-        "en": "The two appointments on the same day caused confusion.",
-        "es": "Las dos citas el mismo día causaron confusión."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 6013
-    },
-    {
-      "id": "v-quaelen",
-      "lemma": "quälen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "quält",
-        "praeteritum3sg": "quälte",
-        "partizip2": "gequält",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to torment"
-        ],
-        "es": [
-          "atormentar (hacer sufrir)",
-          "torturar"
-        ]
-      },
-      "example": {
-        "de": "Die Frage hat mich die ganze Nacht gequält.",
-        "en": "The question tormented me all night.",
-        "es": "La pregunta me atormentó toda la noche."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 6044
-    },
-    {
-      "id": "v-schlicht",
-      "lemma": "schlicht",
-      "pos": "adjective",
-      "themes": [
-        "register-nachrichten-mails"
-      ],
-      "translations": {
-        "en": [
-          "plain",
-          "unadorned"
-        ],
-        "es": [
-          "sobrio",
-          "sin adornos"
-        ]
-      },
-      "example": {
-        "de": "Die E-Mail war schlicht und höflich formuliert.",
-        "en": "The e-mail was plainly and politely worded.",
-        "es": "El correo estaba redactado de forma sobria y cortés."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 6064
-    },
-    {
-      "id": "v-einschnitt",
-      "lemma": "Einschnitt",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Einschnitte",
-      "translations": {
-        "en": [
-          "drastic change",
-          "turning point"
-        ],
-        "es": [
-          "corte decisivo",
-          "punto de inflexión"
-        ]
-      },
-      "example": {
-        "de": "Der Umzug nach Deutschland war ein großer Einschnitt in meinem Leben.",
-        "en": "Moving to Germany was a major turning point in my life.",
-        "es": "Mudarme a Alemania fue un punto de inflexión en mi vida."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 6067
-    },
-    {
-      "id": "v-sachschaden",
-      "lemma": "Sachschaden",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Sachschäden",
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "damage to property"
-        ],
-        "es": [
-          "daño material"
-        ]
-      },
-      "example": {
-        "de": "Bei dem Unfall gab es nur einen kleinen Sachschaden.",
-        "en": "There was only minor damage to property in the accident.",
-        "es": "En el accidente solo hubo un pequeño daño material."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 1026
-    },
-    {
-      "id": "v-beteiligter",
-      "lemma": "Beteiligter",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Beteiligte",
-      "adjectival": true,
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "person involved",
-          "party (to an event)"
-        ],
-        "es": [
-          "persona implicada",
-          "participante"
-        ]
-      },
-      "example": {
-        "de": "Nach dem Streit haben alle Beteiligten in Ruhe miteinander gesprochen.",
-        "en": "After the argument, everyone involved talked to each other calmly.",
-        "es": "Después de la discusión, todos los implicados hablaron con calma."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 2183
-    },
-    {
-      "id": "v-erschuettern",
-      "lemma": "erschüttern",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "erschüttert",
-        "praeteritum3sg": "erschütterte",
-        "partizip2": "erschüttert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to shake deeply",
-          "to devastate"
-        ],
-        "es": [
-          "conmocionar",
-          "sacudir"
-        ]
-      },
-      "example": {
-        "de": "Die Nachricht hat das ganze Team erschüttert.",
-        "en": "The news shook the whole team.",
-        "es": "La noticia conmocionó a todo el equipo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 3121
-    },
-    {
-      "id": "v-verstorben",
-      "lemma": "verstorben",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "deceased",
-          "late (no longer alive)"
-        ],
-        "es": [
-          "fallecido",
-          "difunto"
-        ]
-      },
-      "example": {
-        "de": "Das Haus hat früher einem inzwischen verstorbenen Arzt gehört.",
-        "en": "The house used to belong to a doctor who has since died.",
-        "es": "La casa era antes de un médico ya fallecido."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 3567
-    },
-    {
-      "id": "v-missbrauch",
-      "lemma": "Missbrauch",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Missbräuche",
-      "translations": {
-        "en": [
-          "misuse",
-          "abuse"
-        ],
-        "es": [
-          "abuso",
-          "uso indebido"
-        ]
-      },
-      "example": {
-        "de": "Das Passwort schützt Ihr Konto vor Missbrauch.",
-        "en": "The password protects your account against misuse.",
-        "es": "La contraseña protege su cuenta contra un uso indebido."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 3708
-    },
-    {
-      "id": "v-vorbehalten",
-      "lemma": "vorbehalten",
-      "pos": "adjective",
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "reserved (for one person or group)"
-        ],
-        "es": [
-          "reservado (exclusivo de alguien)"
-        ]
-      },
-      "example": {
-        "de": "Der Parkplatz vor dem Eingang ist den Gästen vorbehalten.",
-        "en": "The parking space in front of the entrance is reserved for guests.",
-        "es": "El estacionamiento delante de la entrada está reservado para los huéspedes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4035
-    },
-    {
-      "id": "v-entwarnung",
-      "lemma": "Entwarnung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Entwarnungen",
-      "translations": {
-        "en": [
-          "all-clear"
-        ],
-        "es": [
-          "aviso de que el peligro ha pasado"
-        ]
-      },
-      "example": {
-        "de": "Am Abend kam die Entwarnung: Das Wasser ist wieder sauber.",
-        "en": "In the evening the all-clear came: the water is clean again.",
-        "es": "Por la tarde llegó el aviso de que el peligro había pasado: el agua está limpia otra vez."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4084
-    },
-    {
-      "id": "v-strafanzeige",
-      "lemma": "Strafanzeige",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Strafanzeigen",
-      "translations": {
-        "en": [
-          "criminal complaint",
-          "report to the police"
-        ],
-        "es": [
-          "denuncia penal"
-        ]
-      },
-      "example": {
-        "de": "Nach dem Diebstahl im Büro hat die Firma Strafanzeige gestellt.",
-        "en": "After the theft in the office, the company filed a criminal complaint.",
-        "es": "Después del robo en la oficina, la empresa presentó una denuncia penal."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4091
-    },
-    {
-      "id": "v-taeuschen",
-      "lemma": "täuschen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "täuscht",
-        "praeteritum3sg": "täuschte",
-        "partizip2": "getäuscht",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to deceive",
-          "to mislead"
-        ],
-        "es": [
-          "engañar"
-        ]
-      },
-      "example": {
-        "de": "Die Fotos im Internet können täuschen.",
-        "en": "The photos on the internet can be misleading.",
-        "es": "Las fotos de internet pueden engañar."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4321
-    },
-    {
-      "id": "v-angewiesen",
-      "lemma": "angewiesen",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "dependent (on help or money)"
-        ],
-        "es": [
-          "dependiente (de ayuda o dinero)"
-        ]
-      },
-      "example": {
-        "de": "Als Student bin ich auf meinen Nebenjob angewiesen.",
-        "en": "As a student I depend on my part-time job.",
-        "es": "Como estudiante, dependo de mi trabajo de medio tiempo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4347
-    },
-    {
-      "id": "v-aufsehen",
-      "lemma": "Aufsehen",
-      "pos": "noun",
-      "article": "das",
-      "plural": null,
-      "translations": {
-        "en": [
-          "stir",
-          "public attention"
-        ],
-        "es": [
-          "revuelo (por algo llamativo)",
-          "sensación"
-        ]
-      },
-      "example": {
-        "de": "Er hat leise gekündigt, ohne großes Aufsehen.",
-        "en": "He resigned quietly, without causing a big stir.",
-        "es": "Renunció discretamente, sin causar mucho revuelo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4360
-    },
-    {
-      "id": "v-bescheren",
-      "lemma": "bescheren",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "beschert",
-        "praeteritum3sg": "bescherte",
-        "partizip2": "beschert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to bring (as a result)",
-          "to hand someone"
-        ],
-        "es": [
-          "traer (como resultado)",
-          "deparar"
-        ]
-      },
-      "example": {
-        "de": "Die neue Software hat uns viel zusätzliche Arbeit beschert.",
-        "en": "The new software has brought us a lot of extra work.",
-        "es": "El programa nuevo nos ha traído mucho trabajo adicional."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4378
-    },
-    {
-      "id": "v-betont",
-      "lemma": "betont",
-      "pos": "adjective",
-      "themes": [
-        "telefon-kundenkontakt"
-      ],
-      "translations": {
-        "en": [
-          "pointed (meant to be noticed)",
-          "emphatically"
-        ],
-        "es": [
-          "marcadamente (de forma intencionada)",
-          "acentuado"
-        ]
-      },
-      "example": {
-        "de": "Am Telefon blieb sie trotz der Beschwerde betont freundlich.",
-        "en": "On the phone she remained pointedly friendly despite the complaint.",
-        "es": "Por teléfono se mantuvo marcadamente amable a pesar de la queja."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4447
-    },
-    {
-      "id": "v-sperre",
-      "lemma": "Sperre",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Sperren",
-      "translations": {
-        "en": [
-          "block (on a card or account)",
-          "barrier"
-        ],
-        "es": [
-          "bloqueo (de tarjeta o cuenta)",
-          "barrera"
-        ]
-      },
-      "example": {
-        "de": "Nach drei falschen Versuchen kommt eine Sperre für die Karte.",
-        "en": "After three wrong attempts the card gets blocked.",
-        "es": "Después de tres intentos fallidos, la tarjeta se bloquea."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4460
-    },
-    {
-      "id": "v-erwaegen",
-      "lemma": "erwägen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "erwägt",
-        "praeteritum3sg": "erwog",
-        "partizip2": "erwogen",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "besprechung-absprachen"
-      ],
-      "translations": {
-        "en": [
-          "to consider (an option)",
-          "to contemplate"
-        ],
-        "es": [
-          "considerar (una opción)",
-          "plantearse"
-        ]
-      },
-      "example": {
-        "de": "Wir erwägen, die Besprechung auf Freitag zu verschieben.",
-        "en": "We are considering postponing the meeting to Friday.",
-        "es": "Estamos considerando aplazar la reunión al viernes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4470
-    },
-    {
-      "id": "v-schonen",
-      "lemma": "schonen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "schont",
-        "praeteritum3sg": "schonte",
-        "partizip2": "geschont",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to go easy on",
-          "to protect from strain"
-        ],
-        "es": [
-          "cuidar (evitando esfuerzos o desgaste)"
-        ]
-      },
-      "example": {
-        "de": "Nach der Operation muss ich meinen Rücken schonen.",
-        "en": "After the operation I have to go easy on my back.",
-        "es": "Después de la operación tengo que cuidar la espalda."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4480
-    },
-    {
-      "id": "v-anreiz",
-      "lemma": "Anreiz",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Anreize",
-      "translations": {
-        "en": [
-          "incentive"
-        ],
-        "es": [
-          "incentivo",
-          "aliciente"
-        ]
-      },
-      "example": {
-        "de": "Ein günstiges Ticket ist ein Anreiz, mit dem Zug zu fahren.",
-        "en": "A cheap ticket is an incentive to travel by train.",
-        "es": "Un boleto barato es un incentivo para viajar en tren."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4486
-    },
-    {
-      "id": "v-gesondert",
-      "lemma": "gesondert",
-      "pos": "adjective",
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "separate (formal)",
-          "separately"
-        ],
-        "es": [
-          "aparte (formal)",
-          "por separado"
-        ]
-      },
-      "example": {
-        "de": "Für das Praktikum bekommen Sie eine gesonderte Bescheinigung.",
-        "en": "You will receive a separate certificate for the internship.",
-        "es": "Por las prácticas recibirá un certificado aparte."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4493
-    },
-    {
-      "id": "v-empoerung",
-      "lemma": "Empörung",
-      "pos": "noun",
-      "article": "die",
-      "plural": null,
-      "translations": {
-        "en": [
-          "outrage",
-          "indignation"
-        ],
-        "es": [
-          "indignación"
-        ]
-      },
-      "example": {
-        "de": "Die neuen Gebühren haben unter den Studierenden für Empörung gesorgt.",
-        "en": "The new fees caused outrage among the students.",
-        "es": "Las nuevas tarifas causaron indignación entre los estudiantes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4509
-    },
-    {
-      "id": "v-nachvollziehen",
-      "lemma": "nachvollziehen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "vollzieht nach",
-        "praeteritum3sg": "vollzog nach",
-        "partizip2": "nachvollzogen",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "to understand (someone's reasoning)",
-          "to follow"
-        ],
-        "es": [
-          "comprender (el razonamiento de alguien)"
-        ]
-      },
-      "example": {
-        "de": "Ich kann gut nachvollziehen, dass Sie enttäuscht sind.",
-        "en": "I can quite understand that you are disappointed.",
-        "es": "Entiendo perfectamente que usted esté decepcionado."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4530
-    },
-    {
-      "id": "v-hervorgehen",
-      "lemma": "hervorgehen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "geht hervor",
-        "praeteritum3sg": "ging hervor",
-        "partizip2": "hervorgegangen",
-        "auxiliary": "sein",
-        "separable": true,
-        "governs": "aus + Dat"
-      },
-      "themes": [
-        "register-nachrichten-mails"
-      ],
-      "translations": {
-        "en": [
-          "to be clear from",
-          "to emerge from"
-        ],
-        "es": [
-          "desprenderse (de un texto)",
-          "resultar"
-        ]
-      },
-      "example": {
-        "de": "Aus Ihrer E-Mail geht nicht hervor, wann Sie kommen.",
-        "en": "It is not clear from your e-mail when you are coming.",
-        "es": "De su correo no se desprende cuándo viene."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4554
-    },
-    {
-      "id": "v-anordnen",
-      "lemma": "anordnen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "ordnet an",
-        "praeteritum3sg": "ordnete an",
-        "partizip2": "angeordnet",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to order (officially)",
-          "to arrange"
-        ],
-        "es": [
-          "ordenar (oficialmente)",
-          "disponer"
-        ]
-      },
-      "example": {
-        "de": "Der Arzt hat strenge Ruhe angeordnet.",
-        "en": "The doctor ordered strict rest.",
-        "es": "El médico ordenó reposo absoluto."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4613
-    },
-    {
-      "id": "v-zoegern",
-      "lemma": "zögern",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "zögert",
-        "praeteritum3sg": "zögerte",
-        "partizip2": "gezögert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "telefon-kundenkontakt"
-      ],
-      "translations": {
-        "en": [
-          "to hesitate"
-        ],
-        "es": [
-          "dudar (antes de actuar)",
-          "vacilar"
-        ]
-      },
-      "example": {
-        "de": "Wenn Sie Fragen haben, zögern Sie nicht und rufen Sie uns an.",
-        "en": "If you have any questions, do not hesitate to call us.",
-        "es": "Si tiene preguntas, no dude en llamarnos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4629
-    },
-    {
-      "id": "v-unzureichend",
-      "lemma": "unzureichend",
-      "pos": "adjective",
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "insufficient (not good enough)",
-          "inadequate"
-        ],
-        "es": [
-          "insuficiente (que no basta)"
-        ]
-      },
-      "example": {
-        "de": "Die Erklärung in der Anleitung ist leider unzureichend.",
-        "en": "The explanation in the instructions is unfortunately inadequate.",
-        "es": "Por desgracia, la explicación de las instrucciones es insuficiente."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4637
-    },
-    {
-      "id": "v-schrecken",
-      "lemma": "Schrecken",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Schrecken",
-      "translations": {
-        "en": [
-          "fright",
-          "shock"
-        ],
-        "es": [
-          "susto (sobresalto)",
-          "espanto"
-        ]
-      },
-      "example": {
-        "de": "Zum Glück war es nur ein kurzer Schrecken.",
-        "en": "Luckily it was only a brief fright.",
-        "es": "Por suerte solo fue un susto breve."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4652
-    },
-    {
-      "id": "v-blockade",
-      "lemma": "Blockade",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Blockaden",
-      "translations": {
-        "en": [
-          "mental block",
-          "blockade"
-        ],
-        "es": [
-          "bloqueo (mental)"
-        ]
-      },
-      "example": {
-        "de": "In der Prüfung hatte ich plötzlich eine Blockade.",
-        "en": "In the exam I suddenly had a mental block.",
-        "es": "En el examen de repente me quedé en blanco por un bloqueo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4665
-    },
-    {
-      "id": "v-vergeblich",
-      "lemma": "vergeblich",
-      "pos": "adjective",
-      "themes": [
-        "telefon-kundenkontakt"
-      ],
-      "translations": {
-        "en": [
-          "futile",
-          "in vain"
-        ],
-        "es": [
-          "inútil",
-          "en vano"
-        ]
-      },
-      "example": {
-        "de": "Ich habe den ganzen Vormittag vergeblich auf den Rückruf gewartet.",
-        "en": "I waited in vain all morning for the call back.",
-        "es": "Esperé en vano toda la mañana a que me devolvieran la llamada."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4688
-    },
-    {
-      "id": "v-anstrengung",
-      "lemma": "Anstrengung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Anstrengungen",
-      "translations": {
-        "en": [
-          "effort (strain)",
-          "exertion"
-        ],
-        "es": [
-          "esfuerzo (que cansa)"
-        ]
-      },
-      "example": {
-        "de": "Mit etwas Anstrengung schaffen wir den Termin noch.",
-        "en": "With some effort we can still meet the deadline.",
-        "es": "Con un poco de esfuerzo todavía podemos cumplir el plazo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4699
-    },
-    {
-      "id": "v-aufzeigen",
-      "lemma": "aufzeigen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "zeigt auf",
-        "praeteritum3sg": "zeigte auf",
-        "partizip2": "aufgezeigt",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "themes": [
-        "kurzbericht-statusmeldung"
-      ],
-      "translations": {
-        "en": [
-          "to point out (and show clearly)",
-          "to demonstrate"
-        ],
-        "es": [
-          "señalar (mostrando con claridad)",
-          "poner de manifiesto"
-        ]
-      },
-      "example": {
-        "de": "Der Bericht zeigt auf, wo wir Zeit verlieren.",
-        "en": "The report points out where we are losing time.",
-        "es": "El informe señala dónde estamos perdiendo tiempo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4766
-    },
-    {
-      "id": "v-abzug",
-      "lemma": "Abzug",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Abzüge",
-      "translations": {
-        "en": [
-          "deduction"
-        ],
-        "es": [
-          "descuento (de una cantidad)",
-          "deducción"
-        ]
-      },
-      "example": {
-        "de": "Die Miete wurde ohne Abzug bezahlt.",
-        "en": "The rent was paid without any deduction.",
-        "es": "El alquiler se pagó sin ningún descuento."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4770
-    },
-    {
-      "id": "v-gestehen",
-      "lemma": "gestehen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "gesteht",
-        "praeteritum3sg": "gestand",
-        "partizip2": "gestanden",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to confess",
-          "to admit"
-        ],
-        "es": [
-          "confesar"
-        ]
-      },
-      "example": {
-        "de": "Ich muss gestehen, dass ich den Termin vergessen habe.",
-        "en": "I must confess that I forgot the appointment.",
-        "es": "Tengo que confesar que olvidé la cita."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4791
-    },
-    {
-      "id": "v-abweisen",
-      "lemma": "abweisen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "weist ab",
-        "praeteritum3sg": "wies ab",
-        "partizip2": "abgewiesen",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to turn away",
-          "to reject"
-        ],
-        "es": [
-          "rechazar (no dejar pasar)",
-          "no admitir"
-        ]
-      },
-      "example": {
-        "de": "Ohne Termin wird man beim Amt oft abgewiesen.",
-        "en": "Without an appointment you are often turned away at the office.",
-        "es": "Sin cita, a menudo no lo atienden a uno en la oficina pública."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4815
-    },
-    {
-      "id": "v-abloesen",
-      "lemma": "ablösen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "löst ab",
-        "praeteritum3sg": "löste ab",
-        "partizip2": "abgelöst",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "themes": [
-        "anleitung-arbeitsablauf"
-      ],
-      "translations": {
-        "en": [
-          "to take over from",
-          "to replace"
-        ],
-        "es": [
-          "relevar",
-          "sustituir"
-        ]
-      },
-      "example": {
-        "de": "Um 14 Uhr löst mich eine Kollegin an der Kasse ab.",
-        "en": "At 2 p.m. a colleague takes over from me at the till.",
-        "es": "A las 14 horas una compañera me releva en la caja."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4822
-    },
-    {
-      "id": "v-simpel",
-      "lemma": "simpel",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "simple (very basic)",
-          "nothing complicated"
-        ],
-        "es": [
-          "simple (sin complicación alguna)",
-          "muy sencillo"
-        ]
-      },
-      "example": {
-        "de": "Die Lösung ist ganz simpel: Wir tauschen die Schichten.",
-        "en": "The solution is quite simple: we swap shifts.",
-        "es": "La solución es muy simple: cambiamos los turnos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4849
-    },
-    {
-      "id": "v-heikel",
-      "lemma": "heikel",
-      "pos": "adjective",
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "delicate (needing tact)",
-          "tricky"
-        ],
-        "es": [
-          "delicado (tema sensible)",
-          "espinoso"
-        ]
-      },
-      "example": {
-        "de": "Gehalt ist im Team ein heikles Thema.",
-        "en": "Salary is a delicate subject in the team.",
-        "es": "El sueldo es un tema delicado en el equipo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4850
-    },
-    {
-      "id": "v-verzicht",
-      "lemma": "Verzicht",
-      "pos": "noun",
-      "article": "der",
-      "plural": null,
-      "translations": {
-        "en": [
-          "doing without",
-          "renunciation"
-        ],
-        "es": [
-          "renuncia"
-        ]
-      },
-      "example": {
-        "de": "Der Verzicht auf das Auto spart jeden Monat viel Geld.",
-        "en": "Doing without a car saves a lot of money every month.",
-        "es": "La renuncia al auto ahorra mucho dinero cada mes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4851
-    },
-    {
-      "id": "v-abermals",
-      "lemma": "abermals",
-      "pos": "adverb",
-      "translations": {
-        "en": [
-          "once again (formal)"
-        ],
-        "es": [
-          "nuevamente (formal)"
-        ]
-      },
-      "example": {
-        "de": "Die Lieferung ist abermals zu spät gekommen.",
-        "en": "The delivery was late once again.",
-        "es": "La entrega llegó tarde nuevamente."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4861
-    },
-    {
-      "id": "v-dilemma",
-      "lemma": "Dilemma",
-      "pos": "noun",
-      "article": "das",
-      "plural": "Dilemmas",
-      "translations": {
-        "en": [
-          "dilemma"
-        ],
-        "es": [
-          "dilema"
-        ]
-      },
-      "example": {
-        "de": "Ich stehe vor einem Dilemma: mehr Geld oder mehr Freizeit?",
-        "en": "I am facing a dilemma: more money or more free time?",
-        "es": "Estoy ante un dilema: ¿más dinero o más tiempo libre?"
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4876
-    },
-    {
-      "id": "v-aufstocken",
-      "lemma": "aufstocken",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "stockt auf",
-        "praeteritum3sg": "stockte auf",
-        "partizip2": "aufgestockt",
-        "auxiliary": "haben",
-        "separable": true
-      },
-      "translations": {
-        "en": [
-          "to increase (hours, staff or money)",
-          "to top up"
-        ],
-        "es": [
-          "aumentar (horas, personal o dinero)"
-        ]
-      },
-      "example": {
-        "de": "Im Sommer möchte ich meine Stunden aufstocken.",
-        "en": "In the summer I would like to increase my hours.",
-        "es": "En verano quisiera aumentar mis horas de trabajo."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4877
-    },
-    {
-      "id": "v-handlungsbedarf",
-      "lemma": "Handlungsbedarf",
-      "pos": "noun",
-      "article": "der",
-      "plural": null,
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "need for action"
-        ],
-        "es": [
-          "necesidad de actuar"
-        ]
-      },
-      "example": {
-        "de": "Nach den vielen Beschwerden sieht die Leiterin Handlungsbedarf.",
-        "en": "After the many complaints, the manager sees a need for action.",
-        "es": "Tras las muchas quejas, la jefa ve necesidad de actuar."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4890
-    },
-    {
-      "id": "v-ersparen",
-      "lemma": "ersparen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "erspart",
-        "praeteritum3sg": "ersparte",
-        "partizip2": "erspart",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "to spare (someone something)"
-        ],
-        "es": [
-          "ahorrar (una molestia a alguien)"
-        ]
-      },
-      "example": {
-        "de": "Eine kurze Nachricht hätte uns viel Ärger erspart.",
-        "en": "A short message would have spared us a lot of trouble.",
-        "es": "Un mensaje corto nos habría ahorrado muchos disgustos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4913
-    },
-    {
-      "id": "v-meiden",
-      "lemma": "meiden",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "meidet",
-        "praeteritum3sg": "mied",
-        "partizip2": "gemieden",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "konflikt-im-team"
-      ],
-      "translations": {
-        "en": [
-          "to avoid (stay away from)"
-        ],
-        "es": [
-          "evitar (mantenerse alejado de)"
-        ]
-      },
-      "example": {
-        "de": "Seit dem Streit meidet er unsere Gespräche.",
-        "en": "Since the argument he has been avoiding our conversations.",
-        "es": "Desde la discusión evita nuestras conversaciones."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4959
-    },
-    {
-      "id": "v-ausgefallen",
-      "lemma": "ausgefallen",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "unusual (eye-catching)",
-          "out of the ordinary"
-        ],
-        "es": [
-          "original (fuera de lo común)",
-          "poco común"
-        ]
-      },
-      "example": {
-        "de": "Sie trägt gern ausgefallene Schuhe.",
-        "en": "She likes wearing unusual shoes.",
-        "es": "Le gusta usar zapatos originales."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4960
-    },
-    {
-      "id": "v-neigen",
-      "lemma": "neigen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "neigt",
-        "praeteritum3sg": "neigte",
-        "partizip2": "geneigt",
-        "auxiliary": "haben",
-        "separable": false,
-        "governs": "zu + Dat"
-      },
-      "themes": [
-        "register-nachrichten-mails"
-      ],
-      "translations": {
-        "en": [
-          "to tend (to do something)"
-        ],
-        "es": [
-          "tender (a)"
-        ]
-      },
-      "example": {
-        "de": "Ich neige dazu, E-Mails zu lang zu schreiben.",
-        "en": "I tend to write e-mails that are too long.",
-        "es": "Tiendo a escribir correos demasiado largos."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4962
-    },
-    {
-      "id": "v-uebertrieben",
-      "lemma": "übertrieben",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "exaggerated",
-          "excessive"
-        ],
-        "es": [
-          "exagerado"
-        ]
-      },
-      "example": {
-        "de": "Drei Erinnerungen an einem Tag finde ich übertrieben.",
-        "en": "I think three reminders in one day is excessive.",
-        "es": "Tres recordatorios en un día me parecen exagerados."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4964
-    },
-    {
-      "id": "v-riss",
-      "lemma": "Riss",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Risse",
-      "translations": {
-        "en": [
-          "crack",
-          "tear"
-        ],
-        "es": [
-          "grieta",
-          "rasgadura"
-        ]
-      },
-      "example": {
-        "de": "In der Wand ist ein Riss, das muss ich dem Vermieter melden.",
-        "en": "There is a crack in the wall; I have to report it to the landlord.",
-        "es": "Hay una grieta en la pared; tengo que avisar al arrendador."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 4982
-    },
-    {
-      "id": "v-baldig",
-      "lemma": "baldig",
-      "pos": "adjective",
-      "themes": [
-        "register-nachrichten-mails"
-      ],
-      "translations": {
-        "en": [
-          "speedy (happening soon)",
-          "early"
-        ],
-        "es": [
-          "pronto",
-          "próximo"
-        ]
-      },
-      "example": {
-        "de": "Wir freuen uns auf Ihre baldige Antwort.",
-        "en": "We look forward to your early reply.",
-        "es": "Esperamos su pronta respuesta."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5029
-    },
-    {
-      "id": "v-verbleiben",
-      "lemma": "verbleiben",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "verbleibt",
-        "praeteritum3sg": "verblieb",
-        "partizip2": "verblieben",
-        "auxiliary": "sein",
-        "separable": false
-      },
-      "themes": [
-        "besprechung-absprachen"
-      ],
-      "translations": {
-        "en": [
-          "to remain (formal)",
-          "to leave it (as agreed)"
-        ],
-        "es": [
-          "quedar (de acuerdo)",
-          "permanecer"
-        ]
-      },
-      "example": {
-        "de": "Wir sind so verblieben, dass ich nächste Woche anrufe.",
-        "en": "We left it that I would call next week.",
-        "es": "Quedamos en que yo llamaría la próxima semana."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5063
-    },
-    {
-      "id": "v-gewohnt",
-      "lemma": "gewohnt",
-      "pos": "adjective",
-      "translations": {
-        "en": [
-          "used to",
-          "usual"
-        ],
-        "es": [
-          "acostumbrado",
-          "habitual"
-        ]
-      },
-      "example": {
-        "de": "Ich bin es gewohnt, früh aufzustehen.",
-        "en": "I am used to getting up early.",
-        "es": "Estoy acostumbrado a levantarme temprano."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5089
-    },
-    {
-      "id": "v-plagen",
-      "lemma": "plagen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "plagt",
-        "praeteritum3sg": "plagte",
-        "partizip2": "geplagt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to bother persistently",
-          "to plague"
-        ],
-        "es": [
-          "atormentar (molestar sin parar)",
-          "aquejar"
-        ]
-      },
-      "example": {
-        "de": "Seit einigen Tagen plagen mich starke Kopfschmerzen.",
-        "en": "For a few days I have been plagued by bad headaches.",
-        "es": "Desde hace unos días me atormentan fuertes dolores de cabeza."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5122
-    },
-    {
-      "id": "v-betreffend",
-      "lemma": "betreffend",
-      "pos": "adjective",
-      "themes": [
-        "beschwerde-bearbeitung"
-      ],
-      "translations": {
-        "en": [
-          "in question",
-          "relevant (the one concerned)"
-        ],
-        "es": [
-          "en cuestión",
-          "correspondiente"
-        ]
-      },
-      "example": {
-        "de": "Bitte schicken Sie uns die betreffende Rechnung noch einmal.",
-        "en": "Please send us the invoice in question again.",
-        "es": "Por favor, envíenos de nuevo la factura en cuestión."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5124
-    },
-    {
-      "id": "v-obliegen",
-      "lemma": "obliegen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "obliegt",
-        "praeteritum3sg": "oblag",
-        "partizip2": "oblegen",
-        "auxiliary": "haben",
-        "separable": false,
-        "governs": "Dat"
-      },
-      "themes": [
-        "texte-uni-betrieb-b2"
-      ],
-      "translations": {
-        "en": [
-          "to be incumbent on",
-          "to be someone's responsibility (formal)"
-        ],
-        "es": [
-          "corresponder (a alguien, formal)",
-          "incumbir"
-        ]
-      },
-      "example": {
-        "de": "Die Prüfung der Unterlagen obliegt dem Prüfungsamt.",
-        "en": "Checking the documents is the responsibility of the examination office.",
-        "es": "La revisión de los documentos corresponde a la oficina de exámenes."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5130
-    },
-    {
-      "id": "v-stocken",
-      "lemma": "stocken",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "stockt",
-        "praeteritum3sg": "stockte",
-        "partizip2": "gestockt",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "kurzbericht-statusmeldung"
-      ],
-      "translations": {
-        "en": [
-          "to stall",
-          "to come to a halt"
-        ],
-        "es": [
-          "estancarse",
-          "detenerse"
-        ]
-      },
-      "example": {
-        "de": "Am Morgen stockt der Verkehr in der Innenstadt.",
-        "en": "In the morning traffic in the city centre comes to a halt.",
-        "es": "Por la mañana el tráfico se detiene en el centro."
-      },
-      "sublevel": "B2.3",
-      "frequencyRank": 5136
-    },
-    {
       "id": "v-irritieren",
       "lemma": "irritieren",
       "pos": "verb",
@@ -18678,6 +15903,2781 @@
       },
       "sublevel": "B2.3",
       "frequencyRank": 14652
+    },
+    {
+      "id": "v-anfaenglich",
+      "lemma": "anfänglich",
+      "pos": "adjective",
+      "themes": [
+        "kurzbericht-statusmeldung"
+      ],
+      "translations": {
+        "en": [
+          "initial",
+          "at first"
+        ],
+        "es": [
+          "inicial",
+          "al principio"
+        ]
+      },
+      "example": {
+        "de": "Die anfänglichen Probleme sind inzwischen gelöst.",
+        "en": "The initial problems have been solved by now.",
+        "es": "Los problemas iniciales ya se han resuelto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5233
+    },
+    {
+      "id": "v-gefuehlt",
+      "lemma": "gefühlt",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "or so it feels"
+        ],
+        "es": [
+          "según la sensación que da"
+        ]
+      },
+      "example": {
+        "de": "Wir haben gefühlt drei Stunden auf den Bus gewartet.",
+        "en": "We waited for the bus for what felt like three hours.",
+        "es": "Esperamos el autobús lo que parecieron tres horas."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5249
+    },
+    {
+      "id": "v-formal",
+      "lemma": "formal",
+      "pos": "adjective",
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "formal (concerning form)"
+        ],
+        "es": [
+          "formal (en cuanto a la forma)"
+        ]
+      },
+      "example": {
+        "de": "Der Antrag hat einen formalen Fehler.",
+        "en": "The application has a formal error.",
+        "es": "La solicitud tiene un error de forma."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5259
+    },
+    {
+      "id": "v-ueberfaellig",
+      "lemma": "überfällig",
+      "pos": "adjective",
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "overdue"
+        ],
+        "es": [
+          "atrasado",
+          "vencido"
+        ]
+      },
+      "example": {
+        "de": "Die Zahlung ist seit zwei Wochen überfällig.",
+        "en": "The payment is two weeks overdue.",
+        "es": "El pago está atrasado desde hace dos semanas."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5263
+    },
+    {
+      "id": "v-zurueckhaltung",
+      "lemma": "Zurückhaltung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "restraint",
+          "reserve"
+        ],
+        "es": [
+          "reserva (discreción)",
+          "moderación"
+        ]
+      },
+      "example": {
+        "de": "Am Anfang habe ich aus Zurückhaltung wenig gesagt.",
+        "en": "At the beginning I said little out of reserve.",
+        "es": "Al principio dije poco por reserva."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5325
+    },
+    {
+      "id": "v-geringfuegig",
+      "lemma": "geringfügig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "slight",
+          "minor"
+        ],
+        "es": [
+          "leve",
+          "mínimo"
+        ]
+      },
+      "example": {
+        "de": "Der Preis ist nur geringfügig gestiegen.",
+        "en": "The price has risen only slightly.",
+        "es": "El precio ha subido solo levemente."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5355
+    },
+    {
+      "id": "v-klinisch",
+      "lemma": "klinisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "clinical"
+        ],
+        "es": [
+          "clínico"
+        ]
+      },
+      "example": {
+        "de": "Sie nimmt an einer klinischen Studie teil.",
+        "en": "She is taking part in a clinical study.",
+        "es": "Ella participa en un estudio clínico."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5362
+    },
+    {
+      "id": "v-weitreichend",
+      "lemma": "weitreichend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "far-reaching"
+        ],
+        "es": [
+          "de gran alcance"
+        ]
+      },
+      "example": {
+        "de": "Die Änderung hat weitreichende Folgen für die Abteilung.",
+        "en": "The change has far-reaching consequences for the department.",
+        "es": "El cambio tiene consecuencias de gran alcance para el departamento."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5368
+    },
+    {
+      "id": "v-zugrunde",
+      "lemma": "zugrunde",
+      "pos": "adverb",
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "as a basis (zugrunde liegen: to underlie)"
+        ],
+        "es": [
+          "como base (zugrunde liegen: estar en la base de)"
+        ]
+      },
+      "example": {
+        "de": "Dem Konflikt liegt ein einfaches Missverständnis zugrunde.",
+        "en": "The conflict is based on a simple misunderstanding.",
+        "es": "En la base del conflicto hay un simple malentendido."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5369
+    },
+    {
+      "id": "v-sichten",
+      "lemma": "sichten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "sichtet",
+        "praeteritum3sg": "sichtete",
+        "partizip2": "gesichtet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "to look through",
+          "to sift"
+        ],
+        "es": [
+          "revisar (una cantidad de material)",
+          "examinar"
+        ]
+      },
+      "example": {
+        "de": "Ich muss erst die ganzen Unterlagen sichten.",
+        "en": "I first have to look through all the documents.",
+        "es": "Primero tengo que revisar todos los documentos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5372
+    },
+    {
+      "id": "v-auffinden",
+      "lemma": "auffinden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "findet auf",
+        "praeteritum3sg": "fand auf",
+        "partizip2": "aufgefunden",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to locate (something missing)",
+          "to discover"
+        ],
+        "es": [
+          "localizar (algo perdido)",
+          "hallar"
+        ]
+      },
+      "example": {
+        "de": "Die Datei war auf dem Server nicht mehr aufzufinden.",
+        "en": "The file could no longer be located on the server.",
+        "es": "Ya no se podía localizar el archivo en el servidor."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5377
+    },
+    {
+      "id": "v-initiieren",
+      "lemma": "initiieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "initiiert",
+        "praeteritum3sg": "initiierte",
+        "partizip2": "initiiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to initiate (a project)"
+        ],
+        "es": [
+          "iniciar (un proyecto)",
+          "promover"
+        ]
+      },
+      "example": {
+        "de": "Eine Studentin hat das Projekt initiiert.",
+        "en": "A student initiated the project.",
+        "es": "Una estudiante inició el proyecto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5389
+    },
+    {
+      "id": "v-zukommen",
+      "lemma": "zukommen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kommt zu",
+        "praeteritum3sg": "kam zu",
+        "partizip2": "zugekommen",
+        "auxiliary": "sein",
+        "separable": true,
+        "governs": "auf + Akk"
+      },
+      "translations": {
+        "en": [
+          "to approach (come towards)",
+          "to be in store (for someone)"
+        ],
+        "es": [
+          "acercarse (venir hacia alguien)",
+          "venírsele encima (a alguien)"
+        ]
+      },
+      "example": {
+        "de": "In den nächsten Wochen kommt viel Arbeit auf uns zu.",
+        "en": "A lot of work is coming our way in the next few weeks.",
+        "es": "En las próximas semanas se nos viene mucho trabajo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5441
+    },
+    {
+      "id": "v-taktik",
+      "lemma": "Taktik",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Taktiken",
+      "translations": {
+        "en": [
+          "tactic",
+          "tactics"
+        ],
+        "es": [
+          "táctica"
+        ]
+      },
+      "example": {
+        "de": "Abwarten ist hier nicht die beste Taktik.",
+        "en": "Waiting is not the best tactic here.",
+        "es": "Esperar no es aquí la mejor táctica."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5446
+    },
+    {
+      "id": "v-umdenken",
+      "lemma": "umdenken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "denkt um",
+        "praeteritum3sg": "dachte um",
+        "partizip2": "umgedacht",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to change one's thinking",
+          "to rethink"
+        ],
+        "es": [
+          "cambiar de mentalidad",
+          "replantearse las cosas"
+        ]
+      },
+      "example": {
+        "de": "Bei den Arbeitszeiten müssen wir umdenken.",
+        "en": "We have to change our thinking about working hours.",
+        "es": "Tenemos que cambiar de mentalidad en cuanto a los horarios de trabajo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5456
+    },
+    {
+      "id": "v-beleidigung",
+      "lemma": "Beleidigung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Beleidigungen",
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "insult"
+        ],
+        "es": [
+          "insulto",
+          "ofensa"
+        ]
+      },
+      "example": {
+        "de": "Kritik ist in Ordnung, aber keine Beleidigungen.",
+        "en": "Criticism is fine, but not insults.",
+        "es": "La crítica está bien, pero los insultos no."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5476
+    },
+    {
+      "id": "v-bedingen",
+      "lemma": "bedingen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bedingt",
+        "praeteritum3sg": "bedingte",
+        "partizip2": "bedingt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to entail",
+          "to cause"
+        ],
+        "es": [
+          "conllevar",
+          "ocasionar"
+        ]
+      },
+      "example": {
+        "de": "Der Umzug der Firma bedingt neue Abläufe.",
+        "en": "The company's move entails new procedures.",
+        "es": "La mudanza de la empresa conlleva procesos nuevos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5483
+    },
+    {
+      "id": "v-unterbinden",
+      "lemma": "unterbinden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "unterbindet",
+        "praeteritum3sg": "unterband",
+        "partizip2": "unterbunden",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to put a stop to",
+          "to prevent"
+        ],
+        "es": [
+          "impedir (poner fin a algo)"
+        ]
+      },
+      "example": {
+        "de": "Die Hausverwaltung will den Lärm in der Nacht unterbinden.",
+        "en": "The property management wants to put a stop to the noise at night.",
+        "es": "La administración del edificio quiere poner fin al ruido nocturno."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5497
+    },
+    {
+      "id": "v-entgegenwirken",
+      "lemma": "entgegenwirken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "wirkt entgegen",
+        "praeteritum3sg": "wirkte entgegen",
+        "partizip2": "entgegengewirkt",
+        "auxiliary": "haben",
+        "separable": true,
+        "governs": "Dat"
+      },
+      "translations": {
+        "en": [
+          "to counteract"
+        ],
+        "es": [
+          "contrarrestar"
+        ]
+      },
+      "example": {
+        "de": "Regelmäßige Pausen wirken dem Stress entgegen.",
+        "en": "Regular breaks counteract stress.",
+        "es": "Las pausas regulares contrarrestan el estrés."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5522
+    },
+    {
+      "id": "v-ansprache",
+      "lemma": "Ansprache",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ansprachen",
+      "translations": {
+        "en": [
+          "short speech",
+          "address"
+        ],
+        "es": [
+          "discurso breve",
+          "alocución"
+        ]
+      },
+      "example": {
+        "de": "Zum Jubiläum hat die Chefin eine kurze Ansprache gehalten.",
+        "en": "For the anniversary the boss gave a short speech.",
+        "es": "Por el aniversario, la jefa dio un breve discurso."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5535
+    },
+    {
+      "id": "v-klaerung",
+      "lemma": "Klärung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Klärungen",
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "clarification (of an open issue)",
+          "sorting out"
+        ],
+        "es": [
+          "aclaración (de un asunto pendiente)"
+        ]
+      },
+      "example": {
+        "de": "Bis zur Klärung der Frage warten wir mit der Bestellung.",
+        "en": "We will hold back the order until the question is sorted out.",
+        "es": "Esperamos con el pedido hasta la aclaración del asunto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5537
+    },
+    {
+      "id": "v-durchweg",
+      "lemma": "durchweg",
+      "pos": "adverb",
+      "themes": [
+        "kurzbericht-statusmeldung"
+      ],
+      "translations": {
+        "en": [
+          "without exception",
+          "consistently"
+        ],
+        "es": [
+          "sin excepción",
+          "en general y siempre"
+        ]
+      },
+      "example": {
+        "de": "Die Rückmeldungen waren durchweg positiv.",
+        "en": "The feedback was positive without exception.",
+        "es": "Los comentarios fueron positivos sin excepción."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5544
+    },
+    {
+      "id": "v-beeintraechtigung",
+      "lemma": "Beeinträchtigung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Beeinträchtigungen",
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "disruption",
+          "impairment"
+        ],
+        "es": [
+          "molestia (que afecta el funcionamiento)",
+          "perjuicio"
+        ]
+      },
+      "example": {
+        "de": "Wegen der Bauarbeiten kann es zu Beeinträchtigungen kommen.",
+        "en": "There may be disruption because of the building work.",
+        "es": "Puede haber molestias debido a las obras."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5551
+    },
+    {
+      "id": "v-frustrieren",
+      "lemma": "frustrieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "frustriert",
+        "praeteritum3sg": "frustrierte",
+        "partizip2": "frustriert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "telefon-kundenkontakt"
+      ],
+      "translations": {
+        "en": [
+          "to frustrate"
+        ],
+        "es": [
+          "frustrar"
+        ]
+      },
+      "example": {
+        "de": "Die lange Wartezeit am Telefon hat die Kundin frustriert.",
+        "en": "The long wait on the phone frustrated the customer.",
+        "es": "La larga espera al teléfono frustró a la clienta."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5573
+    },
+    {
+      "id": "v-minimieren",
+      "lemma": "minimieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "minimiert",
+        "praeteritum3sg": "minimierte",
+        "partizip2": "minimiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "to minimise"
+        ],
+        "es": [
+          "minimizar"
+        ]
+      },
+      "example": {
+        "de": "Mit einer Checkliste können wir Fehler minimieren.",
+        "en": "With a checklist we can minimise mistakes.",
+        "es": "Con una lista de control podemos minimizar los errores."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5609
+    },
+    {
+      "id": "v-scheuen",
+      "lemma": "scheuen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "scheut",
+        "praeteritum3sg": "scheute",
+        "partizip2": "gescheut",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to shy away from"
+        ],
+        "es": [
+          "rehuir",
+          "evitar por miedo"
+        ]
+      },
+      "example": {
+        "de": "Er scheut keine Arbeit, wenn er den Kunden helfen kann.",
+        "en": "He does not shy away from any work if he can help the customers.",
+        "es": "No rehúye ningún trabajo si puede ayudar a los clientes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5650
+    },
+    {
+      "id": "v-entschaerfen",
+      "lemma": "entschärfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "entschärft",
+        "praeteritum3sg": "entschärfte",
+        "partizip2": "entschärft",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "to defuse",
+          "to tone down"
+        ],
+        "es": [
+          "desactivar (una tensión)",
+          "suavizar"
+        ]
+      },
+      "example": {
+        "de": "Ein ruhiges Gespräch kann den Konflikt entschärfen.",
+        "en": "A calm talk can defuse the conflict.",
+        "es": "Una conversación tranquila puede suavizar el conflicto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5652
+    },
+    {
+      "id": "v-schwerwiegend",
+      "lemma": "schwerwiegend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "serious (weighty)",
+          "grave"
+        ],
+        "es": [
+          "grave (de gran peso)",
+          "de peso"
+        ]
+      },
+      "example": {
+        "de": "Ein so schwerwiegender Fehler darf nicht noch einmal passieren.",
+        "en": "Such a serious mistake must not happen again.",
+        "es": "Un error tan grave no puede volver a ocurrir."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5678
+    },
+    {
+      "id": "v-provozieren",
+      "lemma": "provozieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "provoziert",
+        "praeteritum3sg": "provozierte",
+        "partizip2": "provoziert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "telefon-kundenkontakt"
+      ],
+      "translations": {
+        "en": [
+          "to provoke"
+        ],
+        "es": [
+          "provocar (buscar pelea)"
+        ]
+      },
+      "example": {
+        "de": "Lassen Sie sich am Telefon nicht provozieren.",
+        "en": "Do not let yourself be provoked on the phone.",
+        "es": "No se deje provocar por teléfono."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5711
+    },
+    {
+      "id": "v-verwirren",
+      "lemma": "verwirren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verwirrt",
+        "praeteritum3sg": "verwirrte",
+        "partizip2": "verwirrt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "to confuse"
+        ],
+        "es": [
+          "confundir",
+          "desconcertar"
+        ]
+      },
+      "example": {
+        "de": "Die vielen Abkürzungen verwirren neue Mitarbeiter.",
+        "en": "The many abbreviations confuse new employees.",
+        "es": "Las muchas abreviaturas confunden a los empleados nuevos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5716
+    },
+    {
+      "id": "v-ueberdenken",
+      "lemma": "überdenken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "überdenkt",
+        "praeteritum3sg": "überdachte",
+        "partizip2": "überdacht",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "besprechung-absprachen"
+      ],
+      "translations": {
+        "en": [
+          "to reconsider"
+        ],
+        "es": [
+          "reconsiderar",
+          "replantear"
+        ]
+      },
+      "example": {
+        "de": "Wir sollten unseren Zeitplan noch einmal überdenken.",
+        "en": "We should reconsider our schedule.",
+        "es": "Deberíamos replantear nuestro calendario."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5722
+    },
+    {
+      "id": "v-vehement",
+      "lemma": "vehement",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "vehement"
+        ],
+        "es": [
+          "vehemente",
+          "enérgico"
+        ]
+      },
+      "example": {
+        "de": "Sie hat dem Vorschlag vehement widersprochen.",
+        "en": "She objected to the suggestion vehemently.",
+        "es": "Se opuso enérgicamente a la propuesta."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5752
+    },
+    {
+      "id": "v-ausweg",
+      "lemma": "Ausweg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Auswege",
+      "translations": {
+        "en": [
+          "way out"
+        ],
+        "es": [
+          "salida (de un problema)"
+        ]
+      },
+      "example": {
+        "de": "Gemeinsam haben wir einen Ausweg aus der schwierigen Lage gefunden.",
+        "en": "Together we found a way out of the difficult situation.",
+        "es": "Juntos encontramos una salida a la situación difícil."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5754
+    },
+    {
+      "id": "v-intensivieren",
+      "lemma": "intensivieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "intensiviert",
+        "praeteritum3sg": "intensivierte",
+        "partizip2": "intensiviert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to intensify",
+          "to step up"
+        ],
+        "es": [
+          "intensificar"
+        ]
+      },
+      "example": {
+        "de": "Beide Firmen wollen ihre Zusammenarbeit intensivieren.",
+        "en": "Both companies want to step up their cooperation.",
+        "es": "Las dos empresas quieren intensificar su colaboración."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5805
+    },
+    {
+      "id": "v-kooperieren",
+      "lemma": "kooperieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kooperiert",
+        "praeteritum3sg": "kooperierte",
+        "partizip2": "kooperiert",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "mit + Dat"
+      },
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "to cooperate"
+        ],
+        "es": [
+          "cooperar"
+        ]
+      },
+      "example": {
+        "de": "Unsere Hochschule kooperiert mit mehreren Betrieben.",
+        "en": "Our university cooperates with several companies.",
+        "es": "Nuestra universidad coopera con varias empresas."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5819
+    },
+    {
+      "id": "v-kurzerhand",
+      "lemma": "kurzerhand",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "without further ado",
+          "on the spot"
+        ],
+        "es": [
+          "sin más",
+          "sobre la marcha"
+        ]
+      },
+      "example": {
+        "de": "Der Drucker war kaputt, also haben wir kurzerhand alles per E-Mail geschickt.",
+        "en": "The printer was broken, so without further ado we sent everything by e-mail.",
+        "es": "La impresora estaba averiada, así que sin más lo enviamos todo por correo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5825
+    },
+    {
+      "id": "v-manipulieren",
+      "lemma": "manipulieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "manipuliert",
+        "praeteritum3sg": "manipulierte",
+        "partizip2": "manipuliert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to manipulate",
+          "to tamper with"
+        ],
+        "es": [
+          "manipular"
+        ]
+      },
+      "example": {
+        "de": "Jemand hat die Zahlen in der Tabelle manipuliert.",
+        "en": "Someone has tampered with the figures in the table.",
+        "es": "Alguien ha manipulado las cifras de la tabla."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5827
+    },
+    {
+      "id": "v-verhelfen",
+      "lemma": "verhelfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verhilft",
+        "praeteritum3sg": "verhalf",
+        "partizip2": "verholfen",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat + zu + Dat"
+      },
+      "translations": {
+        "en": [
+          "to help (someone get something)"
+        ],
+        "es": [
+          "ayudar a conseguir"
+        ]
+      },
+      "example": {
+        "de": "Das Praktikum hat mir zu einer festen Stelle verholfen.",
+        "en": "The internship helped me to get a permanent job.",
+        "es": "Las prácticas me ayudaron a conseguir un puesto fijo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5834
+    },
+    {
+      "id": "v-ueberwaeltigen",
+      "lemma": "überwältigen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "überwältigt",
+        "praeteritum3sg": "überwältigte",
+        "partizip2": "überwältigt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to overwhelm"
+        ],
+        "es": [
+          "abrumar"
+        ]
+      },
+      "example": {
+        "de": "Die vielen Aufgaben haben mich am ersten Tag überwältigt.",
+        "en": "The many tasks overwhelmed me on the first day.",
+        "es": "Las muchas tareas me abrumaron el primer día."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5850
+    },
+    {
+      "id": "v-abschiebung",
+      "lemma": "Abschiebung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Abschiebungen",
+      "translations": {
+        "en": [
+          "deportation"
+        ],
+        "es": [
+          "deportación"
+        ]
+      },
+      "example": {
+        "de": "Im Seminar haben wir über die Regeln für eine Abschiebung gesprochen.",
+        "en": "In the seminar we talked about the rules for a deportation.",
+        "es": "En el seminario hablamos sobre las normas de una deportación."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5871
+    },
+    {
+      "id": "v-ausschoepfen",
+      "lemma": "ausschöpfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schöpft aus",
+        "praeteritum3sg": "schöpfte aus",
+        "partizip2": "ausgeschöpft",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to use to the full",
+          "to exhaust (options)"
+        ],
+        "es": [
+          "aprovechar al máximo",
+          "agotar (posibilidades)"
+        ]
+      },
+      "example": {
+        "de": "Wir haben noch nicht alle Möglichkeiten ausgeschöpft.",
+        "en": "We have not yet exhausted all the options.",
+        "es": "Todavía no hemos agotado todas las posibilidades."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5909
+    },
+    {
+      "id": "v-ahnen",
+      "lemma": "ahnen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ahnt",
+        "praeteritum3sg": "ahnte",
+        "partizip2": "geahnt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to suspect (sense in advance)",
+          "to have a feeling"
+        ],
+        "es": [
+          "presentir",
+          "sospechar (intuir)"
+        ]
+      },
+      "example": {
+        "de": "Ich konnte nicht ahnen, dass die Besprechung so lange dauert.",
+        "en": "I could not have guessed that the meeting would take so long.",
+        "es": "No podía imaginarme que la reunión duraría tanto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5910
+    },
+    {
+      "id": "v-buendeln",
+      "lemma": "bündeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bündelt",
+        "praeteritum3sg": "bündelte",
+        "partizip2": "gebündelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "besprechung-absprachen"
+      ],
+      "translations": {
+        "en": [
+          "to bundle",
+          "to pool"
+        ],
+        "es": [
+          "agrupar",
+          "aunar"
+        ]
+      },
+      "example": {
+        "de": "Wir bündeln alle Fragen und schicken eine einzige E-Mail.",
+        "en": "We bundle all the questions and send one single e-mail.",
+        "es": "Agrupamos todas las preguntas y enviamos un solo correo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5913
+    },
+    {
+      "id": "v-kompensieren",
+      "lemma": "kompensieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kompensiert",
+        "praeteritum3sg": "kompensierte",
+        "partizip2": "kompensiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to compensate for",
+          "to offset"
+        ],
+        "es": [
+          "compensar (una pérdida o falta)"
+        ]
+      },
+      "example": {
+        "de": "Die Überstunden werden mit freien Tagen kompensiert.",
+        "en": "The overtime is compensated with days off.",
+        "es": "Las horas extra se compensan con días libres."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5915
+    },
+    {
+      "id": "v-besagt",
+      "lemma": "besagt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "said",
+          "aforementioned"
+        ],
+        "es": [
+          "mencionado",
+          "susodicho"
+        ]
+      },
+      "example": {
+        "de": "Am besagten Tag war ich gar nicht im Büro.",
+        "en": "On the day in question I was not in the office at all.",
+        "es": "El día mencionado ni siquiera estuve en la oficina."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5933
+    },
+    {
+      "id": "v-dazugehoerig",
+      "lemma": "dazugehörig",
+      "pos": "adjective",
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "corresponding (going with it)",
+          "belonging to it"
+        ],
+        "es": [
+          "correspondiente (que viene con ello)"
+        ]
+      },
+      "example": {
+        "de": "Schicken Sie bitte das Formular und die dazugehörigen Unterlagen.",
+        "en": "Please send the form and the documents that go with it.",
+        "es": "Envíe, por favor, el formulario y los documentos que lo acompañan."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5939
+    },
+    {
+      "id": "v-gegeneinander",
+      "lemma": "gegeneinander",
+      "pos": "adverb",
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "against each other"
+        ],
+        "es": [
+          "uno contra otro"
+        ]
+      },
+      "example": {
+        "de": "Wir sollten nicht gegeneinander arbeiten.",
+        "en": "We should not work against each other.",
+        "es": "No deberíamos trabajar unos contra otros."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5955
+    },
+    {
+      "id": "v-rechtsstreit",
+      "lemma": "Rechtsstreit",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rechtsstreite",
+      "translations": {
+        "en": [
+          "legal dispute"
+        ],
+        "es": [
+          "litigio",
+          "pleito"
+        ]
+      },
+      "example": {
+        "de": "Ein Rechtsstreit mit dem Vermieter kann lange dauern.",
+        "en": "A legal dispute with the landlord can take a long time.",
+        "es": "Un pleito con el arrendador puede durar mucho."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5958
+    },
+    {
+      "id": "v-nachgehen",
+      "lemma": "nachgehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "geht nach",
+        "praeteritum3sg": "ging nach",
+        "partizip2": "nachgegangen",
+        "auxiliary": "sein",
+        "separable": true,
+        "governs": "Dat"
+      },
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "to look into",
+          "to follow up"
+        ],
+        "es": [
+          "investigar (un asunto)",
+          "ocuparse de"
+        ]
+      },
+      "example": {
+        "de": "Wir gehen Ihrer Beschwerde sofort nach.",
+        "en": "We will look into your complaint immediately.",
+        "es": "Investigaremos su queja de inmediato."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5959
+    },
+    {
+      "id": "v-verwirrung",
+      "lemma": "Verwirrung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "confusion"
+        ],
+        "es": [
+          "confusión"
+        ]
+      },
+      "example": {
+        "de": "Die zwei Termine am selben Tag haben für Verwirrung gesorgt.",
+        "en": "The two appointments on the same day caused confusion.",
+        "es": "Las dos citas el mismo día causaron confusión."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 6013
+    },
+    {
+      "id": "v-quaelen",
+      "lemma": "quälen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "quält",
+        "praeteritum3sg": "quälte",
+        "partizip2": "gequält",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to torment"
+        ],
+        "es": [
+          "atormentar (hacer sufrir)",
+          "torturar"
+        ]
+      },
+      "example": {
+        "de": "Die Frage hat mich die ganze Nacht gequält.",
+        "en": "The question tormented me all night.",
+        "es": "La pregunta me atormentó toda la noche."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 6044
+    },
+    {
+      "id": "v-schlicht",
+      "lemma": "schlicht",
+      "pos": "adjective",
+      "themes": [
+        "register-nachrichten-mails"
+      ],
+      "translations": {
+        "en": [
+          "plain",
+          "unadorned"
+        ],
+        "es": [
+          "sobrio",
+          "sin adornos"
+        ]
+      },
+      "example": {
+        "de": "Die E-Mail war schlicht und höflich formuliert.",
+        "en": "The e-mail was plainly and politely worded.",
+        "es": "El correo estaba redactado de forma sobria y cortés."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 6064
+    },
+    {
+      "id": "v-einschnitt",
+      "lemma": "Einschnitt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Einschnitte",
+      "translations": {
+        "en": [
+          "drastic change",
+          "turning point"
+        ],
+        "es": [
+          "corte decisivo",
+          "punto de inflexión"
+        ]
+      },
+      "example": {
+        "de": "Der Umzug nach Deutschland war ein großer Einschnitt in meinem Leben.",
+        "en": "Moving to Germany was a major turning point in my life.",
+        "es": "Mudarme a Alemania fue un punto de inflexión en mi vida."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 6067
+    },
+    {
+      "id": "v-sachschaden",
+      "lemma": "Sachschaden",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sachschäden",
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "damage to property"
+        ],
+        "es": [
+          "daño material"
+        ]
+      },
+      "example": {
+        "de": "Bei dem Unfall gab es nur einen kleinen Sachschaden.",
+        "en": "There was only minor damage to property in the accident.",
+        "es": "En el accidente solo hubo un pequeño daño material."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 1026
+    },
+    {
+      "id": "v-beteiligter",
+      "lemma": "Beteiligter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Beteiligte",
+      "adjectival": true,
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "person involved",
+          "party (to an event)"
+        ],
+        "es": [
+          "persona implicada",
+          "participante"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Streit haben alle Beteiligten in Ruhe miteinander gesprochen.",
+        "en": "After the argument, everyone involved talked to each other calmly.",
+        "es": "Después de la discusión, todos los implicados hablaron con calma."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 2183
+    },
+    {
+      "id": "v-erschuettern",
+      "lemma": "erschüttern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erschüttert",
+        "praeteritum3sg": "erschütterte",
+        "partizip2": "erschüttert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to shake deeply",
+          "to devastate"
+        ],
+        "es": [
+          "conmocionar",
+          "sacudir"
+        ]
+      },
+      "example": {
+        "de": "Die Nachricht hat das ganze Team erschüttert.",
+        "en": "The news shook the whole team.",
+        "es": "La noticia conmocionó a todo el equipo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 3121
+    },
+    {
+      "id": "v-verstorben",
+      "lemma": "verstorben",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "deceased",
+          "late (no longer alive)"
+        ],
+        "es": [
+          "fallecido",
+          "difunto"
+        ]
+      },
+      "example": {
+        "de": "Das Haus hat früher einem inzwischen verstorbenen Arzt gehört.",
+        "en": "The house used to belong to a doctor who has since died.",
+        "es": "La casa era antes de un médico ya fallecido."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 3567
+    },
+    {
+      "id": "v-missbrauch",
+      "lemma": "Missbrauch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Missbräuche",
+      "translations": {
+        "en": [
+          "misuse",
+          "abuse"
+        ],
+        "es": [
+          "abuso",
+          "uso indebido"
+        ]
+      },
+      "example": {
+        "de": "Das Passwort schützt Ihr Konto vor Missbrauch.",
+        "en": "The password protects your account against misuse.",
+        "es": "La contraseña protege su cuenta contra un uso indebido."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 3708
+    },
+    {
+      "id": "v-vorbehalten",
+      "lemma": "vorbehalten",
+      "pos": "adjective",
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "reserved (for one person or group)"
+        ],
+        "es": [
+          "reservado (exclusivo de alguien)"
+        ]
+      },
+      "example": {
+        "de": "Der Parkplatz vor dem Eingang ist den Gästen vorbehalten.",
+        "en": "The parking space in front of the entrance is reserved for guests.",
+        "es": "El estacionamiento delante de la entrada está reservado para los huéspedes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4035
+    },
+    {
+      "id": "v-entwarnung",
+      "lemma": "Entwarnung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Entwarnungen",
+      "translations": {
+        "en": [
+          "all-clear"
+        ],
+        "es": [
+          "aviso de que el peligro ha pasado"
+        ]
+      },
+      "example": {
+        "de": "Am Abend kam die Entwarnung: Das Wasser ist wieder sauber.",
+        "en": "In the evening the all-clear came: the water is clean again.",
+        "es": "Por la tarde llegó el aviso de que el peligro había pasado: el agua está limpia otra vez."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4084
+    },
+    {
+      "id": "v-strafanzeige",
+      "lemma": "Strafanzeige",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Strafanzeigen",
+      "translations": {
+        "en": [
+          "criminal complaint",
+          "report to the police"
+        ],
+        "es": [
+          "denuncia penal"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Diebstahl im Büro hat die Firma Strafanzeige gestellt.",
+        "en": "After the theft in the office, the company filed a criminal complaint.",
+        "es": "Después del robo en la oficina, la empresa presentó una denuncia penal."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4091
+    },
+    {
+      "id": "v-taeuschen",
+      "lemma": "täuschen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "täuscht",
+        "praeteritum3sg": "täuschte",
+        "partizip2": "getäuscht",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to deceive",
+          "to mislead"
+        ],
+        "es": [
+          "engañar"
+        ]
+      },
+      "example": {
+        "de": "Die Fotos im Internet können täuschen.",
+        "en": "The photos on the internet can be misleading.",
+        "es": "Las fotos de internet pueden engañar."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4321
+    },
+    {
+      "id": "v-angewiesen",
+      "lemma": "angewiesen",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "dependent (on help or money)"
+        ],
+        "es": [
+          "dependiente (de ayuda o dinero)"
+        ]
+      },
+      "example": {
+        "de": "Als Student bin ich auf meinen Nebenjob angewiesen.",
+        "en": "As a student I depend on my part-time job.",
+        "es": "Como estudiante, dependo de mi trabajo de medio tiempo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4347
+    },
+    {
+      "id": "v-aufsehen",
+      "lemma": "Aufsehen",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "stir",
+          "public attention"
+        ],
+        "es": [
+          "revuelo (por algo llamativo)",
+          "sensación"
+        ]
+      },
+      "example": {
+        "de": "Er hat leise gekündigt, ohne großes Aufsehen.",
+        "en": "He resigned quietly, without causing a big stir.",
+        "es": "Renunció discretamente, sin causar mucho revuelo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4360
+    },
+    {
+      "id": "v-bescheren",
+      "lemma": "bescheren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "beschert",
+        "praeteritum3sg": "bescherte",
+        "partizip2": "beschert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to bring (as a result)",
+          "to hand someone"
+        ],
+        "es": [
+          "traer (como resultado)",
+          "deparar"
+        ]
+      },
+      "example": {
+        "de": "Die neue Software hat uns viel zusätzliche Arbeit beschert.",
+        "en": "The new software has brought us a lot of extra work.",
+        "es": "El programa nuevo nos ha traído mucho trabajo adicional."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4378
+    },
+    {
+      "id": "v-betont",
+      "lemma": "betont",
+      "pos": "adjective",
+      "themes": [
+        "telefon-kundenkontakt"
+      ],
+      "translations": {
+        "en": [
+          "pointed (meant to be noticed)",
+          "emphatically"
+        ],
+        "es": [
+          "marcadamente (de forma intencionada)",
+          "acentuado"
+        ]
+      },
+      "example": {
+        "de": "Am Telefon blieb sie trotz der Beschwerde betont freundlich.",
+        "en": "On the phone she remained pointedly friendly despite the complaint.",
+        "es": "Por teléfono se mantuvo marcadamente amable a pesar de la queja."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4447
+    },
+    {
+      "id": "v-sperre",
+      "lemma": "Sperre",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sperren",
+      "translations": {
+        "en": [
+          "block (on a card or account)",
+          "barrier"
+        ],
+        "es": [
+          "bloqueo (de tarjeta o cuenta)",
+          "barrera"
+        ]
+      },
+      "example": {
+        "de": "Nach drei falschen Versuchen gibt es eine Sperre für die Karte.",
+        "en": "After three wrong attempts the card gets blocked.",
+        "es": "Después de tres intentos fallidos, la tarjeta se bloquea."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4460
+    },
+    {
+      "id": "v-erwaegen",
+      "lemma": "erwägen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erwägt",
+        "praeteritum3sg": "erwog",
+        "partizip2": "erwogen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "besprechung-absprachen"
+      ],
+      "translations": {
+        "en": [
+          "to consider (an option)",
+          "to contemplate"
+        ],
+        "es": [
+          "considerar (una opción)",
+          "plantearse"
+        ]
+      },
+      "example": {
+        "de": "Wir erwägen, die Besprechung auf Freitag zu verschieben.",
+        "en": "We are considering postponing the meeting to Friday.",
+        "es": "Estamos considerando aplazar la reunión al viernes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4470
+    },
+    {
+      "id": "v-schonen",
+      "lemma": "schonen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schont",
+        "praeteritum3sg": "schonte",
+        "partizip2": "geschont",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to go easy on",
+          "to protect from strain"
+        ],
+        "es": [
+          "cuidar (evitando esfuerzos o desgaste)"
+        ]
+      },
+      "example": {
+        "de": "Nach der Operation muss ich meinen Rücken schonen.",
+        "en": "After the operation I have to go easy on my back.",
+        "es": "Después de la operación tengo que cuidar la espalda."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4480
+    },
+    {
+      "id": "v-anreiz",
+      "lemma": "Anreiz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Anreize",
+      "translations": {
+        "en": [
+          "incentive"
+        ],
+        "es": [
+          "incentivo",
+          "aliciente"
+        ]
+      },
+      "example": {
+        "de": "Ein günstiges Ticket ist ein Anreiz, mit dem Zug zu fahren.",
+        "en": "A cheap ticket is an incentive to travel by train.",
+        "es": "Un boleto barato es un incentivo para viajar en tren."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4486
+    },
+    {
+      "id": "v-gesondert",
+      "lemma": "gesondert",
+      "pos": "adjective",
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "separate (formal)",
+          "separately"
+        ],
+        "es": [
+          "aparte (formal)",
+          "por separado"
+        ]
+      },
+      "example": {
+        "de": "Für das Praktikum bekommen Sie eine gesonderte Bescheinigung.",
+        "en": "You will receive a separate certificate for the internship.",
+        "es": "Por las prácticas recibirá un certificado aparte."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4493
+    },
+    {
+      "id": "v-empoerung",
+      "lemma": "Empörung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "outrage",
+          "indignation"
+        ],
+        "es": [
+          "indignación"
+        ]
+      },
+      "example": {
+        "de": "Die neuen Gebühren haben unter den Studierenden für Empörung gesorgt.",
+        "en": "The new fees caused outrage among the students.",
+        "es": "Las nuevas tarifas causaron indignación entre los estudiantes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4509
+    },
+    {
+      "id": "v-nachvollziehen",
+      "lemma": "nachvollziehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "vollzieht nach",
+        "praeteritum3sg": "vollzog nach",
+        "partizip2": "nachvollzogen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "to understand (someone's reasoning)",
+          "to follow"
+        ],
+        "es": [
+          "comprender (el razonamiento de alguien)"
+        ]
+      },
+      "example": {
+        "de": "Ich kann gut nachvollziehen, dass Sie enttäuscht sind.",
+        "en": "I can quite understand that you are disappointed.",
+        "es": "Entiendo perfectamente que usted esté decepcionado."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4530
+    },
+    {
+      "id": "v-hervorgehen",
+      "lemma": "hervorgehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "geht hervor",
+        "praeteritum3sg": "ging hervor",
+        "partizip2": "hervorgegangen",
+        "auxiliary": "sein",
+        "separable": true,
+        "governs": "aus + Dat"
+      },
+      "themes": [
+        "register-nachrichten-mails"
+      ],
+      "translations": {
+        "en": [
+          "to be clear from",
+          "to emerge from"
+        ],
+        "es": [
+          "desprenderse (de un texto)",
+          "resultar"
+        ]
+      },
+      "example": {
+        "de": "Aus Ihrer E-Mail geht nicht hervor, wann Sie kommen.",
+        "en": "It is not clear from your e-mail when you are coming.",
+        "es": "De su correo no se desprende cuándo viene."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4554
+    },
+    {
+      "id": "v-anordnen",
+      "lemma": "anordnen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ordnet an",
+        "praeteritum3sg": "ordnete an",
+        "partizip2": "angeordnet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to order (officially)",
+          "to arrange"
+        ],
+        "es": [
+          "ordenar (oficialmente)",
+          "disponer"
+        ]
+      },
+      "example": {
+        "de": "Der Arzt hat strenge Ruhe angeordnet.",
+        "en": "The doctor ordered strict rest.",
+        "es": "El médico ordenó reposo absoluto."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4613
+    },
+    {
+      "id": "v-zoegern",
+      "lemma": "zögern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zögert",
+        "praeteritum3sg": "zögerte",
+        "partizip2": "gezögert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "telefon-kundenkontakt"
+      ],
+      "translations": {
+        "en": [
+          "to hesitate"
+        ],
+        "es": [
+          "dudar (antes de actuar)",
+          "vacilar"
+        ]
+      },
+      "example": {
+        "de": "Wenn Sie Fragen haben, zögern Sie nicht und rufen Sie uns an.",
+        "en": "If you have any questions, do not hesitate to call us.",
+        "es": "Si tiene preguntas, no dude en llamarnos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4629
+    },
+    {
+      "id": "v-unzureichend",
+      "lemma": "unzureichend",
+      "pos": "adjective",
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "insufficient (not good enough)",
+          "inadequate"
+        ],
+        "es": [
+          "insuficiente (que no basta)"
+        ]
+      },
+      "example": {
+        "de": "Die Erklärung in der Anleitung ist leider unzureichend.",
+        "en": "The explanation in the instructions is unfortunately inadequate.",
+        "es": "Por desgracia, la explicación de las instrucciones es insuficiente."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4637
+    },
+    {
+      "id": "v-schrecken",
+      "lemma": "Schrecken",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schrecken",
+      "translations": {
+        "en": [
+          "fright",
+          "shock"
+        ],
+        "es": [
+          "susto (sobresalto)",
+          "espanto"
+        ]
+      },
+      "example": {
+        "de": "Zum Glück war es nur ein kurzer Schrecken.",
+        "en": "Luckily it was only a brief fright.",
+        "es": "Por suerte solo fue un susto breve."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4652
+    },
+    {
+      "id": "v-blockade",
+      "lemma": "Blockade",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Blockaden",
+      "translations": {
+        "en": [
+          "mental block",
+          "blockade"
+        ],
+        "es": [
+          "bloqueo (mental)"
+        ]
+      },
+      "example": {
+        "de": "In der Prüfung hatte ich plötzlich eine Blockade.",
+        "en": "In the exam I suddenly had a mental block.",
+        "es": "En el examen de repente me quedé en blanco por un bloqueo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4665
+    },
+    {
+      "id": "v-vergeblich",
+      "lemma": "vergeblich",
+      "pos": "adjective",
+      "themes": [
+        "telefon-kundenkontakt"
+      ],
+      "translations": {
+        "en": [
+          "futile",
+          "in vain"
+        ],
+        "es": [
+          "inútil",
+          "en vano"
+        ]
+      },
+      "example": {
+        "de": "Ich habe den ganzen Vormittag vergeblich auf den Rückruf gewartet.",
+        "en": "I waited in vain all morning for the call back.",
+        "es": "Esperé en vano toda la mañana a que me devolvieran la llamada."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4688
+    },
+    {
+      "id": "v-anstrengung",
+      "lemma": "Anstrengung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Anstrengungen",
+      "translations": {
+        "en": [
+          "effort (strain)",
+          "exertion"
+        ],
+        "es": [
+          "esfuerzo (que cansa)"
+        ]
+      },
+      "example": {
+        "de": "Mit etwas Anstrengung schaffen wir den Termin noch.",
+        "en": "With some effort we can still meet the deadline.",
+        "es": "Con un poco de esfuerzo todavía podemos cumplir el plazo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4699
+    },
+    {
+      "id": "v-aufzeigen",
+      "lemma": "aufzeigen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zeigt auf",
+        "praeteritum3sg": "zeigte auf",
+        "partizip2": "aufgezeigt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "kurzbericht-statusmeldung"
+      ],
+      "translations": {
+        "en": [
+          "to point out (and show clearly)",
+          "to demonstrate"
+        ],
+        "es": [
+          "señalar (mostrando con claridad)",
+          "poner de manifiesto"
+        ]
+      },
+      "example": {
+        "de": "Der Bericht zeigt auf, wo wir Zeit verlieren.",
+        "en": "The report points out where we are losing time.",
+        "es": "El informe señala dónde estamos perdiendo tiempo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4766
+    },
+    {
+      "id": "v-abzug",
+      "lemma": "Abzug",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Abzüge",
+      "translations": {
+        "en": [
+          "deduction"
+        ],
+        "es": [
+          "descuento (de una cantidad)",
+          "deducción"
+        ]
+      },
+      "example": {
+        "de": "Die Miete wurde ohne Abzug bezahlt.",
+        "en": "The rent was paid without any deduction.",
+        "es": "El alquiler se pagó sin ningún descuento."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4770
+    },
+    {
+      "id": "v-gestehen",
+      "lemma": "gestehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "gesteht",
+        "praeteritum3sg": "gestand",
+        "partizip2": "gestanden",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to confess",
+          "to admit"
+        ],
+        "es": [
+          "confesar"
+        ]
+      },
+      "example": {
+        "de": "Ich muss gestehen, dass ich den Termin vergessen habe.",
+        "en": "I must confess that I forgot the appointment.",
+        "es": "Tengo que confesar que olvidé la cita."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4791
+    },
+    {
+      "id": "v-abweisen",
+      "lemma": "abweisen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "weist ab",
+        "praeteritum3sg": "wies ab",
+        "partizip2": "abgewiesen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to turn away",
+          "to reject"
+        ],
+        "es": [
+          "rechazar (no dejar pasar)",
+          "no admitir"
+        ]
+      },
+      "example": {
+        "de": "Ohne Termin wird man beim Amt oft abgewiesen.",
+        "en": "Without an appointment you are often turned away at the office.",
+        "es": "Sin cita, a menudo no lo atienden a uno en la oficina pública."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4815
+    },
+    {
+      "id": "v-abloesen",
+      "lemma": "ablösen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "löst ab",
+        "praeteritum3sg": "löste ab",
+        "partizip2": "abgelöst",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "anleitung-arbeitsablauf"
+      ],
+      "translations": {
+        "en": [
+          "to take over from",
+          "to replace"
+        ],
+        "es": [
+          "relevar",
+          "sustituir"
+        ]
+      },
+      "example": {
+        "de": "Um 14 Uhr löst mich eine Kollegin an der Kasse ab.",
+        "en": "At 2 p.m. a colleague takes over from me at the till.",
+        "es": "A las 14 horas una compañera me releva en la caja."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4822
+    },
+    {
+      "id": "v-simpel",
+      "lemma": "simpel",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "simple (very basic)",
+          "nothing complicated"
+        ],
+        "es": [
+          "simple (sin complicación alguna)",
+          "muy sencillo"
+        ]
+      },
+      "example": {
+        "de": "Die Lösung ist ganz simpel: Wir tauschen die Schichten.",
+        "en": "The solution is quite simple: we swap shifts.",
+        "es": "La solución es muy simple: cambiamos los turnos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4849
+    },
+    {
+      "id": "v-heikel",
+      "lemma": "heikel",
+      "pos": "adjective",
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "delicate (needing tact)",
+          "tricky"
+        ],
+        "es": [
+          "delicado (tema sensible)",
+          "espinoso"
+        ]
+      },
+      "example": {
+        "de": "Gehalt ist im Team ein heikles Thema.",
+        "en": "Salary is a delicate subject in the team.",
+        "es": "El sueldo es un tema delicado en el equipo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4850
+    },
+    {
+      "id": "v-verzicht",
+      "lemma": "Verzicht",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "doing without",
+          "renunciation"
+        ],
+        "es": [
+          "renuncia"
+        ]
+      },
+      "example": {
+        "de": "Der Verzicht auf das Auto spart jeden Monat viel Geld.",
+        "en": "Doing without a car saves a lot of money every month.",
+        "es": "La renuncia al auto ahorra mucho dinero cada mes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4851
+    },
+    {
+      "id": "v-abermals",
+      "lemma": "abermals",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "once again (formal)"
+        ],
+        "es": [
+          "nuevamente (formal)"
+        ]
+      },
+      "example": {
+        "de": "Die Lieferung ist abermals zu spät gekommen.",
+        "en": "The delivery was late once again.",
+        "es": "La entrega llegó tarde nuevamente."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4861
+    },
+    {
+      "id": "v-dilemma",
+      "lemma": "Dilemma",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Dilemmas",
+      "translations": {
+        "en": [
+          "dilemma"
+        ],
+        "es": [
+          "dilema"
+        ]
+      },
+      "example": {
+        "de": "Ich stehe vor einem Dilemma: mehr Geld oder mehr Freizeit?",
+        "en": "I am facing a dilemma: more money or more free time?",
+        "es": "Estoy ante un dilema: ¿más dinero o más tiempo libre?"
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4876
+    },
+    {
+      "id": "v-aufstocken",
+      "lemma": "aufstocken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stockt auf",
+        "praeteritum3sg": "stockte auf",
+        "partizip2": "aufgestockt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to increase (hours, staff or money)",
+          "to top up"
+        ],
+        "es": [
+          "aumentar (horas, personal o dinero)"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer möchte ich meine Stunden aufstocken.",
+        "en": "In the summer I would like to increase my hours.",
+        "es": "En verano quisiera aumentar mis horas de trabajo."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4877
+    },
+    {
+      "id": "v-handlungsbedarf",
+      "lemma": "Handlungsbedarf",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "need for action"
+        ],
+        "es": [
+          "necesidad de actuar"
+        ]
+      },
+      "example": {
+        "de": "Nach den vielen Beschwerden sieht die Leiterin Handlungsbedarf.",
+        "en": "After the many complaints, the manager sees a need for action.",
+        "es": "Tras las muchas quejas, la jefa ve necesidad de actuar."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4890
+    },
+    {
+      "id": "v-ersparen",
+      "lemma": "ersparen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erspart",
+        "praeteritum3sg": "ersparte",
+        "partizip2": "erspart",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "to spare (someone something)"
+        ],
+        "es": [
+          "ahorrar (una molestia a alguien)"
+        ]
+      },
+      "example": {
+        "de": "Eine kurze Nachricht hätte uns viel Ärger erspart.",
+        "en": "A short message would have spared us a lot of trouble.",
+        "es": "Un mensaje corto nos habría ahorrado muchos disgustos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4913
+    },
+    {
+      "id": "v-meiden",
+      "lemma": "meiden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "meidet",
+        "praeteritum3sg": "mied",
+        "partizip2": "gemieden",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konflikt-im-team"
+      ],
+      "translations": {
+        "en": [
+          "to avoid (stay away from)"
+        ],
+        "es": [
+          "evitar (mantenerse alejado de)"
+        ]
+      },
+      "example": {
+        "de": "Seit dem Streit meidet er unsere Gespräche.",
+        "en": "Since the argument he has been avoiding our conversations.",
+        "es": "Desde la discusión evita nuestras conversaciones."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4959
+    },
+    {
+      "id": "v-ausgefallen",
+      "lemma": "ausgefallen",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "unusual (eye-catching)",
+          "out of the ordinary"
+        ],
+        "es": [
+          "original (fuera de lo común)",
+          "poco común"
+        ]
+      },
+      "example": {
+        "de": "Sie trägt gern ausgefallene Schuhe.",
+        "en": "She likes wearing unusual shoes.",
+        "es": "Le gusta usar zapatos originales."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4960
+    },
+    {
+      "id": "v-neigen",
+      "lemma": "neigen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "neigt",
+        "praeteritum3sg": "neigte",
+        "partizip2": "geneigt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "zu + Dat"
+      },
+      "themes": [
+        "register-nachrichten-mails"
+      ],
+      "translations": {
+        "en": [
+          "to tend (to do something)"
+        ],
+        "es": [
+          "tender (a)"
+        ]
+      },
+      "example": {
+        "de": "Ich neige dazu, E-Mails zu lang zu schreiben.",
+        "en": "I tend to write e-mails that are too long.",
+        "es": "Tiendo a escribir correos demasiado largos."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4962
+    },
+    {
+      "id": "v-uebertrieben",
+      "lemma": "übertrieben",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "exaggerated",
+          "excessive"
+        ],
+        "es": [
+          "exagerado"
+        ]
+      },
+      "example": {
+        "de": "Drei Erinnerungen an einem Tag finde ich übertrieben.",
+        "en": "I think three reminders in one day is excessive.",
+        "es": "Tres recordatorios en un día me parecen exagerados."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4964
+    },
+    {
+      "id": "v-riss",
+      "lemma": "Riss",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Risse",
+      "translations": {
+        "en": [
+          "crack",
+          "tear"
+        ],
+        "es": [
+          "grieta",
+          "rasgadura"
+        ]
+      },
+      "example": {
+        "de": "In der Wand ist ein Riss, das muss ich dem Vermieter melden.",
+        "en": "There is a crack in the wall; I have to report it to the landlord.",
+        "es": "Hay una grieta en la pared; tengo que avisar al arrendador."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 4982
+    },
+    {
+      "id": "v-baldig",
+      "lemma": "baldig",
+      "pos": "adjective",
+      "themes": [
+        "register-nachrichten-mails"
+      ],
+      "translations": {
+        "en": [
+          "speedy (happening soon)",
+          "early"
+        ],
+        "es": [
+          "pronto",
+          "próximo"
+        ]
+      },
+      "example": {
+        "de": "Wir freuen uns auf Ihre baldige Antwort.",
+        "en": "We look forward to your early reply.",
+        "es": "Esperamos su pronta respuesta."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5029
+    },
+    {
+      "id": "v-verbleiben",
+      "lemma": "verbleiben",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verbleibt",
+        "praeteritum3sg": "verblieb",
+        "partizip2": "verblieben",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "themes": [
+        "besprechung-absprachen"
+      ],
+      "translations": {
+        "en": [
+          "to remain (formal)",
+          "to leave it (as agreed)"
+        ],
+        "es": [
+          "quedar (de acuerdo)",
+          "permanecer"
+        ]
+      },
+      "example": {
+        "de": "Wir sind so verblieben, dass ich nächste Woche anrufe.",
+        "en": "We left it that I would call next week.",
+        "es": "Quedamos en que yo llamaría la próxima semana."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5063
+    },
+    {
+      "id": "v-gewohnt",
+      "lemma": "gewohnt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "used to",
+          "usual"
+        ],
+        "es": [
+          "acostumbrado",
+          "habitual"
+        ]
+      },
+      "example": {
+        "de": "Ich bin es gewohnt, früh aufzustehen.",
+        "en": "I am used to getting up early.",
+        "es": "Estoy acostumbrado a levantarme temprano."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5089
+    },
+    {
+      "id": "v-plagen",
+      "lemma": "plagen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "plagt",
+        "praeteritum3sg": "plagte",
+        "partizip2": "geplagt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to bother persistently",
+          "to plague"
+        ],
+        "es": [
+          "atormentar (molestar sin parar)",
+          "aquejar"
+        ]
+      },
+      "example": {
+        "de": "Seit einigen Tagen plagen mich starke Kopfschmerzen.",
+        "en": "For a few days I have been plagued by bad headaches.",
+        "es": "Desde hace unos días me atormentan fuertes dolores de cabeza."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5122
+    },
+    {
+      "id": "v-betreffend",
+      "lemma": "betreffend",
+      "pos": "adjective",
+      "themes": [
+        "beschwerde-bearbeitung"
+      ],
+      "translations": {
+        "en": [
+          "in question",
+          "relevant (the one concerned)"
+        ],
+        "es": [
+          "en cuestión",
+          "correspondiente"
+        ]
+      },
+      "example": {
+        "de": "Bitte schicken Sie uns die betreffende Rechnung noch einmal.",
+        "en": "Please send us the invoice in question again.",
+        "es": "Por favor, envíenos de nuevo la factura en cuestión."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5124
+    },
+    {
+      "id": "v-obliegen",
+      "lemma": "obliegen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "obliegt",
+        "praeteritum3sg": "oblag",
+        "partizip2": "oblegen",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat"
+      },
+      "themes": [
+        "texte-uni-betrieb-b2"
+      ],
+      "translations": {
+        "en": [
+          "to be incumbent on",
+          "to be someone's responsibility (formal)"
+        ],
+        "es": [
+          "corresponder (a alguien, formal)",
+          "incumbir"
+        ]
+      },
+      "example": {
+        "de": "Die Prüfung der Unterlagen obliegt dem Prüfungsamt.",
+        "en": "Checking the documents is the responsibility of the examination office.",
+        "es": "La revisión de los documentos corresponde a la oficina de exámenes."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5130
+    },
+    {
+      "id": "v-stocken",
+      "lemma": "stocken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stockt",
+        "praeteritum3sg": "stockte",
+        "partizip2": "gestockt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "kurzbericht-statusmeldung"
+      ],
+      "translations": {
+        "en": [
+          "to stall",
+          "to come to a halt"
+        ],
+        "es": [
+          "estancarse",
+          "detenerse"
+        ]
+      },
+      "example": {
+        "de": "Am Morgen stockt der Verkehr in der Innenstadt.",
+        "en": "In the morning traffic in the city centre comes to a halt.",
+        "es": "Por la mañana el tráfico se detiene en el centro."
+      },
+      "sublevel": "B2.3",
+      "frequencyRank": 5136
     }
   ],
   "talkScenarios": [
