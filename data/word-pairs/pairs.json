@@ -270,7 +270,11 @@
     {"a":"v-kraftstoff","b":"v-treibstoff","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Treibstoff","judged":"b4d8a69d76"},
     {"a":"v-atomkraftwerk","b":"v-kernkraftwerk","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Atomkraftwerk","judged":"5a11238783"},
     {"a":"v-endspiel","b":"v-finale","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Endspiel","judged":"39899df262"},
-    {"a":"v-grundsaetzlich","b":"v-prinzipiell","source":"wiktionary","url":"https://de.wiktionary.org/wiki/prinzipiell","judged":"99befa6503"}
+    {"a":"v-grundsaetzlich","b":"v-prinzipiell","source":"wiktionary","url":"https://de.wiktionary.org/wiki/prinzipiell","judged":"99befa6503"},
+    {"a":"v-boden","b":"v-fussboden","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Boden","note":"Boden is also the ground outside and the bottom of a container","judged":"2780d8984d"},
+    {"a":"v-sitz","b":"v-sitzplatz","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Sitz","note":"Sitz also means the headquarters of a firm","judged":"baa5bc8fc1"},
+    {"a":"v-abfahren","b":"v-losfahren","source":"wiktionary","url":"https://de.wiktionary.org/wiki/losfahren","relation":"related-meaning","judged":"e001cd8943"},
+    {"a":"v-bad","b":"v-badezimmer","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Badezimmer","judged":"40c7dc862e"}
   ],
   "notAccepted": [
     {"a":"v-sein-verb","b":"v-lauten","verdict":"no","judged":"276640aafc"},
@@ -1208,6 +1212,18 @@
     {"a":"v-tour","b":"v-tournee","verdict":"unconfirmed","judged":"e757fc885d"},
     {"a":"v-bedenklich","b":"v-fragwuerdig","verdict":"doubtful","judged":"730f14cd6d"},
     {"a":"v-bewerten","b":"v-werten","verdict":"doubtful","judged":"96fc921e70"},
-    {"a":"v-geistig","b":"v-mental","verdict":"doubtful","judged":"8434562911"}
+    {"a":"v-geistig","b":"v-mental","verdict":"doubtful","judged":"8434562911"},
+    {"a":"v-abbiegen","b":"v-drehen","verdict":"no","judged":"797579603b"},
+    {"a":"v-arbeitszimmer","b":"v-studie","verdict":"no","judged":"d95cfec8b3"},
+    {"a":"v-club","b":"v-disco","verdict":"doubtful","judged":"a258b29037"},
+    {"a":"v-dachboden","b":"v-speicher","verdict":"doubtful","judged":"4990e97383"},
+    {"a":"v-essen-noun","b":"v-mahlzeit","verdict":"doubtful","judged":"e18930a58a"},
+    {"a":"v-etage","b":"v-fussboden","verdict":"no","judged":"07f4211e0f"},
+    {"a":"v-fahrplan","b":"v-stundenplan","verdict":"no","judged":"8b8f256621"},
+    {"a":"v-fitnessstudio","b":"v-turnhalle","verdict":"no","judged":"ee6dfae02a"},
+    {"a":"v-fussboden","b":"v-stock","verdict":"no","judged":"a664668847"},
+    {"a":"v-herd","b":"v-ofen","verdict":"no","judged":"8ec483cb58"},
+    {"a":"v-sanft","b":"v-weich","verdict":"doubtful","judged":"0e8466c4d4"},
+    {"a":"v-schlank","b":"v-schmal","verdict":"doubtful","judged":"1b7312335a"}
   ]
 }
