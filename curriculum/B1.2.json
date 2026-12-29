@@ -15800,6 +15800,1343 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 5055
+    },
+    {
+      "id": "v-interpretieren",
+      "lemma": "interpretieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "interpretiert",
+        "praeteritum3sg": "interpretierte",
+        "partizip2": "interpretiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "praesentation",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to interpret (data, a text)"
+        ],
+        "es": [
+          "interpretar (datos o un texto)"
+        ]
+      },
+      "example": {
+        "de": "Wie würdest du die Zahlen in dieser Grafik interpretieren?",
+        "en": "How would you interpret the figures in this chart?",
+        "es": "¿Cómo interpretarías las cifras de este gráfico?"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5186
+    },
+    {
+      "id": "v-verkehren",
+      "lemma": "verkehren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verkehrt",
+        "praeteritum3sg": "verkehrte",
+        "partizip2": "verkehrt",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to run (buses, trains)"
+        ],
+        "es": [
+          "circular (autobuses, trenes)"
+        ]
+      },
+      "example": {
+        "de": "Am Wochenende verkehrt diese Buslinie nur jede Stunde.",
+        "en": "At the weekend this bus line runs only once an hour.",
+        "es": "El fin de semana esta línea de autobús solo circula cada hora."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5189
+    },
+    {
+      "id": "v-kirchengemeinde",
+      "lemma": "Kirchengemeinde",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kirchengemeinden",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "church parish",
+          "congregation"
+        ],
+        "es": [
+          "comunidad parroquial",
+          "feligresía"
+        ]
+      },
+      "example": {
+        "de": "Die Kirchengemeinde sucht Freiwillige für das Sommerfest.",
+        "en": "The parish is looking for volunteers for the summer party.",
+        "es": "La parroquia busca voluntarios para la fiesta de verano."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5229
+    },
+    {
+      "id": "v-baustein",
+      "lemma": "Baustein",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bausteine",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "building block"
+        ],
+        "es": [
+          "pieza clave",
+          "componente básico"
+        ]
+      },
+      "example": {
+        "de": "Gute Folien sind nur ein Baustein einer gelungenen Präsentation.",
+        "en": "Good slides are only one building block of a successful presentation.",
+        "es": "Unas buenas diapositivas son solo un elemento de una buena exposición."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5243
+    },
+    {
+      "id": "v-initiator",
+      "lemma": "Initiator",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Initiatoren",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "initiator",
+          "person who started something"
+        ],
+        "es": [
+          "impulsor",
+          "promotor"
+        ]
+      },
+      "example": {
+        "de": "Der Initiator des Projekts ist ein Student aus Kolumbien.",
+        "en": "The initiator of the project is a student from Colombia.",
+        "es": "El impulsor del proyecto es un estudiante de Colombia."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5246
+    },
+    {
+      "id": "v-sensor",
+      "lemma": "Sensor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sensoren",
+      "themes": [
+        "digitalisierung",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "sensor"
+        ],
+        "es": [
+          "sensor"
+        ]
+      },
+      "example": {
+        "de": "Ein Sensor misst, wie warm es im Zimmer ist.",
+        "en": "A sensor measures how warm it is in the room.",
+        "es": "Un sensor mide la temperatura de la habitación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5272
+    },
+    {
+      "id": "v-import",
+      "lemma": "Import",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Importe",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "import (of goods)"
+        ],
+        "es": [
+          "importación"
+        ]
+      },
+      "example": {
+        "de": "Der Import von Obst aus fernen Ländern ist oft schlecht für das Klima.",
+        "en": "Importing fruit from faraway countries is often bad for the climate.",
+        "es": "La importación de fruta de países lejanos suele ser mala para el clima."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5297
+    },
+    {
+      "id": "v-aufzeichnung",
+      "lemma": "Aufzeichnung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Aufzeichnungen",
+      "themes": [
+        "arbeitsalltag",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "recording (saved video or audio)",
+          "written notes"
+        ],
+        "es": [
+          "grabación (de una clase)",
+          "anotación"
+        ]
+      },
+      "example": {
+        "de": "Die Aufzeichnung der Vorlesung steht ab morgen online.",
+        "en": "The recording of the lecture will be online from tomorrow.",
+        "es": "La grabación de la clase estará en línea a partir de mañana."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5299
+    },
+    {
+      "id": "v-ambitioniert",
+      "lemma": "ambitioniert",
+      "pos": "adjective",
+      "themes": [
+        "bewerbung"
+      ],
+      "translations": {
+        "en": [
+          "ambitious (with high goals)"
+        ],
+        "es": [
+          "ambicioso (con metas altas)"
+        ]
+      },
+      "example": {
+        "de": "Ihr Plan, das Studium in zwei Jahren zu beenden, ist sehr ambitioniert.",
+        "en": "Her plan to finish her studies in two years is very ambitious.",
+        "es": "Su plan de terminar la carrera en dos años es muy ambicioso."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5349
+    },
+    {
+      "id": "v-stundenlang",
+      "lemma": "stundenlang",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "for hours",
+          "lasting hours"
+        ],
+        "es": [
+          "durante horas",
+          "de horas"
+        ]
+      },
+      "example": {
+        "de": "Wir haben stundenlang über das Referat diskutiert.",
+        "en": "We discussed the presentation for hours.",
+        "es": "Estuvimos horas discutiendo sobre la exposición."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5357
+    },
+    {
+      "id": "v-landstrasse",
+      "lemma": "Landstraße",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Landstraßen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "country road"
+        ],
+        "es": [
+          "carretera comarcal",
+          "carretera secundaria"
+        ]
+      },
+      "example": {
+        "de": "Auf der Landstraße darf man nicht so schnell fahren wie auf der Autobahn.",
+        "en": "On a country road you may not drive as fast as on the motorway.",
+        "es": "En una carretera secundaria no se puede ir tan rápido como en la autopista."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5378
+    },
+    {
+      "id": "v-buergerinitiative",
+      "lemma": "Bürgerinitiative",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bürgerinitiativen",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "citizens' initiative",
+          "local campaign group"
+        ],
+        "es": [
+          "iniciativa ciudadana",
+          "plataforma vecinal"
+        ]
+      },
+      "example": {
+        "de": "Eine Bürgerinitiative kämpft für mehr Radwege in der Innenstadt.",
+        "en": "A citizens' initiative is campaigning for more cycle paths in the city centre.",
+        "es": "Una iniciativa ciudadana lucha por más carriles bici en el centro."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5431
+    },
+    {
+      "id": "v-erforschen",
+      "lemma": "erforschen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erforscht",
+        "praeteritum3sg": "erforschte",
+        "partizip2": "erforscht",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to research",
+          "to explore scientifically"
+        ],
+        "es": [
+          "investigar (científicamente)"
+        ]
+      },
+      "example": {
+        "de": "Das Institut erforscht, wie sich der Verkehr auf die Gesundheit auswirkt.",
+        "en": "The institute researches how traffic affects health.",
+        "es": "El instituto investiga cómo afecta el tráfico a la salud."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5444
+    },
+    {
+      "id": "v-beurteilung",
+      "lemma": "Beurteilung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Beurteilungen",
+      "themes": [
+        "pruefung-b1"
+      ],
+      "translations": {
+        "en": [
+          "appraisal (written, at work or school)"
+        ],
+        "es": [
+          "informe de evaluación",
+          "apreciación"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Praktikum bekommst du eine schriftliche Beurteilung.",
+        "en": "After the internship you get a written assessment.",
+        "es": "Después de las prácticas recibes una evaluación por escrito."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5445
+    },
+    {
+      "id": "v-spender",
+      "lemma": "Spender",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Spender",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "donor"
+        ],
+        "es": [
+          "donante"
+        ]
+      },
+      "example": {
+        "de": "Ohne die vielen Spender könnte die Tafel nicht arbeiten.",
+        "en": "Without the many donors the food bank could not work.",
+        "es": "Sin los numerosos donantes el banco de alimentos no podría funcionar."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5459
+    },
+    {
+      "id": "v-authentisch",
+      "lemma": "authentisch",
+      "pos": "adjective",
+      "themes": [
+        "bewerbung"
+      ],
+      "translations": {
+        "en": [
+          "authentic",
+          "genuine"
+        ],
+        "es": [
+          "auténtico"
+        ]
+      },
+      "example": {
+        "de": "Im Vorstellungsgespräch solltest du freundlich und authentisch sein.",
+        "en": "In a job interview you should be friendly and authentic.",
+        "es": "En una entrevista de trabajo conviene ser amable y auténtico."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5490
+    },
+    {
+      "id": "v-importieren",
+      "lemma": "importieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "importiert",
+        "praeteritum3sg": "importierte",
+        "partizip2": "importiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to import (goods)"
+        ],
+        "es": [
+          "importar (mercancías)"
+        ]
+      },
+      "example": {
+        "de": "Die Firma importiert Kaffee aus Kolumbien.",
+        "en": "The company imports coffee from Colombia.",
+        "es": "La empresa importa café de Colombia."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5495
+    },
+    {
+      "id": "v-vertraulich",
+      "lemma": "vertraulich",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "confidential"
+        ],
+        "es": [
+          "confidencial"
+        ]
+      },
+      "example": {
+        "de": "Bitte behandeln Sie diese Informationen vertraulich.",
+        "en": "Please treat this information as confidential.",
+        "es": "Por favor, trate esta información de forma confidencial."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5502
+    },
+    {
+      "id": "v-kostenguenstig",
+      "lemma": "kostengünstig",
+      "pos": "adjective",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "cost-effective",
+          "low-cost"
+        ],
+        "es": [
+          "de bajo costo",
+          "rentable"
+        ]
+      },
+      "example": {
+        "de": "Gebrauchte Möbel sind eine kostengünstige Lösung für das neue Zimmer.",
+        "en": "Second-hand furniture is an inexpensive solution for the new room.",
+        "es": "Los muebles de segunda mano son una solución económica para la nueva habitación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5503
+    },
+    {
+      "id": "v-hilfsorganisation",
+      "lemma": "Hilfsorganisation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hilfsorganisationen",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "aid organisation"
+        ],
+        "es": [
+          "organización de ayuda"
+        ]
+      },
+      "example": {
+        "de": "Sie hat ein Jahr lang für eine Hilfsorganisation gearbeitet.",
+        "en": "She worked for an aid organisation for a year.",
+        "es": "Trabajó un año para una organización de ayuda."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5506
+    },
+    {
+      "id": "v-kriminalitaet",
+      "lemma": "Kriminalität",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "crime (as a social problem)"
+        ],
+        "es": [
+          "delincuencia",
+          "criminalidad"
+        ]
+      },
+      "example": {
+        "de": "In der Diskussion ging es darum, wie man Kriminalität bei Jugendlichen verhindern kann.",
+        "en": "The discussion was about how to prevent youth crime.",
+        "es": "El debate trataba sobre cómo prevenir la delincuencia juvenil."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5528
+    },
+    {
+      "id": "v-expertin",
+      "lemma": "Expertin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Expertinnen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "expert (woman)"
+        ],
+        "es": [
+          "experta"
+        ]
+      },
+      "example": {
+        "de": "Eine Expertin für Datenschutz hält heute den Vortrag.",
+        "en": "An expert on data protection is giving the talk today.",
+        "es": "Hoy da la conferencia una experta en protección de datos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5546
+    },
+    {
+      "id": "v-thematisieren",
+      "lemma": "thematisieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "thematisiert",
+        "praeteritum3sg": "thematisierte",
+        "partizip2": "thematisiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "to make something a topic",
+          "to raise (an issue)"
+        ],
+        "es": [
+          "tratar (un tema)",
+          "poner sobre la mesa"
+        ]
+      },
+      "example": {
+        "de": "In meinem Referat möchte ich auch die hohen Mieten thematisieren.",
+        "en": "In my presentation I would also like to address the high rents.",
+        "es": "En mi exposición quiero abordar también los alquileres altos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5550
+    },
+    {
+      "id": "v-hinblick",
+      "lemma": "Hinblick",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "regard (im Hinblick auf: with regard to)"
+        ],
+        "es": [
+          "respecto (im Hinblick auf: con vistas a, respecto a)"
+        ]
+      },
+      "example": {
+        "de": "Im Hinblick auf die Prüfung wiederholen wir heute die wichtigsten Themen.",
+        "en": "With the exam in view, we are revising the most important topics today.",
+        "es": "Con vistas al examen, hoy repasamos los temas más importantes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5574
+    },
+    {
+      "id": "v-universum",
+      "lemma": "Universum",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Universen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "universe"
+        ],
+        "es": [
+          "universo"
+        ]
+      },
+      "example": {
+        "de": "Niemand weiß genau, wie groß das Universum ist.",
+        "en": "Nobody knows exactly how big the universe is.",
+        "es": "Nadie sabe exactamente lo grande que es el universo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5612
+    },
+    {
+      "id": "v-jugendamt",
+      "lemma": "Jugendamt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Jugendämter",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "youth welfare office"
+        ],
+        "es": [
+          "oficina de atención a la infancia y juventud"
+        ]
+      },
+      "example": {
+        "de": "Sie studiert Soziale Arbeit und macht ihr Praktikum beim Jugendamt.",
+        "en": "She studies social work and is doing her internship at the youth welfare office.",
+        "es": "Estudia Trabajo Social y hace las prácticas en la oficina de atención a la juventud."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5639
+    },
+    {
+      "id": "v-aufzeichnen",
+      "lemma": "aufzeichnen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zeichnet auf",
+        "praeteritum3sg": "zeichnete auf",
+        "partizip2": "aufgezeichnet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to record (audio or video)",
+          "to tape"
+        ],
+        "es": [
+          "grabar (una sesión)"
+        ]
+      },
+      "example": {
+        "de": "Darf ich unser Gespräch für die Studie aufzeichnen?",
+        "en": "May I record our conversation for the study?",
+        "es": "¿Puedo grabar nuestra conversación para el estudio?"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5646
+    },
+    {
+      "id": "v-publikation",
+      "lemma": "Publikation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Publikationen",
+      "themes": [
+        "praesentation",
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "publication (academic)"
+        ],
+        "es": [
+          "publicación (académica)"
+        ]
+      },
+      "example": {
+        "de": "Die Professorin hat in diesem Jahr drei neue Publikationen.",
+        "en": "The professor has three new publications this year.",
+        "es": "La profesora tiene tres publicaciones nuevas este año."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5649
+    },
+    {
+      "id": "v-mobilisieren",
+      "lemma": "mobilisieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "mobilisiert",
+        "praeteritum3sg": "mobilisierte",
+        "partizip2": "mobilisiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "to mobilise",
+          "to rally people"
+        ],
+        "es": [
+          "movilizar"
+        ]
+      },
+      "example": {
+        "de": "Die Gruppe will möglichst viele Studierende für die Aktion mobilisieren.",
+        "en": "The group wants to mobilise as many students as possible for the campaign.",
+        "es": "El grupo quiere movilizar para la campaña al mayor número posible de estudiantes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5655
+    },
+    {
+      "id": "v-publizieren",
+      "lemma": "publizieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "publiziert",
+        "praeteritum3sg": "publizierte",
+        "partizip2": "publiziert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "to publish (scholarly work)"
+        ],
+        "es": [
+          "publicar (un trabajo científico)"
+        ]
+      },
+      "example": {
+        "de": "Nach der Doktorarbeit will er seine Ergebnisse publizieren.",
+        "en": "After his doctorate he wants to publish his results.",
+        "es": "Después del doctorado quiere publicar sus resultados."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5677
+    },
+    {
+      "id": "v-transporter",
+      "lemma": "Transporter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Transporter",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "van (for moving or deliveries)"
+        ],
+        "es": [
+          "furgoneta",
+          "camioneta de carga"
+        ]
+      },
+      "example": {
+        "de": "Für den Umzug haben wir einen Transporter gemietet.",
+        "en": "We rented a van for the move.",
+        "es": "Para la mudanza alquilamos una furgoneta."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5691
+    },
+    {
+      "id": "v-genetisch",
+      "lemma": "genetisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "genetic"
+        ],
+        "es": [
+          "genético"
+        ]
+      },
+      "example": {
+        "de": "Die Forscher untersuchen die genetischen Ursachen der Krankheit.",
+        "en": "The researchers are examining the genetic causes of the disease.",
+        "es": "Los investigadores estudian las causas genéticas de la enfermedad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5717
+    },
+    {
+      "id": "v-buerokratie",
+      "lemma": "Bürokratie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bürokratien",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "bureaucracy"
+        ],
+        "es": [
+          "burocracia"
+        ]
+      },
+      "example": {
+        "de": "Viele ausländische Studierende klagen über die Bürokratie.",
+        "en": "Many foreign students complain about the bureaucracy.",
+        "es": "Muchos estudiantes extranjeros se quejan de la burocracia."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5735
+    },
+    {
+      "id": "v-forschender",
+      "lemma": "Forschender",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Forschende",
+      "adjectival": true,
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "researcher (of any gender, often plural)"
+        ],
+        "es": [
+          "investigador (término neutro, sobre todo en plural)"
+        ]
+      },
+      "example": {
+        "de": "Forschende aus zehn Ländern arbeiten an diesem Projekt.",
+        "en": "Researchers from ten countries are working on this project.",
+        "es": "Investigadores de diez países trabajan en este proyecto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5745
+    },
+    {
+      "id": "v-zusammenhalt",
+      "lemma": "Zusammenhalt",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "cohesion",
+          "sticking together"
+        ],
+        "es": [
+          "cohesión",
+          "unión entre las personas"
+        ]
+      },
+      "example": {
+        "de": "Der Zusammenhalt in unserer Nachbarschaft ist wirklich groß.",
+        "en": "The sense of community in our neighbourhood is really strong.",
+        "es": "La unión entre los vecinos de nuestro barrio es realmente fuerte."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5786
+    },
+    {
+      "id": "v-kubikmeter",
+      "lemma": "Kubikmeter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kubikmeter",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "cubic metre"
+        ],
+        "es": [
+          "metro cúbico"
+        ]
+      },
+      "example": {
+        "de": "Im letzten Jahr haben wir in der WG sechzig Kubikmeter Wasser verbraucht.",
+        "en": "Last year we used sixty cubic metres of water in the flat share.",
+        "es": "El año pasado gastamos sesenta metros cúbicos de agua en el piso compartido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5806
+    },
+    {
+      "id": "v-entgegenkommend",
+      "lemma": "entgegenkommend",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "obliging",
+          "accommodating"
+        ],
+        "es": [
+          "complaciente",
+          "dispuesto a ayudar"
+        ]
+      },
+      "example": {
+        "de": "Der Vermieter war sehr entgegenkommend und hat uns mehr Zeit gegeben.",
+        "en": "The landlord was very accommodating and gave us more time.",
+        "es": "El casero fue muy comprensivo y nos dio más tiempo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5807
+    },
+    {
+      "id": "v-retter",
+      "lemma": "Retter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Retter",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "rescuer"
+        ],
+        "es": [
+          "rescatista",
+          "salvador"
+        ]
+      },
+      "example": {
+        "de": "Die Familie hat sich bei den Rettern bedankt.",
+        "en": "The family thanked the rescuers.",
+        "es": "La familia dio las gracias a los rescatistas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5852
+    },
+    {
+      "id": "v-quadratkilometer",
+      "lemma": "Quadratkilometer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Quadratkilometer",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "square kilometre"
+        ],
+        "es": [
+          "kilómetro cuadrado"
+        ]
+      },
+      "example": {
+        "de": "Die Stadt ist ungefähr hundert Quadratkilometer groß.",
+        "en": "The city covers about a hundred square kilometres.",
+        "es": "La ciudad tiene unos cien kilómetros cuadrados."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5867
+    },
+    {
+      "id": "v-fuenftel",
+      "lemma": "Fünftel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Fünftel",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "fifth (one part of five)"
+        ],
+        "es": [
+          "quinta parte"
+        ]
+      },
+      "example": {
+        "de": "Etwa ein Fünftel der Befragten fährt jeden Tag mit dem Rad.",
+        "en": "About a fifth of those asked cycle every day.",
+        "es": "Alrededor de una quinta parte de los encuestados va en bici cada día."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5874
+    },
+    {
+      "id": "v-prozessor",
+      "lemma": "Prozessor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Prozessoren",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "processor (in a computer)"
+        ],
+        "es": [
+          "procesador"
+        ]
+      },
+      "example": {
+        "de": "Mein alter Laptop hat einen langsamen Prozessor.",
+        "en": "My old laptop has a slow processor.",
+        "es": "Mi portátil viejo tiene un procesador lento."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5917
+    },
+    {
+      "id": "v-auszeit",
+      "lemma": "Auszeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Auszeiten",
+      "themes": [
+        "bewerbung"
+      ],
+      "translations": {
+        "en": [
+          "time out",
+          "break (from work or studies)"
+        ],
+        "es": [
+          "pausa (en el trabajo o los estudios)",
+          "descanso temporal"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Bachelor nimmt sie eine Auszeit von sechs Monaten.",
+        "en": "After her bachelor's degree she is taking a six-month break.",
+        "es": "Después del grado se toma una pausa de seis meses."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5952
+    },
+    {
+      "id": "v-sicherheitsvorkehrung",
+      "lemma": "Sicherheitsvorkehrung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sicherheitsvorkehrungen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "safety precaution",
+          "security measure"
+        ],
+        "es": [
+          "medida de precaución",
+          "medida de seguridad preventiva"
+        ]
+      },
+      "example": {
+        "de": "Im Labor muss man alle Sicherheitsvorkehrungen beachten.",
+        "en": "In the lab you have to observe all safety precautions.",
+        "es": "En el laboratorio hay que respetar todas las medidas de seguridad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5972
+    },
+    {
+      "id": "v-abwicklung",
+      "lemma": "Abwicklung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Abwicklungen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "handling (of an order)",
+          "settlement (of a case)"
+        ],
+        "es": [
+          "gestión (de un pedido)",
+          "trámite (de un caso)"
+        ]
+      },
+      "example": {
+        "de": "Die Abwicklung Ihrer Bestellung dauert etwa eine Woche.",
+        "en": "Processing your order takes about a week.",
+        "es": "La tramitación de su pedido tarda una semana aproximadamente."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5985
+    },
+    {
+      "id": "v-durchziehen",
+      "lemma": "durchziehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zieht durch",
+        "praeteritum3sg": "zog durch",
+        "partizip2": "durchgezogen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to see something through"
+        ],
+        "es": [
+          "llevar algo hasta el final"
+        ]
+      },
+      "example": {
+        "de": "Der Kurs ist anstrengend, aber ich will ihn durchziehen.",
+        "en": "The course is exhausting, but I want to see it through.",
+        "es": "El curso es agotador, pero quiero llevarlo hasta el final."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5989
+    },
+    {
+      "id": "v-schnellstmoeglich",
+      "lemma": "schnellstmöglich",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "as quickly as possible"
+        ],
+        "es": [
+          "lo antes posible"
+        ]
+      },
+      "example": {
+        "de": "Bitte schicken Sie uns die fehlenden Unterlagen schnellstmöglich.",
+        "en": "Please send us the missing documents as quickly as possible.",
+        "es": "Por favor, envíenos los documentos que faltan lo antes posible."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5994
+    },
+    {
+      "id": "v-auflisten",
+      "lemma": "auflisten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "listet auf",
+        "praeteritum3sg": "listete auf",
+        "partizip2": "aufgelistet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to list"
+        ],
+        "es": [
+          "enumerar",
+          "hacer una lista de"
+        ]
+      },
+      "example": {
+        "de": "Im Lebenslauf solltest du alle deine Praktika auflisten.",
+        "en": "In your CV you should list all your internships.",
+        "es": "En el currículum deberías enumerar todas tus prácticas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6015
+    },
+    {
+      "id": "v-aufbewahren",
+      "lemma": "aufbewahren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bewahrt auf",
+        "praeteritum3sg": "bewahrte auf",
+        "partizip2": "aufbewahrt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to keep safe",
+          "to store"
+        ],
+        "es": [
+          "guardar (para más tarde)",
+          "archivar"
+        ]
+      },
+      "example": {
+        "de": "Die Rechnungen sollte man gut aufbewahren.",
+        "en": "You should keep the bills safe.",
+        "es": "Conviene guardar bien las facturas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6017
+    },
+    {
+      "id": "v-durchlaufen",
+      "lemma": "durchlaufen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "durchläuft",
+        "praeteritum3sg": "durchlief",
+        "partizip2": "durchlaufen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to go through (stages of a process)"
+        ],
+        "es": [
+          "pasar por (las fases de un proceso)"
+        ]
+      },
+      "example": {
+        "de": "Alle Bewerber durchlaufen zuerst einen Online-Test.",
+        "en": "All applicants first go through an online test.",
+        "es": "Todos los candidatos pasan primero por una prueba en línea."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6026
+    },
+    {
+      "id": "v-konfrontation",
+      "lemma": "Konfrontation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Konfrontationen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "confrontation"
+        ],
+        "es": [
+          "confrontación",
+          "enfrentamiento"
+        ]
+      },
+      "example": {
+        "de": "Sie versucht immer, eine Konfrontation mit ihren Mitbewohnern zu vermeiden.",
+        "en": "She always tries to avoid a confrontation with her flatmates.",
+        "es": "Siempre intenta evitar un enfrentamiento con sus compañeros de piso."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6049
     }
   ],
   "talkScenarios": [
