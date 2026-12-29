@@ -12300,7 +12300,7 @@
         ],
         "es": [
           "cazar",
-          "perseguir"
+          "perseguir (correr detrás)"
         ]
       },
       "example": {
@@ -12514,9 +12514,9 @@
         ]
       },
       "example": {
-        "de": "Wir treffen uns um drei Uhr vor dem Dom.",
-        "en": "We are meeting at three o'clock in front of the cathedral.",
-        "es": "Quedamos a las tres delante de la catedral."
+        "de": "Um drei Uhr warte ich vor dem Dom.",
+        "en": "At three o'clock I will be waiting in front of the cathedral.",
+        "es": "A las tres espero delante de la catedral."
       },
       "sublevel": "A2.1",
       "frequencyRank": 4244
@@ -12563,7 +12563,7 @@
         ]
       },
       "example": {
-        "de": "Während der Schwangerschaft sollte man nicht rauchen.",
+        "de": "In der Schwangerschaft sollte man nicht rauchen.",
         "en": "You should not smoke during pregnancy.",
         "es": "Durante el embarazo no se debería fumar."
       },
@@ -12588,9 +12588,9 @@
         ]
       },
       "example": {
-        "de": "Auf dem Land habe ich zum ersten Mal eine Kuh gesehen.",
-        "en": "I saw a cow for the first time in the countryside.",
-        "es": "En el campo vi una vaca por primera vez."
+        "de": "Auf dem Land habe ich eine Kuh gesehen.",
+        "en": "I saw a cow in the countryside.",
+        "es": "En el campo vi una vaca."
       },
       "sublevel": "A2.1",
       "frequencyRank": 4312
@@ -12712,7 +12712,7 @@
         ],
         "es": [
           "riel",
-          "vía"
+          "vía (el riel)"
         ]
       },
       "example": {
@@ -12787,7 +12787,7 @@
           "line (of text)"
         ],
         "es": [
-          "línea",
+          "línea (de texto)",
           "renglón"
         ]
       },
@@ -12863,7 +12863,7 @@
           "inexpensive"
         ],
         "es": [
-          "económico",
+          "económico (que vale lo que cuesta)",
           "a buen precio"
         ]
       },
@@ -13013,11 +13013,11 @@
       ],
       "translations": {
         "en": [
-          "pleasure"
+          "pleasure (fun)"
         ],
         "es": [
           "placer",
-          "gusto"
+          "gusto (placer)"
         ]
       },
       "example": {
@@ -13210,7 +13210,7 @@
         ],
         "es": [
           "suscripción",
-          "abono"
+          "abono (suscripción)"
         ]
       },
       "example": {
@@ -13290,7 +13290,7 @@
         ],
         "es": [
           "crianza",
-          "educación"
+          "educación (en casa)"
         ]
       },
       "example": {
@@ -13506,7 +13506,7 @@
         ],
         "es": [
           "caja (de botellas)",
-          "cajón"
+          "cajón (caja grande)"
         ]
       },
       "example": {
@@ -13814,11 +13814,11 @@
       "translations": {
         "en": [
           "journey there",
-          "arrival"
+          "arrival (the journey there)"
         ],
         "es": [
           "viaje de ida",
-          "llegada"
+          "llegada (el viaje hasta el lugar)"
         ]
       },
       "example": {
@@ -13890,10 +13890,10 @@
       ],
       "translations": {
         "en": [
-          "anniversary"
+          "anniversary (same date each year)"
         ],
         "es": [
-          "aniversario"
+          "aniversario (la misma fecha cada año)"
         ]
       },
       "example": {
@@ -13920,7 +13920,7 @@
       ],
       "translations": {
         "en": [
-          "to put down",
+          "to put down (for a while)",
           "to switch off (supply)"
         ],
         "es": [
@@ -14054,8 +14054,8 @@
           "to send out"
         ],
         "es": [
-          "enviar",
-          "mandar"
+          "enviar (a muchas personas)",
+          "mandar (a muchas personas)"
         ]
       },
       "example": {
@@ -14157,7 +14157,7 @@
           "speciality"
         ],
         "es": [
-          "especialidad"
+          "especialidad (comida o producto)"
         ]
       },
       "example": {
@@ -14228,7 +14228,7 @@
       ],
       "translations": {
         "en": [
-          "story",
+          "story (told or written)",
           "account (of events)"
         ],
         "es": [
@@ -14514,7 +14514,7 @@
           "coin"
         ],
         "es": [
-          "moneda"
+          "moneda (pieza de metal)"
         ]
       },
       "example": {
@@ -14536,7 +14536,7 @@
       ],
       "translations": {
         "en": [
-          "training course"
+          "training course (a few days or weeks)"
         ],
         "es": [
           "curso de capacitación"
@@ -14621,7 +14621,7 @@
           "letter (of the alphabet)"
         ],
         "es": [
-          "letra"
+          "letra (del alfabeto)"
         ]
       },
       "example": {
@@ -14925,11 +14925,11 @@
       ],
       "translations": {
         "en": [
-          "funny",
+          "funny (witty)",
           "witty"
         ],
         "es": [
-          "gracioso",
+          "gracioso (ocurrente)",
           "chistoso"
         ]
       },
@@ -14955,8 +14955,8 @@
           "earnings"
         ],
         "es": [
-          "ingresos",
-          "sueldo"
+          "ingresos (lo que se gana)",
+          "sueldo (lo que se gana)"
         ]
       },
       "example": {
@@ -15028,12 +15028,12 @@
       ],
       "translations": {
         "en": [
-          "participation",
+          "participation (working along)",
           "collaboration"
         ],
         "es": [
-          "participación",
-          "colaboración"
+          "participación (en el trabajo)",
+          "colaboración (en el trabajo)"
         ]
       },
       "example": {
@@ -15059,7 +15059,7 @@
           "trained business clerk"
         ],
         "es": [
-          "comerciante"
+          "comerciante (con formación comercial)"
         ]
       },
       "example": {
@@ -15338,7 +15338,7 @@
         ],
         "es": [
           "hombre de negocios",
-          "empresario"
+          "empresario (hombre de negocios)"
         ]
       },
       "example": {
@@ -15365,7 +15365,7 @@
       ],
       "translations": {
         "en": [
-          "to prepare (food)"
+          "to prepare (food, a dish)"
         ],
         "es": [
           "preparar (comida)"
@@ -15470,7 +15470,7 @@
           "pay (formal)"
         ],
         "es": [
-          "remuneración"
+          "remuneración (formal)"
         ]
       },
       "example": {
@@ -15610,7 +15610,7 @@
       ],
       "translations": {
         "en": [
-          "to give away"
+          "to give away (as a present)"
         ],
         "es": [
           "regalar (deshacerse de algo)"
@@ -15661,7 +15661,7 @@
           "unemployed"
         ],
         "es": [
-          "desempleado",
+          "desempleado (estar sin trabajo)",
           "sin trabajo"
         ]
       },
@@ -15979,7 +15979,7 @@
           "to come back"
         ],
         "es": [
-          "regresar"
+          "regresar (volver aquí)"
         ]
       },
       "example": {
@@ -16080,7 +16080,7 @@
           "payment (to someone)"
         ],
         "es": [
-          "pago",
+          "pago (dinero que te entregan)",
           "abono del dinero"
         ]
       },
@@ -16106,7 +16106,7 @@
           "phone call (formal)"
         ],
         "es": [
-          "conversación telefónica"
+          "conversación telefónica (formal)"
         ]
       },
       "example": {
@@ -16297,7 +16297,7 @@
           "to tap"
         ],
         "es": [
-          "teclear",
+          "teclear (escribir a máquina)",
           "escribir en el teclado"
         ]
       },
@@ -16396,7 +16396,7 @@
       ],
       "translations": {
         "en": [
-          "medicine",
+          "medicine (product, formal)",
           "pharmaceutical (formal)"
         ],
         "es": [
@@ -16680,8 +16680,8 @@
       ],
       "translations": {
         "en": [
-          "supply",
-          "stock"
+          "supply (stored at home)",
+          "stock (stored at home)"
         ],
         "es": [
           "reserva (provisiones)",
@@ -17012,7 +17012,7 @@
           "plank"
         ],
         "es": [
-          "tabla"
+          "tabla (de madera)"
         ]
       },
       "example": {
@@ -17297,7 +17297,7 @@
           "to fall asleep"
         ],
         "es": [
-          "quedarse dormido"
+          "quedarse dormido (empezar a dormir)"
         ]
       },
       "example": {
@@ -17328,7 +17328,7 @@
           "to slam"
         ],
         "es": [
-          "estallar",
+          "estallar (con ruido)",
           "dar un portazo"
         ]
       },
@@ -17476,10 +17476,10 @@
       ],
       "translations": {
         "en": [
-          "apprentice"
+          "apprentice (older word)"
         ],
         "es": [
-          "aprendiz"
+          "aprendiz (palabra antigua)"
         ]
       },
       "example": {
@@ -17576,7 +17576,7 @@
       ],
       "translations": {
         "en": [
-          "container"
+          "container (box or jar)"
         ],
         "es": [
           "recipiente"
@@ -17601,10 +17601,10 @@
       ],
       "translations": {
         "en": [
-          "well-being"
+          "well-being (feeling well)"
         ],
         "es": [
-          "bienestar"
+          "bienestar (sentirse bien)"
         ]
       },
       "example": {
@@ -18156,8 +18156,8 @@
           "buddy (colloquial)"
         ],
         "es": [
-          "colega",
-          "amigo (coloquial)"
+          "amigo (coloquial)",
+          "compañero (coloquial)"
         ]
       },
       "example": {
@@ -18302,7 +18302,7 @@
       "example": {
         "de": "Er hat seine Jacke einfach in die Ecke geschmissen.",
         "en": "He just chucked his jacket into the corner.",
-        "es": "Aventó la chaqueta en el rincón sin más."
+        "es": "Tiró la chaqueta en el rincón sin más."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7037
@@ -18347,7 +18347,7 @@
         ],
         "es": [
           "día de trabajo",
-          "jornada"
+          "jornada (día de trabajo)"
         ]
       },
       "example": {
@@ -18400,11 +18400,11 @@
       "translations": {
         "en": [
           "to set (sun)",
-          "to sink"
+          "to sink (go under water)"
         ],
         "es": [
           "ponerse (el sol)",
-          "hundirse"
+          "hundirse (en el agua)"
         ]
       },
       "example": {
@@ -19128,10 +19128,10 @@
       ],
       "translations": {
         "en": [
-          "rope"
+          "rope (thick cord)"
         ],
         "es": [
-          "cuerda",
+          "cuerda (gruesa)",
           "soga"
         ]
       },
@@ -19190,7 +19190,7 @@
           "to unload (dishwasher)"
         ],
         "es": [
-          "vaciar",
+          "vaciar (sacar las cosas)",
           "sacar (la vajilla)"
         ]
       },
@@ -19272,9 +19272,9 @@
         ]
       },
       "example": {
-        "de": "Von der Festung sieht man die ganze Stadt.",
-        "en": "You can see the whole town from the fortress.",
-        "es": "Desde la fortaleza se ve toda la ciudad."
+        "de": "Von der Festung sieht man alles.",
+        "en": "You can see everything from the fortress.",
+        "es": "Desde la fortaleza se ve todo."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7358
@@ -19416,7 +19416,7 @@
         ],
         "es": [
           "fiesta popular",
-          "feria"
+          "feria (fiesta popular)"
         ]
       },
       "example": {
@@ -19527,13 +19527,14 @@
           "to fill up"
         ],
         "es": [
+          "cargar gasolina",
           "echar gasolina"
         ]
       },
       "example": {
         "de": "Vor der Fahrt müssen wir noch tanken.",
         "en": "We need to fill up before the journey.",
-        "es": "Antes del viaje tenemos que echar gasolina."
+        "es": "Antes del viaje tenemos que cargar gasolina."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7484
@@ -20036,11 +20037,11 @@
       ],
       "translations": {
         "en": [
-          "greeting",
-          "welcome"
+          "greeting (when people meet)",
+          "welcome (noun)"
         ],
         "es": [
-          "saludo",
+          "saludo (al llegar)",
           "bienvenida"
         ]
       },
@@ -20146,9 +20147,9 @@
         ]
       },
       "example": {
-        "de": "Das Kind hat rote Wangen.",
-        "en": "The child has red cheeks.",
-        "es": "El niño tiene las mejillas rojas."
+        "de": "Ich habe Creme auf der Wange.",
+        "en": "I have cream on my cheek.",
+        "es": "Tengo crema en la mejilla."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7743
@@ -20167,7 +20168,7 @@
           "joke (something not meant seriously)"
         ],
         "es": [
-          "broma"
+          "broma (chiste)"
         ]
       },
       "example": {
@@ -20327,8 +20328,8 @@
           "motorhome"
         ],
         "es": [
-          "autocaravana",
-          "casa rodante"
+          "casa rodante",
+          "autocaravana"
         ]
       },
       "example": {
@@ -20433,7 +20434,7 @@
           "to wake up"
         ],
         "es": [
-          "despertar",
+          "despertar (dejar de dormir)",
           "despertarse"
         ]
       },
@@ -20696,7 +20697,7 @@
           "to hang up"
         ],
         "es": [
-          "colgar"
+          "colgar (para que quede colgado)"
         ]
       },
       "example": {
@@ -21095,7 +21096,7 @@
           "to throw away"
         ],
         "es": [
-          "tirar",
+          "tirar (a la basura)",
           "botar"
         ]
       },
@@ -21198,10 +21199,10 @@
       ],
       "translations": {
         "en": [
-          "to sweep"
+          "to sweep (mainly northern German)"
         ],
         "es": [
-          "barrer"
+          "barrer (sobre todo en el norte de Alemania)"
         ]
       },
       "example": {
@@ -21885,8 +21886,8 @@
           "pocket money"
         ],
         "es": [
-          "mesada",
-          "dinero de bolsillo"
+          "dinero de bolsillo",
+          "mesada"
         ]
       },
       "example": {
@@ -22039,7 +22040,7 @@
           "tray"
         ],
         "es": [
-          "bandeja",
+          "bandeja (para llevar comida)",
           "charola"
         ]
       },
@@ -22093,7 +22094,7 @@
       "translations": {
         "en": [
           "boat trip",
-          "shipping"
+          "shipping (by boat)"
         ],
         "es": [
           "paseo en barco",
@@ -22173,14 +22174,14 @@
           "bucket"
         ],
         "es": [
-          "cubeta",
-          "balde"
+          "balde",
+          "cubeta"
         ]
       },
       "example": {
         "de": "Unter dem Waschbecken steht ein Eimer.",
         "en": "There is a bucket under the washbasin.",
-        "es": "Debajo del lavabo hay una cubeta."
+        "es": "Debajo del lavabo hay un balde."
       },
       "sublevel": "A2.1",
       "frequencyRank": 11303
@@ -22320,8 +22321,8 @@
       ],
       "translations": {
         "en": [
-          "dirty",
-          "filthy (colloquial)"
+          "filthy",
+          "dirty (colloquial)"
         ],
         "es": [
           "mugriento",
@@ -22631,6 +22632,7 @@
           "rubbish bin (indoors)"
         ],
         "es": [
+          "cesto de basura",
           "bote de basura",
           "papelera"
         ]
@@ -22838,9 +22840,9 @@
         ]
       },
       "example": {
-        "de": "Mit zehn Jahren war ich zum ersten Mal in einem Zeltlager.",
-        "en": "At ten I went to a tent camp for the first time.",
-        "es": "A los diez años fui por primera vez a un campamento."
+        "de": "Mit zehn Jahren war ich in einem Zeltlager.",
+        "en": "At ten I was at a tent camp.",
+        "es": "A los diez años estuve en un campamento."
       },
       "sublevel": "A2.1",
       "frequencyRank": 13320
@@ -22907,7 +22909,7 @@
       ],
       "translations": {
         "en": [
-          "acquaintance"
+          "acquaintance (getting to know someone)"
         ],
         "es": [
           "conocido (persona)",
@@ -23266,9 +23268,9 @@
         ]
       },
       "example": {
-        "de": "Der Fleischer um die Ecke hat gute Wurst.",
-        "en": "The butcher round the corner has good sausage.",
-        "es": "El carnicero de la esquina tiene buenos embutidos."
+        "de": "Die Wurst vom Fleischer ist sehr lecker.",
+        "en": "The sausage from the butcher is very tasty.",
+        "es": "El embutido del carnicero está muy rico."
       },
       "sublevel": "A2.1",
       "frequencyRank": 14616
@@ -23976,14 +23978,14 @@
           "bedside table"
         ],
         "es": [
-          "buró",
-          "mesita de noche"
+          "mesita de noche",
+          "buró"
         ]
       },
       "example": {
         "de": "Mein Handy liegt auf dem Nachttisch.",
         "en": "My phone is on the bedside table.",
-        "es": "Mi celular está en el buró."
+        "es": "Mi celular está en la mesita de noche."
       },
       "sublevel": "A2.1",
       "frequencyRank": 15001
@@ -24009,7 +24011,7 @@
       "example": {
         "de": "Der Lichtschalter ist rechts neben der Tür.",
         "en": "The light switch is to the right of the door.",
-        "es": "El apagador está a la derecha de la puerta."
+        "es": "El interruptor está a la derecha de la puerta."
       },
       "sublevel": "A2.1",
       "frequencyRank": 15001
@@ -24182,6 +24184,7 @@
           "light bulb"
         ],
         "es": [
+          "bombillo",
           "foco (bombilla)",
           "bombilla"
         ]
@@ -24189,7 +24192,7 @@
       "example": {
         "de": "Die Glühbirne in meinem Zimmer ist kaputt.",
         "en": "The light bulb in my room has gone.",
-        "es": "El foco de mi cuarto está fundido."
+        "es": "La luz de mi cuarto está fundida: hay que cambiar el bombillo."
       },
       "sublevel": "A2.1",
       "frequencyRank": 15001
@@ -24235,11 +24238,11 @@
       ],
       "translations": {
         "en": [
-          "to greet",
+          "to greet (in passing)",
           "to say hello"
         ],
         "es": [
-          "saludar"
+          "saludar (al pasar)"
         ]
       },
       "example": {
