@@ -1175,7 +1175,7 @@
     {"a":"v-akt","b":"v-tat","verdict":"no","judged":"ddaeb81c77"},
     {"a":"v-anlegen","b":"v-erschaffen","verdict":"no","judged":"c8a0af09f5"},
     {"a":"v-anlegen","b":"v-kreieren","verdict":"no","judged":"9c8d5750bb"},
-    {"a":"v-aufregung","b":"v-wirbel","verdict":"unconfirmed","judged":"eccc6444c2"},
+    {"a":"v-aufregung","b":"v-wirbel","verdict":"unconfirmed","judged":"49ae3e99a0"},
     {"a":"v-ausgedehnt","b":"v-umfangreich","verdict":"doubtful","judged":"ce3a46541d"},
     {"a":"v-erklingen","b":"v-klingen","verdict":"doubtful","judged":"d263eb6184"},
     {"a":"v-erschaffen","b":"v-erstellen","verdict":"no","judged":"a13394729a"},
@@ -1190,6 +1190,7 @@
     {"a":"v-laecheln","b":"v-schmunzeln","verdict":"doubtful","judged":"13eaba4e2f"},
     {"a":"v-nuance","b":"v-zwischenton","verdict":"unconfirmed","judged":"b8f982064d"},
     {"a":"v-originell","b":"v-urspruenglich","verdict":"no","judged":"2902c533e2"},
-    {"a":"v-pur","b":"v-schier","verdict":"unconfirmed","judged":"6a7334ef23"}
+    {"a":"v-pur","b":"v-schier","verdict":"unconfirmed","judged":"6a7334ef23"},
+    {"a":"v-hart","b":"v-zaeh","verdict":"no","judged":"92f688173c"}
   ]
 }

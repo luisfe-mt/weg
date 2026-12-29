@@ -14313,7 +14313,7 @@
       "example": {
         "de": "Das Zusammenleben in unserer WG ist meistens harmonisch.",
         "en": "Living together in our shared flat is mostly harmonious.",
-        "es": "La convivencia en nuestro piso compartido suele ser armoniosa."
+        "es": "La convivencia en nuestro departamento compartido suele ser armoniosa."
       },
       "sublevel": "C1.2",
       "frequencyRank": 5822
@@ -15590,7 +15590,7 @@
       "example": {
         "de": "Im Flur der WG steht allerlei Kram.",
         "en": "There is all sorts of stuff in the hallway of the shared flat.",
-        "es": "En el pasillo del piso compartido hay toda clase de trastos."
+        "es": "En el pasillo del departamento compartido hay toda clase de cosas."
       },
       "sublevel": "C1.2",
       "frequencyRank": 6804,
@@ -16865,7 +16865,7 @@
       "translations": {
         "en": [
           "tremendous",
-          "immense"
+          "immense (of pressure or effort)"
         ],
         "es": [
           "tremendo",
@@ -18030,7 +18030,7 @@
         ],
         "es": [
           "ni mucho menos",
-          "de ninguna manera"
+          "en modo alguno"
         ]
       },
       "example": {
@@ -18092,11 +18092,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "tough",
+          "tough (chewy or slow-going)",
           "slow-going"
         ],
         "es": [
-          "correoso",
+          "duro (difícil de masticar o de avanzar)",
           "lento y pesado"
         ]
       },
@@ -18137,12 +18137,12 @@
       "plural": "Wirbel",
       "translations": {
         "en": [
-          "fuss",
+          "fuss (a stir)",
           "stir",
           "vertebra"
         ],
         "es": [
-          "revuelo",
+          "revuelo (alboroto)",
           "vértebra"
         ]
       },
