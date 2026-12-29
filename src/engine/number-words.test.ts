@@ -34,7 +34,18 @@ describe("saysNumber", () => {
     ["fünfunddreißig", "3,5"],
     ["drei", "drei"],
     ["rad", "8"],
+    ["drei", "3-mal"],
+    ["drei", "3%"],
+    ["drei", "3er"],
+    ["drei", "-3"],
+    ["drei", "−3"],
+    ["vier", "A4"],
+    ["zehn", "10€"],
   ])("does not take %s for %s", (word, written) => {
     expect(saysNumber(word, written)).toBe(false);
+  });
+
+  it.each(["3", "3.", "3,", "3!", "3?", "(3)", "„3“", '"3".', "»3«", "3…"])("looks past the punctuation of %s", (written) => {
+    expect(saysNumber("drei", written)).toBe(true);
   });
 });

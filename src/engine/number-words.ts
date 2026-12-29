@@ -47,7 +47,8 @@ function ordinals(n: number): string[] {
 
 /** Whether `word` says the number that `written` gives in digits, such as "8", "3." or "1.000". */
 export function saysNumber(word: string, written: string): boolean {
-  const digits = written.replace(/^\P{N}+|\P{N}+$/gu, "");
+  // Only punctuation and quotes: "-3", "3er", "3-mal" and "A4" are not the bare number.
+  const digits = written.replace(/^[\p{Ps}\p{Pi}\p{Pf}"']+|[\p{Pe}\p{Pi}\p{Pf}"'.,!?;:…]+$/gu, "");
   // "8:30" or "3,50" are several words, and are left to the plain comparison.
   if (!/^(\d{1,6}|\d{1,3}\.\d{3})$/.test(digits)) return false;
   const n = Number(digits.replace(".", ""));

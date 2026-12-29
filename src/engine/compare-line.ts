@@ -26,9 +26,13 @@ const key = (word: string) =>
     .toLocaleLowerCase("de")
     .replace(/[^\p{L}\p{N}]/gu, "");
 
+/** "€10", "10€" and "20%" are two words each, said in the order "10 €". */
+const splitSigns = (text: string) =>
+  text.replace(/€\s*(\d+(?:[.,]\d+)*)/g, "$1 €").replace(/(?<=\S)[€%]/g, " $&");
+
 /** A token of punctuation only, such as a dash, is not a word. */
 const words = (text: string) =>
-  text
+  splitSigns(text)
     .split(/\s+/)
     .map((word) => ({ word, key: key(word) }))
     .filter((token) => token.key !== "");

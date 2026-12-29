@@ -53,6 +53,25 @@ describe("compareWithLine", () => {
     expect(marked(line, heard)).toEqual(NOTHING);
   });
 
+  it.each([
+    ["Ich habe nur zehn Euro.", "Ich habe nur 10€."],
+    ["Ich habe nur zehn Euro.", "Ich habe nur €10."],
+    ["Ich habe nur zehn Euro.", "Ich habe nur € 10."],
+    ["Das sind zwanzig Prozent.", "Das sind 20%."],
+  ])("takes an attached sign for its word: %s %s", (line, heard) => {
+    expect(marked(line, heard)).toEqual(NOTHING);
+  });
+
+  it.each([
+    ["Ich habe drei.", "Ich habe 3-mal.", ["3-mal."], ["drei."]],
+    ["Ich habe drei.", "Ich habe 3%.", ["%."], []],
+    ["Ich habe drei Zimmer.", "Ich habe 3er Zimmer.", ["3er"], ["drei"]],
+    ["Es sind drei Grad.", "Es sind -3 Grad.", ["-3"], ["drei"]],
+    ["Das ist vier.", "Das ist A4.", ["A4."], ["vier."]],
+  ])("does not hide what is attached to a number: %s %s", (line, heard, added, missed) => {
+    expect(marked(line, heard)).toEqual({ heard: added, line: missed });
+  });
+
   it("still marks a different number", () => {
     expect(marked("Ich komme um acht Uhr.", "Ich komme um 9 Uhr.")).toEqual({ heard: ["9"], line: ["acht"] });
   });
