@@ -16611,8 +16611,8 @@
           "invigilator"
         ],
         "es": [
-          "supervisión",
-          "vigilancia"
+          "supervisión (estar a cargo)",
+          "vigilancia (en un examen)"
         ]
       },
       "example": {
@@ -16657,11 +16657,11 @@
       },
       "translations": {
         "en": [
-          "to uncover",
+          "to uncover (to make public)",
           "to unveil"
         ],
         "es": [
-          "destapar",
+          "destapar (hacer público)",
           "desvelar"
         ]
       },
@@ -17280,12 +17280,12 @@
       "plural": "Anhaltspunkte",
       "translations": {
         "en": [
-          "clue",
+          "clue (something to go on)",
           "point of reference",
           "indication (something to go on)"
         ],
         "es": [
-          "pista",
+          "pista (dato en que apoyarse)",
           "punto de referencia"
         ]
       },
@@ -17352,7 +17352,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "compulsory",
+          "compulsory (to be done or attended)",
           "mandatory (required by rule)"
         ],
         "es": [
@@ -17400,11 +17400,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "inevitable",
+          "inevitable (following automatically)",
           "bound to happen"
         ],
         "es": [
-          "inevitable",
+          "inevitable (como consecuencia automática)",
           "forzoso"
         ]
       },
@@ -17862,7 +17862,7 @@
         ],
         "es": [
           "extenderse (a otra cosa)",
-          "propagarse"
+          "propagarse (de un ámbito a otro)"
         ]
       },
       "example": {
@@ -18476,7 +18476,7 @@
         ],
         "es": [
           "descartar (una idea)",
-          "desechar"
+          "desechar (una hipótesis)"
         ]
       },
       "example": {
@@ -18639,7 +18639,7 @@
       "translations": {
         "en": [
           "sovereignty",
-          "self-assurance"
+          "self-assurance (calm command in performing)"
         ],
         "es": [
           "soberanía",
@@ -18718,7 +18718,7 @@
         ],
         "es": [
           "constante (de principio a fin)",
-          "sin excepción"
+          "sin excepción (en todo el conjunto)"
         ]
       },
       "example": {
@@ -18895,12 +18895,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "unavoidable",
+          "unavoidable (it has to be done)",
           "essential (cannot be avoided)"
         ],
         "es": [
           "ineludible",
-          "imprescindible"
+          "imprescindible (hay que hacerlo)"
         ]
       },
       "example": {

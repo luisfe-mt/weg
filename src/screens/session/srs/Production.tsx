@@ -6,6 +6,7 @@ import type { VocabularyItem } from "@/content/types";
 import { isPair } from "@/content/word-pairs";
 import { germanForm, gradeTyped, ratingWhenShown, type GradeReason, type TypedGrade } from "@/engine/scheduler";
 import type { L1 } from "@/ports/ai-gateway";
+import type { PronunciationSource } from "@/ports/pronunciation-source";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./keys";
 import type { Queue } from "./load";
@@ -29,13 +30,14 @@ interface ProductionProps {
   item: VocabularyItem;
   queue: Queue;
   l1: L1;
+  pronunciations: PronunciationSource;
   onPlay?: (item: VocabularyItem) => void;
   /** Called once, with the rating to store. */
   onAnswer(rating: Rating, typed: string, shown?: boolean): void;
 }
 
 /** The learner sees the meaning and types the German. */
-export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProps) {
+export function Production({ item, queue, l1, pronunciations, onPlay, onAnswer }: ProductionProps) {
   const [typed, setTyped] = useState("");
   const [state, setState] = useState<State>({ step: "asking" });
   const field = useRef<HTMLInputElement>(null);
@@ -147,7 +149,7 @@ export function Production({ item, queue, l1, onPlay, onAnswer }: ProductionProp
           </div>
         </>
       ) : (
-        <WordDetails item={item} l1={l1} onPlay={onPlay} />
+        <WordDetails item={item} l1={l1} pronunciations={pronunciations} onPlay={onPlay} />
       )}
     </form>
   );

@@ -89,6 +89,15 @@ export function dueBounds(clock: Clock): [at: IsoTime, reviewedAfter: IsoTime] {
   return [new Date(now).toISOString(), new Date(now + CLOCK_AHEAD_MARGIN_MS).toISOString()];
 }
 
+/**
+ * Whether a card in use was last answered more than the margin after now: the computer's date was
+ * set back since, or was ahead back then. Cards, not the log: answering such a card ends it.
+ */
+export function clockLooksSetBack(cards: readonly Pick<Card, "lastReview" | "suspended">[], clock: Clock): boolean {
+  const [, limit] = dueBounds(clock);
+  return cards.some((card) => !card.suspended && card.lastReview !== null && card.lastReview > limit);
+}
+
 /** The items answered for the very first time on `day`. */
 function introducedOn(day: string, reviews: readonly Review[]): string[] {
   const firstDay = new Map<string, string>();

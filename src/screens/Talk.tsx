@@ -63,10 +63,69 @@ function Goals({ goals, l1, onToggle }: { goals: GoalState[]; l1: L1; onToggle(i
   );
 }
 
+type PracticeProps = { services: Services; sublevel: Sublevel; l1: L1 } & Pick<
+  Parameters<typeof Conversation>[0],
+  "paused" | "inSession" | "onSpoke" | "onTurn"
+>;
+
+/** Choose a situation, then play it. The Talk screen and the speaking block both show this. */
+export function TalkPractice({ services, sublevel, l1, ...conversation }: PracticeProps) {
+  const [chosen, setChosen] = useState<{ scenario: TalkScenario; goals: GoalState[]; started: boolean }>();
+
+  if (!chosen) {
+    return (
+      <>
+        <p lang={l1}>{TEXT.pick[l1]}</p>
+        <ul className="flex flex-col items-start gap-2">
+          {sublevel.talkScenarios.map((scenario) => (
+            <li key={scenario.id}>
+              <Button
+                variant="outline"
+                lang={l1}
+                className="h-auto py-2 text-left whitespace-normal focus-visible:ring-ring"
+                onClick={() => setChosen({ scenario, goals: startGoals(scenario), started: false })}
+              >
+                {scenario.title[l1]}
+              </Button>
+            </li>
+          ))}
+        </ul>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <h2 lang={l1} className="text-2xl font-semibold">
+        {chosen.scenario.title[l1]}
+      </h2>
+      {!chosen.started && (
+        <Card
+          scenario={chosen.scenario}
+          l1={l1}
+          onStart={() => setChosen({ ...chosen, started: true })}
+          onBack={() => setChosen(undefined)}
+        />
+      )}
+      <Goals goals={chosen.goals} l1={l1} onToggle={(i) => setChosen({ ...chosen, goals: toggleGoal(chosen.goals, i) })} />
+      {chosen.started && (
+        <Conversation
+          key={chosen.scenario.id}
+          scenario={chosen.scenario}
+          sublevel={sublevel}
+          l1={l1}
+          services={services}
+          onLeave={() => setChosen(undefined)}
+          {...conversation}
+        />
+      )}
+    </>
+  );
+}
+
 export function Talk({ services }: { services?: Services }) {
   const [loaded, setLoaded] = useState<Loaded>();
   const [failed, setFailed] = useState(false);
-  const [chosen, setChosen] = useState<{ scenario: TalkScenario; goals: GoalState[]; started: boolean }>();
 
   useEffect(() => {
     if (!services) return;
@@ -80,54 +139,8 @@ export function Talk({ services }: { services?: Services }) {
       {!services && <p className="text-muted-foreground">Talk works in the Weg app.</p>}
       {failed && <p role="alert">{TEXT.loadFailed[l1]}</p>}
       {loaded?.offline && <p role="alert">{TEXT.offline[l1]}</p>}
-      {services && loaded && !loaded.offline && !chosen && (
-        <>
-          <p lang={l1}>{TEXT.pick[l1]}</p>
-          <ul className="flex flex-col items-start gap-2">
-            {loaded.sublevel.talkScenarios.map((scenario) => (
-              <li key={scenario.id}>
-                <Button
-                  variant="outline"
-                  lang={l1}
-                  className="h-auto py-2 text-left whitespace-normal focus-visible:ring-ring"
-                  onClick={() => setChosen({ scenario, goals: startGoals(scenario), started: false })}
-                >
-                  {scenario.title[l1]}
-                </Button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-      {services && loaded && !loaded.offline && chosen && (
-        <>
-          <h2 lang={l1} className="text-2xl font-semibold">
-            {chosen.scenario.title[l1]}
-          </h2>
-          {!chosen.started && (
-            <Card
-              scenario={chosen.scenario}
-              l1={l1}
-              onStart={() => setChosen({ ...chosen, started: true })}
-              onBack={() => setChosen(undefined)}
-            />
-          )}
-          <Goals
-            goals={chosen.goals}
-            l1={l1}
-            onToggle={(i) => setChosen({ ...chosen, goals: toggleGoal(chosen.goals, i) })}
-          />
-          {chosen.started && (
-            <Conversation
-              key={chosen.scenario.id}
-              scenario={chosen.scenario}
-              sublevel={loaded.sublevel}
-              l1={l1}
-              services={services}
-              onLeave={() => setChosen(undefined)}
-            />
-          )}
-        </>
+      {services && loaded && !loaded.offline && (
+        <TalkPractice services={services} sublevel={loaded.sublevel} l1={l1} />
       )}
     </main>
   );

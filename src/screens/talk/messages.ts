@@ -76,6 +76,10 @@ export const TEXT = {
     en: "Your mistakes could not be added to your error list.",
     es: "No se han podido añadir tus errores a tu lista de errores.",
   },
+  turnNotSaved: {
+    en: "This turn could not be saved, so today may not count as a conversation day.",
+    es: "No se ha podido guardar este turno, así que puede que hoy no cuente como día de conversación.",
+  },
   timeNotSaved: { en: "Your speaking time could not be saved.", es: "No se ha podido guardar tu tiempo de habla." },
   done: {
     en: "The conversation is over. You can open the hints for any of your turns.",
