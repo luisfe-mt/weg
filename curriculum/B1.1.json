@@ -20073,7 +20073,7 @@
       "translations": {
         "en": [
           "emotional (of the soul)",
-          "psychological"
+          "inner"
         ],
         "es": [
           "anímico",
@@ -20760,6 +20760,1335 @@
       },
       "sublevel": "B1.1",
       "frequencyRank": 7401
+    },
+    {
+      "id": "v-hoerer",
+      "lemma": "Hörer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hörer",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "listener (radio, podcast)"
+        ],
+        "es": [
+          "oyente (de radio o pódcast)"
+        ]
+      },
+      "example": {
+        "de": "Der Podcast hat schon viele Hörer.",
+        "en": "The podcast already has many listeners.",
+        "es": "El pódcast ya tiene muchos oyentes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7457
+    },
+    {
+      "id": "v-basketball",
+      "lemma": "Basketball",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "basketball"
+        ],
+        "es": [
+          "baloncesto",
+          "básquetbol"
+        ]
+      },
+      "example": {
+        "de": "Nach den Vorlesungen spielen wir oft Basketball.",
+        "en": "After lectures we often play basketball.",
+        "es": "Después de las clases solemos jugar al básquetbol."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7480
+    },
+    {
+      "id": "v-zweitaegig",
+      "lemma": "zweitägig",
+      "pos": "adjective",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "two-day"
+        ],
+        "es": [
+          "de dos días"
+        ]
+      },
+      "example": {
+        "de": "Ich habe an einem zweitägigen Kurs für Erste Hilfe teilgenommen.",
+        "en": "I took part in a two-day first aid course.",
+        "es": "Participé en un curso de primeros auxilios de dos días."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7481
+    },
+    {
+      "id": "v-ausarbeiten",
+      "lemma": "ausarbeiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "arbeitet aus",
+        "praeteritum3sg": "arbeitete aus",
+        "partizip2": "ausgearbeitet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to work out in detail",
+          "to draw up (a plan)"
+        ],
+        "es": [
+          "elaborar en detalle",
+          "redactar (un plan)"
+        ]
+      },
+      "example": {
+        "de": "Wir arbeiten bis Montag einen genauen Plan aus.",
+        "en": "We will draw up a detailed plan by Monday.",
+        "es": "Para el lunes elaboraremos un plan detallado."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7495
+    },
+    {
+      "id": "v-musikerin",
+      "lemma": "Musikerin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Musikerinnen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "musician (female)"
+        ],
+        "es": [
+          "música (mujer que toca)",
+          "intérprete musical (mujer)"
+        ]
+      },
+      "example": {
+        "de": "Die Musikerin, die unter uns wohnt, übt jeden Abend Cello.",
+        "en": "The musician who lives below us practises the cello every evening.",
+        "es": "La música que vive debajo de nosotros practica violonchelo cada noche."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7496
+    },
+    {
+      "id": "v-ehrgeiz",
+      "lemma": "Ehrgeiz",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "ambition"
+        ],
+        "es": [
+          "ambición"
+        ]
+      },
+      "example": {
+        "de": "Mit etwas mehr Ehrgeiz hätte er bessere Noten.",
+        "en": "With a bit more ambition he would have better grades.",
+        "es": "Con un poco más de ambición tendría mejores notas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7535
+    },
+    {
+      "id": "v-vortragen",
+      "lemma": "vortragen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "trägt vor",
+        "praeteritum3sg": "trug vor",
+        "partizip2": "vorgetragen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to present (orally)",
+          "to recite (in front of others)"
+        ],
+        "es": [
+          "exponer (oralmente)",
+          "recitar (ante un público)"
+        ]
+      },
+      "example": {
+        "de": "Jede Gruppe trägt ihre Ergebnisse im Seminar vor.",
+        "en": "Each group presents its results in the seminar.",
+        "es": "Cada grupo expone sus resultados en el seminario."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7542
+    },
+    {
+      "id": "v-glaubwuerdig",
+      "lemma": "glaubwürdig",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "credible",
+          "believable"
+        ],
+        "es": [
+          "creíble",
+          "digno de crédito"
+        ]
+      },
+      "example": {
+        "de": "Seine Erklärung klang nicht sehr glaubwürdig.",
+        "en": "His explanation did not sound very credible.",
+        "es": "Su explicación no sonó muy creíble."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7549
+    },
+    {
+      "id": "v-subjektiv",
+      "lemma": "subjektiv",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "subjective"
+        ],
+        "es": [
+          "subjetivo"
+        ]
+      },
+      "example": {
+        "de": "Ob ein Zimmer gemütlich ist, ist sehr subjektiv.",
+        "en": "Whether a room is cosy is very subjective.",
+        "es": "Que una habitación sea acogedora es muy subjetivo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7553
+    },
+    {
+      "id": "v-atelier",
+      "lemma": "Atelier",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Ateliers",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "studio (of an artist)"
+        ],
+        "es": [
+          "taller de artista",
+          "estudio de arte"
+        ]
+      },
+      "example": {
+        "de": "Im Atelier der Kunststudenten riecht es nach Farbe.",
+        "en": "The art students' studio smells of paint.",
+        "es": "El taller de los estudiantes de arte huele a pintura."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7562
+    },
+    {
+      "id": "v-umweltschuetzer",
+      "lemma": "Umweltschützer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Umweltschützer",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "environmentalist"
+        ],
+        "es": [
+          "ecologista",
+          "defensor del medio ambiente"
+        ]
+      },
+      "example": {
+        "de": "Die Umweltschützer protestierten gegen die neue Straße.",
+        "en": "The environmentalists protested against the new road.",
+        "es": "Los ecologistas protestaron contra la nueva carretera."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7565
+    },
+    {
+      "id": "v-neuling",
+      "lemma": "Neuling",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Neulinge",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "newcomer",
+          "novice"
+        ],
+        "es": [
+          "novato",
+          "principiante"
+        ]
+      },
+      "example": {
+        "de": "Im Labor bin ich noch ein Neuling.",
+        "en": "I am still a newcomer in the laboratory.",
+        "es": "En el laboratorio todavía soy un novato."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7572
+    },
+    {
+      "id": "v-anfallen",
+      "lemma": "anfallen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "fällt an",
+        "praeteritum3sg": "fiel an",
+        "partizip2": "angefallen",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to arise (costs or work)",
+          "to be incurred"
+        ],
+        "es": [
+          "generarse (costos o trabajo)",
+          "acumularse (trabajo)"
+        ]
+      },
+      "example": {
+        "de": "Bei der Anmeldung fallen für dich keine Gebühren an.",
+        "en": "No fees are incurred when you register.",
+        "es": "Al inscribirte no se generan tasas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7593
+    },
+    {
+      "id": "v-dreitaegig",
+      "lemma": "dreitägig",
+      "pos": "adjective",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "three-day"
+        ],
+        "es": [
+          "de tres días"
+        ]
+      },
+      "example": {
+        "de": "Im Mai machen wir eine dreitägige Reise nach Hamburg.",
+        "en": "In May we are going on a three-day trip to Hamburg.",
+        "es": "En mayo hacemos un viaje de tres días a Hamburgo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7594
+    },
+    {
+      "id": "v-exponat",
+      "lemma": "Exponat",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Exponate",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "exhibit (in a museum)"
+        ],
+        "es": [
+          "pieza de exposición"
+        ]
+      },
+      "example": {
+        "de": "Im Museum darf man die Exponate nicht anfassen.",
+        "en": "In the museum you must not touch the exhibits.",
+        "es": "En el museo no se pueden tocar las piezas expuestas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7626
+    },
+    {
+      "id": "v-darbietung",
+      "lemma": "Darbietung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Darbietungen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "act",
+          "performance (a number on stage)"
+        ],
+        "es": [
+          "número artístico",
+          "actuación (en escena)"
+        ]
+      },
+      "example": {
+        "de": "Nach jeder Darbietung klatschten die Gäste.",
+        "en": "The guests clapped after every performance.",
+        "es": "Los invitados aplaudieron después de cada número."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7651
+    },
+    {
+      "id": "v-veranstaltungsort",
+      "lemma": "Veranstaltungsort",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Veranstaltungsorte",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "venue (of an event)"
+        ],
+        "es": [
+          "sede del evento",
+          "lugar de celebración"
+        ]
+      },
+      "example": {
+        "de": "Der Veranstaltungsort ist mit dem Bus gut zu erreichen.",
+        "en": "The venue is easy to reach by bus.",
+        "es": "Se llega fácilmente en autobús a la sede del evento."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7664
+    },
+    {
+      "id": "v-blase",
+      "lemma": "Blase",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Blasen",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "blister",
+          "bubble"
+        ],
+        "es": [
+          "ampolla",
+          "burbuja"
+        ]
+      },
+      "example": {
+        "de": "Nach der langen Wanderung hatte ich eine Blase am Fuß.",
+        "en": "After the long hike I had a blister on my foot.",
+        "es": "Después de la larga caminata tenía una ampolla en el pie."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7670
+    },
+    {
+      "id": "v-brauch",
+      "lemma": "Brauch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bräuche",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "custom (tradition)"
+        ],
+        "es": [
+          "costumbre (tradicional)"
+        ]
+      },
+      "example": {
+        "de": "In meiner Heimat ist es ein alter Brauch, dass man an Silvester Linsen isst.",
+        "en": "In my home country there is a custom of eating lentils on New Year's Eve.",
+        "es": "En mi tierra existe la costumbre de comer lentejas en Nochevieja."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7681
+    },
+    {
+      "id": "v-grenzuebergang",
+      "lemma": "Grenzübergang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Grenzübergänge",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "border crossing"
+        ],
+        "es": [
+          "paso fronterizo"
+        ]
+      },
+      "example": {
+        "de": "Am Grenzübergang mussten wir unsere Pässe zeigen.",
+        "en": "At the border crossing we had to show our passports.",
+        "es": "En el paso fronterizo tuvimos que mostrar los pasaportes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7683
+    },
+    {
+      "id": "v-aluminium",
+      "lemma": "Aluminium",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "aluminium"
+        ],
+        "es": [
+          "aluminio"
+        ]
+      },
+      "example": {
+        "de": "Dosen aus Aluminium gehören bei uns in die gelbe Tonne.",
+        "en": "In our house aluminium cans go in the yellow bin.",
+        "es": "En nuestra casa las latas de aluminio van al contenedor amarillo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7686
+    },
+    {
+      "id": "v-redakteur",
+      "lemma": "Redakteur",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Redakteure",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "editor (at a newspaper or station)"
+        ],
+        "es": [
+          "redactor"
+        ]
+      },
+      "example": {
+        "de": "Der Redakteur, dem ich meinen Text geschickt habe, war zufrieden.",
+        "en": "The editor I sent my text to was satisfied.",
+        "es": "El redactor al que envié mi texto quedó contento."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7698
+    },
+    {
+      "id": "v-diskriminieren",
+      "lemma": "diskriminieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "diskriminiert",
+        "praeteritum3sg": "diskriminierte",
+        "partizip2": "diskriminiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "to discriminate against"
+        ],
+        "es": [
+          "discriminar"
+        ]
+      },
+      "example": {
+        "de": "An der Uni soll niemand andere Menschen diskriminieren.",
+        "en": "Nobody at the university should discriminate against other people.",
+        "es": "En la universidad nadie debe discriminar a otras personas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7700
+    },
+    {
+      "id": "v-gedenkstaette",
+      "lemma": "Gedenkstätte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gedenkstätten",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "memorial (site)"
+        ],
+        "es": [
+          "sitio de memoria",
+          "memorial"
+        ]
+      },
+      "example": {
+        "de": "Mit dem Seminar besuchten wir eine Gedenkstätte.",
+        "en": "We visited a memorial site with our seminar.",
+        "es": "Con el seminario visitamos un memorial."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7756
+    },
+    {
+      "id": "v-acker",
+      "lemma": "Acker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Äcker",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "field (farmland)"
+        ],
+        "es": [
+          "campo de cultivo"
+        ]
+      },
+      "example": {
+        "de": "Hinter dem Wohnheim liegt ein großer Acker.",
+        "en": "Behind the hall of residence there is a large field.",
+        "es": "Detrás de la residencia hay un campo de cultivo grande."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7757
+    },
+    {
+      "id": "v-komponieren",
+      "lemma": "komponieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "komponiert",
+        "praeteritum3sg": "komponierte",
+        "partizip2": "komponiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "to compose (music)"
+        ],
+        "es": [
+          "componer (música)"
+        ]
+      },
+      "example": {
+        "de": "Er komponiert die Musik für unser Theaterstück.",
+        "en": "He is composing the music for our play.",
+        "es": "Él compone la música de nuestra obra de teatro."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7774
+    },
+    {
+      "id": "v-kernkraftwerk",
+      "lemma": "Kernkraftwerk",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kernkraftwerke",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "nuclear power station"
+        ],
+        "es": [
+          "central nuclear"
+        ]
+      },
+      "example": {
+        "de": "Das Kernkraftwerk, das man von hier sieht, ist nicht mehr in Betrieb.",
+        "en": "The nuclear power station you can see from here is no longer in operation.",
+        "es": "La central nuclear que se ve desde aquí ya no está en funcionamiento."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7845
+    },
+    {
+      "id": "v-honorar",
+      "lemma": "Honorar",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Honorare",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "fee (for freelance work)"
+        ],
+        "es": [
+          "honorarios"
+        ]
+      },
+      "example": {
+        "de": "Für die Nachhilfe bekomme ich ein kleines Honorar.",
+        "en": "I get a small fee for the tutoring.",
+        "es": "Por las clases particulares recibo unos pequeños honorarios."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7910
+    },
+    {
+      "id": "v-fassungslos",
+      "lemma": "fassungslos",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "stunned",
+          "speechless with shock"
+        ],
+        "es": [
+          "atónito",
+          "desconcertado"
+        ]
+      },
+      "example": {
+        "de": "Fassungslos las ich die hohe Rechnung.",
+        "en": "Stunned, I read the huge bill.",
+        "es": "Leí atónito la enorme factura."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7933
+    },
+    {
+      "id": "v-therapeutisch",
+      "lemma": "therapeutisch",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "therapeutic"
+        ],
+        "es": [
+          "terapéutico"
+        ]
+      },
+      "example": {
+        "de": "Für manche Menschen hat Gartenarbeit eine therapeutische Wirkung.",
+        "en": "For some people gardening has a therapeutic effect.",
+        "es": "Para algunas personas la jardinería tiene un efecto terapéutico."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7939
+    },
+    {
+      "id": "v-trainerin",
+      "lemma": "Trainerin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Trainerinnen",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "coach (female)",
+          "trainer (female)"
+        ],
+        "es": [
+          "entrenadora"
+        ]
+      },
+      "example": {
+        "de": "Unsere Trainerin erklärt jede Übung ganz genau.",
+        "en": "Our coach explains every exercise very precisely.",
+        "es": "Nuestra entrenadora explica cada ejercicio con mucho detalle."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7948
+    },
+    {
+      "id": "v-duerre",
+      "lemma": "Dürre",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Dürren",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "drought (long and severe)"
+        ],
+        "es": [
+          "sequía (grave)"
+        ]
+      },
+      "example": {
+        "de": "Nach der langen Dürre freuten sich die Bauern über den Regen.",
+        "en": "After the long drought the farmers were glad about the rain.",
+        "es": "Después de la larga sequía, los agricultores se alegraron de la lluvia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 7959
+    },
+    {
+      "id": "v-appetit",
+      "lemma": "Appetit",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "appetite"
+        ],
+        "es": [
+          "apetito"
+        ]
+      },
+      "example": {
+        "de": "Seit ich krank bin, habe ich keinen Appetit mehr.",
+        "en": "Since I have been ill, I have had no appetite.",
+        "es": "Desde que estoy enfermo no tengo apetito."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 8269
+    },
+    {
+      "id": "v-ueberzeugt",
+      "lemma": "überzeugt",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "convinced"
+        ],
+        "es": [
+          "convencido"
+        ]
+      },
+      "example": {
+        "de": "Ich bin überzeugt, dass du die Prüfung schaffst.",
+        "en": "I am convinced that you will pass the exam.",
+        "es": "Estoy convencido de que vas a aprobar el examen."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 8799
+    },
+    {
+      "id": "v-ausdauer",
+      "lemma": "Ausdauer",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "stamina",
+          "perseverance"
+        ],
+        "es": [
+          "resistencia física",
+          "perseverancia"
+        ]
+      },
+      "example": {
+        "de": "Beim Schwimmen kann man gut die Ausdauer trainieren.",
+        "en": "Swimming is a good way to train your stamina.",
+        "es": "Nadando se puede entrenar bien la resistencia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 8960
+    },
+    {
+      "id": "v-mentalitaet",
+      "lemma": "Mentalität",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mentalitäten",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "mentality"
+        ],
+        "es": [
+          "mentalidad"
+        ]
+      },
+      "example": {
+        "de": "An die Mentalität hier musste ich mich erst gewöhnen.",
+        "en": "I first had to get used to the mentality here.",
+        "es": "Primero tuve que acostumbrarme a la mentalidad de aquí."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 8997
+    },
+    {
+      "id": "v-videospiel",
+      "lemma": "Videospiel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Videospiele",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "video game"
+        ],
+        "es": [
+          "videojuego"
+        ]
+      },
+      "example": {
+        "de": "Am Wochenende spielt mein Bruder stundenlang Videospiele.",
+        "en": "At the weekend my brother plays video games for hours.",
+        "es": "El fin de semana mi hermano juega videojuegos durante horas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 9061
+    },
+    {
+      "id": "v-hygiene",
+      "lemma": "Hygiene",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "hygiene"
+        ],
+        "es": [
+          "higiene"
+        ]
+      },
+      "example": {
+        "de": "In der Küche ist Hygiene besonders wichtig.",
+        "en": "Hygiene is particularly important in the kitchen.",
+        "es": "En la cocina la higiene es especialmente importante."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 9675
+    },
+    {
+      "id": "v-physiker",
+      "lemma": "Physiker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Physiker",
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "physicist"
+        ],
+        "es": [
+          "físico (científico)"
+        ]
+      },
+      "example": {
+        "de": "Sein Vater ist Physiker und arbeitet an einem Institut.",
+        "en": "His father is a physicist and works at an institute.",
+        "es": "Su padre es físico y trabaja en un instituto de investigación."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 9922
+    },
+    {
+      "id": "v-aufenthaltsort",
+      "lemma": "Aufenthaltsort",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Aufenthaltsorte",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "whereabouts",
+          "place where someone is staying"
+        ],
+        "es": [
+          "paradero",
+          "lugar de estancia"
+        ]
+      },
+      "example": {
+        "de": "Der Aufenthaltsort der vermissten Katze ist jetzt bekannt: unser Keller.",
+        "en": "The whereabouts of the missing cat are now known: our cellar.",
+        "es": "Ya se conoce el paradero del gato desaparecido: nuestro sótano."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 10071
+    },
+    {
+      "id": "v-therapeut",
+      "lemma": "Therapeut",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Therapeuten",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "therapist"
+        ],
+        "es": [
+          "terapeuta"
+        ]
+      },
+      "example": {
+        "de": "Der Therapeut hat mir Übungen für den Rücken gezeigt.",
+        "en": "The therapist showed me exercises for my back.",
+        "es": "El terapeuta me enseñó ejercicios para la espalda."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 10453
+    },
+    {
+      "id": "v-solarenergie",
+      "lemma": "Solarenergie",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "solar energy"
+        ],
+        "es": [
+          "energía solar"
+        ]
+      },
+      "example": {
+        "de": "Die Uni nutzt auf dem Dach Solarenergie.",
+        "en": "The university uses solar energy on its roof.",
+        "es": "La universidad aprovecha la energía solar en el techo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 10929
+    },
+    {
+      "id": "v-werdegang",
+      "lemma": "Werdegang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Werdegänge",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "professional or educational background"
+        ],
+        "es": [
+          "trayectoria (de formación y trabajo)"
+        ]
+      },
+      "example": {
+        "de": "Beim Vorstellungsgespräch soll ich kurz meinen Werdegang erklären.",
+        "en": "At the interview I am supposed to explain my background briefly.",
+        "es": "En la entrevista debo explicar brevemente mi trayectoria."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 10959
+    },
+    {
+      "id": "v-artenschutz",
+      "lemma": "Artenschutz",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "species protection"
+        ],
+        "es": [
+          "protección de especies"
+        ]
+      },
+      "example": {
+        "de": "Unser Verein sammelt Geld für den Artenschutz.",
+        "en": "Our club collects money for species protection.",
+        "es": "Nuestra asociación recauda dinero para la protección de especies."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 11190
+    },
+    {
+      "id": "v-stausee",
+      "lemma": "Stausee",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stauseen",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "reservoir"
+        ],
+        "es": [
+          "embalse",
+          "represa"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer kann man im Stausee baden.",
+        "en": "In summer you can swim in the reservoir.",
+        "es": "En verano se puede nadar en el embalse."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 11329
+    },
+    {
+      "id": "v-allergiker",
+      "lemma": "Allergiker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Allergiker",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "person with allergies"
+        ],
+        "es": [
+          "persona alérgica"
+        ]
+      },
+      "example": {
+        "de": "Ich bin Allergiker und darf keine Nüsse essen.",
+        "en": "I have allergies and must not eat nuts.",
+        "es": "Soy alérgico y no puedo comer nueces."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 11428
+    },
+    {
+      "id": "v-vergiftung",
+      "lemma": "Vergiftung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Vergiftungen",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "poisoning"
+        ],
+        "es": [
+          "intoxicación",
+          "envenenamiento"
+        ]
+      },
+      "example": {
+        "de": "Nach dem alten Fisch hatte er eine leichte Vergiftung.",
+        "en": "After the old fish he had a mild case of poisoning.",
+        "es": "Después del pescado pasado tuvo una ligera intoxicación."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 12048
+    },
+    {
+      "id": "v-brauchtum",
+      "lemma": "Brauchtum",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "customs and traditions"
+        ],
+        "es": [
+          "costumbres y tradiciones"
+        ]
+      },
+      "example": {
+        "de": "Das Museum zeigt das Brauchtum der Region.",
+        "en": "The museum shows the customs of the region.",
+        "es": "El museo muestra las costumbres de la región."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 12358
+    },
+    {
+      "id": "v-gastfamilie",
+      "lemma": "Gastfamilie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gastfamilien",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "host family"
+        ],
+        "es": [
+          "familia anfitriona"
+        ]
+      },
+      "example": {
+        "de": "Während des Sprachkurses wohnte ich bei einer netten Gastfamilie.",
+        "en": "During the language course I lived with a nice host family.",
+        "es": "Durante el curso de idiomas viví con una familia anfitriona muy amable."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 12837
+    },
+    {
+      "id": "v-multikulturell",
+      "lemma": "multikulturell",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "multicultural"
+        ],
+        "es": [
+          "multicultural"
+        ]
+      },
+      "example": {
+        "de": "Unser Viertel ist jung und multikulturell.",
+        "en": "Our neighbourhood is young and multicultural.",
+        "es": "Nuestro barrio es joven y multicultural."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 13338
+    },
+    {
+      "id": "v-nationalfeiertag",
+      "lemma": "Nationalfeiertag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Nationalfeiertage",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "national holiday"
+        ],
+        "es": [
+          "fiesta nacional"
+        ]
+      },
+      "example": {
+        "de": "Am Nationalfeiertag bleiben die Geschäfte geschlossen.",
+        "en": "The shops stay closed on the national holiday.",
+        "es": "En la fiesta nacional las tiendas permanecen cerradas."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 13622
+    },
+    {
+      "id": "v-konsulat",
+      "lemma": "Konsulat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Konsulate",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "consulate"
+        ],
+        "es": [
+          "consulado"
+        ]
+      },
+      "example": {
+        "de": "Für den neuen Pass muss ich zum Konsulat fahren.",
+        "en": "I have to go to the consulate for the new passport.",
+        "es": "Para el pasaporte nuevo tengo que ir al consulado."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 13869
     }
   ],
   "talkScenarios": [
