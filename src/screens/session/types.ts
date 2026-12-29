@@ -10,6 +10,7 @@ import type { GrammarCheck } from "@/ports/grammar-check";
 import type { KnownLemmas } from "@/ports/known-lemmas";
 import type { LedgerStore } from "@/ports/ledger-store";
 import type { LemmaSource } from "@/ports/lemma-source";
+import type { PronunciationSource } from "@/ports/pronunciation-source";
 import type { ProviderSettings } from "@/ports/provider-settings";
 import type { ReviewLog } from "@/ports/review-log";
 import type { Block, BlockKind, SessionPlan, SessionProgress } from "@/ports/session";
@@ -34,6 +35,7 @@ export interface Services {
   dataExport: DataExport;
   known: KnownLemmas;
   lemmas: LemmaSource;
+  pronunciations: PronunciationSource;
   ai: AiGateway;
   provider: ProviderSettings;
   grammarCheck: GrammarCheck;
@@ -85,6 +87,8 @@ export interface BlockProps {
    * ignore window-level keys. A block that uses Esc itself calls preventDefault on it.
    */
   paused: boolean;
+  /** Says that the block is waiting on a question before its work, so that no time on task counts. */
+  onHold?(held: boolean): void;
   /** Time already spent in this block before it mounted, so its timer does not start again. */
   secondsDone: number;
   /**

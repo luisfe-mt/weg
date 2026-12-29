@@ -25,6 +25,7 @@ export function createFakeServices(): Services {
     dataExport: createFakeDataExport(),
     known: stores.createKnownLemmas(),
     lemmas: stores.createLemmaSource(),
+    pronunciations: stores.createPronunciationSource(),
     ai: createScriptedAiGateway(),
     provider: createFakeProviderSettings(),
     grammarCheck: createFakeGrammarCheck(),

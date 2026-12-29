@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSublevel, listSublevels } from "@/content/curriculum";
 import type { L1, Sublevel, VocabularyItem } from "@/content/types";
@@ -59,6 +59,7 @@ async function show({ words = [], cards = [], services, l1 = "en", minutes = 15,
   const used = services ?? createFakeServices();
   if (cards.length) await used.cards.save(cards);
   const onDone = vi.fn();
+  const onHold = vi.fn();
   const element = (paused: boolean) => (
     <SrsBlock
       block={{ kind: "srs", minutes, done: false }}
@@ -69,11 +70,12 @@ async function show({ words = [], cards = [], services, l1 = "en", minutes = 15,
       paused={paused}
       secondsDone={secondsDone}
       onDone={onDone}
+      onHold={onHold}
     />
   );
   const view = render(element(false));
   await settle();
-  return { ...view, services: used, onDone, pause: (paused: boolean) => view.rerender(element(paused)) };
+  return { onHold, ...view, services: used, onDone, pause: (paused: boolean) => view.rerender(element(paused)) };
 }
 
 /** Lets the fakes' promises run. */
@@ -906,5 +908,110 @@ describe("SrsBlock, when a save does not return", () => {
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(services.reviews.appendWithCard).toHaveBeenCalledTimes(1);
     expect(await ratings(services)).toEqual(["again"]);
+  });
+
+  it.each([
+    ["the answer", "answer", "whether your answer was saved", "whether an answer you gave before was saved"],
+    ["the note about a mistake", "errors", "Your answer is saved.", "An answer you gave before is saved."],
+  ] as const)("says what is not known about %s, also at the next word block", async (_name, step, now, later) => {
+    const services = createFakeServices();
+    if (step === "answer") services.reviews.appendWithCard = () => new Promise<never>(() => {});
+    else services.errors.add = () => new Promise<never>(() => {});
+    const view = await reviewing(wohnung, { services });
+    vi.useFakeTimers();
+    await answer("das Haus");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent(now);
+    view.unmount();
+    await show({ words: [wohnung], services });
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent(later);
+  });
+});
+
+describe("SrsBlock, when words were answered later than the computer's date", () => {
+  // The fake clock stands on 15 Jan 2026.
+  const ahead = (more: Partial<Card> = {}) => ({
+    ...dueCard(wohnung),
+    due: "2028-01-15T09:00:00.000Z",
+    lastReview: "2027-01-15T09:00:00.000Z",
+    ...more,
+  });
+  const asked = () => query("Go on anyway") !== null;
+  async function stored(card: Card) {
+    const services = createFakeServices();
+    await services.cards.save([card]);
+    return services;
+  }
+  /** The block again; `services` itself for the same start of the app, a copy for the next. */
+  async function again(services: Services) {
+    cleanup();
+    await show({ words: [wohnung], services });
+  }
+
+  it.each([
+    ["en", "If it was wrong before and is right now, just go on"],
+    ["es", "Si estuvo mal antes y ahora está bien, sigue sin más"],
+  ] as const)("asks in %s about the date before anything is saved, and goes on on request", async (l1, line) => {
+    const services = await stored(ahead());
+    const addNew = vi.spyOn(services.cards, "addNew");
+    await show({ words: [wohnung, bekommen], services, l1 });
+    expect(screen.getByRole("alert")).toHaveTextContent(line);
+    expect(button("Go on anyway")).toHaveFocus();
+    expect(addNew).not.toHaveBeenCalled();
+
+    await click("Go on anyway");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(page()).toContain("1 of ");
+  });
+
+  it("counts no time while it asks, so a date corrected by days still leaves the whole block", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    await services.cards.save([ahead()]);
+    const { onHold } = await show({ words: [wohnung], services });
+    // The session counts its own time and has to stop it too.
+    expect(onHold.mock.calls).toEqual([[true]]);
+    clock.advance(2 * 24 * 60 * 60_000);
+    await click("Go on anyway");
+    expect(onHold.mock.calls).toEqual([[true], [false]]);
+    expect(page()).toContain("1 of ");
+    expect(query("Finish block")).toBeNull();
+  });
+
+  it("opens the block when the check itself fails", async () => {
+    const services = await stored(ahead());
+    vi.spyOn(services.cards, "due").mockRejectedValueOnce(new Error("database is locked"));
+    await show({ words: [wohnung], services });
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(page()).toContain("1 of ");
+  });
+
+  it("does not ask again in the same run of the app", async () => {
+    const services = await stored(ahead());
+    await show({ words: [wohnung], services });
+    await click("Go on anyway");
+    await again(services);
+    expect(asked()).toBe(false);
+    await again({ ...services });
+    expect(asked()).toBe(true);
+  });
+
+  it("asks no more, also after a restart, once those words are answered", async () => {
+    const services = await stored(ahead());
+    await show({ words: [wohnung], services });
+    await click("Go on anyway");
+    await answer(germanForm(wohnung));
+    await again({ ...services });
+    expect(asked()).toBe(false);
+  });
+
+  it.each([
+    ["the card is suspended", { suspended: true }],
+    ["the last answer is not more than a day ahead", { lastReview: "2026-01-16T08:00:00.000Z" }],
+    ["the card has no word in the course", { itemId: "v-gone" }],
+  ])("does not ask when %s", async (_name, more) => {
+    await show({ words: [wohnung], services: await stored(ahead(more)) });
+    expect(asked()).toBe(false);
   });
 });

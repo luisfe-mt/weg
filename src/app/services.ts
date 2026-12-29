@@ -7,6 +7,7 @@ import { createTranscriber } from "@/adapters/ai/transcribe";
 import { createDataExport } from "@/adapters/export";
 import { createGrammarCheck } from "@/adapters/grammar-check";
 import { createLemmaSource } from "@/adapters/lemma-tables";
+import { createPronunciationSource } from "@/adapters/pronunciation-table";
 import { createProviderSettings } from "@/adapters/provider-settings";
 import { createRecorder } from "@/adapters/recorder";
 import { createWindowsSpeech } from "@/adapters/speech-tts";
@@ -92,6 +93,7 @@ export function createServices({
     gates: createGateStore(db, onDamaged),
     known: createKnownLemmas(db),
     lemmas: createLemmaSource(),
+    pronunciations: createPronunciationSource(),
     ai: { complete: ai.complete, transcribe },
     provider,
     grammarCheck: createGrammarCheck(invoke),

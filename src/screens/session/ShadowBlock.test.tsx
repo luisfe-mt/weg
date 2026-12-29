@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import { getSublevel } from "@/content/curriculum";
 import type { L1 } from "@/ports/ai-gateway";
 import type { VoiceStatus } from "@/ports/speech";
+import { aiError, createScriptedAiGateway, type ScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
 import { createFakeServices } from "@/test/fakes/services";
 import { createFakeSpeech, type FakeSpeech } from "@/test/fakes/speech";
 import { Session } from "../Session";
@@ -24,14 +25,15 @@ const settle = () => act(async () => {});
 
 interface Options {
   speech?: FakeSpeech;
+  ai?: ScriptedAiGateway;
   lines?: string[];
   l1?: L1;
   fromExamples?: boolean;
 }
 
-async function show({ speech = createFakeSpeech(), lines = LINES, l1 = "en", fromExamples }: Options = {}) {
+async function show({ speech = createFakeSpeech(), ai, lines = LINES, l1 = "en", fromExamples }: Options = {}) {
   const onDone = vi.fn();
-  const services = { ...createFakeServices(), speech };
+  const services = { ...createFakeServices(), speech, ...(ai && { ai }) };
   const block = (paused: boolean) => (
     <ShadowBlock
       block={{ kind: "speak", minutes: 10, done: false }}
@@ -102,10 +104,10 @@ describe("ShadowBlock with a voice", () => {
     expect(screen.queryByText(sentence)).not.toBeInTheDocument();
   });
 
-  it.each(["en", "es"] as const)("says in %s what to do and that nothing is checked", async (l1) => {
+  it.each(["en", "es"] as const)("says in %s what to do and where a recording goes", async (l1) => {
     await show({ l1 });
     expect(screen.getByRole("status")).toHaveAttribute("lang", l1);
-    expect(notice()).toMatch(l1 === "en" ? /does not record or check/ : /no graba ni revisa/);
+    expect(notice()).toMatch(l1 === "en" ? /do not have to.*sent to your AI provider/ : /no es obligatorio.*proveedor de IA/);
   });
 
   it("plays the line with Space and slower with R, and with the buttons", async () => {
@@ -489,10 +491,161 @@ describe("ShadowBlock in the session", () => {
   });
 
   it('ends the block with "5 lines"', async () => {
-    render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
+    const services = createFakeServices();
+    // No conversation is due and there is no text to retell, so shadowing is the whole block.
+    for (let i = 0; i < 3; i++) {
+      const at = new Date(services.clock.now().getTime() - (i + 1) * 86_400_000).toISOString();
+      await services.attempts.save({ at, sublevelId: "A2.2", kind: "speaking", taskId: "t", response: "Ja.", feedback: null });
+    }
+    render(<Session lesson={lesson} services={services} onExit={vi.fn()} />);
     await settle();
     for (let i = 0; i < LINES.length; i++) await press("Enter");
     expect(screen.getByRole("status")).toHaveTextContent("5 lines");
     expect(button("Continue")).toHaveFocus();
+  });
+});
+
+const RECORD = "Record yourself (S)";
+const STOP = "Stop recording (S)";
+const heard = () => screen.queryByTestId("heard")?.textContent;
+const marks = () => [...document.querySelectorAll("mark")].map((m) => m.textContent);
+
+async function recordOnce(transcripts: Script["transcripts"], options: Options = {}) {
+  const ai = createScriptedAiGateway({ transcripts });
+  const view = await show({ ...options, ai });
+  await click(RECORD);
+  await click(STOP);
+  return { ...view, ai };
+}
+
+/** A microphone that counts what was switched off without being stopped. */
+function watchedSpeech() {
+  const speech = createFakeSpeech();
+  const cancel = vi.fn();
+  const { record } = speech;
+  const kinds: string[] = [];
+  speech.record = async (kind) => {
+    kinds.push(kind);
+    return { ...(await record(kind)), cancel };
+  };
+  return { speech, cancel, kinds };
+}
+
+describe("ShadowBlock recording", () => {
+  it("shows that the microphone is on, and plays nothing meanwhile", async () => {
+    const { speech, kinds } = watchedSpeech();
+    await show({ speech });
+    await press("s");
+    expect(kinds).toEqual(["shadow"]);
+    expect(notice()).toMatch(/microphone is on/);
+    expect(button(STOP)).toHaveAttribute("aria-pressed", "true");
+    await press(" ");
+    await press("r");
+    expect(speech.played).toEqual([]);
+  });
+
+  it("stops the line that is playing when recording starts", async () => {
+    const { speech, sounds } = lastingSpeech();
+    await show({ speech });
+    await press(" ");
+    await press("s");
+    expect(sounds[0]!.signal.aborted).toBe(true);
+  });
+
+  it("shows the transcript with the differing words marked, and plays the recording back", async () => {
+    const { speech, ai } = await recordOnce([{ text: "ich komme von Peru", confidence: "sure" }]);
+    expect(ai.calls).toEqual([{ role: "transcribe", input: { path: "recordings/shadow-1.webm" } }]);
+    expect(heard()).toBe("ich komme von (differs) Peru");
+    expect(marks()).toEqual(["von", "aus"]);
+    expect(screen.getByTestId("missed")).toHaveTextContent("Ich komme aus (differs) Peru.");
+    expect(document.body.textContent).not.toMatch(/\d+ ?%|score/i);
+    await click("Play your recording");
+    expect(speech.played).toEqual([{ path: "recordings/shadow-1.webm" }]);
+    // The next line starts clean.
+    await press("Enter");
+    expect(heard()).toBeUndefined();
+  });
+
+  it("marks nothing when the words are the line\u0027s", async () => {
+    await recordOnce([{ text: "ich komme aus Peru", confidence: "sure" }]);
+    expect(marks()).toEqual([]);
+    expect(screen.queryByTestId("missed")).not.toBeInTheDocument();
+    expect(screen.getByText(/nothing about your pronunciation/)).toBeInTheDocument();
+  });
+
+  it("says that an unsure transcript is unsure, and marks nothing", async () => {
+    await recordOnce([{ text: "Ich komme von Peru.", confidence: "unsure" }]);
+    expect(heard()).toBe("Ich komme von Peru.");
+    expect(screen.getByText(/not sure what it heard/)).toBeInTheDocument();
+    expect(marks()).toEqual([]);
+    expect(screen.queryByTestId("missed")).not.toBeInTheDocument();
+  });
+
+  it("says that the app heard nothing", async () => {
+    await recordOnce([{ text: "  ", confidence: "unknown" }]);
+    expect(screen.getByText(/heard nothing/)).toBeInTheDocument();
+    expect(marks()).toEqual([]);
+  });
+
+  it.each([
+    ["en", "offline", /needs a connection/],
+    ["es", "offline", /hace falta conexión/],
+    ["en", "network", /needs a connection/],
+  ] as const)("says in %s, when %s, that writing it down needs a connection, and goes on", async (l1, kind, text) => {
+    const { onDone } = await recordOnce([aiError(kind)], { l1, lines: LINES.slice(0, 1) });
+    expect(screen.getByText(text)).toBeInTheDocument();
+    expect(screen.queryByText(/Talk/)).not.toBeInTheDocument();
+    expect(heard()).toBeUndefined();
+    await press("Enter");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("1 line");
+  });
+
+  it("can try a failed transcription again", async () => {
+    await recordOnce([aiError("rate-limited"), { text: "Ich komme aus Peru.", confidence: "sure" }]);
+    expect(screen.getByText(/limiting requests/)).toBeInTheDocument();
+    expect(screen.queryByText(/needs a connection/)).not.toBeInTheDocument();
+    await click("Try again");
+    expect(heard()).toBe("Ich komme aus Peru.");
+  });
+
+  it("drops a transcript that arrives after the next line", async () => {
+    const ai = createScriptedAiGateway();
+    let answer = () => {};
+    ai.transcribe = () => new Promise((resolve) => (answer = () => resolve({ text: "spät", confidence: "sure" })));
+    await show({ ai });
+    await click(RECORD);
+    await click(STOP);
+    expect(screen.getByText(/Writing down/)).toBeInTheDocument();
+    await press("Enter");
+    answer();
+    await settle();
+    expect(heard()).toBeUndefined();
+  });
+
+  it.each(["the next line", "Pause", "leaving"])("switches the microphone off on %s", async (how) => {
+    const { speech, cancel } = watchedSpeech();
+    const view = await show({ speech });
+    await click(RECORD);
+    if (how === "the next line") await press("Enter");
+    else if (how === "Pause") view.setPaused(true);
+    else view.unmount();
+    expect(cancel).toHaveBeenCalled();
+    if (how === "Pause") expect(notice()).toMatch(/nothing was saved/);
+    if (how === "the next line") expect(button(RECORD)).toBeInTheDocument();
+  });
+
+  it.each([
+    ["NotAllowedError", /not allowed to use the microphone/],
+    ["NotFoundError", /No microphone was found/],
+  ])("explains %s and shadows as before", async (name, message) => {
+    const speech = createFakeSpeech();
+    speech.record = () => Promise.reject(Object.assign(new Error("no"), { name }));
+    const { onDone } = await show({ speech, lines: LINES.slice(0, 1) });
+    await click(RECORD);
+    expect(notice()).toMatch(message);
+    await press(" ");
+    expect(speech.played).toHaveLength(1);
+    await press("Enter");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("1 line");
   });
 });

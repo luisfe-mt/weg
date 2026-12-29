@@ -245,6 +245,14 @@ describe("blockEntry", () => {
     expect(blockEntry(block({ stretches: mixed }))?.seconds).toBe(60);
   });
 
+  it("dates the visit by its first real stretch, not by a moment on a wrong clock", () => {
+    // The computer's date was corrected just after the block opened.
+    const wrong = { from: "2026-03-01T08:00:00.000Z", to: "2026-03-01T08:00:00.020Z" };
+    const stretches = [wrong, { from: at(0), to: at(5) }];
+    expect(blockEntry(block({ stretches }))).toMatchObject({ startedAt: at(0), seconds: 300 });
+    expect(blockEntry(block({ stretches, ledger: [booked(1100)] }))?.seconds).toBe(100);
+  });
+
   it("counts whole seconds", () => {
     const stretches = [{ from: "2026-01-15T09:00:00.000Z", to: "2026-01-15T09:00:01.600Z" }];
     expect(blockEntry(block({ stretches }))?.seconds).toBe(2);

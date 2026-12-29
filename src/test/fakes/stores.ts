@@ -8,6 +8,7 @@ import type { Card, CardStore } from "../../ports/card-store";
 import type { ErrorEntry, ErrorLog } from "../../ports/error-log";
 import type { KnownLemmas } from "../../ports/known-lemmas";
 import type { LedgerEntry, LedgerStore } from "../../ports/ledger-store";
+import type { PronunciationSource } from "../../ports/pronunciation-source";
 import type { LemmaSource, LemmaTables } from "../../ports/lemma-source";
 import type { Review, ReviewLog } from "../../ports/review-log";
 import type { Settings, SettingsStore } from "../../ports/settings-store";
@@ -25,8 +26,10 @@ export function createCardStore(): CardStore {
   return {
     get: async (itemId, direction) => copy(cards.get(key(itemId, direction))),
     all: async () => copy([...cards.values()]),
-    due: async (at) =>
-      copy([...cards.values()].filter((c) => !c.suspended && c.due <= at)).sort((a, b) => a.due.localeCompare(b.due)),
+    due: async (at, reviewedAfter) =>
+      copy(
+        [...cards.values()].filter((c) => !c.suspended && (c.due <= at || (c.lastReview ?? "") > reviewedAfter)),
+      ).sort((a, b) => a.due.localeCompare(b.due)),
     addNew: async (added) => {
       for (const c of added) if (!cards.has(key(c.itemId, c.direction))) cards.set(key(c.itemId, c.direction), copy(c));
     },
@@ -48,7 +51,11 @@ export function createReviewLog(cards: CardStore): ReviewLog {
   return {
     append,
     appendWithCard: async (card, review) => {
-      await cards.save([card]);
+      // As the real store: fewer answers, or as many and an earlier last one, leaves the card.
+      const old = await cards.get(card.itemId, card.direction);
+      const older =
+        old && (card.reps < old.reps || (card.reps === old.reps && (card.lastReview ?? "") < (old.lastReview ?? "")));
+      if (!older) await cards.save([card]);
       await append(review);
     },
     list: async (filter) => {
@@ -126,6 +133,11 @@ export function createKnownLemmas(initial: Iterable<string> = []): KnownLemmas {
 /** Tests pass just the few words they need. */
 export function createLemmaSource(tables: LemmaTables = { lemmas: new Map(), forms: new Map() }): LemmaSource {
   return { load: async () => tables };
+}
+
+/** Keyed by lemma. */
+export function createPronunciationSource(said: Record<string, string[]> = {}): PronunciationSource {
+  return { of: async (item) => said[item.lemma] ?? [] };
 }
 
 export function createSettingsStore(initial: Partial<Settings> = {}): SettingsStore {

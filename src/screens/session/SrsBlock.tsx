@@ -5,7 +5,7 @@ import { germanForm, review } from "@/engine/scheduler";
 import type { Clock } from "@/ports/clock";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./srs/keys";
-import { loadQueue, type Queue } from "./srs/load";
+import { goOnDespiteClock, isClockSetBack, loadQueue, type Queue } from "./srs/load";
 import { TEXT } from "./srs/messages";
 import { Production } from "./srs/Production";
 import { Recognition } from "./srs/Recognition";
@@ -35,10 +35,11 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
  * North star §6, module 1: the due reviews, then today's new words, for the minutes of the block.
  * Needs `services` clock, cards, reviews, known, errors and speech. It writes no ledger time.
  */
-export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, onDone }: BlockProps) {
+export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, onDone, onHold }: BlockProps) {
   const [queue, setQueue] = useState<Queue>();
   const [loadError, setLoadError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const [askClock, setAskClock] = useState(false);
   const [index, setIndex] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   /** Where the answer to the card on screen stands; undefined while there is none. */
@@ -54,14 +55,22 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   const pending = useRef<{ save: Save; counted(): void }>(undefined);
   const sound = useRef<AbortController>(undefined);
   const root = useRef<HTMLDivElement>(null);
-  const spent = useSecondsSpent(services.clock, paused, secondsDone);
+  // Counts only once there are words: correcting the date while asked about it moves the clock by days.
+  const spent = useSecondsSpent(services.clock, paused || !queue, secondsDone);
   const outOfTime = () => spent() >= block.minutes * 60;
 
   useEffect(() => {
     let left = false;
-    loadQueue(sublevel, services).then(
+    const load = async () =>
+      // A check that fails must not keep the block shut; a lasting fault shows when the words are read.
+      (await isClockSetBack(sublevel, services).catch(() => false)) ? undefined : loadQueue(sublevel, services);
+    load().then(
       (loaded) => {
         if (left) return;
+        if (!loaded) {
+          onHold?.(true);
+          return setAskClock(true);
+        }
         setQueue(loaded);
         if (loaded.entries.length && outOfTime()) setTimeUp(true);
       },
@@ -99,7 +108,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   // Each view marks what the keyboard should be on.
   useEffect(() => {
     if (!paused) root.current?.querySelector<HTMLElement>("[data-focus]")?.focus();
-  }, [queue, loadError, index, timeUp, answer, paused]);
+  }, [queue, loadError, askClock, index, timeUp, answer, paused]);
 
   async function play(item: VocabularyItem) {
     stop();
@@ -196,7 +205,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
       return (
         <>
           <div role="alert">
-            <p lang={l1}>{(old ? (unsure ? TEXT.oldUnsure : TEXT.oldUnsaved) : TEXT.loadFailed)[l1]}</p>
+            <p lang={l1}>{(!old ? TEXT.loadFailed : !unsure ? TEXT.oldUnsaved : old.started() ? TEXT.oldNoteUnsure : TEXT.oldUnsure)[l1]}</p>
             <p className="text-sm text-muted-foreground">{loadError}</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -213,6 +222,22 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
               )}
             {button("Finish block", () => onDone("Words skipped"), false, "outline")}
           </div>
+        </>
+      );
+    }
+    if (askClock) {
+      const goOn = () => {
+        goOnDespiteClock(services);
+        onHold?.(false);
+        setAskClock(false);
+        setAttempt((n) => n + 1);
+      };
+      return (
+        <>
+          <p role="alert" lang={l1} className="text-lg">
+            {TEXT.clockSetBack[l1]}
+          </p>
+          {button("Go on anyway", goOn, true)}
         </>
       );
     }
@@ -250,11 +275,18 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         {/* A new one for each entry, so that nothing typed or revealed is carried over. */}
         <div key={index} className="w-full">
           {!card ? (
-            <WordDetails item={item} l1={l1} onPlay={onPlay} />
+            <WordDetails item={item} l1={l1} pronunciations={services.pronunciations} onPlay={onPlay} />
           ) : card.direction === "production" ? (
-            <Production item={item} queue={queue} l1={l1} onPlay={onPlay} onAnswer={record} />
+            <Production item={item} queue={queue} l1={l1} pronunciations={services.pronunciations} onPlay={onPlay} onAnswer={record} />
           ) : (
-            <Recognition item={item} l1={l1} paused={paused} onPlay={onPlay} onAnswer={record} />
+            <Recognition
+              item={item}
+              l1={l1}
+              paused={paused}
+              pronunciations={services.pronunciations}
+              onPlay={onPlay}
+              onAnswer={record}
+            />
           )}
         </div>
         {playFailed && (
@@ -265,7 +297,13 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         {answer === "failed" || answer === "partly" ? (
           <>
             <div role="alert">
-              <p lang={l1}>{(unsure ? TEXT.saveUnsure : answer === "partly" ? TEXT.partlySaved : TEXT.saveFailed)[l1]}</p>
+              <p lang={l1}>{(answer === "partly"
+                  ? unsure
+                    ? TEXT.noteUnsure
+                    : TEXT.partlySaved
+                  : unsure
+                    ? TEXT.saveUnsure
+                    : TEXT.saveFailed)[l1]}</p>
               <p className="text-sm text-muted-foreground">{saveError}</p>
             </div>
             <div className="flex flex-wrap gap-3">

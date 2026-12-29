@@ -13156,7 +13156,7 @@
       "translations": {
         "en": [
           "restaurant",
-          "inn"
+          "inn (official word)"
         ],
         "es": [
           "restaurante",
@@ -13475,8 +13475,8 @@
       ],
       "translations": {
         "en": [
-          "crate",
-          "box"
+          "crate (for bottles)",
+          "box (large)"
         ],
         "es": [
           "caja (de botellas)",
@@ -15554,10 +15554,10 @@
       ],
       "translations": {
         "en": [
-          "to switch off"
+          "to switch off (a light or a device)"
         ],
         "es": [
-          "apagar"
+          "apagar (una luz o un aparato)"
         ]
       },
       "example": {
@@ -20273,7 +20273,7 @@
           "bricklayer"
         ],
         "es": [
-          "albañil"
+          "albañil (que pone ladrillos)"
         ]
       },
       "example": {
@@ -21041,7 +21041,7 @@
           "cream (for the skin or in food)"
         ],
         "es": [
-          "crema"
+          "crema (para la piel o de postre)"
         ]
       },
       "example": {
@@ -21967,7 +21967,7 @@
         ],
         "es": [
           "paseo en barco",
-          "navegación"
+          "navegación (en barco)"
         ]
       },
       "example": {
@@ -24188,11 +24188,11 @@
       ],
       "translations": {
         "en": [
-          "basin",
+          "basin (the bowl itself)",
           "sink"
         ],
         "es": [
-          "lavabo",
+          "lavabo (la pila)",
           "fregadero"
         ]
       },
@@ -24219,7 +24219,7 @@
           "peel or shell"
         ],
         "es": [
-          "bol",
+          "bol (poco hondo)",
           "cuenco",
           "cáscara"
         ]
