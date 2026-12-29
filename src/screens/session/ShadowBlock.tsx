@@ -2,7 +2,10 @@ import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Button } from "@/components/ui/button";
 import type { Explanation } from "@/content/types";
 import type { L1 } from "@/ports/ai-gateway";
-import type { VoiceStatus } from "@/ports/speech";
+import type { Recording, VoiceStatus } from "@/ports/speech";
+import { useMic } from "../talk/useMic";
+import { TEXT as MIC } from "../talk/messages";
+import { HeardLine, type Take } from "./HeardLine";
 import type { ShadowBlockProps } from "./types";
 
 const SLOW = 0.8;
@@ -12,8 +15,13 @@ const NO_LINES: Explanation = {
   es: "Hoy no hay frases para repetir.",
 };
 const HOW: Explanation = {
-  en: "Listen, then say the line aloud. Weg does not record or check what you say.",
-  es: "Escucha y di la frase en voz alta. Weg no graba ni revisa lo que dices.",
+  en: "Listen, then say the line aloud.",
+  es: "Escucha y di la frase en voz alta.",
+};
+// What happens to the sound, said before the learner records. The full text is in Settings.
+const RECORDING: Explanation = {
+  en: "You can record yourself; you do not have to. When you are online, the recording is sent to your AI provider, which writes down what you said. The recording stays on this computer too.",
+  es: "Puedes grabarte, pero no es obligatorio. Cuando hay conexión, la grabación se envía a tu proveedor de IA, que escribe lo que has dicho. La grabación también se queda en este equipo.",
 };
 const FROM_EXAMPLES: Explanation = {
   en: "Today's lines are example sentences from your lessons.",
@@ -24,8 +32,8 @@ const CHECKING: Explanation = {
   es: "Buscando una voz. Ya puedes leer la frase en voz alta.",
 };
 const NO_AUDIO: Explanation = {
-  en: "There is no model audio. Read each line aloud yourself. Weg does not record or check what you say.",
-  es: "No hay audio de ejemplo. Lee cada frase en voz alta. Weg no graba ni revisa lo que dices.",
+  en: "There is no model audio. Read each line aloud yourself.",
+  es: "No hay audio de ejemplo. Lee cada frase en voz alta.",
 };
 const FAILING: Explanation = {
   en: "The voice is not working.",
@@ -85,8 +93,9 @@ function VoiceNotice({ voice, l1 }: { voice: Voice; l1: L1 }) {
 }
 
 /**
- * North star §6, module 4, shadowing: hear a line of today's text and say it aloud. Needs only
- * `services.speech`. The line reached is not stored, so a reopened session starts at the first.
+ * North star §6, module 4, shadowing: hear a line of today's text and say it aloud, and if wanted
+ * record it and see what was heard. Only that last step needs `services.ai`. Neither the line
+ * reached nor what was heard is stored, so a reopened session starts at the first line.
  */
 export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone }: ShadowBlockProps) {
   const { speech } = services;
@@ -99,6 +108,10 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
   /** Aborting it silences the line that is playing, or stops it from starting. */
   const sound = useRef<AbortController>(undefined);
   const lineRef = useRef<HTMLParagraphElement>(null);
+  /** The last recording of this line. */
+  const [take, setTake] = useState<Take>();
+  /** Raised to disown a transcription under way: another recording or line has taken its place. */
+  const asked = useRef(0);
 
   const line = lines[index];
   const last = index === lines.length - 1;
@@ -107,24 +120,57 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
   const stop = () => sound.current?.abort();
   const focusLine = () => lineRef.current?.focus();
 
+  async function transcribe(recording: Recording) {
+    const mine = ++asked.current;
+    setTake({ recording });
+    try {
+      const heard = await services.ai.transcribe(recording, { language: "de" });
+      if (mine === asked.current) setTake({ recording, heard });
+    } catch (error) {
+      if (mine === asked.current) setTake({ recording, failure: { error } });
+    }
+  }
+
+  const mic = useMic(speech, (recording) => void transcribe(recording), "shadow");
+  const micOn = mic.state === "starting" || mic.state === "recording";
+
+  function toggleMic() {
+    if (micOn) return void mic.stop();
+    // What the speakers say, the microphone would record.
+    stop();
+    setPlayFailed(false);
+    asked.current++;
+    setTake(undefined);
+    void mic.start();
+  }
+
   useEffect(() => {
     speech.status().then(setVoice, () => setVoice({ state: "unavailable" }));
   }, [speech]);
   useEffect(focusLine, [index]);
   useEffect(() => {
-    if (paused) stop();
+    if (!paused) return;
+    stop();
+    mic.leave();
   }, [paused]);
-  // Leaving the session.
-  useEffect(() => stop, []);
+  // Leaving the session. The microphone is switched off by useMic itself.
+  useEffect(
+    () => () => {
+      stop();
+      asked.current++;
+    },
+    [],
+  );
 
-  async function play(speed: number) {
-    if (line === undefined || !ready) return;
+  async function play(source: number | Recording) {
+    // A number is the speed of the model voice.
+    if (line === undefined || mic.isOn() || (typeof source === "number" && !ready)) return;
     stop();
     const { signal } = (sound.current = new AbortController());
     setPlayFailed(false);
     try {
-      const clip = await speech.synthesize(line, speed);
-      // Another line, Pause or leaving may have come first.
+      const clip = typeof source === "number" ? await speech.synthesize(line, source) : source;
+      // Another line, Pause, a recording or leaving may have come first.
       if (!signal.aborted) await speech.play(clip, { signal });
     } catch {
       if (!signal.aborted) setPlayFailed(true);
@@ -133,6 +179,9 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
 
   function next() {
     stop();
+    mic.cancel();
+    asked.current++;
+    setTake(undefined);
     setPlayFailed(false);
     if (last) return onDone(`${lines.length} ${lines.length === 1 ? "line" : "lines"}`);
     setIndex(index + 1);
@@ -165,9 +214,11 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
           ? () => play(SLOW)
           : key === " " && ready && !onControl
             ? () => play(1)
-            : key === "enter" && !onControl
-              ? next
-              : undefined;
+            : key === "s"
+              ? toggleMic
+              : key === "enter" && !onControl
+                ? next
+                : undefined;
       if (!act) return;
       event.preventDefault();
       if (!event.repeat) void act();
@@ -200,6 +251,9 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
       {/* Always there, so that a screen reader announces what appears in it. */}
       <div role="status" lang={l1} className="flex flex-col gap-2">
         <VoiceNotice voice={voice} l1={l1} />
+        <p>{RECORDING[l1]}</p>
+        {micOn && <p>{MIC.recording[l1]}</p>}
+        {mic.notice && <p>{MIC[mic.notice][l1]}</p>}
         {downloadFailed && <p>{DOWNLOAD_FAILED[l1]}</p>}
         {playFailed && <p>{PLAY_FAILED[l1]}</p>}
       </div>
@@ -247,10 +301,29 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
             </Button>
           </>
         )}
+        <Button
+          size="lg"
+          variant="outline"
+          className="focus-visible:ring-ring"
+          aria-pressed={micOn}
+          onKeyDown={ignoreRepeat}
+          onClick={toggleMic}
+        >
+          {micOn ? "Stop recording (S)" : "Record yourself (S)"}
+        </Button>
         <Button size="lg" variant="outline" className="focus-visible:ring-ring" onKeyDown={ignoreRepeat} onClick={next}>
           {last ? "Finish block (Enter)" : "Next line (Enter)"}
         </Button>
       </div>
+      <HeardLine
+        line={line}
+        take={take}
+        l1={l1}
+        onRetry={(recording) => void transcribe(recording)}
+        onPlay={(recording) => void play(recording)}
+      />
+      {/* #48, part 2: the sound hints (src/engine/sounds.ts, needs #45) go here. They are about the
+          line, not the recording, so they show offline and without a microphone too. */}
     </div>
   );
 }
