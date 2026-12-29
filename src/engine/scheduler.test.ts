@@ -632,6 +632,7 @@ describe("an adjective card", () => {
       "leer: leeren",
       "lieb: lieben",
       "reich: reichen",
+      "schlicht: schlichten",
       "spät: später",
       "tätig: tätigen",
       "wahr: wahren",
