@@ -103,7 +103,10 @@ function setUp(answers: Array<{ status: number; body: string } | { rejects: unkn
     callLog,
     settings: settings as never,
     invoke: invoke as never,
-    now: () => new Date((ms += 250)),
+    clock: {
+      now: () => new Date((ms += 250)),
+      localDay: (at = new Date(ms)) => ({ key: new Date(at.getTime() + 3600_000).toISOString().slice(0, 10), utcOffsetMinutes: 60 }),
+    },
     allowed,
   });
   const sent = (n = 0) => JSON.parse(invoke.mock.calls[n]![1].body) as Record<string, unknown>;
@@ -417,18 +420,21 @@ describe("output", () => {
 });
 
 describe("failures of the Rust command", () => {
+  // The partner has one admitted model, so there is nothing to move on to. A failure the provider
+  // may have charged for is counted at the most it can have cost.
   it.each([
-    [{ kind: "rate_limited" }, "rate-limited"],
-    [{ kind: "http", status: 500 }, "http"],
-    [{ kind: "http", status: 401 }, "http"],
-    [{ kind: "network" }, "network"],
-    ["command not allowed", "network"],
-  ])("%j is reported as %s after one call, which is logged", async (rejects, kind) => {
+    [{ kind: "rate_limited" }, "rate-limited", false],
+    [{ kind: "http", status: 500 }, "http", true],
+    [{ kind: "http", status: 401 }, "http", false],
+    [{ kind: "network" }, "network", true],
+    ["command not allowed", "network", true],
+  ])("%j is reported as %s after one call, which is logged", async (rejects, kind, charged) => {
     const { gateway, invoke, calls } = setUp([{ rejects }]);
-    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind });
+    await expect(gateway.complete("partner", inputs.partner)).rejects.toMatchObject({ kind });
     expect(invoke).toHaveBeenCalledTimes(1);
     expect(calls).toHaveLength(1);
-    expect(calls[0]).toMatchObject({ promptTokens: 0, completionTokens: 0 });
+    expect(calls[0]!.completionTokens).toBe(charged ? 1200 : 0);
+    expect(calls[0]!.promptTokens > 0).toBe(charged);
   });
 
   it("without a key is reported and not logged, since nothing was sent", async () => {
@@ -582,5 +588,93 @@ describe("call log", () => {
     await expect(gateway.complete("coach", inputs.coach)).resolves.toMatchObject({ output: replies.coach });
     // Exactly this: anything more could carry the learner's text into the console.
     expect(warn).toHaveBeenCalledExactlyOnceWith("The AI call could not be written to the log");
+  });
+});
+
+describe("fallback", () => {
+  const [first, second] = allowedModels.coach.models.map((m) => m.model);
+  const limited = { rejects: { kind: "rate_limited" } };
+
+  it.each([
+    limited,
+    { rejects: { kind: "network" } },
+    { rejects: { kind: "http", status: 503 } },
+  ])("moves to the next admitted model after %j", async (failure) => {
+    const { gateway, invoke, sent } = setUp([failure, reply(replies.coach)]);
+    await expect(gateway.complete("coach", inputs.coach)).resolves.toMatchObject({ model: second });
+    expect(invoke).toHaveBeenCalledTimes(2);
+    expect([sent(0).model, sent(1).model]).toEqual([first, second]);
+    expect(sent(1).reasoning_effort).toBe("low");
+  });
+
+  it.each([400, 401, 403, 404, 422])("stays with the model after a %d", async (status) => {
+    const { gateway, invoke } = setUp([{ rejects: { kind: "http", status } }, reply(replies.coach)]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "http", status });
+    expect(invoke).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports the failure when every admitted model is out", async () => {
+    const { gateway, invoke } = setUp([limited, { rejects: { kind: "network" } }]);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "network" });
+    expect(invoke).toHaveBeenCalledTimes(2);
+  });
+
+  it("never sends more than four requests", async () => {
+    const models = ["a", "b", "c", "d", "e"].map((model) => ({ model, params: {} }));
+    const allowed = { ...allowedModels, coach: { ...allowedModels.coach, models } };
+    const { gateway, invoke } = setUp([limited], allowed);
+    await expect(gateway.complete("coach", inputs.coach)).rejects.toMatchObject({ kind: "rate-limited" });
+    expect(invoke).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe("the daily cap", () => {
+  const spent = (model: string, promptTokens: number, at = "2026-12-23T09:00:00.000Z"): AiCall => ({
+    at,
+    role: "coach",
+    model,
+    promptVersion: "1.1.0",
+    promptTokens,
+    completionTokens: 0,
+    latencyMs: 1,
+  });
+
+  it.each([
+    ["the token cap, for a model without a price", spent("unpriced", 99_000)],
+    // 0.088 USD, and one more partner answer can cost 0.0048.
+    ["the cost cap", { ...spent("qwen/qwen3.8-27b", 0), completionTokens: 22_000 }],
+    // 00:30 on the 23rd where the learner is.
+    ["the learner's day", spent("unpriced", 100_000, "2026-12-22T23:30:00.000Z")],
+  ])("refuses at %s, without a call", async (_name, row) => {
+    const { gateway, invoke, calls } = setUp([reply(replies.partner)]);
+    calls.push(row);
+    await expect(gateway.complete("partner", inputs.partner)).rejects.toMatchObject({ kind: "budget-exceeded" });
+    expect(invoke).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["yesterday's use", spent("unpriced", 100_000, "2026-12-22T22:30:00.000Z")],
+    ["use under both caps", spent("qwen/qwen3.8-27b", 50_000)],
+  ])("lets a call through after %s", async (_name, row) => {
+    const { gateway, calls } = setUp([reply(replies.partner)]);
+    calls.push(row);
+    await expect(gateway.complete("partner", inputs.partner)).resolves.toMatchObject({ output: replies.partner });
+  });
+
+  it("counts an estimate when the provider gives no token numbers", async () => {
+    const body = JSON.stringify({ choices: [{ message: { content: JSON.stringify(replies.partner) } }] });
+    const { gateway, calls } = setUp([{ status: 200, body }]);
+    await gateway.complete("partner", inputs.partner);
+    expect(calls[0]!.completionTokens).toBe(1200);
+    expect(calls[0]!.promptTokens).toBeGreaterThan(0);
+  });
+
+  it("counts calls that are still on their way", async () => {
+    const { gateway, invoke, calls } = setUp([reply(replies.partner)]);
+    // Room for one more answer of 1200 tokens and its prompt, not for two.
+    calls.push(spent("unpriced", 97_500));
+    const both = await Promise.allSettled([1, 2].map(() => gateway.complete("partner", inputs.partner)));
+    expect(both.map((r) => r.status).sort()).toEqual(["fulfilled", "rejected"]);
+    expect(invoke).toHaveBeenCalledTimes(1);
   });
 });

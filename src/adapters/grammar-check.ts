@@ -1,6 +1,7 @@
 import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import { sanitizeAiText } from "@/lib/sanitize";
 import type { GrammarCheck, GrammarMatch } from "@/ports/grammar-check";
+import type { SettingsStore } from "@/ports/settings-store";
 
 const unexpected = () => new Error("LanguageTool sent an answer that Weg cannot read");
 
@@ -47,9 +48,15 @@ function matches(body: string, length: number): GrammarMatch[] {
   });
 }
 
-export function createGrammarCheck(invoke: typeof tauriInvoke = tauriInvoke): GrammarCheck {
+export function createGrammarCheck(
+  /** Read before every send, for offline mode. */
+  settings: Pick<SettingsStore, "get">,
+  invoke: typeof tauriInvoke = tauriInvoke,
+): GrammarCheck {
   return {
     check: async (checked) => {
+      // If the setting cannot be read, its error ends the call: when in doubt, nothing is sent.
+      if (await settings.get("offlineMode")) throw new Error("Grammar check failed: offline");
       const body = await invoke<string>("grammar_check", { text: checked }).catch((reason: unknown) => {
         // Rust rejects with { kind }, such as "network" or "too_long".
         const kind = (reason as { kind?: unknown } | null)?.kind;

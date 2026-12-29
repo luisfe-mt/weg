@@ -5,8 +5,11 @@ import { invoke as tauriInvoke } from "@tauri-apps/api/core";
 import OpenAI, { APIConnectionError } from "openai";
 import type { AiCallLog } from "../../ports/ai-call-log";
 import type { AiError, AiFailureKind, AiGateway, Role } from "../../ports/ai-gateway";
+import type { Clock } from "../../ports/clock";
 import type { SettingsStore } from "../../ports/settings-store";
 import allowedModels from "./allowed-models.json";
+import { createBudget, estimateTokens } from "./budget";
+import { MAX_CALLS, movesOn } from "./fallback";
 import { loadPrompt, MAX_TOKENS, messagesFor } from "./prompts";
 import { readOutput } from "./schemas";
 
@@ -86,15 +89,23 @@ function rustFetch(invoke: typeof tauriInvoke) {
 
 const count = (value: unknown) => (typeof value === "number" && value >= 0 ? Math.round(value) : 0);
 
+const NOTHING = { promptTokens: 0, completionTokens: 0 };
+
+/** The provider turned the request away, so it charged nothing. Anything else may have cost. */
+const refused = (failure: AiGatewayError | undefined) =>
+  failure?.kind === "rate-limited" || (failure?.kind === "http" && (failure.status ?? 500) < 500);
+
 export function createAiGateway(deps: {
   callLog: AiCallLog;
   /** Read before every send, for offline mode. */
   settings: Pick<SettingsStore, "get">;
   invoke?: typeof tauriInvoke;
-  now?: () => Date;
+  /** Its local day is the day of the cap. */
+  clock: Pick<Clock, "now" | "localDay">;
   allowed?: AllowedModels;
 }): Pick<AiGateway, "complete"> {
-  const { callLog, settings, now = () => new Date() } = deps;
+  const { callLog, settings, clock } = deps;
+  const budget = createBudget(callLog, clock);
   const allowed: AllowedModels = deps.allowed ?? allowedModels;
 
   const client = new OpenAI({
@@ -115,66 +126,105 @@ export function createAiGateway(deps: {
       const signal = opts?.signal;
       const prompt = loadPrompt(role);
       const entry = allowed[role];
-      const admitted = entry.promptVersion === prompt.version ? entry.models[0] : undefined;
-      if (!admitted) throw new RoleBlocked(role);
-      const { model, params } = admitted;
-      // What the evals sent: the score holds for these settings only.
-      const request = {
-        model,
-        messages: messagesFor(role, prompt.system, input),
-        max_tokens: MAX_TOKENS[role],
-        temperature: 0,
-        response_format: { type: "json_object" as const },
-        ...params,
-      };
+      const admitted = entry.promptVersion === prompt.version ? entry.models : [];
+      if (admitted.length === 0) throw new RoleBlocked(role);
+      const messages = messagesFor(role, prompt.system, input);
+      let calls = 0;
+      /** Why the model before could not be reached. */
+      let unavailable: AiGatewayError | undefined;
 
-      // An unusable answer is asked for once more, then reported. It is never returned.
-      for (let attempt = 0; attempt < 2; attempt++) {
-        // Here, next to the send, so that switching it on also stops the second try. If the
-        // setting cannot be read, its error ends the call: when in doubt, nothing is sent.
-        if (await settings.get("offlineMode")) {
-          throw new AiGatewayError("offline", "Offline mode is on, so nothing was sent");
-        }
-        signal?.throwIfAborted();
-        const at = now();
-        const log = async (usage?: OpenAI.CompletionUsage) => {
-          try {
-            await callLog.add({
-              at: at.toISOString(),
-              role,
-              model,
-              promptVersion: prompt.version,
-              promptTokens: count(usage?.prompt_tokens),
-              completionTokens: count(usage?.completion_tokens),
-              latencyMs: Math.max(0, now().getTime() - at.getTime()),
-            });
-          } catch {
-            // The answer is already paid for; a full disk must not throw it away.
-            console.warn("The AI call could not be written to the log");
-          }
+      for (const { model, params } of admitted) {
+        if (calls >= MAX_CALLS) break;
+        // What the evals sent: the score holds for these settings only.
+        const request = {
+          model,
+          messages,
+          max_tokens: MAX_TOKENS[role],
+          temperature: 0,
+          response_format: { type: "json_object" as const },
+          ...params,
+        };
+        // The most this request can use, which is also what is counted when the provider does not say.
+        const worst = {
+          model,
+          promptTokens: estimateTokens(JSON.stringify(request.messages)),
+          completionTokens: request.max_tokens,
         };
 
-        let completion: OpenAI.ChatCompletion | undefined;
         try {
-          completion = await client.chat.completions.create(request, { signal });
+          // An unusable answer is asked for once more, then reported. It is never returned.
+          for (let attempt = 0; attempt < 2 && calls < MAX_CALLS; attempt++) {
+            // Here, next to the send, so that switching it on also stops the second try. If the
+            // setting cannot be read, its error ends the call: when in doubt, nothing is sent.
+            if (await settings.get("offlineMode")) {
+              throw new AiGatewayError("offline", "Offline mode is on, so nothing was sent");
+            }
+            signal?.throwIfAborted();
+            const at = clock.now();
+            const logged = await budget.reserve(at, worst);
+            if (!logged) {
+              throw new AiGatewayError("budget-exceeded", "Today's limit for AI requests is reached");
+            }
+            if (signal?.aborted) {
+              logged();
+              signal.throwIfAborted();
+            }
+            calls++;
+            const log = async (used: { promptTokens: number; completionTokens: number }) => {
+              try {
+                await callLog.add({
+                  at: at.toISOString(),
+                  role,
+                  model,
+                  promptVersion: prompt.version,
+                  promptTokens: used.promptTokens,
+                  completionTokens: used.completionTokens,
+                  latencyMs: Math.max(0, clock.now().getTime() - at.getTime()),
+                });
+                logged();
+              } catch {
+                // The answer is already paid for; a full disk must not throw it away. What it
+                // used stays set aside until the app closes.
+                console.warn("The AI call could not be written to the log");
+              }
+            };
+
+            let completion: OpenAI.ChatCompletion | undefined;
+            try {
+              completion = await client.chat.completions.create(request, { signal });
+            } catch (error) {
+              const cause = error instanceof APIConnectionError ? error.cause : undefined;
+              const failure = cause instanceof AiGatewayError ? cause : undefined;
+              // Without a key or provider nothing was sent, so there is no call to record.
+              if (failure?.kind === "no-key") logged();
+              else await log(refused(failure) ? NOTHING : worst);
+              signal?.throwIfAborted();
+              if (failure) throw failure;
+              if (error instanceof APIConnectionError) throw new AiGatewayError("network");
+              // Otherwise a reply arrived that the client could not read.
+              continue;
+            }
+            const usage = completion?.usage;
+            const counted = count(usage?.prompt_tokens) + count(usage?.completion_tokens) > 0;
+            await log(
+              counted
+                ? { promptTokens: count(usage?.prompt_tokens), completionTokens: count(usage?.completion_tokens) }
+                : worst,
+            );
+            signal?.throwIfAborted();
+            const content = completion?.choices?.[0]?.message?.content;
+            const output = typeof content === "string" ? readOutput(role, content, input) : undefined;
+            if (output) return { output, model, promptVersion: prompt.version };
+          }
         } catch (error) {
-          const cause = error instanceof APIConnectionError ? error.cause : undefined;
-          const failure = cause instanceof AiGatewayError ? cause : undefined;
-          // Without a key or provider nothing was sent, so there is no call to record.
-          if (failure?.kind !== "no-key") await log();
-          signal?.throwIfAborted();
-          if (failure) throw failure;
-          if (error instanceof APIConnectionError) throw new AiGatewayError("network");
-          // Otherwise a reply arrived that the client could not read.
+          if (!(error instanceof AiGatewayError && movesOn(error))) throw error;
+          unavailable = error;
           continue;
         }
-        await log(completion?.usage);
-        signal?.throwIfAborted();
-        const content = completion?.choices?.[0]?.message?.content;
-        const output = typeof content === "string" ? readOutput(role, content, input) : undefined;
-        if (output) return { output, model, promptVersion: prompt.version };
+        throw new InvalidOutput(role);
       }
-      throw new InvalidOutput(role);
+      // Every admitted model was rate limited or out: "try later" or "needs a connection".
+      throw unavailable ?? new InvalidOutput(role);
     },
   };
 }
