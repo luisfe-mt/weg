@@ -608,7 +608,7 @@ describe("an adjective card", () => {
   // A new word here is a decision: it is right as it stands and in no other form.
   it("has these cards in curriculum/ whose word takes no ending", () => {
     const without = cards.filter((item) => adjectiveForms(item).length === 0).map((item) => item.lemma);
-    expect(without.sort()).toEqual(["egal", "keinerlei", "okay", "super"]);
+    expect(without.sort()).toEqual(["allerlei", "egal", "keinerlei", "okay", "super"]);
   });
 
   // Without an article these count as the other word, not as a form of the card.
