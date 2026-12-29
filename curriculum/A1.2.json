@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 2,
   "cefrLevel": "A1",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 55,
   "summary": {
@@ -234,14 +234,15 @@
     }
   ],
   "gaps": [
-    "Vocabulary band holds the core 304 lemmas; about 136 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds 436 items. Six lemmas of the last addition list are left out on purpose: letzte (an adjective before a noun needs endings not taught here; letzte Woche is taught as a phrase), Niederschlag and Wohnraum (report and office language), pfeifen, Zirkus and Puppe (little use for a student at this level).",
     "171 of the 200 lemmas of the frequency window 201-400 are included (85.5%). Left out: no learner words (S, A, Tage); structures taught later (weil, ob, während, zwar, davon, darauf, deshalb, danach, daher, dadurch, dennoch, folgen, legen, freuen, befinden, dritte, solcher); words that are almost only attributive or news language above A1 (besondere, kommend, gesamt, zahlreich, geplant, entsprechend, Einsatz, Entwicklung). Informationen (rank 311) is taught as the item Information (rank 999), so the checker counts Informationen as missing.",
     "About 60 everyday words are in this band because the texts use them and A1.1 could not be read while writing (kaufen, kochen, trinken, essen, Kaffee, Tee, Wasser, Brot, Milch, Tisch, Wohnung, wohnen, Kurs, Uni, lernen, verstehen, morgen, Abend, gern, leider, the numbers sieben to zwanzig, Hallo, danke, nein and others in the last vocabulary part). The duplicate pass must drop the ones A1.1 also teaches. In the other direction, check-coverage now reports about 70 items of A2.1 and A2.2 as already taught here (for example Praxis, Fieber, Krankenkasse, Arzt, Bahn, Wetter, WG, Mitbewohner); A1.2 keeps them because the A2.2 brief lists several of them for A1.2 and the gate role-play needs them.",
     "Assumed taught in A1.1 and not added here (the checker still lists them): bisschen, Spanisch, Adresse, halb, holen, dein, Bruder, Telefon, Pass, Test, Student, Eltern, Schwester, Vater, Oma, Wort, Satz, Übung, Obst, Käse, Bibliothek and a few one-off words in single vocabulary examples (backen, erzählen, Reise, prüfen, Einkauf, privat, per, Pflanze, Internet, Fahrt, Garten, Schwimmbad, Marktplatz, Gitarre, schlimm, nett, Super).",
     "Grammar-order decisions a reviewer should confirm: dative pronouns are A2.1, so the spec never uses Wie geht es Ihnen, Das tut mir leid, mit mir or Können Sie mir helfen; nichts is taught as a word although A2.1 g-indefinite-pronouns covers it; sondern is taught inside g-conjunctions-und-aber-oder-denn; es gibt is introduced in g-accusative-definite; seit, vor and nach as time prepositions (A2.1) are avoided, so learners cannot yet say since when they are ill; adjectives before nouns appear only in the phrase items nächste Woche, letzte Woche, Gute Besserung, Liebe Grüße and Vielen Dank, and in Viel Erfolg and Viel Glück.",
     "Gate anchors are written, not human-rated: all 24 samples need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them.",
     "No IPA is given for any vocabulary item.",
-    "Plural choices to confirm: months and uncountable nouns have plural null; Möbel, Kosten, Leute and the three -schmerzen nouns are plural-only items; Mal is given the plural Male; Park is given Parks; Lust keeps the list plural Lüste, which learners will hardly need."
+    "Plural choices to confirm: months and uncountable nouns have plural null; Möbel, Kosten, Leute and the three -schmerzen nouns are plural-only items; Mal is given the plural Male; Park is given Parks; Lust keeps the list plural Lüste, which learners will hardly need. Schmuck, Straßenverkehr, Nebel, Sahne, Honig, Sekt, Mehl, Blutdruck, Pfeffer and Donner have plural null; Pommes is plural-only.",
+    "The 132 cards of the last addition (glosses and examples) were written by an AI and checked against data/lemma/ only; no German teacher has checked them."
   ],
   "id": "A1.2",
   "grammar": [
@@ -10390,6 +10391,3418 @@
         "en": "The café is on the corner.",
         "es": "El café está en la esquina."
       }
+    },
+    {
+      "id": "v-tauchen",
+      "lemma": "tauchen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "taucht",
+        "praeteritum3sg": "tauchte",
+        "partizip2": "getaucht",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "to dive"
+        ],
+        "es": [
+          "bucear"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer tauche ich gern im See.",
+        "en": "In summer I like diving in the lake.",
+        "es": "En verano me gusta bucear en el lago."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 1940
+    },
+    {
+      "id": "v-chor",
+      "lemma": "Chor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Chöre",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "choir"
+        ],
+        "es": [
+          "coro"
+        ]
+      },
+      "example": {
+        "de": "Am Dienstag habe ich Chor an der Uni.",
+        "en": "On Tuesday I have choir at university.",
+        "es": "El martes tengo coro en la universidad."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 2827
+    },
+    {
+      "id": "v-topf",
+      "lemma": "Topf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Töpfe",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "pot",
+          "saucepan"
+        ],
+        "es": [
+          "olla"
+        ]
+      },
+      "example": {
+        "de": "Die Suppe ist im Topf.",
+        "en": "The soup is in the pot.",
+        "es": "La sopa está en la olla."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4311
+    },
+    {
+      "id": "v-feuerwerk",
+      "lemma": "Feuerwerk",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Feuerwerke",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "fireworks"
+        ],
+        "es": [
+          "fuegos artificiales"
+        ]
+      },
+      "example": {
+        "de": "Am Samstag gibt es ein Feuerwerk im Park.",
+        "en": "On Saturday there are fireworks in the park.",
+        "es": "El sábado hay fuegos artificiales en el parque."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4315
+    },
+    {
+      "id": "v-nass",
+      "lemma": "nass",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "wet"
+        ],
+        "es": [
+          "mojado"
+        ]
+      },
+      "example": {
+        "de": "Es regnet, und meine Jacke ist ganz nass.",
+        "en": "It is raining, and my jacket is completely wet.",
+        "es": "Está lloviendo y mi chaqueta está toda mojada."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4399
+    },
+    {
+      "id": "v-grau",
+      "lemma": "grau",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "grey"
+        ],
+        "es": [
+          "gris"
+        ]
+      },
+      "example": {
+        "de": "Heute ist alles grau, und es regnet.",
+        "en": "Everything is grey today, and it is raining.",
+        "es": "Hoy está todo gris y llueve."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4407
+    },
+    {
+      "id": "v-zutat",
+      "lemma": "Zutat",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zutaten",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "ingredient"
+        ],
+        "es": [
+          "ingrediente"
+        ]
+      },
+      "example": {
+        "de": "Für die Suppe brauche ich nur drei Zutaten.",
+        "en": "I only need three ingredients for the soup.",
+        "es": "Para la sopa solo necesito tres ingredientes."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4425
+    },
+    {
+      "id": "v-strassenverkehr",
+      "lemma": "Straßenverkehr",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "road traffic"
+        ],
+        "es": [
+          "tráfico",
+          "tránsito"
+        ]
+      },
+      "example": {
+        "de": "Im Straßenverkehr muss man gut sehen und hören.",
+        "en": "In road traffic you have to see and hear well.",
+        "es": "En el tráfico hay que ver y oír bien."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4548
+    },
+    {
+      "id": "v-basteln",
+      "lemma": "basteln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bastelt",
+        "praeteritum3sg": "bastelte",
+        "partizip2": "gebastelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "to make things by hand",
+          "to do crafts"
+        ],
+        "es": [
+          "hacer manualidades"
+        ]
+      },
+      "example": {
+        "de": "Am Sonntag basteln wir zusammen ein Geschenk für Oma.",
+        "en": "On Sunday we are making a present for Grandma together.",
+        "es": "El domingo hacemos juntos un regalo para la abuela."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4602
+    },
+    {
+      "id": "v-s-bahn",
+      "lemma": "S-Bahn",
+      "pos": "noun",
+      "article": "die",
+      "plural": "S-Bahnen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "suburban train",
+          "city railway"
+        ],
+        "es": [
+          "tren de cercanías",
+          "tren suburbano"
+        ]
+      },
+      "example": {
+        "de": "Ich fahre mit der S-Bahn zur Uni.",
+        "en": "I go to university by suburban train.",
+        "es": "Voy a la universidad en tren de cercanías."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4732
+    },
+    {
+      "id": "v-gehweg",
+      "lemma": "Gehweg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gehwege",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "pavement",
+          "sidewalk"
+        ],
+        "es": [
+          "acera",
+          "banqueta"
+        ]
+      },
+      "example": {
+        "de": "Hier dürfen Sie nicht auf dem Gehweg parken.",
+        "en": "You must not park on the pavement here.",
+        "es": "Aquí no puede aparcar en la acera."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4749
+    },
+    {
+      "id": "v-wunde",
+      "lemma": "Wunde",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wunden",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "wound"
+        ],
+        "es": [
+          "herida"
+        ]
+      },
+      "example": {
+        "de": "Die Wunde am Bein tut noch weh.",
+        "en": "The wound on my leg still hurts.",
+        "es": "La herida de la pierna todavía me duele."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4759
+    },
+    {
+      "id": "v-lippe",
+      "lemma": "Lippe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Lippen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "lip"
+        ],
+        "es": [
+          "labio"
+        ]
+      },
+      "example": {
+        "de": "Meine Lippen sind ganz blau, denn es ist so kalt.",
+        "en": "My lips are completely blue because it is so cold.",
+        "es": "Tengo los labios morados porque hace mucho frío."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4780
+    },
+    {
+      "id": "v-schmuck",
+      "lemma": "Schmuck",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "jewellery"
+        ],
+        "es": [
+          "joyas"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Flohmarkt kann man Schmuck kaufen.",
+        "en": "You can buy jewellery at the flea market.",
+        "es": "En el mercadillo se pueden comprar joyas."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4790
+    },
+    {
+      "id": "v-huebsch",
+      "lemma": "hübsch",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "pretty"
+        ],
+        "es": [
+          "bonito",
+          "lindo"
+        ]
+      },
+      "example": {
+        "de": "Dein Kleid ist wirklich hübsch.",
+        "en": "Your dress is really pretty.",
+        "es": "Tu vestido es muy bonito."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4875
+    },
+    {
+      "id": "v-kartoffel",
+      "lemma": "Kartoffel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kartoffeln",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "potato"
+        ],
+        "es": [
+          "papa",
+          "patata"
+        ]
+      },
+      "example": {
+        "de": "Heute gibt es Fleisch mit Kartoffeln.",
+        "en": "Today there is meat with potatoes.",
+        "es": "Hoy hay carne con papas."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4891
+    },
+    {
+      "id": "v-brille",
+      "lemma": "Brille",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Brillen",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "glasses",
+          "spectacles"
+        ],
+        "es": [
+          "lentes",
+          "gafas"
+        ]
+      },
+      "example": {
+        "de": "Ohne meine Brille kann ich nicht lesen.",
+        "en": "I cannot read without my glasses.",
+        "es": "Sin mis lentes no puedo leer."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4904
+    },
+    {
+      "id": "v-haustuer",
+      "lemma": "Haustür",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Haustüren",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "front door (of a house)"
+        ],
+        "es": [
+          "puerta de entrada (de la casa)",
+          "puerta de la calle"
+        ]
+      },
+      "example": {
+        "de": "Der Schlüssel für die Haustür ist in meiner Tasche.",
+        "en": "The key for the front door is in my bag.",
+        "es": "La llave de la puerta de entrada está en mi bolso."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4929
+    },
+    {
+      "id": "v-knie",
+      "lemma": "Knie",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Knie",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "knee"
+        ],
+        "es": [
+          "rodilla"
+        ]
+      },
+      "example": {
+        "de": "Mein Knie tut weh, ich kann heute nicht laufen.",
+        "en": "My knee hurts; I cannot run today.",
+        "es": "Me duele la rodilla; hoy no puedo correr."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4942
+    },
+    {
+      "id": "v-sportplatz",
+      "lemma": "Sportplatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sportplätze",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "sports field"
+        ],
+        "es": [
+          "campo deportivo",
+          "cancha"
+        ]
+      },
+      "example": {
+        "de": "Wir spielen am Samstag auf dem Sportplatz Fußball.",
+        "en": "We play football on the sports field on Saturday.",
+        "es": "El sábado jugamos fútbol en la cancha."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4963
+    },
+    {
+      "id": "v-hauptstrasse",
+      "lemma": "Hauptstraße",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Hauptstraßen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "main street"
+        ],
+        "es": [
+          "calle principal"
+        ]
+      },
+      "example": {
+        "de": "Die Apotheke ist in der Hauptstraße.",
+        "en": "The pharmacy is on the main street.",
+        "es": "La farmacia está en la calle principal."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4975
+    },
+    {
+      "id": "v-umleitung",
+      "lemma": "Umleitung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Umleitungen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "diversion",
+          "detour"
+        ],
+        "es": [
+          "desvío"
+        ]
+      },
+      "example": {
+        "de": "Heute gibt es eine Umleitung, und der Bus kommt später.",
+        "en": "There is a diversion today, and the bus is coming later.",
+        "es": "Hoy hay un desvío y el autobús llega más tarde."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4979
+    },
+    {
+      "id": "v-nebel",
+      "lemma": "Nebel",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "fog"
+        ],
+        "es": [
+          "niebla"
+        ]
+      },
+      "example": {
+        "de": "Am Morgen gibt es oft Nebel am See.",
+        "en": "In the morning there is often fog by the lake.",
+        "es": "Por la mañana suele haber niebla junto al lago."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 4987
+    },
+    {
+      "id": "v-gitarre",
+      "lemma": "Gitarre",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gitarren",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "guitar"
+        ],
+        "es": [
+          "guitarra"
+        ]
+      },
+      "example": {
+        "de": "Lena spielt am Abend Gitarre.",
+        "en": "Lena plays the guitar in the evening.",
+        "es": "Lena toca la guitarra por la noche."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5012
+    },
+    {
+      "id": "v-schlank",
+      "lemma": "schlank",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "slim"
+        ],
+        "es": [
+          "delgado",
+          "esbelto"
+        ]
+      },
+      "example": {
+        "de": "Mein Bruder ist groß und schlank.",
+        "en": "My brother is tall and slim.",
+        "es": "Mi hermano es alto y delgado."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5030
+    },
+    {
+      "id": "v-brunnen",
+      "lemma": "Brunnen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Brunnen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "fountain",
+          "well"
+        ],
+        "es": [
+          "fuente",
+          "pozo"
+        ]
+      },
+      "example": {
+        "de": "Paul wartet um drei am Brunnen.",
+        "en": "Paul is waiting at the fountain at three.",
+        "es": "Paul espera a las tres junto a la fuente."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5040
+    },
+    {
+      "id": "v-rucksack",
+      "lemma": "Rucksack",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rucksäcke",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "backpack",
+          "rucksack"
+        ],
+        "es": [
+          "mochila"
+        ]
+      },
+      "example": {
+        "de": "Mein Laptop ist im Rucksack.",
+        "en": "My laptop is in the backpack.",
+        "es": "Mi laptop está en la mochila."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5171
+    },
+    {
+      "id": "v-knochen",
+      "lemma": "Knochen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Knochen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "bone"
+        ],
+        "es": [
+          "hueso"
+        ]
+      },
+      "example": {
+        "de": "Milch ist gut für die Knochen.",
+        "en": "Milk is good for the bones.",
+        "es": "La leche es buena para los huesos."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5195
+    },
+    {
+      "id": "v-pilz",
+      "lemma": "Pilz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Pilze",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "mushroom"
+        ],
+        "es": [
+          "hongo",
+          "champiñón"
+        ]
+      },
+      "example": {
+        "de": "Ich nehme die Pizza mit Pilzen.",
+        "en": "I will have the pizza with mushrooms.",
+        "es": "Voy a pedir la pizza con champiñones."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5258
+    },
+    {
+      "id": "v-kiste",
+      "lemma": "Kiste",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kisten",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "crate",
+          "box"
+        ],
+        "es": [
+          "caja",
+          "cajón"
+        ]
+      },
+      "example": {
+        "de": "Die Flaschen sind in der Kiste.",
+        "en": "The bottles are in the crate.",
+        "es": "Las botellas están en la caja."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5411
+    },
+    {
+      "id": "v-dusche",
+      "lemma": "Dusche",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Duschen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "shower"
+        ],
+        "es": [
+          "ducha",
+          "regadera"
+        ]
+      },
+      "example": {
+        "de": "Die Dusche in der WG ist kaputt.",
+        "en": "The shower in the shared flat is broken.",
+        "es": "La ducha del piso compartido está rota."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5440
+    },
+    {
+      "id": "v-mahlzeit",
+      "lemma": "Mahlzeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mahlzeiten",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "meal"
+        ],
+        "es": [
+          "comida (desayuno, almuerzo o cena)"
+        ]
+      },
+      "example": {
+        "de": "Ich esse drei Mahlzeiten am Tag.",
+        "en": "I eat three meals a day.",
+        "es": "Hago tres comidas al día."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5536
+    },
+    {
+      "id": "v-teig",
+      "lemma": "Teig",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Teige",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "dough",
+          "batter"
+        ],
+        "es": [
+          "masa"
+        ]
+      },
+      "example": {
+        "de": "Der Teig für die Pizza ist fertig.",
+        "en": "The pizza dough is ready.",
+        "es": "La masa de la pizza está lista."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5552
+    },
+    {
+      "id": "v-weich",
+      "lemma": "weich",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "soft"
+        ],
+        "es": [
+          "suave",
+          "blando"
+        ]
+      },
+      "example": {
+        "de": "Das Bett ist schön weich.",
+        "en": "The bed is nice and soft.",
+        "es": "La cama es muy blanda."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5563
+    },
+    {
+      "id": "v-abbiegen",
+      "lemma": "abbiegen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "biegt ab",
+        "praeteritum3sg": "bog ab",
+        "partizip2": "abgebogen",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "to turn (off)"
+        ],
+        "es": [
+          "doblar",
+          "girar"
+        ]
+      },
+      "example": {
+        "de": "Biegen Sie an der Ampel links ab.",
+        "en": "Turn left at the traffic lights.",
+        "es": "Doble a la izquierda en el semáforo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5599
+    },
+    {
+      "id": "v-aufzug",
+      "lemma": "Aufzug",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Aufzüge",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "lift",
+          "elevator"
+        ],
+        "es": [
+          "ascensor",
+          "elevador"
+        ]
+      },
+      "example": {
+        "de": "Der Aufzug ist heute kaputt.",
+        "en": "The lift is out of order today.",
+        "es": "El ascensor está averiado hoy."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5648
+    },
+    {
+      "id": "v-ofen",
+      "lemma": "Ofen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Öfen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "oven",
+          "stove (for heating)"
+        ],
+        "es": [
+          "horno",
+          "estufa (de calefacción)"
+        ]
+      },
+      "example": {
+        "de": "Die Pizza ist noch im Ofen.",
+        "en": "The pizza is still in the oven.",
+        "es": "La pizza todavía está en el horno."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5675
+    },
+    {
+      "id": "v-bauernhof",
+      "lemma": "Bauernhof",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bauernhöfe",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "farm"
+        ],
+        "es": [
+          "granja"
+        ]
+      },
+      "example": {
+        "de": "Am Sonntag besuchen wir einen Bauernhof.",
+        "en": "On Sunday we are visiting a farm.",
+        "es": "El domingo visitamos una granja."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5683
+    },
+    {
+      "id": "v-schlafzimmer",
+      "lemma": "Schlafzimmer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schlafzimmer",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "bedroom"
+        ],
+        "es": [
+          "dormitorio",
+          "recámara"
+        ]
+      },
+      "example": {
+        "de": "Das Schlafzimmer ist klein, aber gemütlich.",
+        "en": "The bedroom is small but cosy.",
+        "es": "El dormitorio es pequeño pero acogedor."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5709
+    },
+    {
+      "id": "v-sporthalle",
+      "lemma": "Sporthalle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sporthallen",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "sports hall"
+        ],
+        "es": [
+          "polideportivo"
+        ]
+      },
+      "example": {
+        "de": "Im Winter spielen wir in der Sporthalle.",
+        "en": "In winter we play in the sports hall.",
+        "es": "En invierno jugamos en el polideportivo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5740
+    },
+    {
+      "id": "v-fahrplan",
+      "lemma": "Fahrplan",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fahrpläne",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "timetable (bus, train)"
+        ],
+        "es": [
+          "horario (de autobuses o trenes)"
+        ]
+      },
+      "example": {
+        "de": "Wann kommt der Bus? Der Fahrplan ist an der Haltestelle.",
+        "en": "When is the bus coming? The timetable is at the stop.",
+        "es": "¿Cuándo llega el autobús? El horario está en la parada."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5768
+    },
+    {
+      "id": "v-tropfen",
+      "lemma": "Tropfen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Tropfen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "drop"
+        ],
+        "es": [
+          "gota"
+        ]
+      },
+      "example": {
+        "de": "Nehmen Sie morgens und abends zehn Tropfen.",
+        "en": "Take ten drops in the morning and in the evening.",
+        "es": "Tome diez gotas por la mañana y por la noche."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5804
+    },
+    {
+      "id": "v-turnhalle",
+      "lemma": "Turnhalle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Turnhallen",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "gym (school hall)"
+        ],
+        "es": [
+          "gimnasio (de escuela)"
+        ]
+      },
+      "example": {
+        "de": "Die Turnhalle ist neben der Schule.",
+        "en": "The gym is next to the school.",
+        "es": "El gimnasio está al lado de la escuela."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5855
+    },
+    {
+      "id": "v-vorhang",
+      "lemma": "Vorhang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Vorhänge",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "curtain"
+        ],
+        "es": [
+          "cortina"
+        ]
+      },
+      "example": {
+        "de": "Die Vorhänge in meinem Zimmer sind blau.",
+        "en": "The curtains in my room are blue.",
+        "es": "Las cortinas de mi habitación son azules."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5870
+    },
+    {
+      "id": "v-innenhof",
+      "lemma": "Innenhof",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Innenhöfe",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "inner courtyard"
+        ],
+        "es": [
+          "patio interior"
+        ]
+      },
+      "example": {
+        "de": "Die Fahrräder stehen im Innenhof.",
+        "en": "The bikes are in the inner courtyard.",
+        "es": "Las bicicletas están en el patio interior."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5886
+    },
+    {
+      "id": "v-schokolade",
+      "lemma": "Schokolade",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schokoladen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "chocolate"
+        ],
+        "es": [
+          "chocolate"
+        ]
+      },
+      "example": {
+        "de": "Möchtest du ein Stück Schokolade?",
+        "en": "Would you like a piece of chocolate?",
+        "es": "¿Quieres un trozo de chocolate?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5889
+    },
+    {
+      "id": "v-gasthaus",
+      "lemma": "Gasthaus",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gasthäuser",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "inn",
+          "country pub"
+        ],
+        "es": [
+          "posada",
+          "mesón"
+        ]
+      },
+      "example": {
+        "de": "Am See gibt es ein Gasthaus, dort kann man gut essen.",
+        "en": "There is an inn by the lake; you can eat well there.",
+        "es": "Junto al lago hay una posada; allí se come bien."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5926
+    },
+    {
+      "id": "v-blitz",
+      "lemma": "Blitz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Blitze",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "lightning"
+        ],
+        "es": [
+          "rayo",
+          "relámpago"
+        ]
+      },
+      "example": {
+        "de": "Hast du den Blitz gesehen?",
+        "en": "Did you see the lightning?",
+        "es": "¿Viste el relámpago?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5996
+    },
+    {
+      "id": "v-anzug",
+      "lemma": "Anzug",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Anzüge",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "suit"
+        ],
+        "es": [
+          "traje"
+        ]
+      },
+      "example": {
+        "de": "Für die Party braucht Jonas keinen Anzug.",
+        "en": "Jonas does not need a suit for the party.",
+        "es": "Jonas no necesita traje para la fiesta."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6002
+    },
+    {
+      "id": "v-schwimmbad",
+      "lemma": "Schwimmbad",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schwimmbäder",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "swimming pool (public baths)"
+        ],
+        "es": [
+          "piscina",
+          "alberca"
+        ]
+      },
+      "example": {
+        "de": "Wir fahren mit dem Bus zum Schwimmbad.",
+        "en": "We are taking the bus to the swimming pool.",
+        "es": "Vamos a la piscina en autobús."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6110
+    },
+    {
+      "id": "v-daumen",
+      "lemma": "Daumen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Daumen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "thumb"
+        ],
+        "es": [
+          "pulgar"
+        ]
+      },
+      "example": {
+        "de": "Mein Daumen tut weh.",
+        "en": "My thumb hurts.",
+        "es": "Me duele el pulgar."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6136
+    },
+    {
+      "id": "v-klavier",
+      "lemma": "Klavier",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Klaviere",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "piano"
+        ],
+        "es": [
+          "piano"
+        ]
+      },
+      "example": {
+        "de": "Meine Schwester spielt gut Klavier.",
+        "en": "My sister plays the piano well.",
+        "es": "Mi hermana toca bien el piano."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6207
+    },
+    {
+      "id": "v-sitzplatz",
+      "lemma": "Sitzplatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sitzplätze",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "seat (in a train, bus or hall)"
+        ],
+        "es": [
+          "asiento"
+        ]
+      },
+      "example": {
+        "de": "Im Zug gibt es keinen Sitzplatz mehr.",
+        "en": "There are no seats left on the train.",
+        "es": "Ya no hay asientos en el tren."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6251
+    },
+    {
+      "id": "v-muskel",
+      "lemma": "Muskel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Muskeln",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "muscle"
+        ],
+        "es": [
+          "músculo"
+        ]
+      },
+      "example": {
+        "de": "Nach Hause gehe ich langsam, denn meine Muskeln tun weh.",
+        "en": "I am walking home slowly because my muscles ache.",
+        "es": "Vuelvo a casa despacio porque me duelen los músculos."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6421
+    },
+    {
+      "id": "v-reiten",
+      "lemma": "reiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "reitet",
+        "praeteritum3sg": "ritt",
+        "partizip2": "geritten",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "to ride (a horse)"
+        ],
+        "es": [
+          "montar a caballo"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Bauernhof kann man reiten.",
+        "en": "You can ride on the farm.",
+        "es": "En la granja se puede montar a caballo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6450
+    },
+    {
+      "id": "v-zunge",
+      "lemma": "Zunge",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zungen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "tongue"
+        ],
+        "es": [
+          "lengua"
+        ]
+      },
+      "example": {
+        "de": "Der Tee ist heiß, und jetzt tut meine Zunge weh.",
+        "en": "The tea is hot, and now my tongue hurts.",
+        "es": "El té está caliente y ahora me duele la lengua."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6467
+    },
+    {
+      "id": "v-hallenbad",
+      "lemma": "Hallenbad",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Hallenbäder",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "indoor swimming pool"
+        ],
+        "es": [
+          "piscina cubierta",
+          "alberca techada"
+        ]
+      },
+      "example": {
+        "de": "Im Winter schwimme ich im Hallenbad.",
+        "en": "In winter I swim in the indoor pool.",
+        "es": "En invierno nado en la piscina cubierta."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6734
+    },
+    {
+      "id": "v-disco",
+      "lemma": "Disco",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Discos",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "disco",
+          "club"
+        ],
+        "es": [
+          "discoteca",
+          "antro"
+        ]
+      },
+      "example": {
+        "de": "Am Freitag tanzen wir in der Disco.",
+        "en": "On Friday we are dancing at the club.",
+        "es": "El viernes bailamos en la discoteca."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6749
+    },
+    {
+      "id": "v-klatschen",
+      "lemma": "klatschen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "klatscht",
+        "praeteritum3sg": "klatschte",
+        "partizip2": "geklatscht",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "to clap"
+        ],
+        "es": [
+          "aplaudir"
+        ]
+      },
+      "example": {
+        "de": "Das Konzert ist zu Ende, und alle klatschen.",
+        "en": "The concert is over, and everyone is clapping.",
+        "es": "El concierto ha terminado y todos aplauden."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6763
+    },
+    {
+      "id": "v-bushaltestelle",
+      "lemma": "Bushaltestelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bushaltestellen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "bus stop"
+        ],
+        "es": [
+          "parada de autobús",
+          "paradero"
+        ]
+      },
+      "example": {
+        "de": "Die Bushaltestelle ist vor dem Supermarkt.",
+        "en": "The bus stop is in front of the supermarket.",
+        "es": "La parada de autobús está delante del supermercado."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6783
+    },
+    {
+      "id": "v-blond",
+      "lemma": "blond",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "blond"
+        ],
+        "es": [
+          "rubio",
+          "güero"
+        ]
+      },
+      "example": {
+        "de": "Meine Mitbewohnerin ist blond.",
+        "en": "My flatmate is blonde.",
+        "es": "Mi compañera de piso es rubia."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6840
+    },
+    {
+      "id": "v-magen",
+      "lemma": "Magen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Mägen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "stomach (organ)"
+        ],
+        "es": [
+          "estómago"
+        ]
+      },
+      "example": {
+        "de": "Die Tabletten sind nicht gut für den Magen.",
+        "en": "The tablets are not good for the stomach.",
+        "es": "Las pastillas no son buenas para el estómago."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6853
+    },
+    {
+      "id": "v-spielzeug",
+      "lemma": "Spielzeug",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Spielzeuge",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "toy",
+          "toys"
+        ],
+        "es": [
+          "juguete",
+          "juguetes"
+        ]
+      },
+      "example": {
+        "de": "Das Spielzeug von Paul liegt unter dem Tisch.",
+        "en": "Paul's toys are under the table.",
+        "es": "Los juguetes de Paul están debajo de la mesa."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6890
+    },
+    {
+      "id": "v-korb",
+      "lemma": "Korb",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Körbe",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "basket"
+        ],
+        "es": [
+          "canasta",
+          "cesta"
+        ]
+      },
+      "example": {
+        "de": "Das Brot ist im Korb.",
+        "en": "The bread is in the basket.",
+        "es": "El pan está en la canasta."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6899
+    },
+    {
+      "id": "v-gasse",
+      "lemma": "Gasse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gassen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "lane",
+          "alley"
+        ],
+        "es": [
+          "callejón"
+        ]
+      },
+      "example": {
+        "de": "Das Café ist in einer Gasse hinter dem Rathaus.",
+        "en": "The café is in a lane behind the town hall.",
+        "es": "El café está en un callejón detrás del ayuntamiento."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 6976
+    },
+    {
+      "id": "v-bewoelkt",
+      "lemma": "bewölkt",
+      "pos": "adjective",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "cloudy",
+          "overcast"
+        ],
+        "es": [
+          "nublado"
+        ]
+      },
+      "example": {
+        "de": "Heute ist es bewölkt, aber es regnet nicht.",
+        "en": "It is cloudy today, but it is not raining.",
+        "es": "Hoy está nublado, pero no llueve."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7019
+    },
+    {
+      "id": "v-apotheker",
+      "lemma": "Apotheker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Apotheker",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "pharmacist"
+        ],
+        "es": [
+          "farmacéutico"
+        ]
+      },
+      "example": {
+        "de": "Fragen Sie den Apotheker, er kann helfen.",
+        "en": "Ask the pharmacist; he can help.",
+        "es": "Pregunte al farmacéutico; él puede ayudar."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7053
+    },
+    {
+      "id": "v-portion",
+      "lemma": "Portion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Portionen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "portion",
+          "serving"
+        ],
+        "es": [
+          "porción",
+          "ración"
+        ]
+      },
+      "example": {
+        "de": "Ich nehme nur eine Portion Reis.",
+        "en": "I will only have one portion of rice.",
+        "es": "Voy a pedir solo una porción de arroz."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7192
+    },
+    {
+      "id": "v-schmerzen",
+      "lemma": "schmerzen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schmerzt",
+        "praeteritum3sg": "schmerzte",
+        "partizip2": "geschmerzt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "to ache"
+        ],
+        "es": [
+          "doler (de forma continua)"
+        ]
+      },
+      "example": {
+        "de": "Mein Rücken schmerzt, ich kann nicht lange sitzen.",
+        "en": "My back aches; I cannot sit for long.",
+        "es": "Me duele la espalda; no puedo estar mucho tiempo sentado."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7217
+    },
+    {
+      "id": "v-wuerfel",
+      "lemma": "Würfel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Würfel",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "dice",
+          "cube"
+        ],
+        "es": [
+          "dado",
+          "cubo"
+        ]
+      },
+      "example": {
+        "de": "Für das Spiel brauchen wir zwei Würfel.",
+        "en": "We need two dice for the game.",
+        "es": "Para el juego necesitamos dos dados."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7222
+    },
+    {
+      "id": "v-pfanne",
+      "lemma": "Pfanne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pfannen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "frying pan"
+        ],
+        "es": [
+          "sartén"
+        ]
+      },
+      "example": {
+        "de": "Die Eier sind schon in der Pfanne.",
+        "en": "The eggs are already in the pan.",
+        "es": "Los huevos ya están en la sartén."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7302
+    },
+    {
+      "id": "v-frost",
+      "lemma": "Frost",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fröste",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "frost (below zero)"
+        ],
+        "es": [
+          "helada"
+        ]
+      },
+      "example": {
+        "de": "In der Nacht gibt es Frost.",
+        "en": "There will be frost at night.",
+        "es": "Por la noche habrá heladas."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7372
+    },
+    {
+      "id": "v-tomate",
+      "lemma": "Tomate",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Tomaten",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "tomato"
+        ],
+        "es": [
+          "tomate",
+          "jitomate"
+        ]
+      },
+      "example": {
+        "de": "Ich kaufe ein Kilo Tomaten.",
+        "en": "I am buying a kilo of tomatoes.",
+        "es": "Compro un kilo de tomates."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7400
+    },
+    {
+      "id": "v-sahne",
+      "lemma": "Sahne",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "cream (dairy)"
+        ],
+        "es": [
+          "crema",
+          "nata"
+        ]
+      },
+      "example": {
+        "de": "Nimmst du den Kuchen mit Sahne?",
+        "en": "Are you having the cake with cream?",
+        "es": "¿Pides el pastel con crema?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7555
+    },
+    {
+      "id": "v-allergie",
+      "lemma": "Allergie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Allergien",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "allergy"
+        ],
+        "es": [
+          "alergia"
+        ]
+      },
+      "example": {
+        "de": "Ich habe eine Allergie gegen Nüsse.",
+        "en": "I have a nut allergy.",
+        "es": "Tengo alergia a las nueces."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7559
+    },
+    {
+      "id": "v-uhrzeit",
+      "lemma": "Uhrzeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Uhrzeiten",
+      "themes": [
+        "termine"
+      ],
+      "translations": {
+        "en": [
+          "time of day",
+          "clock time"
+        ],
+        "es": [
+          "hora"
+        ]
+      },
+      "example": {
+        "de": "Die Uhrzeit für den Termin steht im Kalender.",
+        "en": "The time of the appointment is in the calendar.",
+        "es": "La hora de la cita está en el calendario."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7569
+    },
+    {
+      "id": "v-biergarten",
+      "lemma": "Biergarten",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Biergärten",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "beer garden"
+        ],
+        "es": [
+          "cervecería al aire libre"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer sitzen wir oft im Biergarten.",
+        "en": "In summer we often sit in the beer garden.",
+        "es": "En verano solemos sentarnos en una cervecería al aire libre."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7671
+    },
+    {
+      "id": "v-honig",
+      "lemma": "Honig",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "honey"
+        ],
+        "es": [
+          "miel"
+        ]
+      },
+      "example": {
+        "de": "Ich trinke Tee mit Honig, denn mein Hals tut weh.",
+        "en": "I am drinking tea with honey because my throat hurts.",
+        "es": "Tomo té con miel porque me duele la garganta."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7678
+    },
+    {
+      "id": "v-tierpark",
+      "lemma": "Tierpark",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Tierparks",
+      "themes": [
+        "freizeit-verabredungen"
+      ],
+      "translations": {
+        "en": [
+          "wildlife park",
+          "small zoo"
+        ],
+        "es": [
+          "parque zoológico",
+          "parque de animales"
+        ]
+      },
+      "example": {
+        "de": "Am Wochenende besuchen wir den Tierpark.",
+        "en": "At the weekend we are visiting the wildlife park.",
+        "es": "El fin de semana visitamos el parque zoológico."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7785
+    },
+    {
+      "id": "v-schuessel",
+      "lemma": "Schüssel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schüsseln",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "bowl (large)",
+          "basin"
+        ],
+        "es": [
+          "fuente (para servir)",
+          "tazón"
+        ]
+      },
+      "example": {
+        "de": "Der Salat ist in der Schüssel.",
+        "en": "The salad is in the bowl.",
+        "es": "La ensalada está en el tazón."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7876
+    },
+    {
+      "id": "v-dose",
+      "lemma": "Dose",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Dosen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "can",
+          "tin"
+        ],
+        "es": [
+          "lata"
+        ]
+      },
+      "example": {
+        "de": "Ich habe nur eine Dose Suppe zu Hause.",
+        "en": "I only have one tin of soup at home.",
+        "es": "Solo tengo una lata de sopa en casa."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7943
+    },
+    {
+      "id": "v-mietwohnung",
+      "lemma": "Mietwohnung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mietwohnungen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "rented flat",
+          "rental apartment"
+        ],
+        "es": [
+          "apartamento de alquiler",
+          "departamento en renta"
+        ]
+      },
+      "example": {
+        "de": "Meine Eltern wohnen in einer Mietwohnung.",
+        "en": "My parents live in a rented flat.",
+        "es": "Mis padres viven en un apartamento de alquiler."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7967
+    },
+    {
+      "id": "v-herd",
+      "lemma": "Herd",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Herde",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "cooker",
+          "stove (for cooking)"
+        ],
+        "es": [
+          "estufa (de cocina)",
+          "cocina"
+        ]
+      },
+      "example": {
+        "de": "Der Topf ist schon auf dem Herd.",
+        "en": "The pot is already on the cooker.",
+        "es": "La olla ya está en la estufa."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7969
+    },
+    {
+      "id": "v-wurst",
+      "lemma": "Wurst",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Würste",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "sausage",
+          "cold cuts"
+        ],
+        "es": [
+          "salchicha",
+          "embutido"
+        ]
+      },
+      "example": {
+        "de": "Am Morgen esse ich Brot mit Wurst.",
+        "en": "In the morning I eat bread with cold sausage.",
+        "es": "Por la mañana como pan con embutido."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 7987
+    },
+    {
+      "id": "v-allee",
+      "lemma": "Allee",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Alleen",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "avenue (lined with trees)"
+        ],
+        "es": [
+          "alameda",
+          "avenida arbolada"
+        ]
+      },
+      "example": {
+        "de": "Wir gehen gern in der Allee spazieren.",
+        "en": "We like going for walks on the avenue.",
+        "es": "Nos gusta pasear por la alameda."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8017
+    },
+    {
+      "id": "v-erdbeere",
+      "lemma": "Erdbeere",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Erdbeeren",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "strawberry"
+        ],
+        "es": [
+          "fresa",
+          "frutilla"
+        ]
+      },
+      "example": {
+        "de": "Im Juni kaufen wir Erdbeeren auf dem Markt.",
+        "en": "In June we buy strawberries at the market.",
+        "es": "En junio compramos fresas en el mercado."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8043
+    },
+    {
+      "id": "v-badezimmer",
+      "lemma": "Badezimmer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Badezimmer",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "bathroom (room with bath or shower)"
+        ],
+        "es": [
+          "cuarto de baño"
+        ]
+      },
+      "example": {
+        "de": "Die WG hat nur ein Badezimmer.",
+        "en": "The shared flat has only one bathroom.",
+        "es": "El piso compartido solo tiene un cuarto de baño."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8069
+    },
+    {
+      "id": "v-lunge",
+      "lemma": "Lunge",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Lungen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "lung"
+        ],
+        "es": [
+          "pulmón"
+        ]
+      },
+      "example": {
+        "de": "Rauchen ist schlecht für die Lunge.",
+        "en": "Smoking is bad for the lungs.",
+        "es": "Fumar es malo para los pulmones."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8110
+    },
+    {
+      "id": "v-mehl",
+      "lemma": "Mehl",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "flour"
+        ],
+        "es": [
+          "harina"
+        ]
+      },
+      "example": {
+        "de": "Für den Kuchen brauche ich Mehl, Eier und Zucker.",
+        "en": "For the cake I need flour, eggs and sugar.",
+        "es": "Para el pastel necesito harina, huevos y azúcar."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8147
+    },
+    {
+      "id": "v-blutdruck",
+      "lemma": "Blutdruck",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "blood pressure"
+        ],
+        "es": [
+          "presión arterial"
+        ]
+      },
+      "example": {
+        "de": "Die Ärztin sagt, mein Blutdruck ist gut.",
+        "en": "The doctor says my blood pressure is good.",
+        "es": "La médica dice que mi presión está bien."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8238
+    },
+    {
+      "id": "v-zwiebel",
+      "lemma": "Zwiebel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zwiebeln",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "onion"
+        ],
+        "es": [
+          "cebolla"
+        ]
+      },
+      "example": {
+        "de": "Ich nehme den Salat ohne Zwiebeln.",
+        "en": "I will have the salad without onions.",
+        "es": "Voy a pedir la ensalada sin cebolla."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8450
+    },
+    {
+      "id": "v-sekt",
+      "lemma": "Sekt",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "sparkling wine"
+        ],
+        "es": [
+          "vino espumoso"
+        ]
+      },
+      "example": {
+        "de": "Auf der Party gibt es Sekt und Saft.",
+        "en": "There is sparkling wine and juice at the party.",
+        "es": "En la fiesta hay vino espumoso y jugo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8475
+    },
+    {
+      "id": "v-nuss",
+      "lemma": "Nuss",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Nüsse",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "nut"
+        ],
+        "es": [
+          "nuez",
+          "fruto seco"
+        ]
+      },
+      "example": {
+        "de": "Sind im Kuchen Nüsse?",
+        "en": "Are there nuts in the cake?",
+        "es": "¿El pastel tiene nueces?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8513
+    },
+    {
+      "id": "v-sonnenbrille",
+      "lemma": "Sonnenbrille",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sonnenbrillen",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "sunglasses"
+        ],
+        "es": [
+          "lentes de sol",
+          "gafas de sol"
+        ]
+      },
+      "example": {
+        "de": "Die Sonne scheint, wo ist meine Sonnenbrille?",
+        "en": "The sun is shining; where are my sunglasses?",
+        "es": "Hace sol, ¿dónde están mis lentes de sol?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8599
+    },
+    {
+      "id": "v-matratze",
+      "lemma": "Matratze",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Matratzen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "mattress"
+        ],
+        "es": [
+          "colchón"
+        ]
+      },
+      "example": {
+        "de": "Die Matratze in meinem Zimmer ist sehr weich.",
+        "en": "The mattress in my room is very soft.",
+        "es": "El colchón de mi habitación es muy blando."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8636
+    },
+    {
+      "id": "v-pfeffer",
+      "lemma": "Pfeffer",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "pepper (spice)"
+        ],
+        "es": [
+          "pimienta"
+        ]
+      },
+      "example": {
+        "de": "In der Suppe fehlt noch Pfeffer.",
+        "en": "The soup still needs pepper.",
+        "es": "A la sopa todavía le falta pimienta."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 8699
+    },
+    {
+      "id": "v-sessel",
+      "lemma": "Sessel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sessel",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "armchair"
+        ],
+        "es": [
+          "sillón"
+        ]
+      },
+      "example": {
+        "de": "Ich sitze gern im Sessel und lese.",
+        "en": "I like sitting in the armchair and reading.",
+        "es": "Me gusta sentarme en el sillón a leer."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9148
+    },
+    {
+      "id": "v-kinderzimmer",
+      "lemma": "Kinderzimmer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kinderzimmer",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "children's room"
+        ],
+        "es": [
+          "cuarto de los niños"
+        ]
+      },
+      "example": {
+        "de": "Das Kinderzimmer ist neben der Küche.",
+        "en": "The children's room is next to the kitchen.",
+        "es": "El cuarto de los niños está al lado de la cocina."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9261
+    },
+    {
+      "id": "v-orange",
+      "lemma": "orange",
+      "pos": "adjective",
+      "stem": null,
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "orange (colour)"
+        ],
+        "es": [
+          "naranja",
+          "anaranjado"
+        ]
+      },
+      "example": {
+        "de": "Mein Regenschirm ist orange.",
+        "en": "My umbrella is orange.",
+        "es": "Mi paraguas es naranja."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9270
+    },
+    {
+      "id": "v-abfahren",
+      "lemma": "abfahren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "fährt ab",
+        "praeteritum3sg": "fuhr ab",
+        "partizip2": "abgefahren",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "to depart",
+          "to leave (bus, train)"
+        ],
+        "es": [
+          "salir (un tren, un autobús)"
+        ]
+      },
+      "example": {
+        "de": "Der Zug fährt um zehn Uhr ab.",
+        "en": "The train leaves at ten o'clock.",
+        "es": "El tren sale a las diez."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9324
+    },
+    {
+      "id": "v-guertel",
+      "lemma": "Gürtel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gürtel",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "belt"
+        ],
+        "es": [
+          "cinturón"
+        ]
+      },
+      "example": {
+        "de": "Ich brauche einen Gürtel für die Hose.",
+        "en": "I need a belt for the trousers.",
+        "es": "Necesito un cinturón para el pantalón."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9545
+    },
+    {
+      "id": "v-stadtplan",
+      "lemma": "Stadtplan",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stadtpläne",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "city map"
+        ],
+        "es": [
+          "plano de la ciudad"
+        ]
+      },
+      "example": {
+        "de": "Hast du einen Stadtplan auf dem Handy?",
+        "en": "Do you have a city map on your phone?",
+        "es": "¿Tienes un plano de la ciudad en el celular?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9623
+    },
+    {
+      "id": "v-stiefel",
+      "lemma": "Stiefel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stiefel",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "boot"
+        ],
+        "es": [
+          "bota"
+        ]
+      },
+      "example": {
+        "de": "Im Winter trage ich Stiefel.",
+        "en": "In winter I wear boots.",
+        "es": "En invierno uso botas."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9725
+    },
+    {
+      "id": "v-socke",
+      "lemma": "Socke",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Socken",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "sock"
+        ],
+        "es": [
+          "calcetín",
+          "media"
+        ]
+      },
+      "example": {
+        "de": "Ich suche meine Socken.",
+        "en": "I am looking for my socks.",
+        "es": "Estoy buscando mis calcetines."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 9942
+    },
+    {
+      "id": "v-sosse",
+      "lemma": "Soße",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Soßen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "sauce",
+          "gravy"
+        ],
+        "es": [
+          "salsa"
+        ]
+      },
+      "example": {
+        "de": "Die Nudeln mit Soße sind lecker.",
+        "en": "The pasta with sauce is delicious.",
+        "es": "La pasta con salsa está muy rica."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10003
+    },
+    {
+      "id": "v-torte",
+      "lemma": "Torte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Torten",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "layer cake",
+          "gâteau"
+        ],
+        "es": [
+          "torta",
+          "tarta"
+        ]
+      },
+      "example": {
+        "de": "Die Torte für die Party ist fertig.",
+        "en": "The layer cake for the party is ready.",
+        "es": "La torta para la fiesta está lista."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10058
+    },
+    {
+      "id": "v-fussboden",
+      "lemma": "Fußboden",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fußböden",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "floor (of a room)"
+        ],
+        "es": [
+          "piso",
+          "suelo"
+        ]
+      },
+      "example": {
+        "de": "Meine Bücher liegen auf dem Fußboden.",
+        "en": "My books are lying on the floor.",
+        "es": "Mis libros están en el suelo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10067
+    },
+    {
+      "id": "v-kissen",
+      "lemma": "Kissen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kissen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "pillow",
+          "cushion"
+        ],
+        "es": [
+          "almohada",
+          "cojín"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Sofa liegen zwei Kissen.",
+        "en": "There are two cushions on the sofa.",
+        "es": "En el sofá hay dos cojines."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10130
+    },
+    {
+      "id": "v-backofen",
+      "lemma": "Backofen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Backöfen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "baking oven (in the kitchen)"
+        ],
+        "es": [
+          "horno (de cocina)"
+        ]
+      },
+      "example": {
+        "de": "Der Backofen in der Küche ist neu.",
+        "en": "The oven in the kitchen is new.",
+        "es": "El horno de la cocina es nuevo."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10155
+    },
+    {
+      "id": "v-pommes",
+      "lemma": "Pommes",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pommes",
+      "pluralOnly": true,
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "chips",
+          "French fries"
+        ],
+        "es": [
+          "papas fritas",
+          "patatas fritas"
+        ]
+      },
+      "example": {
+        "de": "Einmal Pommes, bitte!",
+        "en": "One portion of chips, please!",
+        "es": "¡Unas papas fritas, por favor!"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10192
+    },
+    {
+      "id": "v-badewanne",
+      "lemma": "Badewanne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Badewannen",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "bathtub"
+        ],
+        "es": [
+          "tina",
+          "bañera"
+        ]
+      },
+      "example": {
+        "de": "Unser Bad hat eine Dusche, aber keine Badewanne.",
+        "en": "Our bathroom has a shower but no bathtub.",
+        "es": "Nuestro baño tiene ducha, pero no tina."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10392
+    },
+    {
+      "id": "v-gabel",
+      "lemma": "Gabel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gabeln",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "fork"
+        ],
+        "es": [
+          "tenedor"
+        ]
+      },
+      "example": {
+        "de": "Entschuldigung, ich habe keine Gabel.",
+        "en": "Excuse me, I do not have a fork.",
+        "es": "Disculpe, no tengo tenedor."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10560
+    },
+    {
+      "id": "v-rosa",
+      "lemma": "rosa",
+      "pos": "adjective",
+      "stem": null,
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "pink"
+        ],
+        "es": [
+          "rosa",
+          "rosado"
+        ]
+      },
+      "example": {
+        "de": "Dein T-Shirt ist rosa.",
+        "en": "Your T-shirt is pink.",
+        "es": "Tu camiseta es rosa."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10656
+    },
+    {
+      "id": "v-garderobe",
+      "lemma": "Garderobe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Garderoben",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "coat rack",
+          "cloakroom"
+        ],
+        "es": [
+          "perchero",
+          "guardarropa"
+        ]
+      },
+      "example": {
+        "de": "Die Mäntel sind an der Garderobe.",
+        "en": "The coats are on the coat rack.",
+        "es": "Los abrigos están en el perchero."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 10907
+    },
+    {
+      "id": "v-bratwurst",
+      "lemma": "Bratwurst",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bratwürste",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "fried or grilled sausage"
+        ],
+        "es": [
+          "salchicha asada"
+        ]
+      },
+      "example": {
+        "de": "Ich möchte eine Bratwurst mit Brot.",
+        "en": "I would like a grilled sausage with bread.",
+        "es": "Quiero una salchicha asada con pan."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11166
+    },
+    {
+      "id": "v-schnitzel",
+      "lemma": "Schnitzel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schnitzel",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "schnitzel",
+          "breaded cutlet"
+        ],
+        "es": [
+          "milanesa",
+          "escalope"
+        ]
+      },
+      "example": {
+        "de": "In der Mensa gibt es heute Schnitzel.",
+        "en": "There is schnitzel at the canteen today.",
+        "es": "Hoy hay milanesa en el comedor."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11283
+    },
+    {
+      "id": "v-loeffel",
+      "lemma": "Löffel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Löffel",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "spoon"
+        ],
+        "es": [
+          "cuchara"
+        ]
+      },
+      "example": {
+        "de": "Für die Suppe brauchst du einen Löffel.",
+        "en": "You need a spoon for the soup.",
+        "es": "Para la sopa necesitas una cuchara."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11515
+    },
+    {
+      "id": "v-gurke",
+      "lemma": "Gurke",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gurken",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "cucumber"
+        ],
+        "es": [
+          "pepino"
+        ]
+      },
+      "example": {
+        "de": "Im Salat sind Tomaten und Gurken.",
+        "en": "There are tomatoes and cucumbers in the salad.",
+        "es": "La ensalada lleva tomate y pepino."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11553
+    },
+    {
+      "id": "v-zeh",
+      "lemma": "Zeh",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zehen",
+      "themes": [
+        "koerper-apotheke"
+      ],
+      "translations": {
+        "en": [
+          "toe"
+        ],
+        "es": [
+          "dedo del pie"
+        ]
+      },
+      "example": {
+        "de": "Die Schuhe sind zu klein, und meine Zehen tun weh.",
+        "en": "The shoes are too small, and my toes hurt.",
+        "es": "Los zapatos me quedan chicos y me duelen los dedos de los pies."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11887
+    },
+    {
+      "id": "v-dachboden",
+      "lemma": "Dachboden",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Dachböden",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "attic",
+          "loft"
+        ],
+        "es": [
+          "desván",
+          "ático"
+        ]
+      },
+      "example": {
+        "de": "Die Möbel von Oma stehen auf dem Dachboden.",
+        "en": "Grandma's furniture is in the attic.",
+        "es": "Los muebles de la abuela están en el desván."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 11973
+    },
+    {
+      "id": "v-heizkoerper",
+      "lemma": "Heizkörper",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Heizkörper",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "radiator"
+        ],
+        "es": [
+          "radiador"
+        ]
+      },
+      "example": {
+        "de": "Der Heizkörper ist kalt, und das Zimmer auch.",
+        "en": "The radiator is cold, and so is the room.",
+        "es": "El radiador está frío y la habitación también."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 12030
+    },
+    {
+      "id": "v-turnschuh",
+      "lemma": "Turnschuh",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Turnschuhe",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "trainer",
+          "sneaker"
+        ],
+        "es": [
+          "tenis",
+          "zapatilla deportiva"
+        ]
+      },
+      "example": {
+        "de": "Für den Sport brauche ich Turnschuhe.",
+        "en": "I need trainers for sport.",
+        "es": "Para hacer deporte necesito tenis."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 12106
+    },
+    {
+      "id": "v-kleiderschrank",
+      "lemma": "Kleiderschrank",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kleiderschränke",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "wardrobe (for clothes)"
+        ],
+        "es": [
+          "ropero"
+        ]
+      },
+      "example": {
+        "de": "Meine Jacke ist im Kleiderschrank.",
+        "en": "My jacket is in the wardrobe.",
+        "es": "Mi chaqueta está en el ropero."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 12826
+    },
+    {
+      "id": "v-zitrone",
+      "lemma": "Zitrone",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zitronen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "lemon"
+        ],
+        "es": [
+          "limón"
+        ]
+      },
+      "example": {
+        "de": "Ich möchte ein Wasser mit Zitrone, bitte.",
+        "en": "I would like a water with lemon, please.",
+        "es": "Quisiera un agua con limón, por favor."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 12868
+    },
+    {
+      "id": "v-waschbecken",
+      "lemma": "Waschbecken",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Waschbecken",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "washbasin"
+        ],
+        "es": [
+          "lavabo",
+          "lavamanos"
+        ]
+      },
+      "example": {
+        "de": "Das Waschbecken ist voll Wasser.",
+        "en": "The washbasin is full of water.",
+        "es": "El lavabo está lleno de agua."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 13066
+    },
+    {
+      "id": "v-wasserhahn",
+      "lemma": "Wasserhahn",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wasserhähne",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "tap",
+          "faucet"
+        ],
+        "es": [
+          "llave del agua",
+          "grifo"
+        ]
+      },
+      "example": {
+        "de": "Der Wasserhahn in der Küche ist kaputt.",
+        "en": "The kitchen tap is broken.",
+        "es": "La llave del agua de la cocina está rota."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 13316
+    },
+    {
+      "id": "v-birne",
+      "lemma": "Birne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Birnen",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "pear"
+        ],
+        "es": [
+          "pera"
+        ]
+      },
+      "example": {
+        "de": "Möchtest du einen Apfel oder eine Birne?",
+        "en": "Would you like an apple or a pear?",
+        "es": "¿Quieres una manzana o una pera?"
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 13385
+    },
+    {
+      "id": "v-arbeitszimmer",
+      "lemma": "Arbeitszimmer",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Arbeitszimmer",
+      "themes": [
+        "wohnung-moebel"
+      ],
+      "translations": {
+        "en": [
+          "study (room)"
+        ],
+        "es": [
+          "estudio (habitación)"
+        ]
+      },
+      "example": {
+        "de": "Der Professor ist in seinem Arbeitszimmer.",
+        "en": "The professor is in his study.",
+        "es": "El profesor está en su estudio."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 14091
+    },
+    {
+      "id": "v-cola",
+      "lemma": "Cola",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Colas",
+      "themes": [
+        "restaurant-cafe"
+      ],
+      "translations": {
+        "en": [
+          "cola"
+        ],
+        "es": [
+          "refresco de cola"
+        ]
+      },
+      "example": {
+        "de": "Eine Cola und ein Wasser, bitte.",
+        "en": "A cola and a water, please.",
+        "es": "Un refresco de cola y un agua, por favor."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 14533
+    },
+    {
+      "id": "v-bluse",
+      "lemma": "Bluse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Blusen",
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "blouse"
+        ],
+        "es": [
+          "blusa"
+        ]
+      },
+      "example": {
+        "de": "Die Bluse ist schön, aber zu teuer.",
+        "en": "The blouse is nice but too expensive.",
+        "es": "La blusa es bonita, pero demasiado cara."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 14727
+    },
+    {
+      "id": "v-donner",
+      "lemma": "Donner",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "wetter-kleidung"
+      ],
+      "translations": {
+        "en": [
+          "thunder"
+        ],
+        "es": [
+          "trueno"
+        ]
+      },
+      "example": {
+        "de": "Zuerst kommt der Blitz und dann der Donner.",
+        "en": "First comes the lightning and then the thunder.",
+        "es": "Primero viene el relámpago y luego el trueno."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 14772
+    },
+    {
+      "id": "v-parkhaus",
+      "lemma": "Parkhaus",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Parkhäuser",
+      "themes": [
+        "wege-verkehr"
+      ],
+      "translations": {
+        "en": [
+          "multi-storey car park",
+          "parking garage"
+        ],
+        "es": [
+          "estacionamiento de varios pisos",
+          "parking cubierto"
+        ]
+      },
+      "example": {
+        "de": "Sie können im Parkhaus am Bahnhof parken.",
+        "en": "You can park in the multi-storey car park by the station.",
+        "es": "Puede estacionar en el estacionamiento de la estación."
+      },
+      "sublevel": "A1.2",
+      "frequencyRank": 5496
     }
   ],
   "talkScenarios": [
