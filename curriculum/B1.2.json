@@ -20323,7 +20323,7 @@
         ],
         "es": [
           "transbordo",
-          "cambio"
+          "cambio de tren o autobús"
         ]
       },
       "example": {
@@ -20829,6 +20829,1283 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 12861
+    },
+    {
+      "id": "v-vergehen",
+      "lemma": "vergehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "vergeht",
+        "praeteritum3sg": "verging",
+        "partizip2": "vergangen",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to pass (time)",
+          "to go by"
+        ],
+        "es": [
+          "pasar (el tiempo)",
+          "transcurrir"
+        ]
+      },
+      "example": {
+        "de": "Die Zeit im Praktikum ist sehr schnell vergangen.",
+        "en": "The time during the internship passed very quickly.",
+        "es": "El tiempo de las prácticas pasó muy rápido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4401
+    },
+    {
+      "id": "v-anstrengen",
+      "lemma": "anstrengen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "strengt an",
+        "praeteritum3sg": "strengte an",
+        "partizip2": "angestrengt",
+        "auxiliary": "haben",
+        "separable": true,
+        "reflexive": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to make an effort (sich anstrengen)",
+          "to tire"
+        ],
+        "es": [
+          "esforzarse",
+          "cansar"
+        ]
+      },
+      "example": {
+        "de": "Du musst dich ein bisschen anstrengen, dann schaffst du die Prüfung.",
+        "en": "You have to make a bit of an effort, then you will pass the exam.",
+        "es": "Tienes que esforzarte un poco y así aprobarás el examen."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6269
+    },
+    {
+      "id": "v-reinigung",
+      "lemma": "Reinigung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Reinigungen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "cleaning",
+          "dry cleaner's"
+        ],
+        "es": [
+          "limpieza",
+          "tintorería"
+        ]
+      },
+      "example": {
+        "de": "Die Reinigung der Küche ist diese Woche meine Aufgabe.",
+        "en": "Cleaning the kitchen is my job this week.",
+        "es": "Esta semana me toca la limpieza de la cocina."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4638
+    },
+    {
+      "id": "v-beleuchtung",
+      "lemma": "Beleuchtung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Beleuchtungen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "lighting",
+          "lights"
+        ],
+        "es": [
+          "iluminación",
+          "luces"
+        ]
+      },
+      "example": {
+        "de": "Bei meinem Fahrrad funktioniert die Beleuchtung nicht.",
+        "en": "The lights on my bicycle do not work.",
+        "es": "Las luces de mi bicicleta no funcionan."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5182
+    },
+    {
+      "id": "v-automat",
+      "lemma": "Automat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Automaten",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "vending or ticket machine"
+        ],
+        "es": [
+          "máquina expendedora"
+        ]
+      },
+      "example": {
+        "de": "Die Fahrkarte kannst du am Automaten kaufen.",
+        "en": "You can buy the ticket at the machine.",
+        "es": "Puedes comprar el billete en la máquina."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5227
+    },
+    {
+      "id": "v-helm",
+      "lemma": "Helm",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Helme",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "helmet"
+        ],
+        "es": [
+          "casco"
+        ]
+      },
+      "example": {
+        "de": "Beim Radfahren trage ich immer einen Helm.",
+        "en": "I always wear a helmet when cycling.",
+        "es": "Cuando voy en bici siempre llevo casco."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4588
+    },
+    {
+      "id": "v-rueckseite",
+      "lemma": "Rückseite",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Rückseiten",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "back (of a page or object)"
+        ],
+        "es": [
+          "dorso",
+          "parte de atrás"
+        ]
+      },
+      "example": {
+        "de": "Bitte unterschreiben Sie auch auf der Rückseite.",
+        "en": "Please sign on the back as well.",
+        "es": "Firme también en el dorso, por favor."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4912
+    },
+    {
+      "id": "v-kennzeichen",
+      "lemma": "Kennzeichen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kennzeichen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "number plate",
+          "distinguishing mark"
+        ],
+        "es": [
+          "matrícula",
+          "señal distintiva"
+        ]
+      },
+      "example": {
+        "de": "Der Zeuge hat sich das Kennzeichen des Autos gemerkt.",
+        "en": "The witness remembered the number plate of the car.",
+        "es": "El testigo se fijó en la matrícula del auto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4456
+    },
+    {
+      "id": "v-abstuerzen",
+      "lemma": "abstürzen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stürzt ab",
+        "praeteritum3sg": "stürzte ab",
+        "partizip2": "abgestürzt",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "to crash (computer)",
+          "to fall"
+        ],
+        "es": [
+          "colgarse (un programa)",
+          "caer"
+        ]
+      },
+      "example": {
+        "de": "Mein Laptop ist während der Präsentation abgestürzt.",
+        "en": "My laptop crashed during the presentation.",
+        "es": "Mi portátil se colgó durante la exposición."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6100
+    },
+    {
+      "id": "v-zuschauen",
+      "lemma": "zuschauen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schaut zu",
+        "praeteritum3sg": "schaute zu",
+        "partizip2": "zugeschaut",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "to watch (as a spectator)"
+        ],
+        "es": [
+          "mirar (como espectador)"
+        ]
+      },
+      "example": {
+        "de": "Willst du beim Spiel mitmachen oder nur zuschauen?",
+        "en": "Do you want to join in the game or just watch?",
+        "es": "¿Quieres participar en el juego o solo mirar?"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6777
+    },
+    {
+      "id": "v-anreisen",
+      "lemma": "anreisen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "reist an",
+        "praeteritum3sg": "reiste an",
+        "partizip2": "angereist",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to travel there",
+          "to arrive"
+        ],
+        "es": [
+          "llegar (de viaje)",
+          "desplazarse"
+        ]
+      },
+      "example": {
+        "de": "Die meisten Teilnehmer reisen mit dem Zug an.",
+        "en": "Most participants travel there by train.",
+        "es": "La mayoría de los participantes llega en tren."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5275
+    },
+    {
+      "id": "v-unterbrechung",
+      "lemma": "Unterbrechung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Unterbrechungen",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "interruption"
+        ],
+        "es": [
+          "interrupción"
+        ]
+      },
+      "example": {
+        "de": "Nach einer kurzen Unterbrechung ging das Seminar weiter.",
+        "en": "After a short interruption the seminar continued.",
+        "es": "Tras una breve interrupción el seminario continuó."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6719
+    },
+    {
+      "id": "v-teenager",
+      "lemma": "Teenager",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Teenager",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "teenager"
+        ],
+        "es": [
+          "adolescente"
+        ]
+      },
+      "example": {
+        "de": "Im Verein helfe ich Teenagern bei den Hausaufgaben.",
+        "en": "At the club I help teenagers with their homework.",
+        "es": "En la asociación ayudo a adolescentes con los deberes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5673
+    },
+    {
+      "id": "v-waage",
+      "lemma": "Waage",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Waagen",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "scales (for weighing)"
+        ],
+        "es": [
+          "balanza",
+          "báscula"
+        ]
+      },
+      "example": {
+        "de": "Legen Sie das Obst bitte auf die Waage.",
+        "en": "Please put the fruit on the scales.",
+        "es": "Ponga la fruta en la balanza, por favor."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6837
+    },
+    {
+      "id": "v-schmelzen",
+      "lemma": "schmelzen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schmilzt",
+        "praeteritum3sg": "schmolz",
+        "partizip2": "geschmolzen",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to melt"
+        ],
+        "es": [
+          "derretirse",
+          "fundirse"
+        ]
+      },
+      "example": {
+        "de": "In der Sonne schmilzt das Eis sehr schnell.",
+        "en": "The ice cream melts very quickly in the sun.",
+        "es": "Con el sol el helado se derrite muy rápido."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6648
+    },
+    {
+      "id": "v-einfrieren",
+      "lemma": "einfrieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "friert ein",
+        "praeteritum3sg": "fror ein",
+        "partizip2": "eingefroren",
+        "auxiliary": "haben/sein",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to freeze (food)",
+          "to freeze up"
+        ],
+        "es": [
+          "congelar",
+          "quedarse congelado"
+        ]
+      },
+      "example": {
+        "de": "Den Rest der Suppe kannst du einfrieren.",
+        "en": "You can freeze the rest of the soup.",
+        "es": "Puedes congelar el resto de la sopa."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6682
+    },
+    {
+      "id": "v-filter",
+      "lemma": "Filter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Filter",
+      "translations": {
+        "en": [
+          "filter"
+        ],
+        "es": [
+          "filtro"
+        ]
+      },
+      "example": {
+        "de": "Im Online-Shop kannst du mit einem Filter nach der Größe suchen.",
+        "en": "In the online shop you can use a filter to search by size.",
+        "es": "En la tienda en línea puedes buscar por talla con un filtro."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5868
+    },
+    {
+      "id": "v-tuch",
+      "lemma": "Tuch",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Tücher",
+      "translations": {
+        "en": [
+          "cloth",
+          "scarf"
+        ],
+        "es": [
+          "paño",
+          "pañuelo"
+        ]
+      },
+      "example": {
+        "de": "Wisch den Tisch bitte mit einem Tuch ab.",
+        "en": "Please wipe the table with a cloth.",
+        "es": "Limpia la mesa con un paño, por favor."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5680
+    },
+    {
+      "id": "v-teich",
+      "lemma": "Teich",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Teiche",
+      "translations": {
+        "en": [
+          "pond"
+        ],
+        "es": [
+          "estanque"
+        ]
+      },
+      "example": {
+        "de": "Hinter dem Wohnheim gibt es einen kleinen Teich.",
+        "en": "There is a small pond behind the hall of residence.",
+        "es": "Detrás de la residencia hay un pequeño estanque."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5632
+    },
+    {
+      "id": "v-faerben",
+      "lemma": "färben",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "färbt",
+        "praeteritum3sg": "färbte",
+        "partizip2": "gefärbt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to dye",
+          "to colour"
+        ],
+        "es": [
+          "teñir",
+          "colorear"
+        ]
+      },
+      "example": {
+        "de": "Meine Schwester hat sich die Haare rot gefärbt.",
+        "en": "My sister has dyed her hair red.",
+        "es": "Mi hermana se ha teñido el pelo de rojo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5971
+    },
+    {
+      "id": "v-wette",
+      "lemma": "Wette",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wetten",
+      "translations": {
+        "en": [
+          "bet"
+        ],
+        "es": [
+          "apuesta"
+        ]
+      },
+      "example": {
+        "de": "Ich habe die Wette verloren und muss heute kochen.",
+        "en": "I lost the bet and have to cook today.",
+        "es": "He perdido la apuesta y hoy me toca cocinar."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6170
+    },
+    {
+      "id": "v-einigermassen",
+      "lemma": "einigermaßen",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "reasonably",
+          "more or less"
+        ],
+        "es": [
+          "más o menos",
+          "medianamente"
+        ]
+      },
+      "example": {
+        "de": "Ich kann inzwischen einigermaßen gut auf Deutsch telefonieren.",
+        "en": "By now I can make phone calls in German reasonably well.",
+        "es": "Ya puedo hablar por teléfono en alemán medianamente bien."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6196
+    },
+    {
+      "id": "v-hassen",
+      "lemma": "hassen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "hasst",
+        "praeteritum3sg": "hasste",
+        "partizip2": "gehasst",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to hate"
+        ],
+        "es": [
+          "odiar"
+        ]
+      },
+      "example": {
+        "de": "Ich hasse es, früh aufzustehen.",
+        "en": "I hate getting up early.",
+        "es": "Odio levantarme temprano."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5424
+    },
+    {
+      "id": "v-komfort",
+      "lemma": "Komfort",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "comfort (convenience)"
+        ],
+        "es": [
+          "confort",
+          "comodidad"
+        ]
+      },
+      "example": {
+        "de": "Das Zimmer ist einfach und bietet wenig Komfort.",
+        "en": "The room is simple and offers little comfort.",
+        "es": "La habitación es sencilla y ofrece pocas comodidades."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5525
+    },
+    {
+      "id": "v-stopp",
+      "lemma": "Stopp",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stopps",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "stop",
+          "halt (in a journey or process)"
+        ],
+        "es": [
+          "parada",
+          "alto"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Weg nach Berlin machen wir einen kurzen Stopp in Leipzig.",
+        "en": "On the way to Berlin we are making a short stop in Leipzig.",
+        "es": "De camino a Berlín hacemos una breve parada en Leipzig."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5547
+    },
+    {
+      "id": "v-touristisch",
+      "lemma": "touristisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "touristy",
+          "relating to tourism"
+        ],
+        "es": [
+          "turístico"
+        ]
+      },
+      "example": {
+        "de": "Die Altstadt ist mir im Sommer zu touristisch.",
+        "en": "The old town is too touristy for me in summer.",
+        "es": "El casco antiguo me resulta demasiado turístico en verano."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5613
+    },
+    {
+      "id": "v-abziehen",
+      "lemma": "abziehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zieht ab",
+        "praeteritum3sg": "zog ab",
+        "partizip2": "abgezogen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to deduct",
+          "to subtract"
+        ],
+        "es": [
+          "descontar",
+          "restar"
+        ]
+      },
+      "example": {
+        "de": "Die Bank zieht jeden Monat eine kleine Gebühr ab.",
+        "en": "The bank deducts a small fee every month.",
+        "es": "El banco descuenta cada mes una pequeña comisión."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4657
+    },
+    {
+      "id": "v-logo",
+      "lemma": "Logo",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Logos",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "logo"
+        ],
+        "es": [
+          "logotipo"
+        ]
+      },
+      "example": {
+        "de": "Unsere Initiative braucht ein neues Logo.",
+        "en": "Our initiative needs a new logo.",
+        "es": "Nuestra iniciativa necesita un logotipo nuevo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5213
+    },
+    {
+      "id": "v-moralisch",
+      "lemma": "moralisch",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "moral",
+          "morally"
+        ],
+        "es": [
+          "moral",
+          "moralmente"
+        ]
+      },
+      "example": {
+        "de": "Ist es moralisch richtig, so billige Kleidung zu kaufen?",
+        "en": "Is it morally right to buy such cheap clothes?",
+        "es": "¿Es moralmente correcto comprar ropa tan barata?"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 4765
+    },
+    {
+      "id": "v-gleichmaessig",
+      "lemma": "gleichmäßig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "even",
+          "evenly"
+        ],
+        "es": [
+          "uniforme",
+          "por igual"
+        ]
+      },
+      "example": {
+        "de": "Wir wollen die Aufgaben in der WG gleichmäßig verteilen.",
+        "en": "We want to share out the tasks in the flat evenly.",
+        "es": "Queremos repartir las tareas del piso por igual."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5149
+    },
+    {
+      "id": "v-provisorisch",
+      "lemma": "provisorisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "provisional",
+          "makeshift"
+        ],
+        "es": [
+          "provisional"
+        ]
+      },
+      "example": {
+        "de": "Das Regal ist nur eine provisorische Lösung.",
+        "en": "The shelf is only a makeshift solution.",
+        "es": "La estantería es solo una solución provisional."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6755
+    },
+    {
+      "id": "v-ordnungsgemaess",
+      "lemma": "ordnungsgemäß",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "proper",
+          "in accordance with the rules"
+        ],
+        "es": [
+          "como es debido",
+          "reglamentario"
+        ]
+      },
+      "example": {
+        "de": "Bitte entsorgen Sie die Batterien ordnungsgemäß.",
+        "en": "Please dispose of the batteries properly.",
+        "es": "Deseche las pilas como es debido, por favor."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6753
+    },
+    {
+      "id": "v-chaotisch",
+      "lemma": "chaotisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "chaotic"
+        ],
+        "es": [
+          "caótico"
+        ]
+      },
+      "example": {
+        "de": "Die erste Woche an der Uni war ziemlich chaotisch.",
+        "en": "The first week at university was rather chaotic.",
+        "es": "La primera semana en la universidad fue bastante caótica."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6463
+    },
+    {
+      "id": "v-vorbildlich",
+      "lemma": "vorbildlich",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "exemplary"
+        ],
+        "es": [
+          "ejemplar"
+        ]
+      },
+      "example": {
+        "de": "Sie kümmert sich vorbildlich um die neuen Mitglieder.",
+        "en": "She looks after the new members in an exemplary way.",
+        "es": "Se ocupa de los nuevos miembros de forma ejemplar."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 5750
+    },
+    {
+      "id": "v-nebenan",
+      "lemma": "nebenan",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "next door"
+        ],
+        "es": [
+          "al lado (en la casa o habitación contigua)"
+        ]
+      },
+      "example": {
+        "de": "Die Studentin von nebenan gießt meine Pflanzen.",
+        "en": "The student from next door waters my plants.",
+        "es": "La estudiante de al lado me riega las plantas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7945
+    },
+    {
+      "id": "v-rueckweg",
+      "lemma": "Rückweg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rückwege",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "way back"
+        ],
+        "es": [
+          "camino de vuelta"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Rückweg kaufe ich noch Brot.",
+        "en": "On the way back I will buy some bread.",
+        "es": "En el camino de vuelta compraré pan."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7941
+    },
+    {
+      "id": "v-ungefaehrlich",
+      "lemma": "ungefährlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "harmless",
+          "not dangerous"
+        ],
+        "es": [
+          "inofensivo",
+          "no peligroso"
+        ]
+      },
+      "example": {
+        "de": "Keine Sorge, der Hund ist völlig ungefährlich.",
+        "en": "Don't worry, the dog is completely harmless.",
+        "es": "Tranquilo, el perro es totalmente inofensivo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7641
+    },
+    {
+      "id": "v-absichtlich",
+      "lemma": "absichtlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "deliberate",
+          "on purpose"
+        ],
+        "es": [
+          "a propósito",
+          "intencionado"
+        ]
+      },
+      "example": {
+        "de": "Entschuldigung, das habe ich nicht absichtlich gemacht.",
+        "en": "Sorry, I did not do that on purpose.",
+        "es": "Perdón, no lo he hecho a propósito."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7654
+    },
+    {
+      "id": "v-ganzjaehrig",
+      "lemma": "ganzjährig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "all year round"
+        ],
+        "es": [
+          "durante todo el año"
+        ]
+      },
+      "example": {
+        "de": "Das Schwimmbad ist ganzjährig geöffnet.",
+        "en": "The swimming pool is open all year round.",
+        "es": "La piscina está abierta todo el año."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7466
+    },
+    {
+      "id": "v-gruenflaeche",
+      "lemma": "Grünfläche",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Grünflächen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "green space"
+        ],
+        "es": [
+          "zona verde"
+        ]
+      },
+      "example": {
+        "de": "In unserem Viertel gibt es zu wenige Grünflächen.",
+        "en": "There are too few green spaces in our neighbourhood.",
+        "es": "En nuestro barrio hay muy pocas zonas verdes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7456
+    },
+    {
+      "id": "v-aussenbereich",
+      "lemma": "Außenbereich",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Außenbereiche",
+      "translations": {
+        "en": [
+          "outdoor area"
+        ],
+        "es": [
+          "zona exterior"
+        ]
+      },
+      "example": {
+        "de": "Im Außenbereich des Cafés darf man rauchen.",
+        "en": "Smoking is allowed in the outdoor area of the café.",
+        "es": "En la zona exterior de la cafetería se puede fumar."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7953
+    },
+    {
+      "id": "v-eingangsbereich",
+      "lemma": "Eingangsbereich",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Eingangsbereiche",
+      "translations": {
+        "en": [
+          "entrance area"
+        ],
+        "es": [
+          "zona de entrada"
+        ]
+      },
+      "example": {
+        "de": "Wir treffen uns im Eingangsbereich der Bibliothek.",
+        "en": "We will meet in the entrance area of the library.",
+        "es": "Quedamos en la entrada de la biblioteca."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6910
+    },
+    {
+      "id": "v-auffuellen",
+      "lemma": "auffüllen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "füllt auf",
+        "praeteritum3sg": "füllte auf",
+        "partizip2": "aufgefüllt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to refill",
+          "to top up"
+        ],
+        "es": [
+          "rellenar",
+          "reponer"
+        ]
+      },
+      "example": {
+        "de": "Am Brunnen kannst du deine Flasche auffüllen.",
+        "en": "You can refill your bottle at the fountain.",
+        "es": "En la fuente puedes rellenar la botella."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7013
+    },
+    {
+      "id": "v-einloesen",
+      "lemma": "einlösen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "löst ein",
+        "praeteritum3sg": "löste ein",
+        "partizip2": "eingelöst",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to redeem (a voucher)"
+        ],
+        "es": [
+          "canjear (un vale)"
+        ]
+      },
+      "example": {
+        "de": "Den Gutschein kann man bis Ende des Jahres einlösen.",
+        "en": "The voucher can be redeemed until the end of the year.",
+        "es": "El vale se puede canjear hasta fin de año."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7816
+    },
+    {
+      "id": "v-umbenennen",
+      "lemma": "umbenennen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "benennt um",
+        "praeteritum3sg": "benannte um",
+        "partizip2": "umbenannt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "to rename"
+        ],
+        "es": [
+          "cambiar el nombre de",
+          "renombrar"
+        ]
+      },
+      "example": {
+        "de": "Du solltest die Datei umbenennen, bevor du sie abgibst.",
+        "en": "You should rename the file before you hand it in.",
+        "es": "Deberías cambiar el nombre del archivo antes de entregarlo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7255
+    },
+    {
+      "id": "v-abonnent",
+      "lemma": "Abonnent",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Abonnenten",
+      "themes": [
+        "digitalisierung",
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "subscriber"
+        ],
+        "es": [
+          "suscriptor"
+        ]
+      },
+      "example": {
+        "de": "Als Abonnent bekommst du jede Woche neue Angebote.",
+        "en": "As a subscriber you get new offers every week.",
+        "es": "Como suscriptor recibes ofertas nuevas cada semana."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7764
+    },
+    {
+      "id": "v-bohren",
+      "lemma": "bohren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bohrt",
+        "praeteritum3sg": "bohrte",
+        "partizip2": "gebohrt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to drill"
+        ],
+        "es": [
+          "taladrar",
+          "perforar"
+        ]
+      },
+      "example": {
+        "de": "Der Nachbar bohrt schon seit einer Stunde ein Loch in die Wand.",
+        "en": "The neighbour has been drilling a hole in the wall for an hour.",
+        "es": "El vecino lleva una hora taladrando un agujero en la pared."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7917
+    },
+    {
+      "id": "v-unuebersichtlich",
+      "lemma": "unübersichtlich",
+      "pos": "adjective",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "confusing (hard to get an overview of)"
+        ],
+        "es": [
+          "confuso",
+          "poco claro"
+        ]
+      },
+      "example": {
+        "de": "Die Internetseite ist so unübersichtlich, dass ich nichts finde.",
+        "en": "The website is so confusing that I cannot find anything.",
+        "es": "La página web es tan confusa que no encuentro nada."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6893
+    },
+    {
+      "id": "v-pessimistisch",
+      "lemma": "pessimistisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "pessimistic"
+        ],
+        "es": [
+          "pesimista"
+        ]
+      },
+      "example": {
+        "de": "Sei nicht so pessimistisch, du findest bestimmt eine Wohnung.",
+        "en": "Don't be so pessimistic; you are sure to find a flat.",
+        "es": "No seas tan pesimista, seguro que encuentras un piso."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7485
+    },
+    {
+      "id": "v-hilfsmittel",
+      "lemma": "Hilfsmittel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Hilfsmittel",
+      "themes": [
+        "pruefung-b1"
+      ],
+      "translations": {
+        "en": [
+          "aid",
+          "permitted tool (e.g. in an exam)"
+        ],
+        "es": [
+          "recurso de apoyo",
+          "material permitido"
+        ]
+      },
+      "example": {
+        "de": "In der Prüfung sind keine Hilfsmittel erlaubt.",
+        "en": "No aids are allowed in the exam.",
+        "es": "En el examen no se permite ningún material de apoyo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 7082
     }
   ],
   "talkScenarios": [
