@@ -13968,6 +13968,1408 @@
         "en": "She has her own flat now.",
         "es": "Ahora tiene su propio piso."
       }
+    },
+    {
+      "id": "v-alarmieren",
+      "lemma": "alarmieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "alarmiert",
+        "praeteritum3sg": "alarmierte",
+        "partizip2": "alarmiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "to alert",
+          "to call out"
+        ],
+        "es": [
+          "alertar",
+          "dar la alarma"
+        ]
+      },
+      "example": {
+        "de": "Als wir den Rauch sahen, alarmierten wir sofort die Feuerwehr.",
+        "en": "When we saw the smoke, we immediately alerted the fire brigade.",
+        "es": "Cuando vimos el humo, alertamos enseguida a los bomberos."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 1632
+    },
+    {
+      "id": "v-werten",
+      "lemma": "werten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "wertet",
+        "praeteritum3sg": "wertete",
+        "partizip2": "gewertet",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "als"
+      },
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "to regard (as something)",
+          "to rate (as something)"
+        ],
+        "es": [
+          "valorar (como algo)",
+          "interpretar (como)"
+        ]
+      },
+      "example": {
+        "de": "Ich werte das als ein gutes Zeichen.",
+        "en": "I regard that as a good sign.",
+        "es": "Lo considero una buena señal."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 1653
+    },
+    {
+      "id": "v-premiere",
+      "lemma": "Premiere",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Premieren",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "premiere",
+          "first night"
+        ],
+        "es": [
+          "estreno"
+        ]
+      },
+      "example": {
+        "de": "Zur Premiere des Films kamen viele Studenten.",
+        "en": "Many students came to the premiere of the film.",
+        "es": "Al estreno de la película fueron muchos estudiantes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 1849
+    },
+    {
+      "id": "v-auftakt",
+      "lemma": "Auftakt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Auftakte",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "kick-off",
+          "prelude"
+        ],
+        "es": [
+          "arranque",
+          "pistoletazo de salida"
+        ]
+      },
+      "example": {
+        "de": "Ein Konzert bildet den Auftakt zu unserem Sommerfest.",
+        "en": "A concert is the kick-off for our summer party.",
+        "es": "Un concierto es el arranque de nuestra fiesta de verano."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 1928
+    },
+    {
+      "id": "v-meisterschaft",
+      "lemma": "Meisterschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Meisterschaften",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "championship"
+        ],
+        "es": [
+          "campeonato"
+        ]
+      },
+      "example": {
+        "de": "Unsere Uni hat die Meisterschaft im Volleyball gewonnen.",
+        "en": "Our university won the volleyball championship.",
+        "es": "Nuestra universidad ganó el campeonato de voleibol."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2152
+    },
+    {
+      "id": "v-regisseur",
+      "lemma": "Regisseur",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Regisseure",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "director (of a film or play)"
+        ],
+        "es": [
+          "director de cine o de teatro"
+        ]
+      },
+      "example": {
+        "de": "Der Regisseur, den ich meine, hat auch in Berlin studiert.",
+        "en": "The director I mean also studied in Berlin.",
+        "es": "El director al que me refiero también estudió en Berlín."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2155
+    },
+    {
+      "id": "v-weltmeister",
+      "lemma": "Weltmeister",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Weltmeister",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "world champion"
+        ],
+        "es": [
+          "campeón del mundo"
+        ]
+      },
+      "example": {
+        "de": "Sein Onkel war früher Weltmeister im Schwimmen.",
+        "en": "His uncle used to be a world champion in swimming.",
+        "es": "Su tío fue campeón del mundo de natación."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2307
+    },
+    {
+      "id": "v-jury",
+      "lemma": "Jury",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Jurys",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "jury (of a competition)"
+        ],
+        "es": [
+          "jurado (de un concurso)"
+        ]
+      },
+      "example": {
+        "de": "Die Jury wählt die drei besten Fotos aus.",
+        "en": "The jury picks the three best photos.",
+        "es": "El jurado elige las tres mejores fotos."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2453
+    },
+    {
+      "id": "v-schiedsrichter",
+      "lemma": "Schiedsrichter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schiedsrichter",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "referee"
+        ],
+        "es": [
+          "árbitro"
+        ]
+      },
+      "example": {
+        "de": "Obwohl der Schiedsrichter alles gesehen hatte, ging das Spiel weiter.",
+        "en": "Although the referee had seen everything, the game went on.",
+        "es": "Aunque el árbitro lo había visto todo, el partido siguió."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2498
+    },
+    {
+      "id": "v-nationalmannschaft",
+      "lemma": "Nationalmannschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Nationalmannschaften",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "national team"
+        ],
+        "es": [
+          "selección nacional"
+        ]
+      },
+      "example": {
+        "de": "Sie spielt seit einem Jahr in der Nationalmannschaft.",
+        "en": "She has been playing in the national team for a year.",
+        "es": "Juega en la selección nacional desde hace un año."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2506
+    },
+    {
+      "id": "v-evangelisch",
+      "lemma": "evangelisch",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Protestant"
+        ],
+        "es": [
+          "protestante",
+          "evangélico"
+        ]
+      },
+      "example": {
+        "de": "Das Wohnheim gehört zur evangelischen Kirche.",
+        "en": "The hall of residence belongs to the Protestant church.",
+        "es": "La residencia pertenece a la iglesia protestante."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2535
+    },
+    {
+      "id": "v-schauspielerin",
+      "lemma": "Schauspielerin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schauspielerinnen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "actress"
+        ],
+        "es": [
+          "actriz"
+        ]
+      },
+      "example": {
+        "de": "Meine Nachbarin ist Schauspielerin an einem kleinen Theater.",
+        "en": "My neighbour is an actress at a small theatre.",
+        "es": "Mi vecina es actriz en un teatro pequeño."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2625
+    },
+    {
+      "id": "v-saengerin",
+      "lemma": "Sängerin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sängerinnen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "singer (female)"
+        ],
+        "es": [
+          "cantante (mujer)"
+        ]
+      },
+      "example": {
+        "de": "Für das Fest suchen wir noch eine Sängerin.",
+        "en": "We are still looking for a singer for the party.",
+        "es": "Todavía buscamos una cantante para la fiesta."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2636
+    },
+    {
+      "id": "v-saenger",
+      "lemma": "Sänger",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Sänger",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "singer (male)"
+        ],
+        "es": [
+          "cantante (hombre)"
+        ]
+      },
+      "example": {
+        "de": "Der Sänger unserer Band ist leider krank geworden.",
+        "en": "Unfortunately the singer of our band has fallen ill.",
+        "es": "Por desgracia, el cantante de nuestro grupo se ha enfermado."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2658
+    },
+    {
+      "id": "v-landwirt",
+      "lemma": "Landwirt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Landwirte",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "farmer (formal word)"
+        ],
+        "es": [
+          "agricultor (palabra formal)"
+        ]
+      },
+      "example": {
+        "de": "Der Landwirt verkauft sein Gemüse direkt auf dem Hof.",
+        "en": "The farmer sells his vegetables directly at the farm.",
+        "es": "El agricultor vende sus verduras directamente en la granja."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2659
+    },
+    {
+      "id": "v-jubeln",
+      "lemma": "jubeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "jubelt",
+        "praeteritum3sg": "jubelte",
+        "partizip2": "gejubelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "to cheer",
+          "to rejoice"
+        ],
+        "es": [
+          "dar gritos de alegría",
+          "celebrar con alegría"
+        ]
+      },
+      "example": {
+        "de": "Als unsere Mannschaft gewann, jubelten alle.",
+        "en": "When our team won, everyone cheered.",
+        "es": "Cuando ganó nuestro equipo, todos gritaron de alegría."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2751
+    },
+    {
+      "id": "v-held",
+      "lemma": "Held",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Helden",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "hero"
+        ],
+        "es": [
+          "héroe"
+        ]
+      },
+      "example": {
+        "de": "Mein Mitbewohner ist mein Held, weil er den Kühlschrank geputzt hat.",
+        "en": "My flatmate is my hero because he cleaned the fridge.",
+        "es": "Mi compañero de piso es mi héroe porque limpió la nevera."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2773
+    },
+    {
+      "id": "v-wettkampf",
+      "lemma": "Wettkampf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wettkämpfe",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "competition (sporting contest)",
+          "contest (in sport)"
+        ],
+        "es": [
+          "competición",
+          "competencia deportiva"
+        ]
+      },
+      "example": {
+        "de": "Vor dem Wettkampf konnte ich kaum schlafen.",
+        "en": "Before the competition I could hardly sleep.",
+        "es": "Antes de la competición casi no pude dormir."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2848
+    },
+    {
+      "id": "v-kulisse",
+      "lemma": "Kulisse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kulissen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "backdrop",
+          "stage set"
+        ],
+        "es": [
+          "escenario de fondo",
+          "decorado"
+        ]
+      },
+      "example": {
+        "de": "Der alte Hafen war eine schöne Kulisse für das Konzert.",
+        "en": "The old harbour was a beautiful backdrop for the concert.",
+        "es": "El puerto antiguo fue un bonito escenario para el concierto."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2862
+    },
+    {
+      "id": "v-athlet",
+      "lemma": "Athlet",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Athleten",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "athlete (competitor)"
+        ],
+        "es": [
+          "atleta"
+        ]
+      },
+      "example": {
+        "de": "Die Athleten trainieren jeden Tag mehrere Stunden.",
+        "en": "The athletes train for several hours every day.",
+        "es": "Los atletas entrenan varias horas al día."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2930
+    },
+    {
+      "id": "v-spielerin",
+      "lemma": "Spielerin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Spielerinnen",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "player (female)"
+        ],
+        "es": [
+          "jugadora"
+        ]
+      },
+      "example": {
+        "de": "Die neue Spielerin unserer Mannschaft kommt aus Peru.",
+        "en": "The new player in our team comes from Peru.",
+        "es": "La nueva jugadora de nuestro equipo es de Perú."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 2961
+    },
+    {
+      "id": "v-halbfinale",
+      "lemma": "Halbfinale",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Halbfinale",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "semi-final"
+        ],
+        "es": [
+          "semifinal"
+        ]
+      },
+      "example": {
+        "de": "Im Halbfinale haben wir knapp verloren.",
+        "en": "We narrowly lost in the semi-final.",
+        "es": "Perdimos por poco en la semifinal."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3117
+    },
+    {
+      "id": "v-passant",
+      "lemma": "Passant",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Passanten",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "passer-by"
+        ],
+        "es": [
+          "transeúnte"
+        ]
+      },
+      "example": {
+        "de": "Ein Passant, den ich nach dem Weg fragte, kam mit mir mit.",
+        "en": "A passer-by whom I asked for directions came along with me.",
+        "es": "Un transeúnte al que pregunté por el camino me acompañó."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3154
+    },
+    {
+      "id": "v-christlich",
+      "lemma": "christlich",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Christian"
+        ],
+        "es": [
+          "cristiano"
+        ]
+      },
+      "example": {
+        "de": "Weihnachten ist eigentlich ein christliches Fest.",
+        "en": "Christmas is actually a Christian festival.",
+        "es": "La Navidad es en realidad una fiesta cristiana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3359
+    },
+    {
+      "id": "v-evakuieren",
+      "lemma": "evakuieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "evakuiert",
+        "praeteritum3sg": "evakuierte",
+        "partizip2": "evakuiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "to evacuate"
+        ],
+        "es": [
+          "evacuar"
+        ]
+      },
+      "example": {
+        "de": "Die Feuerwehr evakuierte das ganze Gebäude.",
+        "en": "The fire brigade evacuated the whole building.",
+        "es": "Los bomberos evacuaron todo el edificio."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3487
+    },
+    {
+      "id": "v-dieb",
+      "lemma": "Dieb",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Diebe",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "thief"
+        ],
+        "es": [
+          "ladrón"
+        ]
+      },
+      "example": {
+        "de": "Der Dieb, der mein Fahrrad gestohlen hat, war schnell weg.",
+        "en": "The thief who stole my bike was gone quickly.",
+        "es": "El ladrón que me robó la bici desapareció rápido."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3494
+    },
+    {
+      "id": "v-medaille",
+      "lemma": "Medaille",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Medaillen",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "medal"
+        ],
+        "es": [
+          "medalla"
+        ]
+      },
+      "example": {
+        "de": "Sie zeigte uns stolz ihre erste Medaille.",
+        "en": "She proudly showed us her first medal.",
+        "es": "Nos enseñó con orgullo su primera medalla."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3510
+    },
+    {
+      "id": "v-religioes",
+      "lemma": "religiös",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "religious"
+        ],
+        "es": [
+          "religioso"
+        ]
+      },
+      "example": {
+        "de": "Meine Gastfamilie ist nicht sehr religiös.",
+        "en": "My host family is not very religious.",
+        "es": "Mi familia anfitriona no es muy religiosa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3611
+    },
+    {
+      "id": "v-torwart",
+      "lemma": "Torwart",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Torwarte",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "goalkeeper"
+        ],
+        "es": [
+          "portero de fútbol",
+          "arquero"
+        ]
+      },
+      "example": {
+        "de": "Ohne unseren Torwart hätten wir keine Chance.",
+        "en": "Without our goalkeeper we would have no chance.",
+        "es": "Sin nuestro portero no tendríamos ninguna oportunidad."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3744
+    },
+    {
+      "id": "v-ensemble",
+      "lemma": "Ensemble",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Ensembles",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "ensemble",
+          "company of performers"
+        ],
+        "es": [
+          "conjunto",
+          "elenco"
+        ]
+      },
+      "example": {
+        "de": "Das Ensemble probt jeden Dienstag im Keller der Uni.",
+        "en": "The ensemble rehearses every Tuesday in the university basement.",
+        "es": "El elenco ensaya cada martes en el sótano de la universidad."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3768
+    },
+    {
+      "id": "v-ukrainer",
+      "lemma": "Ukrainer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Ukrainer",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Ukrainian (man)"
+        ],
+        "es": [
+          "ucraniano (persona)"
+        ]
+      },
+      "example": {
+        "de": "Im Sprachkurs sitzt ein Ukrainer neben mir.",
+        "en": "In the language course a Ukrainian sits next to me.",
+        "es": "En el curso de idiomas se sienta a mi lado un ucraniano."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3828
+    },
+    {
+      "id": "v-model",
+      "lemma": "Model",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Models",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "model (in fashion or advertising)"
+        ],
+        "es": [
+          "modelo (de moda o publicidad)"
+        ]
+      },
+      "example": {
+        "de": "Neben dem Studium arbeitet sie als Model.",
+        "en": "Besides her studies she works as a model.",
+        "es": "Además de estudiar, trabaja como modelo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3924
+    },
+    {
+      "id": "v-pokal",
+      "lemma": "Pokal",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Pokale",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "cup (trophy)",
+          "trophy"
+        ],
+        "es": [
+          "copa (trofeo)",
+          "trofeo"
+        ]
+      },
+      "example": {
+        "de": "Der Pokal steht jetzt im Büro des Vereins.",
+        "en": "The cup is now in the club's office.",
+        "es": "La copa está ahora en la oficina del club."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 3951
+    },
+    {
+      "id": "v-trikot",
+      "lemma": "Trikot",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Trikots",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "jersey",
+          "sports shirt"
+        ],
+        "es": [
+          "camiseta del equipo"
+        ]
+      },
+      "example": {
+        "de": "Wir tragen alle ein blaues Trikot.",
+        "en": "We all wear a blue jersey.",
+        "es": "Todos llevamos una camiseta azul."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4006
+    },
+    {
+      "id": "v-asiatisch",
+      "lemma": "asiatisch",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Asian"
+        ],
+        "es": [
+          "asiático"
+        ]
+      },
+      "example": {
+        "de": "In der Nähe der Uni gibt es einen asiatischen Supermarkt.",
+        "en": "Near the university there is an Asian supermarket.",
+        "es": "Cerca de la universidad hay un supermercado asiático."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4022
+    },
+    {
+      "id": "v-afrikanisch",
+      "lemma": "afrikanisch",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "African"
+        ],
+        "es": [
+          "africano"
+        ]
+      },
+      "example": {
+        "de": "Am Samstag besuchen wir ein afrikanisches Fest.",
+        "en": "On Saturday we are going to an African festival.",
+        "es": "El sábado vamos a una fiesta africana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4159
+    },
+    {
+      "id": "v-fussballer",
+      "lemma": "Fußballer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fußballer",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "footballer"
+        ],
+        "es": [
+          "futbolista"
+        ]
+      },
+      "example": {
+        "de": "Als Kind wollte er unbedingt Fußballer werden.",
+        "en": "As a child he really wanted to become a footballer.",
+        "es": "De niño quería a toda costa ser futbolista."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4173
+    },
+    {
+      "id": "v-rettungshubschrauber",
+      "lemma": "Rettungshubschrauber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rettungshubschrauber",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "rescue helicopter"
+        ],
+        "es": [
+          "helicóptero de rescate"
+        ]
+      },
+      "example": {
+        "de": "Der Rettungshubschrauber landete direkt neben der Straße.",
+        "en": "The rescue helicopter landed right next to the road.",
+        "es": "El helicóptero de rescate aterrizó justo al lado de la calle."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4213
+    },
+    {
+      "id": "v-antisemitismus",
+      "lemma": "Antisemitismus",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "antisemitism"
+        ],
+        "es": [
+          "antisemitismo"
+        ]
+      },
+      "example": {
+        "de": "Im Seminar diskutierten wir darüber, was man gegen Antisemitismus tun kann.",
+        "en": "In the seminar we discussed what can be done against antisemitism.",
+        "es": "En el seminario debatimos qué se puede hacer contra el antisemitismo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4252
+    },
+    {
+      "id": "v-gesang",
+      "lemma": "Gesang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gesänge",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "singing"
+        ],
+        "es": [
+          "canto"
+        ]
+      },
+      "example": {
+        "de": "Der Gesang aus dem Nachbarzimmer weckt mich jeden Morgen.",
+        "en": "The singing from the next room wakes me every morning.",
+        "es": "El canto del cuarto de al lado me despierta cada mañana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4283
+    },
+    {
+      "id": "v-besiegen",
+      "lemma": "besiegen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "besiegt",
+        "praeteritum3sg": "besiegte",
+        "partizip2": "besiegt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "to defeat",
+          "to beat (an opponent)"
+        ],
+        "es": [
+          "derrotar",
+          "vencer (a un rival)"
+        ]
+      },
+      "example": {
+        "de": "Unser Team hat die Mannschaft der Nachbarstadt besiegt.",
+        "en": "Our team beat the side from the neighbouring town.",
+        "es": "Nuestro equipo venció al de la ciudad vecina."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4289
+    },
+    {
+      "id": "v-attraktion",
+      "lemma": "Attraktion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Attraktionen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "attraction"
+        ],
+        "es": [
+          "atracción"
+        ]
+      },
+      "example": {
+        "de": "Die größte Attraktion des Festes war das Essen.",
+        "en": "The biggest attraction of the party was the food.",
+        "es": "La mayor atracción de la fiesta fue la comida."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4314
+    },
+    {
+      "id": "v-laeufer",
+      "lemma": "Läufer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Läufer",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "runner"
+        ],
+        "es": [
+          "corredor"
+        ]
+      },
+      "example": {
+        "de": "Die Läufer, die am Ziel ankamen, waren völlig erschöpft.",
+        "en": "The runners who reached the finish were completely exhausted.",
+        "es": "Los corredores que llegaron a la meta estaban agotados."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4317
+    },
+    {
+      "id": "v-ausscheiden",
+      "lemma": "ausscheiden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "scheidet aus",
+        "praeteritum3sg": "schied aus",
+        "partizip2": "ausgeschieden",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "arbeit-praktikum"
+      ],
+      "translations": {
+        "en": [
+          "to be eliminated",
+          "to leave (a post)"
+        ],
+        "es": [
+          "quedar eliminado",
+          "salir de un cargo"
+        ]
+      },
+      "example": {
+        "de": "Unsere Mannschaft ist schon in der ersten Runde ausgeschieden.",
+        "en": "Our team was already eliminated in the first round.",
+        "es": "Nuestro equipo quedó eliminado ya en la primera ronda."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4328
+    },
+    {
+      "id": "v-elektroauto",
+      "lemma": "Elektroauto",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Elektroautos",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "electric car"
+        ],
+        "es": [
+          "coche eléctrico",
+          "auto eléctrico"
+        ]
+      },
+      "example": {
+        "de": "Mein Chef will sich nächstes Jahr ein Elektroauto kaufen.",
+        "en": "My boss wants to buy an electric car next year.",
+        "es": "Mi jefe quiere comprarse un auto eléctrico el año que viene."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4368
+    },
+    {
+      "id": "v-zuschlag",
+      "lemma": "Zuschlag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zuschläge",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "surcharge",
+          "extra pay"
+        ],
+        "es": [
+          "recargo",
+          "plus salarial"
+        ]
+      },
+      "example": {
+        "de": "Für die Arbeit am Sonntag bekomme ich einen Zuschlag.",
+        "en": "I get extra pay for working on Sundays.",
+        "es": "Me pagan un plus por trabajar los domingos."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4377
+    },
+    {
+      "id": "v-berichterstattung",
+      "lemma": "Berichterstattung",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "news coverage",
+          "reporting"
+        ],
+        "es": [
+          "cobertura informativa"
+        ]
+      },
+      "example": {
+        "de": "Die Berichterstattung über die Wahl fand ich ziemlich einseitig.",
+        "en": "I found the coverage of the election rather one-sided.",
+        "es": "La cobertura de las elecciones me pareció bastante parcial."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4410
+    },
+    {
+      "id": "v-kohle",
+      "lemma": "Kohle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kohlen",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "coal"
+        ],
+        "es": [
+          "carbón"
+        ]
+      },
+      "example": {
+        "de": "Früher heizten viele Menschen ihre Wohnung mit Kohle.",
+        "en": "In the past many people heated their homes with coal.",
+        "es": "Antes mucha gente calentaba su casa con carbón."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4434
+    },
+    {
+      "id": "v-verwirklichen",
+      "lemma": "verwirklichen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verwirklicht",
+        "praeteritum3sg": "verwirklichte",
+        "partizip2": "verwirklicht",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "to make come true",
+          "to realise (a dream or plan)"
+        ],
+        "es": [
+          "hacer realidad",
+          "cumplir (un sueño o plan)"
+        ]
+      },
+      "example": {
+        "de": "Sie möchte ihren Traum verwirklichen und ein Café eröffnen.",
+        "en": "She would like to make her dream come true and open a café.",
+        "es": "Quiere hacer realidad su sueño y abrir una cafetería."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4435
+    },
+    {
+      "id": "v-konsum",
+      "lemma": "Konsum",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "consumption",
+          "consumerism"
+        ],
+        "es": [
+          "consumo"
+        ]
+      },
+      "example": {
+        "de": "Unser Konsum hat große Folgen für die Umwelt.",
+        "en": "Our consumption has big consequences for the environment.",
+        "es": "Nuestro consumo tiene grandes consecuencias para el medio ambiente."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4489
+    },
+    {
+      "id": "v-kontinent",
+      "lemma": "Kontinent",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kontinente",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "continent"
+        ],
+        "es": [
+          "continente"
+        ]
+      },
+      "example": {
+        "de": "Die Studenten in diesem Kurs kommen von vier Kontinenten.",
+        "en": "The students in this course come from four continents.",
+        "es": "Los estudiantes de este curso vienen de cuatro continentes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4492
+    },
+    {
+      "id": "v-reporter",
+      "lemma": "Reporter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Reporter",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "reporter"
+        ],
+        "es": [
+          "reportero"
+        ]
+      },
+      "example": {
+        "de": "Ein Reporter stellte uns vor der Mensa ein paar Fragen.",
+        "en": "A reporter asked us a few questions outside the canteen.",
+        "es": "Un reportero nos hizo unas preguntas delante del comedor."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4507
+    },
+    {
+      "id": "v-akzent",
+      "lemma": "Akzent",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Akzente",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "accent"
+        ],
+        "es": [
+          "acento"
+        ]
+      },
+      "example": {
+        "de": "Er spricht gut Deutsch, obwohl man seinen Akzent noch hört.",
+        "en": "He speaks German well, although you can still hear his accent.",
+        "es": "Habla bien alemán, aunque todavía se le nota el acento."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4529
+    },
+    {
+      "id": "v-absurd",
+      "lemma": "absurd",
+      "pos": "adjective",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "absurd"
+        ],
+        "es": [
+          "absurdo"
+        ]
+      },
+      "example": {
+        "de": "Die neue Regel finde ich völlig absurd.",
+        "en": "I find the new rule completely absurd.",
+        "es": "La nueva norma me parece totalmente absurda."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4536
     }
   ],
   "talkScenarios": [
