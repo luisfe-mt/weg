@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 3,
   "cefrLevel": "A2",
-  "specVersion": 3,
+  "specVersion": 4,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -251,7 +251,7 @@
   ],
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
-    "Vocabulary band holds the core 334 lemmas; about 466 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds 827 lemmas. Words added in specVersion 4 come from a first selection by theme and frequency plus everyday words; the added cards are not checked by a teacher. Left out of that selection: damalig, explodieren, krachen, Graben, seinerzeit, einsehen, Arbeitskraft, Unfallort, Wappen, Arbeitsamt, Volksschule, Gitter, Lokomotivführer, Winzer, Mädel, Bursche, Kerl, Pfennig, Rabatte, WhatsApp, verlieben, erwachen, Demenz, Schuster, Pfarrkirche, Noten and Denkmalschutz (news or administrative language, obsolete or slang words, duplicates, or a reflexive structure not yet taught).",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened, so no chapter could be matched to these grammar points. All explanations are original.",
     "Frequency window 401-700: 234 of 300 lemmas are taught here and 33 more by A1.2 (267, 89 percent). Left out: no learner words (Bayer, amtshandeln, Grüne, Ich, Du, Es, B, U), structures of later sublevels (trotz, aufgrund, innerhalb, zufolge, Beamter) and news vocabulary above the level (Verfügung, weisen, sogenannt, somit, ergeben, Umsatz, Bundesregierung, ermitteln, Angriff, äußern, hinzu, Urteil, herrschen, Verfahren, Union, Vorwurf, einsetzen, demnach, Ermittlung, erheblich).",
     "79 items first written for this band were removed because curriculum/A1.2.json already teaches them (among them Prüfung, Krankenkasse, Mensa, WG, Mitbewohner, Kellner and most body and illness words).",
@@ -13073,7 +13073,7 @@
       "example": {
         "de": "Mein Laptop braucht ein neues Betriebssystem.",
         "en": "My laptop needs a new operating system.",
-        "es": "Mi portátil necesita un sistema operativo nuevo."
+        "es": "Mi laptop necesita un sistema operativo nuevo."
       },
       "sublevel": "A2.1",
       "frequencyRank": 4526
@@ -13267,7 +13267,7 @@
         ]
       },
       "example": {
-        "de": "Nach der Treppe habe ich keinen Atem mehr.",
+        "de": "Nach der Treppe bin ich außer Atem.",
         "en": "After the stairs I am out of breath.",
         "es": "Después de las escaleras me quedo sin aliento."
       },
@@ -14803,6 +14803,7 @@
           "mobile phone (formal)"
         ],
         "es": [
+          "teléfono celular (formal)",
           "teléfono móvil (formal)"
         ]
       },
@@ -16303,7 +16304,7 @@
       "example": {
         "de": "Ich tippe den Text am Laptop.",
         "en": "I am typing the text on the laptop.",
-        "es": "Escribo el texto en el portátil."
+        "es": "Escribo el texto en la laptop."
       },
       "sublevel": "A2.1",
       "frequencyRank": 6158
@@ -16353,7 +16354,7 @@
       "example": {
         "de": "Mein Notebook ist in der Tasche.",
         "en": "My notebook computer is in the bag.",
-        "es": "Mi portátil está en la bolsa."
+        "es": "Mi laptop está en la bolsa."
       },
       "sublevel": "A2.1",
       "frequencyRank": 6167
@@ -18795,7 +18796,7 @@
       "example": {
         "de": "Im Naturschutzgebiet darf man nicht grillen.",
         "en": "You are not allowed to barbecue in the nature reserve.",
-        "es": "En la reserva natural no se puede hacer asados."
+        "es": "En la reserva natural no se pueden hacer asados."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7184
@@ -24265,6 +24266,7 @@
         ],
         "es": [
           "gallo",
+          "llave (de agua)",
           "grifo"
         ]
       },
@@ -24630,14 +24632,14 @@
           "scooter"
         ],
         "es": [
-          "patinete",
-          "motoneta"
+          "scooter",
+          "patinete"
         ]
       },
       "example": {
         "de": "Ich fahre mit dem Roller zur Uni.",
         "en": "I ride my scooter to university.",
-        "es": "Voy a la universidad en patinete."
+        "es": "Voy a la universidad en scooter."
       },
       "sublevel": "A2.1",
       "frequencyRank": 6169
