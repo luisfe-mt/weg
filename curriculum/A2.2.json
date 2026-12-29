@@ -12711,7 +12711,7 @@
           "to follow (go after)"
         ],
         "es": [
-          "seguir"
+          "seguir (ir detrás)"
         ]
       },
       "example": {
@@ -12852,7 +12852,7 @@
           "to retrieve, to check (e.g. e-mails)"
         ],
         "es": [
-          "consultar",
+          "consultar (datos o mensajes)",
           "recuperar (datos)"
         ]
       },
@@ -13019,10 +13019,10 @@
       },
       "translations": {
         "en": [
-          "to set off"
+          "to set off (leave on a journey)"
         ],
         "es": [
-          "partir",
+          "partir (de viaje)",
           "ponerse en camino"
         ]
       },
@@ -13053,7 +13053,7 @@
           "to catch up on, to do later"
         ],
         "es": [
-          "recuperar",
+          "recuperar (algo que faltó)",
           "hacer más tarde"
         ]
       },
@@ -13106,7 +13106,7 @@
       },
       "translations": {
         "en": [
-          "to surprise"
+          "to surprise (make someone wonder)"
         ],
         "es": [
           "extrañar",
@@ -13147,7 +13147,7 @@
       "example": {
         "de": "Wo kann ich den alten Kühlschrank entsorgen?",
         "en": "Where can I dispose of the old fridge?",
-        "es": "¿Dónde puedo desechar la refrigeradora vieja?"
+        "es": "¿Dónde puedo desechar la refrigerador vieja?"
       },
       "sublevel": "A2.2",
       "frequencyRank": 4568
@@ -13197,7 +13197,7 @@
         ],
         "es": [
           "usar (dar uso a algo)",
-          "aprovechar"
+          "aprovechar (algo que ya tienes)"
         ]
       },
       "example": {
@@ -13279,11 +13279,11 @@
       },
       "translations": {
         "en": [
-          "to grasp"
+          "to grasp (finally understand)"
         ],
         "es": [
           "comprender (llegar a entender)",
-          "captar"
+          "captar (entender)"
         ]
       },
       "example": {
@@ -13364,7 +13364,7 @@
       },
       "translations": {
         "en": [
-          "to express"
+          "to express (put into words)"
         ],
         "es": [
           "expresar (una idea)"
@@ -13451,7 +13451,7 @@
           "to shift, to move elsewhere"
         ],
         "es": [
-          "trasladar",
+          "trasladar (a otro lugar)",
           "desplazar"
         ]
       },
@@ -13479,7 +13479,7 @@
           "to come together, to meet"
         ],
         "es": [
-          "reunirse"
+          "reunirse (juntarse)"
         ]
       },
       "example": {
@@ -13508,7 +13508,7 @@
         ],
         "es": [
           "subirse (a una bici)",
-          "ascender"
+          "ascender (de categoría)"
         ]
       },
       "example": {
@@ -13622,7 +13622,7 @@
         ],
         "es": [
           "bastar (para un fin)",
-          "alcanzar"
+          "alcanzar (ser suficiente)"
         ]
       },
       "example": {
@@ -13649,7 +13649,7 @@
           "to pray"
         ],
         "es": [
-          "rezar"
+          "rezar (a Dios)"
         ]
       },
       "example": {
@@ -13809,7 +13809,7 @@
       },
       "translations": {
         "en": [
-          "to risk"
+          "to risk (take a chance with)"
         ],
         "es": [
           "arriesgar (correr un riesgo)"
@@ -13840,7 +13840,7 @@
         ],
         "es": [
           "estimar",
-          "valorar"
+          "valorar (calcular a ojo)"
         ]
       },
       "example": {
@@ -13867,7 +13867,7 @@
           "to organise, to divide up"
         ],
         "es": [
-          "organizar",
+          "organizar (repartir)",
           "repartir (el tiempo o el dinero)"
         ]
       },
@@ -13895,7 +13895,7 @@
           "to step back"
         ],
         "es": [
-          "retroceder",
+          "retroceder (a pie)",
           "dar un paso atrás"
         ]
       },
@@ -13924,7 +13924,7 @@
           "to transmit, to pass on"
         ],
         "es": [
-          "transmitir",
+          "transmitir (datos o saludos)",
           "hacer llegar"
         ]
       },
@@ -14036,7 +14036,7 @@
           "to ease off"
         ],
         "es": [
-          "disminuir",
+          "disminuir (perder fuerza)",
           "amainar"
         ]
       },
@@ -14323,7 +14323,7 @@
         ],
         "es": [
           "tocar (la puerta)",
-          "golpear"
+          "golpear (suavemente, para llamar)"
         ]
       },
       "example": {
@@ -14347,7 +14347,7 @@
       },
       "translations": {
         "en": [
-          "to come out"
+          "to come out (step outside)"
         ],
         "es": [
           "salir (afuera)"
@@ -14406,7 +14406,7 @@
       "translations": {
         "en": [
           "to queue",
-          "to switch on"
+          "to switch on (colloquial, a device)"
         ],
         "es": [
           "hacer cola",
@@ -14520,7 +14520,7 @@
           "to take part, to contribute"
         ],
         "es": [
-          "colaborar",
+          "colaborar (en un evento)",
           "participar (activamente)"
         ]
       },
@@ -14608,7 +14608,7 @@
         ],
         "es": [
           "tolerar (un alimento)",
-          "llevarse bien"
+          "llevarse bien (sin discutir)"
         ]
       },
       "example": {
@@ -14662,7 +14662,7 @@
           "to worry (someone)"
         ],
         "es": [
-          "inquietar",
+          "inquietar (dejar intranquilo)",
           "preocupar"
         ]
       },
@@ -14718,7 +14718,7 @@
           "to break (into pieces)"
         ],
         "es": [
-          "romperse",
+          "romperse (en pedazos)",
           "hacerse pedazos"
         ]
       },
@@ -14947,8 +14947,8 @@
           "to manage, to get by"
         ],
         "es": [
-          "arreglárselas",
-          "llevarse bien"
+          "arreglárselas (con lo que hay)",
+          "llevarse bien (con alguien)"
         ]
       },
       "example": {
@@ -15058,7 +15058,7 @@
       ],
       "translations": {
         "en": [
-          "to notify"
+          "to notify (send word)"
         ],
         "es": [
           "avisar (oficialmente)",
@@ -15313,7 +15313,7 @@
           "past, last"
         ],
         "es": [
-          "pasado"
+          "pasado (semana o año anterior)"
         ]
       },
       "example": {
@@ -15333,7 +15333,7 @@
           "special, particular"
         ],
         "es": [
-          "especial"
+          "especial (fuera de lo común)"
         ]
       },
       "example": {
@@ -15353,7 +15353,7 @@
           "coming, next"
         ],
         "es": [
-          "próximo",
+          "próximo (que viene)",
           "que viene"
         ]
       },
@@ -15378,7 +15378,7 @@
         ],
         "es": [
           "en curso",
-          "corriente"
+          "corriente (gastos o mes actual)"
         ]
       },
       "example": {
@@ -15500,7 +15500,7 @@
           "exciting, thrilling"
         ],
         "es": [
-          "emocionante"
+          "emocionante (que pone nervioso)"
         ]
       },
       "example": {
@@ -15602,7 +15602,7 @@
       "translations": {
         "en": [
           "eerie",
-          "incredibly"
+          "incredibly (colloquial intensifier, lit. eerily)"
         ],
         "es": [
           "inquietante",
@@ -15623,11 +15623,11 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "apparently"
+          "apparently (it seems)"
         ],
         "es": [
-          "por lo visto",
-          "al parecer"
+          "por lo visto (según se ve)",
+          "al parecer (según parece)"
         ]
       },
       "example": {
@@ -15710,7 +15710,7 @@
           "compact"
         ],
         "es": [
-          "compacto"
+          "compacto (de poco tamaño)"
         ]
       },
       "example": {
@@ -15731,7 +15731,7 @@
         ],
         "es": [
           "torcido",
-          "inclinado"
+          "inclinado (mal puesto)"
         ]
       },
       "example": {
@@ -15752,7 +15752,7 @@
         ],
         "es": [
           "familiar (ambiente)",
-          "de confianza"
+          "de confianza (como en familia)"
         ]
       },
       "example": {
@@ -15773,7 +15773,7 @@
         ],
         "es": [
           "raro (que llama la atención)",
-          "extraño"
+          "extraño (curioso)"
         ]
       },
       "example": {
@@ -15793,7 +15793,7 @@
           "in between, now and then"
         ],
         "es": [
-          "entre medias",
+          "entre medias (en los ratos libres)",
           "de vez en cuando (entre dos cosas)"
         ]
       },
@@ -15979,7 +15979,7 @@
         ],
         "es": [
           "a escondidas",
-          "secreto"
+          "secreto (oculto)"
         ]
       },
       "example": {
@@ -16017,7 +16017,7 @@
       "translations": {
         "en": [
           "sick, nauseous",
-          "bad"
+          "bad (nasty)"
         ],
         "es": [
           "mal (con náuseas)"
@@ -16063,7 +16063,7 @@
           "terrible, awful"
         ],
         "es": [
-          "terrible",
+          "terrible (que asusta o muy malo)",
           "horrible"
         ]
       },
@@ -16081,7 +16081,7 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "approximately"
+          "approximately (abbr. ca.)"
         ],
         "es": [
           "aproximadamente (escrito: ca.)"
@@ -16107,8 +16107,8 @@
           "reputable, trustworthy"
         ],
         "es": [
-          "serio",
-          "de confianza"
+          "serio (formal y fiable)",
+          "de confianza (una empresa o anuncio)"
         ]
       },
       "example": {
@@ -16166,7 +16166,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "excellent"
+          "excellent (formal)"
         ],
         "es": [
           "excelente (formal)"
@@ -16252,11 +16252,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "crazy",
-          "incredibly"
+          "crazy (insane)",
+          "incredibly (very colloquial)"
         ],
         "es": [
-          "loco",
+          "loco (demente)",
           "muchísimo (muy coloquial)"
         ]
       },
@@ -16315,7 +16315,7 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "ever"
+          "ever (at any time, in questions)"
         ],
         "es": [
           "alguna vez"
@@ -16338,7 +16338,7 @@
           "fine, high-class"
         ],
         "es": [
-          "fino",
+          "fino (elegante y caro)",
           "de lujo"
         ]
       },
@@ -16399,7 +16399,7 @@
           "firstly"
         ],
         "es": [
-          "en primer lugar"
+          "en primer lugar (al enumerar)"
         ]
       },
       "example": {
@@ -16458,10 +16458,10 @@
       "pos": "numeral",
       "translations": {
         "en": [
-          "one and a half"
+          "one and a half (common form)"
         ],
         "es": [
-          "uno y medio"
+          "uno y medio (forma habitual)"
         ]
       },
       "example": {
@@ -16481,7 +16481,7 @@
           "straightforward, easy"
         ],
         "es": [
-          "sencillo",
+          "sencillo (sin trámites)",
           "sin complicaciones"
         ]
       },
@@ -16523,7 +16523,7 @@
           "stupid, annoying (colloquial)"
         ],
         "es": [
-          "tonto",
+          "tonto (coloquial, también de cosas)",
           "fastidioso (coloquial)"
         ]
       },
@@ -16606,7 +16606,7 @@
       "translations": {
         "en": [
           "annoying",
-          "annoyed"
+          "annoyed (cross)"
         ],
         "es": [
           "molesto (que fastidia)",
@@ -16650,7 +16650,7 @@
           "lengthy, drawn-out"
         ],
         "es": [
-          "largo",
+          "largo (que tarda demasiado)",
           "que se alarga mucho"
         ]
       },
@@ -16674,7 +16674,7 @@
           "loud, vociferous"
         ],
         "es": [
-          "ruidoso",
+          "ruidoso (a gritos)",
           "a voz en grito"
         ]
       },
@@ -16736,7 +16736,7 @@
           "likeable"
         ],
         "es": [
-          "simpático",
+          "simpático (que cae bien)",
           "que cae bien"
         ]
       },
@@ -16800,11 +16800,11 @@
       "translations": {
         "en": [
           "fair (weather)",
-          "cheerful"
+          "cheerful (serene)"
         ],
         "es": [
           "despejado",
-          "alegre"
+          "alegre (y sereno)"
         ]
       },
       "example": {
@@ -16931,7 +16931,7 @@
           "fully booked"
         ],
         "es": [
-          "completo",
+          "completo (sin plazas libres)",
           "sin plazas"
         ]
       },
@@ -17042,7 +17042,7 @@
           "affordable"
         ],
         "es": [
-          "asequible",
+          "asequible (que se puede pagar)",
           "que se puede pagar"
         ]
       },
@@ -17122,7 +17122,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "rough"
+          "rough (to the touch)"
         ],
         "es": [
           "áspero",
@@ -17167,7 +17167,7 @@
         ],
         "es": [
           "tierno",
-          "delicado"
+          "delicado (suave o tierno)"
         ]
       },
       "example": {
@@ -17248,7 +17248,7 @@
           "clever, smart"
         ],
         "es": [
-          "listo",
+          "listo (inteligente)",
           "astuto"
         ]
       },
@@ -17310,7 +17310,7 @@
           "weird (colloquial)"
         ],
         "es": [
-          "inclinado",
+          "inclinado (en diagonal)",
           "raro (coloquial)"
         ]
       },
@@ -17328,7 +17328,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "lively"
+          "lively (busy, full of life)"
         ],
         "es": [
           "animado (con mucho movimiento)",
@@ -17392,7 +17392,7 @@
           "clever, shrewd"
         ],
         "es": [
-          "hábil",
+          "hábil (astuto)",
           "ingenioso"
         ]
       },
@@ -17433,7 +17433,7 @@
           "conceivable, imaginable"
         ],
         "es": [
-          "imaginable"
+          "imaginable (que puedo imaginar)"
         ]
       },
       "example": {
@@ -17453,8 +17453,8 @@
           "precious, valuable"
         ],
         "es": [
-          "valioso",
-          "precioso"
+          "valioso (muy preciado)",
+          "precioso (de gran valor)"
         ]
       },
       "example": {
@@ -17518,7 +17518,7 @@
         ],
         "es": [
           "deficiente",
-          "defectuoso"
+          "defectuoso (de mala calidad)"
         ]
       },
       "example": {
@@ -17731,7 +17731,7 @@
           "any (at all), some"
         ],
         "es": [
-          "algunos",
+          "algunos (no importa cuáles)",
           "cualesquiera"
         ]
       },
@@ -17749,10 +17749,10 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "wonderful"
+          "wonderful (delightful)"
         ],
         "es": [
-          "maravilloso"
+          "maravilloso (que encanta)"
         ]
       },
       "example": {
@@ -17835,7 +17835,7 @@
         ],
         "es": [
           "que se conserva",
-          "duradero"
+          "duradero (que aguanta)"
         ]
       },
       "example": {
@@ -17933,7 +17933,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "huge"
+          "huge (colloquial)"
         ],
         "es": [
           "enorme (coloquial)"
@@ -18028,11 +18028,11 @@
       ],
       "translations": {
         "en": [
-          "host",
+          "host (man of the house)",
           "man of the house"
         ],
         "es": [
-          "anfitrión",
+          "anfitrión (el señor de la casa)",
           "dueño de casa"
         ]
       },
@@ -18055,7 +18055,7 @@
           "feature, characteristic"
         ],
         "es": [
-          "característica",
+          "característica (rasgo distintivo)",
           "rasgo"
         ]
       },
@@ -18078,10 +18078,10 @@
       ],
       "translations": {
         "en": [
-          "opening"
+          "opening (a gap or slot)"
         ],
         "es": [
-          "apertura",
+          "apertura (hueco o ranura)",
           "abertura"
         ]
       },
@@ -18388,7 +18388,7 @@
           "piece of news"
         ],
         "es": [
-          "novedad"
+          "novedad (noticia personal)"
         ]
       },
       "example": {
@@ -18413,7 +18413,7 @@
           "range of goods"
         ],
         "es": [
-          "surtido"
+          "surtido (de una tienda)"
         ]
       },
       "example": {
@@ -18655,7 +18655,7 @@
           "breakdown, mishap"
         ],
         "es": [
-          "avería",
+          "avería (percance en el camino)",
           "percance"
         ]
       },
@@ -18678,7 +18678,7 @@
           "variety, change"
         ],
         "es": [
-          "variedad",
+          "variedad (algo diferente)",
           "cambio de rutina"
         ]
       },
@@ -18848,7 +18848,7 @@
           "purchase (of something lasting)"
         ],
         "es": [
-          "adquisición",
+          "adquisición (compra grande)",
           "compra (importante)"
         ]
       },
@@ -19036,7 +19036,7 @@
       ],
       "translations": {
         "en": [
-          "day-care centre"
+          "day-care centre (official term)"
         ],
         "es": [
           "guardería (nombre oficial)"
@@ -19061,7 +19061,7 @@
       ],
       "translations": {
         "en": [
-          "loan"
+          "loan (formal term)"
         ],
         "es": [
           "préstamo (de dinero, formal)"
@@ -19209,7 +19209,7 @@
       ],
       "translations": {
         "en": [
-          "applicant"
+          "applicant (to an authority)"
         ],
         "es": [
           "solicitante (de un trámite)"
@@ -19264,7 +19264,7 @@
         ],
         "es": [
           "piso (nivel de un edificio)",
-          "planta"
+          "planta (nivel de un edificio)"
         ]
       },
       "example": {
@@ -19315,7 +19315,7 @@
           "component, part"
         ],
         "es": [
-          "componente",
+          "componente (pieza técnica)",
           "pieza"
         ]
       },
@@ -19514,8 +19514,8 @@
           "mind, reason"
         ],
         "es": [
-          "juicio",
-          "entendimiento"
+          "juicio (cordura)",
+          "entendimiento (razón)"
         ]
       },
       "example": {
@@ -19559,11 +19559,11 @@
       "plural": "Bemerkungen",
       "translations": {
         "en": [
-          "remark"
+          "remark (a short comment)"
         ],
         "es": [
-          "comentario",
-          "observación"
+          "comentario (breve, al pasar)",
+          "observación (dicha de paso)"
         ]
       },
       "example": {
@@ -19582,7 +19582,7 @@
       "plural": "Mehrzahlen",
       "translations": {
         "en": [
-          "majority"
+          "majority (greater number)"
         ],
         "es": [
           "mayoría (la mayor parte)"
@@ -19632,7 +19632,7 @@
       ],
       "translations": {
         "en": [
-          "permission"
+          "permission (being allowed)"
         ],
         "es": [
           "permiso",
@@ -19708,10 +19708,10 @@
       ],
       "translations": {
         "en": [
-          "reservation"
+          "reservation (booking)"
         ],
         "es": [
-          "reserva",
+          "reserva (de mesa o habitación)",
           "reservación"
         ]
       },
@@ -19900,7 +19900,7 @@
         ],
         "es": [
           "desperfecto",
-          "daño"
+          "daño (en un objeto)"
         ]
       },
       "example": {
@@ -19945,7 +19945,7 @@
           "a lot (colloquial)"
         ],
         "es": [
-          "montón"
+          "montón (pila)"
         ]
       },
       "example": {
@@ -19989,11 +19989,11 @@
       ],
       "translations": {
         "en": [
-          "postponement",
+          "postponement (or move)",
           "relocation"
         ],
         "es": [
-          "aplazamiento",
+          "aplazamiento (cambio de fecha)",
           "traslado"
         ]
       },
@@ -20041,11 +20041,11 @@
       ],
       "translations": {
         "en": [
-          "renovation"
+          "renovation (of rooms)"
         ],
         "es": [
           "renovación (de una vivienda)",
-          "reforma"
+          "reforma (obras en casa)"
         ]
       },
       "example": {
@@ -20092,12 +20092,12 @@
           "studio flat"
         ],
         "es": [
-          "estudio",
+          "estudio (vivienda pequeña)",
           "departamento pequeño"
         ]
       },
       "example": {
-        "de": "Ich suche ein kleines Appartement in der Nähe der Uni.",
+        "de": "Ich suche ein kleines Appartement bei der Uni.",
         "en": "I'm looking for a small studio flat near the university.",
         "es": "Busco un departamento pequeño cerca de la universidad."
       },
@@ -20263,7 +20263,7 @@
       ],
       "translations": {
         "en": [
-          "home country"
+          "home country (the state)"
         ],
         "es": [
           "país de origen"
@@ -20322,7 +20322,7 @@
       "example": {
         "de": "Die Kosten für Wasser und Abwasser sind gestiegen.",
         "en": "The charges for water and waste water have gone up.",
-        "es": "Han subido los costos de agua y desagüe."
+        "es": "Han subido los costos de agua y de aguas residuales."
       },
       "sublevel": "A2.2",
       "frequencyRank": 7520
@@ -20339,7 +20339,7 @@
         ],
         "es": [
           "preferencia",
-          "afición"
+          "afición (preferencia)"
         ]
       },
       "example": {
@@ -20582,11 +20582,12 @@
       "translations": {
         "en": [
           "racket, loud noise",
-          "row"
+          "row (quarrel)"
         ],
         "es": [
-          "bulla",
-          "escándalo"
+          "ruido (muy fuerte)",
+          "escándalo (ruido muy fuerte)",
+          "bulla"
         ]
       },
       "example": {
@@ -20709,8 +20710,8 @@
           "plane ticket"
         ],
         "es": [
-          "pasaje de avión",
-          "boleto de avión"
+          "boleto de avión",
+          "pasaje de avión"
         ]
       },
       "example": {
@@ -20928,7 +20929,7 @@
       ],
       "translations": {
         "en": [
-          "residence permit"
+          "residence permit (temporary)"
         ],
         "es": [
           "permiso de residencia (temporal, documento)"
@@ -21109,8 +21110,8 @@
           "change (money given back)"
         ],
         "es": [
-          "vuelto",
-          "cambio (dinero)"
+          "cambio (dinero)",
+          "vuelto"
         ]
       },
       "example": {
@@ -21479,11 +21480,11 @@
       ],
       "translations": {
         "en": [
-          "queue"
+          "queue (of people waiting)"
         ],
         "es": [
           "cola (de personas)",
-          "fila"
+          "fila (de personas)"
         ]
       },
       "example": {
@@ -21758,11 +21759,11 @@
       ],
       "translations": {
         "en": [
-          "to renovate"
+          "to renovate (redecorate)"
         ],
         "es": [
           "renovar (una vivienda)",
-          "reformar"
+          "reformar (hacer obras)"
         ]
       },
       "example": {
@@ -21792,7 +21793,7 @@
           "to wrap, to pack up (goods)"
         ],
         "es": [
-          "empaquetar",
+          "empaquetar (para enviar)",
           "embalar"
         ]
       },
@@ -21854,7 +21855,7 @@
       "example": {
         "de": "Kannst du die Milch aus dem Kühlschrank herausholen?",
         "en": "Can you take the milk out of the fridge?",
-        "es": "¿Puedes sacar la leche de la refrigeradora?"
+        "es": "¿Puedes sacar la leche de la refrigerador?"
       },
       "sublevel": "A2.2",
       "frequencyRank": 7197
@@ -22015,9 +22016,9 @@
         ]
       },
       "example": {
-        "de": "Bitte schlagt das Buch auf Seite zehn auf.",
-        "en": "Please open the book at page ten.",
-        "es": "Abran el libro en la página diez, por favor."
+        "de": "Schlagen Sie bitte das Buch auf Seite zehn auf.",
+        "en": "Please open your book at page ten.",
+        "es": "Abra el libro en la página diez, por favor."
       },
       "sublevel": "A2.2",
       "frequencyRank": 7463
@@ -22248,7 +22249,7 @@
         ],
         "es": [
           "enviar (a una persona, formal)",
-          "remitir"
+          "remitir (por correo)"
         ]
       },
       "example": {
@@ -22330,8 +22331,8 @@
           "to test (someone on vocabulary)"
         ],
         "es": [
-          "tomar la lección",
-          "preguntar (vocabulario)"
+          "preguntar la lección",
+          "tomar la lección"
         ]
       },
       "example": {
@@ -22387,7 +22388,7 @@
           "to cope, to get on"
         ],
         "es": [
-          "arreglárselas"
+          "arreglárselas (saber manejar algo)"
         ]
       },
       "example": {
@@ -22417,7 +22418,7 @@
           "to debit"
         ],
         "es": [
-          "cargar",
+          "cargar (en la cuenta)",
           "debitar (en la cuenta)"
         ]
       },
