@@ -626,6 +626,7 @@ describe("an adjective card", () => {
       "fern: ferner",
       "früh: früher",
       "heiß: heißen",
+      "kühl: kühlen",
       "lang: lange",
       "laut: lauten",
       "leer: leeren",
