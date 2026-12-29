@@ -18678,6 +18678,403 @@
       },
       "sublevel": "C1.1",
       "frequencyRank": 7760
+    },
+    {
+      "id": "v-betaetigen",
+      "lemma": "betätigen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "betätigt",
+        "praeteritum3sg": "betätigte",
+        "partizip2": "betätigt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to operate (a switch)",
+          "to be active (sich betätigen)"
+        ],
+        "es": [
+          "accionar",
+          "participar activamente (sich betätigen)"
+        ]
+      },
+      "example": {
+        "de": "Vor dem Verlassen des Labors bitte den Hauptschalter betätigen.",
+        "en": "Please operate the main switch before leaving the lab.",
+        "es": "Antes de salir del laboratorio, accione el interruptor principal, por favor."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7802
+    },
+    {
+      "id": "v-durchgaengig",
+      "lemma": "durchgängig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "consistent",
+          "continuous throughout"
+        ],
+        "es": [
+          "constante",
+          "sin excepción a lo largo de"
+        ]
+      },
+      "example": {
+        "de": "Achten Sie auf eine durchgängig einheitliche Zitierweise.",
+        "en": "Make sure you use a consistent citation style throughout.",
+        "es": "Procure usar un estilo de citación uniforme en todo el texto."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7810
+    },
+    {
+      "id": "v-verhaeltnismaessig",
+      "lemma": "verhältnismäßig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "relatively",
+          "proportionate"
+        ],
+        "es": [
+          "relativamente",
+          "proporcionado"
+        ]
+      },
+      "example": {
+        "de": "Die Miete ist für diese Lage verhältnismäßig niedrig.",
+        "en": "The rent is relatively low for this location.",
+        "es": "El alquiler es relativamente bajo para esta zona."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7834
+    },
+    {
+      "id": "v-rechtsstaat",
+      "lemma": "Rechtsstaat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rechtsstaaten",
+      "translations": {
+        "en": [
+          "state governed by the rule of law"
+        ],
+        "es": [
+          "Estado de derecho"
+        ]
+      },
+      "example": {
+        "de": "In einem Rechtsstaat muss sich auch die Verwaltung an die Gesetze halten.",
+        "en": "In a state governed by the rule of law, the administration too must obey the law.",
+        "es": "En un Estado de derecho, también la administración debe cumplir las leyes."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7844
+    },
+    {
+      "id": "v-revidieren",
+      "lemma": "revidieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "revidiert",
+        "praeteritum3sg": "revidierte",
+        "partizip2": "revidiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to revise (a view or decision)"
+        ],
+        "es": [
+          "revisar",
+          "rectificar (una opinión)"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Gespräch habe ich meine Meinung revidiert.",
+        "en": "After the conversation I revised my opinion.",
+        "es": "Después de la conversación rectifiqué mi opinión."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7881
+    },
+    {
+      "id": "v-bedeutsam",
+      "lemma": "bedeutsam",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "significant",
+          "momentous"
+        ],
+        "es": [
+          "trascendental",
+          "significativo (importante)"
+        ]
+      },
+      "example": {
+        "de": "Für die weitere Forschung ist dieser Befund sehr bedeutsam.",
+        "en": "This finding is very significant for further research.",
+        "es": "Este hallazgo es muy importante para la investigación futura."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7886
+    },
+    {
+      "id": "v-wehrpflicht",
+      "lemma": "Wehrpflicht",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "compulsory military service"
+        ],
+        "es": [
+          "servicio militar obligatorio"
+        ]
+      },
+      "example": {
+        "de": "Über die Wehrpflicht wird wieder heftig diskutiert.",
+        "en": "Compulsory military service is once again being hotly debated.",
+        "es": "El servicio militar obligatorio vuelve a ser objeto de un intenso debate."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7889
+    },
+    {
+      "id": "v-autoritaet",
+      "lemma": "Autorität",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Autoritäten",
+      "translations": {
+        "en": [
+          "authority (standing, respect)"
+        ],
+        "es": [
+          "autoridad"
+        ]
+      },
+      "example": {
+        "de": "Auf diesem Gebiet gilt die Professorin als Autorität.",
+        "en": "The professor is considered an authority in this field.",
+        "es": "La profesora está considerada una autoridad en este campo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7897
+    },
+    {
+      "id": "v-untergeordnet",
+      "lemma": "untergeordnet",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "subordinate",
+          "of secondary importance"
+        ],
+        "es": [
+          "subordinado",
+          "secundario"
+        ]
+      },
+      "example": {
+        "de": "Der Preis spielt bei dieser Entscheidung nur eine untergeordnete Rolle.",
+        "en": "Price plays only a minor role in this decision.",
+        "es": "El precio solo desempeña un papel secundario en esta decisión."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7899
+    },
+    {
+      "id": "v-unumgaenglich",
+      "lemma": "unumgänglich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "unavoidable",
+          "essential"
+        ],
+        "es": [
+          "ineludible",
+          "imprescindible"
+        ]
+      },
+      "example": {
+        "de": "Eine Überarbeitung des Kapitels ist unumgänglich.",
+        "en": "A revision of the chapter is unavoidable.",
+        "es": "Es ineludible revisar el capítulo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7903
+    },
+    {
+      "id": "v-unbestritten",
+      "lemma": "unbestritten",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "undisputed"
+        ],
+        "es": [
+          "indiscutible"
+        ]
+      },
+      "example": {
+        "de": "Ihre fachliche Kompetenz ist unbestritten.",
+        "en": "Her professional competence is undisputed.",
+        "es": "Su competencia profesional es indiscutible."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7925
+    },
+    {
+      "id": "v-komplexitaet",
+      "lemma": "Komplexität",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "complexity"
+        ],
+        "es": [
+          "complejidad"
+        ]
+      },
+      "example": {
+        "de": "Ich hatte die Komplexität der Aufgabe unterschätzt.",
+        "en": "I had underestimated the complexity of the task.",
+        "es": "Había subestimado la complejidad de la tarea."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 7968
+    },
+    {
+      "id": "v-kollektiv-noun",
+      "lemma": "Kollektiv",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kollektive",
+      "translations": {
+        "en": [
+          "collective",
+          "team acting as a unit"
+        ],
+        "es": [
+          "colectivo"
+        ]
+      },
+      "example": {
+        "de": "Die Zeitschrift wird von einem Kollektiv herausgegeben.",
+        "en": "The magazine is published by a collective.",
+        "es": "La revista la publica un colectivo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 10420
+    },
+    {
+      "id": "v-auslegung",
+      "lemma": "Auslegung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Auslegungen",
+      "translations": {
+        "en": [
+          "interpretation (of a rule)"
+        ],
+        "es": [
+          "interpretación (de una norma)"
+        ]
+      },
+      "example": {
+        "de": "Über die Auslegung dieser Klausel sind wir uns nicht einig.",
+        "en": "We do not agree on the interpretation of this clause.",
+        "es": "No estamos de acuerdo sobre la interpretación de esta cláusula."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 10582
+    },
+    {
+      "id": "v-geltung",
+      "lemma": "Geltung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "validity",
+          "force"
+        ],
+        "es": [
+          "vigencia",
+          "validez"
+        ]
+      },
+      "example": {
+        "de": "Die alte Ordnung hat für frühere Jahrgänge weiterhin Geltung.",
+        "en": "The old regulations remain valid for earlier cohorts.",
+        "es": "El reglamento antiguo sigue vigente para las promociones anteriores."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 10814
+    },
+    {
+      "id": "v-ueberschneidung",
+      "lemma": "Überschneidung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Überschneidungen",
+      "translations": {
+        "en": [
+          "overlap",
+          "clash (in a timetable)"
+        ],
+        "es": [
+          "solapamiento",
+          "coincidencia de horarios"
+        ]
+      },
+      "example": {
+        "de": "Im Stundenplan gibt es eine Überschneidung zwischen zwei Seminaren.",
+        "en": "There is a clash between two seminars in the timetable.",
+        "es": "En el horario hay un solapamiento entre dos seminarios."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 12775
+    },
+    {
+      "id": "v-vorbringen",
+      "lemma": "vorbringen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bringt vor",
+        "praeteritum3sg": "brachte vor",
+        "partizip2": "vorgebracht",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to put forward (an argument)",
+          "to raise (an objection)"
+        ],
+        "es": [
+          "exponer",
+          "plantear (un argumento)"
+        ]
+      },
+      "example": {
+        "de": "Gegen den Vorschlag wurden mehrere Einwände vorgebracht.",
+        "en": "Several objections were raised against the proposal.",
+        "es": "Se plantearon varias objeciones a la propuesta."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 14323
     }
   ],
   "talkScenarios": [
