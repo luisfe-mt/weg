@@ -632,6 +632,7 @@ describe("an adjective card", () => {
       "reich: reichen",
       "spät: später",
       "wahr: wahren",
+      "weit: weiter",
     ]);
     for (const [item, form] of taught) {
       expect(gradeTyped(item, form, lemmas, course, noPairs)).not.toHaveProperty("otherWord");
