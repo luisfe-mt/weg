@@ -13147,7 +13147,7 @@
       ],
       "translations": {
         "en": [
-          "to irritate",
+          "to irritate (puzzle and annoy)",
           "to disconcert"
         ],
         "es": [
@@ -13502,7 +13502,7 @@
       ],
       "translations": {
         "en": [
-          "annoying",
+          "annoying (a nuisance)",
           "tiresome"
         ],
         "es": [
@@ -13597,8 +13597,8 @@
           "limit (a set maximum)"
         ],
         "es": [
-          "limitación",
-          "tope"
+          "limitación (tope fijado)",
+          "tope (cantidad máxima fijada)"
         ]
       },
       "example": {
@@ -13618,7 +13618,7 @@
       "translations": {
         "en": [
           "collapse",
-          "breakdown"
+          "breakdown (total failure)"
         ],
         "es": [
           "colapso",
@@ -13958,7 +13958,7 @@
       "translations": {
         "en": [
           "noticeable (clearly)",
-          "marked"
+          "marked (easy to notice)"
         ],
         "es": [
           "perceptible (claramente)"
@@ -14099,7 +14099,7 @@
       ],
       "translations": {
         "en": [
-          "well-founded",
+          "well-founded (backed by reasons)",
           "justified"
         ],
         "es": [
@@ -14309,7 +14309,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "indispensable"
+          "indispensable (formal)"
         ],
         "es": [
           "indispensable"
@@ -14371,11 +14371,11 @@
       ],
       "translations": {
         "en": [
-          "to certify",
+          "to certify (on paper, for someone)",
           "to confirm in writing"
         ],
         "es": [
-          "certificar",
+          "certificar (por escrito a alguien)",
           "acreditar por escrito"
         ]
       },
@@ -14488,7 +14488,7 @@
       "translations": {
         "en": [
           "insight (coming to see)",
-          "realisation"
+          "realisation (seeing one was wrong)"
         ],
         "es": [
           "comprensión (el darse cuenta)",
@@ -14680,11 +14680,11 @@
       "translations": {
         "en": [
           "obvious (plain to see)",
-          "evident"
+          "evident (clear to everyone)"
         ],
         "es": [
           "evidente (a la vista)",
-          "manifiesto"
+          "manifiesto (a la vista de todos)"
         ]
       },
       "example": {
@@ -14824,7 +14824,7 @@
         ],
         "es": [
           "charlar (sin prisa)",
-          "conversar"
+          "conversar (de cosas sin importancia)"
         ]
       },
       "example": {
@@ -14926,7 +14926,7 @@
       "plural": "Spaltungen",
       "translations": {
         "en": [
-          "split",
+          "split (a group breaking apart)",
           "division (into camps)"
         ],
         "es": [
@@ -15043,7 +15043,7 @@
       ],
       "translations": {
         "en": [
-          "to diminish",
+          "to diminish (reduce something)",
           "to lessen"
         ],
         "es": [
@@ -15766,7 +15766,7 @@
       "plural": "Unstimmigkeiten",
       "translations": {
         "en": [
-          "discrepancy",
+          "discrepancy (something that does not add up)",
           "inconsistency"
         ],
         "es": [
@@ -16023,7 +16023,7 @@
         ],
         "es": [
           "leve",
-          "mínimo"
+          "mínimo (sin importancia)"
         ]
       },
       "example": {
@@ -16671,7 +16671,7 @@
           "to confuse"
         ],
         "es": [
-          "confundir"
+          "confundir (desorientar a alguien)"
         ]
       },
       "example": {
@@ -16770,10 +16770,10 @@
       "translations": {
         "en": [
           "to intensify",
-          "to step up"
+          "to step up (make more intensive)"
         ],
         "es": [
-          "intensificar"
+          "intensificar (hacer más intenso)"
         ]
       },
       "example": {
@@ -17248,7 +17248,7 @@
           "unadorned"
         ],
         "es": [
-          "sobrio",
+          "sobrio (sencillo)",
           "sin adornos"
         ]
       },
@@ -17964,11 +17964,11 @@
       "translations": {
         "en": [
           "futile",
-          "in vain"
+          "in vain (said of an effort)"
         ],
         "es": [
-          "inútil",
-          "en vano"
+          "inútil (que no logra nada)",
+          "en vano (sobre un esfuerzo)"
         ]
       },
       "example": {
@@ -18204,7 +18204,7 @@
           "renunciation"
         ],
         "es": [
-          "renuncia"
+          "renuncia (a tener algo)"
         ]
       },
       "example": {
@@ -18273,7 +18273,7 @@
       "translations": {
         "en": [
           "to increase (hours, staff or money)",
-          "to top up"
+          "to top up (add more)"
         ],
         "es": [
           "aumentar (horas, personal o dinero)"
@@ -18432,7 +18432,7 @@
       "translations": {
         "en": [
           "exaggerated",
-          "excessive"
+          "excessive (overdone)"
         ],
         "es": [
           "exagerado"
@@ -18623,7 +18623,7 @@
         ],
         "es": [
           "corresponder (a alguien, formal)",
-          "incumbir"
+          "incumbir (ser tarea oficial de alguien)"
         ]
       },
       "example": {
@@ -18654,7 +18654,7 @@
           "to come to a halt"
         ],
         "es": [
-          "estancarse",
+          "estancarse (quedar parado un momento)",
           "detenerse (a ratos)"
         ]
       },
