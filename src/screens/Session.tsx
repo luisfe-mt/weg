@@ -97,6 +97,8 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const [shadowLines, setShadowLines] = useState(lesson.shadowLines);
   const [paused, setPaused] = useState(false);
   const focusBeforePause = useRef<HTMLElement | null>(null);
+  /** The block on screen waits on a question: no time counts, but the screen is not paused. */
+  const [held, setHeld] = useState(false);
 
   const block = blocks[index];
   const line = lines[index];
@@ -105,7 +107,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const visit = useBlockVisit(lesson, services, {
     index,
     running,
-    paused,
+    paused: paused || held,
     shadowLines,
     canSpeak: speak.lines?.length !== 0,
     summaries: lines,
@@ -149,6 +151,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     l1: lesson.l1,
     services,
     paused,
+    onHold: setHeld,
     secondsDone: resumed && resumed.blockIndex === index ? resumed.secondsDone : 0,
     onDone: (summary) => {
       visit.done(summary);
