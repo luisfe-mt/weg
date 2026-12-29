@@ -15213,7 +15213,7 @@
       "example": {
         "de": "Der Gemeinderat hat über den neuen Radweg abgestimmt.",
         "en": "The municipal council voted on the new cycle path.",
-        "es": "El concejo municipal votó sobre el nuevo carril bici."
+        "es": "El concejo municipal votó sobre la nueva ciclovía."
       },
       "sublevel": "C1.1",
       "frequencyRank": 1374
@@ -15467,7 +15467,7 @@
       "example": {
         "de": "Nach dem Vortrag folgt die Verteidigung der Masterarbeit.",
         "en": "The talk is followed by the defence of the master's thesis.",
-        "es": "Después de la exposición viene la defensa del trabajo de máster."
+        "es": "Después de la exposición viene la defensa de la tesis de maestría."
       },
       "sublevel": "C1.1",
       "frequencyRank": 2764
@@ -15774,7 +15774,7 @@
       "example": {
         "de": "Nach dem Test erfolgt die Einstufung in einen Sprachkurs.",
         "en": "After the test you are placed in a language course.",
-        "es": "Después de la prueba se asigna el nivel del curso de idiomas."
+        "es": "Después de la prueba te asignan un nivel en un curso de idiomas."
       },
       "sublevel": "C1.1",
       "frequencyRank": 4337
@@ -15835,7 +15835,7 @@
           "high court"
         ],
         "es": [
-          "corte",
+          "corte (tribunal superior)",
           "tribunal de justicia"
         ]
       },
@@ -15984,7 +15984,7 @@
       "translations": {
         "en": [
           "incumbent",
-          "acting"
+          "acting (in office)"
         ],
         "es": [
           "en funciones",
@@ -16258,7 +16258,7 @@
         ],
         "es": [
           "voto (opinión expresada)",
-          "dictamen"
+          "dictamen (de sus miembros)"
         ]
       },
       "example": {
@@ -16287,7 +16287,7 @@
         ],
         "es": [
           "revelar (formal)",
-          "poner de manifiesto"
+          "dejar ver"
         ]
       },
       "example": {
@@ -16417,18 +16417,18 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "definitely",
-          "any day (informal)"
+          "definitely (informal)",
+          "any day"
         ],
         "es": [
-          "sin duda",
-          "de sobra"
+          "de sobra",
+          "sin duda (coloquial)"
         ]
       },
       "example": {
         "de": "Für eine Hausarbeit reicht diese Literatur allemal.",
         "en": "This literature is definitely enough for a term paper.",
-        "es": "Para un trabajo de curso, esta bibliografía basta de sobra."
+        "es": "Para un trabajo escrito, esta bibliografía alcanza de sobra."
       },
       "sublevel": "C1.1",
       "frequencyRank": 5570
@@ -16503,12 +16503,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "distant",
+          "distant (away from a place)",
           "remote"
         ],
         "es": [
           "alejado",
-          "lejano"
+          "a distancia"
         ]
       },
       "example": {
@@ -16680,11 +16680,11 @@
       "translations": {
         "en": [
           "conditional",
-          "limited"
+          "limited (only partly)"
         ],
         "es": [
           "condicionado",
-          "relativo"
+          "relativo (solo en parte)"
         ]
       },
       "example": {
@@ -16723,11 +16723,11 @@
       "plural": "Indizien",
       "translations": {
         "en": [
-          "indication",
+          "indication (a clue for a conclusion)",
           "piece of circumstantial evidence"
         ],
         "es": [
-          "indicio"
+          "indicio (del que se deduce algo)"
         ]
       },
       "example": {
@@ -16767,17 +16767,17 @@
       "translations": {
         "en": [
           "deciding (tipping the balance)",
-          "decisive"
+          "decisive (the deciding factor)"
         ],
         "es": [
           "que inclina la balanza",
-          "determinante"
+          "determinante (lo que decide)"
         ]
       },
       "example": {
         "de": "Für meine Zusage war die Lage der Wohnung ausschlaggebend.",
         "en": "The location of the flat was decisive for my acceptance.",
-        "es": "La ubicación del piso fue determinante para que aceptara."
+        "es": "La ubicación del departamento fue determinante para que aceptara."
       },
       "sublevel": "C1.1",
       "frequencyRank": 5893
@@ -16796,7 +16796,7 @@
       },
       "translations": {
         "en": [
-          "to classify",
+          "to classify (by level)",
           "to place (at a level)"
         ],
         "es": [
@@ -16819,7 +16819,7 @@
       "translations": {
         "en": [
           "any (that may arise)",
-          "possible"
+          "possible (that may come up)"
         ],
         "es": [
           "eventual",
@@ -16858,7 +16858,7 @@
       "example": {
         "de": "Mein Mitbewohner kandidiert für das Studierendenparlament.",
         "en": "My flatmate is standing for the student parliament.",
-        "es": "Mi compañero de piso se presenta como candidato al parlamento estudiantil."
+        "es": "Mi compañero de departamento se presenta como candidato al parlamento estudiantil."
       },
       "sublevel": "C1.1",
       "frequencyRank": 6050
@@ -17016,7 +17016,7 @@
       "plural": "Feststellungen",
       "translations": {
         "en": [
-          "finding",
+          "finding (formally stated)",
           "statement of fact"
         ],
         "es": [
@@ -17044,7 +17044,7 @@
         ],
         "es": [
           "eficacia",
-          "validez"
+          "validez (de un contrato)"
         ]
       },
       "example": {
@@ -17090,7 +17090,7 @@
       },
       "translations": {
         "en": [
-          "to reform"
+          "to reform (a system or institution)"
         ],
         "es": [
           "reformar (un sistema o institución)"
@@ -17113,7 +17113,7 @@
       "translations": {
         "en": [
           "concern (of a group)",
-          "interest"
+          "interest (of a group)"
         ],
         "es": [
           "interés (de un colectivo)",
@@ -17161,11 +17161,11 @@
       "translations": {
         "en": [
           "passing (of a law)",
-          "farewell"
+          "farewell (act of saying goodbye)"
         ],
         "es": [
           "aprobación (de una ley)",
-          "despedida"
+          "despedida (acto oficial)"
         ]
       },
       "example": {
@@ -17257,11 +17257,11 @@
       "translations": {
         "en": [
           "to put forward (a proposal)",
-          "to submit"
+          "to submit (for consideration)"
         ],
         "es": [
           "someter (una propuesta)",
-          "presentar"
+          "presentar (una propuesta)"
         ]
       },
       "example": {
@@ -17282,7 +17282,7 @@
         "en": [
           "clue",
           "point of reference",
-          "indication"
+          "indication (something to go on)"
         ],
         "es": [
           "pista",
@@ -17334,8 +17334,8 @@
           "to keep up"
         ],
         "es": [
-          "mantener",
-          "sostener"
+          "mantener (en pie)",
+          "sostener (una afirmación)"
         ]
       },
       "example": {
@@ -17353,10 +17353,10 @@
       "translations": {
         "en": [
           "compulsory",
-          "mandatory"
+          "mandatory (required by rule)"
         ],
         "es": [
-          "obligatorio"
+          "obligatorio (exigido por las normas)"
         ]
       },
       "example": {
@@ -17609,11 +17609,11 @@
       "translations": {
         "en": [
           "to send (as a delegate)",
-          "to delegate"
+          "to delegate (a representative)"
         ],
         "es": [
           "enviar (como representante)",
-          "delegar"
+          "delegar (un representante)"
         ]
       },
       "example": {
@@ -17630,7 +17630,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "abstract"
+          "abstract (not concrete)"
         ],
         "es": [
           "abstracto"
@@ -17749,12 +17749,12 @@
       },
       "translations": {
         "en": [
-          "to drive",
+          "to drive (to motivate)",
           "to spur on"
         ],
         "es": [
           "espolear",
-          "impulsar"
+          "impulsar (motivar a alguien)"
         ]
       },
       "example": {
@@ -17829,7 +17829,7 @@
       "translations": {
         "en": [
           "to consolidate",
-          "to strengthen"
+          "to strengthen (make firm)"
         ],
         "es": [
           "consolidar",
@@ -17927,11 +17927,11 @@
       "translations": {
         "en": [
           "consecutive",
-          "continuous"
+          "continuous (in an unbroken series)"
         ],
         "es": [
           "consecutivo",
-          "continuo"
+          "continuo (en serie)"
         ]
       },
       "example": {
@@ -18091,7 +18091,7 @@
         ],
         "es": [
           "discutido",
-          "controvertido"
+          "controvertido (sin resolver)"
         ]
       },
       "example": {
@@ -18137,10 +18137,10 @@
       },
       "translations": {
         "en": [
-          "to involve"
+          "to involve (draw into)"
         ],
         "es": [
-          "involucrar"
+          "involucrar (hacer partícipe)"
         ]
       },
       "example": {
@@ -18241,12 +18241,12 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "just now",
-          "a moment ago (formal)"
+          "just this moment (formal)",
+          "just now (formal)"
         ],
         "es": [
-          "ahora mismo",
-          "recién (formal)"
+          "recién (formal)",
+          "ahora mismo (formal)"
         ]
       },
       "example": {
@@ -18287,8 +18287,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "characteristic",
-          "typical"
+          "characteristic (of something)",
+          "typical (distinctive)"
         ],
         "es": [
           "característico"
@@ -18447,13 +18447,13 @@
         ],
         "es": [
           "en tono de ultimátum",
-          "definitivo"
+          "definitivo (lo máximo)"
         ]
       },
       "example": {
         "de": "Der Vermieter forderte ultimativ die Zahlung bis Freitag.",
         "en": "The landlord issued an ultimatum demanding payment by Friday.",
-        "es": "El casero exigió, a modo de ultimátum, el pago antes del viernes."
+        "es": "El arrendador exigió, a modo de ultimátum, el pago antes del viernes."
       },
       "sublevel": "C1.1",
       "frequencyRank": 7511
@@ -18472,10 +18472,10 @@
       "translations": {
         "en": [
           "to discard (an idea)",
-          "to reject"
+          "to reject (a hypothesis)"
         ],
         "es": [
-          "descartar",
+          "descartar (una idea)",
           "desechar"
         ]
       },
@@ -18517,11 +18517,11 @@
       "plural": "Materien",
       "translations": {
         "en": [
-          "subject matter",
-          "matter"
+          "subject matter (a specialist field)",
+          "matter (topic)"
         ],
         "es": [
-          "materia"
+          "materia (tema)"
         ]
       },
       "example": {
@@ -18574,11 +18574,11 @@
       "translations": {
         "en": [
           "to organise into a group",
-          "to form"
+          "to form up"
         ],
         "es": [
           "organizar (un grupo)",
-          "formar"
+          "formar (un bloque)"
         ]
       },
       "example": {
@@ -18663,11 +18663,11 @@
       "translations": {
         "en": [
           "given condition",
-          "circumstance"
+          "circumstance (existing condition)"
         ],
         "es": [
           "condición (dada)",
-          "circunstancia"
+          "circunstancia (ya existente)"
         ]
       },
       "example": {
@@ -18714,11 +18714,11 @@
       "translations": {
         "en": [
           "consistent throughout",
-          "continuous"
+          "continuous (from start to end)"
         ],
         "es": [
           "sin excepción a lo largo de",
-          "constante"
+          "constante (de principio a fin)"
         ]
       },
       "example": {
@@ -18735,11 +18735,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "comparatively",
+          "comparatively (in proportion)",
           "proportionate"
         ],
         "es": [
-          "comparativamente",
+          "comparativamente (en proporción)",
           "proporcionado"
         ]
       },
@@ -18790,7 +18790,7 @@
         ],
         "es": [
           "rectificar (una opinión)",
-          "revisar"
+          "revisar (y corregir una postura)"
         ]
       },
       "example": {
@@ -18808,7 +18808,7 @@
       "translations": {
         "en": [
           "momentous",
-          "significant"
+          "significant (of great consequence)"
         ],
         "es": [
           "trascendental",
@@ -18856,7 +18856,7 @@
           "authority (standing, respect)"
         ],
         "es": [
-          "autoridad"
+          "autoridad (prestigio)"
         ]
       },
       "example": {
@@ -18896,7 +18896,7 @@
       "translations": {
         "en": [
           "unavoidable",
-          "essential"
+          "essential (cannot be avoided)"
         ],
         "es": [
           "ineludible",
@@ -19007,11 +19007,11 @@
       "translations": {
         "en": [
           "validity (being in force)",
-          "force"
+          "force (of a rule)"
         ],
         "es": [
-          "vigencia",
-          "validez"
+          "vigencia (de una norma)",
+          "validez (de una norma)"
         ]
       },
       "example": {
