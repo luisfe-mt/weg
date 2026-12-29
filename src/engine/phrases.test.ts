@@ -39,7 +39,7 @@ describe("wordsTaughtBy", () => {
         "Viele Grüße Gruß nächste letzte Besserung Liebe Wiederhören Herzlichen herzlich Alles " +
         "Sehr geehrte ehren Damen Dame Herren Mit freundlichen Grüßen zur Betracht einen eine im " +
         "Gegenzug einigen das den bedenken roter ins ausreden Pro Kontra Zeilen " +
-        "Augenhöhe Tellerrand",
+        "Tellerrand",
     );
   });
 

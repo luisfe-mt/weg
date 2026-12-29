@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 11,
   "cefrLevel": "C1",
-  "specVersion": 3,
+  "specVersion": 4,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -236,8 +236,10 @@
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on near-synonyms, style and register shifts, paraphrasing sources, cleft sentences, concessive structures at C1, irony or technical word formation, so all 12 grammar explanations are original. No chapter could be matched.",
-    "Frequency window 3801-4300: of 500 lemmas, 67 are taught by earlier sublevels and 433 were free; 318 are taught here (73 percent of the free ones). About 80 of the rest are not learner words: names and places (Thüringer, Augsburger, Dortmunder, Kieler, Dresdner, Manchester, Audi, Kreml, Mecklenburg-Vorpommer), nationality adjectives (indisch, asiatisch, afrikanisch, dänisch, kanadisch, brasilianisch, US-amerikanisch), sport and entertainment (Derby, Pokal, Trikot, Spitzenreiter, Mittelfeldspieler, Klassenerhalt, Kicker, Fußballer, Hit, Model, Feature), crime, war and politics (Haftstrafe, Ermittlungsverfahren, Sicherungsverwahrung, Munition, Fahndung, Bundesgerichtshof, Rechtsextrem, Antisemitismus, Liberaler, Demokrat) and forms that are not lemmas (geschätzt, angestrebt, vorgestellt, abgelehnt, aufgenommen, vorgelegt). By this reading 318 of about 355 learner-relevant lemmas (about 90 percent) are taught; a reviewer may count differently. Learner-relevant but not taught: Erbe (gender unclear), Finanz, Ostern, Anbau, Ferne, Gesang, Abgang, Bundesstraße, Wahlbeteiligung, Gesamtjahr, Verfolgung, Geständnis, Strafanzeige, Mama, Dom, Kapelle, Frame, ausliefern, verdächtigen, besiegen, punkten, toben, stürmen, bellen, überfahren.",
-    "The vocabulary has 432 items: 318 from the window, then about 114 theme words, phrases and connectors (economy, health, environment, education, administration, careers, criticism, irony). Several theme words are not in the frequency list and carry rank 15001 (for example Wertschöpfung, Lieferkette, Kostendruck, Zielkonflikt, Verständnisfrage, Euphemismus, Untertreibung) and so do all multi-word phrases. Window items were entered as single lemmas without checking whether Wiktionary lists several senses; the example sentences for Notruf, Alarm, Beifall and similar words are everyday and not field-specific.",
+    "The vocabulary has 647 items: 318 from the frequency window 3801-4300, about 114 theme words, phrases and connectors, and 215 further single lemmas, mostly from ranks 4301-8000, added for issue 11 (academic, critical and figurative words). No teacher has checked the German of these cards. Several theme words and all multi-word phrases carry rank 15001.",
+    "Left out of the list drawn up for the 215 further cards: finance words mainly of use to investors (Aktienmarkt, Aktionär, Dividende, Anleihe, Leitzins, Gläubiger, Eigenkapital, Gesellschafter, Kapitalmarkt, Liquidität), royal (celebrity news), and the adjective tabu (the noun Tabu is taught). Erbe is taught only as das Erbe (heritage); der Erbe (heir) is not a card.",
+    "Also not taught from the earlier window 3801-4300: names and places, nationality adjectives, sport and entertainment, crime, war and politics words and participle forms that are not lemmas, and Finanz, Ostern, Anbau, Ferne, Gesang, Abgang, Bundesstraße, Wahlbeteiligung, Gesamtjahr, Verfolgung, Geständnis, Strafanzeige, Mama, Dom, Kapelle, Frame, ausliefern, verdächtigen, besiegen, punkten, toben, stürmen, bellen, überfahren.",
+    "The path does not reach the aim of 80 percent of the 8000 most frequent lemmas: with these cards, and before the parallel pull requests for the other sublevels, it holds 52.8 percent.",
     "Text coverage of the spec is 97.4 percent. Words in the gate texts, scenarios and examples that are taught nowhere on the path include Anlaufstelle, Pilotversuch, Starttermin, Treueprogramm, Kundenbetreuung, Datensicherheit, Heizperiode, Tempolimit, Mausklick, Messstelle, Gemeinderätin and Semesterticket.",
     "Gate anchors are written, not human-rated: all 48 samples (4 productive tasks, 4 bands, 3 samples each) need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them. The weighted mean of each sample's criterion bands is within half a band of its anchor band (checked by script). The two speaking tasks use two scenarios that only the gate uses (ts-c12-gate-journalistin-empfehlung and ts-c12-gate-verhandlung-projektumfang); a script checked that no anchor sentence equals a line in any scenario's script or usefulPhrases. Writing samples: the opinion piece (range 200 to 320 words, about 250 asked) has band 2 samples of 221 to 256 words and band 3 samples of 218 to 231 words; the summary (range 80 to 150, about 120 asked) has band 2 samples of 99 to 104 words and band 3 samples of 117 to 122 words. Band 0 and band 1 samples are deliberately short. Speaking samples are transcripts of the learner side only, with the pauses marked by three dots, 10 to 145 words; they are shorter than a real 7 minute performance, so timing cannot be judged from them.",
     "The mock exam uses task types common in C1 exams, with original texts: a newspaper article with true/false and multiple choice, two commentaries compared by matching, a radio feature with multiple choice and a short answer, a panel discussion with speaker matching and an item on irony, an argued opinion piece, a summary of two positions without own opinion, a talk with a journalist about the recommendation of a report, and a negotiation with a client. It has no separate task for a long monologue and no task of the official part where a speaker presents and discusses a chart. Its timing (59 minutes of reading and listening and 65 minutes of writing, plus 14 minutes of speaking), the 25 points per skill and the pass rule (60 percent total, 50 percent per skill, as at B1.2 and B2.3) are Weg design choices, not official ones. The exam-readiness verdict is computed by the app from the pass rule and has not been calibrated against real exam results. The reading texts run to about 450 words and the listening scripts to about 410 words; whether that is long enough for C1 is a teacher's call. The listening material is a script for the TTS voice; no audio was produced or checked. The irony in the panel item hoeren-podium-homeoffice-kontrolle (item zu-einfach, Dr. Lang's viel zu einfach) depends on TTS intonation, which a TTS voice may not carry; the wording before it (Warum reden wir nicht zuerst miteinander?) is meant to make the key answerable from the words alone, but a teacher should listen to the audio before the item counts.",
@@ -13079,6 +13081,5093 @@
       },
       "sublevel": "C1.2",
       "frequencyRank": 15001
+    },
+    {
+      "id": "v-akt",
+      "lemma": "Akt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Akte",
+      "translations": {
+        "en": [
+          "act (deed)",
+          "act (of a play)"
+        ],
+        "es": [
+          "acto (hecho)",
+          "acto (de una obra)"
+        ]
+      },
+      "example": {
+        "de": "Im zweiten Akt wird die Handlung spannend.",
+        "en": "In the second act the plot gets exciting.",
+        "es": "En el segundo acto la trama se pone interesante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 3813
+    },
+    {
+      "id": "v-erbe",
+      "lemma": "Erbe",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "heritage",
+          "inheritance"
+        ],
+        "es": [
+          "herencia",
+          "legado"
+        ]
+      },
+      "example": {
+        "de": "Die alten Gebäude gehören zum kulturellen Erbe der Stadt.",
+        "en": "The old buildings are part of the city's cultural heritage.",
+        "es": "Los edificios antiguos forman parte del patrimonio cultural de la ciudad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 3843
+    },
+    {
+      "id": "v-sensibel",
+      "lemma": "sensibel",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "sensitive (delicate)"
+        ],
+        "es": [
+          "sensible (delicado)"
+        ]
+      },
+      "example": {
+        "de": "Gesundheitsdaten sind besonders sensibel.",
+        "en": "Health data is particularly sensitive.",
+        "es": "Los datos de salud son especialmente sensibles."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4437
+    },
+    {
+      "id": "v-allesamt",
+      "lemma": "allesamt",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "all of them",
+          "without exception (every single one)"
+        ],
+        "es": [
+          "todos sin excepción"
+        ]
+      },
+      "example": {
+        "de": "Die Vorschläge wurden allesamt abgelehnt.",
+        "en": "The proposals were all rejected.",
+        "es": "Las propuestas fueron rechazadas todas sin excepción."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4450
+    },
+    {
+      "id": "v-spektrum",
+      "lemma": "Spektrum",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Spektren",
+      "translations": {
+        "en": [
+          "spectrum",
+          "range (of views)"
+        ],
+        "es": [
+          "espectro"
+        ]
+      },
+      "example": {
+        "de": "Das Spektrum der Meinungen im Seminar war sehr breit.",
+        "en": "The spectrum of opinions in the seminar was very broad.",
+        "es": "El espectro de opiniones en el seminario era muy amplio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4482
+    },
+    {
+      "id": "v-fundament",
+      "lemma": "Fundament",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Fundamente",
+      "translations": {
+        "en": [
+          "foundation (basis, of a building)"
+        ],
+        "es": [
+          "fundamento (base)",
+          "cimientos"
+        ]
+      },
+      "example": {
+        "de": "Vertrauen ist das Fundament jeder Zusammenarbeit.",
+        "en": "Trust is the foundation of every collaboration.",
+        "es": "La confianza es el fundamento de toda colaboración."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4565
+    },
+    {
+      "id": "v-symbolisch",
+      "lemma": "symbolisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "symbolic"
+        ],
+        "es": [
+          "simbólico"
+        ]
+      },
+      "example": {
+        "de": "Der Betrag ist eher symbolisch als hoch.",
+        "en": "The amount is more symbolic than large.",
+        "es": "El importe es más simbólico que elevado."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4616
+    },
+    {
+      "id": "v-fatal",
+      "lemma": "fatal",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "disastrous",
+          "fatal (in its effects)"
+        ],
+        "es": [
+          "fatal",
+          "funesto"
+        ]
+      },
+      "example": {
+        "de": "Ein solcher Fehler kann für das Projekt fatal sein.",
+        "en": "A mistake like that can be disastrous for the project.",
+        "es": "Un error así puede ser fatal para el proyecto."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4623
+    },
+    {
+      "id": "v-faszinierend",
+      "lemma": "faszinierend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "fascinating"
+        ],
+        "es": [
+          "fascinante"
+        ]
+      },
+      "example": {
+        "de": "Ich finde die Forschung zum Gehirn faszinierend.",
+        "en": "I find brain research fascinating.",
+        "es": "La investigación sobre el cerebro me parece fascinante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4639
+    },
+    {
+      "id": "v-saeule",
+      "lemma": "Säule",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Säulen",
+      "translations": {
+        "en": [
+          "pillar",
+          "column (architecture)"
+        ],
+        "es": [
+          "pilar",
+          "columna (arquitectura)"
+        ]
+      },
+      "example": {
+        "de": "Die Lehre ist eine wichtige Säule der Universität.",
+        "en": "Teaching is an important pillar of the university.",
+        "es": "La docencia es un pilar importante de la universidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4679
+    },
+    {
+      "id": "v-rhythmus",
+      "lemma": "Rhythmus",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rhythmen",
+      "translations": {
+        "en": [
+          "rhythm"
+        ],
+        "es": [
+          "ritmo (cadencia)"
+        ]
+      },
+      "example": {
+        "de": "Nach den Ferien finde ich nur langsam in den Rhythmus zurück.",
+        "en": "After the holidays I only slowly get back into the rhythm.",
+        "es": "Después de las vacaciones me cuesta recuperar el ritmo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4686
+    },
+    {
+      "id": "v-flut",
+      "lemma": "Flut",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fluten",
+      "translations": {
+        "en": [
+          "flood",
+          "high tide"
+        ],
+        "es": [
+          "inundación (de agua o de mensajes)",
+          "marea alta"
+        ]
+      },
+      "example": {
+        "de": "Vor der Prüfung bekam sie eine Flut von Nachrichten.",
+        "en": "Before the exam she got a flood of messages.",
+        "es": "Antes del examen recibió una avalancha de mensajes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4716
+    },
+    {
+      "id": "v-mythos",
+      "lemma": "Mythos",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Mythen",
+      "translations": {
+        "en": [
+          "myth"
+        ],
+        "es": [
+          "mito"
+        ]
+      },
+      "example": {
+        "de": "Es ist ein Mythos, dass man beim Schlafen Sprachen lernen kann.",
+        "en": "It is a myth that you can learn languages in your sleep.",
+        "es": "Es un mito que se puedan aprender idiomas durmiendo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4745
+    },
+    {
+      "id": "v-aera",
+      "lemma": "Ära",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ären",
+      "translations": {
+        "en": [
+          "era (of a person or a development)"
+        ],
+        "es": [
+          "era"
+        ]
+      },
+      "example": {
+        "de": "Mit ihrem Rücktritt endet eine Ära.",
+        "en": "With her resignation an era ends.",
+        "es": "Con su dimisión termina una era."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4801
+    },
+    {
+      "id": "v-grausam",
+      "lemma": "grausam",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "cruel"
+        ],
+        "es": [
+          "cruel (que hace sufrir)"
+        ]
+      },
+      "example": {
+        "de": "Das Ende des Romans ist grausam.",
+        "en": "The ending of the novel is cruel.",
+        "es": "El final de la novela es cruel."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4808
+    },
+    {
+      "id": "v-flaechendeckend",
+      "lemma": "flächendeckend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "nationwide (full coverage)",
+          "comprehensive (covering the whole area)"
+        ],
+        "es": [
+          "en todo el territorio",
+          "de cobertura total"
+        ]
+      },
+      "example": {
+        "de": "Noch gibt es kein flächendeckendes Angebot an Sprachkursen.",
+        "en": "There is not yet a nationwide offer of language courses.",
+        "es": "Todavía no hay una oferta de cursos de idiomas en todo el territorio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4809
+    },
+    {
+      "id": "v-skepsis",
+      "lemma": "Skepsis",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "scepticism"
+        ],
+        "es": [
+          "escepticismo"
+        ]
+      },
+      "example": {
+        "de": "Der Vorschlag stieß zunächst auf Skepsis.",
+        "en": "The proposal was met with scepticism at first.",
+        "es": "Al principio la propuesta se recibió con escepticismo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4811
+    },
+    {
+      "id": "v-katastrophal",
+      "lemma": "katastrophal",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "catastrophic",
+          "terrible (like a catastrophe)"
+        ],
+        "es": [
+          "catastrófico"
+        ]
+      },
+      "example": {
+        "de": "Die Lage auf dem Wohnungsmarkt ist für viele Studierende katastrophal.",
+        "en": "The situation on the housing market is terrible for many students.",
+        "es": "La situación del mercado de la vivienda es catastrófica para muchos estudiantes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4860
+    },
+    {
+      "id": "v-derart",
+      "lemma": "derart",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "to such a degree",
+          "so (much)"
+        ],
+        "es": [
+          "a tal punto",
+          "de tal manera"
+        ]
+      },
+      "example": {
+        "de": "Die Mieten sind derart gestiegen, dass viele umziehen müssen.",
+        "en": "Rents have risen so much that many have to move.",
+        "es": "Los alquileres han subido a tal punto que muchos tienen que mudarse."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4868
+    },
+    {
+      "id": "v-truemmer",
+      "lemma": "Trümmer",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Trümmer",
+      "pluralOnly": true,
+      "translations": {
+        "en": [
+          "rubble",
+          "debris"
+        ],
+        "es": [
+          "escombros",
+          "ruinas"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Erdbeben suchten Helfer in den Trümmern nach Menschen.",
+        "en": "After the earthquake helpers searched the rubble for people.",
+        "es": "Después del terremoto los rescatistas buscaron personas entre los escombros."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4916
+    },
+    {
+      "id": "v-tragoedie",
+      "lemma": "Tragödie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Tragödien",
+      "translations": {
+        "en": [
+          "tragedy"
+        ],
+        "es": [
+          "tragedia"
+        ]
+      },
+      "example": {
+        "de": "Im Seminar lesen wir eine Tragödie von Schiller.",
+        "en": "In the seminar we are reading a tragedy by Schiller.",
+        "es": "En el seminario leemos una tragedia de Schiller."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4968
+    },
+    {
+      "id": "v-ueberragend",
+      "lemma": "überragend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "outstanding (towering above)",
+          "paramount (elevated)"
+        ],
+        "es": [
+          "sobresaliente (muy por encima)",
+          "primordial (culto)"
+        ]
+      },
+      "example": {
+        "de": "Bildung ist für die Entwicklung eines Landes von überragender Bedeutung.",
+        "en": "Education is of paramount importance for a country's development.",
+        "es": "La educación tiene una importancia primordial para el desarrollo de un país."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 4970
+    },
+    {
+      "id": "v-fortan",
+      "lemma": "fortan",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "from then on (formal, literary)"
+        ],
+        "es": [
+          "en adelante",
+          "a partir de entonces (culto)"
+        ]
+      },
+      "example": {
+        "de": "Fortan arbeitete sie nur noch im Labor.",
+        "en": "From then on she worked only in the lab.",
+        "es": "En adelante trabajó solo en el laboratorio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5001
+    },
+    {
+      "id": "v-hierdurch",
+      "lemma": "hierdurch",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "through this",
+          "hereby (formal)"
+        ],
+        "es": [
+          "de este modo (formal)",
+          "por la presente (formal)"
+        ]
+      },
+      "example": {
+        "de": "Hierdurch entstehen Ihnen keine zusätzlichen Kosten.",
+        "en": "This does not cause you any additional costs.",
+        "es": "Esto no le genera ningún costo adicional."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5026
+    },
+    {
+      "id": "v-dunkelheit",
+      "lemma": "Dunkelheit",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "darkness"
+        ],
+        "es": [
+          "oscuridad"
+        ]
+      },
+      "example": {
+        "de": "Im Winter komme ich erst bei Dunkelheit nach Hause.",
+        "en": "In winter I only get home when it is dark.",
+        "es": "En invierno llego a casa cuando ya está oscuro."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5046
+    },
+    {
+      "id": "v-ueberaus",
+      "lemma": "überaus",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "extremely (formal)"
+        ],
+        "es": [
+          "sumamente (culto)"
+        ]
+      },
+      "example": {
+        "de": "Die Betreuung im Praktikum war überaus hilfreich.",
+        "en": "The supervision during the internship was extremely helpful.",
+        "es": "El acompañamiento durante las prácticas fue sumamente útil."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5066
+    },
+    {
+      "id": "v-wucht",
+      "lemma": "Wucht",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "force (of a blow)",
+          "impact (physical)"
+        ],
+        "es": [
+          "fuerza (de un golpe)",
+          "contundencia"
+        ]
+      },
+      "example": {
+        "de": "Der Sturm traf die Küste mit voller Wucht.",
+        "en": "The storm hit the coast with full force.",
+        "es": "La tormenta golpeó la costa con toda su fuerza."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5075
+    },
+    {
+      "id": "v-gleichermassen",
+      "lemma": "gleichermaßen",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "equally"
+        ],
+        "es": [
+          "por igual (tanto unos como otros)"
+        ]
+      },
+      "example": {
+        "de": "Die Regel gilt für Studierende und Lehrende gleichermaßen.",
+        "en": "The rule applies equally to students and teaching staff.",
+        "es": "La norma se aplica por igual a estudiantes y docentes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5079
+    },
+    {
+      "id": "v-paradies",
+      "lemma": "Paradies",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Paradiese",
+      "translations": {
+        "en": [
+          "paradise"
+        ],
+        "es": [
+          "paraíso"
+        ]
+      },
+      "example": {
+        "de": "Für Buchfreunde ist diese Bibliothek ein Paradies.",
+        "en": "For book lovers this library is a paradise.",
+        "es": "Para los amantes de los libros esta biblioteca es un paraíso."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5094
+    },
+    {
+      "id": "v-leid",
+      "lemma": "Leid",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "suffering",
+          "sorrow"
+        ],
+        "es": [
+          "sufrimiento",
+          "pena"
+        ]
+      },
+      "example": {
+        "de": "Die Reportage zeigt das Leid der Menschen nach dem Krieg.",
+        "en": "The report shows people's suffering after the war.",
+        "es": "El reportaje muestra el sufrimiento de la gente después de la guerra."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5163
+    },
+    {
+      "id": "v-lauern",
+      "lemma": "lauern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "lauert",
+        "praeteritum3sg": "lauerte",
+        "partizip2": "gelauert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to lurk"
+        ],
+        "es": [
+          "acechar"
+        ]
+      },
+      "example": {
+        "de": "Im Kleingedruckten lauern oft Probleme.",
+        "en": "Problems often lurk in the small print.",
+        "es": "En la letra pequeña suelen acechar problemas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5192
+    },
+    {
+      "id": "v-euphorie",
+      "lemma": "Euphorie",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "euphoria"
+        ],
+        "es": [
+          "euforia"
+        ]
+      },
+      "example": {
+        "de": "Nach der Euphorie der ersten Wochen kam der Alltag.",
+        "en": "After the euphoria of the first weeks came everyday life.",
+        "es": "Tras la euforia de las primeras semanas llegó la rutina."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5250
+    },
+    {
+      "id": "v-turbulent",
+      "lemma": "turbulent",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "turbulent",
+          "hectic (full of upheaval)"
+        ],
+        "es": [
+          "turbulento",
+          "agitado (con muchos cambios)"
+        ]
+      },
+      "example": {
+        "de": "Hinter uns liegt ein turbulentes Semester.",
+        "en": "We have a turbulent semester behind us.",
+        "es": "Dejamos atrás un semestre agitado."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5260
+    },
+    {
+      "id": "v-triumph",
+      "lemma": "Triumph",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Triumphe",
+      "translations": {
+        "en": [
+          "triumph"
+        ],
+        "es": [
+          "triunfo"
+        ]
+      },
+      "example": {
+        "de": "Die bestandene Prüfung war für ihn ein persönlicher Triumph.",
+        "en": "Passing the exam was a personal triumph for him.",
+        "es": "Aprobar el examen fue para él un triunfo personal."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5266
+    },
+    {
+      "id": "v-illusion",
+      "lemma": "Illusion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Illusionen",
+      "translations": {
+        "en": [
+          "illusion"
+        ],
+        "es": [
+          "ilusión (engaño)"
+        ]
+      },
+      "example": {
+        "de": "Wir sollten uns keine Illusionen über die Kosten machen.",
+        "en": "We should have no illusions about the costs.",
+        "es": "No deberíamos hacernos ilusiones sobre los costos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5283
+    },
+    {
+      "id": "v-glanz",
+      "lemma": "Glanz",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "shine",
+          "splendour"
+        ],
+        "es": [
+          "brillo",
+          "esplendor"
+        ]
+      },
+      "example": {
+        "de": "Nach der Renovierung erstrahlt der Saal in neuem Glanz.",
+        "en": "After the renovation the hall shines with new splendour.",
+        "es": "Tras la renovación, la sala luce con nuevo esplendor."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5338
+    },
+    {
+      "id": "v-markant",
+      "lemma": "markant",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "striking (characteristic)",
+          "distinctive"
+        ],
+        "es": [
+          "marcado (que destaca)",
+          "característico (inconfundible)"
+        ]
+      },
+      "example": {
+        "de": "Der Turm ist das markanteste Gebäude auf dem Campus.",
+        "en": "The tower is the most distinctive building on campus.",
+        "es": "La torre es el edificio más característico del campus."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5345
+    },
+    {
+      "id": "v-entfalten",
+      "lemma": "entfalten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "entfaltet",
+        "praeteritum3sg": "entfaltete",
+        "partizip2": "entfaltet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to develop (fully)",
+          "to unfold"
+        ],
+        "es": [
+          "desplegar",
+          "desarrollar plenamente"
+        ]
+      },
+      "example": {
+        "de": "In diesem Team kann jeder seine Fähigkeiten entfalten.",
+        "en": "In this team everyone can develop their abilities.",
+        "es": "En este equipo cada uno puede desarrollar sus capacidades."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5382
+    },
+    {
+      "id": "v-erscheinung",
+      "lemma": "Erscheinung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Erscheinungen",
+      "translations": {
+        "en": [
+          "phenomenon (occurrence)",
+          "appearance (look)"
+        ],
+        "es": [
+          "fenómeno (manifestación)",
+          "apariencia"
+        ]
+      },
+      "example": {
+        "de": "Stress vor Prüfungen ist eine ganz normale Erscheinung.",
+        "en": "Stress before exams is a perfectly normal phenomenon.",
+        "es": "El estrés antes de los exámenes es un fenómeno muy normal."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5394
+    },
+    {
+      "id": "v-bogen",
+      "lemma": "Bogen",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bögen",
+      "translations": {
+        "en": [
+          "arch",
+          "curve (arc)"
+        ],
+        "es": [
+          "arco"
+        ]
+      },
+      "example": {
+        "de": "Die alte Brücke hat drei hohe Bögen.",
+        "en": "The old bridge has three high arches.",
+        "es": "El puente antiguo tiene tres arcos altos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5580
+    },
+    {
+      "id": "v-segen",
+      "lemma": "Segen",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "blessing"
+        ],
+        "es": [
+          "bendición"
+        ]
+      },
+      "example": {
+        "de": "Die verlängerte Öffnungszeit ist ein Segen für alle, die abends lernen.",
+        "en": "The longer opening hours are a blessing for everyone who studies in the evening.",
+        "es": "El horario ampliado es una bendición para quienes estudian por la noche."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5587
+    },
+    {
+      "id": "v-zeitalter",
+      "lemma": "Zeitalter",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Zeitalter",
+      "translations": {
+        "en": [
+          "age (historical period)",
+          "era (historical)"
+        ],
+        "es": [
+          "época",
+          "era (histórica)"
+        ]
+      },
+      "example": {
+        "de": "Im digitalen Zeitalter verändert sich auch die Arbeit im Büro.",
+        "en": "In the digital age office work is changing too.",
+        "es": "En la era digital también cambia el trabajo de oficina."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5618
+    },
+    {
+      "id": "v-horizont",
+      "lemma": "Horizont",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Horizonte",
+      "translations": {
+        "en": [
+          "horizon"
+        ],
+        "es": [
+          "horizonte"
+        ]
+      },
+      "example": {
+        "de": "Ein Auslandssemester erweitert den eigenen Horizont.",
+        "en": "A semester abroad broadens your horizons.",
+        "es": "Un semestre en el extranjero amplía los horizontes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5627
+    },
+    {
+      "id": "v-bandbreite",
+      "lemma": "Bandbreite",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bandbreiten",
+      "translations": {
+        "en": [
+          "range (breadth)",
+          "bandwidth"
+        ],
+        "es": [
+          "abanico (de temas o valores)",
+          "ancho de banda"
+        ]
+      },
+      "example": {
+        "de": "Die Bandbreite der Themen reicht von Recht bis Medizin.",
+        "en": "The range of topics goes from law to medicine.",
+        "es": "El abanico de temas va del derecho a la medicina."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5659
+    },
+    {
+      "id": "v-fuelle",
+      "lemma": "Fülle",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "abundance",
+          "wealth (of things)"
+        ],
+        "es": [
+          "abundancia",
+          "profusión"
+        ]
+      },
+      "example": {
+        "de": "Die Fülle an Informationen ist am Anfang verwirrend.",
+        "en": "The wealth of information is confusing at first.",
+        "es": "La abundancia de información confunde al principio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5670
+    },
+    {
+      "id": "v-echo",
+      "lemma": "Echo",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Echos",
+      "translations": {
+        "en": [
+          "echo (reaction)",
+          "response (reaction)"
+        ],
+        "es": [
+          "eco"
+        ]
+      },
+      "example": {
+        "de": "Der Aufruf fand bei den Studierenden ein großes Echo.",
+        "en": "The appeal met with a big response among the students.",
+        "es": "La convocatoria tuvo gran eco entre los estudiantes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5710
+    },
+    {
+      "id": "v-untergrund",
+      "lemma": "Untergrund",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "underground (below the surface)",
+          "subsoil"
+        ],
+        "es": [
+          "subsuelo"
+        ]
+      },
+      "example": {
+        "de": "Weil der Untergrund weich ist, wird der Bau teurer.",
+        "en": "Because the ground underneath is soft, the construction becomes more expensive.",
+        "es": "Como el subsuelo es blando, la obra se encarece."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5718
+    },
+    {
+      "id": "v-bereichern",
+      "lemma": "bereichern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bereichert",
+        "praeteritum3sg": "bereicherte",
+        "partizip2": "bereichert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to enrich"
+        ],
+        "es": [
+          "enriquecer"
+        ]
+      },
+      "example": {
+        "de": "Die internationalen Gäste bereichern unsere Diskussionen.",
+        "en": "The international guests enrich our discussions.",
+        "es": "Los invitados internacionales enriquecen nuestros debates."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5738
+    },
+    {
+      "id": "v-trueben",
+      "lemma": "trüben",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "trübt",
+        "praeteritum3sg": "trübte",
+        "partizip2": "getrübt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to cloud",
+          "to spoil (a mood)"
+        ],
+        "es": [
+          "enturbiar",
+          "empañar"
+        ]
+      },
+      "example": {
+        "de": "Nur der Streit um die Kosten trübte die gute Stimmung.",
+        "en": "Only the argument about the costs spoiled the good mood.",
+        "es": "Solo la disputa por los costos empañó el buen ambiente."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5739
+    },
+    {
+      "id": "v-ragen",
+      "lemma": "ragen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ragt",
+        "praeteritum3sg": "ragte",
+        "partizip2": "geragt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to jut",
+          "to tower (elevated)"
+        ],
+        "es": [
+          "sobresalir",
+          "alzarse"
+        ]
+      },
+      "example": {
+        "de": "Hinter dem Institut ragt ein alter Turm in den Himmel.",
+        "en": "Behind the institute an old tower rises into the sky.",
+        "es": "Detrás del instituto se alza hacia el cielo una torre antigua."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5742
+    },
+    {
+      "id": "v-brisant",
+      "lemma": "brisant",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "explosive",
+          "highly sensitive (topic)"
+        ],
+        "es": [
+          "espinoso (políticamente delicado)",
+          "explosivo (tema)"
+        ]
+      },
+      "example": {
+        "de": "Das Gutachten enthält politisch brisante Ergebnisse.",
+        "en": "The expert report contains politically explosive results.",
+        "es": "El dictamen contiene resultados políticamente explosivos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5744
+    },
+    {
+      "id": "v-herrschaft",
+      "lemma": "Herrschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "rule (power)",
+          "reign"
+        ],
+        "es": [
+          "dominio",
+          "gobierno (de un soberano)"
+        ]
+      },
+      "example": {
+        "de": "Unter seiner Herrschaft gab es keine freie Presse.",
+        "en": "Under his rule there was no free press.",
+        "es": "Bajo su mandato no había prensa libre."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5782
+    },
+    {
+      "id": "v-wertung",
+      "lemma": "Wertung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wertungen",
+      "translations": {
+        "en": [
+          "judgement (opinion on quality)",
+          "scoring"
+        ],
+        "es": [
+          "valoración (juicio)",
+          "puntuación (que da un jurado)"
+        ]
+      },
+      "example": {
+        "de": "Eine gute Zusammenfassung kommt ohne eigene Wertung aus.",
+        "en": "A good summary does without your own judgement.",
+        "es": "Un buen resumen no necesita una valoración propia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5795
+    },
+    {
+      "id": "v-harmonisch",
+      "lemma": "harmonisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "harmonious"
+        ],
+        "es": [
+          "armonioso"
+        ]
+      },
+      "example": {
+        "de": "Das Zusammenleben in unserer WG ist meistens harmonisch.",
+        "en": "Living together in our shared flat is mostly harmonious.",
+        "es": "La convivencia en nuestro departamento compartido suele ser armoniosa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5822
+    },
+    {
+      "id": "v-aufrecht",
+      "lemma": "aufrecht",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "upright"
+        ],
+        "es": [
+          "erguido",
+          "derecho (vertical)"
+        ]
+      },
+      "example": {
+        "de": "Beim Vortrag sollte man aufrecht stehen.",
+        "en": "You should stand upright when giving a presentation.",
+        "es": "Al exponer conviene mantenerse erguido."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5875
+    },
+    {
+      "id": "v-ungebrochen",
+      "lemma": "ungebrochen",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "unbroken",
+          "undiminished"
+        ],
+        "es": [
+          "intacto (sin perder fuerza)",
+          "que no decae"
+        ]
+      },
+      "example": {
+        "de": "Das Interesse an dem Studiengang ist ungebrochen.",
+        "en": "Interest in the degree programme is undiminished.",
+        "es": "El interés por la carrera sigue intacto."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5877
+    },
+    {
+      "id": "v-erstklassig",
+      "lemma": "erstklassig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "first-class"
+        ],
+        "es": [
+          "de primera (categoría)"
+        ]
+      },
+      "example": {
+        "de": "Die Ausstattung im neuen Labor ist erstklassig.",
+        "en": "The equipment in the new lab is first-class.",
+        "es": "El equipamiento del nuevo laboratorio es de primera."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5888
+    },
+    {
+      "id": "v-funke",
+      "lemma": "Funke",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Funken",
+      "translations": {
+        "en": [
+          "spark"
+        ],
+        "es": [
+          "chispa"
+        ]
+      },
+      "example": {
+        "de": "Ein einziger Funke kann einen Brand auslösen.",
+        "en": "A single spark can start a fire.",
+        "es": "Una sola chispa puede provocar un incendio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5898
+    },
+    {
+      "id": "v-muenden",
+      "lemma": "münden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "mündet",
+        "praeteritum3sg": "mündete",
+        "partizip2": "gemündet",
+        "auxiliary": "haben/sein",
+        "separable": false,
+        "governs": "in + Akk"
+      },
+      "translations": {
+        "en": [
+          "to flow into",
+          "to lead to (in the end)"
+        ],
+        "es": [
+          "desembocar en"
+        ]
+      },
+      "example": {
+        "de": "Die Debatte mündete in einen Kompromiss.",
+        "en": "The debate ended in a compromise.",
+        "es": "El debate desembocó en un acuerdo intermedio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5912
+    },
+    {
+      "id": "v-verkoerpern",
+      "lemma": "verkörpern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verkörpert",
+        "praeteritum3sg": "verkörperte",
+        "partizip2": "verkörpert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to embody"
+        ],
+        "es": [
+          "encarnar"
+        ]
+      },
+      "example": {
+        "de": "Die Professorin verkörpert die Werte des Instituts.",
+        "en": "The professor embodies the institute's values.",
+        "es": "La profesora encarna los valores del instituto."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5965
+    },
+    {
+      "id": "v-zieren",
+      "lemma": "zieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ziert",
+        "praeteritum3sg": "zierte",
+        "partizip2": "geziert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to adorn (elevated)"
+        ],
+        "es": [
+          "adornar",
+          "engalanar (culto)"
+        ]
+      },
+      "example": {
+        "de": "Ein Wappen ziert den Eingang des Rathauses.",
+        "en": "A coat of arms adorns the entrance of the town hall.",
+        "es": "Un escudo adorna la entrada del ayuntamiento."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5969
+    },
+    {
+      "id": "v-besiegeln",
+      "lemma": "besiegeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "besiegelt",
+        "praeteritum3sg": "besiegelte",
+        "partizip2": "besiegelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to seal (an agreement or a fate)"
+        ],
+        "es": [
+          "sellar (un acuerdo o un destino)"
+        ]
+      },
+      "example": {
+        "de": "Mit ihrer Unterschrift besiegelten beide Seiten die Zusammenarbeit.",
+        "en": "With their signatures both sides sealed the cooperation.",
+        "es": "Con sus firmas, ambas partes sellaron la colaboración."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6055
+    },
+    {
+      "id": "v-kontrahent",
+      "lemma": "Kontrahent",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kontrahenten",
+      "translations": {
+        "en": [
+          "opponent (in a dispute or contest)"
+        ],
+        "es": [
+          "contrincante"
+        ]
+      },
+      "example": {
+        "de": "Die beiden Kontrahenten gaben sich nach der Debatte die Hand.",
+        "en": "The two opponents shook hands after the debate.",
+        "es": "Los dos contrincantes se dieron la mano después del debate."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6078
+    },
+    {
+      "id": "v-abgrund",
+      "lemma": "Abgrund",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Abgründe",
+      "translations": {
+        "en": [
+          "abyss"
+        ],
+        "es": [
+          "abismo"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Verlust stand die Firma am Abgrund.",
+        "en": "After the loss the company stood on the brink of the abyss.",
+        "es": "Tras la pérdida, la empresa estaba al borde del abismo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6083
+    },
+    {
+      "id": "v-wuerde",
+      "lemma": "Würde",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "dignity"
+        ],
+        "es": [
+          "dignidad"
+        ]
+      },
+      "example": {
+        "de": "Jeder Mensch hat das Recht, mit Würde behandelt zu werden.",
+        "en": "Everyone has the right to be treated with dignity.",
+        "es": "Toda persona tiene derecho a ser tratada con dignidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6091
+    },
+    {
+      "id": "v-reichtum",
+      "lemma": "Reichtum",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Reichtümer",
+      "translations": {
+        "en": [
+          "riches",
+          "richness"
+        ],
+        "es": [
+          "riqueza"
+        ]
+      },
+      "example": {
+        "de": "Der sprachliche Reichtum des Romans geht in der Übersetzung verloren.",
+        "en": "The linguistic richness of the novel is lost in translation.",
+        "es": "La riqueza lingüística de la novela se pierde en la traducción."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6125
+    },
+    {
+      "id": "v-leuchtend",
+      "lemma": "leuchtend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "shining",
+          "bright (colour)"
+        ],
+        "es": [
+          "brillante",
+          "vivo (color)"
+        ]
+      },
+      "example": {
+        "de": "Die Plakate haben leuchtende Farben.",
+        "en": "The posters have bright colours.",
+        "es": "Los carteles tienen colores vivos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6129
+    },
+    {
+      "id": "v-logik",
+      "lemma": "Logik",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "logic"
+        ],
+        "es": [
+          "lógica"
+        ]
+      },
+      "example": {
+        "de": "Die Logik seiner Argumentation hat mich nicht überzeugt.",
+        "en": "The logic of his argument did not convince me.",
+        "es": "La lógica de su argumentación no me convenció."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6135
+    },
+    {
+      "id": "v-aufarbeitung",
+      "lemma": "Aufarbeitung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Aufarbeitungen",
+      "translations": {
+        "en": [
+          "reappraisal",
+          "coming to terms (with the past)"
+        ],
+        "es": [
+          "revisión crítica (del pasado)"
+        ]
+      },
+      "example": {
+        "de": "Die Aufarbeitung der Geschichte dauert bis heute an.",
+        "en": "Coming to terms with history continues to this day.",
+        "es": "La revisión crítica de la historia continúa hasta hoy."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6147
+    },
+    {
+      "id": "v-augenmerk",
+      "lemma": "Augenmerk",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "particular attention",
+          "focus (formal)"
+        ],
+        "es": [
+          "atención especial"
+        ]
+      },
+      "example": {
+        "de": "Wir legen unser Augenmerk auf die Qualität der Daten.",
+        "en": "We focus our attention on the quality of the data.",
+        "es": "Prestamos especial atención a la calidad de los datos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6148
+    },
+    {
+      "id": "v-leere",
+      "lemma": "Leere",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "emptiness",
+          "void"
+        ],
+        "es": [
+          "vacío (sensación o espacio)"
+        ]
+      },
+      "example": {
+        "de": "Nach der Abgabe der Arbeit spürte er eine seltsame Leere.",
+        "en": "After handing in the thesis he felt a strange emptiness.",
+        "es": "Después de entregar el trabajo sintió un extraño vacío."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6168
+    },
+    {
+      "id": "v-wahrlich",
+      "lemma": "wahrlich",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "truly (elevated)"
+        ],
+        "es": [
+          "en verdad (culto)"
+        ]
+      },
+      "example": {
+        "de": "Die Aufgabe ist wahrlich nicht einfach.",
+        "en": "The task is truly not easy.",
+        "es": "La tarea en verdad no es fácil."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6172
+    },
+    {
+      "id": "v-unrecht",
+      "lemma": "Unrecht",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "injustice",
+          "wrong (an unjust act)"
+        ],
+        "es": [
+          "injusticia"
+        ]
+      },
+      "example": {
+        "de": "Damals ist vielen Menschen großes Unrecht geschehen.",
+        "en": "At that time great injustice was done to many people.",
+        "es": "En aquella época muchas personas sufrieron una gran injusticia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6175
+    },
+    {
+      "id": "v-pochen",
+      "lemma": "pochen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "pocht",
+        "praeteritum3sg": "pochte",
+        "partizip2": "gepocht",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "auf + Akk"
+      },
+      "translations": {
+        "en": [
+          "to insist on",
+          "to throb"
+        ],
+        "es": [
+          "insistir en",
+          "palpitar"
+        ]
+      },
+      "example": {
+        "de": "Die Mieterin pocht auf ihr Recht auf Einsicht in die Abrechnung.",
+        "en": "The tenant insists on her right to see the statement.",
+        "es": "La inquilina insiste en su derecho a ver la liquidación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6197
+    },
+    {
+      "id": "v-atemberaubend",
+      "lemma": "atemberaubend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "breathtaking"
+        ],
+        "es": [
+          "que quita el aliento"
+        ]
+      },
+      "example": {
+        "de": "Vom Turm hat man eine atemberaubende Aussicht.",
+        "en": "From the tower you have a breathtaking view.",
+        "es": "Desde la torre hay una vista impresionante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6204
+    },
+    {
+      "id": "v-charme",
+      "lemma": "Charme",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "charm"
+        ],
+        "es": [
+          "encanto (atractivo propio)"
+        ]
+      },
+      "example": {
+        "de": "Die Altstadt hat ihren eigenen Charme.",
+        "en": "The old town has a charm of its own.",
+        "es": "El casco antiguo tiene su propio encanto."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6233
+    },
+    {
+      "id": "v-kroenen",
+      "lemma": "krönen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "krönt",
+        "praeteritum3sg": "krönte",
+        "partizip2": "gekrönt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to crown"
+        ],
+        "es": [
+          "coronar"
+        ]
+      },
+      "example": {
+        "de": "Ein Preis krönte ihre jahrelange Forschung.",
+        "en": "A prize crowned her years of research.",
+        "es": "Un premio coronó sus años de investigación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6271
+    },
+    {
+      "id": "v-schwinden",
+      "lemma": "schwinden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schwindet",
+        "praeteritum3sg": "schwand",
+        "partizip2": "geschwunden",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to dwindle",
+          "to fade"
+        ],
+        "es": [
+          "menguar",
+          "desvanecerse"
+        ]
+      },
+      "example": {
+        "de": "Mit jeder Absage schwand seine Hoffnung.",
+        "en": "With every rejection his hope faded.",
+        "es": "Con cada rechazo su esperanza se desvanecía."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6273
+    },
+    {
+      "id": "v-naheliegen",
+      "lemma": "naheliegen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "liegt nahe",
+        "praeteritum3sg": "lag nahe",
+        "partizip2": "nahegelegen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to suggest itself",
+          "to be the obvious thing"
+        ],
+        "es": [
+          "ser lo más lógico",
+          "ser evidente"
+        ]
+      },
+      "example": {
+        "de": "Bei diesen Zahlen liegt der Verdacht nahe, dass etwas nicht stimmt.",
+        "en": "With figures like these one naturally suspects that something is wrong.",
+        "es": "Con estas cifras es lógico sospechar que algo no cuadra."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6275
+    },
+    {
+      "id": "v-ausgedehnt",
+      "lemma": "ausgedehnt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "extensive (spread out)",
+          "long (walk or break)"
+        ],
+        "es": [
+          "extenso (en el espacio)",
+          "prolongado"
+        ]
+      },
+      "example": {
+        "de": "Nach der Klausur machten wir einen ausgedehnten Spaziergang.",
+        "en": "After the exam we went for a long walk.",
+        "es": "Después del examen dimos un largo paseo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6277
+    },
+    {
+      "id": "v-glaenzend",
+      "lemma": "glänzend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "shiny",
+          "brilliant (excellent)"
+        ],
+        "es": [
+          "reluciente",
+          "brillante (excelente)"
+        ]
+      },
+      "example": {
+        "de": "Sie hat eine glänzende Zukunft vor sich.",
+        "en": "She has a brilliant future ahead of her.",
+        "es": "Tiene un futuro brillante por delante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6314
+    },
+    {
+      "id": "v-herzstueck",
+      "lemma": "Herzstück",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Herzstücke",
+      "translations": {
+        "en": [
+          "centrepiece",
+          "heart (of something)"
+        ],
+        "es": [
+          "pieza central",
+          "corazón (de algo)"
+        ]
+      },
+      "example": {
+        "de": "Das Labor ist das Herzstück des neuen Gebäudes.",
+        "en": "The lab is the centrepiece of the new building.",
+        "es": "El laboratorio es la pieza central del nuevo edificio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6321
+    },
+    {
+      "id": "v-konsolidierung",
+      "lemma": "Konsolidierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "consolidation"
+        ],
+        "es": [
+          "consolidación"
+        ]
+      },
+      "example": {
+        "de": "Nach dem schnellen Wachstum braucht die Firma eine Phase der Konsolidierung.",
+        "en": "After the rapid growth the company needs a phase of consolidation.",
+        "es": "Tras el rápido crecimiento, la empresa necesita una fase de consolidación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6330
+    },
+    {
+      "id": "v-ueberschatten",
+      "lemma": "überschatten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "überschattet",
+        "praeteritum3sg": "überschattete",
+        "partizip2": "überschattet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to overshadow"
+        ],
+        "es": [
+          "ensombrecer"
+        ]
+      },
+      "example": {
+        "de": "Der Konflikt überschattete die ganze Tagung.",
+        "en": "The conflict overshadowed the whole conference.",
+        "es": "El conflicto ensombreció todo el congreso."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6388
+    },
+    {
+      "id": "v-schlichtweg",
+      "lemma": "schlichtweg",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "quite simply"
+        ],
+        "es": [
+          "sencillamente"
+        ]
+      },
+      "example": {
+        "de": "Diese Behauptung ist schlichtweg falsch.",
+        "en": "This claim is simply false.",
+        "es": "Esta afirmación es sencillamente falsa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6411
+    },
+    {
+      "id": "v-unberuehrt",
+      "lemma": "unberührt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "untouched",
+          "unspoilt"
+        ],
+        "es": [
+          "intacto (sin tocar)",
+          "virgen (naturaleza)"
+        ]
+      },
+      "example": {
+        "de": "Im Norden gibt es noch fast unberührte Natur.",
+        "en": "In the north there is still almost unspoilt nature.",
+        "es": "En el norte todavía hay naturaleza casi virgen."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6452
+    },
+    {
+      "id": "v-unfassbar",
+      "lemma": "unfassbar",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "inconceivable",
+          "beyond belief"
+        ],
+        "es": [
+          "inconcebible"
+        ]
+      },
+      "example": {
+        "de": "Es ist unfassbar, wie schnell das Jahr vergangen ist.",
+        "en": "It is unbelievable how fast the year has gone.",
+        "es": "Es increíble lo rápido que ha pasado el año."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6453
+    },
+    {
+      "id": "v-repertoire",
+      "lemma": "Repertoire",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Repertoires",
+      "translations": {
+        "en": [
+          "repertoire"
+        ],
+        "es": [
+          "repertorio"
+        ]
+      },
+      "example": {
+        "de": "Höfliche Kritik gehört zum Repertoire jeder Führungskraft.",
+        "en": "Polite criticism is part of every manager's repertoire.",
+        "es": "La crítica cortés forma parte del repertorio de todo directivo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6468
+    },
+    {
+      "id": "v-zeitgenoessisch",
+      "lemma": "zeitgenössisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "contemporary"
+        ],
+        "es": [
+          "contemporáneo"
+        ]
+      },
+      "example": {
+        "de": "Das Museum zeigt zeitgenössische Kunst.",
+        "en": "The museum shows contemporary art.",
+        "es": "El museo exhibe arte contemporáneo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6506
+    },
+    {
+      "id": "v-augenhoehe",
+      "lemma": "Augenhöhe",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "eye level"
+        ],
+        "es": [
+          "altura de los ojos"
+        ]
+      },
+      "example": {
+        "de": "Der Bildschirm sollte auf Augenhöhe stehen.",
+        "en": "The screen should be at eye level.",
+        "es": "La pantalla debe estar a la altura de los ojos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6539
+    },
+    {
+      "id": "v-broeckeln",
+      "lemma": "bröckeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bröckelt",
+        "praeteritum3sg": "bröckelte",
+        "partizip2": "gebröckelt",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to crumble"
+        ],
+        "es": [
+          "desmoronarse",
+          "desconcharse"
+        ]
+      },
+      "example": {
+        "de": "An der alten Fassade bröckelt der Putz.",
+        "en": "The plaster is crumbling on the old facade.",
+        "es": "En la fachada antigua se desprende el revoque."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6542
+    },
+    {
+      "id": "v-schrecken-verb",
+      "lemma": "schrecken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schreckt",
+        "praeteritum3sg": "schreckte",
+        "partizip2": "geschreckt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to scare off (mostly negated)"
+        ],
+        "es": [
+          "asustar (sobre todo en negativo)",
+          "echar atrás"
+        ]
+      },
+      "example": {
+        "de": "Auch die hohen Kosten schrecken die Bewerber nicht.",
+        "en": "Even the high costs do not put the applicants off.",
+        "es": "Ni siquiera los altos costos echan atrás a los solicitantes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6548
+    },
+    {
+      "id": "v-turbulenz",
+      "lemma": "Turbulenz",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Turbulenzen",
+      "translations": {
+        "en": [
+          "turbulence",
+          "turmoil"
+        ],
+        "es": [
+          "turbulencia"
+        ]
+      },
+      "example": {
+        "de": "Die Firma geriet in finanzielle Turbulenzen.",
+        "en": "The company got into financial turmoil.",
+        "es": "La empresa entró en turbulencias financieras."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6552
+    },
+    {
+      "id": "v-beispiellos",
+      "lemma": "beispiellos",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "unprecedented",
+          "unparalleled"
+        ],
+        "es": [
+          "sin precedentes"
+        ]
+      },
+      "example": {
+        "de": "Die Hilfsbereitschaft nach der Flut war beispiellos.",
+        "en": "The willingness to help after the flood was unprecedented.",
+        "es": "La solidaridad tras la inundación no tuvo precedentes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6569
+    },
+    {
+      "id": "v-aggression",
+      "lemma": "Aggression",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Aggressionen",
+      "translations": {
+        "en": [
+          "aggression"
+        ],
+        "es": [
+          "agresión",
+          "agresividad"
+        ]
+      },
+      "example": {
+        "de": "Lärm kann auf Dauer Aggressionen auslösen.",
+        "en": "Noise can trigger aggression in the long run.",
+        "es": "El ruido puede provocar agresividad a la larga."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6578
+    },
+    {
+      "id": "v-schmunzeln",
+      "lemma": "schmunzeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schmunzelt",
+        "praeteritum3sg": "schmunzelte",
+        "partizip2": "geschmunzelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to smile (quietly amused)"
+        ],
+        "es": [
+          "sonreír (con gesto divertido)"
+        ]
+      },
+      "example": {
+        "de": "Bei der ironischen Bemerkung musste sogar der Chef schmunzeln.",
+        "en": "Even the boss had to smile at the ironic remark.",
+        "es": "Ante el comentario irónico hasta el jefe tuvo que sonreír."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6583
+    },
+    {
+      "id": "v-harmonie",
+      "lemma": "Harmonie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Harmonien",
+      "translations": {
+        "en": [
+          "harmony"
+        ],
+        "es": [
+          "armonía (entre personas)"
+        ]
+      },
+      "example": {
+        "de": "Dem Team ist Harmonie wichtiger als offene Kritik.",
+        "en": "Harmony is more important to the team than open criticism.",
+        "es": "Para el equipo la armonía es más importante que la crítica abierta."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6585
+    },
+    {
+      "id": "v-kreieren",
+      "lemma": "kreieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kreiert",
+        "praeteritum3sg": "kreierte",
+        "partizip2": "kreiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to create (something new, a style or product)"
+        ],
+        "es": [
+          "crear (un estilo o producto)"
+        ]
+      },
+      "example": {
+        "de": "Die Studierenden kreieren ein neues Logo für die Initiative.",
+        "en": "The students are creating a new logo for the initiative.",
+        "es": "Los estudiantes crean un nuevo logotipo para la iniciativa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6601
+    },
+    {
+      "id": "v-marode",
+      "lemma": "marode",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "run-down",
+          "dilapidated"
+        ],
+        "es": [
+          "deteriorado",
+          "en mal estado"
+        ]
+      },
+      "example": {
+        "de": "Die marode Brücke muss gesperrt werden.",
+        "en": "The run-down bridge has to be closed.",
+        "es": "Hay que cerrar el puente deteriorado."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6617
+    },
+    {
+      "id": "v-desaster",
+      "lemma": "Desaster",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Desaster",
+      "translations": {
+        "en": [
+          "fiasco",
+          "debacle"
+        ],
+        "es": [
+          "desastre"
+        ]
+      },
+      "example": {
+        "de": "Ohne Probe wird die Präsentation ein Desaster.",
+        "en": "Without a rehearsal the presentation will be a disaster.",
+        "es": "Sin ensayo, la presentación será un desastre."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6632
+    },
+    {
+      "id": "v-befluegeln",
+      "lemma": "beflügeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "beflügelt",
+        "praeteritum3sg": "beflügelte",
+        "partizip2": "beflügelt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to spur on (by encouragement)",
+          "to give wings to"
+        ],
+        "es": [
+          "dar alas a",
+          "espolear (con ánimos)"
+        ]
+      },
+      "example": {
+        "de": "Das Lob der Betreuerin beflügelte ihn.",
+        "en": "His supervisor's praise spurred him on.",
+        "es": "El elogio de su tutora le dio alas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6639
+    },
+    {
+      "id": "v-kapitalismus",
+      "lemma": "Kapitalismus",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "capitalism"
+        ],
+        "es": [
+          "capitalismo"
+        ]
+      },
+      "example": {
+        "de": "Im Seminar diskutieren wir die Kritik am Kapitalismus.",
+        "en": "In the seminar we discuss the critique of capitalism.",
+        "es": "En el seminario debatimos la crítica al capitalismo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6676
+    },
+    {
+      "id": "v-jahrtausend",
+      "lemma": "Jahrtausend",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Jahrtausende",
+      "translations": {
+        "en": [
+          "millennium"
+        ],
+        "es": [
+          "milenio"
+        ]
+      },
+      "example": {
+        "de": "Die Stadt wurde vor mehr als einem Jahrtausend gegründet.",
+        "en": "The city was founded more than a millennium ago.",
+        "es": "La ciudad se fundó hace más de un milenio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6681
+    },
+    {
+      "id": "v-bisweilen",
+      "lemma": "bisweilen",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "at times (formal)",
+          "now and then (formal)"
+        ],
+        "es": [
+          "en ocasiones (culto)"
+        ]
+      },
+      "example": {
+        "de": "Seine Kritik ist bisweilen sehr scharf.",
+        "en": "His criticism is at times very sharp.",
+        "es": "Su crítica es en ocasiones muy dura."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6688
+    },
+    {
+      "id": "v-symbolisieren",
+      "lemma": "symbolisieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "symbolisiert",
+        "praeteritum3sg": "symbolisierte",
+        "partizip2": "symbolisiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to symbolise"
+        ],
+        "es": [
+          "simbolizar"
+        ]
+      },
+      "example": {
+        "de": "Die Waage symbolisiert die Gerechtigkeit.",
+        "en": "The scales symbolise justice.",
+        "es": "La balanza simboliza la justicia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6694
+    },
+    {
+      "id": "v-konstanz",
+      "lemma": "Konstanz",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "constancy",
+          "consistency"
+        ],
+        "es": [
+          "constancia",
+          "regularidad"
+        ]
+      },
+      "example": {
+        "de": "Beim Sprachenlernen zählt vor allem Konstanz.",
+        "en": "In language learning consistency counts above all.",
+        "es": "Al aprender idiomas lo que más cuenta es la constancia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6790
+    },
+    {
+      "id": "v-skurril",
+      "lemma": "skurril",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "bizarre",
+          "quirky"
+        ],
+        "es": [
+          "estrafalario",
+          "extravagante (curiosamente cómico)"
+        ]
+      },
+      "example": {
+        "de": "Er erzählte eine skurrile Geschichte aus seinem Nebenjob.",
+        "en": "He told a bizarre story from his part-time job.",
+        "es": "Contó una historia estrafalaria de su trabajo por horas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6799
+    },
+    {
+      "id": "v-allerlei",
+      "lemma": "allerlei",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "all sorts of"
+        ],
+        "es": [
+          "toda clase de"
+        ]
+      },
+      "example": {
+        "de": "Im Flur der WG steht allerlei Kram.",
+        "en": "There is all sorts of stuff in the hallway of the shared flat.",
+        "es": "En el pasillo del departamento compartido hay toda clase de cosas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6804,
+      "stem": null
+    },
+    {
+      "id": "v-testament",
+      "lemma": "Testament",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Testamente",
+      "translations": {
+        "en": [
+          "last will",
+          "testament"
+        ],
+        "es": [
+          "testamento"
+        ]
+      },
+      "example": {
+        "de": "Ihr Großvater hat ein handschriftliches Testament hinterlassen.",
+        "en": "Her grandfather left a handwritten will.",
+        "es": "Su abuelo dejó un testamento escrito a mano."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6805
+    },
+    {
+      "id": "v-zutiefst",
+      "lemma": "zutiefst",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "deeply",
+          "profoundly"
+        ],
+        "es": [
+          "profundamente",
+          "en lo más hondo"
+        ]
+      },
+      "example": {
+        "de": "Wir bedauern den Fehler zutiefst.",
+        "en": "We deeply regret the mistake.",
+        "es": "Lamentamos profundamente el error."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6806
+    },
+    {
+      "id": "v-gemuet",
+      "lemma": "Gemüt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gemüter",
+      "translations": {
+        "en": [
+          "temperament",
+          "feelings (often plural: die Gemüter)"
+        ],
+        "es": [
+          "los ánimos (en plural)",
+          "temperamento"
+        ]
+      },
+      "example": {
+        "de": "Die neue Regelung erhitzt die Gemüter.",
+        "en": "The new rule is stirring up strong feelings.",
+        "es": "La nueva norma está caldeando los ánimos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6812
+    },
+    {
+      "id": "v-holocaust",
+      "lemma": "Holocaust",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "Holocaust"
+        ],
+        "es": [
+          "Holocausto"
+        ]
+      },
+      "example": {
+        "de": "Die Gedenkstätte erinnert an die Opfer des Holocaust.",
+        "en": "The memorial commemorates the victims of the Holocaust.",
+        "es": "El memorial recuerda a las víctimas del Holocausto."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6819
+    },
+    {
+      "id": "v-hochrangig",
+      "lemma": "hochrangig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "high-ranking"
+        ],
+        "es": [
+          "de alto nivel",
+          "de alto rango"
+        ]
+      },
+      "example": {
+        "de": "An der Konferenz nehmen hochrangige Vertreter der Ministerien teil.",
+        "en": "High-ranking representatives of the ministries are attending the conference.",
+        "es": "En la conferencia participan representantes ministeriales de alto nivel."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6862
+    },
+    {
+      "id": "v-bestechen",
+      "lemma": "bestechen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "besticht",
+        "praeteritum3sg": "bestach",
+        "partizip2": "bestochen",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "durch"
+      },
+      "translations": {
+        "en": [
+          "to impress (with a quality)",
+          "to bribe"
+        ],
+        "es": [
+          "cautivar (por una cualidad)",
+          "sobornar"
+        ]
+      },
+      "example": {
+        "de": "Der Entwurf besticht durch seine Klarheit.",
+        "en": "The draft impresses with its clarity.",
+        "es": "El proyecto cautiva por su claridad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6894
+    },
+    {
+      "id": "v-lichtblick",
+      "lemma": "Lichtblick",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Lichtblicke",
+      "translations": {
+        "en": [
+          "bright spot",
+          "ray of hope"
+        ],
+        "es": [
+          "rayo de esperanza"
+        ]
+      },
+      "example": {
+        "de": "Die Zusage für das Zimmer war ein Lichtblick.",
+        "en": "Getting the room was a bright spot.",
+        "es": "La confirmación de la habitación fue un rayo de esperanza."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6911
+    },
+    {
+      "id": "v-bannen",
+      "lemma": "bannen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bannt",
+        "praeteritum3sg": "bannte",
+        "partizip2": "gebannt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to avert (a danger)",
+          "to captivate (to hold spellbound)"
+        ],
+        "es": [
+          "conjurar (un peligro)",
+          "mantener absorto"
+        ]
+      },
+      "example": {
+        "de": "Mit dem neuen Kredit ist die Gefahr vorerst gebannt.",
+        "en": "With the new loan the danger is averted for now.",
+        "es": "Con el nuevo préstamo el peligro queda conjurado por ahora."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6939
+    },
+    {
+      "id": "v-marktwirtschaft",
+      "lemma": "Marktwirtschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Marktwirtschaften",
+      "translations": {
+        "en": [
+          "market economy"
+        ],
+        "es": [
+          "economía de mercado"
+        ]
+      },
+      "example": {
+        "de": "Der Dozent erklärt die Prinzipien der sozialen Marktwirtschaft.",
+        "en": "The lecturer explains the principles of the social market economy.",
+        "es": "El docente explica los principios de la economía social de mercado."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6946
+    },
+    {
+      "id": "v-prekaer",
+      "lemma": "prekär",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "precarious"
+        ],
+        "es": [
+          "precario"
+        ]
+      },
+      "example": {
+        "de": "Viele junge Forschende arbeiten unter prekären Bedingungen.",
+        "en": "Many young researchers work under precarious conditions.",
+        "es": "Muchos investigadores jóvenes trabajan en condiciones precarias."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6967
+    },
+    {
+      "id": "v-untergang",
+      "lemma": "Untergang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Untergänge",
+      "translations": {
+        "en": [
+          "downfall",
+          "sinking"
+        ],
+        "es": [
+          "hundimiento",
+          "ocaso"
+        ]
+      },
+      "example": {
+        "de": "Der Film erzählt vom Untergang eines alten Reiches.",
+        "en": "The film tells of the downfall of an old empire.",
+        "es": "La película narra el ocaso de un antiguo imperio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6970
+    },
+    {
+      "id": "v-indessen",
+      "lemma": "indessen",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "meanwhile (formal)",
+          "however (formal)"
+        ],
+        "es": [
+          "entretanto (culto)",
+          "no obstante (culto)"
+        ]
+      },
+      "example": {
+        "de": "Die Kritik wurde indessen immer lauter.",
+        "en": "Meanwhile the criticism grew louder and louder.",
+        "es": "Entretanto, las críticas fueron creciendo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6983
+    },
+    {
+      "id": "v-zerschlagen",
+      "lemma": "zerschlagen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zerschlägt",
+        "praeteritum3sg": "zerschlug",
+        "partizip2": "zerschlagen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to smash",
+          "to break up (an organisation)"
+        ],
+        "es": [
+          "destrozar",
+          "desarticular"
+        ]
+      },
+      "example": {
+        "de": "Die Ermittler konnten das Netzwerk zerschlagen.",
+        "en": "The investigators managed to break up the network.",
+        "es": "Los investigadores lograron desarticular la red."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7006
+    },
+    {
+      "id": "v-schueren",
+      "lemma": "schüren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schürt",
+        "praeteritum3sg": "schürte",
+        "partizip2": "geschürt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to stoke (fear or conflict)"
+        ],
+        "es": [
+          "atizar",
+          "avivar"
+        ]
+      },
+      "example": {
+        "de": "Solche Schlagzeilen schüren nur unnötige Ängste.",
+        "en": "Headlines like these only stoke unnecessary fears.",
+        "es": "Titulares así solo avivan miedos innecesarios."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7010
+    },
+    {
+      "id": "v-machtkampf",
+      "lemma": "Machtkampf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Machtkämpfe",
+      "translations": {
+        "en": [
+          "power struggle"
+        ],
+        "es": [
+          "lucha de poder"
+        ]
+      },
+      "example": {
+        "de": "Der Machtkampf im Vorstand lähmt die Firma.",
+        "en": "The power struggle on the board is paralysing the company.",
+        "es": "La lucha de poder en la junta paraliza a la empresa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7020
+    },
+    {
+      "id": "v-eindringlich",
+      "lemma": "eindringlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "urgent (insistent warning or request)"
+        ],
+        "es": [
+          "insistente",
+          "encarecido"
+        ]
+      },
+      "example": {
+        "de": "Die Ärztin warnte eindringlich vor zu wenig Schlaf.",
+        "en": "The doctor warned urgently against too little sleep.",
+        "es": "La médica advirtió con insistencia contra la falta de sueño."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7021
+    },
+    {
+      "id": "v-tiefpunkt",
+      "lemma": "Tiefpunkt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Tiefpunkte",
+      "translations": {
+        "en": [
+          "low point"
+        ],
+        "es": [
+          "punto más bajo"
+        ]
+      },
+      "example": {
+        "de": "Im Februar erreichte meine Motivation ihren Tiefpunkt.",
+        "en": "In February my motivation reached its low point.",
+        "es": "En febrero mi motivación tocó fondo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7026
+    },
+    {
+      "id": "v-exotisch",
+      "lemma": "exotisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "exotic"
+        ],
+        "es": [
+          "exótico"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Markt gibt es auch exotische Früchte.",
+        "en": "There is exotic fruit at the market too.",
+        "es": "En el mercado también hay frutas exóticas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7086
+    },
+    {
+      "id": "v-schwere",
+      "lemma": "Schwere",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "severity",
+          "heaviness"
+        ],
+        "es": [
+          "gravedad",
+          "pesadez"
+        ]
+      },
+      "example": {
+        "de": "Die Strafe richtet sich nach der Schwere des Verstoßes.",
+        "en": "The penalty depends on the severity of the violation.",
+        "es": "La sanción depende de la gravedad de la infracción."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7087
+    },
+    {
+      "id": "v-treue",
+      "lemma": "Treue",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "loyalty",
+          "faithfulness"
+        ],
+        "es": [
+          "fidelidad",
+          "lealtad"
+        ]
+      },
+      "example": {
+        "de": "Die Firma belohnt die Treue ihrer Kunden.",
+        "en": "The company rewards its customers' loyalty.",
+        "es": "La empresa premia la fidelidad de sus clientes."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7112
+    },
+    {
+      "id": "v-erschaffen",
+      "lemma": "erschaffen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erschafft",
+        "praeteritum3sg": "erschuf",
+        "partizip2": "erschaffen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to create (a work or a world, elevated)"
+        ],
+        "es": [
+          "crear (una obra o un mundo)"
+        ]
+      },
+      "example": {
+        "de": "Die Autorin hat eine ganz eigene Welt erschaffen.",
+        "en": "The author has created a world all of her own.",
+        "es": "La autora ha creado un mundo propio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7113
+    },
+    {
+      "id": "v-tabu",
+      "lemma": "Tabu",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Tabus",
+      "translations": {
+        "en": [
+          "taboo"
+        ],
+        "es": [
+          "tabú"
+        ]
+      },
+      "example": {
+        "de": "Über das Gehalt zu sprechen ist in manchen Büros ein Tabu.",
+        "en": "Talking about salary is a taboo in some offices.",
+        "es": "En algunas oficinas hablar del sueldo es un tabú."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7117
+    },
+    {
+      "id": "v-endlos",
+      "lemma": "endlos",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "endless (never stopping)"
+        ],
+        "es": [
+          "sin fin",
+          "interminable (que no acaba)"
+        ]
+      },
+      "example": {
+        "de": "Nach endlosen Diskussionen kam es zur Abstimmung.",
+        "en": "After endless discussions there was a vote.",
+        "es": "Tras discusiones interminables se llegó a la votación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7121
+    },
+    {
+      "id": "v-mysterioes",
+      "lemma": "mysteriös",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "mysterious (puzzling)"
+        ],
+        "es": [
+          "misterioso"
+        ]
+      },
+      "example": {
+        "de": "Aus dem Keller kommt seit Tagen ein mysteriöses Geräusch.",
+        "en": "A mysterious noise has been coming from the cellar for days.",
+        "es": "Desde hace días sale un ruido misterioso del sótano."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7122
+    },
+    {
+      "id": "v-schauplatz",
+      "lemma": "Schauplatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schauplätze",
+      "translations": {
+        "en": [
+          "scene (of events)",
+          "setting (of a story)"
+        ],
+        "es": [
+          "escenario (de los hechos)"
+        ]
+      },
+      "example": {
+        "de": "Berlin ist der Schauplatz des Romans.",
+        "en": "Berlin is the setting of the novel.",
+        "es": "Berlín es el escenario de la novela."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7125
+    },
+    {
+      "id": "v-geheimnisvoll",
+      "lemma": "geheimnisvoll",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "secretive",
+          "full of mystery"
+        ],
+        "es": [
+          "enigmático"
+        ]
+      },
+      "example": {
+        "de": "Sie lächelte geheimnisvoll und sagte nichts.",
+        "en": "She smiled mysteriously and said nothing.",
+        "es": "Sonrió enigmáticamente y no dijo nada."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7127
+    },
+    {
+      "id": "v-beruechtigt",
+      "lemma": "berüchtigt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "notorious"
+        ],
+        "es": [
+          "de mala fama",
+          "tristemente célebre"
+        ]
+      },
+      "example": {
+        "de": "Die Klausur in Statistik ist berüchtigt.",
+        "en": "The statistics exam is notorious.",
+        "es": "El examen de estadística tiene mala fama."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7128
+    },
+    {
+      "id": "v-greifbar",
+      "lemma": "greifbar",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "tangible",
+          "within reach"
+        ],
+        "es": [
+          "tangible",
+          "al alcance de la mano"
+        ]
+      },
+      "example": {
+        "de": "Nach der dritten Runde war eine Einigung greifbar.",
+        "en": "After the third round an agreement was within reach.",
+        "es": "Tras la tercera ronda el acuerdo estaba al alcance de la mano."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7134
+    },
+    {
+      "id": "v-erzwingen",
+      "lemma": "erzwingen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erzwingt",
+        "praeteritum3sg": "erzwang",
+        "partizip2": "erzwungen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to force (something to happen)",
+          "to compel"
+        ],
+        "es": [
+          "forzar",
+          "arrancar a la fuerza"
+        ]
+      },
+      "example": {
+        "de": "Vertrauen lässt sich nicht erzwingen.",
+        "en": "Trust cannot be forced.",
+        "es": "La confianza no se puede forzar."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7135
+    },
+    {
+      "id": "v-zelebrieren",
+      "lemma": "zelebrieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zelebriert",
+        "praeteritum3sg": "zelebrierte",
+        "partizip2": "zelebriert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to celebrate (with ceremony)",
+          "to make a ritual of"
+        ],
+        "es": [
+          "celebrar como un ritual"
+        ]
+      },
+      "example": {
+        "de": "Er zelebriert jeden Morgen seinen Kaffee.",
+        "en": "He makes a ritual of his coffee every morning.",
+        "es": "Cada mañana convierte su café en un ritual."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7144
+    },
+    {
+      "id": "v-verblueffen",
+      "lemma": "verblüffen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verblüfft",
+        "praeteritum3sg": "verblüffte",
+        "partizip2": "verblüfft",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to astonish (by the unexpected)",
+          "to baffle"
+        ],
+        "es": [
+          "dejar perplejo",
+          "asombrar (con algo inesperado)"
+        ]
+      },
+      "example": {
+        "de": "Die einfache Lösung verblüffte alle im Raum.",
+        "en": "The simple solution astonished everyone in the room.",
+        "es": "La solución tan sencilla dejó perplejos a todos en la sala."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7149
+    },
+    {
+      "id": "v-dezentral",
+      "lemma": "dezentral",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "decentralised"
+        ],
+        "es": [
+          "descentralizado"
+        ]
+      },
+      "example": {
+        "de": "Die Fakultät ist dezentral organisiert.",
+        "en": "The faculty is organised in a decentralised way.",
+        "es": "La facultad está organizada de forma descentralizada."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7177
+    },
+    {
+      "id": "v-originell",
+      "lemma": "originell",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "original (inventive)"
+        ],
+        "es": [
+          "original (ingenioso)"
+        ]
+      },
+      "example": {
+        "de": "Deine Idee für das Plakat ist wirklich originell.",
+        "en": "Your idea for the poster is really original.",
+        "es": "Tu idea para el cartel es muy original."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7178
+    },
+    {
+      "id": "v-nationalsozialismus",
+      "lemma": "Nationalsozialismus",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "National Socialism",
+          "Nazism"
+        ],
+        "es": [
+          "nacionalsocialismo",
+          "nazismo"
+        ]
+      },
+      "example": {
+        "de": "Die Ausstellung behandelt den Alltag im Nationalsozialismus.",
+        "en": "The exhibition deals with everyday life under National Socialism.",
+        "es": "La exposición trata la vida cotidiana bajo el nacionalsocialismo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7198
+    },
+    {
+      "id": "v-geldpolitik",
+      "lemma": "Geldpolitik",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "monetary policy"
+        ],
+        "es": [
+          "política monetaria"
+        ]
+      },
+      "example": {
+        "de": "Die Geldpolitik beeinflusst auch die Zinsen für Studienkredite.",
+        "en": "Monetary policy also affects the interest on student loans.",
+        "es": "La política monetaria también influye en los intereses de los préstamos estudiantiles."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7213
+    },
+    {
+      "id": "v-schlussendlich",
+      "lemma": "schlussendlich",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "when all is said and done",
+          "at the end of the day"
+        ],
+        "es": [
+          "al final (después de todo)",
+          "a fin de cuentas"
+        ]
+      },
+      "example": {
+        "de": "Schlussendlich haben wir uns für das erste Angebot entschieden.",
+        "en": "In the end we opted for the first offer.",
+        "es": "Al final nos decidimos por la primera oferta."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7215
+    },
+    {
+      "id": "v-bezwingen",
+      "lemma": "bezwingen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bezwingt",
+        "praeteritum3sg": "bezwang",
+        "partizip2": "bezwungen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to conquer",
+          "to overcome (elevated)"
+        ],
+        "es": [
+          "doblegar",
+          "conquistar (una cima)"
+        ]
+      },
+      "example": {
+        "de": "Nach Monaten hat sie ihre Angst vor Vorträgen bezwungen.",
+        "en": "After months she has overcome her fear of giving presentations.",
+        "es": "Tras meses ha vencido su miedo a las exposiciones."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7230
+    },
+    {
+      "id": "v-gewissermassen",
+      "lemma": "gewissermaßen",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "in a sense",
+          "as it were"
+        ],
+        "es": [
+          "en cierto modo",
+          "como quien dice"
+        ]
+      },
+      "example": {
+        "de": "Die Bibliothek ist gewissermaßen mein zweites Zuhause.",
+        "en": "The library is in a sense my second home.",
+        "es": "La biblioteca es en cierto modo mi segunda casa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7237
+    },
+    {
+      "id": "v-ertoenen",
+      "lemma": "ertönen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ertönt",
+        "praeteritum3sg": "ertönte",
+        "partizip2": "ertönt",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to ring out",
+          "to be heard (a sound)"
+        ],
+        "es": [
+          "resonar",
+          "oírse"
+        ]
+      },
+      "example": {
+        "de": "Plötzlich ertönte der Feueralarm.",
+        "en": "Suddenly the fire alarm sounded.",
+        "es": "De repente sonó la alarma de incendios."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7260
+    },
+    {
+      "id": "v-versinken",
+      "lemma": "versinken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "versinkt",
+        "praeteritum3sg": "versank",
+        "partizip2": "versunken",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to sink (into something)",
+          "to become absorbed"
+        ],
+        "es": [
+          "sumirse",
+          "quedar absorto"
+        ]
+      },
+      "example": {
+        "de": "Im November versinkt die Stadt im Nebel.",
+        "en": "In November the city sinks into fog.",
+        "es": "En noviembre la ciudad se hunde en la niebla."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7293
+    },
+    {
+      "id": "v-erwecken",
+      "lemma": "erwecken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erweckt",
+        "praeteritum3sg": "erweckte",
+        "partizip2": "erweckt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to give (the impression)",
+          "to arouse (interest)"
+        ],
+        "es": [
+          "dar (la impresión)",
+          "suscitar"
+        ]
+      },
+      "example": {
+        "de": "Der Bericht erweckt den Eindruck, alles sei geklärt.",
+        "en": "The report gives the impression that everything has been settled.",
+        "es": "El informe da la impresión de que todo está aclarado."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7295
+    },
+    {
+      "id": "v-antik",
+      "lemma": "antik",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "antique",
+          "ancient (Greek or Roman)"
+        ],
+        "es": [
+          "antiguo (clásico)",
+          "de anticuario"
+        ]
+      },
+      "example": {
+        "de": "In der Vorlesung geht es um antike Philosophie.",
+        "en": "The lecture is about ancient philosophy.",
+        "es": "La clase trata de filosofía antigua."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7311
+    },
+    {
+      "id": "v-aesthetisch",
+      "lemma": "ästhetisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "aesthetic"
+        ],
+        "es": [
+          "estético"
+        ]
+      },
+      "example": {
+        "de": "Der Entwurf ist nicht nur praktisch, sondern auch ästhetisch.",
+        "en": "The design is not only practical but also aesthetic.",
+        "es": "El diseño no solo es práctico, sino también estético."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7337
+    },
+    {
+      "id": "v-lauschen",
+      "lemma": "lauschen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "lauscht",
+        "praeteritum3sg": "lauschte",
+        "partizip2": "gelauscht",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat"
+      },
+      "translations": {
+        "en": [
+          "to listen intently"
+        ],
+        "es": [
+          "escuchar con atención"
+        ]
+      },
+      "example": {
+        "de": "Alle lauschten gespannt dem Vortrag.",
+        "en": "Everyone listened intently to the talk.",
+        "es": "Todos escuchaban la conferencia con gran atención."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7348
+    },
+    {
+      "id": "v-wittern",
+      "lemma": "wittern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "wittert",
+        "praeteritum3sg": "witterte",
+        "partizip2": "gewittert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to scent",
+          "to sense (an opportunity or danger)"
+        ],
+        "es": [
+          "olfatear",
+          "intuir (una ocasión o un peligro)"
+        ]
+      },
+      "example": {
+        "de": "Die Konkurrenz wittert ihre Chance.",
+        "en": "The competition senses its chance.",
+        "es": "La competencia olfatea su oportunidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7365
+    },
+    {
+      "id": "v-pfad",
+      "lemma": "Pfad",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Pfade",
+      "translations": {
+        "en": [
+          "narrow path",
+          "trail"
+        ],
+        "es": [
+          "sendero (estrecho)"
+        ]
+      },
+      "example": {
+        "de": "Ein schmaler Pfad führt durch den Wald zur Burg.",
+        "en": "A narrow path leads through the forest to the castle.",
+        "es": "Un sendero estrecho atraviesa el bosque hasta el castillo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7378
+    },
+    {
+      "id": "v-hauch",
+      "lemma": "Hauch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hauche",
+      "translations": {
+        "en": [
+          "breath (of air)",
+          "touch (a tiny amount)"
+        ],
+        "es": [
+          "soplo",
+          "toque (un poco)"
+        ]
+      },
+      "example": {
+        "de": "Ein Hauch von Ironie lag in ihrer Stimme.",
+        "en": "There was a touch of irony in her voice.",
+        "es": "Había un toque de ironía en su voz."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7406
+    },
+    {
+      "id": "v-allgegenwaertig",
+      "lemma": "allgegenwärtig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "ubiquitous",
+          "omnipresent"
+        ],
+        "es": [
+          "omnipresente"
+        ]
+      },
+      "example": {
+        "de": "Das Smartphone ist im Alltag allgegenwärtig.",
+        "en": "The smartphone is ubiquitous in everyday life.",
+        "es": "El teléfono inteligente es omnipresente en la vida diaria."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7396
+    },
+    {
+      "id": "v-unvorstellbar",
+      "lemma": "unvorstellbar",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "unimaginable"
+        ],
+        "es": [
+          "inimaginable"
+        ]
+      },
+      "example": {
+        "de": "Ein Studium ohne Internet ist für viele unvorstellbar.",
+        "en": "Studying without the internet is unimaginable for many.",
+        "es": "Para muchos es inimaginable estudiar sin internet."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7432
+    },
+    {
+      "id": "v-faszination",
+      "lemma": "Faszination",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Faszinationen",
+      "translations": {
+        "en": [
+          "fascination"
+        ],
+        "es": [
+          "fascinación"
+        ]
+      },
+      "example": {
+        "de": "Die Faszination für Sprachen begleitet sie seit der Kindheit.",
+        "en": "A fascination with languages has been with her since childhood.",
+        "es": "La fascinación por los idiomas la acompaña desde la infancia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7435
+    },
+    {
+      "id": "v-renaissance",
+      "lemma": "Renaissance",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Renaissancen",
+      "translations": {
+        "en": [
+          "Renaissance",
+          "revival"
+        ],
+        "es": [
+          "renacimiento"
+        ]
+      },
+      "example": {
+        "de": "Der Nachtzug erlebt gerade eine Renaissance.",
+        "en": "The night train is currently experiencing a revival.",
+        "es": "El tren nocturno vive actualmente un renacimiento."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7488
+    },
+    {
+      "id": "v-imposant",
+      "lemma": "imposant",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "imposing",
+          "impressive (in size)"
+        ],
+        "es": [
+          "imponente"
+        ]
+      },
+      "example": {
+        "de": "Die Eingangshalle der Universität ist wirklich imposant.",
+        "en": "The university's entrance hall is really imposing.",
+        "es": "El vestíbulo de la universidad es realmente imponente."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7490
+    },
+    {
+      "id": "v-bestaunen",
+      "lemma": "bestaunen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bestaunt",
+        "praeteritum3sg": "bestaunte",
+        "partizip2": "bestaunt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to marvel at"
+        ],
+        "es": [
+          "contemplar con asombro",
+          "admirar (con asombro)"
+        ]
+      },
+      "example": {
+        "de": "Die Gäste bestaunten die Deckenmalerei.",
+        "en": "The guests marvelled at the ceiling painting.",
+        "es": "Los invitados contemplaban con asombro las pinturas del techo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7527
+    },
+    {
+      "id": "v-ungeheuer",
+      "lemma": "ungeheuer",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "tremendous",
+          "immense (of pressure or effort)"
+        ],
+        "es": [
+          "tremendo",
+          "descomunal"
+        ]
+      },
+      "example": {
+        "de": "Der Druck in der Abgabewoche ist ungeheuer.",
+        "en": "The pressure in the week of the deadline is tremendous.",
+        "es": "La presión en la semana de entrega es tremenda."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7530
+    },
+    {
+      "id": "v-namentlich",
+      "lemma": "namentlich",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "by name",
+          "in particular (formal)"
+        ],
+        "es": [
+          "por su nombre",
+          "en particular (culto)"
+        ]
+      },
+      "example": {
+        "de": "Im Vorwort werden alle Helfer namentlich genannt.",
+        "en": "In the preface all helpers are mentioned by name.",
+        "es": "En el prólogo se menciona por su nombre a todos los colaboradores."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7531
+    },
+    {
+      "id": "v-wurzeln",
+      "lemma": "wurzeln",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "wurzelt",
+        "praeteritum3sg": "wurzelte",
+        "partizip2": "gewurzelt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "in + Dat"
+      },
+      "translations": {
+        "en": [
+          "to be rooted (in)"
+        ],
+        "es": [
+          "tener sus raíces en"
+        ]
+      },
+      "example": {
+        "de": "Viele Vorurteile wurzeln in Unwissenheit.",
+        "en": "Many prejudices are rooted in ignorance.",
+        "es": "Muchos prejuicios tienen sus raíces en la ignorancia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7574
+    },
+    {
+      "id": "v-vollenden",
+      "lemma": "vollenden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "vollendet",
+        "praeteritum3sg": "vollendete",
+        "partizip2": "vollendet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to complete (a work, elevated)",
+          "to bring to completion"
+        ],
+        "es": [
+          "culminar",
+          "consumar (dar por terminada una obra)"
+        ]
+      },
+      "example": {
+        "de": "Er konnte seinen letzten Roman nicht mehr vollenden.",
+        "en": "He was not able to finish his last novel.",
+        "es": "Ya no pudo culminar su última novela."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7577
+    },
+    {
+      "id": "v-formation",
+      "lemma": "Formation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Formationen",
+      "translations": {
+        "en": [
+          "formation"
+        ],
+        "es": [
+          "formación (disposición)"
+        ]
+      },
+      "example": {
+        "de": "Am Himmel flogen Gänse in einer langen Formation.",
+        "en": "Geese flew across the sky in a long formation.",
+        "es": "Unos gansos cruzaban el cielo en una larga formación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7581
+    },
+    {
+      "id": "v-dominant",
+      "lemma": "dominant",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "dominant"
+        ],
+        "es": [
+          "dominante"
+        ]
+      },
+      "example": {
+        "de": "In der Gruppe sollte niemand zu dominant auftreten.",
+        "en": "Nobody in the group should behave too dominantly.",
+        "es": "En el grupo nadie debería mostrarse demasiado dominante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7586
+    },
+    {
+      "id": "v-schwelle",
+      "lemma": "Schwelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schwellen",
+      "translations": {
+        "en": [
+          "threshold"
+        ],
+        "es": [
+          "umbral"
+        ]
+      },
+      "example": {
+        "de": "Die Forschung steht an der Schwelle zu einem Durchbruch.",
+        "en": "The research is on the threshold of a breakthrough.",
+        "es": "La investigación está en el umbral de un gran avance."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7596
+    },
+    {
+      "id": "v-einflussreich",
+      "lemma": "einflussreich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "influential"
+        ],
+        "es": [
+          "influyente"
+        ]
+      },
+      "example": {
+        "de": "Er gehört zu den einflussreichsten Forschern seines Fachs.",
+        "en": "He is one of the most influential researchers in his field.",
+        "es": "Es uno de los investigadores más influyentes de su especialidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7599
+    },
+    {
+      "id": "v-inspiration",
+      "lemma": "Inspiration",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Inspirationen",
+      "translations": {
+        "en": [
+          "inspiration"
+        ],
+        "es": [
+          "inspiración"
+        ]
+      },
+      "example": {
+        "de": "Auf Reisen findet sie Inspiration für ihre Entwürfe.",
+        "en": "When travelling she finds inspiration for her designs.",
+        "es": "En sus viajes encuentra inspiración para sus diseños."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7638
+    },
+    {
+      "id": "v-qual",
+      "lemma": "Qual",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Qualen",
+      "translations": {
+        "en": [
+          "torment",
+          "agony"
+        ],
+        "es": [
+          "tormento",
+          "suplicio"
+        ]
+      },
+      "example": {
+        "de": "Das Warten auf das Ergebnis war eine Qual.",
+        "en": "Waiting for the result was agony.",
+        "es": "Esperar el resultado fue un suplicio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7644
+    },
+    {
+      "id": "v-fluch",
+      "lemma": "Fluch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Flüche",
+      "translations": {
+        "en": [
+          "curse"
+        ],
+        "es": [
+          "maldición"
+        ]
+      },
+      "example": {
+        "de": "Die ständige Erreichbarkeit ist Segen und Fluch zugleich.",
+        "en": "Being reachable all the time is both a blessing and a curse.",
+        "es": "Estar siempre localizable es a la vez una bendición y una maldición."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7645
+    },
+    {
+      "id": "v-schier",
+      "lemma": "schier",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "sheer (e.g. amount)"
+        ],
+        "es": [
+          "puro (la mera cantidad)"
+        ]
+      },
+      "example": {
+        "de": "Die schiere Menge an Literatur hat mich erschreckt.",
+        "en": "The sheer amount of literature frightened me.",
+        "es": "La mera cantidad de bibliografía me asustó."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7647
+    },
+    {
+      "id": "v-stroemung",
+      "lemma": "Strömung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Strömungen",
+      "translations": {
+        "en": [
+          "current (water or air)",
+          "trend (of thought)"
+        ],
+        "es": [
+          "corriente (de agua o de pensamiento)"
+        ]
+      },
+      "example": {
+        "de": "Im Essay vergleicht er zwei politische Strömungen.",
+        "en": "In the essay he compares two political currents.",
+        "es": "En el ensayo compara dos corrientes políticas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7653
+    },
+    {
+      "id": "v-hervorrufen",
+      "lemma": "hervorrufen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "ruft hervor",
+        "praeteritum3sg": "rief hervor",
+        "partizip2": "hervorgerufen",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to provoke (a reaction)",
+          "to give rise to"
+        ],
+        "es": [
+          "provocar (una reacción)",
+          "despertar (una reacción)"
+        ]
+      },
+      "example": {
+        "de": "Die Ankündigung rief heftige Reaktionen hervor.",
+        "en": "The announcement provoked strong reactions.",
+        "es": "El anuncio provocó fuertes reacciones."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7663
+    },
+    {
+      "id": "v-entbrennen",
+      "lemma": "entbrennen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "entbrennt",
+        "praeteritum3sg": "entbrannte",
+        "partizip2": "entbrannt",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to flare up (a dispute)"
+        ],
+        "es": [
+          "encenderse",
+          "estallar (una disputa)"
+        ]
+      },
+      "example": {
+        "de": "Über die neue Prüfungsordnung entbrannte ein heftiger Streit.",
+        "en": "A fierce dispute flared up over the new examination regulations.",
+        "es": "Sobre el nuevo reglamento de exámenes estalló una fuerte disputa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7668
+    },
+    {
+      "id": "v-unterfangen",
+      "lemma": "Unterfangen",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "undertaking",
+          "venture (difficult)"
+        ],
+        "es": [
+          "empresa (tarea difícil)"
+        ]
+      },
+      "example": {
+        "de": "Eine Wohnung im Zentrum zu finden ist ein schwieriges Unterfangen.",
+        "en": "Finding a flat in the centre is a difficult undertaking.",
+        "es": "Encontrar un departamento en el centro es una empresa difícil."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7679
+    },
+    {
+      "id": "v-gedeihen",
+      "lemma": "gedeihen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "gedeiht",
+        "praeteritum3sg": "gedieh",
+        "partizip2": "gediehen",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to thrive",
+          "to flourish"
+        ],
+        "es": [
+          "prosperar",
+          "crecer bien"
+        ]
+      },
+      "example": {
+        "de": "In diesem offenen Klima gedeihen neue Ideen.",
+        "en": "New ideas thrive in this open atmosphere.",
+        "es": "En este ambiente abierto prosperan las nuevas ideas."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7684
+    },
+    {
+      "id": "v-illustrieren",
+      "lemma": "illustrieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "illustriert",
+        "praeteritum3sg": "illustrierte",
+        "partizip2": "illustriert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to illustrate (by example or picture)"
+        ],
+        "es": [
+          "ilustrar (con ejemplos o imágenes)"
+        ]
+      },
+      "example": {
+        "de": "Ein Beispiel soll den Zusammenhang illustrieren.",
+        "en": "An example is meant to illustrate the connection.",
+        "es": "Un ejemplo debe ilustrar la relación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7687
+    },
+    {
+      "id": "v-segnen",
+      "lemma": "segnen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "segnet",
+        "praeteritum3sg": "segnete",
+        "partizip2": "gesegnet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to bless (also: gesegnet mit, endowed with)"
+        ],
+        "es": [
+          "bendecir",
+          "dotar (gesegnet mit)"
+        ]
+      },
+      "example": {
+        "de": "Sie ist mit viel Geduld gesegnet.",
+        "en": "She is blessed with a lot of patience.",
+        "es": "Está dotada de mucha paciencia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7706
+    },
+    {
+      "id": "v-erkaempfen",
+      "lemma": "erkämpfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erkämpft",
+        "praeteritum3sg": "erkämpfte",
+        "partizip2": "erkämpft",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to win (by struggle)"
+        ],
+        "es": [
+          "conquistar luchando"
+        ]
+      },
+      "example": {
+        "de": "Die Beschäftigten haben sich bessere Verträge erkämpft.",
+        "en": "The employees have fought for and won better contracts.",
+        "es": "Los empleados han conquistado mejores contratos luchando."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7717
+    },
+    {
+      "id": "v-erklingen",
+      "lemma": "erklingen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erklingt",
+        "praeteritum3sg": "erklang",
+        "partizip2": "erklungen",
+        "auxiliary": "sein",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to sound (music or bells, literary)"
+        ],
+        "es": [
+          "sonar (música o campanas, culto)"
+        ]
+      },
+      "example": {
+        "de": "Zu Beginn der Feier erklang ein Stück von Bach.",
+        "en": "At the start of the ceremony a piece by Bach sounded.",
+        "es": "Al comienzo del acto sonó una pieza de Bach."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7718
+    },
+    {
+      "id": "v-sehnen",
+      "lemma": "sehnen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "sehnt",
+        "praeteritum3sg": "sehnte",
+        "partizip2": "gesehnt",
+        "auxiliary": "haben",
+        "separable": false,
+        "reflexive": true,
+        "governs": "nach + Dat"
+      },
+      "translations": {
+        "en": [
+          "to long for"
+        ],
+        "es": [
+          "anhelar",
+          "añorar"
+        ]
+      },
+      "example": {
+        "de": "Nach der Prüfungszeit sehne ich mich nach Ruhe.",
+        "en": "After the exam period I long for peace and quiet.",
+        "es": "Después de los exámenes anhelo tranquilidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7739
+    },
+    {
+      "id": "v-taugen",
+      "lemma": "taugen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "taugt",
+        "praeteritum3sg": "taugte",
+        "partizip2": "getaugt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "zu + Dat"
+      },
+      "translations": {
+        "en": [
+          "to be suitable (for)",
+          "to be any good"
+        ],
+        "es": [
+          "servir (para)"
+        ]
+      },
+      "example": {
+        "de": "Diese Quelle taugt nicht als Beleg.",
+        "en": "This source is no good as evidence.",
+        "es": "Esta fuente no sirve como prueba."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7769
+    },
+    {
+      "id": "v-besorgniserregend",
+      "lemma": "besorgniserregend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "alarming",
+          "worrying (causing alarm)"
+        ],
+        "es": [
+          "preocupante (que alarma)",
+          "alarmante"
+        ]
+      },
+      "example": {
+        "de": "Die Zahl der Studienabbrüche ist besorgniserregend.",
+        "en": "The number of students dropping out is worrying.",
+        "es": "El número de abandonos de la carrera es preocupante."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7781
+    },
+    {
+      "id": "v-flair",
+      "lemma": "Flair",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "flair",
+          "atmosphere (of a place)"
+        ],
+        "es": [
+          "aire especial",
+          "ambiente con encanto"
+        ]
+      },
+      "example": {
+        "de": "Das Viertel hat ein südländisches Flair.",
+        "en": "The neighbourhood has a Mediterranean flair.",
+        "es": "El barrio tiene un aire mediterráneo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7786
+    },
+    {
+      "id": "v-erwartungsgemaess",
+      "lemma": "erwartungsgemäß",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "as expected"
+        ],
+        "es": [
+          "como era de esperar"
+        ]
+      },
+      "example": {
+        "de": "Die Mieten sind erwartungsgemäß wieder gestiegen.",
+        "en": "As expected, rents have risen again.",
+        "es": "Como era de esperar, los alquileres han vuelto a subir."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7788
+    },
+    {
+      "id": "v-unumstritten",
+      "lemma": "unumstritten",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "undisputed (accepted by everyone)",
+          "uncontroversial"
+        ],
+        "es": [
+          "indiscutido",
+          "indiscutible (que nadie pone en duda)"
+        ]
+      },
+      "example": {
+        "de": "Ihre Kompetenz ist im Team unumstritten.",
+        "en": "Her competence is undisputed in the team.",
+        "es": "Su competencia es indiscutible en el equipo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7805
+    },
+    {
+      "id": "v-rueckenwind",
+      "lemma": "Rückenwind",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rückenwinde",
+      "translations": {
+        "en": [
+          "tailwind",
+          "boost"
+        ],
+        "es": [
+          "viento a favor",
+          "espaldarazo"
+        ]
+      },
+      "example": {
+        "de": "Die Studie gibt den Kritikern Rückenwind.",
+        "en": "The study gives the critics a boost.",
+        "es": "El estudio da impulso a los críticos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7819
+    },
+    {
+      "id": "v-aufarbeiten",
+      "lemma": "aufarbeiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "arbeitet auf",
+        "praeteritum3sg": "arbeitete auf",
+        "partizip2": "aufgearbeitet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to work through",
+          "to catch up on (backlog)"
+        ],
+        "es": [
+          "revisar a fondo (el pasado)",
+          "poner al día"
+        ]
+      },
+      "example": {
+        "de": "In den Ferien muss ich den Stoff aufarbeiten.",
+        "en": "In the holidays I have to catch up on the material.",
+        "es": "En las vacaciones tengo que ponerme al día con la materia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7854
+    },
+    {
+      "id": "v-trotzen",
+      "lemma": "trotzen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "trotzt",
+        "praeteritum3sg": "trotzte",
+        "partizip2": "getrotzt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat"
+      },
+      "translations": {
+        "en": [
+          "to defy"
+        ],
+        "es": [
+          "desafiar",
+          "plantar cara a"
+        ]
+      },
+      "example": {
+        "de": "Die kleine Buchhandlung trotzt seit Jahren der Konkurrenz im Netz.",
+        "en": "The small bookshop has been defying online competition for years.",
+        "es": "La pequeña librería lleva años haciendo frente a la competencia en internet."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7861
+    },
+    {
+      "id": "v-mehren",
+      "lemma": "mehren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "mehrt",
+        "praeteritum3sg": "mehrte",
+        "partizip2": "gemehrt",
+        "auxiliary": "haben",
+        "separable": false,
+        "reflexive": true
+      },
+      "translations": {
+        "en": [
+          "to increase in number (sich mehren, formal)"
+        ],
+        "es": [
+          "multiplicarse",
+          "ir en aumento"
+        ]
+      },
+      "example": {
+        "de": "In letzter Zeit mehren sich die Beschwerden.",
+        "en": "Lately complaints have been increasing.",
+        "es": "Últimamente las quejas van en aumento."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7864
+    },
+    {
+      "id": "v-vormarsch",
+      "lemma": "Vormarsch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Vormärsche",
+      "translations": {
+        "en": [
+          "advance (auf dem Vormarsch: gaining ground)"
+        ],
+        "es": [
+          "avance (de una tendencia)"
+        ]
+      },
+      "example": {
+        "de": "Das digitale Lernen ist auf dem Vormarsch.",
+        "en": "Digital learning is gaining ground.",
+        "es": "El aprendizaje digital está en auge."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7887
+    },
+    {
+      "id": "v-rundum",
+      "lemma": "rundum",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "all round",
+          "in every respect"
+        ],
+        "es": [
+          "en todos los sentidos"
+        ]
+      },
+      "example": {
+        "de": "Mit der Betreuung bin ich rundum zufrieden.",
+        "en": "I am completely satisfied with the supervision.",
+        "es": "Estoy satisfecho en todos los sentidos con la tutoría."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7898
+    },
+    {
+      "id": "v-epoche",
+      "lemma": "Epoche",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Epochen",
+      "translations": {
+        "en": [
+          "epoch",
+          "period (in art or history)"
+        ],
+        "es": [
+          "época (histórica o artística)",
+          "período"
+        ]
+      },
+      "example": {
+        "de": "Jede Epoche hat ihren eigenen Stil.",
+        "en": "Every period has its own style.",
+        "es": "Cada época tiene su propio estilo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7909
+    },
+    {
+      "id": "v-entpuppen",
+      "lemma": "entpuppen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "entpuppt",
+        "praeteritum3sg": "entpuppte",
+        "partizip2": "entpuppt",
+        "auxiliary": "haben",
+        "separable": false,
+        "reflexive": true,
+        "governs": "als"
+      },
+      "translations": {
+        "en": [
+          "to turn out to be (sich entpuppen als)"
+        ],
+        "es": [
+          "resultar ser"
+        ]
+      },
+      "example": {
+        "de": "Das günstige Angebot entpuppte sich als Falle.",
+        "en": "The cheap offer turned out to be a trap.",
+        "es": "La oferta barata resultó ser una trampa."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7928
+    },
+    {
+      "id": "v-gehoerig",
+      "lemma": "gehörig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "hefty",
+          "good (a good deal of, colloquial)"
+        ],
+        "es": [
+          "considerable (en cantidad, coloquial)",
+          "buena (una buena dosis)"
+        ]
+      },
+      "example": {
+        "de": "Zum Umziehen braucht man eine gehörige Portion Geduld.",
+        "en": "Moving house takes a considerable amount of patience.",
+        "es": "Para mudarse hace falta una buena dosis de paciencia."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7929
+    },
+    {
+      "id": "v-rausch",
+      "lemma": "Rausch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Räusche",
+      "translations": {
+        "en": [
+          "intoxication",
+          "frenzy (im Rausch des Erfolgs)"
+        ],
+        "es": [
+          "embriaguez",
+          "frenesí"
+        ]
+      },
+      "example": {
+        "de": "Im Rausch des Erfolgs übersah er die Risiken.",
+        "en": "Carried away by success, he overlooked the risks.",
+        "es": "Embriagado por el éxito, pasó por alto los riesgos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7932
+    },
+    {
+      "id": "v-laehmen",
+      "lemma": "lähmen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "lähmt",
+        "praeteritum3sg": "lähmte",
+        "partizip2": "gelähmt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to paralyse (to leave unable to act)"
+        ],
+        "es": [
+          "paralizar (dejar sin capacidad de actuar)"
+        ]
+      },
+      "example": {
+        "de": "Die Angst vor Fehlern kann ein Team lähmen.",
+        "en": "Fear of mistakes can paralyse a team.",
+        "es": "El miedo a equivocarse puede paralizar a un equipo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7938
+    },
+    {
+      "id": "v-zauber",
+      "lemma": "Zauber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zauber",
+      "translations": {
+        "en": [
+          "magic",
+          "spell (also: the charm of something)"
+        ],
+        "es": [
+          "magia",
+          "hechizo"
+        ]
+      },
+      "example": {
+        "de": "Im Winter hat die Altstadt einen ganz besonderen Zauber.",
+        "en": "In winter the old town has a very special magic.",
+        "es": "En invierno el casco antiguo tiene una magia muy especial."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7978
+    },
+    {
+      "id": "v-handfest",
+      "lemma": "handfest",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "solid (evidence)",
+          "full-blown (row)"
+        ],
+        "es": [
+          "sólido (pruebas)",
+          "en toda regla (pelea)"
+        ]
+      },
+      "example": {
+        "de": "Für diesen Vorwurf gibt es keine handfesten Beweise.",
+        "en": "There is no solid evidence for this accusation.",
+        "es": "No hay pruebas sólidas de esta acusación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7980
+    },
+    {
+      "id": "v-blenden",
+      "lemma": "blenden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "blendet",
+        "praeteritum3sg": "blendete",
+        "partizip2": "geblendet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to dazzle",
+          "to deceive (by appearances)"
+        ],
+        "es": [
+          "deslumbrar",
+          "encandilar"
+        ]
+      },
+      "example": {
+        "de": "Lass dich nicht von der schönen Verpackung blenden.",
+        "en": "Don't be dazzled by the nice packaging.",
+        "es": "No te dejes deslumbrar por el bonito envoltorio."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7994
+    },
+    {
+      "id": "v-gelassenheit",
+      "lemma": "Gelassenheit",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "composure",
+          "serenity"
+        ],
+        "es": [
+          "serenidad",
+          "calma"
+        ]
+      },
+      "example": {
+        "de": "Sie reagierte auf die Kritik mit großer Gelassenheit.",
+        "en": "She reacted to the criticism with great composure.",
+        "es": "Reaccionó a las críticas con gran serenidad."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 8210
+    },
+    {
+      "id": "v-facette",
+      "lemma": "Facette",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Facetten",
+      "translations": {
+        "en": [
+          "facet"
+        ],
+        "es": [
+          "faceta"
+        ]
+      },
+      "example": {
+        "de": "Der Bericht zeigt alle Facetten des Problems.",
+        "en": "The report shows every facet of the problem.",
+        "es": "El informe muestra todas las facetas del problema."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 8399
+    },
+    {
+      "id": "v-aura",
+      "lemma": "Aura",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Auren",
+      "translations": {
+        "en": [
+          "aura (special atmosphere)"
+        ],
+        "es": [
+          "aura",
+          "halo"
+        ]
+      },
+      "example": {
+        "de": "Der alte Lesesaal hat eine besondere Aura.",
+        "en": "The old reading room has a special aura.",
+        "es": "La antigua sala de lectura tiene un aura especial."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 10221
+    },
+    {
+      "id": "v-suggerieren",
+      "lemma": "suggerieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "suggeriert",
+        "praeteritum3sg": "suggerierte",
+        "partizip2": "suggeriert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to imply (often misleadingly)",
+          "to make people believe"
+        ],
+        "es": [
+          "insinuar (engañosamente)",
+          "hacer creer"
+        ]
+      },
+      "example": {
+        "de": "Die Grafik suggeriert einen Zusammenhang, den es nicht gibt.",
+        "en": "The graph suggests a connection that does not exist.",
+        "es": "El gráfico da a entender una relación que no existe."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 11214
+    },
+    {
+      "id": "v-mechanik",
+      "lemma": "Mechanik",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mechaniken",
+      "translations": {
+        "en": [
+          "mechanics",
+          "mechanism (the way something works)"
+        ],
+        "es": [
+          "mecánica",
+          "mecanismo (forma de funcionar)"
+        ]
+      },
+      "example": {
+        "de": "Im ersten Semester habe ich eine Vorlesung in Mechanik.",
+        "en": "In the first semester I have a lecture course in mechanics.",
+        "es": "En el primer semestre tengo un curso de mecánica."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 11473
+    },
+    {
+      "id": "v-nuance",
+      "lemma": "Nuance",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Nuancen",
+      "translations": {
+        "en": [
+          "nuance (fine difference)",
+          "shade (of meaning)"
+        ],
+        "es": [
+          "matiz (diferencia sutil)"
+        ]
+      },
+      "example": {
+        "de": "In Verhandlungen kommt es auf jede Nuance an.",
+        "en": "In negotiations every nuance matters.",
+        "es": "En las negociaciones cada matiz cuenta."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 14368
+    },
+    {
+      "id": "v-mitnichten",
+      "lemma": "mitnichten",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "by no means (formal, often ironic)"
+        ],
+        "es": [
+          "ni mucho menos",
+          "en modo alguno"
+        ]
+      },
+      "example": {
+        "de": "Das Problem ist mitnichten gelöst.",
+        "en": "The problem is by no means solved.",
+        "es": "El problema no está resuelto ni mucho menos."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 14980
+    },
+    {
+      "id": "v-sensation",
+      "lemma": "Sensation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sensationen",
+      "translations": {
+        "en": [
+          "sensation (surprising event)"
+        ],
+        "es": [
+          "sensación (suceso sorprendente)"
+        ]
+      },
+      "example": {
+        "de": "Der Fund der alten Handschrift war eine kleine Sensation.",
+        "en": "The discovery of the old manuscript was a minor sensation.",
+        "es": "El hallazgo del antiguo manuscrito causó una pequeña sensación."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 5866
+    },
+    {
+      "id": "v-ambiente",
+      "lemma": "Ambiente",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "ambience",
+          "setting (of a room or place)"
+        ],
+        "es": [
+          "ambiente (de un lugar)"
+        ]
+      },
+      "example": {
+        "de": "Das Café hat ein ruhiges Ambiente, ideal zum Lernen.",
+        "en": "The café has a quiet ambience, ideal for studying.",
+        "es": "La cafetería tiene un ambiente tranquilo, ideal para estudiar."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6010
+    },
+    {
+      "id": "v-zaeh",
+      "lemma": "zäh",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "tough (chewy)",
+          "slow-going"
+        ],
+        "es": [
+          "duro (difícil de masticar)",
+          "lento y pesado"
+        ]
+      },
+      "example": {
+        "de": "Die Verhandlungen über den Vertrag waren zäh.",
+        "en": "The negotiations about the contract were slow and tough.",
+        "es": "Las negociaciones del contrato fueron lentas y difíciles."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6011
+    },
+    {
+      "id": "v-ganzheitlich",
+      "lemma": "ganzheitlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "holistic"
+        ],
+        "es": [
+          "integral",
+          "holístico"
+        ]
+      },
+      "example": {
+        "de": "Die Klinik verfolgt einen ganzheitlichen Ansatz.",
+        "en": "The clinic takes a holistic approach.",
+        "es": "La clínica sigue un enfoque integral."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6033
+    },
+    {
+      "id": "v-wirbel",
+      "lemma": "Wirbel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wirbel",
+      "translations": {
+        "en": [
+          "fuss (a stir)",
+          "stir (commotion)",
+          "vertebra"
+        ],
+        "es": [
+          "revuelo (alboroto)",
+          "vértebra"
+        ]
+      },
+      "example": {
+        "de": "Die neue Regel hat viel Wirbel ausgelöst.",
+        "en": "The new rule has caused quite a stir.",
+        "es": "La nueva norma ha causado mucho revuelo."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 6034
+    },
+    {
+      "id": "v-hitzig",
+      "lemma": "hitzig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "heated (debate)"
+        ],
+        "es": [
+          "acalorado"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Vortrag gab es eine hitzige Diskussion.",
+        "en": "After the talk there was a heated discussion.",
+        "es": "Después de la conferencia hubo una discusión acalorada."
+      },
+      "sublevel": "C1.2",
+      "frequencyRank": 7392
     }
   ],
   "talkScenarios": [
