@@ -62,6 +62,11 @@ describe("weeklyTime", () => {
     ]);
   });
 
+  it("keeps a week that crosses the year together", () => {
+    const weeks = weeklyTime([time("2025-12-29", 100), time("2026-01-04", 200)], clock);
+    expect(weeks.map((w) => [w.monday, w.seconds.srs])).toEqual([["2025-12-29", 300]]);
+  });
+
   it("names this week by its Monday, also on a Sunday", () => {
     expect(thisMonday(createFixedClock("2026-01-18T12:00:00.000Z"))).toBe("2026-01-12");
   });
@@ -112,6 +117,14 @@ describe("weeklyPatterns", () => {
       [{ kind: "grammar", grammarPointId: "g-dative" }, 3],
       [{ kind: "forgotten-word" }, 2],
       [{ kind: "tag", tag: "spelling" }, 1],
+    ]);
+  });
+
+  it("counts an entry with two kinds and no grammar point once under each", () => {
+    const patterns = weeklyPatterns([error("2026-01-14T08:00:00.000Z", { tags: ["case", "gender"] })], clock);
+    expect(patterns).toEqual([
+      { subject: { kind: "tag", tag: "case" }, count: 1, unconfirmed: 0 },
+      { subject: { kind: "tag", tag: "gender" }, count: 1, unconfirmed: 0 },
     ]);
   });
 

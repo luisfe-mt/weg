@@ -65,12 +65,54 @@ describe("Progress", () => {
     expect(screen.queryByRole("region", { name: "Gate results" })).not.toBeInTheDocument();
   });
 
+  it("says less than a minute rather than 0 min, in both languages", async () => {
+    const services = createFakeServices();
+    await services.ledger.append({ startedAt: "2026-01-14T08:00:00.000Z", seconds: 59, sublevelId: "A2.2", skill: "srs" });
+    render(<Progress services={services} />);
+
+    const hours = await screen.findByRole("region", { name: "Hours per skill per week" });
+    expect(hours).toHaveTextContent("less than 1 min");
+    expect(hours).toHaveTextContent("menos de 1 min");
+    expect(hours).not.toHaveTextContent("0 min");
+  });
+
+  it("lists the 8 most recent weeks", async () => {
+    const services = createFakeServices();
+    // Nine Wednesdays, the last one in the current week.
+    for (let back = 0; back < 9; back++) {
+      const startedAt = new Date(Date.parse("2026-01-14T08:00:00.000Z") - back * 7 * 86_400_000).toISOString();
+      await services.ledger.append({ startedAt, seconds: 60, sublevelId: "A2.2", skill: "srs" });
+    }
+    render(<Progress services={services} />);
+
+    const hours = await screen.findByRole("region", { name: "Hours per skill per week" });
+    const weeks = within(hours).getAllByRole("heading", { level: 3 });
+    expect(weeks).toHaveLength(8);
+    expect(weeks[0]).toHaveTextContent("This week");
+    expect(weeks[7]).toHaveTextContent("Week of 2025-11-24");
+  });
+
+  it("lists gate results newest first", async () => {
+    const services = createFakeServices();
+    const result = { totalPercent: 70, outcome: "pass", scores: [] } as const;
+    await services.gates.save({ ...result, scores: [], at: "2025-11-01T10:00:00.000Z", sublevelId: "A1.2" });
+    await services.gates.save({ ...result, scores: [], at: "2026-01-10T10:00:00.000Z", sublevelId: "A2.1" });
+    render(<Progress services={services} />);
+
+    const gates = await screen.findByRole("region", { name: "Gate results" });
+    const items = within(gates).getAllByRole("listitem");
+    expect(items[0]).toHaveTextContent("A2.1, 2026-01-10");
+    expect(items[1]).toHaveTextContent("A1.2, 2025-11-01");
+  });
+
   it("says that stored entries were left out", async () => {
     const services = createFakeServices();
     services.damaged = () => ["ledger"];
     render(<Progress services={services} />);
 
     expect(await screen.findByRole("alert")).toHaveTextContent("Some stored entries could not be read");
+    // Nothing readable is not the same as nothing done yet.
+    expect(screen.queryByText(/There is nothing to show yet/)).not.toBeInTheDocument();
   });
 
   it("says that progress could not be read and reads again on request", async () => {

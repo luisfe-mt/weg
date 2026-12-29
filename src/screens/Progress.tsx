@@ -104,6 +104,8 @@ function Lines({ l1, text }: { l1?: L1; text(lang: L1): string }) {
   ));
 }
 
+const UNDER_A_MINUTE: Record<L1, string> = { en: "less than 1 min", es: "menos de 1 min" };
+
 /** Only full minutes count, as with the hours on Today. */
 function duration(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
@@ -205,9 +207,12 @@ export function Progress({ services }: { services?: Services }) {
         </div>
       )}
       {shown.empty ? (
-        <div>
-          <Explain id="empty" l1={l1} />
-        </div>
+        // Entries that could not be read are not a first week: the message above says what happened.
+        damaged.length === 0 && (
+          <div>
+            <Explain id="empty" l1={l1} />
+          </div>
+        )
       ) : (
         <>
           <Hours weeks={shown.weeks} monday={shown.monday} l1={l1} />
@@ -244,7 +249,13 @@ function Hours({ weeks, monday, l1 }: { weeks: Week[]; monday: string; l1?: L1 }
                     <dt>
                       <Lines l1={l1} text={(lang) => SKILLS[skill][lang]} />
                     </dt>
-                    <dd className="tabular-nums">{duration(week.seconds[skill])}</dd>
+                    <dd className="tabular-nums">
+                      {week.seconds[skill] < 60 ? (
+                        <Lines l1={l1} text={(lang) => UNDER_A_MINUTE[lang]} />
+                      ) : (
+                        duration(week.seconds[skill])
+                      )}
+                    </dd>
                   </div>
                 ))}
             </dl>
