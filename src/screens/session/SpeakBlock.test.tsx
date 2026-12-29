@@ -191,13 +191,20 @@ describe("SpeakBlock", () => {
   it("on an offline day has no conversation and says so, and the retell says it was not sent", async () => {
     const script = { transcripts: [Object.assign(new Error("off"), { kind: "offline" })] };
     const { onDone } = await show({ script, offline: true });
+    expect(screen.getByText(/there is no conversation today/)).toBeInTheDocument();
     await shadow();
     await retell();
     expect(screen.getByText(/Offline mode is on, so your recording was not sent/)).toBeInTheDocument();
+    expect(screen.getByText(/there is no conversation today/)).toBeInTheDocument();
     await click("Finish block");
-    expect(screen.getByRole("status")).toHaveTextContent("there is no conversation today");
-    expect(onDone).not.toHaveBeenCalled();
-    await click("Finish block");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("2 lines");
+  });
+
+  it("finishes from the last line on an offline day without a text", async () => {
+    const { onDone } = await show({ offline: true, text: false });
+    expect(screen.getByText(/there is no conversation today/)).toBeInTheDocument();
+    await enter();
+    await click("Finish block (Enter)");
     expect(onDone).toHaveBeenCalledExactlyOnceWith("2 lines");
   });
 

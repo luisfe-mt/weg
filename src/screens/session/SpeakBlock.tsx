@@ -65,39 +65,40 @@ export function SpeakBlock(props: ShadowBlockProps) {
     ...(loaded?.conversation ? (["conversation"] as const) : []),
   ];
   const part = parts[index];
-  // Stays on screen when there is something to say about what was left out.
+  // Said above the parts that do run, so that "Finish block" always finishes.
   const note = loaded?.failed ? NOT_LOADED : loaded?.missed ? NO_TALK_OFFLINE : undefined;
-  const over = loaded && index >= parts.length && !note;
+  const over = loaded && index >= parts.length;
   const next = () => setIndex((i) => i + 1);
 
-  function finish() {
-    if (ended.current) return;
+  useEffect(() => {
+    if (!over || paused || ended.current) return;
     ended.current = true;
     onDone([...done.current].join(", "));
-  }
-
-  useEffect(() => {
-    if (over && !paused) finish();
   }, [over, paused]);
   useEffect(() => {
     if (index > 0) heading.current?.focus();
   }, [index, part]);
 
+  const said = note && <p lang={l1}>{note[l1]}</p>;
   if (index === 0) {
     return (
-      <ShadowBlock
-        {...props}
-        moreToCome={parts.length > 1}
-        onDone={(line) => {
-          done.current.add(line);
-          next();
-        }}
-      />
+      <div className="flex flex-col items-start gap-6">
+        {said}
+        <ShadowBlock
+          {...props}
+          moreToCome={parts.length > 1}
+          onDone={(line) => {
+            done.current.add(line);
+            next();
+          }}
+        />
+      </div>
     );
   }
 
   return (
     <div className="flex flex-col items-start gap-6">
+      {said}
       {part === "retell" && loaded?.text && (
         <>
           <h2 ref={heading} tabIndex={-1} className="text-2xl font-semibold">
@@ -134,17 +135,10 @@ export function SpeakBlock(props: ShadowBlockProps) {
           </Button>
         </>
       )}
-      {!part && (
-        <>
-          <p role="status" lang={l1}>
-            {note ? note[l1] : LOADING[l1]}
-          </p>
-          {note && (
-            <Button size="lg" className="focus-visible:ring-ring" autoFocus onClick={finish}>
-              Finish block
-            </Button>
-          )}
-        </>
+      {!loaded && (
+        <p role="status" lang={l1}>
+          {LOADING[l1]}
+        </p>
       )}
     </div>
   );
