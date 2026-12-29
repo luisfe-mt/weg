@@ -34,6 +34,14 @@ const table = tableOf({
   Essen: [entry("noun", ["/ˈʔɛsn̩/"], "neuter"), entry("noun", ["/falsch/"], "neuter", true)],
   am: [entry("contraction", ["/am/"])],
   stumm: [entry("adj", [])],
+  so: [entry("adv", ["/zoː/", ["/zɔ/", "Germany"], "/soː/"])],
+  trennen: [entry("verb", ["/ˈtʁɛnən/", ["[ˈtʁɛnː]", "Germany"], ["[ˈtʁɛnɛn]", "Switzerland"]])],
+  bringen: [entry("verb", ["/ˈbrɪŋən/", "[bʁɪŋən]", ["[b̥ʁɪŋŋ̍]", "Germany"]])],
+  sollen: [entry("verb", ["/ˈzɔlən/", ["[zɔln̩]", "Germany"], "/ˈsɔlɛn/"])],
+  Szene: [entry("noun", [["/ˈst͡seːnə/", "standard"], "/ˈseːnə/"], "feminine")],
+  Export: [entry("noun", ["/ɛksˈpɔrt/", "[ʔɛksˈpɔʁt]", ["/ˈɛkspɔrt/", "also"]], "masculine")],
+  Landschaft: [entry("noun", ["/ˈlantʃaft/", "[ˈlant.ʃaft]", ["[ˈlan.ʃaft]", "also"]], "feminine")],
+  bisschen: [entry("adv", [["/ˈbɪsçən/", "Germany"]])],
 });
 
 const say = (lemma: string, pos: string, article?: string) => pronunciation({ lemma, pos, article }, table);
@@ -70,8 +78,31 @@ describe("pronunciation", () => {
 
   it("takes the form the source names as standard and keeps the variants visible", () => {
     expect(say("Kaffee", "noun", "der")).toMatchObject({ status: "ambiguous", kind: "variants", ipa: ["/ˈkafe/"] });
-    expect(say("sein", "verb")).toMatchObject({ kind: "variants", ipa: ["/zaɪ̯n/"] });
-    expect(say("sein", "verb").all).toEqual(["/zaɪ̯n/", "/saɪ̯n/", "[saɛ̯n]"]);
+  });
+
+  it("does not let a region tag alone overrule an unlabelled transcription", () => {
+    // The tagged line is the right one for "sein" and a reduced or odd one for the others:
+    // the tag cannot tell which, so none is chosen.
+    const both = (lemma: string, pos: string, article: string | undefined, ipa: string[]) =>
+      expect(say(lemma, pos, article)).toMatchObject({ status: "ambiguous", kind: "open", ipa });
+    both("sein", "verb", undefined, ["/zaɪ̯n/", "/saɪ̯n/"]);
+    both("so", "adverb", undefined, ["/zɔ/", "/zoː/", "/soː/"]);
+    both("Szene", "noun", "die", ["/ˈst͡seːnə/", "/ˈseːnə/"]);
+    both("sollen", "verb", undefined, ["/ˈzɔlən/", "/ˈsɔlɛn/"]);
+  });
+
+  it("takes the full -en over its reduced form, whichever of the two is tagged", () => {
+    expect(say("trennen", "verb").ipa).toEqual(["/ˈtʁɛnən/"]);
+    expect(say("bringen", "verb").ipa).toEqual(["/ˈbrɪŋən/"]);
+  });
+
+  it('counts a line labelled "also" as an equal alternative', () => {
+    expect(say("Export", "noun", "der")).toMatchObject({ kind: "open", ipa: ["/ɛksˈpɔrt/", "/ˈɛkspɔrt/"] });
+    expect(say("Landschaft", "noun", "die")).toMatchObject({ kind: "open", ipa: ["/ˈlantʃaft/", "[ˈlan.ʃaft]"] });
+  });
+
+  it("finds a pronoun the source files as an adverb", () => {
+    expect(say("bisschen", "pronoun").ipa).toEqual(["/ˈbɪsçən/"]);
   });
 
   it("does not count another way of writing the same pronunciation", () => {

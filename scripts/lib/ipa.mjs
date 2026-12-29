@@ -18,7 +18,7 @@ const POS = {
   verb: [["verb"]],
   adjective: [["adj"], ["adv"]],
   adverb: [["adv"], ["adj"]],
-  pronoun: [["pron", "det"], ["adj"]],
+  pronoun: [["pron", "det"], ["adj"], ["adv"]],
   article: [["article", "det"], ["pron"]],
   // "am" and "zum" are filed as contractions.
   preposition: [["prep", "postp"], ["contraction"]],
@@ -90,20 +90,35 @@ export function loadIpaTable(file = table) {
 // For comparing only: marks that change how a sound is written down, not which word is heard.
 // Delimiters, syllable dots, glottal stop, secondary stress, tie bars, non-syllabic mark.
 const spelling = (ipa) => ipa.replace(/[/[\]().ʔˌ\s]|\u0361|\u035c|\u032f/gu, "");
-const SYLLABIC = /[\u0329\u030d]/u;
-const isStandard = (label) => label === "" || label.split("; ").every((part) => STANDARD.has(part));
+// A label made only of "also" marks an equal alternative ("Export"), not a variant.
+const isAlso = (label) => label !== "" && label.split("; ").every((part) => part === "also");
+const isNamed = (label) => label !== "" && label.split("; ").every((part) => STANDARD.has(part));
+const isPhonemic = (ipa) => ipa.startsWith("/");
+const phonemicFirst = (list) => (list.some(isPhonemic) ? list.filter(isPhonemic) : list);
 
-/** The standard transcriptions of one entry. */
+// What to cut to get the stem: a syllabic nasal standing for "-ən" ("fɱ̩"), or the length
+// mark of a nasal that swallowed it ("trennen" [ˈtʁɛnː]).
+const REDUCED_END = /(?:[mnŋɱ][\u0329\u030d]|(?<=[mnŋ])ː)$/u;
+// Only for matching a stem: stress, devoicing rings and the way the r is written.
+const stem = (text) => text.replace(/ˈ|\u0325|\u030a/gu, "").replace(/r/gu, "ʁ");
+
+/** Whether `short` is only the quick way of saying `full`, which ends in -ən. */
+function isReducedOf(short, full) {
+  const [a, b] = [spelling(short), spelling(full)];
+  return REDUCED_END.test(a) && b.endsWith("ən") && stem(a.replace(REDUCED_END, "")) === stem(b.slice(0, -2));
+}
+
+/** The transcriptions of one entry that could be the standard one. */
 function standardSounds(entry) {
-  // Where the source names the standard one, an unlabelled line beside it is no rival:
-  // "sein" has /zaɪ̯n/ (Germany) and an unlabelled Swiss /saɪ̯n/.
-  const named = entry.sounds.filter((s) => s.label !== "" && isStandard(s.label));
-  let sounds = (named.length > 0 ? named : entry.sounds.filter((s) => s.label === "")).map((s) => s.ipa);
-  // Beside a /phonemic/ transcription, a [phonetic] one is a finer writing of it.
-  if (sounds.some((s) => s.startsWith("/"))) sounds = sounds.filter((s) => s.startsWith("/"));
-  // "[ʔanʁuːfɱ̩]" is the quick way of saying the full form listed beside it.
-  if (sounds.some((s) => !SYLLABIC.test(s))) sounds = sounds.filter((s) => !SYLLABIC.test(s));
-  return sounds;
+  const where = (test) => entry.sounds.filter((s) => test(s.label)).map((s) => s.ipa);
+  const named = where(isNamed);
+  const plain = where((label) => label === "");
+  // Beside a /phonemic/ transcription, a [phonetic] one is a finer writing of it. A line the
+  // source tags as standard does not overrule an unlabelled /phonemic/ one: the tagged line
+  // is often a reduced form ("so" /zɔ/), so both stay until a person chooses.
+  const rivals = named.length > 0 ? plain.filter(isPhonemic) : phonemicFirst(plain);
+  const sounds = [...phonemicFirst(named), ...rivals, ...where(isAlso)];
+  return sounds.filter((short) => !sounds.some((full) => isReducedOf(short, full)));
 }
 
 // One of each pronunciation, in its /phonemic/ writing where the source has one.
