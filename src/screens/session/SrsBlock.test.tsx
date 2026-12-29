@@ -59,6 +59,7 @@ async function show({ words = [], cards = [], services, l1 = "en", minutes = 15,
   const used = services ?? createFakeServices();
   if (cards.length) await used.cards.save(cards);
   const onDone = vi.fn();
+  const onHold = vi.fn();
   const element = (paused: boolean) => (
     <SrsBlock
       block={{ kind: "srs", minutes, done: false }}
@@ -69,11 +70,12 @@ async function show({ words = [], cards = [], services, l1 = "en", minutes = 15,
       paused={paused}
       secondsDone={secondsDone}
       onDone={onDone}
+      onHold={onHold}
     />
   );
   const view = render(element(false));
   await settle();
-  return { ...view, services: used, onDone, pause: (paused: boolean) => view.rerender(element(paused)) };
+  return { onHold, ...view, services: used, onDone, pause: (paused: boolean) => view.rerender(element(paused)) };
 }
 
 /** Lets the fakes' promises run. */
@@ -959,6 +961,28 @@ describe("SrsBlock, when words were answered later than the computer's date", ()
     expect(addNew).not.toHaveBeenCalled();
 
     await click("Go on anyway");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(page()).toContain("1 of ");
+  });
+
+  it("counts no time while it asks, so a date corrected by days still leaves the whole block", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    await services.cards.save([ahead()]);
+    const { onHold } = await show({ words: [wohnung], services });
+    // The session counts its own time and has to stop it too.
+    expect(onHold.mock.calls).toEqual([[true]]);
+    clock.advance(2 * 24 * 60 * 60_000);
+    await click("Go on anyway");
+    expect(onHold.mock.calls).toEqual([[true], [false]]);
+    expect(page()).toContain("1 of ");
+    expect(query("Finish block")).toBeNull();
+  });
+
+  it("opens the block when the check itself fails", async () => {
+    const services = await stored(ahead());
+    vi.spyOn(services.cards, "due").mockRejectedValueOnce(new Error("database is locked"));
+    await show({ words: [wohnung], services });
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
     expect(page()).toContain("1 of ");
   });

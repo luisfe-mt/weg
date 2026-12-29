@@ -35,7 +35,7 @@ const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : 
  * North star §6, module 1: the due reviews, then today's new words, for the minutes of the block.
  * Needs `services` clock, cards, reviews, known, errors and speech. It writes no ledger time.
  */
-export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, onDone }: BlockProps) {
+export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, onDone, onHold }: BlockProps) {
   const [queue, setQueue] = useState<Queue>();
   const [loadError, setLoadError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
@@ -55,17 +55,22 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   const pending = useRef<{ save: Save; counted(): void }>(undefined);
   const sound = useRef<AbortController>(undefined);
   const root = useRef<HTMLDivElement>(null);
-  const spent = useSecondsSpent(services.clock, paused, secondsDone);
+  // Counts only once there are words: correcting the date while asked about it moves the clock by days.
+  const spent = useSecondsSpent(services.clock, paused || !queue, secondsDone);
   const outOfTime = () => spent() >= block.minutes * 60;
 
   useEffect(() => {
     let left = false;
     const load = async () =>
-      (await isClockSetBack(sublevel, services)) ? undefined : loadQueue(sublevel, services);
+      // A check that fails must not keep the block shut; a lasting fault shows when the words are read.
+      (await isClockSetBack(sublevel, services).catch(() => false)) ? undefined : loadQueue(sublevel, services);
     load().then(
       (loaded) => {
         if (left) return;
-        if (!loaded) return setAskClock(true);
+        if (!loaded) {
+          onHold?.(true);
+          return setAskClock(true);
+        }
         setQueue(loaded);
         if (loaded.entries.length && outOfTime()) setTimeUp(true);
       },
@@ -223,6 +228,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
     if (askClock) {
       const goOn = () => {
         goOnDespiteClock(services);
+        onHold?.(false);
         setAskClock(false);
         setAttempt((n) => n + 1);
       };

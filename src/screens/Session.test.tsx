@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "@/App";
 import { getSublevel } from "@/content/curriculum";
@@ -272,6 +272,18 @@ describe("Session", () => {
     await vi.waitFor(async () =>
       expect((await services.settings.get("sessionProgress"))?.shadowLines).toEqual(["Ich lerne Deutsch."]),
     );
+  });
+
+  it("leaves the time a block holds for a question out of the ledger", async () => {
+    const clock = createFixedClock();
+    const services = { ...createFakeServices(), clock };
+    const view = render(<Session services={services} lesson={fakeLesson()} onExit={vi.fn()} />);
+    act(() => given().onHold!(true));
+    clock.advance(90_000);
+    act(() => given().onHold!(false));
+    clock.advance(30_000);
+    view.unmount();
+    await vi.waitFor(async () => expect((await services.ledger.list()).map((e) => e.seconds)).toEqual([30]));
   });
 
   it("leaves paused time out of the ledger", async () => {
