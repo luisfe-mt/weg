@@ -3,10 +3,16 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { createPronunciationSource as createTable } from "@/adapters/pronunciation-table";
 import { Pronunciation } from "@/components/Pronunciation";
+import { getSublevel, listSublevels } from "@/content/curriculum";
 import type { VocabularyItem } from "@/content/types";
+import { cardsFor } from "@/engine/scheduler";
+import type { Card } from "@/ports/card-store";
 import type { PronunciationSource } from "@/ports/pronunciation-source";
+import { createFixedClock } from "@/test/fakes/clock";
+import { createFakeServices } from "@/test/fakes/services";
 import { createPronunciationSource } from "@/test/fakes/stores";
 import { WordCard } from "../read/WordCard";
+import { SrsBlock } from "../SrsBlock";
 import { Production } from "./Production";
 import { Recognition } from "./Recognition";
 
@@ -26,7 +32,7 @@ const noun = (lemma: string, article: "der" | "die" | "das", more = {}): Vocabul
   ...more,
 });
 const wohnung = noun("Wohnung", "die");
-const said = createPronunciationSource({ Wohnung: ["/ˈvoːnʊŋ/"] });
+const said = createPronunciationSource({ Wohnung: ["/ˈvoːnʊŋ/"], bekommen: ["/bəˈkɔmən/"] });
 const settle = () => act(async () => {});
 const shown = () => screen.queryByText("/ˈvoːnʊŋ/");
 
@@ -67,7 +73,7 @@ describe("pronunciation on a word", () => {
     expect(shown()).not.toBeNull();
   });
 
-  it("joins two with or, naming neither as the right one", async () => {
+  it("joins two with or", async () => {
     const source = createPronunciationSource({ Wohnung: ["/a/", "/b/"] });
     const { container } = render(<Pronunciation item={wohnung} l1="es" source={source} />);
     await settle();
@@ -88,6 +94,52 @@ describe("pronunciation on a word", () => {
     expect(screen.queryByText("Pronunciation:")).toBeNull();
     expect(screen.queryByText("meaning")).not.toBeNull();
     expect(screen.queryByRole("button", { name: "Good (3)" })).not.toBeNull();
+  });
+});
+
+describe("pronunciation in the words block", () => {
+  const byId = (id: string) => listSublevels().flatMap((s) => s.vocabulary).find((item) => item.id === id)!;
+  const word = byId("v-wohnung");
+  const PAST = "2026-01-10T09:00:00.000Z";
+  const ofBekommen = () => screen.queryByText("/bəˈkɔmən/");
+  const block = async (item: VocabularyItem, cards: Card[] = []) => {
+    const services = { ...createFakeServices(), pronunciations: said };
+    if (cards.length) await services.cards.save(cards);
+    render(
+      <SrsBlock
+        block={{ kind: "srs", minutes: 15, done: false }}
+        plan={{ day: "2026-01-15", sublevelId: "A2.2", lessonIndex: 1, themeId: "theme", blocks: [] }}
+        sublevel={{ ...getSublevel("A2.2"), vocabulary: [item] }}
+        l1="en"
+        services={services}
+        paused={false}
+        secondsDone={0}
+        onDone={vi.fn()}
+      />,
+    );
+    await settle();
+    await settle();
+  };
+  it("is on the card of a new word", async () => {
+    await block(word);
+    expect(screen.queryByRole("textbox")).toBeNull();
+    expect(shown()).not.toBeNull();
+  });
+
+  it('comes with the word after "Show the word", not before', async () => {
+    // A due production card, answered with another right word so that the way out appears.
+    const bekommen = byId("v-bekommen");
+    const due = cardsFor(bekommen, createFixedClock(PAST))
+      .filter((c) => c.direction === "production")
+      .map((c): Card => ({ ...c, state: "review", stability: 5, difficulty: 5, reps: 2, lastReview: PAST }));
+    await block(bekommen, due);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "erhalten" } });
+    fireEvent.click(screen.getByRole("button", { name: "Check (Enter)" }));
+    await settle();
+    expect(ofBekommen()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show the word" }));
+    await settle();
+    expect(ofBekommen()).not.toBeNull();
   });
 });
 

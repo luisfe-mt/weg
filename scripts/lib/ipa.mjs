@@ -171,16 +171,71 @@ export function pronunciation(item, lemmas) {
 
 export const SHOWN_HEADER = "lemma\twords\tipa\tsecond";
 
+// Words whose first line would mislead a learner. An entry only picks a line the source lists
+// (a test fails if that line disappears); it never writes one. Not checked by a teacher.
+const notTheOtherWord = (ipa, other) => ({ ipa, why: `the other stress is another word: ${other}` });
+export const SHOWN_INSTEAD = {
+  so: { ipa: "/zoː/", why: "the first line has a short vowel" },
+  durch: { ipa: "/dʊʁç/", why: "the line tagged Germany is a northern one" },
+  untersagen: { ipa: "[ʔʊntɐˈzaːɡən]", why: "the other lines are southern or lack \"unter\"" },
+  August: { ipa: "/aʊ̯ˈɡʊst/", why: "stressed on the first syllable it is the man's name" },
+  durchfallen: notTheOtherWord("/ˈdʊʁçfalən/", "to fall through a gap, not an exam"),
+  durchsetzen: notTheOtherWord("/ˈdʊrçˌzɛtsən/", "to permeate"),
+  überlassen: notTheOtherWord("/yːbərˈlasən/", "to leave over"),
+  überlegen: notTheOtherWord("/ˌʔyːbɐˈleːɡən/", "to lay something over"),
+  überstehen: notTheOtherWord("/yːbɐˈʃteːən/", "to jut out"),
+  übersetzen: notTheOtherWord("/ˌyːbərˈzɛtsən/", "to ferry across"),
+  umbauen: notTheOtherWord("/ˈʊmˌbaʊ̯ən/", "to build around"),
+  umfassen: notTheOtherWord("/ʔʊmˈfasən/", "to change one's grip"),
+  umgehen: notTheOtherWord("/ˈʊmɡeːən/", "to get round, to avoid"),
+  umstellen: notTheOtherWord("/ˈʊmˌʃtɛlən/", "to surround"),
+  unterschreiben: notTheOtherWord("/ˌʊntəʁˈʃʁaɪ̯bən/", "to write underneath"),
+  wiederholen: notTheOtherWord("/ˌviːdɐˈhoːlən/", "to fetch back"),
+  Modul: { ipa: "/moˈduːl/", why: "/ˈmoːdʊl/ is the mathematical \"der Modul\"" },
+  Dienstagabend: { ipa: "[ˌdiːnstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  Donnerstagabend: { ipa: "[ˌdɔnɐstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  Sonntagabend: { ipa: "[ˌzɔntaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+};
+
+// A vowel that carries a syllable, or a consonant marked as carrying one.
+const NUCLEUS = /[aeiouyɛɔɪʊʏøœəɐɑæɒ](?!\u032f)|[\u0329\u030d]/gu;
+/** The stressed syllable, counted from the start and from the end; undefined without a mark. */
+function stressed(ipa) {
+  const at = ipa.indexOf("ˈ");
+  const count = (text) => (text.match(NUCLEUS) ?? []).length;
+  return at < 0 ? undefined : [count(ipa.slice(0, at)), count(ipa.slice(at))];
+}
+// Both counts, so that a dropped schwa ("Interesse" /ɪnˈtrɛsə/) is not taken for another stress.
+function stressDiffers(one, other) {
+  const [a, b] = [stressed(one), stressed(other)];
+  return a !== undefined && b !== undefined && a[0] !== b[0] && a[1] !== b[1];
+}
+
+/**
+ * What a card shows: one transcription, or none. Two only where the source leaves the stressed
+ * syllable open, because one line alone could then be wrong.
+ */
+export function shownIpa(item, lemmas) {
+  const { kind, ipa, all } = pronunciation(item, lemmas);
+  if (all.length === 0) return [];
+  if (Object.hasOwn(SHOWN_INSTEAD, item.lemma)) {
+    const picked = SHOWN_INSTEAD[item.lemma].ipa;
+    return all.includes(picked) ? [picked] : [];
+  }
+  const other = kind === "open" ? ipa.find((line) => stressDiffers(ipa[0], line)) : undefined;
+  return other === undefined ? [ipa[0]] : [ipa[0], other];
+}
+
 /**
  * What the app shows (data/lemma/de-ipa-shown.tsv), so that the rules above exist only here.
  * `words` lists what the row answers for: a curriculum part of speech, or "noun:die" where a
- * gender changes the answer. A second transcription means neither is called the right one.
+ * gender changes the answer. A second transcription means the two differ in stress.
  */
 export function formatShown(lemmas) {
   const lines = [SHOWN_HEADER];
   for (const [lemma, entries] of lemmas) {
     const only = new Map([[lemma, entries]]);
-    const shown = (pos, article) => pronunciation({ lemma, pos, article }, only).ipa.slice(0, 2).join("\t");
+    const shown = (pos, article) => shownIpa({ lemma, pos, article }, only).join("\t");
     const rows = new Map();
     const add = (word, ipa) => ipa && rows.set(ipa, [...(rows.get(ipa) ?? []), word]);
     for (const pos of Object.keys(POS)) add(pos, shown(pos));

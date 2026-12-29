@@ -7,7 +7,7 @@ Built by `scripts/build-lemma-data.mjs` (`npm run build:lemma`). Do not edit `de
 | `de-forms.tsv` | word form → lemma(s), separated by `\|`, most frequent first | CC BY-SA 4.0 |
 | `de-frequency.tsv` | rank, lemma, per million words, parts of speech, noun genders (m, f, n), nominative plurals | CC BY-SA 4.0 |
 | `de-ipa.tsv` | lemma, Wiktionary part of speech, noun genders, entry number, IPA, label (region, register, note) | CC BY-SA 4.0 |
-| `de-ipa-shown.tsv` | what the app shows, chosen from `de-ipa.tsv`: lemma, parts of speech (or `noun:die`), one or two transcriptions | CC BY-SA 4.0 |
+| `de-ipa-shown.tsv` | what the app shows, chosen from `de-ipa.tsv`: lemma, parts of speech (or `noun:die`), one transcription, or two where they differ in stress | CC BY-SA 4.0 |
 | `de-closed-class.tsv` | articles, pronouns and determiners with their forms; written for Weg | MIT, like the code |
 
 A lemma that is not in `de-frequency.tsv` has rank 15001 in `curriculum/` ("outside the list").

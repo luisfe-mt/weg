@@ -192,7 +192,7 @@ function nsisUtils(root) {
 }
 
 // The files under data/ that dataSection() credits. Add a file only together with its credit.
-const CREDITED_DATA = new Set(["data/lemma/de-frequency.tsv", "data/lemma/de-forms.tsv", "data/lemma/de-ipa.tsv", "data/word-pairs/pairs.json"]);
+const CREDITED_DATA = new Set(["data/lemma/de-frequency.tsv", "data/lemma/de-forms.tsv", "data/lemma/de-ipa.tsv", "data/lemma/de-ipa-shown.tsv", "data/word-pairs/pairs.json"]);
 
 /** Fails when the app takes in a data file that nobody is credited for. */
 function checkDataImports(root) {
