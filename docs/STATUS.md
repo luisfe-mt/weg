@@ -14,9 +14,9 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 | B1.1 | #234 | C1.1 | #237 |
 | B1.2 | #238 | C1.2 | #241 |
 
-They share `data/word-pairs/pairs.json`, `data/frequency-bands.json` and two pinned tests, so they merge one after another; each writer brings in the newest `main` first. Also open: pronunciation on the cards (PR #247), a clock set far back (#230, PR #240), shadowing follow-ups (PR #248), the speak block (#53, PR #249) and the installer groundwork (#64, PR #231). #61 (PR #210) waits for LuisFe on money. The points left on #146 wait for #144.
+They share `data/word-pairs/pairs.json`, `data/frequency-bands.json` and two pinned tests, so they merge one after another; each writer brings in the newest `main` first. Also open: pronunciation on the cards (PR #247), a clock set far back (#230, PR #240), shadowing follow-ups (PR #248) and the speak block (#53, PR #249). #61 (PR #210) waits for LuisFe on money. The points left on #146 wait for #144.
 
-**On 29 Dec 2026** LuisFe asked for as many agents as possible while they are away for the week. The limit of two builders does not apply until they are back. This did not answer the open questions below, so those stay on hold.
+**On 29 Dec 2026** LuisFe asked for as many agents as possible while they are away for the week. The orchestrator takes this to lift the limit of two builders until they are back. This did not answer the open questions below, so those stay on hold.
 
 **Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) and #170 (PR #206, ordinary A1 sentences count as unknown). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
@@ -125,7 +125,7 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #61 | AI gateway: fallback chain, daily budget and offline mode | #32, #44 | blocked: PR #210 approved, waits for LuisFe's decision on the daily limit |
 | #62 | B1.2 full mock exam and exam-readiness verdict | #43, #50 | todo |
 | #63 | Mensch: the weekly human conversation slot from A2.1 | #39, #42 | in progress: the card is done (PR #219); recording waits for the consent wording |
-| #64 | Windows installer and v1.0 release | #41, #57, #61 | in progress: part 1 is PR #231; then a test on a clean Windows 11 computer and the decisions below |
+| #64 | Windows installer and v1.0 release | #41, #57, #61 | in progress: part 1 done (PR #231); then a test on a clean Windows 11 computer and the decisions below |
 | #124 | Content: verb cards whose example uses a separable verb | none | done (PR #214) |
 | #141 | Content: wegen is taught in B1.1 but listed in B2.1 | none | done (PRs #217 and #218) |
 | #149 | Known words follow a corrected sublevel | #145 | done (PR #212) |
@@ -168,4 +168,4 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **DWDS (#112): anything more to do?** On the orchestrator's instructions, agents looked up words for 71 word pairs, and 19 words for the review of PR #109, on DWDS, a dictionary site that forbids automated access. This was noticed afterwards, and it had a part in which pairs were checked further. Agents no longer open the site, no DWDS link goes into the app, and every chosen pair has another source. For two of them (darin/drin, genehmigen/bewilligen) that source is weaker than for the others; the pairs file says so since #134. Details are on the issue.
 - **Installer (#64), none urgent.** Keep zlib compression (recommended, no licence exception)? Pay for code signing, without which Windows shows a warning? May the installer download Microsoft's WebView2 when it is missing (recommended)? Keep the present app identifier (ADR 0008, recommended)?
 - **Old recordings (#243).** Nothing removes them except "Delete all data". The proposal is to remove, after 7 days, recordings that no saved record points to, or to offer only a button in Settings.
-- **Wiktionary (#6, #11): anything more to do?** Its robots.txt disallows addresses under `/w/`. Three vocabulary writers used them anyway: one request each for B1.1 and C1.2, nine for C1.1. All writers are now told to open only normal pages under `/wiki/`.
+- **Wiktionary (#6, #11): anything more to do?** Its robots.txt disallows addresses under `/w/`. Four vocabulary writers used them anyway: one request each for B1.1 and C1.2, nine for C1.1, and several early lookups (number not recorded) for A2.1 (PR #245). The A2.1 writer checked its confirmed word pairs again on `/wiki/` pages, but did not fetch gender, plural or verb forms again. All writers are now told to open only normal pages under `/wiki/`.
