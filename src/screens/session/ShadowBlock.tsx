@@ -97,7 +97,8 @@ function VoiceNotice({ voice, l1 }: { voice: Voice; l1: L1 }) {
  * record it and see what was heard. Only that last step needs `services.ai`. Neither the line
  * reached nor what was heard is stored, so a reopened session starts at the first line.
  */
-export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone }: ShadowBlockProps) {
+export function ShadowBlock(props: ShadowBlockProps & { moreToCome?: boolean }) {
+  const { lines, fromExamples, l1, services, paused, onDone, moreToCome } = props;
   const { speech } = services;
   const [voice, setVoice] = useState<Voice>({ state: "checking" });
   const [index, setIndex] = useState(0);
@@ -312,7 +313,7 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
           {micOn ? "Stop recording (S)" : "Record yourself (S)"}
         </Button>
         <Button size="lg" variant="outline" className="focus-visible:ring-ring" onKeyDown={ignoreRepeat} onClick={next}>
-          {last ? "Finish block (Enter)" : "Next line (Enter)"}
+          {last ? (moreToCome ? "Finish shadowing (Enter)" : "Finish block (Enter)") : "Next line (Enter)"}
         </Button>
       </div>
       <HeardLine
