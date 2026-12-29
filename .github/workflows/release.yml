@@ -1,0 +1,62 @@
+# Builds the installer for a version tag and attaches it to a DRAFT release. It never publishes:
+# LuisFe does that by hand, after the test on a clean Windows machine. It needs no secret.
+# The installer is not code-signed, so Windows SmartScreen warns about it.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check the installer
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The whole history, to see whether the tag is on main.
+          fetch-depth: 0
+      - name: The tagged commit must be on main
+        shell: bash
+        run: git merge-base --is-ancestor HEAD origin/main || { echo "$GITHUB_REF_NAME is not on main"; exit 1; }
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: dtolnay/rust-toolchain@stable
+      # No build cache here: a release is built from the sources alone.
+      - name: The tag must be the version in tauri.conf.json
+        shell: bash
+        run: |
+          version=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          [ "$GITHUB_REF_NAME" = "v$version" ] || { echo "Tag $GITHUB_REF_NAME, but the version is $version"; exit 1; }
+      - run: npm ci
+      - run: npm run check
+      - run: node scripts/notices.mjs --check
+      - run: npm run tauri build -- -- --locked
+        shell: bash
+      - run: ./scripts/smoke-install.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installer
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  draft:
+    name: Attach it to a draft release
+    needs: build
+    runs-on: ubuntu-latest
+    # The only job that may write, and it runs no code from the repository or its dependencies.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: installer
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Weg $GITHUB_REF_NAME" --notes "Draft. Not code-signed." *-setup.exe

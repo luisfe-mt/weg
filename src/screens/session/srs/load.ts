@@ -2,7 +2,7 @@
 // (scheduler.ts); this only asks it in the right order and sets out the order on screen.
 import { listSublevels } from "@/content/curriculum";
 import type { Sublevel, VocabularyItem } from "@/content/types";
-import { newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
+import { dueBounds, newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
 import type { Card } from "@/ports/card-store";
 import type { Services } from "../types";
 import { record } from "../record";
@@ -37,7 +37,7 @@ export async function loadQueue(sublevel: Sublevel, services: Services): Promise
   const made = newCardsForToday(sublevel, stored, knownLemmas, clock, log);
   if (made.length) await record(services, () => cards.addNew(made));
   const all = [...stored, ...made];
-  const due = (await cards.due(clock.now().toISOString())).filter((card) => card.state !== "new");
+  const due = (await cards.due(...dueBounds(clock))).filter((card) => card.state !== "new");
 
   const started = new Set(all.filter((card) => card.state !== "new").map((card) => card.itemId));
   const rank = (card: Card) => items.get(card.itemId)?.frequencyRank ?? 0;

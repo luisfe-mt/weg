@@ -103,3 +103,19 @@ describe("which card state a review writes", () => {
     }
   });
 });
+
+describe("a review after the clock was set back by days", () => {
+  it("is stored: the card moves on and the log has the real time", async () => {
+    const t = createTestDb();
+    const cards = createCardStore(t.db);
+    const reviews = createReviewLog(t.db);
+    const wrong = createFixedClock("2026-02-20T09:00:00.000Z");
+    const right = createFixedClock("2026-02-10T09:00:00.000Z");
+    const first = review(cardsFor(item, wrong)[0]!, "easy", wrong, { item, answeredBy: "self" });
+    await reviews.appendWithCard(first.card, first.review);
+    const second = review(first.card, "good", right, { item, answeredBy: "self" });
+    await reviews.appendWithCard(second.card, second.review);
+    expect(await cards.get(second.card.itemId, second.card.direction)).toEqual(second.card);
+    expect((await reviews.list()).map((r) => r.at)).toEqual([second.review.at, first.review.at]);
+  });
+});
