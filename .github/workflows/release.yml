@@ -16,6 +16,12 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The whole history, to see whether the tag is on main.
+          fetch-depth: 0
+      - name: The tagged commit must be on main
+        shell: bash
+        run: git merge-base --is-ancestor HEAD origin/main || { echo "$GITHUB_REF_NAME is not on main"; exit 1; }
       - uses: actions/setup-node@v4
         with:
           node-version: 22

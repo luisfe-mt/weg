@@ -12,8 +12,8 @@ const FORBIDDEN = [
   [/llama|ollama|ggml/i, "an LLM runtime"],
 ];
 // A model inside weg.exe would not show in the file list, but it would in the size.
-const MAX_SETUP_MB = 40;
-const MAX_INSTALLED_MB = 80;
+const MAX_SETUP_MB = 15;
+const MAX_INSTALLED_MB = 25;
 const MB = 1024 * 1024;
 
 /** What is wrong with these files. `installed` and `front` are lists of {name, size}. */

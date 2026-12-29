@@ -259,6 +259,7 @@ Source code for each, including those under MPL-2.0, is at the address given. No
 - muda 0.20.0 (Apache-2.0 OR MIT) https://github.com/tauri-apps/muda
 - native-tls 0.2.18 (MIT OR Apache-2.0) https://github.com/rust-native-tls/rust-native-tls
 - new_debug_unreachable 1.0.6 (MIT) https://github.com/mbrubeck/rust-debug-unreachable
+- nsis_tauri_utils.dll 0.5.3 (MIT OR Apache-2.0) https://github.com/tauri-apps/nsis-tauri-utils
 - num-bigint-dig 0.8.6 (MIT/Apache-2.0) https://github.com/dignifiedquire/num-bigint
 - num-conv 0.2.2 (MIT OR Apache-2.0) https://github.com/jhpratt/num-conv
 - num-integer 0.1.47 (MIT OR Apache-2.0) https://github.com/rust-num/num-integer
@@ -9544,6 +9545,32 @@ CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
 OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
 IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+~~~~
+
+### nsis_tauri_utils.dll 0.5.3
+
+~~~~text
+MIT License
+
+Copyright (c) 2019 - 2022 Tauri Programme within The Commons Conservancy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 ~~~~
 
 ### num-conv 0.2.2

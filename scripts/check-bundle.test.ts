@@ -25,8 +25,8 @@ describe("the installer check", () => {
   });
 
   it("refuses a size that could hide a model", () => {
-    expect(problems([file("weg.exe", 81 * MB)], [], MB)).toEqual(["the installed app is over 80 MB"]);
-    expect(problems(app, [], 41 * MB)).toEqual(["the installer is over 40 MB"]);
+    expect(problems([file("weg.exe", 26 * MB)], [], MB)).toEqual(["the installed app is over 25 MB"]);
+    expect(problems(app, [], 16 * MB)).toEqual(["the installer is over 15 MB"]);
   });
 });
 

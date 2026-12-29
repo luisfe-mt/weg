@@ -1,5 +1,6 @@
 // @vitest-environment node
-import { readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { dataSection, isAllowed, render, shippedNpm } from "./notices.mjs";
@@ -79,8 +80,19 @@ describe("the data attributions", () => {
     }
   });
 
+  it("fails on a data file the app imports and nobody is credited for", () => {
+    const app = mkdtempSync(path.join(tmpdir(), "weg-notices-"));
+    try {
+      mkdirSync(path.join(app, "src"));
+      writeFileSync(path.join(app, "src", "names.ts"), 'export const names = () => import("../../data/names/de-names.tsv?raw");');
+      expect(() => dataSection(app)).toThrow(/no attribution entry.*\n {2}data\/names\/de-names\.tsv$/);
+    } finally {
+      rmSync(app, { recursive: true, force: true });
+    }
+  });
+
   it("is in the committed file", () => {
     const file = readFileSync(path.join(root, "THIRD_PARTY_NOTICES.md"), "utf8").replace(/\r\n/g, "\n");
-    expect(file).toContain(dataSection(root));
+    expect(file, "THIRD_PARTY_NOTICES.md is out of date: run `npm run notices`").toContain(dataSection(root));
   });
 });

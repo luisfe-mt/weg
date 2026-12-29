@@ -172,13 +172,50 @@ function webview2Loader(root) {
     licence: "BSD-3-Clause",
     url: "https://www.nuget.org/packages/Microsoft.Web.WebView2",
     authors: "Microsoft Corporation",
-    // Copied from LICENSE.txt of that package, version 1.0.3650.58.
+    // Copied from LICENSE.txt of that package, version 1.0.3800.47, whose x64
+    // WebView2LoaderStatic.lib is byte for byte the one in webview2-com-sys 0.39.1.
     texts: [clean(readFileSync(path.join(root, "scripts", "lib", "webview2-LICENSE.txt"), "utf8"))],
   };
 }
 
+/** A DLL the Tauri bundler downloads into the installer. No lock file names it. */
+function nsisUtils(root) {
+  return {
+    name: "nsis_tauri_utils.dll",
+    // The version in the bundler's log in CI. A new @tauri-apps/cli can bring another one.
+    version: "0.5.3",
+    licence: "MIT OR Apache-2.0",
+    url: "https://github.com/tauri-apps/nsis-tauri-utils",
+    authors: "Tauri Programme within The Commons Conservancy",
+    texts: [clean(readFileSync(path.join(root, "scripts", "lib", "nsis-tauri-utils-LICENSE.txt"), "utf8"))],
+  };
+}
+
+// The files under data/ that dataSection() credits. Add a file only together with its credit.
+const CREDITED_DATA = new Set(["data/lemma/de-frequency.tsv", "data/lemma/de-forms.tsv", "data/word-pairs/pairs.json"]);
+
+/** Fails when the app takes in a data file that nobody is credited for. */
+function checkDataImports(root) {
+  const missing = new Set();
+  for (const folder of ["src", path.join("src-tauri", "src")]) {
+    if (!existsSync(path.join(root, folder))) continue;
+    for (const name of readdirSync(path.join(root, folder), { recursive: true })) {
+      if (!/\.(tsx?|rs)$/.test(name) || /\.test\.tsx?$/.test(name)) continue;
+      const code = readFileSync(path.join(root, folder, name), "utf8");
+      // A quoted relative path into data/, as in import, import(), import.meta.glob and include_str!.
+      for (const [, file] of code.matchAll(/["'`](?:@\/|\.{1,2}\/|\/)(?:\.\.\/)*(data\/[^"'`?]+)/g)) {
+        if (!CREDITED_DATA.has(file)) missing.add(file);
+      }
+    }
+  }
+  if (missing.size > 0) {
+    throw new Error(`The app imports data with no attribution entry in scripts/notices.mjs:\n  ${[...missing].join("\n  ")}`);
+  }
+}
+
 /** What the shipped data owes, read from the files that carry it. */
 export function dataSection(root) {
+  checkDataImports(root);
   const read = (...parts) => readFileSync(path.join(root, ...parts), "utf8");
   // The credits written beside the tables, so there is one place to change them.
   const lemma = clean(read("data", "lemma", "README.md").split("## Attribution")[1] ?? "");
@@ -267,7 +304,7 @@ export function render(packages, data) {
 function main() {
   const root = path.resolve(import.meta.dirname, "..");
   const file = path.join(root, "THIRD_PARTY_NOTICES.md");
-  const wanted = render([...npmPackages(root), ...cargoPackages(root), webview2Loader(root)], dataSection(root));
+  const wanted = render([...npmPackages(root), ...cargoPackages(root), webview2Loader(root), nsisUtils(root)], dataSection(root));
   if (!process.argv.includes("--check")) {
     writeFileSync(file, wanted);
     console.log(`Wrote ${file}`);
