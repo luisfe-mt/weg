@@ -250,10 +250,8 @@
     }
   ],
   "gaps": [
-    "Vocabulary band holds 802 words. About 10 new words a day over the hours budget would be 800 or more, so the band is at its target. Words allotted to A2.2 but left out: most weekday-with-time-of-day compounds, the colloquial words geil, krass and verdammt, reciprocal and direction adverbs that A2.2 does not need, and formal or news words (sogenannt, hinzu, entgegen, Wohnungsbau, Heizungsgesetz, Eurozone and others). Meldebescheinigung, Versicherungsnummer, Wartenummer, Paketschein, Paketstation and Schlüsseldienst are missing because German Wiktionary gave no gender and plural for them.",
-    "Vocabulary band holds the core 402 lemmas; about 398 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds 791 words. About 10 new words a day over the hours budget would be about 800, so the band is just under that target. Words allotted to A2.2 but left out: most weekday-with-time-of-day compounds, the colloquial words geil, krass and verdammt, reciprocal and direction adverbs that A2.2 does not need, and formal or news words (sogenannt, hinzu, entgegen, Wohnungsbau, Heizungsgesetz, Eurozone, begleichen, unverzüglich, übermitteln, zurückgreifen, verlagern, allenfalls, gegebenenfalls, Mehrkosten, Einsendeschluss, Anlaufstelle, Verlegung and others). Meldebescheinigung, Versicherungsnummer, Wartenummer, Paketschein, Paketstation and Schlüsseldienst are missing because German Wiktionary gave no gender and plural for them.",
     "Deutsch im Blick is not cited as a source: only the grammar list of chapter 1 could be opened, so the chapters that match these grammar points were not verified. The grammar explanations are original.",
-    "29 lemmas of the frequency window 701-1000 are left out (271 of 300 included): no learner words (M, V, Mio), words for other sublevels (dein, euer, nachdem, bevor, Vorsitzender, Neues) and news vocabulary above the level (hingegen, Partie, Staatsanwaltschaft, geraten, Vorjahr, töten, laufend, bekennen, Bund, entschieden, lehnen, greifen, Mark, erleiden, Soldat, stoßen, jeweilig, betreiben, rücken, verstärken).",
     "Window words that an earlier sublevel probably teaches too (Freund, Arzt, wohnen, bezahlen, wann, Wetter, Herr, neun, zwölf, links, oben and others) are included here because the earlier specs could not be read; the duplicate pass must remove them.",
     "Gate anchors are written, not human-rated: all 24 samples need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them.",
     "No IPA is given for any vocabulary item.",
@@ -12737,7 +12735,8 @@
       },
       "translations": {
         "en": [
-          "to be happy, to look forward (sich freuen)"
+          "to be happy (sich freuen)",
+          "to look forward (sich freuen)"
         ],
         "es": [
           "alegrarse",
@@ -12766,7 +12765,8 @@
       },
       "translations": {
         "en": [
-          "to reach (for), to grab"
+          "to reach (for)",
+          "to grab"
         ],
         "es": [
           "agarrar (alargar la mano)",
@@ -12794,11 +12794,10 @@
       },
       "translations": {
         "en": [
-          "to bump"
+          "to bump oneself (sich stoßen)"
         ],
         "es": [
-          "golpearse",
-          "chocar (darse un golpe)"
+          "golpearse (sich stoßen)"
         ]
       },
       "example": {
@@ -12849,7 +12848,8 @@
       },
       "translations": {
         "en": [
-          "to retrieve, to check (e.g. e-mails)"
+          "to retrieve",
+          "to check (e.g. e-mails)"
         ],
         "es": [
           "consultar (datos o mensajes)",
@@ -12935,7 +12935,8 @@
       },
       "translations": {
         "en": [
-          "to drive into, to hit (with a vehicle)"
+          "to drive into",
+          "to hit (with a vehicle)"
         ],
         "es": [
           "atropellar (sin pasar por encima)",
@@ -12963,7 +12964,8 @@
       },
       "translations": {
         "en": [
-          "to consume, to use up"
+          "to consume",
+          "to use up"
         ],
         "es": [
           "consumir",
@@ -13050,7 +13052,8 @@
       ],
       "translations": {
         "en": [
-          "to catch up on, to do later"
+          "to catch up on",
+          "to do later"
         ],
         "es": [
           "recuperar (algo que faltó)",
@@ -13147,7 +13150,7 @@
       "example": {
         "de": "Wo kann ich den alten Kühlschrank entsorgen?",
         "en": "Where can I dispose of the old fridge?",
-        "es": "¿Dónde puedo desechar la refrigerador vieja?"
+        "es": "¿Dónde puedo desechar el refrigerador viejo?"
       },
       "sublevel": "A2.2",
       "frequencyRank": 4568
@@ -13193,7 +13196,8 @@
       },
       "translations": {
         "en": [
-          "to use, to make use of"
+          "to use (have a use for)",
+          "to make use of"
         ],
         "es": [
           "usar (dar uso a algo)",
@@ -13251,7 +13255,8 @@
       },
       "translations": {
         "en": [
-          "to happen, to occur"
+          "to happen (from time to time)",
+          "to occur (be found)"
         ],
         "es": [
           "ocurrir (repetirse)",
@@ -13261,7 +13266,7 @@
       "example": {
         "de": "Das kommt bei der Post leider oft vor.",
         "en": "Unfortunately that happens often with the post.",
-        "es": "Lamentablemente eso pasa a menudo en correos."
+        "es": "Lamentablemente eso pasa a menudo con el correo."
       },
       "sublevel": "A2.2",
       "frequencyRank": 4871
@@ -13308,7 +13313,8 @@
       },
       "translations": {
         "en": [
-          "to watch out, to look after"
+          "to watch out",
+          "to look after (keep an eye on)"
         ],
         "es": [
           "tener cuidado",
@@ -13392,7 +13398,8 @@
       },
       "translations": {
         "en": [
-          "to treat oneself to, not to begrudge"
+          "to treat oneself to",
+          "not to begrudge"
         ],
         "es": [
           "darse el gusto de",
@@ -13430,38 +13437,10 @@
       "example": {
         "de": "Er starrt den ganzen Abend auf sein Handy.",
         "en": "He stares at his phone all evening.",
-        "es": "Se pasa toda la tarde mirando fijamente el celular."
+        "es": "Se pasa toda la noche mirando fijamente el celular."
       },
       "sublevel": "A2.2",
       "frequencyRank": 5051
-    },
-    {
-      "id": "v-verlagern",
-      "lemma": "verlagern",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "verlagert",
-        "praeteritum3sg": "verlagerte",
-        "partizip2": "verlagert",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "translations": {
-        "en": [
-          "to shift, to move elsewhere"
-        ],
-        "es": [
-          "trasladar (a otro lugar)",
-          "desplazar"
-        ]
-      },
-      "example": {
-        "de": "Wir verlagern das Treffen in die Bibliothek.",
-        "en": "We are moving the meeting to the library.",
-        "es": "Trasladamos la reunión a la biblioteca."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 5095
     },
     {
       "id": "v-zusammenkommen",
@@ -13476,7 +13455,8 @@
       },
       "translations": {
         "en": [
-          "to come together, to meet"
+          "to come together",
+          "to meet (as a group)"
         ],
         "es": [
           "reunirse (juntarse)"
@@ -13532,7 +13512,8 @@
       },
       "translations": {
         "en": [
-          "to strike, to be on strike"
+          "to strike",
+          "to be on strike"
         ],
         "es": [
           "hacer huelga"
@@ -13754,7 +13735,8 @@
       },
       "translations": {
         "en": [
-          "to pick, to choose"
+          "to pick",
+          "to choose (pick out for oneself)"
         ],
         "es": [
           "escoger"
@@ -13836,7 +13818,8 @@
       },
       "translations": {
         "en": [
-          "to assess, to judge"
+          "to assess (estimate)",
+          "to judge (gauge)"
         ],
         "es": [
           "estimar",
@@ -13864,7 +13847,8 @@
       },
       "translations": {
         "en": [
-          "to organise, to divide up"
+          "to organise (budget or plan)",
+          "to divide up (into portions or shifts)"
         ],
         "es": [
           "organizar (repartir)",
@@ -13908,63 +13892,6 @@
       "frequencyRank": 5473
     },
     {
-      "id": "v-uebermitteln",
-      "lemma": "übermitteln",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "übermittelt",
-        "praeteritum3sg": "übermittelte",
-        "partizip2": "übermittelt",
-        "auxiliary": "haben",
-        "separable": false,
-        "governs": "Dat + Akk"
-      },
-      "translations": {
-        "en": [
-          "to transmit, to pass on"
-        ],
-        "es": [
-          "transmitir (datos o saludos)",
-          "hacer llegar"
-        ]
-      },
-      "example": {
-        "de": "Bitte übermitteln Sie mir die Daten per E-Mail.",
-        "en": "Please send me the data by e-mail.",
-        "es": "Por favor, hágame llegar los datos por correo electrónico."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 5512
-    },
-    {
-      "id": "v-zurueckgreifen",
-      "lemma": "zurückgreifen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "greift zurück",
-        "praeteritum3sg": "griff zurück",
-        "partizip2": "zurückgegriffen",
-        "auxiliary": "haben",
-        "separable": true,
-        "governs": "auf + Akk"
-      },
-      "translations": {
-        "en": [
-          "to fall back on"
-        ],
-        "es": [
-          "recurrir (a)"
-        ]
-      },
-      "example": {
-        "de": "Wenn das Geld nicht reicht, greife ich auf mein Konto in Mexiko zurück.",
-        "en": "If the money isn't enough, I fall back on my account in Mexico.",
-        "es": "Si el dinero no alcanza, recurro a mi cuenta en México."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 5653
-    },
-    {
       "id": "v-grinsen",
       "lemma": "grinsen",
       "pos": "verb",
@@ -14005,17 +13932,17 @@
       },
       "translations": {
         "en": [
-          "to hurry, to be urgent"
+          "to hurry"
         ],
         "es": [
           "ir de prisa",
-          "urgir"
+          "apresurarse"
         ]
       },
       "example": {
-        "de": "Der Antrag eilt, weil die Frist am Freitag abläuft.",
-        "en": "The application is urgent because the deadline is on Friday.",
-        "es": "La solicitud es urgente porque el plazo vence el viernes."
+        "de": "Ich eile zum Bahnhof, weil der Zug gleich fährt.",
+        "en": "I'm hurrying to the station because the train is about to leave.",
+        "es": "Voy de prisa a la estación porque el tren está por salir."
       },
       "sublevel": "A2.2",
       "frequencyRank": 5686
@@ -14101,9 +14028,9 @@
         ]
       },
       "example": {
-        "de": "Der Vermieter weigert sich und bezahlt die Reparatur nicht.",
-        "en": "The landlord refuses and won't pay for the repair.",
-        "es": "El casero se niega y no paga la reparación."
+        "de": "Die Reparatur ist nötig, aber der Vermieter weigert sich.",
+        "en": "The repair is necessary, but the landlord refuses.",
+        "es": "La reparación es necesaria, pero el dueño del departamento se niega."
       },
       "sublevel": "A2.2",
       "frequencyRank": 5803
@@ -14206,7 +14133,8 @@
       },
       "translations": {
         "en": [
-          "to lock, to seal"
+          "to lock (close securely)",
+          "to seal"
         ],
         "es": [
           "cerrar (con llave)",
@@ -14289,7 +14217,8 @@
       },
       "translations": {
         "en": [
-          "to go to see, to consult"
+          "to go to see",
+          "to consult"
         ],
         "es": [
           "acudir (a)"
@@ -14377,7 +14306,8 @@
       ],
       "translations": {
         "en": [
-          "to accept, to receive"
+          "to accept (a delivery)",
+          "to receive (when handed over)"
         ],
         "es": [
           "recibir (hacerse cargo de una entrega)",
@@ -14405,12 +14335,12 @@
       },
       "translations": {
         "en": [
-          "to queue",
-          "to switch on (colloquial, a device)"
+          "to queue (sich anstellen)",
+          "to switch on (a device)"
         ],
         "es": [
-          "hacer cola",
-          "encender (un aparato, coloquial)"
+          "hacer cola (sich anstellen)",
+          "encender (un aparato)"
         ]
       },
       "example": {
@@ -14517,7 +14447,8 @@
       },
       "translations": {
         "en": [
-          "to take part, to contribute"
+          "to take part (and help)",
+          "to contribute (to an event)"
         ],
         "es": [
           "colaborar (en un evento)",
@@ -14604,11 +14535,11 @@
       "translations": {
         "en": [
           "to tolerate (food)",
-          "to get along"
+          "to get along (sich vertragen)"
         ],
         "es": [
           "tolerar (un alimento)",
-          "llevarse bien (sin discutir)"
+          "llevarse bien (sich vertragen)"
         ]
       },
       "example": {
@@ -14695,9 +14626,9 @@
         ]
       },
       "example": {
-        "de": "Wir haben uns entschlossen, dass wir im Mai umziehen.",
-        "en": "We have decided that we'll move in May.",
-        "es": "Hemos decidido que nos mudaremos en mayo."
+        "de": "Sollen wir umziehen? Wir haben uns noch nicht entschlossen.",
+        "en": "Should we move? We haven't made up our minds yet.",
+        "es": "¿Nos mudamos? Todavía no nos hemos decidido."
       },
       "sublevel": "A2.2",
       "frequencyRank": 6375
@@ -14743,7 +14674,8 @@
       },
       "translations": {
         "en": [
-          "to bear, to stand"
+          "to bear",
+          "to stand (endure something bad)"
         ],
         "es": [
           "soportar"
@@ -14770,7 +14702,8 @@
       },
       "translations": {
         "en": [
-          "to insert, to paste"
+          "to insert (into a text or form)",
+          "to paste"
         ],
         "es": [
           "insertar",
@@ -14798,7 +14731,8 @@
       },
       "translations": {
         "en": [
-          "to look up, to read up"
+          "to look up (read again)",
+          "to read up"
         ],
         "es": [
           "consultar (en un texto)",
@@ -14827,11 +14761,11 @@
       "translations": {
         "en": [
           "to put down (lay flat)",
-          "to lie down"
+          "to lie down (sich hinlegen)"
         ],
         "es": [
           "poner (sobre algo)",
-          "acostarse"
+          "acostarse (sich hinlegen)"
         ]
       },
       "example": {
@@ -14944,7 +14878,8 @@
       ],
       "translations": {
         "en": [
-          "to manage, to get by"
+          "to manage (with what one has)",
+          "to get by"
         ],
         "es": [
           "arreglárselas (con lo que hay)",
@@ -14972,7 +14907,8 @@
       },
       "translations": {
         "en": [
-          "to annoy, to make angry"
+          "to annoy (a customer, for example)",
+          "to make angry"
         ],
         "es": [
           "enojar",
@@ -15068,7 +15004,7 @@
       "example": {
         "de": "Die Post benachrichtigt Sie per E-Mail.",
         "en": "The post office notifies you by e-mail.",
-        "es": "Correos le avisa por correo electrónico."
+        "es": "La oficina postal le avisa por correo electrónico."
       },
       "sublevel": "A2.2",
       "frequencyRank": 6870
@@ -15087,7 +15023,8 @@
       },
       "translations": {
         "en": [
-          "to prevent, to stop (someone)"
+          "to prevent (someone from doing something)",
+          "to stop (someone)"
         ],
         "es": [
           "impedir (estorbar a alguien)"
@@ -15116,7 +15053,8 @@
       },
       "translations": {
         "en": [
-          "to get upset, to get worked up (sich aufregen)"
+          "to get upset (sich aufregen)",
+          "to get worked up (sich aufregen)"
         ],
         "es": [
           "alterarse",
@@ -15144,7 +15082,8 @@
       },
       "translations": {
         "en": [
-          "to scold, to grumble"
+          "to scold",
+          "to grumble"
         ],
         "es": [
           "regañar",
@@ -15310,7 +15249,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "past, last"
+          "past",
+          "last (just gone by)"
         ],
         "es": [
           "pasado (semana o año anterior)"
@@ -15330,7 +15270,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "special, particular"
+          "special (out of the ordinary)",
+          "particular"
         ],
         "es": [
           "especial (fuera de lo común)"
@@ -15350,7 +15291,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "coming, next"
+          "coming",
+          "next"
         ],
         "es": [
           "próximo (que viene)",
@@ -15374,7 +15316,8 @@
       ],
       "translations": {
         "en": [
-          "current, ongoing"
+          "current (running)",
+          "ongoing"
         ],
         "es": [
           "en curso",
@@ -15456,7 +15399,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "committed, dedicated"
+          "committed",
+          "dedicated"
         ],
         "es": [
           "comprometido",
@@ -15497,7 +15441,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "exciting, thrilling"
+          "exciting (that makes you nervous)",
+          "thrilling"
         ],
         "es": [
           "emocionante (que pone nervioso)"
@@ -15537,7 +15482,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "loving, affectionate"
+          "loving",
+          "affectionate"
         ],
         "es": [
           "cariñoso"
@@ -15550,30 +15496,6 @@
       },
       "sublevel": "A2.2",
       "frequencyRank": 4606
-    },
-    {
-      "id": "v-gegebenenfalls",
-      "lemma": "gegebenenfalls",
-      "pos": "adverb",
-      "themes": [
-        "auslaenderbehoerde"
-      ],
-      "translations": {
-        "en": [
-          "if necessary"
-        ],
-        "es": [
-          "si es necesario",
-          "en su caso"
-        ]
-      },
-      "example": {
-        "de": "Gegebenenfalls müssen Sie noch ein Foto mitbringen.",
-        "en": "If necessary, you will also have to bring a photo.",
-        "es": "Si es necesario, tendrá que traer además una foto."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 4658
     },
     {
       "id": "v-tagsueber",
@@ -15716,7 +15638,7 @@
       "example": {
         "de": "Der Laptop ist kompakt und passt in die Tasche.",
         "en": "The laptop is compact and fits in the bag.",
-        "es": "El laptop es compacto y cabe en el bolso."
+        "es": "La laptop es compacta y cabe en el bolso."
       },
       "sublevel": "A2.2",
       "frequencyRank": 4719
@@ -15748,7 +15670,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "family-like, informal"
+          "family-like",
+          "informal"
         ],
         "es": [
           "familiar (ambiente)",
@@ -15769,7 +15692,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "strange, odd"
+          "strange (that makes you wonder)",
+          "odd (curious)"
         ],
         "es": [
           "raro (que llama la atención)",
@@ -15790,10 +15714,11 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "in between, now and then"
+          "in between (during the day)",
+          "now and then"
         ],
         "es": [
-          "entre medias (en los ratos libres)",
+          "en los ratos libres",
           "de vez en cuando (entre dos cosas)"
         ]
       },
@@ -15892,7 +15817,8 @@
       "pos": "pronoun",
       "translations": {
         "en": [
-          "some ... or other, any"
+          "some ... or other",
+          "any"
         ],
         "es": [
           "algún",
@@ -15928,33 +15854,13 @@
       "frequencyRank": 5108
     },
     {
-      "id": "v-allenfalls",
-      "lemma": "allenfalls",
-      "pos": "adverb",
-      "translations": {
-        "en": [
-          "at most (possibly at best)"
-        ],
-        "es": [
-          "a lo sumo",
-          "como mucho"
-        ]
-      },
-      "example": {
-        "de": "Das Fahrrad kostet allenfalls fünfzig Euro.",
-        "en": "The bike is worth fifty euros at most.",
-        "es": "La bicicleta cuesta como mucho cincuenta euros."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 5133
-    },
-    {
       "id": "v-irgendetwas",
       "lemma": "irgendetwas",
       "pos": "pronoun",
       "translations": {
         "en": [
-          "something or other, anything"
+          "something or other",
+          "anything"
         ],
         "es": [
           "algo (no importa qué)",
@@ -15975,7 +15881,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "secret, secretly"
+          "secret (hidden)",
+          "secretly"
         ],
         "es": [
           "a escondidas",
@@ -16016,7 +15923,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "sick, nauseous",
+          "sick (nauseous)",
+          "nauseous",
           "bad (nasty)"
         ],
         "es": [
@@ -16060,7 +15968,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "terrible, awful"
+          "terrible (dreadful)",
+          "awful"
         ],
         "es": [
           "terrible (que asusta o muy malo)",
@@ -16104,7 +16013,8 @@
       ],
       "translations": {
         "en": [
-          "reputable, trustworthy"
+          "reputable",
+          "trustworthy"
         ],
         "es": [
           "serio (formal y fiable)",
@@ -16125,7 +16035,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "up-to-date, modern"
+          "up-to-date",
+          "modern (in keeping with the times)"
         ],
         "es": [
           "actual (de hoy, moderno)",
@@ -16186,7 +16097,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "laborious, tiring"
+          "laborious",
+          "tiring (hard work)"
         ],
         "es": [
           "trabajoso",
@@ -16274,7 +16186,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "inconvenient, unfavourable"
+          "inconvenient",
+          "unfavourable"
         ],
         "es": [
           "inoportuno",
@@ -16335,7 +16248,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "fine, high-class"
+          "fine (classy)",
+          "high-class"
         ],
         "es": [
           "fino (elegante y caro)",
@@ -16478,7 +16392,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "straightforward, easy"
+          "straightforward",
+          "easy (without hassle)"
         ],
         "es": [
           "sencillo (sin trámites)",
@@ -16520,7 +16435,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "stupid, annoying (colloquial)"
+          "stupid (silly or annoying)",
+          "annoying (colloquial)"
         ],
         "es": [
           "tonto (coloquial, también de cosas)",
@@ -16529,7 +16445,7 @@
       },
       "example": {
         "de": "Wie blöd, ich habe den Bus verpasst!",
-        "en": "How stupid, I missed the bus!",
+        "en": "How annoying, I missed the bus!",
         "es": "¡Qué fastidio, perdí el autobús!"
       },
       "sublevel": "A2.2",
@@ -16568,7 +16484,8 @@
           "subject to a charge"
         ],
         "es": [
-          "de pago"
+          "de pago",
+          "con costo"
         ]
       },
       "example": {
@@ -16647,7 +16564,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "lengthy, drawn-out"
+          "lengthy",
+          "drawn-out"
         ],
         "es": [
           "largo (que tarda demasiado)",
@@ -16671,7 +16589,8 @@
       ],
       "translations": {
         "en": [
-          "loud, vociferous"
+          "loud (shouting)",
+          "vociferous"
         ],
         "es": [
           "ruidoso (a gritos)",
@@ -16931,14 +16850,13 @@
           "fully booked"
         ],
         "es": [
-          "completo (sin plazas libres)",
-          "sin plazas"
+          "lleno (sin cupos libres)"
         ]
       },
       "example": {
         "de": "Das Hotel ist leider ausgebucht.",
         "en": "Unfortunately the hotel is fully booked.",
-        "es": "Lamentablemente el hotel está completo."
+        "es": "Lamentablemente el hotel está lleno."
       },
       "sublevel": "A2.2",
       "frequencyRank": 6338
@@ -17015,7 +16933,8 @@
       ],
       "translations": {
         "en": [
-          "faultless, perfect"
+          "faultless",
+          "perfect (without any fault)"
         ],
         "es": [
           "impecable",
@@ -17060,7 +16979,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "lively, wide awake"
+          "lively (awake)",
+          "wide awake"
         ],
         "es": [
           "despierto",
@@ -17163,7 +17083,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "tender, delicate"
+          "tender",
+          "delicate (soft)"
         ],
         "es": [
           "tierno",
@@ -17224,7 +17145,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "manual, craft (adj.)"
+          "manual",
+          "craft (adj.)"
         ],
         "es": [
           "manual",
@@ -17245,7 +17167,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "clever, smart"
+          "clever (bright)",
+          "smart (shrewd)"
         ],
         "es": [
           "listo (inteligente)",
@@ -17369,7 +17292,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "wonderful, like a dream"
+          "wonderful (dreamlike)",
+          "like a dream"
         ],
         "es": [
           "de ensueño"
@@ -17389,7 +17313,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "clever, shrewd"
+          "clever (good at finding a way)",
+          "shrewd"
         ],
         "es": [
           "hábil (astuto)",
@@ -17410,7 +17335,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "thoughtful, pensive"
+          "thoughtful",
+          "pensive"
         ],
         "es": [
           "pensativo"
@@ -17430,7 +17356,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "conceivable, imaginable"
+          "conceivable (I can picture it)",
+          "imaginable"
         ],
         "es": [
           "imaginable (que puedo imaginar)"
@@ -17450,7 +17377,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "precious, valuable"
+          "precious",
+          "valuable (precious to someone)"
         ],
         "es": [
           "valioso (muy preciado)",
@@ -17514,7 +17442,8 @@
       ],
       "translations": {
         "en": [
-          "defective, poor"
+          "defective",
+          "poor (of low quality)"
         ],
         "es": [
           "deficiente",
@@ -17538,7 +17467,8 @@
       ],
       "translations": {
         "en": [
-          "faulty, containing errors"
+          "faulty (with mistakes in it)",
+          "containing errors"
         ],
         "es": [
           "erróneo",
@@ -17582,7 +17512,8 @@
       ],
       "translations": {
         "en": [
-          "contractual, by contract"
+          "contractual",
+          "by contract"
         ],
         "es": [
           "contractual",
@@ -17624,7 +17555,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "linguistic, language (adj.)"
+          "linguistic",
+          "language (adj.)"
         ],
         "es": [
           "lingüístico",
@@ -17632,9 +17564,9 @@
         ]
       },
       "example": {
-        "de": "Am Anfang hatte ich ein sprachliches Problem.",
-        "en": "At the beginning I had a language problem.",
-        "es": "Al principio tuve un problema con el idioma."
+        "de": "Am Anfang hatte ich sprachliche Probleme.",
+        "en": "At the beginning I had language problems.",
+        "es": "Al principio tuve problemas con el idioma."
       },
       "sublevel": "A2.2",
       "frequencyRank": 7385
@@ -17708,7 +17640,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "ancient, very old"
+          "ancient",
+          "very old"
         ],
         "es": [
           "viejísimo"
@@ -17717,7 +17650,7 @@
       "example": {
         "de": "Mein Laptop ist uralt.",
         "en": "My laptop is ancient.",
-        "es": "Mi laptop es viejísimo."
+        "es": "Mi laptop es viejísima."
       },
       "sublevel": "A2.2",
       "frequencyRank": 7754
@@ -17728,7 +17661,8 @@
       "pos": "pronoun",
       "translations": {
         "en": [
-          "any (at all), some"
+          "any (at all)",
+          "some (no matter which)"
         ],
         "es": [
           "algunos (no importa cuáles)",
@@ -17790,7 +17724,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "domestic, home-loving"
+          "domestic",
+          "home-loving"
         ],
         "es": [
           "hogareño",
@@ -17831,7 +17766,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "keeping (food), durable"
+          "keeping (food)",
+          "durable"
         ],
         "es": [
           "que se conserva",
@@ -17912,7 +17848,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "used, second-hand"
+          "used",
+          "second-hand"
         ],
         "es": [
           "usado",
@@ -17956,7 +17893,8 @@
       ],
       "translations": {
         "en": [
-          "thrifty, economical"
+          "thrifty",
+          "economical"
         ],
         "es": [
           "ahorrativo",
@@ -18002,7 +17940,8 @@
       ],
       "translations": {
         "en": [
-          "civil servant, official"
+          "civil servant",
+          "official"
         ],
         "es": [
           "funcionario"
@@ -18052,7 +17991,8 @@
       "plural": "Merkmale",
       "translations": {
         "en": [
-          "feature, characteristic"
+          "feature (distinguishing mark)",
+          "characteristic (that identifies something)"
         ],
         "es": [
           "característica (rasgo distintivo)",
@@ -18062,7 +18002,7 @@
       "example": {
         "de": "Im Pass steht: besondere Merkmale.",
         "en": "The passport says: distinguishing features.",
-        "es": "En el pasaporte pone: señas particulares."
+        "es": "En el pasaporte dice: señas particulares."
       },
       "sublevel": "A2.2",
       "frequencyRank": 4340
@@ -18126,7 +18066,8 @@
       ],
       "translations": {
         "en": [
-          "casing, housing"
+          "casing",
+          "housing"
         ],
         "es": [
           "carcasa"
@@ -18151,7 +18092,8 @@
       ],
       "translations": {
         "en": [
-          "noise, sound"
+          "noise (a single sound)",
+          "sound (something you hear)"
         ],
         "es": [
           "ruido (un sonido)"
@@ -18271,7 +18213,8 @@
       ],
       "translations": {
         "en": [
-          "certificate, official document"
+          "certificate (formal document)",
+          "official document"
         ],
         "es": [
           "acta (con sello oficial)",
@@ -18370,9 +18313,9 @@
         ]
       },
       "example": {
-        "de": "Unser Verbrauch von Strom ist zu hoch.",
-        "en": "Our electricity consumption is too high.",
-        "es": "Nuestro consumo de luz es demasiado alto."
+        "de": "Unser Verbrauch ist zu hoch: Wir müssen Strom sparen.",
+        "en": "Our consumption is too high: we have to save electricity.",
+        "es": "Nuestro consumo es demasiado alto: tenemos que ahorrar luz."
       },
       "sublevel": "A2.2",
       "frequencyRank": 4783
@@ -18505,7 +18448,8 @@
       ],
       "translations": {
         "en": [
-          "branch office, office (of an organisation)"
+          "branch office (of an organisation)",
+          "office (of an organisation)"
         ],
         "es": [
           "oficina (de una entidad)"
@@ -18652,7 +18596,8 @@
       ],
       "translations": {
         "en": [
-          "breakdown, mishap"
+          "breakdown",
+          "mishap"
         ],
         "es": [
           "avería (percance en el camino)",
@@ -18675,7 +18620,8 @@
       "plural": "Abwechslungen",
       "translations": {
         "en": [
-          "variety, change"
+          "variety (a break from routine)",
+          "change (from routine)"
         ],
         "es": [
           "variedad (algo diferente)",
@@ -18896,7 +18842,8 @@
       ],
       "translations": {
         "en": [
-          "request, demand (official)"
+          "request (you must act on)",
+          "demand (official)"
         ],
         "es": [
           "requerimiento",
@@ -18941,7 +18888,8 @@
       "plural": "Irrtümer",
       "translations": {
         "en": [
-          "mistake, misunderstanding"
+          "mistake (wrong belief)",
+          "misunderstanding (error)"
         ],
         "es": [
           "error (equivocación de alguien)",
@@ -18970,13 +18918,14 @@
           "parking space (assigned)"
         ],
         "es": [
-          "plaza de estacionamiento"
+          "lugar de estacionamiento (asignado)",
+          "cochera"
         ]
       },
       "example": {
         "de": "Zur Wohnung gehört ein Stellplatz für das Auto.",
         "en": "The flat comes with a parking space for the car.",
-        "es": "El departamento incluye una plaza de estacionamiento."
+        "es": "El departamento incluye un lugar de estacionamiento para el auto."
       },
       "sublevel": "A2.2",
       "frequencyRank": 5833
@@ -19101,32 +19050,6 @@
       "frequencyRank": 6103
     },
     {
-      "id": "v-mehrkosten",
-      "lemma": "Mehrkosten",
-      "pos": "noun",
-      "pluralOnly": true,
-      "article": "die",
-      "plural": "Mehrkosten",
-      "themes": [
-        "bank-geld"
-      ],
-      "translations": {
-        "en": [
-          "extra costs"
-        ],
-        "es": [
-          "costos adicionales"
-        ]
-      },
-      "example": {
-        "de": "Wer bezahlt die Mehrkosten?",
-        "en": "Who pays the extra costs?",
-        "es": "¿Quién paga los costos adicionales?"
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 6137
-    },
-    {
       "id": "v-asyl",
       "lemma": "Asyl",
       "pos": "noun",
@@ -19184,7 +19107,8 @@
       "plural": "Ahnungen",
       "translations": {
         "en": [
-          "idea, clue"
+          "idea (a clue)",
+          "clue"
         ],
         "es": [
           "idea (tener idea de algo)"
@@ -19260,7 +19184,8 @@
       ],
       "translations": {
         "en": [
-          "storey, floor"
+          "storey (level of a building)",
+          "floor (level)"
         ],
         "es": [
           "piso (nivel de un edificio)",
@@ -19312,7 +19237,8 @@
       ],
       "translations": {
         "en": [
-          "component, part"
+          "component (technical part)",
+          "part (of a machine or object)"
         ],
         "es": [
           "componente (pieza técnica)",
@@ -19511,7 +19437,8 @@
       "plural": null,
       "translations": {
         "en": [
-          "mind, reason"
+          "mind (ability to think)",
+          "reason (common sense)"
         ],
         "es": [
           "juicio (cordura)",
@@ -19648,31 +19575,6 @@
       "frequencyRank": 6652
     },
     {
-      "id": "v-anlaufstelle",
-      "lemma": "Anlaufstelle",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Anlaufstellen",
-      "themes": [
-        "uni-verwaltung"
-      ],
-      "translations": {
-        "en": [
-          "first point of contact"
-        ],
-        "es": [
-          "punto de atención"
-        ]
-      },
-      "example": {
-        "de": "Das Büro ist die erste Anlaufstelle für neue Studenten.",
-        "en": "The office is the first point of contact for new students.",
-        "es": "La oficina es el primer punto de atención para los estudiantes nuevos."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 6669
-    },
-    {
       "id": "v-wartung",
       "lemma": "Wartung",
       "pos": "noun",
@@ -19683,7 +19585,8 @@
       ],
       "translations": {
         "en": [
-          "maintenance, servicing"
+          "maintenance",
+          "servicing"
         ],
         "es": [
           "mantenimiento"
@@ -19776,7 +19679,8 @@
       "plural": null,
       "translations": {
         "en": [
-          "comfort, consolation"
+          "comfort",
+          "consolation"
         ],
         "es": [
           "consuelo"
@@ -19812,31 +19716,6 @@
       },
       "sublevel": "A2.2",
       "frequencyRank": 6918
-    },
-    {
-      "id": "v-einsendeschluss",
-      "lemma": "Einsendeschluss",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Einsendeschlüsse",
-      "themes": [
-        "uni-verwaltung"
-      ],
-      "translations": {
-        "en": [
-          "closing date for entries"
-        ],
-        "es": [
-          "fecha límite de envío"
-        ]
-      },
-      "example": {
-        "de": "Der Einsendeschluss ist der erste Mai.",
-        "en": "The closing date is the first of May.",
-        "es": "La fecha límite de envío es el primero de mayo."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 6926
     },
     {
       "id": "v-morgenstunde",
@@ -19941,7 +19820,8 @@
       "plural": "Haufen",
       "translations": {
         "en": [
-          "pile, heap",
+          "pile",
+          "heap",
           "a lot (colloquial)"
         ],
         "es": [
@@ -19977,33 +19857,6 @@
       },
       "sublevel": "A2.2",
       "frequencyRank": 7106
-    },
-    {
-      "id": "v-verlegung",
-      "lemma": "Verlegung",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Verlegungen",
-      "themes": [
-        "auslaenderbehoerde"
-      ],
-      "translations": {
-        "en": [
-          "postponement (or move)",
-          "relocation"
-        ],
-        "es": [
-          "aplazamiento (cambio de fecha)",
-          "traslado"
-        ]
-      },
-      "example": {
-        "de": "Ich habe eine E-Mail über die Verlegung bekommen.",
-        "en": "I got an e-mail about the change of date.",
-        "es": "Me llegó un correo sobre el aplazamiento."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 7229
     },
     {
       "id": "v-ratschlag",
@@ -20335,7 +20188,8 @@
       "plural": "Vorlieben",
       "translations": {
         "en": [
-          "preference, liking"
+          "preference",
+          "liking (preference)"
         ],
         "es": [
           "preferencia",
@@ -20380,7 +20234,8 @@
       "plural": "Sympathien",
       "translations": {
         "en": [
-          "liking, sympathy"
+          "liking (warm feeling for people)",
+          "sympathy (fondness, not pity)"
         ],
         "es": [
           "simpatía"
@@ -20455,7 +20310,8 @@
       ],
       "translations": {
         "en": [
-          "official department, office"
+          "official department",
+          "office (of a public authority)"
         ],
         "es": [
           "dependencia (oficial)"
@@ -20464,7 +20320,7 @@
       "example": {
         "de": "Welche Dienststelle ist für mein Visum zuständig?",
         "en": "Which department is responsible for my visa?",
-        "es": "¿Qué dependencia se encarga de mi visado?"
+        "es": "¿Qué dependencia se encarga de mi visa?"
       },
       "sublevel": "A2.2",
       "frequencyRank": 7833
@@ -20581,19 +20437,21 @@
       ],
       "translations": {
         "en": [
-          "racket, loud noise",
+          "racket",
+          "loud noise",
           "row (quarrel)"
         ],
         "es": [
           "ruido (muy fuerte)",
-          "escándalo (ruido muy fuerte)",
-          "bulla"
+          "escándalo (ruido)",
+          "bulla",
+          "pelea (discusión a gritos)"
         ]
       },
       "example": {
         "de": "Die Nachbarn machen abends viel Krach.",
         "en": "The neighbours make a lot of noise in the evenings.",
-        "es": "Los vecinos hacen mucha bulla por las noches."
+        "es": "Los vecinos hacen mucho ruido por las noches."
       },
       "sublevel": "A2.2",
       "frequencyRank": 10339
@@ -20752,7 +20610,8 @@
       "plural": "Reisetaschen",
       "translations": {
         "en": [
-          "travel bag, holdall"
+          "travel bag",
+          "holdall"
         ],
         "es": [
           "bolso de viaje"
@@ -21500,7 +21359,7 @@
       "lemma": "Porto",
       "pos": "noun",
       "article": "das",
-      "plural": null,
+      "plural": "Portos",
       "themes": [
         "post-pakete"
       ],
@@ -21555,14 +21414,14 @@
           "emergency department"
         ],
         "es": [
-          "urgencias",
-          "sala de emergencias"
+          "sala de emergencias",
+          "urgencias"
         ]
       },
       "example": {
         "de": "In der Nacht sind wir in die Notaufnahme gefahren.",
         "en": "During the night we went to the emergency department.",
-        "es": "Por la noche fuimos a urgencias."
+        "es": "Por la noche fuimos a emergencias."
       },
       "sublevel": "A2.2",
       "frequencyRank": 9577
@@ -21622,7 +21481,7 @@
       "lemma": "Kaufvertrag",
       "pos": "noun",
       "article": "der",
-      "plural": null,
+      "plural": "Kaufverträge",
       "themes": [
         "vertraege-versicherung"
       ],
@@ -21790,7 +21649,8 @@
       ],
       "translations": {
         "en": [
-          "to wrap, to pack up (goods)"
+          "to wrap",
+          "to pack up (goods)"
         ],
         "es": [
           "empaquetar (para enviar)",
@@ -21818,7 +21678,8 @@
       },
       "translations": {
         "en": [
-          "to be dropped, to no longer apply"
+          "to be dropped",
+          "to no longer apply (be cancelled)"
         ],
         "es": [
           "suprimirse",
@@ -21846,7 +21707,8 @@
       },
       "translations": {
         "en": [
-          "to get out, to take out"
+          "to get out (take something out)",
+          "to take out"
         ],
         "es": [
           "sacar"
@@ -21855,7 +21717,7 @@
       "example": {
         "de": "Kannst du die Milch aus dem Kühlschrank herausholen?",
         "en": "Can you take the milk out of the fridge?",
-        "es": "¿Puedes sacar la leche de la refrigerador?"
+        "es": "¿Puedes sacar la leche del refrigerador?"
       },
       "sublevel": "A2.2",
       "frequencyRank": 7197
@@ -21900,7 +21762,8 @@
       },
       "translations": {
         "en": [
-          "to catch, to notice"
+          "to catch (hear or follow)",
+          "to notice (become aware)"
         ],
         "es": [
           "enterarse (de)"
@@ -21927,7 +21790,8 @@
       },
       "translations": {
         "en": [
-          "to stand, to endure"
+          "to stand (put up with)",
+          "to endure"
         ],
         "es": [
           "aguantar"
@@ -22012,7 +21876,7 @@
           "to open (a book, at a page)"
         ],
         "es": [
-          "abrir (un libro por una página)"
+          "abrir (un libro en una página)"
         ]
       },
       "example": {
@@ -22092,7 +21956,8 @@
       },
       "translations": {
         "en": [
-          "to be fixed, to be certain"
+          "to be fixed",
+          "to be certain"
         ],
         "es": [
           "estar decidido",
@@ -22163,37 +22028,6 @@
       },
       "sublevel": "A2.2",
       "frequencyRank": 7617
-    },
-    {
-      "id": "v-begleichen",
-      "lemma": "begleichen",
-      "pos": "verb",
-      "verb": {
-        "present3sg": "begleicht",
-        "praeteritum3sg": "beglich",
-        "partizip2": "beglichen",
-        "auxiliary": "haben",
-        "separable": false
-      },
-      "themes": [
-        "bank-geld"
-      ],
-      "translations": {
-        "en": [
-          "to settle (a bill)"
-        ],
-        "es": [
-          "saldar",
-          "liquidar (una factura)"
-        ]
-      },
-      "example": {
-        "de": "Bitte begleichen Sie die Rechnung bis Freitag.",
-        "en": "Please settle the bill by Friday.",
-        "es": "Por favor, salde la factura antes del viernes."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 7633
     },
     {
       "id": "v-erkundigen",
@@ -22385,7 +22219,8 @@
       },
       "translations": {
         "en": [
-          "to cope, to get on"
+          "to cope",
+          "to get on (cope)"
         ],
         "es": [
           "arreglárselas (saber manejar algo)"
@@ -22449,30 +22284,6 @@
       },
       "sublevel": "A2.2",
       "frequencyRank": 5830
-    },
-    {
-      "id": "v-unverzueglich",
-      "lemma": "unverzüglich",
-      "pos": "adjective",
-      "themes": [
-        "auslaenderbehoerde"
-      ],
-      "translations": {
-        "en": [
-          "immediately (formal)"
-        ],
-        "es": [
-          "sin demora",
-          "de inmediato"
-        ]
-      },
-      "example": {
-        "de": "Bitte melden Sie uns den Umzug unverzüglich.",
-        "en": "Please notify us of the move without delay.",
-        "es": "Comuníquenos la mudanza sin demora, por favor."
-      },
-      "sublevel": "A2.2",
-      "frequencyRank": 5844
     },
     {
       "id": "v-freitags",
