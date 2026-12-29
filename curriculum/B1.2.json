@@ -17137,6 +17137,1375 @@
       },
       "sublevel": "B1.2",
       "frequencyRank": 6049
+    },
+    {
+      "id": "v-ausbreiten",
+      "lemma": "ausbreiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "breitet aus",
+        "praeteritum3sg": "breitete aus",
+        "partizip2": "ausgebreitet",
+        "auxiliary": "haben",
+        "separable": true,
+        "reflexive": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to spread (out)"
+        ],
+        "es": [
+          "extender",
+          "propagarse"
+        ]
+      },
+      "example": {
+        "de": "Die Grippe hat sich im ganzen Wohnheim ausgebreitet.",
+        "en": "The flu has spread through the whole hall of residence.",
+        "es": "La gripe se ha propagado por toda la residencia."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6059
+    },
+    {
+      "id": "v-billion",
+      "lemma": "Billion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Billionen",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "trillion (a million million)"
+        ],
+        "es": [
+          "billón (un millón de millones)"
+        ]
+      },
+      "example": {
+        "de": "Eine Billion hat zwölf Nullen, das ist tausendmal so viel wie eine Milliarde.",
+        "en": "A trillion has twelve zeros; that is a thousand times as much as a billion.",
+        "es": "Un billón tiene doce ceros, mil veces más que mil millones."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6087
+    },
+    {
+      "id": "v-intensitaet",
+      "lemma": "Intensität",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Intensitäten",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "intensity"
+        ],
+        "es": [
+          "intensidad"
+        ]
+      },
+      "example": {
+        "de": "Die Intensität des Lichts wird im Versuch langsam erhöht.",
+        "en": "In the experiment the intensity of the light is slowly increased.",
+        "es": "En el experimento se aumenta poco a poco la intensidad de la luz."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6111
+    },
+    {
+      "id": "v-ausruesten",
+      "lemma": "ausrüsten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "rüstet aus",
+        "praeteritum3sg": "rüstete aus",
+        "partizip2": "ausgerüstet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to equip (with technical gear)"
+        ],
+        "es": [
+          "equipar (con material técnico)",
+          "dotar"
+        ]
+      },
+      "example": {
+        "de": "Alle Hörsäle wurden mit neuen Mikrofonen ausgerüstet.",
+        "en": "All lecture halls have been equipped with new microphones.",
+        "es": "Todas las aulas se han equipado con micrófonos nuevos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6203
+    },
+    {
+      "id": "v-abrunden",
+      "lemma": "abrunden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "rundet ab",
+        "praeteritum3sg": "rundete ab",
+        "partizip2": "abgerundet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "to round off"
+        ],
+        "es": [
+          "redondear",
+          "rematar"
+        ]
+      },
+      "example": {
+        "de": "Ein kurzes Video rundet die Präsentation ab.",
+        "en": "A short video rounds off the presentation.",
+        "es": "Un vídeo corto remata la exposición."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6217
+    },
+    {
+      "id": "v-vermarkten",
+      "lemma": "vermarkten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "vermarktet",
+        "praeteritum3sg": "vermarktete",
+        "partizip2": "vermarktet",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to market (a product)"
+        ],
+        "es": [
+          "comercializar",
+          "promocionar"
+        ]
+      },
+      "example": {
+        "de": "Die jungen Gründer wissen, wie man ein Produkt gut vermarktet.",
+        "en": "The young founders know how to market a product well.",
+        "es": "Los jóvenes emprendedores saben cómo promocionar bien un producto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6224
+    },
+    {
+      "id": "v-hinterlegen",
+      "lemma": "hinterlegen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "hinterlegt",
+        "praeteritum3sg": "hinterlegte",
+        "partizip2": "hinterlegt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to deposit",
+          "to leave (somewhere for someone)"
+        ],
+        "es": [
+          "depositar",
+          "dejar (para alguien)"
+        ]
+      },
+      "example": {
+        "de": "Der Schlüssel ist beim Hausmeister hinterlegt.",
+        "en": "The key has been left with the caretaker.",
+        "es": "La llave está depositada con el conserje."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6229
+    },
+    {
+      "id": "v-automatisieren",
+      "lemma": "automatisieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "automatisiert",
+        "praeteritum3sg": "automatisierte",
+        "partizip2": "automatisiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "to automate"
+        ],
+        "es": [
+          "automatizar"
+        ]
+      },
+      "example": {
+        "de": "Die Bibliothek will die Rückgabe der Bücher automatisieren.",
+        "en": "The library wants to automate the return of books.",
+        "es": "La biblioteca quiere automatizar la devolución de libros."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6242
+    },
+    {
+      "id": "v-wochenlang",
+      "lemma": "wochenlang",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "for weeks"
+        ],
+        "es": [
+          "durante semanas",
+          "de semanas"
+        ]
+      },
+      "example": {
+        "de": "Wir mussten wochenlang auf einen Termin warten.",
+        "en": "We had to wait weeks for an appointment.",
+        "es": "Tuvimos que esperar semanas para conseguir una cita."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6244
+    },
+    {
+      "id": "v-radler",
+      "lemma": "Radler",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Radler",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "cyclist (informal word)"
+        ],
+        "es": [
+          "ciclista (coloquial)"
+        ]
+      },
+      "example": {
+        "de": "Am Sonntag sind viele Radler am Fluss unterwegs.",
+        "en": "On Sundays there are many cyclists out along the river.",
+        "es": "Los domingos hay muchos ciclistas junto al río."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6246
+    },
+    {
+      "id": "v-bakterium",
+      "lemma": "Bakterium",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bakterien",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "bacterium"
+        ],
+        "es": [
+          "bacteria"
+        ]
+      },
+      "example": {
+        "de": "Unter dem Mikroskop kann man die Bakterien gut sehen.",
+        "en": "The bacteria can be seen clearly under the microscope.",
+        "es": "Las bacterias se ven bien con el microscopio."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6255
+    },
+    {
+      "id": "v-vorrang",
+      "lemma": "Vorrang",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "arbeitsalltag",
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "precedence",
+          "right of way"
+        ],
+        "es": [
+          "preferencia",
+          "prioridad de paso"
+        ]
+      },
+      "example": {
+        "de": "An dieser Stelle haben Fußgänger und Radfahrer Vorrang.",
+        "en": "At this point pedestrians and cyclists have right of way.",
+        "es": "En este punto los peatones y los ciclistas tienen preferencia."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6258
+    },
+    {
+      "id": "v-verknuepfen",
+      "lemma": "verknüpfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verknüpft",
+        "praeteritum3sg": "verknüpfte",
+        "partizip2": "verknüpft",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to link",
+          "to connect (ideas, data)"
+        ],
+        "es": [
+          "vincular",
+          "enlazar"
+        ]
+      },
+      "example": {
+        "de": "Im Praktikum kann man Theorie und Praxis gut verknüpfen.",
+        "en": "In an internship you can link theory and practice well.",
+        "es": "En las prácticas se puede vincular bien la teoría con la práctica."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6261
+    },
+    {
+      "id": "v-beschaffen",
+      "lemma": "beschaffen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "beschafft",
+        "praeteritum3sg": "beschaffte",
+        "partizip2": "beschafft",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to obtain",
+          "to procure"
+        ],
+        "es": [
+          "procurarse",
+          "agenciarse"
+        ]
+      },
+      "example": {
+        "de": "Ich muss mir noch eine Kopie meines Zeugnisses beschaffen.",
+        "en": "I still have to get hold of a copy of my certificate.",
+        "es": "Todavía tengo que conseguir una copia de mi certificado."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6280
+    },
+    {
+      "id": "v-altersgruppe",
+      "lemma": "Altersgruppe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Altersgruppen",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "age group"
+        ],
+        "es": [
+          "grupo de edad"
+        ]
+      },
+      "example": {
+        "de": "Die Umfrage zeigt große Unterschiede zwischen den Altersgruppen.",
+        "en": "The survey shows large differences between the age groups.",
+        "es": "La encuesta muestra grandes diferencias entre los grupos de edad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6301
+    },
+    {
+      "id": "v-navigation",
+      "lemma": "Navigation",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "navigation"
+        ],
+        "es": [
+          "navegación"
+        ]
+      },
+      "example": {
+        "de": "Ohne die Navigation auf dem Handy hätte ich die Straße nicht gefunden.",
+        "en": "Without the navigation on my phone I would not have found the street.",
+        "es": "Sin la navegación del móvil no habría encontrado la calle."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6310
+    },
+    {
+      "id": "v-anbindung",
+      "lemma": "Anbindung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Anbindungen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "transport link",
+          "access to the network"
+        ],
+        "es": [
+          "enlace (de transporte)",
+          "acceso"
+        ]
+      },
+      "example": {
+        "de": "Das Wohnheim hat eine gute Anbindung an die Innenstadt.",
+        "en": "The hall of residence has good transport links to the city centre.",
+        "es": "La residencia está bien comunicada con el centro."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6312
+    },
+    {
+      "id": "v-groessenordnung",
+      "lemma": "Größenordnung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Größenordnungen",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "order of magnitude",
+          "scale"
+        ],
+        "es": [
+          "orden de magnitud",
+          "escala"
+        ]
+      },
+      "example": {
+        "de": "Mit Kosten in dieser Größenordnung haben wir nicht gerechnet.",
+        "en": "We did not expect costs on this scale.",
+        "es": "No contábamos con gastos de esta magnitud."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6335
+    },
+    {
+      "id": "v-wirkstoff",
+      "lemma": "Wirkstoff",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wirkstoffe",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "active ingredient"
+        ],
+        "es": [
+          "principio activo"
+        ]
+      },
+      "example": {
+        "de": "Beide Tabletten enthalten denselben Wirkstoff.",
+        "en": "Both tablets contain the same active ingredient.",
+        "es": "Las dos pastillas contienen el mismo principio activo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6367
+    },
+    {
+      "id": "v-ambition",
+      "lemma": "Ambition",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ambitionen",
+      "themes": [
+        "bewerbung"
+      ],
+      "translations": {
+        "en": [
+          "ambition (aspiration)"
+        ],
+        "es": [
+          "ambición (aspiración)"
+        ]
+      },
+      "example": {
+        "de": "Er hat die Ambition, später ein eigenes Labor zu leiten.",
+        "en": "He has the ambition of running his own lab one day.",
+        "es": "Tiene la ambición de dirigir algún día su propio laboratorio."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6384
+    },
+    {
+      "id": "v-ungerecht",
+      "lemma": "ungerecht",
+      "pos": "adjective",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "unfair",
+          "unjust"
+        ],
+        "es": [
+          "injusto"
+        ]
+      },
+      "example": {
+        "de": "Ich finde es ungerecht, dass nur einige einen Zuschuss bekommen.",
+        "en": "I think it is unfair that only some people get a grant.",
+        "es": "Me parece injusto que solo algunos reciban una ayuda."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6399
+    },
+    {
+      "id": "v-exportieren",
+      "lemma": "exportieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "exportiert",
+        "praeteritum3sg": "exportierte",
+        "partizip2": "exportiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to export"
+        ],
+        "es": [
+          "exportar"
+        ]
+      },
+      "example": {
+        "de": "Deutschland exportiert viele Autos und Maschinen.",
+        "en": "Germany exports many cars and machines.",
+        "es": "Alemania exporta muchos autos y máquinas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6403
+    },
+    {
+      "id": "v-luxus",
+      "lemma": "Luxus",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "luxury"
+        ],
+        "es": [
+          "lujo"
+        ]
+      },
+      "example": {
+        "de": "Ein eigenes Bad ist für viele Studierende ein Luxus.",
+        "en": "Your own bathroom is a luxury for many students.",
+        "es": "Para muchos estudiantes un baño propio es un lujo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6407
+    },
+    {
+      "id": "v-cloud",
+      "lemma": "Cloud",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Clouds",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "cloud (online storage)"
+        ],
+        "es": [
+          "nube (almacenamiento en línea)"
+        ]
+      },
+      "example": {
+        "de": "Ich speichere meine Hausarbeit immer auch in der Cloud.",
+        "en": "I always save my term paper in the cloud as well.",
+        "es": "Siempre guardo mi trabajo también en la nube."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6422
+    },
+    {
+      "id": "v-vernetzung",
+      "lemma": "Vernetzung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Vernetzungen",
+      "themes": [
+        "arbeitsalltag",
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "networking",
+          "interconnection"
+        ],
+        "es": [
+          "interconexión",
+          "creación de redes"
+        ]
+      },
+      "example": {
+        "de": "Die Veranstaltung soll die Vernetzung der Studierenden fördern.",
+        "en": "The event is meant to promote networking among students.",
+        "es": "El evento quiere fomentar las redes de contacto entre estudiantes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6434
+    },
+    {
+      "id": "v-umweg",
+      "lemma": "Umweg",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Umwege",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "detour"
+        ],
+        "es": [
+          "rodeo",
+          "desvío"
+        ]
+      },
+      "example": {
+        "de": "Wir haben einen Umweg gemacht, weil die Brücke gesperrt war.",
+        "en": "We made a detour because the bridge was closed.",
+        "es": "Dimos un rodeo porque el puente estaba cerrado."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6469
+    },
+    {
+      "id": "v-jeans",
+      "lemma": "Jeans",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Jeans",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "jeans"
+        ],
+        "es": [
+          "jeans",
+          "vaqueros"
+        ]
+      },
+      "example": {
+        "de": "Diese Jeans habe ich auf dem Flohmarkt für fünf Euro gekauft.",
+        "en": "I bought these jeans at the flea market for five euros.",
+        "es": "Compré estos jeans en el mercadillo por cinco euros."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6473
+    },
+    {
+      "id": "v-asphalt",
+      "lemma": "Asphalt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Asphalte",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "asphalt"
+        ],
+        "es": [
+          "asfalto"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer wird der Asphalt in der Stadt sehr heiß.",
+        "en": "In summer the asphalt in the city gets very hot.",
+        "es": "En verano el asfalto de la ciudad se calienta mucho."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6477
+    },
+    {
+      "id": "v-fragezeichen",
+      "lemma": "Fragezeichen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Fragezeichen",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "question mark"
+        ],
+        "es": [
+          "signo de interrogación"
+        ]
+      },
+      "example": {
+        "de": "Am Ende der Folie steht ein großes Fragezeichen.",
+        "en": "There is a big question mark at the end of the slide.",
+        "es": "Al final de la diapositiva hay un gran signo de interrogación."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6485
+    },
+    {
+      "id": "v-hoechstgeschwindigkeit",
+      "lemma": "Höchstgeschwindigkeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Höchstgeschwindigkeiten",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "maximum speed",
+          "speed limit"
+        ],
+        "es": [
+          "velocidad máxima"
+        ]
+      },
+      "example": {
+        "de": "In dieser Straße beträgt die Höchstgeschwindigkeit dreißig Kilometer pro Stunde.",
+        "en": "The speed limit in this street is thirty kilometres per hour.",
+        "es": "En esta calle la velocidad máxima es de treinta kilómetros por hora."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6487
+    },
+    {
+      "id": "v-zusammenspiel",
+      "lemma": "Zusammenspiel",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "interplay",
+          "teamwork"
+        ],
+        "es": [
+          "interacción",
+          "compenetración"
+        ]
+      },
+      "example": {
+        "de": "Für den Erfolg ist das Zusammenspiel im Team entscheidend.",
+        "en": "Teamwork is decisive for success.",
+        "es": "Para el éxito es decisiva la compenetración del equipo."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6494
+    },
+    {
+      "id": "v-preissteigerung",
+      "lemma": "Preissteigerung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Preissteigerungen",
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "price rise"
+        ],
+        "es": [
+          "subida de precios"
+        ]
+      },
+      "example": {
+        "de": "Wegen der Preissteigerungen kaufe ich öfter im Discounter ein.",
+        "en": "Because of the price rises I shop at the discount store more often.",
+        "es": "Por la subida de precios compro más a menudo en el supermercado de descuento."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6505
+    },
+    {
+      "id": "v-lebensgefaehrte",
+      "lemma": "Lebensgefährte",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Lebensgefährten",
+      "themes": [
+        "ehrenamt-gesellschaft"
+      ],
+      "translations": {
+        "en": [
+          "life partner"
+        ],
+        "es": [
+          "pareja (sentimental estable)"
+        ]
+      },
+      "example": {
+        "de": "Sie wohnt mit ihrem Lebensgefährten in einer kleinen Wohnung.",
+        "en": "She lives with her partner in a small flat.",
+        "es": "Vive con su pareja en un piso pequeño."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6507
+    },
+    {
+      "id": "v-abrufbar",
+      "lemma": "abrufbar",
+      "pos": "adjective",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "available to access (online)"
+        ],
+        "es": [
+          "disponible para consultar"
+        ]
+      },
+      "example": {
+        "de": "Die Ergebnisse der Prüfung sind ab Freitag online abrufbar.",
+        "en": "The exam results can be accessed online from Friday.",
+        "es": "Los resultados del examen se pueden consultar en línea a partir del viernes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6517
+    },
+    {
+      "id": "v-grafikkarte",
+      "lemma": "Grafikkarte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Grafikkarten",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "graphics card"
+        ],
+        "es": [
+          "tarjeta gráfica"
+        ]
+      },
+      "example": {
+        "de": "Für dieses Programm braucht man eine gute Grafikkarte.",
+        "en": "You need a good graphics card for this program.",
+        "es": "Para este programa hace falta una buena tarjeta gráfica."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6553
+    },
+    {
+      "id": "v-bremse",
+      "lemma": "Bremse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bremsen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "brake"
+        ],
+        "es": [
+          "freno"
+        ]
+      },
+      "example": {
+        "de": "Die hintere Bremse an meinem Rad ist kaputt.",
+        "en": "The rear brake on my bike is broken.",
+        "es": "El freno trasero de mi bici está roto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6557
+    },
+    {
+      "id": "v-mechanismus",
+      "lemma": "Mechanismus",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Mechanismen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "mechanism"
+        ],
+        "es": [
+          "mecanismo"
+        ]
+      },
+      "example": {
+        "de": "Die Studie erklärt den Mechanismus, der hinter dieser Reaktion steht.",
+        "en": "The study explains the mechanism behind this reaction.",
+        "es": "El estudio explica el mecanismo que hay detrás de esta reacción."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6559
+    },
+    {
+      "id": "v-ausschnitt",
+      "lemma": "Ausschnitt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Ausschnitte",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "excerpt",
+          "clip"
+        ],
+        "es": [
+          "fragmento",
+          "extracto"
+        ]
+      },
+      "example": {
+        "de": "Ich zeige euch zuerst einen kurzen Ausschnitt aus dem Film.",
+        "en": "First I will show you a short clip from the film.",
+        "es": "Primero os muestro un breve fragmento de la película."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6586
+    },
+    {
+      "id": "v-blinken",
+      "lemma": "blinken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "blinkt",
+        "praeteritum3sg": "blinkte",
+        "partizip2": "geblinkt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "digitalisierung",
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "to flash",
+          "to indicate (when driving)"
+        ],
+        "es": [
+          "parpadear",
+          "poner las luces intermitentes"
+        ]
+      },
+      "example": {
+        "de": "Am Router blinkt ein rotes Licht.",
+        "en": "A red light is flashing on the router.",
+        "es": "En el router parpadea una luz roja."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6589
+    },
+    {
+      "id": "v-expertise",
+      "lemma": "Expertise",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Expertisen",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "expertise"
+        ],
+        "es": [
+          "conocimientos especializados",
+          "pericia"
+        ]
+      },
+      "example": {
+        "de": "Für das Projekt brauchen wir die Expertise einer Informatikerin.",
+        "en": "For the project we need the expertise of a computer scientist.",
+        "es": "Para el proyecto necesitamos la pericia de una informática."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6590
+    },
+    {
+      "id": "v-einstecken",
+      "lemma": "einstecken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "steckt ein",
+        "praeteritum3sg": "steckte ein",
+        "partizip2": "eingesteckt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "to plug in",
+          "to put in one's pocket"
+        ],
+        "es": [
+          "enchufar",
+          "guardarse (en el bolsillo)"
+        ]
+      },
+      "example": {
+        "de": "Hast du deinen Ausweis eingesteckt?",
+        "en": "Have you got your ID with you?",
+        "es": "¿Te has guardado el documento de identidad?"
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6609
+    },
+    {
+      "id": "v-unterteilen",
+      "lemma": "unterteilen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "unterteilt",
+        "praeteritum3sg": "unterteilte",
+        "partizip2": "unterteilt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "to subdivide"
+        ],
+        "es": [
+          "dividir (en partes)",
+          "subdividir"
+        ]
+      },
+      "example": {
+        "de": "Ich habe meinen Vortrag in drei Teile unterteilt.",
+        "en": "I have divided my talk into three parts.",
+        "es": "He dividido mi exposición en tres partes."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6612
+    },
+    {
+      "id": "v-planmaessig",
+      "lemma": "planmäßig",
+      "pos": "adjective",
+      "themes": [
+        "arbeitsalltag",
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "on schedule",
+          "according to plan"
+        ],
+        "es": [
+          "según lo previsto",
+          "según el horario"
+        ]
+      },
+      "example": {
+        "de": "Der Zug ist planmäßig um acht Uhr abgefahren.",
+        "en": "The train left at eight o'clock as scheduled.",
+        "es": "El tren salió a las ocho, según lo previsto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6620
+    },
+    {
+      "id": "v-ratgeber",
+      "lemma": "Ratgeber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Ratgeber",
+      "themes": [
+        "arbeitsalltag"
+      ],
+      "translations": {
+        "en": [
+          "guidebook (advice)",
+          "adviser"
+        ],
+        "es": [
+          "guía (de consejos)",
+          "consejero"
+        ]
+      },
+      "example": {
+        "de": "In der Bibliothek gibt es viele Ratgeber zum Thema Bewerbung.",
+        "en": "There are many guidebooks on job applications in the library.",
+        "es": "En la biblioteca hay muchas guías sobre cómo presentar candidaturas."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6622
+    },
+    {
+      "id": "v-visuell",
+      "lemma": "visuell",
+      "pos": "adjective",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "visual"
+        ],
+        "es": [
+          "visual"
+        ]
+      },
+      "example": {
+        "de": "Mit Bildern kann man Informationen visuell darstellen.",
+        "en": "With pictures you can present information visually.",
+        "es": "Con imágenes se puede presentar la información de forma visual."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6642
+    },
+    {
+      "id": "v-hauptgrund",
+      "lemma": "Hauptgrund",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hauptgründe",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "main reason"
+        ],
+        "es": [
+          "razón principal"
+        ]
+      },
+      "example": {
+        "de": "Der Hauptgrund für meinen Umzug ist die hohe Miete.",
+        "en": "The main reason for my move is the high rent.",
+        "es": "La razón principal de mi mudanza es el alquiler alto."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6665
+    },
+    {
+      "id": "v-akademisch",
+      "lemma": "akademisch",
+      "pos": "adjective",
+      "themes": [
+        "studium-forschung"
+      ],
+      "translations": {
+        "en": [
+          "academic"
+        ],
+        "es": [
+          "académico"
+        ]
+      },
+      "example": {
+        "de": "In diesem Kurs üben wir das akademische Schreiben.",
+        "en": "In this course we practise academic writing.",
+        "es": "En este curso practicamos la escritura académica."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6668
+    },
+    {
+      "id": "v-funktionalitaet",
+      "lemma": "Funktionalität",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Funktionalitäten",
+      "themes": [
+        "digitalisierung"
+      ],
+      "translations": {
+        "en": [
+          "functionality"
+        ],
+        "es": [
+          "funcionalidad"
+        ]
+      },
+      "example": {
+        "de": "Die neue Version der App bietet mehr Funktionalität.",
+        "en": "The new version of the app offers more functionality.",
+        "es": "La nueva versión de la aplicación ofrece más funcionalidad."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6673
+    },
+    {
+      "id": "v-dreistellig",
+      "lemma": "dreistellig",
+      "pos": "adjective",
+      "themes": [
+        "praesentation"
+      ],
+      "translations": {
+        "en": [
+          "three-digit"
+        ],
+        "es": [
+          "de tres cifras"
+        ]
+      },
+      "example": {
+        "de": "Die Nachzahlung für den Strom war zum Glück nicht dreistellig.",
+        "en": "Luckily the back payment for electricity was not a three-figure sum.",
+        "es": "Por suerte el pago pendiente de la luz no llegó a las tres cifras."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6704
+    },
+    {
+      "id": "v-eisenbahn",
+      "lemma": "Eisenbahn",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Eisenbahnen",
+      "themes": [
+        "mobilitaet"
+      ],
+      "translations": {
+        "en": [
+          "railway",
+          "railroad"
+        ],
+        "es": [
+          "ferrocarril"
+        ]
+      },
+      "example": {
+        "de": "Die Eisenbahn hat das Reisen in Europa stark verändert.",
+        "en": "The railway changed travel in Europe enormously.",
+        "es": "El ferrocarril cambió mucho la forma de viajar en Europa."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6736
+    },
+    {
+      "id": "v-versteigern",
+      "lemma": "versteigern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "versteigert",
+        "praeteritum3sg": "versteigerte",
+        "partizip2": "versteigert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "konsum-werbung"
+      ],
+      "translations": {
+        "en": [
+          "to auction"
+        ],
+        "es": [
+          "subastar"
+        ]
+      },
+      "example": {
+        "de": "Der Verein versteigert alte Fahrräder für einen guten Zweck.",
+        "en": "The club is auctioning old bicycles for a good cause.",
+        "es": "La asociación subasta bicicletas viejas con fines benéficos."
+      },
+      "sublevel": "B1.2",
+      "frequencyRank": 6760
     }
   ],
   "talkScenarios": [
