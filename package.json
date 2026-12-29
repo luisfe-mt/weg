@@ -18,6 +18,7 @@
     "build:ipa": "node scripts/build-ipa-data.mjs",
     "report:ipa": "node scripts/report-ipa.mjs",
     "build:models": "node scripts/allowed-models.mjs",
+    "notices": "node scripts/notices.mjs",
     "lemma": "node scripts/lemma.mjs"
   },
   "dependencies": {
