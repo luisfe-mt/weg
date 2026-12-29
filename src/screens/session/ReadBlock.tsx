@@ -22,7 +22,7 @@ function ignoreRepeat(event: KeyboardEvent) {
 /**
  * North star §6, module 3: today's text, tap-to-card and a typed retell. Audio is offered only
  * when a voice is ready. Needs `services` clock, settings, cards, reviews, texts, attempts,
- * known, lemmas, ai and speech.
+ * known, lemmas, pronunciations, ai and speech.
  */
 export function ReadBlock(props: ReadBlockProps) {
   const { l1, services, sublevel, paused, onDone } = props;
@@ -336,6 +336,7 @@ export function ReadBlock(props: ReadBlockProps) {
             }
             statuses={statuses}
             l1={l1}
+            pronunciations={services.pronunciations}
             onAdd={add}
             onClose={closeWord}
           />

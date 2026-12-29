@@ -275,11 +275,18 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
         {/* A new one for each entry, so that nothing typed or revealed is carried over. */}
         <div key={index} className="w-full">
           {!card ? (
-            <WordDetails item={item} l1={l1} onPlay={onPlay} />
+            <WordDetails item={item} l1={l1} pronunciations={services.pronunciations} onPlay={onPlay} />
           ) : card.direction === "production" ? (
-            <Production item={item} queue={queue} l1={l1} onPlay={onPlay} onAnswer={record} />
+            <Production item={item} queue={queue} l1={l1} pronunciations={services.pronunciations} onPlay={onPlay} onAnswer={record} />
           ) : (
-            <Recognition item={item} l1={l1} paused={paused} onPlay={onPlay} onAnswer={record} />
+            <Recognition
+              item={item}
+              l1={l1}
+              paused={paused}
+              pronunciations={services.pronunciations}
+              onPlay={onPlay}
+              onAnswer={record}
+            />
           )}
         </div>
         {playFailed && (

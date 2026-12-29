@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { formatIpa, parseIpa, pronunciation, sliceEntry } from "./ipa.mjs";
+import { formatIpa, formatShown, loadIpaTable, parseIpa, pronunciation, shownIpa, SHOWN_INSTEAD, sliceEntry } from "./ipa.mjs";
 import type { IpaEntry } from "./ipa.mjs";
 
 type Sound = string | [string, string];
@@ -41,6 +43,7 @@ const table = tableOf({
   Szene: [entry("noun", [["/ˈst͡seːnə/", "standard"], "/ˈseːnə/"], "feminine")],
   Export: [entry("noun", ["/ɛksˈpɔrt/", "[ʔɛksˈpɔʁt]", ["/ˈɛkspɔrt/", "also"]], "masculine")],
   Landschaft: [entry("noun", ["/ˈlantʃaft/", "[ˈlant.ʃaft]", ["[ˈlan.ʃaft]", "also"]], "feminine")],
+  Sonnabend: [entry("noun", ["/ˈzɔˌnaːbənt/", ["/ˈzɔnˌʔaːbənt/", "standard"]], "masculine")],
   bisschen: [entry("adv", [["/ˈbɪsçən/", "Germany"]])],
 });
 
@@ -101,6 +104,10 @@ describe("pronunciation", () => {
     expect(say("Landschaft", "noun", "die")).toMatchObject({ kind: "open", ipa: ["/ˈlantʃaft/", "[ˈlan.ʃaft]"] });
   });
 
+  it("shows the line tagged standard among equal spellings", () => {
+    expect(say("Sonnabend", "noun", "der")).toMatchObject({ status: "exists", ipa: ["/ˈzɔnˌʔaːbənt/"] });
+  });
+
   it("finds a pronoun the source files as an adverb", () => {
     expect(say("bisschen", "pronoun").ipa).toEqual(["/ˈbɪsçən/"]);
   });
@@ -127,6 +134,56 @@ describe("pronunciation", () => {
         const found = say(lemma, e.pos === "adj" ? "adjective" : e.pos);
         for (const ipa of [...found.ipa, ...found.all]) expect(listed).toContain(ipa);
       }
+    }
+  });
+});
+
+describe("the table the app reads", () => {
+  it("holds a gender only where it changes the answer", () => {
+    const rows = formatShown(table).split("\n");
+    expect(rows).toContain("Wohnung\tnoun\t/ˈvoːnʊŋ/");
+    expect(rows).toContain("so\tadjective,adverb,pronoun,particle\t/zoː/");
+    expect(rows).toContain("Band\tnoun\t/bant/");
+    expect(rows).toContain("Band\tnoun:die\t/bɛnt/");
+    expect(rows.filter((row) => row.startsWith("Band\tnoun:das"))).toEqual([]);
+  });
+
+  it("is the one the rules give: run `node scripts/choose-ipa.mjs` after changing them", () => {
+    const file = path.resolve(import.meta.dirname, "../../data/lemma/de-ipa-shown.tsv");
+    expect(readFileSync(file, "utf8") === formatShown(loadIpaTable())).toBe(true);
+  });
+});
+
+// The real table: these are the cards a reviewer found wrong or worth holding.
+describe("what a card shows", () => {
+  const real = loadIpaTable();
+  const card = (lemma: string, pos: string, article?: string) => shownIpa({ lemma, pos, article }, real);
+
+  it("is one line where the lines differ in sounds", () => {
+    expect(card("und", "conjunction")).toEqual(["/ʊnt/"]);
+    expect(card("ein", "article")).toEqual(["/aɪ̯n/"]);
+    expect(card("haben", "verb")).toEqual(["/ˈhaːbən/"]);
+    expect(card("Eis", "noun", "das")).toEqual(["/aɪ̯s/"]);
+    expect(card("wichtig", "adjective")).toEqual(["/ˈvɪçtɪç/"]);
+    expect(card("Interesse", "noun", "das")).toHaveLength(1);
+  });
+
+  it("is the picked line where the first one would mislead", () => {
+    expect(card("so", "adverb")).toEqual(["/zoː/"]);
+    expect(card("durch", "preposition")).toEqual(["/dʊʁç/"]);
+    expect(card("untersagen", "verb")).toEqual(["[ʔʊntɐˈzaːɡən]"]);
+    expect(card("wiederholen", "verb")).toEqual(["/ˌviːdɐˈhoːlən/"]);
+  });
+
+  it("is two where the source leaves the stress open", () => {
+    expect(card("dazu", "adverb")).toEqual(["/daˈtsuː/", "/ˈdaːtsuː/"]);
+  });
+
+  it("never picks a line the source does not list", () => {
+    for (const [lemma, { ipa, why }] of Object.entries(SHOWN_INSTEAD)) {
+      const listed = (real.get(lemma) ?? []).flatMap((e) => e.sounds.map((s) => s.ipa));
+      expect(listed, lemma).toContain(ipa);
+      expect(why).not.toBe("");
     }
   });
 });

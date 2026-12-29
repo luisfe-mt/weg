@@ -8,6 +8,7 @@ import type { Card, CardStore } from "../../ports/card-store";
 import type { ErrorEntry, ErrorLog } from "../../ports/error-log";
 import type { KnownLemmas } from "../../ports/known-lemmas";
 import type { LedgerEntry, LedgerStore } from "../../ports/ledger-store";
+import type { PronunciationSource } from "../../ports/pronunciation-source";
 import type { LemmaSource, LemmaTables } from "../../ports/lemma-source";
 import type { Review, ReviewLog } from "../../ports/review-log";
 import type { Settings, SettingsStore } from "../../ports/settings-store";
@@ -132,6 +133,11 @@ export function createKnownLemmas(initial: Iterable<string> = []): KnownLemmas {
 /** Tests pass just the few words they need. */
 export function createLemmaSource(tables: LemmaTables = { lemmas: new Map(), forms: new Map() }): LemmaSource {
   return { load: async () => tables };
+}
+
+/** Keyed by lemma. */
+export function createPronunciationSource(said: Record<string, string[]> = {}): PronunciationSource {
+  return { of: async (item) => said[item.lemma] ?? [] };
 }
 
 export function createSettingsStore(initial: Partial<Settings> = {}): SettingsStore {
