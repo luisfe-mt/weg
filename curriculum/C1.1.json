@@ -15147,6 +15147,1176 @@
       },
       "sublevel": "C1.1",
       "frequencyRank": 15001
+    },
+    {
+      "id": "v-bundesregierung",
+      "lemma": "Bundesregierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bundesregierungen",
+      "translations": {
+        "en": [
+          "federal government"
+        ],
+        "es": [
+          "gobierno federal"
+        ]
+      },
+      "example": {
+        "de": "Die Bundesregierung will das Gesetz noch in diesem Jahr ändern.",
+        "en": "The federal government wants to change the law this year.",
+        "es": "El gobierno federal quiere modificar la ley este mismo año."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 643
+    },
+    {
+      "id": "v-bund",
+      "lemma": "Bund",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "federal government (as opposed to the states)",
+          "federation"
+        ],
+        "es": [
+          "el Estado federal",
+          "la Federación"
+        ]
+      },
+      "example": {
+        "de": "Die Kosten für die Sanierung teilen sich Bund und Länder.",
+        "en": "The federal government and the states share the cost of the renovation.",
+        "es": "El Estado federal y los estados federados comparten el coste de la rehabilitación."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 846
+    },
+    {
+      "id": "v-gemeinderat",
+      "lemma": "Gemeinderat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gemeinderäte",
+      "translations": {
+        "en": [
+          "municipal council",
+          "local council"
+        ],
+        "es": [
+          "concejo municipal"
+        ]
+      },
+      "example": {
+        "de": "Der Gemeinderat hat über den neuen Radweg abgestimmt.",
+        "en": "The municipal council voted on the new cycle path.",
+        "es": "El concejo municipal votó sobre el nuevo carril bici."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 1374
+    },
+    {
+      "id": "v-landtag",
+      "lemma": "Landtag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Landtage",
+      "translations": {
+        "en": [
+          "state parliament"
+        ],
+        "es": [
+          "parlamento del estado federado"
+        ]
+      },
+      "example": {
+        "de": "Im Landtag wird heute über die Hochschulen debattiert.",
+        "en": "Today the state parliament is debating the universities.",
+        "es": "Hoy se debate sobre las universidades en el parlamento del estado federado."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 1821
+    },
+    {
+      "id": "v-fraktion",
+      "lemma": "Fraktion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fraktionen",
+      "translations": {
+        "en": [
+          "parliamentary group"
+        ],
+        "es": [
+          "grupo parlamentario"
+        ]
+      },
+      "example": {
+        "de": "Die Fraktion konnte sich nicht auf eine gemeinsame Position einigen.",
+        "en": "The parliamentary group could not agree on a common position.",
+        "es": "El grupo parlamentario no logró acordar una postura común."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 1990
+    },
+    {
+      "id": "v-landesregierung",
+      "lemma": "Landesregierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Landesregierungen",
+      "translations": {
+        "en": [
+          "state government"
+        ],
+        "es": [
+          "gobierno del estado federado"
+        ]
+      },
+      "example": {
+        "de": "Die Landesregierung plant mehr Geld für Wohnheime.",
+        "en": "The state government is planning more money for halls of residence.",
+        "es": "El gobierno del estado federado prevé más dinero para las residencias estudiantiles."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2040
+    },
+    {
+      "id": "v-verantwortlicher",
+      "lemma": "Verantwortlicher",
+      "pos": "noun",
+      "adjectival": true,
+      "article": "der",
+      "plural": "Verantwortlichen",
+      "translations": {
+        "en": [
+          "person in charge",
+          "person responsible"
+        ],
+        "es": [
+          "responsable"
+        ]
+      },
+      "example": {
+        "de": "Die Verantwortlichen haben sich bisher nicht zu der Kritik geäußert.",
+        "en": "Those responsible have not yet commented on the criticism.",
+        "es": "Los responsables aún no se han pronunciado sobre las críticas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2064,
+      "notes": {
+        "en": "Declined like an adjective: ein Verantwortlicher, eine Verantwortliche, die Verantwortlichen.",
+        "es": "Se declina como un adjetivo: ein Verantwortlicher, eine Verantwortliche, die Verantwortlichen."
+      }
+    },
+    {
+      "id": "v-bundeskanzler",
+      "lemma": "Bundeskanzler",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bundeskanzler",
+      "translations": {
+        "en": [
+          "federal chancellor"
+        ],
+        "es": [
+          "canciller federal"
+        ]
+      },
+      "example": {
+        "de": "Der Bundestag wählt den Bundeskanzler.",
+        "en": "The Bundestag elects the federal chancellor.",
+        "es": "El Bundestag elige al canciller federal."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2084,
+      "notes": {
+        "en": "A woman in this office is die Bundeskanzlerin.",
+        "es": "Si el cargo lo ocupa una mujer, es die Bundeskanzlerin."
+      }
+    },
+    {
+      "id": "v-bundesrat",
+      "lemma": "Bundesrat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bundesräte",
+      "translations": {
+        "en": [
+          "Bundesrat (chamber of the federal states)"
+        ],
+        "es": [
+          "Bundesrat (cámara de los estados federados)"
+        ]
+      },
+      "example": {
+        "de": "Auch der Bundesrat muss diesem Gesetz zustimmen.",
+        "en": "The Bundesrat also has to approve this law.",
+        "es": "El Bundesrat también tiene que aprobar esta ley."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2133
+    },
+    {
+      "id": "v-wahlkampf",
+      "lemma": "Wahlkampf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wahlkämpfe",
+      "translations": {
+        "en": [
+          "election campaign"
+        ],
+        "es": [
+          "campaña electoral"
+        ]
+      },
+      "example": {
+        "de": "Im Wahlkampf spielten die hohen Mieten eine große Rolle.",
+        "en": "High rents played a major role in the election campaign.",
+        "es": "Los alquileres altos tuvieron un papel importante en la campaña electoral."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2135
+    },
+    {
+      "id": "v-amtsgericht",
+      "lemma": "Amtsgericht",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Amtsgerichte",
+      "translations": {
+        "en": [
+          "local court"
+        ],
+        "es": [
+          "juzgado local",
+          "tribunal de primera instancia"
+        ]
+      },
+      "example": {
+        "de": "Der Streit um die Kaution landete schließlich vor dem Amtsgericht.",
+        "en": "The dispute over the deposit finally ended up in the local court.",
+        "es": "La disputa por la fianza acabó finalmente en el juzgado local."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2228
+    },
+    {
+      "id": "v-republik",
+      "lemma": "Republik",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Republiken",
+      "translations": {
+        "en": [
+          "republic"
+        ],
+        "es": [
+          "república"
+        ]
+      },
+      "example": {
+        "de": "In einer Republik gibt es keinen König an der Spitze des Staates.",
+        "en": "A republic has no king at the head of the state.",
+        "es": "En una república no hay ningún rey al frente del Estado."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2428
+    },
+    {
+      "id": "v-klaeger",
+      "lemma": "Kläger",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kläger",
+      "translations": {
+        "en": [
+          "plaintiff",
+          "claimant"
+        ],
+        "es": [
+          "demandante"
+        ]
+      },
+      "example": {
+        "de": "Der Kläger verlangte die Rückzahlung der Kaution.",
+        "en": "The plaintiff demanded that the deposit be repaid.",
+        "es": "El demandante exigía la devolución de la fianza."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2611
+    },
+    {
+      "id": "v-verteidigung",
+      "lemma": "Verteidigung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "defence"
+        ],
+        "es": [
+          "defensa"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Vortrag folgt die Verteidigung der Masterarbeit.",
+        "en": "The talk is followed by the defence of the master's thesis.",
+        "es": "Después de la exposición viene la defensa del trabajo de máster."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2764
+    },
+    {
+      "id": "v-aktivist",
+      "lemma": "Aktivist",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Aktivisten",
+      "translations": {
+        "en": [
+          "activist"
+        ],
+        "es": [
+          "activista"
+        ]
+      },
+      "example": {
+        "de": "Ein Aktivist sprach an der Uni über den Klimaschutz.",
+        "en": "An activist spoke about climate protection at the university.",
+        "es": "Un activista habló en la universidad sobre la protección del clima."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2770
+    },
+    {
+      "id": "v-sanktion",
+      "lemma": "Sanktion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sanktionen",
+      "translations": {
+        "en": [
+          "sanction"
+        ],
+        "es": [
+          "sanción"
+        ]
+      },
+      "example": {
+        "de": "Die Sanktionen treffen auch die Forschung an den Universitäten.",
+        "en": "The sanctions also affect research at the universities.",
+        "es": "Las sanciones también afectan a la investigación en las universidades."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2843
+    },
+    {
+      "id": "v-revolution",
+      "lemma": "Revolution",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Revolutionen",
+      "translations": {
+        "en": [
+          "revolution"
+        ],
+        "es": [
+          "revolución"
+        ]
+      },
+      "example": {
+        "de": "Das Internet hat eine Revolution in der Kommunikation ausgelöst.",
+        "en": "The internet set off a revolution in communication.",
+        "es": "Internet desencadenó una revolución en la comunicación."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 2980
+    },
+    {
+      "id": "v-kabinett",
+      "lemma": "Kabinett",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Kabinette",
+      "translations": {
+        "en": [
+          "cabinet (of a government)"
+        ],
+        "es": [
+          "gabinete (de gobierno)"
+        ]
+      },
+      "example": {
+        "de": "Das Kabinett will den Entwurf nächste Woche beschließen.",
+        "en": "The cabinet intends to approve the draft next week.",
+        "es": "El gabinete quiere aprobar el proyecto la semana que viene."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3119
+    },
+    {
+      "id": "v-zentralbank",
+      "lemma": "Zentralbank",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zentralbanken",
+      "translations": {
+        "en": [
+          "central bank"
+        ],
+        "es": [
+          "banco central"
+        ]
+      },
+      "example": {
+        "de": "Die Zentralbank hat die Zinsen erneut erhöht.",
+        "en": "The central bank has raised interest rates again.",
+        "es": "El banco central ha vuelto a subir los tipos de interés."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3194
+    },
+    {
+      "id": "v-bundesamt",
+      "lemma": "Bundesamt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bundesämter",
+      "translations": {
+        "en": [
+          "federal office (authority)"
+        ],
+        "es": [
+          "oficina federal (organismo)"
+        ]
+      },
+      "example": {
+        "de": "Das Bundesamt veröffentlicht jedes Jahr neue Zahlen zur Zuwanderung.",
+        "en": "The federal office publishes new immigration figures every year.",
+        "es": "La oficina federal publica cada año nuevas cifras sobre la inmigración."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3197
+    },
+    {
+      "id": "v-gesetzentwurf",
+      "lemma": "Gesetzentwurf",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gesetzentwürfe",
+      "translations": {
+        "en": [
+          "bill",
+          "draft law"
+        ],
+        "es": [
+          "proyecto de ley"
+        ]
+      },
+      "example": {
+        "de": "Die Opposition kritisierte den Gesetzentwurf scharf.",
+        "en": "The opposition sharply criticised the bill.",
+        "es": "La oposición criticó duramente el proyecto de ley."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3214
+    },
+    {
+      "id": "v-bundespraesident",
+      "lemma": "Bundespräsident",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bundespräsidenten",
+      "translations": {
+        "en": [
+          "federal president"
+        ],
+        "es": [
+          "presidente federal"
+        ]
+      },
+      "example": {
+        "de": "Der Bundespräsident hat das Gesetz unterschrieben.",
+        "en": "The federal president has signed the law.",
+        "es": "El presidente federal ha firmado la ley."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3396
+    },
+    {
+      "id": "v-bundesverfassungsgericht",
+      "lemma": "Bundesverfassungsgericht",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bundesverfassungsgerichte",
+      "translations": {
+        "en": [
+          "Federal Constitutional Court"
+        ],
+        "es": [
+          "Tribunal Constitucional Federal"
+        ]
+      },
+      "example": {
+        "de": "Das Bundesverfassungsgericht hat das Gesetz für ungültig erklärt.",
+        "en": "The Federal Constitutional Court declared the law invalid.",
+        "es": "El Tribunal Constitucional Federal declaró nula la ley."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3461
+    },
+    {
+      "id": "v-geldstrafe",
+      "lemma": "Geldstrafe",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Geldstrafen",
+      "translations": {
+        "en": [
+          "fine (imposed by a court)"
+        ],
+        "es": [
+          "multa (impuesta por un tribunal)"
+        ]
+      },
+      "example": {
+        "de": "Er wurde zu einer Geldstrafe verurteilt.",
+        "en": "He was sentenced to a fine.",
+        "es": "Fue condenado a pagar una multa."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3492
+    },
+    {
+      "id": "v-parlamentarisch",
+      "lemma": "parlamentarisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "parliamentary"
+        ],
+        "es": [
+          "parlamentario"
+        ]
+      },
+      "example": {
+        "de": "Die parlamentarische Debatte dauerte bis in die Nacht.",
+        "en": "The parliamentary debate lasted into the night.",
+        "es": "El debate parlamentario se prolongó hasta la noche."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 3794
+    },
+    {
+      "id": "v-rechtsextrem",
+      "lemma": "rechtsextrem",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "far-right",
+          "right-wing extremist"
+        ],
+        "es": [
+          "de extrema derecha",
+          "ultraderechista"
+        ]
+      },
+      "example": {
+        "de": "Viele Studierende protestierten gegen rechtsextreme Parolen.",
+        "en": "Many students protested against far-right slogans.",
+        "es": "Muchos estudiantes protestaron contra las consignas de extrema derecha."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4015
+    },
+    {
+      "id": "v-wahlbeteiligung",
+      "lemma": "Wahlbeteiligung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wahlbeteiligungen",
+      "translations": {
+        "en": [
+          "voter turnout"
+        ],
+        "es": [
+          "participación electoral"
+        ]
+      },
+      "example": {
+        "de": "Bei der Wahl zum Studierendenparlament war die Wahlbeteiligung sehr niedrig.",
+        "en": "Turnout in the student parliament election was very low.",
+        "es": "En las elecciones al parlamento estudiantil la participación fue muy baja."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4148
+    },
+    {
+      "id": "v-einstufung",
+      "lemma": "Einstufung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Einstufungen",
+      "translations": {
+        "en": [
+          "classification",
+          "placement"
+        ],
+        "es": [
+          "clasificación"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Test erfolgt die Einstufung in einen Sprachkurs.",
+        "en": "After the test you are placed in a language course.",
+        "es": "Después de la prueba se asigna el nivel del curso de idiomas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4337
+    },
+    {
+      "id": "v-grundgesetz",
+      "lemma": "Grundgesetz",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "Basic Law (the German constitution)"
+        ],
+        "es": [
+          "Ley Fundamental (la Constitución alemana)"
+        ]
+      },
+      "example": {
+        "de": "Die Meinungsfreiheit ist im Grundgesetz verankert.",
+        "en": "Freedom of opinion is enshrined in the Basic Law.",
+        "es": "La libertad de opinión está consagrada en la Ley Fundamental."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4362
+    },
+    {
+      "id": "v-inflationsrate",
+      "lemma": "Inflationsrate",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Inflationsraten",
+      "translations": {
+        "en": [
+          "inflation rate"
+        ],
+        "es": [
+          "tasa de inflación"
+        ]
+      },
+      "example": {
+        "de": "Die Inflationsrate ist im Vergleich zum Vorjahr gesunken.",
+        "en": "The inflation rate has fallen compared with the previous year.",
+        "es": "La tasa de inflación ha bajado respecto al año anterior."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4427
+    },
+    {
+      "id": "v-gerichtshof",
+      "lemma": "Gerichtshof",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gerichtshöfe",
+      "translations": {
+        "en": [
+          "court of justice",
+          "high court"
+        ],
+        "es": [
+          "corte",
+          "tribunal de justicia"
+        ]
+      },
+      "example": {
+        "de": "Der Fall liegt jetzt beim Europäischen Gerichtshof.",
+        "en": "The case is now before the European Court of Justice.",
+        "es": "El caso está ahora ante el Tribunal de Justicia de la Unión Europea."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4454
+    },
+    {
+      "id": "v-koalitionsvertrag",
+      "lemma": "Koalitionsvertrag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Koalitionsverträge",
+      "translations": {
+        "en": [
+          "coalition agreement"
+        ],
+        "es": [
+          "acuerdo de coalición"
+        ]
+      },
+      "example": {
+        "de": "Die Parteien haben ihre Ziele im Koalitionsvertrag festgehalten.",
+        "en": "The parties set down their goals in the coalition agreement.",
+        "es": "Los partidos recogieron sus objetivos en el acuerdo de coalición."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4534
+    },
+    {
+      "id": "v-bundestagswahl",
+      "lemma": "Bundestagswahl",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bundestagswahlen",
+      "translations": {
+        "en": [
+          "federal election"
+        ],
+        "es": [
+          "elecciones federales"
+        ]
+      },
+      "example": {
+        "de": "Vor der Bundestagswahl fanden an der Uni mehrere Diskussionen statt.",
+        "en": "Several debates took place at the university before the federal election.",
+        "es": "Antes de las elecciones federales hubo varios debates en la universidad."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4597
+    },
+    {
+      "id": "v-antisemitisch",
+      "lemma": "antisemitisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "antisemitic"
+        ],
+        "es": [
+          "antisemita"
+        ]
+      },
+      "example": {
+        "de": "Die Universität verurteilte die antisemitischen Parolen.",
+        "en": "The university condemned the antisemitic slogans.",
+        "es": "La universidad condenó las consignas antisemitas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4655
+    },
+    {
+      "id": "v-mittelalter",
+      "lemma": "Mittelalter",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "translations": {
+        "en": [
+          "Middle Ages"
+        ],
+        "es": [
+          "Edad Media"
+        ]
+      },
+      "example": {
+        "de": "Die Altstadt stammt teilweise aus dem Mittelalter.",
+        "en": "Parts of the old town date from the Middle Ages.",
+        "es": "El casco antiguo data en parte de la Edad Media."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4656
+    },
+    {
+      "id": "v-oeffentlich-rechtlich",
+      "lemma": "öffentlich-rechtlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "public-service",
+          "under public law"
+        ],
+        "es": [
+          "de derecho público",
+          "público (de radiodifusión)"
+        ]
+      },
+      "example": {
+        "de": "Die öffentlich-rechtlichen Sender werden über Beiträge finanziert.",
+        "en": "The public-service broadcasters are financed through contributions.",
+        "es": "Las emisoras públicas se financian mediante contribuciones."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4676
+    },
+    {
+      "id": "v-analog",
+      "lemma": "analog",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "analogue",
+          "analogous"
+        ],
+        "es": [
+          "analógico",
+          "análogo"
+        ]
+      },
+      "example": {
+        "de": "Manche Notizen mache ich lieber analog auf Papier.",
+        "en": "I prefer to take some notes the analogue way, on paper.",
+        "es": "Algunas notas prefiero tomarlas en papel, a la manera analógica."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4721
+    },
+    {
+      "id": "v-amtierend",
+      "lemma": "amtierend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "incumbent",
+          "acting"
+        ],
+        "es": [
+          "en funciones",
+          "en ejercicio"
+        ]
+      },
+      "example": {
+        "de": "Die amtierende Vorsitzende stellt sich erneut zur Wahl.",
+        "en": "The incumbent chair is standing for election again.",
+        "es": "La presidenta en funciones vuelve a presentarse a las elecciones."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4777
+    },
+    {
+      "id": "v-rechtskraeftig",
+      "lemma": "rechtskräftig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "legally binding",
+          "final (of a ruling)"
+        ],
+        "es": [
+          "firme (sentencia)",
+          "con fuerza de ley"
+        ]
+      },
+      "example": {
+        "de": "Das Urteil ist noch nicht rechtskräftig.",
+        "en": "The ruling is not yet final.",
+        "es": "La sentencia todavía no es firme."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4899
+    },
+    {
+      "id": "v-gesetzgeber",
+      "lemma": "Gesetzgeber",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gesetzgeber",
+      "translations": {
+        "en": [
+          "legislator",
+          "legislature"
+        ],
+        "es": [
+          "legislador"
+        ]
+      },
+      "example": {
+        "de": "Hier muss der Gesetzgeber für klare Regeln sorgen.",
+        "en": "The legislator needs to provide clear rules here.",
+        "es": "Aquí el legislador tiene que establecer reglas claras."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 4990
+    },
+    {
+      "id": "v-rassistisch",
+      "lemma": "rassistisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "racist"
+        ],
+        "es": [
+          "racista"
+        ]
+      },
+      "example": {
+        "de": "Sie hat die rassistische Bemerkung sofort zurückgewiesen.",
+        "en": "She immediately rejected the racist remark.",
+        "es": "Rechazó de inmediato el comentario racista."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5178
+    },
+    {
+      "id": "v-strafrechtlich",
+      "lemma": "strafrechtlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "criminal-law",
+          "under criminal law"
+        ],
+        "es": [
+          "penal"
+        ]
+      },
+      "example": {
+        "de": "Ein Plagiat kann in schweren Fällen auch strafrechtliche Folgen haben.",
+        "en": "In serious cases plagiarism can also have consequences under criminal law.",
+        "es": "En casos graves, un plagio también puede tener consecuencias penales."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5201
+    },
+    {
+      "id": "v-liberal",
+      "lemma": "liberal",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "liberal"
+        ],
+        "es": [
+          "liberal"
+        ]
+      },
+      "example": {
+        "de": "Ihre Eltern haben eher liberale Ansichten.",
+        "en": "Her parents have rather liberal views.",
+        "es": "Sus padres tienen ideas más bien liberales."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5202
+    },
+    {
+      "id": "v-legal",
+      "lemma": "legal",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "legal",
+          "lawful"
+        ],
+        "es": [
+          "legal"
+        ]
+      },
+      "example": {
+        "de": "Ist es legal, diese Aufnahme ohne Erlaubnis zu veröffentlichen?",
+        "en": "Is it legal to publish this recording without permission?",
+        "es": "¿Es legal publicar esta grabación sin permiso?"
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5240
+    },
+    {
+      "id": "v-schwachstelle",
+      "lemma": "Schwachstelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schwachstellen",
+      "translations": {
+        "en": [
+          "weak point",
+          "vulnerability"
+        ],
+        "es": [
+          "punto débil",
+          "vulnerabilidad"
+        ]
+      },
+      "example": {
+        "de": "Der Gutachter wies auf eine Schwachstelle in der Argumentation hin.",
+        "en": "The examiner pointed out a weak point in the argument.",
+        "es": "El evaluador señaló un punto débil en la argumentación."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5248
+    },
+    {
+      "id": "v-bruttoinlandsprodukt",
+      "lemma": "Bruttoinlandsprodukt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bruttoinlandsprodukte",
+      "translations": {
+        "en": [
+          "gross domestic product"
+        ],
+        "es": [
+          "producto interior bruto",
+          "producto interno bruto"
+        ]
+      },
+      "example": {
+        "de": "Das Bruttoinlandsprodukt ist leicht gestiegen.",
+        "en": "Gross domestic product has risen slightly.",
+        "es": "El producto interno bruto ha subido ligeramente."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5253
+    },
+    {
+      "id": "v-konventionell",
+      "lemma": "konventionell",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "conventional"
+        ],
+        "es": [
+          "convencional"
+        ]
+      },
+      "example": {
+        "de": "Im Vergleich zu konventionellen Methoden spart dieses Verfahren viel Zeit.",
+        "en": "Compared with conventional methods, this procedure saves a lot of time.",
+        "es": "En comparación con los métodos convencionales, este procedimiento ahorra mucho tiempo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5269
+    },
+    {
+      "id": "v-fungieren",
+      "lemma": "fungieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "fungiert",
+        "praeteritum3sg": "fungierte",
+        "partizip2": "fungiert",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "als + Nom"
+      },
+      "translations": {
+        "en": [
+          "to act as",
+          "to serve as"
+        ],
+        "es": [
+          "ejercer (de)",
+          "hacer las veces (de)"
+        ]
+      },
+      "example": {
+        "de": "Ein älterer Student fungiert als Ansprechpartner für die neuen.",
+        "en": "An older student acts as the contact for the new ones.",
+        "es": "Un estudiante veterano hace de persona de contacto para los nuevos."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5344
+    },
+    {
+      "id": "v-kandidatur",
+      "lemma": "Kandidatur",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kandidaturen",
+      "translations": {
+        "en": [
+          "candidacy"
+        ],
+        "es": [
+          "candidatura (a un cargo)"
+        ]
+      },
+      "example": {
+        "de": "Sie hat ihre Kandidatur für die Fachschaft angekündigt.",
+        "en": "She has announced her candidacy for the student council.",
+        "es": "Ha anunciado su candidatura al consejo de estudiantes."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5356
+    },
+    {
+      "id": "v-votum",
+      "lemma": "Votum",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Voten",
+      "translations": {
+        "en": [
+          "vote",
+          "verdict (formal)"
+        ],
+        "es": [
+          "voto",
+          "dictamen (formal)"
+        ]
+      },
+      "example": {
+        "de": "Das Votum der Mitglieder war eindeutig.",
+        "en": "The members' vote was clear.",
+        "es": "El voto de los miembros fue inequívoco."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5421
+    },
+    {
+      "id": "v-offenbaren",
+      "lemma": "offenbaren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "offenbart",
+        "praeteritum3sg": "offenbarte",
+        "partizip2": "offenbart",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to reveal",
+          "to disclose"
+        ],
+        "es": [
+          "revelar",
+          "poner de manifiesto"
+        ]
+      },
+      "example": {
+        "de": "Die Umfrage offenbart große Unterschiede zwischen den Fächern.",
+        "en": "The survey reveals large differences between the subjects.",
+        "es": "La encuesta revela grandes diferencias entre las carreras."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5451
+    },
+    {
+      "id": "v-verbal",
+      "lemma": "verbal",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "verbal"
+        ],
+        "es": [
+          "verbal"
+        ]
+      },
+      "example": {
+        "de": "Der Konflikt blieb zum Glück auf der verbalen Ebene.",
+        "en": "Luckily the conflict remained verbal.",
+        "es": "Por suerte, el conflicto no pasó de lo verbal."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5455
     }
   ],
   "talkScenarios": [
