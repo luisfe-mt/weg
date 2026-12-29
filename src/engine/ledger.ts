@@ -118,7 +118,10 @@ export interface BlockTime {
  */
 export function blockEntry(block: BlockTime, clock: Clock): NewLedgerEntry | undefined {
   const { kind, sublevelId, stretches, plannedMinutes, ledger } = block;
-  const openedAt = stretches[0]?.from;
+  // A moment under a second says nothing about the day the visit was on: the computer's date may
+  // have been corrected right after the block opened.
+  const real = stretches.find((s) => Date.parse(s.to) - Date.parse(s.from) >= 1000);
+  const openedAt = (real ?? stretches[0])?.from;
   if (openedAt === undefined || block.needsConnection) return undefined;
   const wrote = block.attempts.some((a) => a.kind === "writing" && a.sublevelId === sublevelId && a.at >= openedAt);
   if (kind === "write" && !wrote) return undefined;

@@ -37,7 +37,7 @@ export function useBlockVisit(
   const { index, running, paused, shadowLines, canSpeak, summaries } = state;
   const [saveError, setSaveError] = useState<string>();
   const visit = useRef<Visit>(undefined);
-  /** Whether the reading block of this visit got its text. */
+  /** Whether the reading block of this visit got its text, or the learner spoke in the speaking block. */
   const handed = useRef(false);
   const latest = useRef({ paused, shadowLines, canSpeak, summaries });
   latest.current = { paused, shadowLines, canSpeak, summaries };
@@ -60,7 +60,7 @@ export function useBlockVisit(
   /** The block did nothing but say that it could not. */
   const idle = (block: Block) =>
     (block.kind === "input" && !handed.current) ||
-    (block.kind === "speak" && !latest.current.canSpeak) ||
+    (block.kind === "speak" && !latest.current.canSpeak && !handed.current) ||
     (block.kind === "grammar" && !lesson.grammar);
 
   /** Where the visit stands now. */
@@ -148,6 +148,11 @@ export function useBlockVisit(
     /** The reading block got today's text. */
     textArrived() {
       handed.current = true;
+    },
+    /** The learner spoke, so a speaking block without lines was not idle. */
+    spoke() {
+      handed.current = true;
+      saveHere();
     },
     /** The block is finished: a session reopened now starts at the next one. */
     done(summary: string) {

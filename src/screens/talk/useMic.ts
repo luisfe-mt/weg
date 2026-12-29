@@ -1,7 +1,7 @@
 // Push-to-talk. The one rule that matters: the microphone never stays on without the learner
 // seeing it, and it goes off when the screen is left or hidden.
 import { useEffect, useRef, useState } from "react";
-import type { ActiveRecording, Recording, Speech } from "@/ports/speech";
+import type { ActiveRecording, Recording, RecordingKind, Speech } from "@/ports/speech";
 import type { TEXT } from "./messages";
 
 export type MicState = "idle" | "starting" | "recording" | "saving";
@@ -14,7 +14,7 @@ function noticeFor(error: unknown): MicNotice {
   return "micFailed";
 }
 
-export function useMic(speech: Speech, onRecording: (recording: Recording) => void) {
+export function useMic(speech: Speech, onRecording: (recording: Recording) => void, kind: RecordingKind = "talk") {
   const [state, setState] = useState<MicState>("idle");
   const [notice, setNotice] = useState<MicNotice>();
   const active = useRef<ActiveRecording>(undefined);
@@ -56,7 +56,7 @@ export function useMic(speech: Speech, onRecording: (recording: Recording) => vo
     setNotice(undefined);
     move("starting");
     try {
-      const recording = await speech.record("talk");
+      const recording = await speech.record(kind);
       if (mine !== turn.current) return recording.cancel();
       active.current = recording;
       move("recording");
@@ -79,15 +79,20 @@ export function useMic(speech: Speech, onRecording: (recording: Recording) => vo
     turn.current++;
     active.current?.cancel();
     active.current = undefined;
+    setNotice(undefined);
     move("idle");
+  }
+
+  /** The learner can no longer see the microphone: off, and say that nothing was kept. */
+  function leave() {
+    if (phase.current !== "starting" && phase.current !== "recording") return;
+    cancel();
+    setNotice("left");
   }
 
   useEffect(() => {
     const onHidden = () => {
-      if (document.visibilityState !== "hidden") return;
-      if (phase.current !== "starting" && phase.current !== "recording") return;
-      cancel();
-      setNotice("left");
+      if (document.visibilityState === "hidden") leave();
     };
     document.addEventListener("visibilitychange", onHidden);
     return () => {
@@ -100,5 +105,5 @@ export function useMic(speech: Speech, onRecording: (recording: Recording) => vo
   /** Read from the ref, so that it is right before the next render. */
   const isOn = () => phase.current !== "idle";
 
-  return { state, notice, start, stop, cancel, isOn };
+  return { state, notice, start, stop, cancel, leave, isOn };
 }
