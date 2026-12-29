@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 10,
   "cefrLevel": "C1",
-  "specVersion": 3,
+  "specVersion": 4,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -237,7 +237,7 @@
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited: it covers A1 to B1 and has no chapter on participial clauses, information structure, hedging, citing sources or chairing meetings, so all 13 grammar explanations are original. No chapter could be matched.",
     "Frequency window 3301-3800: of 500 lemmas, 84 are taught by earlier sublevels and 416 were free; 316 are taught here (76 percent of the free ones). About 100 are left out as no learner words: names (Benjamin, Fritz, Porst, Opel, Telekom, Bonner), nationalities and religion (arabisch, iranisch, tschechisch, sächsisch, islamisch, christlich, Spanier, Kloster, Heiliger, Engel), politics, crime and war (Landtagswahl, Bundespräsident, Bundesverfassungsgericht, Verteidigungsminister, Staatsanwalt, Terrorist, Angriffskrieg, Überfall, Dieb, entführen, evakuieren, explodieren), sport (Torwart, Torhüter, Mittelfeld, Viertelfinale, Medaille), forms that are not lemmas (verloren, geschädigt, aufgeführt, verstorben, abgelaufen, lebend, geführt, sinkend, das, J, Rande) and a few rare or very informal words (Story, Deal, Match, Duo, Ensemble, Fuchs, Bär, stechen, krachen, wehen, jagen, grauen, Missbrauch, Sex). By this reading 316 of about 345 learner-relevant lemmas (92 percent) are taught; a reviewer may count differently. Learner-relevant but not taught: Silber, Flagge, Regie, Areal, Schwarz, Nord, West, Krebs, stationär, ambulant, legendär, humanitär.",
-    "The vocabulary has 515 items: 316 from the window, then prepositions and connectors the grammar uses, theme words (meetings and committees, academic writing, statements, talks, negotiating and mediating, formal letters, theses) and 13 phrases. 118 items have rank 15001 because the frequency list does not hold them (compounds such as Beschlussvorlage and Schreibblockade, adjectival nouns and phrases). A few theme words have a rank below 2801 (erheben); none lies in the windows of B2.1 to B2.3.",
+    "The vocabulary first had 515 items: 316 from the window, then prepositions and connectors the grammar uses, theme words (meetings and committees, academic writing, statements, talks, negotiating and mediating, formal letters, theses) and 13 phrases. 118 items have rank 15001 because the frequency list does not hold them (compounds such as Beschlussvorlage and Schreibblockade, adjectival nouns and phrases). A few theme words have a rank below 2801 (erheben); none lies in the windows of B2.1 to B2.3.",
     "Text coverage of the spec is 97.0 percent with B2.1 and B2.2 present. Ranks 2801 to 3300 belong to B2.3, which was not on disk when this spec was checked, so words from that window (for example ungeeignet, verallgemeinert, erschöpfen, bedürfen, anhören, Abhängigkeit, beunruhigen, Verzicht) count as uncovered until B2.3 is merged; coverage should rise by about one point. Other uncovered words are the invented names (Henrik, Raabe, Rahn, Vogt, Siebert, Franke, Ullrich, Pfeiffer) and compounds in the gate texts (Wochenendzuschläge, Übergangsfrist, Buchungssystem, Prüfungsphase, Raumplanung).",
     "Gate anchors are written, not human-rated: all 24 samples (2 productive tasks, 4 bands, 3 samples each) need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them. The weighted mean of the criterion bands of each sample is within half a band of its anchor band. Writing samples run from 16 to 152 words; the task asks for about 150 words (minimum 110), and every sample of bands 2 and 3 has at least 113 words. One band 2 sample (writing, sample 1) contains a deliberate misuse of geschweige denn, named in its rationale. The speaking samples are transcripts of the learner side only.",
     "The gate has one speaking task (leading a discussion with the Partner scenario ts-c11-fachschaft-sitzung-leiten) and one writing task (an opinion piece). The point split (15 + 10 reading, 15 + 10 listening, 25 speaking, 25 writing), the timings, the 60 percent pass rule and the 50 percent per-skill minimum are Weg design choices, not official ones, and are not calibrated against real exam results. Rubric bands run 0 to 3 as in B1.2 and B2.2. The listening material is a script for the TTS voice; no audio was produced or checked.",
@@ -245,7 +245,8 @@
     "Forms and choices to confirm: Herkunft with plural Herkünfte, Zwischenfazit with plural Zwischenfazits, Kapital, Sand and Hinsicht entered without or with a rare plural, adjectival nouns entered under the lemmas Vorsitzende and Vortragende (article der, plural in -n, a note gives the feminine and the ein-forms; the schema has no field for adjectival nouns), erschrecken entered only as the intransitive strong verb (sein), kippen and schweben with haben/sein, beipflichten and nachgeben with the dative, scheinbar entered as adjective, indes as adverb (main-clause word order in the example), namens as adverb, Zoll as der with plural Zölle (customs).",
     "Language to check first: the typical errors of g-connectors-insofern-zumal-geschweige (insofern dass is described as not standard with insofern als as the form to use; a teacher should confirm whether to call it an error or only non-standard, and that geschweige denn is shown only after a negative or limited statement), the claim that ersterer and letzterer need exactly two items, the rule that a Partizip I does not express means (g-participial-clauses), zufolge after its noun with the dative, the Konjunktiv I and Konjunktiv II examples in g-citing-sources-distance, and the explanation that indem needs an agent while dadurch, dass does not. Order within the sublevel was checked by hand only: for example gilt appears in an example of g-prepositions-genitive-c1 earlier than g-hedging-scheinen-gelten, though gelten is known from B2.",
     "No IPA is given for any vocabulary item. No gold corrections were written for this sublevel's grammar points.",
-    "g-moderating-and-summarising was removed as a grammar point because it re-taught structures from B2.1 and earlier (wenn-clauses, dass-clauses, Konjunktiv I). Its fixed chairing forms now sit in the usefulPhrases of ts-c11-fachschaft-sitzung-leiten (used by the gate) and ts-c11-vermittlung-projektgruppe, and its skill in the can-do lead-a-meeting."
+    "g-moderating-and-summarising was removed as a grammar point because it re-taught structures from B2.1 and earlier (wenn-clauses, dass-clauses, Konjunktiv I). Its fixed chairing forms now sit in the usefulPhrases of ts-c11-fachschaft-sitzung-leiten (used by the gate) and ts-c11-vermittlung-projektgruppe, and its skill in the can-do lead-a-meeting.",
+    "Vocabulary added for issue #11: 169 cards, all at ranks outside the earlier C1.1 window, so the vocabulary now has 684 items. They are about public life, law, research and argument. 55 of the 224 candidate words were left out: most state and party offices (for example Union, Kanzlerin, Außenminister, Finanzministerium, Staatsoberhaupt, Spitzenkandidat, Regierungspartei), crime and war news (mutmaßlich, Staatsanwalt, Freispruch, Delikt, Komplize, Todesstrafe, Invasion, Bürgerkrieg, Waffenstillstand) and zurecht, which the official spelling writes as two words (zu Recht) in the intended sense. No teacher has checked the glosses or examples."
   ],
   "id": "C1.1",
   "grammar": [
@@ -15296,7 +15297,7 @@
           "person responsible"
         ],
         "es": [
-          "responsable"
+          "responsable (persona al cargo)"
         ]
       },
       "example": {
@@ -15611,8 +15612,7 @@
       "plural": "Gesetzentwürfe",
       "translations": {
         "en": [
-          "bill",
-          "draft law"
+          "bill (draft law)"
         ],
         "es": [
           "proyecto de ley"
@@ -16111,11 +16111,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "legal",
+          "legal (allowed by law)",
           "lawful"
         ],
         "es": [
-          "legal"
+          "legal (permitido por la ley)"
         ]
       },
       "example": {
@@ -16138,7 +16138,7 @@
           "vulnerability"
         ],
         "es": [
-          "punto débil",
+          "punto débil (en un sistema o argumento)",
           "vulnerabilidad"
         ]
       },
@@ -16179,10 +16179,10 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "conventional"
+          "conventional (not new or experimental)"
         ],
         "es": [
-          "convencional"
+          "convencional (no novedoso)"
         ]
       },
       "example": {
@@ -16253,12 +16253,12 @@
       "plural": "Voten",
       "translations": {
         "en": [
-          "vote",
+          "vote (expressed opinion)",
           "verdict (formal)"
         ],
         "es": [
-          "voto",
-          "dictamen (formal)"
+          "voto (opinión expresada)",
+          "dictamen"
         ]
       },
       "example": {
@@ -16282,11 +16282,11 @@
       },
       "translations": {
         "en": [
-          "to reveal",
+          "to reveal (formal)",
           "to disclose"
         ],
         "es": [
-          "revelar",
+          "revelar (formal)",
           "poner de manifiesto"
         ]
       },
@@ -16377,8 +16377,8 @@
           "as a precaution"
         ],
         "es": [
-          "preventivo",
-          "por precaución"
+          "por precaución",
+          "preventivo (por si acaso)"
         ]
       },
       "example": {
@@ -16583,7 +16583,7 @@
       },
       "translations": {
         "en": [
-          "to win",
+          "to win (seats or a victory)",
           "to achieve (with effort)"
         ],
         "es": [
@@ -16607,7 +16607,7 @@
       "plural": null,
       "translations": {
         "en": [
-          "supervision",
+          "supervision (watching over)",
           "invigilator"
         ],
         "es": [
@@ -16701,7 +16701,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "explicit"
+          "explicit (stated outright)"
         ],
         "es": [
           "explícito"
@@ -16766,12 +16766,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "decisive",
-          "deciding (tipping the balance)"
+          "deciding (tipping the balance)",
+          "decisive"
         ],
         "es": [
-          "determinante",
-          "decisivo"
+          "que inclina la balanza",
+          "determinante"
         ]
       },
       "example": {
@@ -16800,7 +16800,7 @@
           "to place (at a level)"
         ],
         "es": [
-          "clasificar",
+          "clasificar (por niveles)",
           "asignar a un nivel"
         ]
       },
@@ -16818,8 +16818,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "possible",
-          "any (that may arise)"
+          "any (that may arise)",
+          "possible"
         ],
         "es": [
           "eventual",
@@ -16920,8 +16920,8 @@
       "plural": "Bekenntnisse",
       "translations": {
         "en": [
-          "commitment",
-          "avowal"
+          "avowal",
+          "declared commitment"
         ],
         "es": [
           "profesión de fe",
@@ -17016,9 +17016,8 @@
       "plural": "Feststellungen",
       "translations": {
         "en": [
-          "observation",
           "finding",
-          "determination"
+          "statement of fact"
         ],
         "es": [
           "constatación"
@@ -17113,11 +17112,11 @@
       "plural": "Belange",
       "translations": {
         "en": [
-          "interest",
-          "concern"
+          "concern (of a group)",
+          "interest"
         ],
         "es": [
-          "interés",
+          "interés (de un colectivo)",
           "asunto (que concierne)"
         ]
       },
@@ -17257,12 +17256,12 @@
       },
       "translations": {
         "en": [
-          "to submit",
-          "to put forward (a proposal)"
+          "to put forward (a proposal)",
+          "to submit"
         ],
         "es": [
-          "presentar",
-          "someter (una propuesta)"
+          "someter (una propuesta)",
+          "presentar"
         ]
       },
       "example": {
@@ -17281,9 +17280,9 @@
       "plural": "Anhaltspunkte",
       "translations": {
         "en": [
-          "indication",
           "clue",
-          "point of reference"
+          "point of reference",
+          "indication"
         ],
         "es": [
           "pista",
@@ -17331,8 +17330,8 @@
       },
       "translations": {
         "en": [
-          "to maintain",
-          "to uphold"
+          "to uphold",
+          "to keep up"
         ],
         "es": [
           "mantener",
@@ -17468,10 +17467,10 @@
       "plural": "Reduktionen",
       "translations": {
         "en": [
-          "reduction"
+          "reduction (lowering an amount)"
         ],
         "es": [
-          "reducción"
+          "reducción (disminución)"
         ]
       },
       "example": {
@@ -17674,10 +17673,10 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "material"
+          "material (adjective)"
         ],
         "es": [
-          "material"
+          "material (adjetivo)"
         ]
       },
       "example": {
@@ -17754,8 +17753,8 @@
           "to spur on"
         ],
         "es": [
-          "impulsar",
-          "espolear"
+          "espolear",
+          "impulsar"
         ]
       },
       "example": {
@@ -17804,8 +17803,8 @@
           "to advance (to the status of)"
         ],
         "es": [
-          "ascender a",
-          "pasar a ser"
+          "pasar a ser",
+          "ascender (a una posición)"
         ]
       },
       "example": {
@@ -17880,10 +17879,10 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "fundamental"
+          "fundamental (at the very core)"
         ],
         "es": [
-          "fundamental"
+          "fundamental (de raíz)"
         ]
       },
       "example": {
@@ -17927,12 +17926,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "continuous",
-          "consecutive"
+          "consecutive",
+          "continuous"
         ],
         "es": [
-          "continuo",
-          "consecutivo"
+          "consecutivo",
+          "continuo"
         ]
       },
       "example": {
@@ -18045,7 +18044,7 @@
       },
       "translations": {
         "en": [
-          "to limit"
+          "to limit (to a fixed number)"
         ],
         "es": [
           "limitar (a un número)"
@@ -18360,7 +18359,7 @@
       },
       "translations": {
         "en": [
-          "to practise"
+          "to practise (a method or profession)"
         ],
         "es": [
           "practicar (un método o una profesión)"
@@ -18472,8 +18471,8 @@
       },
       "translations": {
         "en": [
-          "to reject",
-          "to discard (an idea)"
+          "to discard (an idea)",
+          "to reject"
         ],
         "es": [
           "descartar",
@@ -18574,12 +18573,12 @@
       },
       "translations": {
         "en": [
-          "to form",
-          "to organise into a group"
+          "to organise into a group",
+          "to form"
         ],
         "es": [
-          "formar",
-          "organizar (un grupo)"
+          "organizar (un grupo)",
+          "formar"
         ]
       },
       "example": {
@@ -18663,12 +18662,12 @@
       "plural": "Gegebenheiten",
       "translations": {
         "en": [
-          "circumstance",
-          "condition (given)"
+          "given condition",
+          "circumstance"
         ],
         "es": [
-          "circunstancia",
-          "condición (dada)"
+          "condición (dada)",
+          "circunstancia"
         ]
       },
       "example": {
@@ -18714,12 +18713,12 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "consistent",
-          "continuous throughout"
+          "consistent throughout",
+          "continuous"
         ],
         "es": [
-          "constante",
-          "sin excepción a lo largo de"
+          "sin excepción a lo largo de",
+          "constante"
         ]
       },
       "example": {
@@ -18736,11 +18735,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "relatively",
+          "comparatively",
           "proportionate"
         ],
         "es": [
-          "relativamente",
+          "comparativamente",
           "proporcionado"
         ]
       },
@@ -18790,8 +18789,8 @@
           "to revise (a view or decision)"
         ],
         "es": [
-          "revisar",
-          "rectificar (una opinión)"
+          "rectificar (una opinión)",
+          "revisar"
         ]
       },
       "example": {
@@ -18808,8 +18807,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "significant",
-          "momentous"
+          "momentous",
+          "significant"
         ],
         "es": [
           "trascendental",
@@ -18962,11 +18961,11 @@
       "plural": "Kollektive",
       "translations": {
         "en": [
-          "collective",
+          "collective (noun)",
           "team acting as a unit"
         ],
         "es": [
-          "colectivo"
+          "colectivo (sustantivo)"
         ]
       },
       "example": {
@@ -19007,7 +19006,7 @@
       "plural": null,
       "translations": {
         "en": [
-          "validity",
+          "validity (being in force)",
           "force"
         ],
         "es": [
@@ -19064,8 +19063,8 @@
           "to raise (an objection)"
         ],
         "es": [
-          "exponer",
-          "plantear (un argumento)"
+          "plantear",
+          "exponer (un argumento)"
         ]
       },
       "example": {
