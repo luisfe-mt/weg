@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 6,
   "cefrLevel": "B1",
-  "specVersion": 3,
+  "specVersion": 4,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -266,7 +266,8 @@
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "damit as a conjunction (so that) has no card of its own: the grammar point g-um-zu-damit teaches it, and the A2.2 card damit already makes the word known.",
-    "Vocabulary band holds the core 450 lemmas; about 350 more are needed to reach roughly 10 new words a day over the hours budget, to be added in frequency order from data/lemma/de-frequency.tsv.",
+    "Vocabulary band holds 737 lemmas: the core 450 and 287 added later, 50 of them from the words first left out. No teacher has checked the added cards. A goal of about 800 (roughly 10 new words a day over the hours budget) is not quite reached.",
+    "Left out of the list of extra words for this sublevel (61): brand names, news, politics, business and specialist vocabulary, forms that are no learner word, and words whose data entry disagrees with standard usage (Startup): Teuerung, Vorstandsmitglied, Sachverständiger, Wesentliche, Jugendarbeit, vorrangig, seitlich, Preiserhöhung, Schnittstelle, Satellit, Durchmesser, Personalie, Lokomotive, Van, Präsidium, Verursacher, Schaffung, Domain, Zehntausende, Neuauflage, Mars, Fahrzeugführer, verharren, Verbleib, Protagonist, Korn, Manöver, Steg, Gewinnmitnahme, Store, Hunderttausende, Kran, Offerte, Bürgerschaft, Bürgergeld, Android, Lidl, gespeichert, Netze, Depot, Frequenz, Verkehrsminister, Pipeline, Funk, Parkett, sozialdemokratisch, Page, Schriftzug, Zuwendung, Fächer, Vorstandsvorsitzender, Boxen, geschäftsführend, Präparat, Beschaffung, Helikopter, Gewebe, Triebwerk, Rumpf, Behinderte, Startup.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened for this spec, so no chapter could be matched to these grammar points. All grammar explanations are original.",
     "Frequency window 1401-1800: 313 lemmas are taught here and 53 by earlier sublevels (366 of 400, 91.5%). Left out: 34 that are no learner words or news vocabulary above B1 (mutmaßlich, R, E, K, P, F, Er, Wenn, Nein, Zweiter, Ganzes, Nachrichten, Linke, Einsatzkraft, derweil, genannt, bergen, alarmieren, werten, Truppe, tätigen, Index, Ermittler, Leiche, Schuss, Klub, Anschlag, Frankfurter, militärisch, Wolf, Flamme, Hesse, Jürgen, bedürfen).",
     "B1.1 handed Beruf, Fest and vermissen to this sublevel, but A1.1 (Beruf) and A2.1 (Fest, vermissen) already teach them, so they are not repeated here. The other hand-offs (Heimat, Traum, Lebensmittel, zunehmen, Ansicht, zustimmen, Eintritt, Journalist, streng, total, Süden) are included.",
@@ -4944,7 +4945,7 @@
       "example": {
         "de": "Meine Mitbewohnerin ist sehr musikalisch und spielt Gitarre und Klavier.",
         "en": "My flatmate is very musical and plays the guitar and the piano.",
-        "es": "Mi compañera de piso tiene mucho talento para la música y toca la guitarra y el piano."
+        "es": "Mi compañera de departamento tiene mucho talento para la música y toca la guitarra y el piano."
       },
       "sublevel": "B1.2",
       "frequencyRank": 1505
@@ -7813,7 +7814,7 @@
       "example": {
         "de": "Ich übe meinen Vortrag zweimal vor meinen Mitbewohnern.",
         "en": "I practise my talk twice in front of my flatmates.",
-        "es": "Ensayo mi exposición dos veces delante de mis compañeros de piso."
+        "es": "Ensayo mi exposición dos veces delante de mis compañeros de departamento."
       },
       "sublevel": "B1.2",
       "frequencyRank": 1656
@@ -14992,7 +14993,11 @@
         "es": "La nueva entrada también ayuda a las personas con discapacidad."
       },
       "sublevel": "B1.2",
-      "frequencyRank": 4462
+      "frequencyRank": 4462,
+      "notes": {
+        "en": "In current usage many people prefer the wording 'Menschen mit Behinderung' (people with a disability) when speaking about people.",
+        "es": "En el uso actual, muchas personas prefieren decir «Menschen mit Behinderung» (personas con discapacidad) al hablar de personas."
+      }
     },
     {
       "id": "v-produzent",
@@ -15248,7 +15253,7 @@
       "example": {
         "de": "Meine Mitbewohnerin studiert Chemie und ist oft bis abends im Labor.",
         "en": "My flatmate studies chemistry and is often in the lab until evening.",
-        "es": "Mi compañera de piso estudia química y suele estar en el laboratorio hasta la noche."
+        "es": "Mi compañera de departamento estudia química y suele estar en el laboratorio hasta la noche."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4727
@@ -15310,7 +15315,7 @@
       "lemma": "Antrieb",
       "pos": "noun",
       "article": "der",
-      "plural": null,
+      "plural": "Antriebe",
       "themes": [
         "studium-forschung",
         "mobilitaet"
@@ -15739,7 +15744,7 @@
       "example": {
         "de": "Der Reiz des Flohmarkts liegt darin, dass man Unerwartetes findet.",
         "en": "The appeal of the flea market is that you find unexpected things.",
-        "es": "El atractivo del mercadillo está en que uno encuentra cosas inesperadas."
+        "es": "El atractivo del mercado de pulgas está en que uno encuentra cosas inesperadas."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4999
@@ -16754,7 +16759,7 @@
       "example": {
         "de": "Im letzten Jahr haben wir in der WG sechzig Kubikmeter Wasser verbraucht.",
         "en": "Last year we used sixty cubic metres of water in the flat share.",
-        "es": "El año pasado gastamos sesenta metros cúbicos de agua en el piso compartido."
+        "es": "El año pasado gastamos sesenta metros cúbicos de agua en el departamento compartido."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5806
@@ -16779,7 +16784,7 @@
       "example": {
         "de": "Der Vermieter war sehr entgegenkommend und hat uns mehr Zeit gegeben.",
         "en": "The landlord was very accommodating and gave us more time.",
-        "es": "El casero fue muy comprensivo y nos dio más tiempo."
+        "es": "El arrendador fue muy comprensivo y nos dio más tiempo."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5807
@@ -16880,7 +16885,7 @@
       "example": {
         "de": "Mein alter Laptop hat einen langsamen Prozessor.",
         "en": "My old laptop has a slow processor.",
-        "es": "Mi portátil viejo tiene un procesador lento."
+        "es": "Mi laptop vieja tiene un procesador lento."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5917
@@ -17133,7 +17138,7 @@
       "example": {
         "de": "Sie versucht immer, eine Konfrontation mit ihren Mitbewohnern zu vermeiden.",
         "en": "She always tries to avoid a confrontation with her flatmates.",
-        "es": "Siempre intenta evitar un enfrentamiento con sus compañeros de piso."
+        "es": "Siempre intenta evitar un enfrentamiento con sus compañeros de departamento."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6049
@@ -17155,11 +17160,11 @@
       ],
       "translations": {
         "en": [
-          "to spread (out)"
+          "to spread (of a disease or fire)"
         ],
         "es": [
-          "extender",
-          "propagarse"
+          "propagarse",
+          "extenderse"
         ]
       },
       "example": {
@@ -17277,7 +17282,7 @@
       "example": {
         "de": "Ein kurzes Video rundet die Präsentation ab.",
         "en": "A short video rounds off the presentation.",
-        "es": "Un vídeo corto remata la exposición."
+        "es": "Un video corto remata la exposición."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6217
@@ -17586,7 +17591,7 @@
       "example": {
         "de": "Ohne die Navigation auf dem Handy hätte ich die Straße nicht gefunden.",
         "en": "Without the navigation on my phone I would not have found the street.",
-        "es": "Sin la navegación del móvil no habría encontrado la calle."
+        "es": "Sin la navegación del celular no habría encontrado la calle."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6310
@@ -17874,7 +17879,7 @@
       "example": {
         "de": "Diese Jeans habe ich auf dem Flohmarkt für fünf Euro gekauft.",
         "en": "I bought these jeans at the flea market for five euros.",
-        "es": "Compré estos jeans en el mercadillo por cinco euros."
+        "es": "Compré estos jeans en el mercado de pulgas por cinco euros."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6473
@@ -18027,7 +18032,7 @@
       "example": {
         "de": "Sie wohnt mit ihrem Lebensgefährten in einer kleinen Wohnung.",
         "en": "She lives with her partner in a small flat.",
-        "es": "Vive con su pareja en un piso pequeño."
+        "es": "Vive con su pareja en un departamento pequeño."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6507
@@ -18152,7 +18157,7 @@
       "example": {
         "de": "Ich zeige euch zuerst einen kurzen Ausschnitt aus dem Film.",
         "en": "First I will show you a short clip from the film.",
-        "es": "Primero os muestro un breve fragmento de la película."
+        "es": "Primero les muestro un breve fragmento de la película."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6586
@@ -19427,7 +19432,7 @@
       "example": {
         "de": "Die Wohnungen gehören einer Genossenschaft, deshalb sind sie günstiger.",
         "en": "The flats belong to a cooperative, so they are cheaper.",
-        "es": "Los pisos pertenecen a una cooperativa, por eso son más baratos."
+        "es": "Los departamentos pertenecen a una cooperativa, por eso son más baratos."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7262
@@ -19476,9 +19481,9 @@
         ]
       },
       "example": {
-        "de": "Fahren Sie im Kreisverkehr die zweite Straße rechts raus.",
-        "en": "At the roundabout take the second exit on the right.",
-        "es": "En la rotonda tome la segunda salida a la derecha."
+        "de": "Nehmen Sie im Kreisverkehr die zweite Ausfahrt.",
+        "en": "At the roundabout take the second exit.",
+        "es": "En la rotonda tome la segunda salida."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7340
@@ -19863,7 +19868,7 @@
         ]
       },
       "example": {
-        "de": "Auf dem Schild steht die Aufschrift «Nur für Studierende».",
+        "de": "Auf dem Schild steht die Aufschrift „Nur für Studierende“.",
         "en": "The sign bears the words \"Students only\".",
         "es": "En el cartel pone «Solo para estudiantes»."
       },
@@ -19891,7 +19896,7 @@
       "example": {
         "de": "Am Straßenrand stehen viele geparkte Fahrräder.",
         "en": "There are many parked bicycles at the roadside.",
-        "es": "Al borde de la calle hay muchas bicicletas aparcadas."
+        "es": "Al borde de la calle hay muchas bicicletas estacionadas."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7561
@@ -19966,12 +19971,12 @@
       ],
       "translations": {
         "en": [
-          "to consist of (sich zusammensetzen aus)",
-          "to put together"
+          "to consist of",
+          "to be made up of"
         ],
         "es": [
           "componerse (de)",
-          "armar"
+          "estar formado (por)"
         ]
       },
       "example": {
@@ -20034,7 +20039,7 @@
       "example": {
         "de": "Bei der Konfiguration des Routers hat mir mein Mitbewohner geholfen.",
         "en": "My flatmate helped me configure the router.",
-        "es": "Mi compañero de piso me ayudó con la configuración del router."
+        "es": "Mi compañero de departamento me ayudó con la configuración del router."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7613
@@ -20083,9 +20088,9 @@
         ]
       },
       "example": {
-        "de": "Eine Minderjährige darf diesen Vertrag nicht allein unterschreiben.",
-        "en": "A minor may not sign this contract on her own.",
-        "es": "Una menor de edad no puede firmar sola este contrato."
+        "de": "Für eine Minderjährige müssen die Eltern das Formular unterschreiben.",
+        "en": "For a minor, the parents have to sign the form.",
+        "es": "En el caso de una menor de edad, los padres tienen que firmar el formulario."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7640
@@ -20640,7 +20645,7 @@
       "example": {
         "de": "Für das Zusammenleben in der WG braucht man ein paar Regeln.",
         "en": "Living together in a flat share requires a few rules.",
-        "es": "Para la convivencia en un piso compartido hacen falta algunas reglas."
+        "es": "Para la convivencia en un departamento compartido hacen falta algunas reglas."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7992
@@ -20879,12 +20884,10 @@
       ],
       "translations": {
         "en": [
-          "to make an effort (sich anstrengen)",
-          "to tire"
+          "to make an effort"
         ],
         "es": [
-          "esforzarse",
-          "cansar"
+          "esforzarse"
         ]
       },
       "example": {
@@ -20969,7 +20972,7 @@
       "example": {
         "de": "Die Fahrkarte kannst du am Automaten kaufen.",
         "en": "You can buy the ticket at the machine.",
-        "es": "Puedes comprar el billete en la máquina."
+        "es": "Puedes comprar el boleto en la máquina."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5227
@@ -21047,7 +21050,7 @@
       "example": {
         "de": "Der Zeuge hat sich das Kennzeichen des Autos gemerkt.",
         "en": "The witness remembered the number plate of the car.",
-        "es": "El testigo se fijó en la matrícula del auto."
+        "es": "El testigo memorizó la matrícula del auto."
       },
       "sublevel": "B1.2",
       "frequencyRank": 4456
@@ -21068,18 +21071,17 @@
       ],
       "translations": {
         "en": [
-          "to crash (computer)",
-          "to fall"
+          "to crash (of a computer or plane)"
         ],
         "es": [
           "colgarse (un programa)",
-          "caer"
+          "estrellarse"
         ]
       },
       "example": {
         "de": "Mein Laptop ist während der Präsentation abgestürzt.",
         "en": "My laptop crashed during the presentation.",
-        "es": "Mi portátil se colgó durante la exposición."
+        "es": "Mi laptop se colgó durante la exposición."
       },
       "sublevel": "B1.2",
       "frequencyRank": 6100
@@ -21620,7 +21622,7 @@
       "example": {
         "de": "Wir wollen die Aufgaben in der WG gleichmäßig verteilen.",
         "en": "We want to share out the tasks in the flat evenly.",
-        "es": "Queremos repartir las tareas del piso por igual."
+        "es": "Queremos repartir las tareas del departamento por igual."
       },
       "sublevel": "B1.2",
       "frequencyRank": 5149
@@ -22075,7 +22077,7 @@
       "example": {
         "de": "Sei nicht so pessimistisch, du findest bestimmt eine Wohnung.",
         "en": "Don't be so pessimistic; you are sure to find a flat.",
-        "es": "No seas tan pesimista, seguro que encuentras un piso."
+        "es": "No seas tan pesimista, seguro que encuentras un departamento."
       },
       "sublevel": "B1.2",
       "frequencyRank": 7485
@@ -22824,7 +22826,7 @@
       "id": "ts-b12-gate-wg-willkommensessen",
       "title": {
         "en": "Plan a welcome dinner for a new flatmate",
-        "es": "Planifica una cena de bienvenida para una nueva compañera de piso"
+        "es": "Planifica una cena de bienvenida para una nueva compañera de departamento"
       },
       "situation": {
         "en": "You share a flat with Tarek. On Saturday a new flatmate, Mia, moves in, and you two want to cook a small welcome dinner for her that evening. Plan it together: time and place, what to cook and drink, the shopping, cleaning and who does what, and how to share the cost. Make suggestions, react to Tarek's ideas, solve the small problems that come up and agree on a plan. Everything in this conversation is invented for the exercise.",
