@@ -259,13 +259,14 @@
     {"a":"v-obgleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"f64982d22d"},
     {"a":"v-obwohl","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wiewohl","judged":"f64982d22d"},
     {"a":"v-wenngleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wenngleich","judged":"8fbcf3e998"},
-    {"a":"v-ahnden","b":"v-bestrafen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/ahnden","judged":"0b1d0ffb45"},
+    {"a":"v-ahnden","b":"v-bestrafen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/ahnden","note":"ahnden takes the offence as its object, not a person: it cannot replace bestrafen in \"Wer die Regeln verletzt, wird bestraft\"","judged":"0b1d0ffb45"},
     {"a":"v-ausdruecklich","b":"v-explizit","source":"wiktionary","url":"https://de.wiktionary.org/wiki/explizit","judged":"f9ea919abc"},
     {"a":"v-bedeutend","b":"v-bedeutsam","source":"wiktionary","url":"https://de.wiktionary.org/wiki/bedeutsam","judged":"0ee9b0db5c"},
     {"a":"v-begrenzen","b":"v-limitieren","source":"wiktionary","url":"https://de.wiktionary.org/wiki/limitieren","judged":"dc8cd90fa1"},
     {"a":"v-beschraenken","b":"v-limitieren","source":"wiktionary","url":"https://de.wiktionary.org/wiki/limitieren","judged":"138d3f2782"},
     {"a":"v-fundamental","b":"v-grundlegend","source":"wiktionary","url":"https://de.wiktionary.org/wiki/fundamental","judged":"575cb2bae6"},
-    {"a":"v-herkoemmlich","b":"v-konventionell","source":"wiktionary","url":"https://de.wiktionary.org/wiki/konventionell","judged":"dd0465b753"}
+    {"a":"v-herkoemmlich","b":"v-konventionell","source":"wiktionary","url":"https://de.wiktionary.org/wiki/konventionell","judged":"dd0465b753"},
+    {"a":"v-ausschlaggebend","b":"v-massgeblich","source":"wiktionary","url":"https://de.wiktionary.org/wiki/ausschlaggebend","relation":"related-meaning","judged":"3014b73092"}
   ],
   "notAccepted": [
     {"a":"v-sein-verb","b":"v-lauten","verdict":"no","judged":"276640aafc"},
@@ -1175,7 +1176,6 @@
     {"a":"v-aufloesung","b":"v-resolution","verdict":"no","judged":"ce0375dcbf"},
     {"a":"v-aussagekraft","b":"v-geltung","verdict":"no","judged":"39c868fc42"},
     {"a":"v-aussagekraft","b":"v-wirksamkeit","verdict":"no","judged":"06dbcc7e8b"},
-    {"a":"v-ausschlaggebend","b":"v-massgeblich","verdict":"unconfirmed","judged":"3014b73092"},
     {"a":"v-aussetzen","b":"v-suspendieren","verdict":"doubtful","judged":"4ea31fc418"},
     {"a":"v-autoritaet","b":"v-behoerde","verdict":"no","judged":"562f626468"},
     {"a":"v-bedeutend","b":"v-signifikant","verdict":"doubtful","judged":"9db5c69644"},
@@ -1184,13 +1184,13 @@
     {"a":"v-belang","b":"v-zins","verdict":"no","judged":"5164d1ed4f"},
     {"a":"v-betracht","b":"v-ruecksicht","verdict":"no","judged":"74b0d010b3"},
     {"a":"v-betracht","b":"v-ueberlegung","verdict":"no","judged":"7871b944fe"},
-    {"a":"v-bilden","b":"v-formieren","verdict":"doubtful","judged":"f9521b566b"},
+    {"a":"v-bilden","b":"v-formieren","verdict":"doubtful","judged":"7520938d73"},
     {"a":"v-delegieren","b":"v-entsenden","verdict":"doubtful","judged":"1967d62792"},
     {"a":"v-einbeziehen","b":"v-involvieren","verdict":"doubtful","judged":"7e99b6c084"},
     {"a":"v-einordnen","b":"v-einstufen","verdict":"doubtful","judged":"44b7a0207b"},
     {"a":"v-einreichen","b":"v-unterbreiten","verdict":"doubtful","judged":"c8a7b60162"},
     {"a":"v-einschraenken","b":"v-limitieren","verdict":"doubtful","judged":"6ffa356687"},
-    {"a":"v-entfernt","b":"v-fern","verdict":"doubtful","judged":"a79ea110ae"},
+    {"a":"v-entfernt","b":"v-fern","verdict":"doubtful","judged":"8588b48e54"},
     {"a":"v-entsenden","b":"v-schicken","verdict":"doubtful","judged":"eac3fcb9fe"},
     {"a":"v-entsenden","b":"v-senden","verdict":"doubtful","judged":"f5918abccd"},
     {"a":"v-etwaig","b":"v-moeglich","verdict":"doubtful","judged":"dc5b36ceee"},
@@ -1206,7 +1206,9 @@
     {"a":"v-offenbaren","b":"v-verraten","verdict":"doubtful","judged":"75cce62347"},
     {"a":"v-praktizieren","b":"v-ueben","verdict":"no","judged":"0f07ea94a4"},
     {"a":"v-revidieren","b":"v-ueberarbeiten","verdict":"doubtful","judged":"5e4eddf678"},
-    {"a":"v-stimme","b":"v-votum","verdict":"doubtful","judged":"a46b44a76a"},
-    {"a":"v-unterbreiten","b":"v-vorlegen","verdict":"doubtful","judged":"d86846ed8b"}
+    {"a":"v-stimme","b":"v-votum","verdict":"doubtful","judged":"2d476281ff"},
+    {"a":"v-unterbreiten","b":"v-vorlegen","verdict":"doubtful","judged":"d86846ed8b"},
+    {"a":"v-definitiv","b":"v-rechtskraeftig","verdict":"no","judged":"97b5da1cc0"},
+    {"a":"v-endgueltig","b":"v-rechtskraeftig","verdict":"no","judged":"38c2f586dc"}
   ]
 }
