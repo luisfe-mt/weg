@@ -14543,9 +14543,9 @@
         ]
       },
       "example": {
-        "de": "Ich mache im Mai einen Lehrgang für Erste Hilfe.",
-        "en": "I am doing a first aid course in May.",
-        "es": "En mayo hago un curso de primeros auxilios."
+        "de": "Ich mache im Mai einen Lehrgang für meinen Job.",
+        "en": "I am doing a training course for my job in May.",
+        "es": "En mayo hago un curso de capacitación para mi trabajo."
       },
       "sublevel": "A2.1",
       "frequencyRank": 5255
@@ -14570,7 +14570,7 @@
       "example": {
         "de": "Nächste Woche kommt der Maler in unsere Wohnung.",
         "en": "The painter is coming to our flat next week.",
-        "es": "La semana que viene viene el pintor a nuestro departamento."
+        "es": "La próxima semana viene el pintor a nuestro departamento."
       },
       "sublevel": "A2.1",
       "frequencyRank": 5262
@@ -21918,9 +21918,9 @@
         ]
       },
       "example": {
-        "de": "In meinem Zimmer stand früher ein Aquarium.",
-        "en": "There used to be a fish tank in my room.",
-        "es": "Antes había una pecera en mi cuarto."
+        "de": "Als Kind hatte ich ein Aquarium in meinem Zimmer.",
+        "en": "As a child I had a fish tank in my room.",
+        "es": "De niño tenía una pecera en mi cuarto."
       },
       "sublevel": "A2.1",
       "frequencyRank": 10695
