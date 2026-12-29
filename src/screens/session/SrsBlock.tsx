@@ -5,7 +5,7 @@ import { germanForm, review } from "@/engine/scheduler";
 import type { Clock } from "@/ports/clock";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./srs/keys";
-import { loadQueue, type Queue } from "./srs/load";
+import { isClockSetBack, loadQueue, type Queue } from "./srs/load";
 import { TEXT } from "./srs/messages";
 import { Production } from "./srs/Production";
 import { Recognition } from "./srs/Recognition";
@@ -39,6 +39,9 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   const [queue, setQueue] = useState<Queue>();
   const [loadError, setLoadError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
+  const [askClock, setAskClock] = useState(false);
+  /** The learner has seen the question about the date and goes on. Nothing is stored about it. */
+  const clockAccepted = useRef(false);
   const [index, setIndex] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   /** Where the answer to the card on screen stands; undefined while there is none. */
@@ -59,9 +62,12 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
 
   useEffect(() => {
     let left = false;
-    loadQueue(sublevel, services).then(
+    const load = async () =>
+      !clockAccepted.current && (await isClockSetBack(services)) ? undefined : loadQueue(sublevel, services);
+    load().then(
       (loaded) => {
         if (left) return;
+        if (!loaded) return setAskClock(true);
         setQueue(loaded);
         if (loaded.entries.length && outOfTime()) setTimeUp(true);
       },
@@ -99,7 +105,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   // Each view marks what the keyboard should be on.
   useEffect(() => {
     if (!paused) root.current?.querySelector<HTMLElement>("[data-focus]")?.focus();
-  }, [queue, loadError, index, timeUp, answer, paused]);
+  }, [queue, loadError, askClock, index, timeUp, answer, paused]);
 
   async function play(item: VocabularyItem) {
     stop();
@@ -213,6 +219,21 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
               )}
             {button("Finish block", () => onDone("Words skipped"), false, "outline")}
           </div>
+        </>
+      );
+    }
+    if (askClock) {
+      const goOn = () => {
+        clockAccepted.current = true;
+        setAskClock(false);
+        setAttempt((n) => n + 1);
+      };
+      return (
+        <>
+          <p role="alert" lang={l1} className="text-lg">
+            {TEXT.clockSetBack[l1]}
+          </p>
+          {button("Go on anyway", goOn, true)}
         </>
       );
     }

@@ -2,7 +2,7 @@
 // (scheduler.ts); this only asks it in the right order and sets out the order on screen.
 import { listSublevels } from "@/content/curriculum";
 import type { Sublevel, VocabularyItem } from "@/content/types";
-import { dueBounds, newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
+import { clockLooksSetBack, dueBounds, newCardsForToday, otherLemmas, shownNewCards } from "@/engine/scheduler";
 import type { Card } from "@/ports/card-store";
 import type { Services } from "../types";
 import { record } from "../record";
@@ -18,6 +18,12 @@ export interface Queue {
   /** Both as `gradeTyped` wants them. */
   others: Set<string>;
   course: VocabularyItem[];
+}
+
+/** Asked before loading, which already saves cards under the computer's date. */
+export async function isClockSetBack({ clock, reviews }: Services): Promise<boolean> {
+  // Only what can be too late is read; the log itself can be long.
+  return clockLooksSetBack(await reviews.list({ since: dueBounds(clock)[1] }), clock);
 }
 
 export async function loadQueue(sublevel: Sublevel, services: Services): Promise<Queue> {

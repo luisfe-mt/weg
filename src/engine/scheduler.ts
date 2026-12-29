@@ -89,6 +89,15 @@ export function dueBounds(clock: Clock): [at: IsoTime, reviewedAfter: IsoTime] {
   return [new Date(now).toISOString(), new Date(now + CLOCK_AHEAD_MARGIN_MS).toISOString()];
 }
 
+/**
+ * Whether the computer's date now lies behind an answer already given by more than the margin: set
+ * back since, or ahead back then. Answers given now would be dated and scheduled from it.
+ */
+export function clockLooksSetBack(reviews: readonly Pick<Review, "at">[], clock: Clock): boolean {
+  const [, limit] = dueBounds(clock);
+  return reviews.some((review) => review.at > limit);
+}
+
 /** The items answered for the very first time on `day`. */
 function introducedOn(day: string, reviews: readonly Review[]): string[] {
   const firstDay = new Map<string, string>();

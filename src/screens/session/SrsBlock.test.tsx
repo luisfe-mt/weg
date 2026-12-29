@@ -926,3 +926,46 @@ describe("SrsBlock, when a save does not return", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(later);
   });
 });
+
+describe("SrsBlock, when the computer's date is behind the last answers", () => {
+  // The fake clock stands on 15 Jan 2026.
+  async function answeredLater(at: string) {
+    const services = createFakeServices();
+    await services.cards.save([dueCard(wohnung)]);
+    await services.reviews.append({
+      itemId: wohnung.id,
+      direction: "production",
+      rating: "good",
+      at,
+      day: at.slice(0, 10),
+      answeredBy: "self",
+      previousState: "review",
+    });
+    return services;
+  }
+
+  it.each([
+    ["en", "Check that the date is right before you go on."],
+    ["es", "Comprueba que la fecha sea correcta antes de seguir."],
+  ] as const)("asks in %s to check the date before anything is saved, and goes on on request", async (l1, line) => {
+    const services = await answeredLater("2027-01-15T09:00:00.000Z");
+    const addNew = vi.spyOn(services.cards, "addNew");
+    await show({ words: [wohnung, bekommen], services, l1 });
+    expect(screen.getByRole("alert")).toHaveTextContent(line);
+    expect(screen.getByRole("button", { name: "Go on anyway" })).toHaveFocus();
+    expect(screen.queryByText(/ of /)).not.toBeInTheDocument();
+    expect(addNew).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Go on anyway" }));
+    await settle();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByText(/^1 of /)).toBeInTheDocument();
+  });
+
+  it("does not ask when the last answer is not more than a day ahead", async () => {
+    const services = await answeredLater("2026-01-16T08:00:00.000Z");
+    await show({ words: [wohnung], services });
+    expect(screen.queryByRole("button", { name: "Go on anyway" })).not.toBeInTheDocument();
+    expect(screen.getByText(/^1 of /)).toBeInTheDocument();
+  });
+});
