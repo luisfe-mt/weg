@@ -13,9 +13,9 @@ const card = (lemma: string): VocabularyItem => {
 };
 
 describe("the word pairs", () => {
-  it("holds the 254 checked pairs, and every judged candidate once", () => {
-    expect(data.pairs).toHaveLength(254);
-    expect(data.notAccepted).toHaveLength(1188 - 254);
+  it("holds the 255 checked pairs, and every judged candidate once", () => {
+    expect(data.pairs).toHaveLength(255);
+    expect(data.notAccepted).toHaveLength(1191 - 255);
   });
 
   it.each([
@@ -99,7 +99,7 @@ describe("the word pairs", () => {
 
   it("knows every noun declined like an adjective", () => {
     const flagged = vocabulary.filter((v) => v.pos === "noun" && v.adjectival).map((v) => v.lemma);
-    expect(flagged).toHaveLength(24);
+    expect(flagged).toHaveLength(25);
     expect(flagged).toEqual(expect.arrayContaining(["Geflüchteter", "Vorgesetzter", "Arbeitsloser", "Vortragende"]));
   });
 
