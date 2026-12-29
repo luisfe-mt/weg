@@ -15370,6 +15370,1350 @@
       },
       "sublevel": "B1.1",
       "frequencyRank": 4536
+    },
+    {
+      "id": "v-hochwasser",
+      "lemma": "Hochwasser",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Hochwasser",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "flood (of a river)",
+          "high water"
+        ],
+        "es": [
+          "crecida",
+          "riada"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Regen gab es in mehreren Dörfern Hochwasser.",
+        "en": "After the rain there was flooding in several villages.",
+        "es": "Después de la lluvia hubo crecidas en varios pueblos."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4539
+    },
+    {
+      "id": "v-fossil",
+      "lemma": "fossil",
+      "pos": "adjective",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "fossil (of fuels)"
+        ],
+        "es": [
+          "fósil"
+        ]
+      },
+      "example": {
+        "de": "Kohle, Öl und Gas sind fossile Energien.",
+        "en": "Coal, oil and gas are fossil energies.",
+        "es": "El carbón, el petróleo y el gas son energías fósiles."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4551
+    },
+    {
+      "id": "v-siegerehrung",
+      "lemma": "Siegerehrung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Siegerehrungen",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "award ceremony (for winners)"
+        ],
+        "es": [
+          "entrega de premios a los ganadores"
+        ]
+      },
+      "example": {
+        "de": "Die Siegerehrung beginnt direkt nach dem letzten Spiel.",
+        "en": "The award ceremony begins right after the last match.",
+        "es": "La entrega de premios empieza justo después del último partido."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4557
+    },
+    {
+      "id": "v-selbstvertrauen",
+      "lemma": "Selbstvertrauen",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "self-confidence",
+          "confidence in one's abilities"
+        ],
+        "es": [
+          "confianza en uno mismo"
+        ]
+      },
+      "example": {
+        "de": "Durch das Praktikum hat er viel Selbstvertrauen bekommen.",
+        "en": "He gained a lot of self-confidence through the internship.",
+        "es": "Con las prácticas ganó mucha confianza en sí mismo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4569
+    },
+    {
+      "id": "v-chronisch",
+      "lemma": "chronisch",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "chronic"
+        ],
+        "es": [
+          "crónico"
+        ]
+      },
+      "example": {
+        "de": "Seit dem Unfall hat er chronische Schmerzen im Rücken.",
+        "en": "Since the accident he has had chronic back pain.",
+        "es": "Desde el accidente tiene dolores crónicos de espalda."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4603
+    },
+    {
+      "id": "v-endspiel",
+      "lemma": "Endspiel",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Endspiele",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "final (match)"
+        ],
+        "es": [
+          "partido final"
+        ]
+      },
+      "example": {
+        "de": "Wer gewinnt, kommt ins Endspiel.",
+        "en": "Whoever wins goes through to the final.",
+        "es": "El que gane pasa al partido final."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4608
+    },
+    {
+      "id": "v-ernte",
+      "lemma": "Ernte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ernten",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "harvest"
+        ],
+        "es": [
+          "cosecha"
+        ]
+      },
+      "example": {
+        "de": "Wegen der Hitze war die Ernte in diesem Jahr schlecht.",
+        "en": "Because of the heat the harvest was poor this year.",
+        "es": "Por el calor, la cosecha fue mala este año."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4619
+    },
+    {
+      "id": "v-abendkasse",
+      "lemma": "Abendkasse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Abendkassen",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "box office on the night"
+        ],
+        "es": [
+          "taquilla la misma noche del evento"
+        ]
+      },
+      "example": {
+        "de": "Es gibt noch Karten an der Abendkasse.",
+        "en": "There are still tickets at the box office on the night.",
+        "es": "Todavía quedan entradas en la taquilla la misma noche."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4621
+    },
+    {
+      "id": "v-drehbuch",
+      "lemma": "Drehbuch",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Drehbücher",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "screenplay",
+          "script (for a film)"
+        ],
+        "es": [
+          "guion"
+        ]
+      },
+      "example": {
+        "de": "Die Studentin, die das Drehbuch geschrieben hat, ist erst zwanzig.",
+        "en": "The student who wrote the screenplay is only twenty.",
+        "es": "La estudiante que escribió el guion solo tiene veinte años."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4632
+    },
+    {
+      "id": "v-episode",
+      "lemma": "Episode",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Episoden",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "episode (of a series)"
+        ],
+        "es": [
+          "episodio (de una serie)"
+        ]
+      },
+      "example": {
+        "de": "In der letzten Episode der Serie passiert leider nicht viel.",
+        "en": "Unfortunately not much happens in the last episode of the series.",
+        "es": "Por desgracia, en el último episodio de la serie no pasa gran cosa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4664
+    },
+    {
+      "id": "v-sportart",
+      "lemma": "Sportart",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sportarten",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "type of sport"
+        ],
+        "es": [
+          "tipo de deporte",
+          "disciplina deportiva"
+        ]
+      },
+      "example": {
+        "de": "Welche Sportart kann man beim Hochschulsport lernen?",
+        "en": "Which sport can you learn in the university sports programme?",
+        "es": "¿Qué deporte se puede aprender en el deporte universitario?"
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4667
+    },
+    {
+      "id": "v-fotografie",
+      "lemma": "Fotografie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fotografien",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "photography",
+          "photograph"
+        ],
+        "es": [
+          "fotografía"
+        ]
+      },
+      "example": {
+        "de": "Ich interessiere mich seit der Schule für Fotografie.",
+        "en": "I have been interested in photography since school.",
+        "es": "Me interesa la fotografía desde el colegio."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4675
+    },
+    {
+      "id": "v-deutschsprachig",
+      "lemma": "deutschsprachig",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "German-speaking",
+          "in German"
+        ],
+        "es": [
+          "de habla alemana",
+          "en alemán"
+        ]
+      },
+      "example": {
+        "de": "Österreich ist ein deutschsprachiges Land.",
+        "en": "Austria is a German-speaking country.",
+        "es": "Austria es un país de habla alemana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4680
+    },
+    {
+      "id": "v-jahrgang",
+      "lemma": "Jahrgang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Jahrgänge",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "year group",
+          "cohort"
+        ],
+        "es": [
+          "promoción",
+          "generación (de un año)"
+        ]
+      },
+      "example": {
+        "de": "In meinem Jahrgang studieren viele Leute aus dem Ausland.",
+        "en": "In my year group there are many people from abroad.",
+        "es": "En mi promoción estudia mucha gente extranjera."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4714
+    },
+    {
+      "id": "v-europaeer",
+      "lemma": "Europäer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Europäer",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "European (person)"
+        ],
+        "es": [
+          "europeo (persona)"
+        ]
+      },
+      "example": {
+        "de": "Viele Europäer brauchen für dieses Land kein Visum.",
+        "en": "Many Europeans do not need a visa for this country.",
+        "es": "Muchos europeos no necesitan visado para este país."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4725
+    },
+    {
+      "id": "v-diesel",
+      "lemma": "Diesel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Diesel",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "diesel"
+        ],
+        "es": [
+          "diésel"
+        ]
+      },
+      "example": {
+        "de": "Unser alter Bus fährt noch mit Diesel.",
+        "en": "Our old bus still runs on diesel.",
+        "es": "Nuestro autobús viejo todavía funciona con diésel."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4728
+    },
+    {
+      "id": "v-ausrichtung",
+      "lemma": "Ausrichtung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ausrichtungen",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "focus (of a programme)",
+          "orientation (of a programme)"
+        ],
+        "es": [
+          "orientación (de un programa)",
+          "enfoque (de un programa)"
+        ]
+      },
+      "example": {
+        "de": "Mir gefällt die internationale Ausrichtung des Studiengangs.",
+        "en": "I like the international focus of the degree programme.",
+        "es": "Me gusta la orientación internacional de la carrera."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4744
+    },
+    {
+      "id": "v-trailer",
+      "lemma": "Trailer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Trailer",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "trailer (preview of a film)"
+        ],
+        "es": [
+          "tráiler"
+        ]
+      },
+      "example": {
+        "de": "Nachdem ich den Trailer gesehen hatte, wollte ich den Film unbedingt sehen.",
+        "en": "After I had seen the trailer, I really wanted to see the film.",
+        "es": "Después de ver el tráiler, quería ver la película a toda costa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4747
+    },
+    {
+      "id": "v-selbstbewusstsein",
+      "lemma": "Selbstbewusstsein",
+      "pos": "noun",
+      "article": "das",
+      "themes": [
+        "zukunftsplaene"
+      ],
+      "translations": {
+        "en": [
+          "self-assurance",
+          "self-esteem"
+        ],
+        "es": [
+          "seguridad en uno mismo"
+        ]
+      },
+      "example": {
+        "de": "Sie hat mehr Selbstbewusstsein als früher.",
+        "en": "She has more self-assurance than before.",
+        "es": "Tiene más seguridad en sí misma que antes."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4758
+    },
+    {
+      "id": "v-schockieren",
+      "lemma": "schockieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schockiert",
+        "praeteritum3sg": "schockierte",
+        "partizip2": "schockiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "to shock"
+        ],
+        "es": [
+          "impactar",
+          "horrorizar"
+        ]
+      },
+      "example": {
+        "de": "Die Bilder von der Überschwemmung haben mich schockiert.",
+        "en": "The pictures of the flood shocked me.",
+        "es": "Las imágenes de la inundación me impactaron."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4772
+    },
+    {
+      "id": "v-broschuere",
+      "lemma": "Broschüre",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Broschüren",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "brochure",
+          "leaflet"
+        ],
+        "es": [
+          "folleto"
+        ]
+      },
+      "example": {
+        "de": "Im Studentenbüro liegt eine Broschüre über die Krankenversicherung.",
+        "en": "There is a brochure about health insurance in the student office.",
+        "es": "En la oficina de estudiantes hay un folleto sobre el seguro médico."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4812
+    },
+    {
+      "id": "v-filmen",
+      "lemma": "filmen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "filmt",
+        "praeteritum3sg": "filmte",
+        "partizip2": "gefilmt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "to film"
+        ],
+        "es": [
+          "filmar",
+          "grabar en video"
+        ]
+      },
+      "example": {
+        "de": "Darf man während des Konzerts filmen?",
+        "en": "Are you allowed to film during the concert?",
+        "es": "¿Se puede grabar durante el concierto?"
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4816
+    },
+    {
+      "id": "v-dreharbeit",
+      "lemma": "Dreharbeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Dreharbeiten",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "filming",
+          "shooting (of a film)"
+        ],
+        "es": [
+          "rodaje"
+        ]
+      },
+      "example": {
+        "de": "Die Dreharbeiten vor unserem Haus dauerten eine ganze Woche.",
+        "en": "The filming in front of our house lasted a whole week.",
+        "es": "El rodaje delante de nuestra casa duró toda una semana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4934
+    },
+    {
+      "id": "v-lebensraum",
+      "lemma": "Lebensraum",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Lebensräume",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "habitat"
+        ],
+        "es": [
+          "hábitat"
+        ]
+      },
+      "example": {
+        "de": "Viele Tiere verlieren ihren Lebensraum, weil Wälder verschwinden.",
+        "en": "Many animals lose their habitat because forests disappear.",
+        "es": "Muchos animales pierden su hábitat porque desaparecen los bosques."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4947
+    },
+    {
+      "id": "v-kueren",
+      "lemma": "küren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kürt",
+        "praeteritum3sg": "kürte",
+        "partizip2": "gekürt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "to choose (a winner)",
+          "to crown (a winner)"
+        ],
+        "es": [
+          "proclamar ganador",
+          "elegir (a un ganador)"
+        ]
+      },
+      "example": {
+        "de": "Am Ende des Abends küren wir das beste Gericht.",
+        "en": "At the end of the evening we choose the best dish.",
+        "es": "Al final de la noche elegimos el mejor plato."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4953
+    },
+    {
+      "id": "v-bibel",
+      "lemma": "Bibel",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bibeln",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "Bible"
+        ],
+        "es": [
+          "Biblia"
+        ]
+      },
+      "example": {
+        "de": "Sie liest jeden Abend ein paar Seiten in der Bibel.",
+        "en": "She reads a few pages of the Bible every evening.",
+        "es": "Cada noche lee unas páginas de la Biblia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4956
+    },
+    {
+      "id": "v-atomkraftwerk",
+      "lemma": "Atomkraftwerk",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Atomkraftwerke",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "nuclear power plant"
+        ],
+        "es": [
+          "planta de energía atómica",
+          "central atómica"
+        ]
+      },
+      "example": {
+        "de": "In der Nähe meiner Heimatstadt steht ein altes Atomkraftwerk.",
+        "en": "There is an old nuclear power plant near my home town.",
+        "es": "Cerca de mi ciudad hay una central atómica antigua."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4972
+    },
+    {
+      "id": "v-einheimischer",
+      "lemma": "Einheimischer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Einheimischen",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "local (person)"
+        ],
+        "es": [
+          "lugareño",
+          "persona del lugar"
+        ]
+      },
+      "example": {
+        "de": "Ein Einheimischer zeigte uns den kürzesten Weg zum See.",
+        "en": "A local showed us the shortest way to the lake.",
+        "es": "Un lugareño nos mostró el camino más corto al lago."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4986
+    },
+    {
+      "id": "v-anblick",
+      "lemma": "Anblick",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Anblicke",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "sight (something you see)",
+          "view (of something)"
+        ],
+        "es": [
+          "visión (lo que se ve)",
+          "imagen (lo que se ve)"
+        ]
+      },
+      "example": {
+        "de": "Beim Anblick der vollen Spüle wurde ich richtig wütend.",
+        "en": "At the sight of the full sink I got really angry.",
+        "es": "Al ver el fregadero lleno me enfadé muchísimo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 4993
+    },
+    {
+      "id": "v-rundgang",
+      "lemma": "Rundgang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Rundgänge",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "tour (on foot)",
+          "walk round"
+        ],
+        "es": [
+          "recorrido a pie"
+        ]
+      },
+      "example": {
+        "de": "Am ersten Tag machten wir einen Rundgang durch die Bibliothek.",
+        "en": "On the first day we did a tour of the library.",
+        "es": "El primer día hicimos un recorrido por la biblioteca."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5025
+    },
+    {
+      "id": "v-fett",
+      "lemma": "Fett",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Fette",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "fat"
+        ],
+        "es": [
+          "grasa"
+        ]
+      },
+      "example": {
+        "de": "Dieses Essen hat viel zu viel Fett.",
+        "en": "This food has far too much fat.",
+        "es": "Esta comida tiene demasiada grasa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5028
+    },
+    {
+      "id": "v-biografie",
+      "lemma": "Biografie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Biografien",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "biography"
+        ],
+        "es": [
+          "biografía"
+        ]
+      },
+      "example": {
+        "de": "Ich lese gerade eine Biografie über eine berühmte Ärztin.",
+        "en": "I am reading a biography of a famous doctor.",
+        "es": "Estoy leyendo una biografía de una médica famosa."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5044
+    },
+    {
+      "id": "v-waldbrand",
+      "lemma": "Waldbrand",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Waldbrände",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "forest fire"
+        ],
+        "es": [
+          "incendio forestal"
+        ]
+      },
+      "example": {
+        "de": "Wenn es lange nicht regnet, steigt die Gefahr von Waldbränden.",
+        "en": "When it does not rain for a long time, the danger of forest fires rises.",
+        "es": "Cuando pasa mucho tiempo sin llover, sube el peligro de incendios forestales."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5060
+    },
+    {
+      "id": "v-kirchlich",
+      "lemma": "kirchlich",
+      "pos": "adjective",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "church (adjective)",
+          "religious (run by a church)"
+        ],
+        "es": [
+          "de la iglesia",
+          "eclesiástico"
+        ]
+      },
+      "example": {
+        "de": "Der Kindergarten gehört zu einem kirchlichen Träger.",
+        "en": "The nursery is run by a church organisation.",
+        "es": "La guardería pertenece a una entidad de la iglesia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5067
+    },
+    {
+      "id": "v-moral",
+      "lemma": "Moral",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "morals",
+          "morale"
+        ],
+        "es": [
+          "moral"
+        ]
+      },
+      "example": {
+        "de": "Die Moral in unserem Team ist wieder gut.",
+        "en": "Morale in our team is good again.",
+        "es": "La moral de nuestro equipo vuelve a ser buena."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5071
+    },
+    {
+      "id": "v-literarisch",
+      "lemma": "literarisch",
+      "pos": "adjective",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "literary"
+        ],
+        "es": [
+          "literario"
+        ]
+      },
+      "example": {
+        "de": "Sie hat schon mehrere literarische Texte veröffentlicht.",
+        "en": "She has already published several literary texts.",
+        "es": "Ya ha publicado varios textos literarios."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5088
+    },
+    {
+      "id": "v-stellenwert",
+      "lemma": "Stellenwert",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stellenwerte",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "importance",
+          "status (relative importance)"
+        ],
+        "es": [
+          "importancia",
+          "peso (relativo)"
+        ]
+      },
+      "example": {
+        "de": "Sport hat in meinem Alltag einen hohen Stellenwert.",
+        "en": "Sport has great importance in my everyday life.",
+        "es": "El deporte tiene mucha importancia en mi día a día."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5093
+    },
+    {
+      "id": "v-fluessigkeit",
+      "lemma": "Flüssigkeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Flüssigkeiten",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "liquid",
+          "fluid"
+        ],
+        "es": [
+          "líquido"
+        ]
+      },
+      "example": {
+        "de": "Bei Fieber braucht der Körper viel Flüssigkeit.",
+        "en": "When you have a fever, your body needs a lot of fluid.",
+        "es": "Con fiebre, el cuerpo necesita mucho líquido."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5097
+    },
+    {
+      "id": "v-alltaeglich",
+      "lemma": "alltäglich",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "everyday",
+          "ordinary (nothing special)"
+        ],
+        "es": [
+          "cotidiano"
+        ]
+      },
+      "example": {
+        "de": "Für sie ist es ganz alltäglich, mit dem Rad zur Uni zu fahren.",
+        "en": "For her it is quite ordinary to cycle to university.",
+        "es": "Para ella es algo muy cotidiano ir en bici a la universidad."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5100
+    },
+    {
+      "id": "v-stemmen",
+      "lemma": "stemmen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stemmt",
+        "praeteritum3sg": "stemmte",
+        "partizip2": "gestemmt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "to lift (a weight)",
+          "to manage (a big task)"
+        ],
+        "es": [
+          "levantar (pesas)",
+          "sacar adelante"
+        ]
+      },
+      "example": {
+        "de": "Im Fitnessstudio stemmt er jeden Abend Gewichte.",
+        "en": "At the gym he lifts weights every evening.",
+        "es": "En el gimnasio levanta pesas cada noche."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5118
+    },
+    {
+      "id": "v-stich",
+      "lemma": "Stich",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Stiche",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "sting",
+          "stab"
+        ],
+        "es": [
+          "picadura",
+          "pinchazo"
+        ]
+      },
+      "example": {
+        "de": "Der Stich von der Biene tut immer noch weh.",
+        "en": "The bee sting still hurts.",
+        "es": "La picadura de la abeja todavía duele."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5121
+    },
+    {
+      "id": "v-komponist",
+      "lemma": "Komponist",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Komponisten",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "composer"
+        ],
+        "es": [
+          "compositor"
+        ]
+      },
+      "example": {
+        "de": "Der Komponist, dessen Musik wir heute hören, lebte in Leipzig.",
+        "en": "The composer whose music we are hearing today lived in Leipzig.",
+        "es": "El compositor cuya música escuchamos hoy vivió en Leipzig."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5147
+    },
+    {
+      "id": "v-diskriminierung",
+      "lemma": "Diskriminierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Diskriminierungen",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "discrimination"
+        ],
+        "es": [
+          "discriminación"
+        ]
+      },
+      "example": {
+        "de": "Die Uni hat eine Beratungsstelle gegen Diskriminierung.",
+        "en": "The university has an advice centre against discrimination.",
+        "es": "La universidad tiene una oficina de apoyo contra la discriminación."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5153
+    },
+    {
+      "id": "v-physisch",
+      "lemma": "physisch",
+      "pos": "adjective",
+      "themes": [
+        "gesundheit-lebensstil"
+      ],
+      "translations": {
+        "en": [
+          "physical (of the body, formal)"
+        ],
+        "es": [
+          "físico (del cuerpo)"
+        ]
+      },
+      "example": {
+        "de": "Die Arbeit auf der Baustelle war physisch sehr anstrengend.",
+        "en": "The work on the building site was physically very tiring.",
+        "es": "El trabajo en la obra era físicamente muy agotador."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5175
+    },
+    {
+      "id": "v-tageszeitung",
+      "lemma": "Tageszeitung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Tageszeitungen",
+      "themes": [
+        "medien-nachrichten"
+      ],
+      "translations": {
+        "en": [
+          "daily newspaper"
+        ],
+        "es": [
+          "diario (periódico)",
+          "periódico diario"
+        ]
+      },
+      "example": {
+        "de": "Mein Vermieter liest beim Frühstück immer die Tageszeitung.",
+        "en": "My landlord always reads the daily newspaper at breakfast.",
+        "es": "Mi casero siempre lee el diario en el desayuno."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5194
+    },
+    {
+      "id": "v-rassismus",
+      "lemma": "Rassismus",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "leben-im-ausland"
+      ],
+      "translations": {
+        "en": [
+          "racism"
+        ],
+        "es": [
+          "racismo"
+        ]
+      },
+      "example": {
+        "de": "An unserer Uni gibt es eine Gruppe gegen Rassismus.",
+        "en": "At our university there is a group against racism.",
+        "es": "En nuestra universidad hay un grupo contra el racismo."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5200
+    },
+    {
+      "id": "v-toleranz",
+      "lemma": "Toleranz",
+      "pos": "noun",
+      "article": "die",
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "tolerance"
+        ],
+        "es": [
+          "tolerancia"
+        ]
+      },
+      "example": {
+        "de": "Das Zusammenleben in der WG braucht viel Toleranz.",
+        "en": "Living together in a flat share takes a lot of tolerance.",
+        "es": "La convivencia en el piso compartido requiere mucha tolerancia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5218
+    },
+    {
+      "id": "v-preistraeger",
+      "lemma": "Preisträger",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Preisträger",
+      "themes": [
+        "veranstaltung-planen"
+      ],
+      "translations": {
+        "en": [
+          "prizewinner"
+        ],
+        "es": [
+          "premiado"
+        ]
+      },
+      "example": {
+        "de": "Der Preisträger bedankte sich bei seiner Familie.",
+        "en": "The prizewinner thanked his family.",
+        "es": "El premiado dio las gracias a su familia."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5224
+    },
+    {
+      "id": "v-regenfall",
+      "lemma": "Regenfall",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Regenfälle",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "rainfall"
+        ],
+        "es": [
+          "precipitación de lluvia"
+        ]
+      },
+      "example": {
+        "de": "Nach den starken Regenfällen war unser Keller voll Wasser.",
+        "en": "After the heavy rainfall our cellar was full of water.",
+        "es": "Después de las fuertes lluvias, nuestro sótano estaba lleno de agua."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5234
+    },
+    {
+      "id": "v-naturschutz",
+      "lemma": "Naturschutz",
+      "pos": "noun",
+      "article": "der",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "nature conservation"
+        ],
+        "es": [
+          "protección de la naturaleza"
+        ]
+      },
+      "example": {
+        "de": "Er arbeitet in seiner Freizeit für den Naturschutz.",
+        "en": "In his free time he works for nature conservation.",
+        "es": "En su tiempo libre trabaja por la protección de la naturaleza."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5236
+    },
+    {
+      "id": "v-irren",
+      "lemma": "irren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "irrt",
+        "praeteritum3sg": "irrte",
+        "partizip2": "geirrt",
+        "auxiliary": "haben",
+        "separable": false,
+        "reflexive": true
+      },
+      "themes": [
+        "meinungen"
+      ],
+      "translations": {
+        "en": [
+          "to be mistaken"
+        ],
+        "es": [
+          "equivocarse",
+          "estar en un error"
+        ]
+      },
+      "example": {
+        "de": "Du irrst dich, der Termin ist erst morgen.",
+        "en": "You are mistaken, the appointment is not until tomorrow.",
+        "es": "Te equivocas, la cita no es hasta mañana."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5252
+    },
+    {
+      "id": "v-ueberschwemmung",
+      "lemma": "Überschwemmung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Überschwemmungen",
+      "themes": [
+        "umwelt"
+      ],
+      "translations": {
+        "en": [
+          "flooding",
+          "inundation"
+        ],
+        "es": [
+          "inundación"
+        ]
+      },
+      "example": {
+        "de": "Die Versicherung bezahlt den Schaden nach der Überschwemmung.",
+        "en": "The insurance pays for the damage after the flooding.",
+        "es": "El seguro paga los daños después de la inundación."
+      },
+      "sublevel": "B1.1",
+      "frequencyRank": 5254
     }
   ],
   "talkScenarios": [
