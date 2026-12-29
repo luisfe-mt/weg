@@ -16530,7 +16530,7 @@
         ],
         "es": [
           "más allá",
-          "más"
+          "más (todavía, con nicht)"
         ]
       },
       "example": {
@@ -16560,7 +16560,7 @@
           "to point (to the way, in a direction)"
         ],
         "es": [
-          "señalar",
+          "señalar (hacia una dirección)",
           "indicar (el camino)"
         ]
       },
@@ -16592,7 +16592,7 @@
           "to find out (by investigating)"
         ],
         "es": [
-          "determinar",
+          "determinar (a partir de datos)",
           "averiguar (a partir de datos)"
         ]
       },
@@ -16619,7 +16619,7 @@
           "ruling"
         ],
         "es": [
-          "juicio",
+          "juicio (opinión formada)",
           "sentencia"
         ]
       },
@@ -16710,7 +16710,7 @@
           "firm (in manner)"
         ],
         "es": [
-          "resuelto",
+          "resuelto (en la forma de actuar)",
           "firme (en la actitud)"
         ]
       },
@@ -16741,7 +16741,7 @@
           "to lean"
         ],
         "es": [
-          "apoyar",
+          "apoyar (contra algo)",
           "recostarse"
         ]
       },
@@ -16804,7 +16804,7 @@
         ],
         "es": [
           "llevar (un negocio)",
-          "gestionar"
+          "gestionar (un local, una instalación)"
         ]
       },
       "example": {
@@ -16842,7 +16842,7 @@
       "example": {
         "de": "Wir wollen unser Team mit zwei Werkstudenten verstärken.",
         "en": "We want to strengthen our team with two working students.",
-        "es": "Queremos reforzar nuestro equipo con dos estudiantes en prácticas remuneradas."
+        "es": "Queremos reforzar nuestro equipo con dos estudiantes empleados a tiempo parcial."
       },
       "sublevel": "B2.1",
       "frequencyRank": 991
@@ -17204,14 +17204,14 @@
           "high-profile"
         ],
         "es": [
-          "destacado",
+          "destacado (persona pública)",
           "de renombre"
         ]
       },
       "example": {
         "de": "Eine prominente Professorin hält den ersten Vortrag.",
         "en": "A prominent professor is giving the first talk.",
-        "es": "Una destacada catedrática da la primera conferencia."
+        "es": "Una destacada profesora da la primera conferencia."
       },
       "sublevel": "B2.1",
       "frequencyRank": 2832
@@ -17229,7 +17229,7 @@
           "well-founded"
         ],
         "es": [
-          "sólido",
+          "sólido (bien construido)",
           "bien fundado"
         ]
       },
@@ -17569,7 +17569,7 @@
       ],
       "translations": {
         "en": [
-          "representative"
+          "representative (typical of a group)"
         ],
         "es": [
           "representativo"
@@ -17665,7 +17665,7 @@
           "to retain (a rule, a habit)"
         ],
         "es": [
-          "mantener",
+          "mantener (sin cambiar)",
           "conservar (una norma, un hábito)"
         ]
       },
@@ -17697,7 +17697,7 @@
           "to develop (a market, a source)"
         ],
         "es": [
-          "abrir",
+          "abrir (un mercado nuevo)",
           "explotar (un mercado, una fuente)"
         ]
       },
@@ -17752,7 +17752,7 @@
           "applicable (rules, law)"
         ],
         "es": [
-          "vigente",
+          "vigente (reglas en vigor)",
           "aplicable"
         ]
       },
@@ -17805,7 +17805,7 @@
         ],
         "es": [
           "marcado",
-          "acusado"
+          "acusado (rasgo muy visible)"
         ]
       },
       "example": {
@@ -17863,7 +17863,7 @@
           "to cope well with"
         ],
         "es": [
-          "superar",
+          "superar (un reto)",
           "salir airoso de"
         ]
       },
@@ -18113,7 +18113,7 @@
         ],
         "es": [
           "prescrito",
-          "obligatorio"
+          "obligatorio (por norma)"
         ]
       },
       "example": {
@@ -18140,7 +18140,7 @@
         ],
         "es": [
           "recorte",
-          "reducción"
+          "reducción (de dinero o personal)"
         ]
       },
       "example": {
@@ -18163,7 +18163,7 @@
           "specific (to a field)"
         ],
         "es": [
-          "específico"
+          "específico (propio de un campo)"
         ]
       },
       "example": {
@@ -18235,8 +18235,8 @@
           "dependable"
         ],
         "es": [
-          "fiable",
-          "de confianza"
+          "fiable (con quien o con lo que se puede contar)",
+          "de confianza (datos, personas)"
         ]
       },
       "example": {
@@ -18306,7 +18306,7 @@
         ],
         "es": [
           "mediocre",
-          "regular"
+          "regular (ni bien ni mal)"
         ]
       },
       "example": {
@@ -18352,7 +18352,7 @@
           "precise"
         ],
         "es": [
-          "preciso"
+          "preciso (exacto)"
         ]
       },
       "example": {
@@ -18374,7 +18374,7 @@
         ],
         "es": [
           "con qué",
-          "con lo que"
+          "con lo que (medio o instrumento)"
         ]
       },
       "example": {
@@ -18606,7 +18606,7 @@
         ],
         "es": [
           "adaptado",
-          "ajustado"
+          "ajustado (a las circunstancias)"
         ]
       },
       "example": {
@@ -18688,7 +18688,7 @@
           "to be similar to"
         ],
         "es": [
-          "parecerse a",
+          "parecerse a (tener semejanza)",
           "asemejarse a"
         ]
       },
@@ -18715,8 +18715,8 @@
           "regard (esteem)"
         ],
         "es": [
-          "respeto",
-          "consideración"
+          "respeto (hacia alguien)",
+          "consideración (aprecio)"
         ]
       },
       "example": {
@@ -18748,7 +18748,7 @@
         ],
         "es": [
           "posicionarse",
-          "tomar postura"
+          "tomar postura (ante un tema)"
         ]
       },
       "example": {
@@ -18916,7 +18916,7 @@
           "to process (an order, a payment)"
         ],
         "es": [
-          "tramitar",
+          "tramitar (una operación)",
           "gestionar (un pedido, un pago)"
         ]
       },
@@ -18944,7 +18944,7 @@
         ],
         "es": [
           "adjudicación",
-          "asignación (de plazas, contratos)"
+          "asignación (de cupos, contratos)"
         ]
       },
       "example": {
@@ -19087,7 +19087,7 @@
         ],
         "es": [
           "dejar fijado por escrito",
-          "establecer"
+          "establecer (por escrito)"
         ]
       },
       "example": {
@@ -19269,7 +19269,7 @@
           "context (surrounding text or situation)"
         ],
         "es": [
-          "contexto"
+          "contexto (de un texto o situación)"
         ]
       },
       "example": {
@@ -19320,8 +19320,8 @@
           "standard (official specification)"
         ],
         "es": [
-          "norma",
-          "estándar"
+          "norma (especificación oficial)",
+          "estándar (técnico)"
         ]
       },
       "example": {
@@ -19352,7 +19352,7 @@
           "to prepare (a report)"
         ],
         "es": [
-          "elaborar",
+          "elaborar (un documento)",
           "hacer (una copia, un informe)"
         ]
       },
@@ -19378,7 +19378,7 @@
           "processing (of data, material)"
         ],
         "es": [
-          "tratamiento",
+          "tratamiento (de datos o materiales)",
           "procesamiento (de datos, materiales)"
         ]
       },
@@ -19468,7 +19468,7 @@
           "to work out (a value)"
         ],
         "es": [
-          "calcular",
+          "calcular (llegar a una cifra)",
           "obtener (un valor)"
         ]
       },
@@ -19506,7 +19506,7 @@
       "example": {
         "de": "Im Master möchte ich meine Kenntnisse vertiefen.",
         "en": "In my master's I would like to deepen my knowledge.",
-        "es": "En el máster quiero profundizar mis conocimientos."
+        "es": "En el posgrado quiero profundizar mis conocimientos."
       },
       "sublevel": "B2.1",
       "frequencyRank": 5033
@@ -19660,13 +19660,13 @@
         ],
         "es": [
           "tiempo intermedio",
-          "intervalo"
+          "intervalo (de tiempo)"
         ]
       },
       "example": {
         "de": "In der Zwischenzeit kannst du das Formular ausfüllen.",
         "en": "In the meantime you can fill in the form.",
-        "es": "Mientras tanto puedes rellenar el formulario."
+        "es": "Mientras tanto puedes llenar el formulario."
       },
       "sublevel": "B2.1",
       "frequencyRank": 5085
@@ -19686,7 +19686,7 @@
           "dropping out (of a course)"
         ],
         "es": [
-          "interrupción",
+          "interrupción (definitiva, antes de terminar)",
           "abandono (de los estudios)"
         ]
       },
@@ -19751,7 +19751,7 @@
           "to result (from)"
         ],
         "es": [
-          "resultar",
+          "resultar (como consecuencia)",
           "derivarse (de)"
         ]
       },
@@ -19783,7 +19783,7 @@
           "to break (a pattern)"
         ],
         "es": [
-          "romper",
+          "romper (atravesando o acabando con algo)",
           "superar (una barrera, un patrón)"
         ]
       },
@@ -19870,7 +19870,7 @@
           "to compose"
         ],
         "es": [
-          "redactar",
+          "redactar (un texto formal)",
           "componer (un texto)"
         ]
       },
@@ -19918,7 +19918,7 @@
           "entire (formal word)"
         ],
         "es": [
-          "total",
+          "total (palabra formal)",
           "completo (formal)"
         ]
       },
@@ -19939,7 +19939,7 @@
       ],
       "translations": {
         "en": [
-          "far",
+          "far (before a comparative)",
           "by far (before a comparative)"
         ],
         "es": [
@@ -19975,7 +19975,7 @@
           "to carry on (a project, a tradition)"
         ],
         "es": [
-          "continuar",
+          "continuar (lo que otros empezaron)",
           "proseguir (un proyecto, una tradición)"
         ]
       },
@@ -20007,14 +20007,14 @@
           "to fall into disrepair"
         ],
         "es": [
-          "caducar",
+          "caducar (perder validez)",
           "deteriorarse"
         ]
       },
       "example": {
         "de": "Das Ticket verfällt am Ende des Jahres.",
         "en": "The ticket expires at the end of the year.",
-        "es": "El boleto caduca a final de año."
+        "es": "El boleto caduca al final del año."
       },
       "sublevel": "B2.1",
       "frequencyRank": 5352
@@ -20059,7 +20059,7 @@
           "procedure (agreed way of doing things)"
         ],
         "es": [
-          "modo",
+          "modo (acordado de hacer algo)",
           "modalidad"
         ]
       },
@@ -20084,7 +20084,7 @@
           "resolute (having made up one's mind)"
         ],
         "es": [
-          "resuelto",
+          "resuelto (con una decisión tomada)",
           "decidido (a algo)"
         ]
       },
@@ -20199,7 +20199,7 @@
         ],
         "es": [
           "metrópoli",
-          "gran ciudad"
+          "gran ciudad (metrópoli)"
         ]
       },
       "example": {
@@ -20230,7 +20230,7 @@
           "to control (a market, a temperature)"
         ],
         "es": [
-          "regular",
+          "regular (con normas o mandos)",
           "controlar (un mercado, la temperatura)"
         ]
       },
@@ -20349,8 +20349,8 @@
           "to judge (to form or give an opinion)"
         ],
         "es": [
-          "juzgar",
-          "opinar"
+          "juzgar (formarse una opinión)",
+          "opinar (dar un juicio)"
         ]
       },
       "example": {
@@ -20375,7 +20375,7 @@
         ],
         "es": [
           "detenido",
-          "minucioso"
+          "minucioso (examen formal)"
         ]
       },
       "example": {
@@ -20434,7 +20434,7 @@
           "establishment"
         ],
         "es": [
-          "construcción",
+          "construcción (acto de erigir, formal)",
           "creación (formal)"
         ]
       },
@@ -20488,7 +20488,7 @@
           "replacement (of something old)"
         ],
         "es": [
-          "renovación",
+          "renovación (cambiar algo viejo)",
           "sustitución (de algo viejo)"
         ]
       },
@@ -20515,7 +20515,7 @@
           "realisation"
         ],
         "es": [
-          "realización",
+          "realización (de un plan)",
           "ejecución (de un plan)"
         ]
       },
@@ -20602,7 +20602,7 @@
           "examination (looking closely)"
         ],
         "es": [
-          "consideración",
+          "consideración (al observar un asunto)",
           "examen (de un asunto)"
         ]
       },
@@ -20660,7 +20660,7 @@
           "limit (on amount or use)"
         ],
         "es": [
-          "restricción",
+          "restricción (límite impuesto)",
           "limitación"
         ]
       },
@@ -20692,7 +20692,7 @@
           "to buy (something lasting)"
         ],
         "es": [
-          "adquirir",
+          "adquirir (equipo)",
           "comprar (equipo, algo duradero)"
         ]
       },
@@ -20751,7 +20751,7 @@
         ],
         "es": [
           "digno de mención",
-          "considerable"
+          "considerable (digno de citarse)"
         ]
       },
       "example": {
@@ -20800,7 +20800,7 @@
           "about which"
         ],
         "es": [
-          "de qué",
+          "de qué (verbo + von)",
           "de lo que"
         ]
       },
@@ -20828,7 +20828,7 @@
         ],
         "es": [
           "vida útil",
-          "duración"
+          "duración (de un aparato o ser vivo)"
         ]
       },
       "example": {
@@ -20884,7 +20884,7 @@
           "to turn out (reflexive)"
         ],
         "es": [
-          "resultar",
+          "resultar (acabar sabiéndose)",
           "comprobarse"
         ]
       },
@@ -20998,7 +20998,7 @@
           "to contain (something spreading)"
         ],
         "es": [
-          "frenar",
+          "frenar (algo que se extiende)",
           "contener (algo que se extiende)"
         ]
       },
@@ -21057,7 +21057,7 @@
           "cover (against a risk)"
         ],
         "es": [
-          "protección",
+          "protección (frente a un riesgo)",
           "cobertura (ante un riesgo)"
         ]
       },
@@ -21083,7 +21083,7 @@
         ],
         "es": [
           "con sede en",
-          "residente"
+          "residente (establecido en un lugar)"
         ]
       },
       "example": {
@@ -21130,7 +21130,7 @@
           "into the bargain"
         ],
         "es": [
-          "encima",
+          "encima (además de lo anterior)",
           "por si fuera poco"
         ]
       },
@@ -21156,7 +21156,7 @@
           "committee (formed for a particular task)"
         ],
         "es": [
-          "comité"
+          "comité (para una tarea concreta)"
         ]
       },
       "example": {
@@ -21230,7 +21230,7 @@
           "in which"
         ],
         "es": [
-          "en qué",
+          "en qué (verbo o sustantivo + in)",
           "en lo que"
         ]
       },
@@ -21294,7 +21294,7 @@
           "to absorb (costs, a loss)"
         ],
         "es": [
-          "atrapar",
+          "atrapar (algo que cae)",
           "amortiguar (costos, pérdidas)"
         ]
       },
@@ -21326,7 +21326,7 @@
           "to step up"
         ],
         "es": [
-          "impulsar",
+          "impulsar (acelerando a propósito)",
           "acelerar (a propósito)"
         ]
       },
@@ -21410,7 +21410,7 @@
           "observance"
         ],
         "es": [
-          "atención",
+          "atención (a una norma o aviso)",
           "observancia (de normas)"
         ]
       },
@@ -21437,7 +21437,7 @@
           "accession"
         ],
         "es": [
-          "ingreso",
+          "ingreso (en una organización)",
           "adhesión"
         ]
       },
@@ -21464,8 +21464,8 @@
           "index (at the back of a book)"
         ],
         "es": [
-          "registro",
-          "índice"
+          "registro (índice de un libro)",
+          "índice (alfabético, de un libro)"
         ]
       },
       "example": {
@@ -21489,14 +21489,14 @@
           "restricted (in number or extent)"
         ],
         "es": [
-          "limitado",
-          "restringido"
+          "limitado (en número o alcance)",
+          "restringido (en número o alcance)"
         ]
       },
       "example": {
         "de": "Die Zahl der Plätze ist beschränkt.",
         "en": "The number of places is limited.",
-        "es": "El número de plazas es limitado."
+        "es": "La cantidad de lugares es limitada."
       },
       "sublevel": "B2.1",
       "frequencyRank": 7166
@@ -21516,7 +21516,7 @@
           "resignation (of membership)"
         ],
         "es": [
-          "salida",
+          "salida (de una organización)",
           "baja (de una organización)"
         ]
       },
@@ -21618,7 +21618,7 @@
           "to indicate"
         ],
         "es": [
-          "expresar",
+          "expresar (datos o frases)",
           "indicar (unos datos, una frase)"
         ]
       },
@@ -21650,7 +21650,7 @@
           "to process (data, material)"
         ],
         "es": [
-          "preparar",
+          "preparar (datos para lectores)",
           "procesar (datos, material)"
         ]
       },
@@ -21741,7 +21741,7 @@
           "appeal (of a job or place)"
         ],
         "es": [
-          "atractivo"
+          "atractivo (cualidad de atraer)"
         ]
       },
       "example": {
@@ -21804,7 +21804,7 @@
         ],
         "es": [
           "ralentizar",
-          "frenar"
+          "frenar (hacer más lento)"
         ]
       },
       "example": {
@@ -21880,7 +21880,7 @@
           "to increase (in number or size)"
         ],
         "es": [
-          "crecer",
+          "crecer (en número o volumen)",
           "aumentar (en número o volumen)"
         ]
       },
@@ -21912,7 +21912,7 @@
           "to diminish"
         ],
         "es": [
-          "reducir",
+          "reducir (valor o importe, formal)",
           "disminuir (el valor, el alquiler)"
         ]
       },
