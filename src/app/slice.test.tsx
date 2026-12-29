@@ -235,6 +235,25 @@ async function toWriting(world: World) {
   return drills;
 }
 
+const part = (name: string) => screen.findByRole("heading", { level: 2, name }, SLOW);
+
+/** The retell, offered when today has a text, then the conversation of day 1. */
+async function afterShadowing({ retell }: { retell: boolean }) {
+  if (retell) {
+    await part("Retell the text");
+    await press("Go to the conversation");
+  }
+  await part("Conversation");
+  await press("Finish block");
+}
+
+/** The whole speaking block of a day with a text, without saying anything. */
+async function speak() {
+  await atBlock("Speaking");
+  for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish shadowing (Enter)" : "Next line (Enter)");
+  await afterShadowing({ retell: true });
+}
+
 describe.each([
   ["fakes at the ports", fakeWorld],
   ["the real stores on SQLite", sqliteWorld],
@@ -269,8 +288,9 @@ describe.each([
     for (let line = 1; line <= 5; line++) {
       await press("Listen (Space)");
       await waitFor(() => expect(world.spoken).toHaveLength(line));
-      await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+      await press(line === 5 ? "Finish shadowing (Enter)" : "Next line (Enter)");
     }
+    await afterShadowing({ retell: true });
     await press("Continue");
 
     await atBlock("Writing");
@@ -337,8 +357,9 @@ describe.each([
         await press("Listen (Space)");
         await waitFor(() => expect(world.spoken).toHaveLength(line));
       }
-      await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+      await press(line === 5 ? "Finish shadowing (Enter)" : "Next line (Enter)");
     }
+    await afterShadowing({ retell: false });
     expect(heard).toEqual(OFFLINE_LINES);
     expect(world.spoken).toEqual(noVoice ? [] : OFFLINE_LINES);
     await press("Continue");
@@ -402,8 +423,7 @@ describe.each([
     await atBlock("Reading");
     await press("Finish without summary");
     await press("Continue");
-    await atBlock("Speaking");
-    for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    await speak();
     await press("Continue");
     await atBlock("Writing");
     await spend(world, 2);
@@ -444,8 +464,7 @@ describe.each([
     await atBlock("Reading");
     await press("Finish without summary");
     await press("Continue");
-    await atBlock("Speaking");
-    for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
+    await speak();
     await press("Continue");
     await atBlock("Writing");
     fireEvent.change(screen.getByRole("textbox", { name: "Your text" }), { target: { value: WRITTEN } });
@@ -467,6 +486,7 @@ describe("offline mode", () => {
     await press("Finish block");
     await press("Continue");
     await atBlock("Speaking");
+    expect(await screen.findByText(/there is no conversation today/, {}, SLOW)).toBeInTheDocument();
     for (let line = 1; line <= 5; line++) await press(line === 5 ? "Finish block (Enter)" : "Next line (Enter)");
     await press("Continue");
     await atBlock("Writing");

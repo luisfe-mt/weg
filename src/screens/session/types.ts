@@ -87,6 +87,8 @@ export interface BlockProps {
    * ignore window-level keys. A block that uses Esc itself calls preventDefault on it.
    */
   paused: boolean;
+  /** Says that the block is waiting on a question before its work, so that no time on task counts. */
+  onHold?(held: boolean): void;
   /** Time already spent in this block before it mounted, so its timer does not start again. */
   secondsDone: number;
   /**

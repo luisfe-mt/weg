@@ -491,7 +491,13 @@ describe("ShadowBlock in the session", () => {
   });
 
   it('ends the block with "5 lines"', async () => {
-    render(<Session lesson={lesson} services={createFakeServices()} onExit={vi.fn()} />);
+    const services = createFakeServices();
+    // No conversation is due and there is no text to retell, so shadowing is the whole block.
+    for (let i = 0; i < 3; i++) {
+      const at = new Date(services.clock.now().getTime() - (i + 1) * 86_400_000).toISOString();
+      await services.attempts.save({ at, sublevelId: "A2.2", kind: "speaking", taskId: "t", response: "Ja.", feedback: null });
+    }
+    render(<Session lesson={lesson} services={services} onExit={vi.fn()} />);
     await settle();
     for (let i = 0; i < LINES.length; i++) await press("Enter");
     expect(screen.getByRole("status")).toHaveTextContent("5 lines");

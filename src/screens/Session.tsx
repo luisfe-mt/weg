@@ -4,7 +4,7 @@ import { Progress } from "@/components/ui/progress";
 import type { L1 } from "@/ports/ai-gateway";
 import { GrammarBlock } from "./session/GrammarBlock";
 import { ReadBlock } from "./session/ReadBlock";
-import { ShadowBlock } from "./session/ShadowBlock";
+import { SpeakBlock } from "./session/SpeakBlock";
 import { SrsBlock } from "./session/SrsBlock";
 import { WriteBlock } from "./session/WriteBlock";
 import { BLOCK_TITLES, type BlockProps, type Lesson, type Services } from "./session/types";
@@ -97,6 +97,8 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const [shadowLines, setShadowLines] = useState(lesson.shadowLines);
   const [paused, setPaused] = useState(false);
   const focusBeforePause = useRef<HTMLElement | null>(null);
+  /** The block on screen waits on a question: no time counts, but the screen is not paused. */
+  const [held, setHeld] = useState(false);
 
   const block = blocks[index];
   const line = lines[index];
@@ -105,7 +107,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
   const visit = useBlockVisit(lesson, services, {
     index,
     running,
-    paused,
+    paused: paused || held,
     shadowLines,
     canSpeak: speak.lines?.length !== 0,
     summaries: lines,
@@ -149,6 +151,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
     l1: lesson.l1,
     services,
     paused,
+    onHold: setHeld,
     secondsDone: resumed && resumed.blockIndex === index ? resumed.secondsDone : 0,
     onDone: (summary) => {
       visit.done(summary);
@@ -170,7 +173,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
         return <ReadBlock {...shared} grammar={grammar!} onShadowLines={takeLines} />;
       }
       case "speak":
-        return speak.lines && <ShadowBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
+        return speak.lines && <SpeakBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
       case "write":
         return <WriteBlock {...shared} />;
     }
