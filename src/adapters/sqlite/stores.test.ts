@@ -152,7 +152,12 @@ describe("card store", () => {
     ]);
     expect((await store.due(AT, "9999-01-01T00:00:00.000Z")).map((c) => c.itemId)).toEqual(["a", "b"]);
     expect(t.calls.at(-1)).toMatchObject({ method: "select", params: [AT, "9999-01-01T00:00:00.000Z"] });
-    expect(t.calls.at(-1)?.sql).toMatch(/WHERE suspended = 0 AND \(due <= \$1 OR last_review > \$2\) ORDER BY due, item_id, direction$/);
+    // The whole text: src-tauri/src/lib.rs checks the query plan of this very query. Change both.
+    expect(t.calls.at(-1)?.sql).toBe(
+      "SELECT item_id, direction, lemma, state, due, stability, difficulty, scheduled_days, " +
+        "learning_steps, reps, lapses, last_review, suspended " +
+        "FROM cards WHERE suspended = 0 AND (due <= $1 OR last_review > $2) ORDER BY due, item_id, direction",
+    );
   });
 });
 
