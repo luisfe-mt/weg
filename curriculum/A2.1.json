@@ -12016,6 +12016,4105 @@
         "en": "I put the book on the table.",
         "es": "Pongo el libro en la mesa."
       }
+    },
+    {
+      "id": "v-gottesdienst",
+      "lemma": "Gottesdienst",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gottesdienste",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "church service"
+        ],
+        "es": [
+          "oficio religioso",
+          "servicio religioso"
+        ]
+      },
+      "example": {
+        "de": "Am Sonntag war ich mit meiner Gastfamilie im Gottesdienst.",
+        "en": "On Sunday I was at the church service with my host family.",
+        "es": "El domingo estuve en el servicio religioso con mi familia anfitriona."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 2461
+    },
+    {
+      "id": "v-feuerwehrmann",
+      "lemma": "Feuerwehrmann",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Feuerwehrmänner",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "firefighter"
+        ],
+        "es": [
+          "bombero"
+        ]
+      },
+      "example": {
+        "de": "Mein Onkel ist seit zehn Jahren Feuerwehrmann.",
+        "en": "My uncle has been a firefighter for ten years.",
+        "es": "Mi tío es bombero desde hace diez años."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 2618
+    },
+    {
+      "id": "v-pfarrer",
+      "lemma": "Pfarrer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Pfarrer",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "pastor",
+          "parish priest"
+        ],
+        "es": [
+          "pastor",
+          "párroco"
+        ]
+      },
+      "example": {
+        "de": "Der Pfarrer hat uns die Kirche gezeigt.",
+        "en": "The pastor showed us the church.",
+        "es": "El párroco nos enseñó la iglesia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 2725
+    },
+    {
+      "id": "v-schneider",
+      "lemma": "Schneider",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schneider",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "tailor"
+        ],
+        "es": [
+          "sastre"
+        ]
+      },
+      "example": {
+        "de": "Der Schneider macht mir die Hose kürzer.",
+        "en": "The tailor is shortening the trousers for me.",
+        "es": "El sastre me acorta el pantalón."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 2966
+    },
+    {
+      "id": "v-friedhof",
+      "lemma": "Friedhof",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Friedhöfe",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "cemetery"
+        ],
+        "es": [
+          "cementerio"
+        ]
+      },
+      "example": {
+        "de": "Der Friedhof liegt direkt neben der Kirche.",
+        "en": "The cemetery is right next to the church.",
+        "es": "El cementerio está justo al lado de la iglesia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3069
+    },
+    {
+      "id": "v-loewe",
+      "lemma": "Löwe",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Löwen",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "lion"
+        ],
+        "es": [
+          "león"
+        ]
+      },
+      "example": {
+        "de": "Im Zoo haben wir einen Löwen gesehen.",
+        "en": "We saw a lion at the zoo.",
+        "es": "En el zoológico vimos un león."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3199
+    },
+    {
+      "id": "v-kloster",
+      "lemma": "Kloster",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Klöster",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "monastery",
+          "convent"
+        ],
+        "es": [
+          "monasterio",
+          "convento"
+        ]
+      },
+      "example": {
+        "de": "Am Samstag besuchen wir ein altes Kloster.",
+        "en": "On Saturday we are visiting an old monastery.",
+        "es": "El sábado visitamos un monasterio antiguo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3351
+    },
+    {
+      "id": "v-baer",
+      "lemma": "Bär",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Bären",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "bear"
+        ],
+        "es": [
+          "oso"
+        ]
+      },
+      "example": {
+        "de": "Als Kind hatte ich einen Bären aus Stoff.",
+        "en": "As a child I had a stuffed bear.",
+        "es": "De niño tenía un oso de peluche."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3469
+    },
+    {
+      "id": "v-stechen",
+      "lemma": "stechen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "sticht",
+        "praeteritum3sg": "stach",
+        "partizip2": "gestochen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "to sting",
+          "to prick"
+        ],
+        "es": [
+          "picar",
+          "pinchar"
+        ]
+      },
+      "example": {
+        "de": "Im Sommer hat mich eine Biene gestochen.",
+        "en": "A bee stung me in summer.",
+        "es": "En verano me picó una abeja."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3594
+    },
+    {
+      "id": "v-flagge",
+      "lemma": "Flagge",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Flaggen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "flag (national)"
+        ],
+        "es": [
+          "bandera (de un país)"
+        ]
+      },
+      "example": {
+        "de": "Vor dem Rathaus hängt eine Flagge.",
+        "en": "There is a flag hanging in front of the town hall.",
+        "es": "Delante del ayuntamiento hay una bandera."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3662
+    },
+    {
+      "id": "v-jagen",
+      "lemma": "jagen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "jagt",
+        "praeteritum3sg": "jagte",
+        "partizip2": "gejagt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "to hunt",
+          "to chase"
+        ],
+        "es": [
+          "cazar",
+          "perseguir"
+        ]
+      },
+      "example": {
+        "de": "Unsere Katze jagt gern Fliegen.",
+        "en": "Our cat likes chasing flies.",
+        "es": "A nuestro gato le gusta cazar moscas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3725
+    },
+    {
+      "id": "v-bellen",
+      "lemma": "bellen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bellt",
+        "praeteritum3sg": "bellte",
+        "partizip2": "gebellt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "to bark"
+        ],
+        "es": [
+          "ladrar"
+        ]
+      },
+      "example": {
+        "de": "Der Hund von nebenan hat die ganze Nacht gebellt.",
+        "en": "The dog next door barked all night.",
+        "es": "El perro de al lado estuvo ladrando toda la noche."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3908
+    },
+    {
+      "id": "v-krebs",
+      "lemma": "Krebs",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Krebse",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "cancer",
+          "crab"
+        ],
+        "es": [
+          "cáncer",
+          "cangrejo"
+        ]
+      },
+      "example": {
+        "de": "Meine Oma hatte Krebs, aber jetzt ist sie wieder gesund.",
+        "en": "My grandma had cancer, but now she is well again.",
+        "es": "Mi abuela tuvo cáncer, pero ya está sana otra vez."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 3762
+    },
+    {
+      "id": "v-ostern",
+      "lemma": "Ostern",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Ostern",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "Easter"
+        ],
+        "es": [
+          "Pascua"
+        ]
+      },
+      "example": {
+        "de": "An Ostern fahre ich zu meiner Familie.",
+        "en": "At Easter I am going to my family.",
+        "es": "En Pascua voy a ver a mi familia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4037
+    },
+    {
+      "id": "v-fahne",
+      "lemma": "Fahne",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fahnen",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "flag",
+          "banner"
+        ],
+        "es": [
+          "bandera",
+          "estandarte"
+        ]
+      },
+      "example": {
+        "de": "Beim Fest haben wir eine bunte Fahne getragen.",
+        "en": "At the festival we carried a colourful flag.",
+        "es": "En la fiesta llevamos una bandera de colores."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4039
+    },
+    {
+      "id": "v-kapelle",
+      "lemma": "Kapelle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kapellen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "chapel"
+        ],
+        "es": [
+          "capilla"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Berg steht eine kleine Kapelle.",
+        "en": "There is a small chapel on the hill.",
+        "es": "En la montaña hay una pequeña capilla."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4085
+    },
+    {
+      "id": "v-mama",
+      "lemma": "Mama",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Mamas",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "mum",
+          "mom"
+        ],
+        "es": [
+          "mamá"
+        ]
+      },
+      "example": {
+        "de": "Meine Mama ruft mich jeden Sonntag an.",
+        "en": "My mum calls me every Sunday.",
+        "es": "Mi mamá me llama todos los domingos."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4197
+    },
+    {
+      "id": "v-hammer",
+      "lemma": "Hammer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Hämmer",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "hammer"
+        ],
+        "es": [
+          "martillo"
+        ]
+      },
+      "example": {
+        "de": "Kannst du mir bitte deinen Hammer geben?",
+        "en": "Can you give me your hammer, please?",
+        "es": "¿Me puedes pasar tu martillo, por favor?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4198
+    },
+    {
+      "id": "v-dom",
+      "lemma": "Dom",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Dome",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "cathedral"
+        ],
+        "es": [
+          "catedral"
+        ]
+      },
+      "example": {
+        "de": "Wir treffen uns um drei Uhr vor dem Dom.",
+        "en": "We are meeting at three o'clock in front of the cathedral.",
+        "es": "Quedamos a las tres delante de la catedral."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4244
+    },
+    {
+      "id": "v-feierlich",
+      "lemma": "feierlich",
+      "pos": "adjective",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "solemn",
+          "festive (formal)"
+        ],
+        "es": [
+          "solemne"
+        ]
+      },
+      "example": {
+        "de": "Die Abschlussfeier war sehr feierlich.",
+        "en": "The graduation ceremony was very solemn.",
+        "es": "La ceremonia de graduación fue muy solemne."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4301
+    },
+    {
+      "id": "v-schwangerschaft",
+      "lemma": "Schwangerschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schwangerschaften",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "pregnancy"
+        ],
+        "es": [
+          "embarazo"
+        ]
+      },
+      "example": {
+        "de": "Während der Schwangerschaft sollte man nicht rauchen.",
+        "en": "You should not smoke during pregnancy.",
+        "es": "Durante el embarazo no se debería fumar."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4310
+    },
+    {
+      "id": "v-kuh",
+      "lemma": "Kuh",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kühe",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "cow"
+        ],
+        "es": [
+          "vaca"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Land habe ich zum ersten Mal eine Kuh gesehen.",
+        "en": "I saw a cow for the first time in the countryside.",
+        "es": "En el campo vi una vaca por primera vez."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4312
+    },
+    {
+      "id": "v-sommerferien",
+      "lemma": "Sommerferien",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sommerferien",
+      "pluralOnly": true,
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "summer holidays (school)"
+        ],
+        "es": [
+          "vacaciones de verano"
+        ]
+      },
+      "example": {
+        "de": "In den Sommerferien waren wir immer am Meer.",
+        "en": "In the summer holidays we were always at the seaside.",
+        "es": "En las vacaciones de verano siempre estábamos en el mar."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4316
+    },
+    {
+      "id": "v-zigarette",
+      "lemma": "Zigarette",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zigaretten",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "cigarette"
+        ],
+        "es": [
+          "cigarrillo"
+        ]
+      },
+      "example": {
+        "de": "Er raucht nach dem Essen immer eine Zigarette.",
+        "en": "He always smokes a cigarette after eating.",
+        "es": "Siempre se fuma un cigarrillo después de comer."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4331
+    },
+    {
+      "id": "v-schaf",
+      "lemma": "Schaf",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schafe",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "sheep"
+        ],
+        "es": [
+          "oveja"
+        ]
+      },
+      "example": {
+        "de": "Meine Großeltern hatten früher zwanzig Schafe.",
+        "en": "My grandparents used to have twenty sheep.",
+        "es": "Antes mis abuelos tenían veinte ovejas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4348
+    },
+    {
+      "id": "v-grab",
+      "lemma": "Grab",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gräber",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "grave"
+        ],
+        "es": [
+          "tumba"
+        ]
+      },
+      "example": {
+        "de": "Wir bringen Blumen zum Grab von meinem Opa.",
+        "en": "We are taking flowers to my grandpa's grave.",
+        "es": "Llevamos flores a la tumba de mi abuelo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4379
+    },
+    {
+      "id": "v-schiene",
+      "lemma": "Schiene",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schienen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "rail",
+          "track"
+        ],
+        "es": [
+          "riel",
+          "vía"
+        ]
+      },
+      "example": {
+        "de": "Auf den Schienen darf man nicht laufen.",
+        "en": "You must not walk on the tracks.",
+        "es": "No se puede caminar por las vías."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4381
+    },
+    {
+      "id": "v-jahresbeginn",
+      "lemma": "Jahresbeginn",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Jahresbeginne",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "start of the year"
+        ],
+        "es": [
+          "comienzo del año"
+        ]
+      },
+      "example": {
+        "de": "Zum Jahresbeginn mache ich immer einen Plan.",
+        "en": "At the start of the year I always make a plan.",
+        "es": "Al comenzar el año siempre hago un plan."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4404
+    },
+    {
+      "id": "v-sicherung",
+      "lemma": "Sicherung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Sicherungen",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "fuse"
+        ],
+        "es": [
+          "fusible"
+        ]
+      },
+      "example": {
+        "de": "Das Licht ist aus, die Sicherung ist kaputt.",
+        "en": "The light is off, the fuse is broken.",
+        "es": "No hay luz, el fusible está roto."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4416
+    },
+    {
+      "id": "v-zeile",
+      "lemma": "Zeile",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zeilen",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "line (of text)"
+        ],
+        "es": [
+          "línea",
+          "renglón"
+        ]
+      },
+      "example": {
+        "de": "Bitte lesen Sie die erste Zeile.",
+        "en": "Please read the first line.",
+        "es": "Por favor, lea la primera línea."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4429
+    },
+    {
+      "id": "v-sozialversicherung",
+      "lemma": "Sozialversicherung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "social insurance"
+        ],
+        "es": [
+          "seguridad social"
+        ]
+      },
+      "example": {
+        "de": "Für den Nebenjob brauche ich eine Nummer von der Sozialversicherung.",
+        "en": "For the part-time job I need a social insurance number.",
+        "es": "Para el trabajo a tiempo parcial necesito un número de la seguridad social."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4430
+    },
+    {
+      "id": "v-fluggesellschaft",
+      "lemma": "Fluggesellschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fluggesellschaften",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "airline (company)"
+        ],
+        "es": [
+          "compañía aérea",
+          "aerolínea"
+        ]
+      },
+      "example": {
+        "de": "Die Fluggesellschaft hat meinen Flug verschoben.",
+        "en": "The airline has rescheduled my flight.",
+        "es": "La aerolínea ha cambiado la hora de mi vuelo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4441
+    },
+    {
+      "id": "v-preiswert",
+      "lemma": "preiswert",
+      "pos": "adjective",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "good value",
+          "inexpensive"
+        ],
+        "es": [
+          "económico",
+          "a buen precio"
+        ]
+      },
+      "example": {
+        "de": "Die Mensa ist preiswert und lecker.",
+        "en": "The canteen is good value and tasty.",
+        "es": "El comedor es económico y rico."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4451
+    },
+    {
+      "id": "v-depression",
+      "lemma": "Depression",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Depressionen",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "depression"
+        ],
+        "es": [
+          "depresión"
+        ]
+      },
+      "example": {
+        "de": "Bei einer Depression sollte man mit einem Arzt sprechen.",
+        "en": "With depression you should talk to a doctor.",
+        "es": "Con una depresión se debería hablar con un médico."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4459
+    },
+    {
+      "id": "v-lizenz",
+      "lemma": "Lizenz",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Lizenzen",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "licence"
+        ],
+        "es": [
+          "licencia"
+        ]
+      },
+      "example": {
+        "de": "Für dieses Programm braucht man eine Lizenz.",
+        "en": "You need a licence for this program.",
+        "es": "Para este programa se necesita una licencia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4475
+    },
+    {
+      "id": "v-tierarzt",
+      "lemma": "Tierarzt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Tierärzte",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "vet"
+        ],
+        "es": [
+          "veterinario"
+        ]
+      },
+      "example": {
+        "de": "Unser Hund ist krank, wir müssen zum Tierarzt.",
+        "en": "Our dog is ill, we have to go to the vet.",
+        "es": "Nuestro perro está enfermo, tenemos que ir al veterinario."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4498
+    },
+    {
+      "id": "v-handwerker",
+      "lemma": "Handwerker",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Handwerker",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "tradesperson",
+          "repair worker"
+        ],
+        "es": [
+          "técnico",
+          "obrero especializado"
+        ]
+      },
+      "example": {
+        "de": "Morgen kommt ein Handwerker und repariert die Heizung.",
+        "en": "Tomorrow a repair worker is coming to fix the heating.",
+        "es": "Mañana viene un técnico a arreglar la calefacción."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4510
+    },
+    {
+      "id": "v-uebersetzung",
+      "lemma": "Übersetzung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Übersetzungen",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "translation"
+        ],
+        "es": [
+          "traducción"
+        ]
+      },
+      "example": {
+        "de": "Für die Uni brauche ich eine Übersetzung von meinem Zeugnis.",
+        "en": "For the university I need a translation of my certificate.",
+        "es": "Para la universidad necesito una traducción de mi certificado."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4516
+    },
+    {
+      "id": "v-vergnuegen",
+      "lemma": "Vergnügen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Vergnügen",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "pleasure"
+        ],
+        "es": [
+          "placer",
+          "gusto"
+        ]
+      },
+      "example": {
+        "de": "Es war mir ein Vergnügen.",
+        "en": "It was a pleasure.",
+        "es": "Ha sido un placer."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4517
+    },
+    {
+      "id": "v-intensivstation",
+      "lemma": "Intensivstation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Intensivstationen",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "intensive care unit"
+        ],
+        "es": [
+          "unidad de cuidados intensivos"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Unfall lag er zwei Tage auf der Intensivstation.",
+        "en": "After the accident he was in intensive care for two days.",
+        "es": "Después del accidente estuvo dos días en cuidados intensivos."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4525
+    },
+    {
+      "id": "v-betriebssystem",
+      "lemma": "Betriebssystem",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Betriebssysteme",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "operating system"
+        ],
+        "es": [
+          "sistema operativo"
+        ]
+      },
+      "example": {
+        "de": "Mein Laptop braucht ein neues Betriebssystem.",
+        "en": "My laptop needs a new operating system.",
+        "es": "Mi portátil necesita un sistema operativo nuevo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4526
+    },
+    {
+      "id": "v-weiterfahren",
+      "lemma": "weiterfahren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "fährt weiter",
+        "praeteritum3sg": "fuhr weiter",
+        "partizip2": "weitergefahren",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "to drive on",
+          "to continue the journey"
+        ],
+        "es": [
+          "seguir viaje",
+          "seguir conduciendo"
+        ]
+      },
+      "example": {
+        "de": "Nach der Pause sind wir nach Berlin weitergefahren.",
+        "en": "After the break we drove on to Berlin.",
+        "es": "Después de la pausa seguimos hasta Berlín."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4531
+    },
+    {
+      "id": "v-schatz",
+      "lemma": "Schatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Schätze",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "treasure",
+          "darling"
+        ],
+        "es": [
+          "tesoro",
+          "cariño"
+        ]
+      },
+      "example": {
+        "de": "Hallo Schatz, wie war dein Tag?",
+        "en": "Hi darling, how was your day?",
+        "es": "Hola, cariño, ¿qué tal tu día?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4541
+    },
+    {
+      "id": "v-zittern",
+      "lemma": "zittern",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "zittert",
+        "praeteritum3sg": "zitterte",
+        "partizip2": "gezittert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "to tremble",
+          "to shiver"
+        ],
+        "es": [
+          "temblar"
+        ]
+      },
+      "example": {
+        "de": "Ich habe Fieber und zittere vor Kälte.",
+        "en": "I have a temperature and I am shivering with cold.",
+        "es": "Tengo fiebre y estoy temblando de frío."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4563
+    },
+    {
+      "id": "v-gaststaette",
+      "lemma": "Gaststätte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Gaststätten",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "restaurant",
+          "inn"
+        ],
+        "es": [
+          "restaurante",
+          "fonda"
+        ]
+      },
+      "example": {
+        "de": "Die Gaststätte am Bahnhof ist montags geschlossen.",
+        "en": "The inn by the station is closed on Mondays.",
+        "es": "La fonda junto a la estación cierra los lunes."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4577
+    },
+    {
+      "id": "v-abonnement",
+      "lemma": "Abonnement",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Abonnements",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "subscription"
+        ],
+        "es": [
+          "suscripción",
+          "abono"
+        ]
+      },
+      "example": {
+        "de": "Ich habe mein Abonnement gestern gekündigt.",
+        "en": "I cancelled my subscription yesterday.",
+        "es": "Ayer cancelé mi suscripción."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4579
+    },
+    {
+      "id": "v-wirt",
+      "lemma": "Wirt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wirte",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "landlord of a pub",
+          "innkeeper"
+        ],
+        "es": [
+          "dueño de un bar",
+          "tabernero"
+        ]
+      },
+      "example": {
+        "de": "Der Wirt bringt uns noch zwei Bier.",
+        "en": "The landlord is bringing us two more beers.",
+        "es": "El dueño del bar nos trae otras dos cervezas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4583
+    },
+    {
+      "id": "v-atem",
+      "lemma": "Atem",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "breath"
+        ],
+        "es": [
+          "aliento",
+          "respiración"
+        ]
+      },
+      "example": {
+        "de": "Nach der Treppe habe ich keinen Atem mehr.",
+        "en": "After the stairs I am out of breath.",
+        "es": "Después de las escaleras me quedo sin aliento."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4590
+    },
+    {
+      "id": "v-erziehung",
+      "lemma": "Erziehung",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "upbringing",
+          "education at home"
+        ],
+        "es": [
+          "crianza",
+          "educación"
+        ]
+      },
+      "example": {
+        "de": "Die Erziehung von drei Kindern ist viel Arbeit.",
+        "en": "Raising three children is a lot of work.",
+        "es": "Criar a tres hijos da mucho trabajo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4591
+    },
+    {
+      "id": "v-geruch",
+      "lemma": "Geruch",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gerüche",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "smell"
+        ],
+        "es": [
+          "olor"
+        ]
+      },
+      "example": {
+        "de": "In der Küche ist ein komischer Geruch.",
+        "en": "There is a strange smell in the kitchen.",
+        "es": "En la cocina hay un olor raro."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4594
+    },
+    {
+      "id": "v-karneval",
+      "lemma": "Karneval",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "carnival"
+        ],
+        "es": [
+          "carnaval"
+        ]
+      },
+      "example": {
+        "de": "Im Februar feiern wir in Köln Karneval.",
+        "en": "In February we celebrate carnival in Cologne.",
+        "es": "En febrero celebramos el carnaval en Colonia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4607
+    },
+    {
+      "id": "v-saugen",
+      "lemma": "saugen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "saugt",
+        "praeteritum3sg": "saugte",
+        "partizip2": "gesaugt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "to suck",
+          "to vacuum (colloquial)"
+        ],
+        "es": [
+          "chupar",
+          "aspirar"
+        ]
+      },
+      "example": {
+        "de": "Am Samstag sauge ich immer den Flur.",
+        "en": "On Saturdays I always vacuum the hallway.",
+        "es": "Los sábados siempre paso la aspiradora por el pasillo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4614
+    },
+    {
+      "id": "v-genuss",
+      "lemma": "Genuss",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Genüsse",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "enjoyment",
+          "treat"
+        ],
+        "es": [
+          "deleite",
+          "disfrute"
+        ]
+      },
+      "example": {
+        "de": "Der Kaffee hier ist ein Genuss.",
+        "en": "The coffee here is a real treat.",
+        "es": "El café de aquí es una delicia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4615
+    },
+    {
+      "id": "v-neugierig",
+      "lemma": "neugierig",
+      "pos": "adjective",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "curious",
+          "nosy"
+        ],
+        "es": [
+          "curioso"
+        ]
+      },
+      "example": {
+        "de": "Meine Nachbarin ist sehr neugierig.",
+        "en": "My neighbour is very nosy.",
+        "es": "Mi vecina es muy curiosa."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4630
+    },
+    {
+      "id": "v-kleben",
+      "lemma": "kleben",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "klebt",
+        "praeteritum3sg": "klebte",
+        "partizip2": "geklebt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "to stick",
+          "to glue"
+        ],
+        "es": [
+          "pegar"
+        ]
+      },
+      "example": {
+        "de": "Ich klebe den Zettel an die Tür.",
+        "en": "I am sticking the note on the door.",
+        "es": "Pego la nota en la puerta."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4668
+    },
+    {
+      "id": "v-patientin",
+      "lemma": "Patientin",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Patientinnen",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "patient (female)"
+        ],
+        "es": [
+          "paciente (mujer)"
+        ]
+      },
+      "example": {
+        "de": "Die Ärztin spricht gerade mit einer Patientin.",
+        "en": "The doctor is talking to a patient right now.",
+        "es": "La médica está hablando ahora con una paciente."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4669
+    },
+    {
+      "id": "v-kasten",
+      "lemma": "Kasten",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kästen",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "crate",
+          "box"
+        ],
+        "es": [
+          "caja",
+          "cajón"
+        ]
+      },
+      "example": {
+        "de": "Wir haben einen Kasten Wasser gekauft.",
+        "en": "We bought a crate of water.",
+        "es": "Compramos una caja de botellas de agua."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4671
+    },
+    {
+      "id": "v-hoehle",
+      "lemma": "Höhle",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Höhlen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "cave"
+        ],
+        "es": [
+          "cueva"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Ausflug haben wir eine Höhle besucht.",
+        "en": "On the trip we visited a cave.",
+        "es": "En la excursión visitamos una cueva."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4689
+    },
+    {
+      "id": "v-newsletter",
+      "lemma": "Newsletter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Newsletter",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "newsletter"
+        ],
+        "es": [
+          "boletín informativo"
+        ]
+      },
+      "example": {
+        "de": "Ich habe den Newsletter von der Uni abonniert.",
+        "en": "I have subscribed to the university newsletter.",
+        "es": "Me he suscrito al boletín de la universidad."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4734
+    },
+    {
+      "id": "v-monitor",
+      "lemma": "Monitor",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Monitore",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "monitor"
+        ],
+        "es": [
+          "monitor"
+        ]
+      },
+      "example": {
+        "de": "Mein neuer Monitor ist sehr groß.",
+        "en": "My new monitor is very big.",
+        "es": "Mi monitor nuevo es muy grande."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4740
+    },
+    {
+      "id": "v-hardware",
+      "lemma": "Hardware",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "hardware"
+        ],
+        "es": [
+          "hardware"
+        ]
+      },
+      "example": {
+        "de": "Das Problem liegt nicht an der Hardware.",
+        "en": "The problem is not with the hardware.",
+        "es": "El problema no está en el hardware."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4776
+    },
+    {
+      "id": "v-insekt",
+      "lemma": "Insekt",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Insekten",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "insect"
+        ],
+        "es": [
+          "insecto"
+        ]
+      },
+      "example": {
+        "de": "Im Zimmer ist ein großes Insekt.",
+        "en": "There is a big insect in the room.",
+        "es": "Hay un insecto grande en la habitación."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4781
+    },
+    {
+      "id": "v-lebensjahr",
+      "lemma": "Lebensjahr",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Lebensjahre",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "year of life",
+          "year of age"
+        ],
+        "es": [
+          "año de vida",
+          "año de edad"
+        ]
+      },
+      "example": {
+        "de": "Ab dem sechsten Lebensjahr gehen die Kinder in die Schule.",
+        "en": "From the age of six children go to school.",
+        "es": "A partir de los seis años los niños van a la escuela."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4782
+    },
+    {
+      "id": "v-pension",
+      "lemma": "Pension",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pensionen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "guesthouse"
+        ],
+        "es": [
+          "pensión",
+          "hostal"
+        ]
+      },
+      "example": {
+        "de": "Wir haben in einer kleinen Pension übernachtet.",
+        "en": "We stayed overnight in a small guesthouse.",
+        "es": "Nos alojamos en una pensión pequeña."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4795
+    },
+    {
+      "id": "v-heilen",
+      "lemma": "heilen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "heilt",
+        "praeteritum3sg": "heilte",
+        "partizip2": "geheilt",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "to heal",
+          "to cure"
+        ],
+        "es": [
+          "curar",
+          "sanar"
+        ]
+      },
+      "example": {
+        "de": "Die Wunde an meiner Hand ist schnell geheilt.",
+        "en": "The wound on my hand healed quickly.",
+        "es": "La herida de mi mano se curó rápido."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4829
+    },
+    {
+      "id": "v-faden",
+      "lemma": "Faden",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Fäden",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "thread"
+        ],
+        "es": [
+          "hilo"
+        ]
+      },
+      "example": {
+        "de": "Ich brauche eine Nadel und einen Faden.",
+        "en": "I need a needle and a thread.",
+        "es": "Necesito una aguja y un hilo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4843
+    },
+    {
+      "id": "v-papa",
+      "lemma": "Papa",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Papas",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "dad"
+        ],
+        "es": [
+          "papá"
+        ]
+      },
+      "example": {
+        "de": "Mein Papa kann sehr gut kochen.",
+        "en": "My dad is very good at cooking.",
+        "es": "Mi papá cocina muy bien."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4853
+    },
+    {
+      "id": "v-kerze",
+      "lemma": "Kerze",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kerzen",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "candle"
+        ],
+        "es": [
+          "vela"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Tisch steht eine Kerze.",
+        "en": "There is a candle on the table.",
+        "es": "Hay una vela sobre la mesa."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4872
+    },
+    {
+      "id": "v-anreise",
+      "lemma": "Anreise",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Anreisen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "journey there",
+          "arrival"
+        ],
+        "es": [
+          "viaje de ida",
+          "llegada"
+        ]
+      },
+      "example": {
+        "de": "Die Anreise mit dem Zug dauert drei Stunden.",
+        "en": "The journey there by train takes three hours.",
+        "es": "El viaje de ida en tren dura tres horas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4910
+    },
+    {
+      "id": "v-maerchen",
+      "lemma": "Märchen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Märchen",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "fairy tale"
+        ],
+        "es": [
+          "cuento de hadas"
+        ]
+      },
+      "example": {
+        "de": "Meine Oma hat mir jeden Abend ein Märchen erzählt.",
+        "en": "My grandma told me a fairy tale every evening.",
+        "es": "Mi abuela me contaba un cuento cada noche."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4921
+    },
+    {
+      "id": "v-landung",
+      "lemma": "Landung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Landungen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "landing"
+        ],
+        "es": [
+          "aterrizaje"
+        ]
+      },
+      "example": {
+        "de": "Nach der Landung schreibe ich dir.",
+        "en": "I will write to you after landing.",
+        "es": "Después del aterrizaje te escribo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4922
+    },
+    {
+      "id": "v-jahrestag",
+      "lemma": "Jahrestag",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Jahrestage",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "anniversary"
+        ],
+        "es": [
+          "aniversario"
+        ]
+      },
+      "example": {
+        "de": "Heute ist unser erster Jahrestag.",
+        "en": "Today is our first anniversary.",
+        "es": "Hoy es nuestro primer aniversario."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4923
+    },
+    {
+      "id": "v-abstellen",
+      "lemma": "abstellen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stellt ab",
+        "praeteritum3sg": "stellte ab",
+        "partizip2": "abgestellt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "to put down",
+          "to switch off (supply)"
+        ],
+        "es": [
+          "dejar",
+          "cortar (agua, luz)"
+        ]
+      },
+      "example": {
+        "de": "Du kannst deinen Koffer im Flur abstellen.",
+        "en": "You can put your suitcase down in the hallway.",
+        "es": "Puedes dejar tu maleta en el pasillo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4935
+    },
+    {
+      "id": "v-airline",
+      "lemma": "Airline",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Airlines",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "airline (informal name)"
+        ],
+        "es": [
+          "aerolínea (término informal)"
+        ]
+      },
+      "example": {
+        "de": "Bei dieser Airline kostet das Gepäck extra.",
+        "en": "With this airline luggage costs extra.",
+        "es": "En esta aerolínea el equipaje se paga aparte."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4946
+    },
+    {
+      "id": "v-mikrofon",
+      "lemma": "Mikrofon",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Mikrofone",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "microphone"
+        ],
+        "es": [
+          "micrófono"
+        ]
+      },
+      "example": {
+        "de": "Dein Mikrofon ist aus, wir hören dich nicht.",
+        "en": "Your microphone is off, we cannot hear you.",
+        "es": "Tienes el micrófono apagado, no te oímos."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4981
+    },
+    {
+      "id": "v-feucht",
+      "lemma": "feucht",
+      "pos": "adjective",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "damp",
+          "moist"
+        ],
+        "es": [
+          "húmedo"
+        ]
+      },
+      "example": {
+        "de": "Die Wand im Bad ist feucht.",
+        "en": "The wall in the bathroom is damp.",
+        "es": "La pared del baño está húmeda."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4991
+    },
+    {
+      "id": "v-jahreswechsel",
+      "lemma": "Jahreswechsel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Jahreswechsel",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "turn of the year"
+        ],
+        "es": [
+          "cambio de año"
+        ]
+      },
+      "example": {
+        "de": "Zum Jahreswechsel sind wir in Wien gewesen.",
+        "en": "We were in Vienna at the turn of the year.",
+        "es": "En el cambio de año estuvimos en Viena."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 4994
+    },
+    {
+      "id": "v-versenden",
+      "lemma": "versenden",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "versendet",
+        "praeteritum3sg": "versandte",
+        "partizip2": "versandt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "to send out"
+        ],
+        "es": [
+          "enviar",
+          "mandar"
+        ]
+      },
+      "example": {
+        "de": "Das Büro versendet die Briefe am Freitag.",
+        "en": "The office sends out the letters on Friday.",
+        "es": "La oficina envía las cartas el viernes."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5023
+    },
+    {
+      "id": "v-staub",
+      "lemma": "Staub",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "dust"
+        ],
+        "es": [
+          "polvo"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Regal liegt viel Staub.",
+        "en": "There is a lot of dust on the shelf.",
+        "es": "Hay mucho polvo en la estantería."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5058
+    },
+    {
+      "id": "v-benzin",
+      "lemma": "Benzin",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "petrol",
+          "gasoline"
+        ],
+        "es": [
+          "gasolina"
+        ]
+      },
+      "example": {
+        "de": "Wir müssen noch Benzin kaufen.",
+        "en": "We still need to buy petrol.",
+        "es": "Todavía tenemos que comprar gasolina."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5078
+    },
+    {
+      "id": "v-kohl",
+      "lemma": "Kohl",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "cabbage"
+        ],
+        "es": [
+          "col",
+          "repollo"
+        ]
+      },
+      "example": {
+        "de": "Im Winter essen wir oft Kohl.",
+        "en": "In winter we often eat cabbage.",
+        "es": "En invierno comemos col a menudo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5092
+    },
+    {
+      "id": "v-spezialitaet",
+      "lemma": "Spezialität",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Spezialitäten",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "speciality"
+        ],
+        "es": [
+          "especialidad"
+        ]
+      },
+      "example": {
+        "de": "Diese Wurst ist eine Spezialität aus der Region.",
+        "en": "This sausage is a regional speciality.",
+        "es": "Esta salchicha es una especialidad de la región."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5102
+    },
+    {
+      "id": "v-versicherter",
+      "lemma": "Versicherter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Versicherte",
+      "adjectival": true,
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "insured person"
+        ],
+        "es": [
+          "asegurado"
+        ]
+      },
+      "example": {
+        "de": "Jeder Versicherte bekommt eine Karte.",
+        "en": "Every insured person gets a card.",
+        "es": "Cada asegurado recibe una tarjeta."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5106
+    },
+    {
+      "id": "v-blind",
+      "lemma": "blind",
+      "pos": "adjective",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "blind"
+        ],
+        "es": [
+          "ciego"
+        ]
+      },
+      "example": {
+        "de": "Unser Nachbar ist seit seiner Kindheit blind.",
+        "en": "Our neighbour has been blind since childhood.",
+        "es": "Nuestro vecino es ciego desde niño."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5114
+    },
+    {
+      "id": "v-erzaehlung",
+      "lemma": "Erzählung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Erzählungen",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "story",
+          "account"
+        ],
+        "es": [
+          "relato",
+          "narración"
+        ]
+      },
+      "example": {
+        "de": "Die Erzählung von meinem Opa war sehr spannend.",
+        "en": "My grandpa's story was very exciting.",
+        "es": "El relato de mi abuelo fue muy emocionante."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5115
+    },
+    {
+      "id": "v-menue",
+      "lemma": "Menü",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Menüs",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "set meal",
+          "menu (software)"
+        ],
+        "es": [
+          "menú"
+        ]
+      },
+      "example": {
+        "de": "Mittags gibt es ein Menü mit Suppe und Salat.",
+        "en": "At lunchtime there is a set meal with soup and salad.",
+        "es": "Al mediodía hay un menú con sopa y ensalada."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5123
+    },
+    {
+      "id": "v-sack",
+      "lemma": "Sack",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Säcke",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "sack",
+          "large bag"
+        ],
+        "es": [
+          "saco"
+        ]
+      },
+      "example": {
+        "de": "Er trägt einen Sack Kartoffeln in den Keller.",
+        "en": "He is carrying a sack of potatoes to the cellar.",
+        "es": "Lleva un saco de papas al sótano."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5142
+    },
+    {
+      "id": "v-sehenswert",
+      "lemma": "sehenswert",
+      "pos": "adjective",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "worth seeing"
+        ],
+        "es": [
+          "digno de ver"
+        ]
+      },
+      "example": {
+        "de": "Die Altstadt ist wirklich sehenswert.",
+        "en": "The old town is really worth seeing.",
+        "es": "El casco antiguo de verdad vale la pena verlo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5161
+    },
+    {
+      "id": "v-faust",
+      "lemma": "Faust",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fäuste",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "fist"
+        ],
+        "es": [
+          "puño"
+        ]
+      },
+      "example": {
+        "de": "Er hat mit der Faust auf den Tisch geschlagen.",
+        "en": "He banged his fist on the table.",
+        "es": "Dio un puñetazo en la mesa."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5166
+    },
+    {
+      "id": "v-wanderer",
+      "lemma": "Wanderer",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Wanderer",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "hiker"
+        ],
+        "es": [
+          "excursionista",
+          "senderista"
+        ]
+      },
+      "example": {
+        "de": "Am Sonntag sind viele Wanderer unterwegs.",
+        "en": "On Sundays there are lots of hikers out and about.",
+        "es": "Los domingos hay muchos senderistas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5167
+    },
+    {
+      "id": "v-chat",
+      "lemma": "Chat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Chats",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "chat (online)"
+        ],
+        "es": [
+          "chat"
+        ]
+      },
+      "example": {
+        "de": "Ich habe dir im Chat die Adresse geschickt.",
+        "en": "I sent you the address in the chat.",
+        "es": "Te mandé la dirección por el chat."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5176
+    },
+    {
+      "id": "v-beissen",
+      "lemma": "beißen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "beißt",
+        "praeteritum3sg": "biss",
+        "partizip2": "gebissen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "to bite"
+        ],
+        "es": [
+          "morder"
+        ]
+      },
+      "example": {
+        "de": "Keine Angst, mein Hund beißt nicht.",
+        "en": "Don't worry, my dog doesn't bite.",
+        "es": "Tranquilo, mi perro no muerde."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5177
+    },
+    {
+      "id": "v-fachhochschule",
+      "lemma": "Fachhochschule",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fachhochschulen",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "university of applied sciences"
+        ],
+        "es": [
+          "universidad de ciencias aplicadas"
+        ]
+      },
+      "example": {
+        "de": "Meine Freundin studiert an einer Fachhochschule.",
+        "en": "My friend studies at a university of applied sciences.",
+        "es": "Mi amiga estudia en una universidad de ciencias aplicadas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5196
+    },
+    {
+      "id": "v-trinkwasser",
+      "lemma": "Trinkwasser",
+      "pos": "noun",
+      "article": "das",
+      "plural": null,
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "drinking water"
+        ],
+        "es": [
+          "agua potable"
+        ]
+      },
+      "example": {
+        "de": "Das hier ist kein Trinkwasser.",
+        "en": "This is not drinking water.",
+        "es": "Esto no es agua potable."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5209
+    },
+    {
+      "id": "v-festplatte",
+      "lemma": "Festplatte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Festplatten",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "hard drive"
+        ],
+        "es": [
+          "disco duro"
+        ]
+      },
+      "example": {
+        "de": "Meine Festplatte ist fast voll.",
+        "en": "My hard drive is almost full.",
+        "es": "Mi disco duro está casi lleno."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5235
+    },
+    {
+      "id": "v-muenze",
+      "lemma": "Münze",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Münzen",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "coin"
+        ],
+        "es": [
+          "moneda"
+        ]
+      },
+      "example": {
+        "de": "Für den Automaten brauche ich eine Münze.",
+        "en": "I need a coin for the machine.",
+        "es": "Necesito una moneda para la máquina."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5247
+    },
+    {
+      "id": "v-lehrgang",
+      "lemma": "Lehrgang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Lehrgänge",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "training course"
+        ],
+        "es": [
+          "curso de capacitación"
+        ]
+      },
+      "example": {
+        "de": "Ich mache im Mai einen Lehrgang für Erste Hilfe.",
+        "en": "I am doing a first aid course in May.",
+        "es": "En mayo hago un curso de primeros auxilios."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5255
+    },
+    {
+      "id": "v-maler",
+      "lemma": "Maler",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Maler",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "painter"
+        ],
+        "es": [
+          "pintor"
+        ]
+      },
+      "example": {
+        "de": "Nächste Woche kommt der Maler in unsere Wohnung.",
+        "en": "The painter is coming to our flat next week.",
+        "es": "La semana que viene viene el pintor a nuestro departamento."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5262
+    },
+    {
+      "id": "v-erziehen",
+      "lemma": "erziehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erzieht",
+        "praeteritum3sg": "erzog",
+        "partizip2": "erzogen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "to bring up (a child)",
+          "to train"
+        ],
+        "es": [
+          "criar",
+          "educar"
+        ]
+      },
+      "example": {
+        "de": "Meine Großmutter hat fünf Kinder erzogen.",
+        "en": "My grandmother brought up five children.",
+        "es": "Mi abuela crio a cinco hijos."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5268
+    },
+    {
+      "id": "v-buchstabe",
+      "lemma": "Buchstabe",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Buchstaben",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "letter (of the alphabet)"
+        ],
+        "es": [
+          "letra"
+        ]
+      },
+      "example": {
+        "de": "Mein Vorname hat nur drei Buchstaben.",
+        "en": "My first name has only three letters.",
+        "es": "Mi nombre solo tiene tres letras."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5270
+    },
+    {
+      "id": "v-campingplatz",
+      "lemma": "Campingplatz",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Campingplätze",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "campsite"
+        ],
+        "es": [
+          "camping",
+          "campamento"
+        ]
+      },
+      "example": {
+        "de": "Wir haben auf einem Campingplatz am See geschlafen.",
+        "en": "We slept at a campsite by the lake.",
+        "es": "Dormimos en un camping junto al lago."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5285
+    },
+    {
+      "id": "v-eisbaer",
+      "lemma": "Eisbär",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Eisbären",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "polar bear"
+        ],
+        "es": [
+          "oso polar"
+        ]
+      },
+      "example": {
+        "de": "Im Zoo gibt es zwei Eisbären.",
+        "en": "There are two polar bears at the zoo.",
+        "es": "En el zoológico hay dos osos polares."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5293
+    },
+    {
+      "id": "v-deckel",
+      "lemma": "Deckel",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Deckel",
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "lid"
+        ],
+        "es": [
+          "tapa"
+        ]
+      },
+      "example": {
+        "de": "Wo ist der Deckel für diesen Topf?",
+        "en": "Where is the lid for this pot?",
+        "es": "¿Dónde está la tapa de esta olla?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5300
+    },
+    {
+      "id": "v-piste",
+      "lemma": "Piste",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Pisten",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "ski slope",
+          "runway"
+        ],
+        "es": [
+          "pista"
+        ]
+      },
+      "example": {
+        "de": "Die Piste ist heute sehr voll.",
+        "en": "The ski slope is very crowded today.",
+        "es": "Hoy la pista está muy llena."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5319
+    },
+    {
+      "id": "v-wueste",
+      "lemma": "Wüste",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Wüsten",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "desert"
+        ],
+        "es": [
+          "desierto"
+        ]
+      },
+      "example": {
+        "de": "In der Wüste ist es am Tag sehr heiß.",
+        "en": "In the desert it is very hot during the day.",
+        "es": "En el desierto hace mucho calor de día."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5335
+    },
+    {
+      "id": "v-anklicken",
+      "lemma": "anklicken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "klickt an",
+        "praeteritum3sg": "klickte an",
+        "partizip2": "angeklickt",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "to click on"
+        ],
+        "es": [
+          "hacer clic en"
+        ]
+      },
+      "example": {
+        "de": "Du musst den Link anklicken.",
+        "en": "You have to click on the link.",
+        "es": "Tienes que hacer clic en el enlace."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5341
+    },
+    {
+      "id": "v-mobiltelefon",
+      "lemma": "Mobiltelefon",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Mobiltelefone",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "mobile phone (formal)"
+        ],
+        "es": [
+          "teléfono móvil (formal)"
+        ]
+      },
+      "example": {
+        "de": "Bitte schalten Sie Ihr Mobiltelefon aus.",
+        "en": "Please switch off your mobile phone.",
+        "es": "Por favor, apague su teléfono móvil."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5361
+    },
+    {
+      "id": "v-uebernachtung",
+      "lemma": "Übernachtung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Übernachtungen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "overnight stay"
+        ],
+        "es": [
+          "pernoctación",
+          "noche de alojamiento"
+        ]
+      },
+      "example": {
+        "de": "Eine Übernachtung mit Frühstück kostet fünfzig Euro.",
+        "en": "One overnight stay with breakfast costs fifty euros.",
+        "es": "Una noche con desayuno cuesta cincuenta euros."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5363
+    },
+    {
+      "id": "v-buchung",
+      "lemma": "Buchung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Buchungen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "booking"
+        ],
+        "es": [
+          "reserva"
+        ]
+      },
+      "example": {
+        "de": "Ich habe die Buchung per E-Mail bekommen.",
+        "en": "I received the booking by email.",
+        "es": "Recibí la reserva por correo electrónico."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5364
+    },
+    {
+      "id": "v-zimmermann",
+      "lemma": "Zimmermann",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Zimmerleute",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "carpenter (building)"
+        ],
+        "es": [
+          "carpintero (de obra)"
+        ]
+      },
+      "example": {
+        "de": "Mein Cousin lernt Zimmermann.",
+        "en": "My cousin is training to be a carpenter.",
+        "es": "Mi primo está aprendiendo el oficio de carpintero."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5371
+    },
+    {
+      "id": "v-priester",
+      "lemma": "Priester",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Priester",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "priest"
+        ],
+        "es": [
+          "sacerdote"
+        ]
+      },
+      "example": {
+        "de": "Der Priester begrüßt die Gäste vor der Kirche.",
+        "en": "The priest greets the guests in front of the church.",
+        "es": "El sacerdote saluda a los invitados delante de la iglesia."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5379
+    },
+    {
+      "id": "v-witzig",
+      "lemma": "witzig",
+      "pos": "adjective",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "funny",
+          "witty"
+        ],
+        "es": [
+          "gracioso",
+          "chistoso"
+        ]
+      },
+      "example": {
+        "de": "Dein Mitbewohner ist wirklich witzig.",
+        "en": "Your flatmate is really funny.",
+        "es": "Tu compañero de piso es muy gracioso."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5380
+    },
+    {
+      "id": "v-verdienst",
+      "lemma": "Verdienst",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Verdienste",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "earnings"
+        ],
+        "es": [
+          "ingresos",
+          "sueldo"
+        ]
+      },
+      "example": {
+        "de": "Mein Verdienst im Nebenjob ist nicht hoch.",
+        "en": "My earnings from the part-time job are not high.",
+        "es": "Lo que gano en mi trabajo a tiempo parcial no es mucho."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5384
+    },
+    {
+      "id": "v-tastatur",
+      "lemma": "Tastatur",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Tastaturen",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "keyboard"
+        ],
+        "es": [
+          "teclado"
+        ]
+      },
+      "example": {
+        "de": "Auf meiner Tastatur gibt es kein ß.",
+        "en": "There is no ß on my keyboard.",
+        "es": "Mi teclado no tiene la ß."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5388
+    },
+    {
+      "id": "v-impfstoff",
+      "lemma": "Impfstoff",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Impfstoffe",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "vaccine"
+        ],
+        "es": [
+          "vacuna (sustancia)"
+        ]
+      },
+      "example": {
+        "de": "Die Praxis hat den Impfstoff schon bekommen.",
+        "en": "The practice has already received the vaccine.",
+        "es": "El consultorio ya ha recibido la vacuna."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5390
+    },
+    {
+      "id": "v-mitarbeit",
+      "lemma": "Mitarbeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "participation",
+          "collaboration"
+        ],
+        "es": [
+          "participación",
+          "colaboración"
+        ]
+      },
+      "example": {
+        "de": "Vielen Dank für deine Mitarbeit im Projekt.",
+        "en": "Thank you for your work on the project.",
+        "es": "Muchas gracias por tu colaboración en el proyecto."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5413
+    },
+    {
+      "id": "v-kaufmann",
+      "lemma": "Kaufmann",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Kaufleute",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "merchant",
+          "trained business clerk"
+        ],
+        "es": [
+          "comerciante"
+        ]
+      },
+      "example": {
+        "de": "Mein Vater ist Kaufmann von Beruf.",
+        "en": "My father is a businessman by training.",
+        "es": "Mi padre es comerciante de profesión."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5417
+    },
+    {
+      "id": "v-albtraum",
+      "lemma": "Albtraum",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Albträume",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "nightmare"
+        ],
+        "es": [
+          "pesadilla"
+        ]
+      },
+      "example": {
+        "de": "Gestern Nacht hatte ich einen Albtraum.",
+        "en": "I had a nightmare last night.",
+        "es": "Anoche tuve una pesadilla."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5422
+    },
+    {
+      "id": "v-brauerei",
+      "lemma": "Brauerei",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Brauereien",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "brewery"
+        ],
+        "es": [
+          "cervecería (fábrica)"
+        ]
+      },
+      "example": {
+        "de": "Am Samstag haben wir eine Brauerei besucht.",
+        "en": "On Saturday we visited a brewery.",
+        "es": "El sábado visitamos una fábrica de cerveza."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5427
+    },
+    {
+      "id": "v-kreditkarte",
+      "lemma": "Kreditkarte",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kreditkarten",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "credit card"
+        ],
+        "es": [
+          "tarjeta de crédito"
+        ]
+      },
+      "example": {
+        "de": "Kann ich mit Kreditkarte bezahlen?",
+        "en": "Can I pay by credit card?",
+        "es": "¿Puedo pagar con tarjeta de crédito?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5471
+    },
+    {
+      "id": "v-zufahrt",
+      "lemma": "Zufahrt",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zufahrten",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "access road",
+          "driveway"
+        ],
+        "es": [
+          "acceso (para vehículos)"
+        ]
+      },
+      "example": {
+        "de": "Die Zufahrt zum Hof ist heute gesperrt.",
+        "en": "The access to the yard is closed today.",
+        "es": "Hoy el acceso al patio está cerrado."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5493
+    },
+    {
+      "id": "v-getreide",
+      "lemma": "Getreide",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Getreide",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "grain",
+          "cereals"
+        ],
+        "es": [
+          "cereales",
+          "grano"
+        ]
+      },
+      "example": {
+        "de": "Aus Getreide macht man Brot.",
+        "en": "Bread is made from grain.",
+        "es": "Con los cereales se hace pan."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5513
+    },
+    {
+      "id": "v-gras",
+      "lemma": "Gras",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Gräser",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "grass"
+        ],
+        "es": [
+          "hierba",
+          "pasto"
+        ]
+      },
+      "example": {
+        "de": "Wir sitzen im Park im Gras.",
+        "en": "We are sitting on the grass in the park.",
+        "es": "Estamos sentados en el pasto del parque."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5514
+    },
+    {
+      "id": "v-haustier",
+      "lemma": "Haustier",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Haustiere",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "pet"
+        ],
+        "es": [
+          "mascota"
+        ]
+      },
+      "example": {
+        "de": "Hattest du als Kind ein Haustier?",
+        "en": "Did you have a pet as a child?",
+        "es": "¿De niño tenías una mascota?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5519
+    },
+    {
+      "id": "v-stall",
+      "lemma": "Stall",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Ställe",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "stable",
+          "shed (for animals)"
+        ],
+        "es": [
+          "establo"
+        ]
+      },
+      "example": {
+        "de": "Die Kühe stehen im Stall.",
+        "en": "The cows are in the shed.",
+        "es": "Las vacas están en el establo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5521
+    },
+    {
+      "id": "v-button",
+      "lemma": "Button",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Buttons",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "button (on screen)"
+        ],
+        "es": [
+          "botón (en pantalla)"
+        ]
+      },
+      "example": {
+        "de": "Klick bitte auf den blauen Button.",
+        "en": "Please click on the blue button.",
+        "es": "Haz clic en el botón azul, por favor."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5540
+    },
+    {
+      "id": "v-schwanger",
+      "lemma": "schwanger",
+      "pos": "adjective",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "pregnant"
+        ],
+        "es": [
+          "embarazada"
+        ]
+      },
+      "example": {
+        "de": "Meine Schwester ist schwanger.",
+        "en": "My sister is pregnant.",
+        "es": "Mi hermana está embarazada."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5542
+    },
+    {
+      "id": "v-geschaeftsmann",
+      "lemma": "Geschäftsmann",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Geschäftsleute",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "businessman"
+        ],
+        "es": [
+          "hombre de negocios",
+          "empresario"
+        ]
+      },
+      "example": {
+        "de": "Im Zug neben mir sitzt ein Geschäftsmann.",
+        "en": "A businessman is sitting next to me on the train.",
+        "es": "A mi lado en el tren va un hombre de negocios."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5559
+    },
+    {
+      "id": "v-zubereiten",
+      "lemma": "zubereiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "bereitet zu",
+        "praeteritum3sg": "bereitete zu",
+        "partizip2": "zubereitet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "to prepare (food)"
+        ],
+        "es": [
+          "preparar (comida)"
+        ]
+      },
+      "example": {
+        "de": "Wir bereiten das Essen zusammen zu.",
+        "en": "We prepare the food together.",
+        "es": "Preparamos la comida juntos."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5565
+    },
+    {
+      "id": "v-scheidung",
+      "lemma": "Scheidung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Scheidungen",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "divorce"
+        ],
+        "es": [
+          "divorcio"
+        ]
+      },
+      "example": {
+        "de": "Nach der Scheidung hat meine Mutter allein gelebt.",
+        "en": "After the divorce my mother lived alone.",
+        "es": "Después del divorcio mi madre vivió sola."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5577
+    },
+    {
+      "id": "v-vorfreude",
+      "lemma": "Vorfreude",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Vorfreuden",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "anticipation",
+          "excitement beforehand"
+        ],
+        "es": [
+          "ilusión (antes de algo)"
+        ]
+      },
+      "example": {
+        "de": "Die Vorfreude auf die Ferien ist groß.",
+        "en": "Everyone is really looking forward to the holidays.",
+        "es": "Hay mucha ilusión por las vacaciones."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5581
+    },
+    {
+      "id": "v-biene",
+      "lemma": "Biene",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Bienen",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "bee"
+        ],
+        "es": [
+          "abeja"
+        ]
+      },
+      "example": {
+        "de": "Die Biene sitzt auf der Blume.",
+        "en": "The bee is sitting on the flower.",
+        "es": "La abeja está posada en la flor."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5598
+    },
+    {
+      "id": "v-verguetung",
+      "lemma": "Vergütung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Vergütungen",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "remuneration",
+          "pay (formal)"
+        ],
+        "es": [
+          "remuneración"
+        ]
+      },
+      "example": {
+        "de": "Die Vergütung steht im Vertrag.",
+        "en": "The pay is stated in the contract.",
+        "es": "La remuneración figura en el contrato."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5602
+    },
+    {
+      "id": "v-schein",
+      "lemma": "Schein",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Scheine",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "banknote",
+          "certificate of attendance"
+        ],
+        "es": [
+          "billete",
+          "certificado de curso"
+        ]
+      },
+      "example": {
+        "de": "Ich habe nur einen Schein und keine Münzen.",
+        "en": "I only have a banknote and no coins.",
+        "es": "Solo tengo un billete y ninguna moneda."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5614
+    },
+    {
+      "id": "v-trocknen",
+      "lemma": "trocknen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "trocknet",
+        "praeteritum3sg": "trocknete",
+        "partizip2": "getrocknet",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "to dry"
+        ],
+        "es": [
+          "secar",
+          "secarse (ropa)"
+        ]
+      },
+      "example": {
+        "de": "Die Wäsche trocknet auf dem Balkon.",
+        "en": "The washing is drying on the balcony.",
+        "es": "La ropa se está secando en el balcón."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5616
+    },
+    {
+      "id": "v-einkaufszentrum",
+      "lemma": "Einkaufszentrum",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Einkaufszentren",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "shopping centre"
+        ],
+        "es": [
+          "centro comercial"
+        ]
+      },
+      "example": {
+        "de": "Das neue Einkaufszentrum liegt am Bahnhof.",
+        "en": "The new shopping centre is by the station.",
+        "es": "El centro comercial nuevo está junto a la estación."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5629
+    },
+    {
+      "id": "v-ausschalten",
+      "lemma": "ausschalten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "schaltet aus",
+        "praeteritum3sg": "schaltete aus",
+        "partizip2": "ausgeschaltet",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "themes": [
+        "wg-haushalt"
+      ],
+      "translations": {
+        "en": [
+          "to switch off"
+        ],
+        "es": [
+          "apagar"
+        ]
+      },
+      "example": {
+        "de": "Du sollst abends das Licht ausschalten.",
+        "en": "You should switch off the light in the evening.",
+        "es": "Por la noche debes apagar la luz."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5633
+    },
+    {
+      "id": "v-verschenken",
+      "lemma": "verschenken",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "verschenkt",
+        "praeteritum3sg": "verschenkte",
+        "partizip2": "verschenkt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "to give away"
+        ],
+        "es": [
+          "regalar (deshacerse de algo)"
+        ]
+      },
+      "example": {
+        "de": "Ich verschenke mein altes Sofa.",
+        "en": "I am giving away my old sofa.",
+        "es": "Regalo mi sofá viejo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5634
+    },
+    {
+      "id": "v-musikschule",
+      "lemma": "Musikschule",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Musikschulen",
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "music school"
+        ],
+        "es": [
+          "escuela de música"
+        ]
+      },
+      "example": {
+        "de": "Als Kind war ich in einer Musikschule.",
+        "en": "As a child I went to a music school.",
+        "es": "De niño fui a una escuela de música."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5638
+    },
+    {
+      "id": "v-arbeitslos",
+      "lemma": "arbeitslos",
+      "pos": "adjective",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "unemployed"
+        ],
+        "es": [
+          "desempleado",
+          "sin trabajo"
+        ]
+      },
+      "example": {
+        "de": "Mein Bruder ist seit März arbeitslos.",
+        "en": "My brother has been unemployed since March.",
+        "es": "Mi hermano está sin trabajo desde marzo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5727
+    },
+    {
+      "id": "v-moschee",
+      "lemma": "Moschee",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Moscheen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "mosque"
+        ],
+        "es": [
+          "mezquita"
+        ]
+      },
+      "example": {
+        "de": "Am Freitag geht er in die Moschee.",
+        "en": "On Fridays he goes to the mosque.",
+        "es": "Los viernes va a la mezquita."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5730
+    },
+    {
+      "id": "v-schwein",
+      "lemma": "Schwein",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Schweine",
+      "themes": [
+        "meine-vergangenheit"
+      ],
+      "translations": {
+        "en": [
+          "pig",
+          "pork (colloquial)"
+        ],
+        "es": [
+          "cerdo"
+        ]
+      },
+      "example": {
+        "de": "Auf dem Bauernhof haben wir ein Schwein gesehen.",
+        "en": "We saw a pig on the farm.",
+        "es": "En la granja vimos un cerdo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5731
+    },
+    {
+      "id": "v-nationalpark",
+      "lemma": "Nationalpark",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Nationalparks",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "national park"
+        ],
+        "es": [
+          "parque nacional"
+        ]
+      },
+      "example": {
+        "de": "Wir wandern drei Tage im Nationalpark.",
+        "en": "We are hiking in the national park for three days.",
+        "es": "Vamos a caminar tres días por el parque nacional."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5733
+    },
+    {
+      "id": "v-glocke",
+      "lemma": "Glocke",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Glocken",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "bell (large, church)"
+        ],
+        "es": [
+          "campana"
+        ]
+      },
+      "example": {
+        "de": "Die Glocken läuten um zwölf Uhr.",
+        "en": "The bells ring at twelve o'clock.",
+        "es": "Las campanas suenan a las doce."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5776
+    },
+    {
+      "id": "v-konsole",
+      "lemma": "Konsole",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Konsolen",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "games console"
+        ],
+        "es": [
+          "consola"
+        ]
+      },
+      "example": {
+        "de": "Zum Geburtstag habe ich eine Konsole bekommen.",
+        "en": "I got a games console for my birthday.",
+        "es": "Para mi cumpleaños me regalaron una consola."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5794
+    },
+    {
+      "id": "v-fussgaengerzone",
+      "lemma": "Fußgängerzone",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Fußgängerzonen",
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "pedestrian zone"
+        ],
+        "es": [
+          "zona peatonal"
+        ]
+      },
+      "example": {
+        "de": "In der Fußgängerzone darf man nicht mit dem Auto fahren.",
+        "en": "You are not allowed to drive in the pedestrian zone.",
+        "es": "En la zona peatonal no se puede circular en coche."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5801
+    },
+    {
+      "id": "v-wiedersehen",
+      "lemma": "Wiedersehen",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Wiedersehen",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "reunion",
+          "seeing again"
+        ],
+        "es": [
+          "reencuentro"
+        ]
+      },
+      "example": {
+        "de": "Das Wiedersehen mit meinen Freunden war schön.",
+        "en": "Seeing my friends again was lovely.",
+        "es": "El reencuentro con mis amigos fue bonito."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5814
+    },
+    {
+      "id": "v-gutschein",
+      "lemma": "Gutschein",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Gutscheine",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "voucher",
+          "gift card"
+        ],
+        "es": [
+          "vale",
+          "cupón"
+        ]
+      },
+      "example": {
+        "de": "Ich schenke dir einen Gutschein für das Kino.",
+        "en": "I am giving you a cinema voucher.",
+        "es": "Te regalo un vale para el cine."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5840
+    },
+    {
+      "id": "v-zeremonie",
+      "lemma": "Zeremonie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Zeremonien",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "ceremony"
+        ],
+        "es": [
+          "ceremonia"
+        ]
+      },
+      "example": {
+        "de": "Die Zeremonie hat eine Stunde gedauert.",
+        "en": "The ceremony lasted an hour.",
+        "es": "La ceremonia duró una hora."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5847
+    },
+    {
+      "id": "v-duft",
+      "lemma": "Duft",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Düfte",
+      "themes": [
+        "arzt-krankenkasse"
+      ],
+      "translations": {
+        "en": [
+          "pleasant smell",
+          "scent"
+        ],
+        "es": [
+          "aroma",
+          "fragancia"
+        ]
+      },
+      "example": {
+        "de": "Das Brot hat einen guten Duft.",
+        "en": "The bread smells good.",
+        "es": "El pan tiene un aroma muy rico."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5916
+    },
+    {
+      "id": "v-surfen",
+      "lemma": "surfen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "surft",
+        "praeteritum3sg": "surfte",
+        "partizip2": "gesurft",
+        "auxiliary": "haben/sein",
+        "separable": false
+      },
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "to surf (web or waves)"
+        ],
+        "es": [
+          "navegar (por internet)",
+          "surfear"
+        ]
+      },
+      "example": {
+        "de": "Abends surfe ich oft im Internet.",
+        "en": "In the evenings I often surf the internet.",
+        "es": "Por las noches suelo navegar por internet."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5924
+    },
+    {
+      "id": "v-zurueckkommen",
+      "lemma": "zurückkommen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kommt zurück",
+        "praeteritum3sg": "kam zurück",
+        "partizip2": "zurückgekommen",
+        "auxiliary": "sein",
+        "separable": true
+      },
+      "themes": [
+        "reisen"
+      ],
+      "translations": {
+        "en": [
+          "to come back"
+        ],
+        "es": [
+          "regresar"
+        ]
+      },
+      "example": {
+        "de": "Wann kommst du aus dem Urlaub zurück?",
+        "en": "When are you coming back from holiday?",
+        "es": "¿Cuándo vuelves de vacaciones?"
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5966
+    },
+    {
+      "id": "v-arbeitsbedingungen",
+      "lemma": "Arbeitsbedingungen",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Arbeitsbedingungen",
+      "pluralOnly": true,
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "working conditions"
+        ],
+        "es": [
+          "condiciones de trabajo"
+        ]
+      },
+      "example": {
+        "de": "Die Arbeitsbedingungen im Café sind gut.",
+        "en": "The working conditions in the café are good.",
+        "es": "Las condiciones de trabajo en el café son buenas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 5980
+    },
+    {
+      "id": "v-mathematik",
+      "lemma": "Mathematik",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "themes": [
+        "studium"
+      ],
+      "translations": {
+        "en": [
+          "mathematics"
+        ],
+        "es": [
+          "matemáticas"
+        ]
+      },
+      "example": {
+        "de": "Er studiert Mathematik im zweiten Semester.",
+        "en": "He is in his second semester of mathematics.",
+        "es": "Está en el segundo semestre de matemáticas."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 6009
+    },
+    {
+      "id": "v-festlich",
+      "lemma": "festlich",
+      "pos": "adjective",
+      "themes": [
+        "feste-einladungen"
+      ],
+      "translations": {
+        "en": [
+          "festive"
+        ],
+        "es": [
+          "festivo",
+          "de gala"
+        ]
+      },
+      "example": {
+        "de": "Am Abend war die Stimmung sehr festlich.",
+        "en": "In the evening the mood was very festive.",
+        "es": "Por la noche el ambiente fue muy festivo."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 6016
+    },
+    {
+      "id": "v-auszahlung",
+      "lemma": "Auszahlung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Auszahlungen",
+      "themes": [
+        "nebenjob"
+      ],
+      "translations": {
+        "en": [
+          "payout",
+          "payment (to someone)"
+        ],
+        "es": [
+          "pago",
+          "abono del dinero"
+        ]
+      },
+      "example": {
+        "de": "Die Auszahlung kommt am Ende vom Monat.",
+        "en": "The payment comes at the end of the month.",
+        "es": "El pago llega a fin de mes."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 6043
+    },
+    {
+      "id": "v-telefonat",
+      "lemma": "Telefonat",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Telefonate",
+      "themes": [
+        "handy-internet"
+      ],
+      "translations": {
+        "en": [
+          "phone call (formal)"
+        ],
+        "es": [
+          "conversación telefónica"
+        ]
+      },
+      "example": {
+        "de": "Nach dem Telefonat habe ich den Termin notiert.",
+        "en": "After the phone call I noted down the appointment.",
+        "es": "Después de la llamada anoté la cita."
+      },
+      "sublevel": "A2.1",
+      "frequencyRank": 6092
     }
   ],
   "talkScenarios": [
