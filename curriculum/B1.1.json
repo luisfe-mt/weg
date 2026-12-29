@@ -243,7 +243,7 @@
   ],
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
-    "Vocabulary band holds 752 lemmas: the core 436 and 316 added for issue #6. The German of the added cards is not checked by a teacher.",
+    "Vocabulary band holds 748 lemmas: the core 436 and 312 added for issue #6. The German of the added cards is not checked by a teacher.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened, so no chapter could be matched to these grammar points. The grammar explanations are original.",
     "Frequency window 1001-1400: 306 of 400 lemmas are taught here and 51 more are already taught in A1.2, A2.1 or A2.2 (357, 89%). 43 are left out: no learner words or name-like forms (Z, C, D, H, X, G, L, Müller, Franken, Wiener, Hamburger, Münchner, US-Dollar, Personenkraftwagen, Pläne, Freunde, Karten, israelisch, bayrisch), news and finance words above the level (Sachschaden, Quartal, Analyst, Anleger, Gemeinderat, verzeichnen, erheben, fertigen, dringen, indes, entgegen, nahe, voller, oberer, bestehend, steigend, angekündigt, durchgeführt, dar, hervor, her), and Dank, Post and Papier, which the brief expects from A1.1 or A1.2 but the finished A1.2 does not contain; the duplicate pass must make sure an earlier sublevel teaches them.",
     "Theme words that belong to the B1.2 frequency window (Fest, Heimat, Traum, vermissen, Lebensmittel, zunehmen, Ansicht, zustimmen, Eintritt, Beruf, Journalist, streng, total, Süden) are left to B1.2 to avoid a duplicate; they appear a few times in B1.1 texts and are counted as untaught there.",
@@ -252,7 +252,7 @@
     "Plural forms taken from the data where usage varies: Plus (Plus), Finale (Finals), Klima (Klimas), Forum (Foren), Praxis (Praxen); Erde, Gewalt, Plastik, Teilzeit and Klimawandel are given no plural.",
     "Gate anchors are written, not human-rated: all 24 samples need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them.",
     "No IPA is given for any vocabulary item. instructionsGloss is left out of the gate tasks because B1 tasks do not need it.",
-    "Left out of the 359 words allotted for the added cards (43): crime, justice and disaster news words beyond Dieb (Haft, Anklage, Gefängnis, Justiz, Straftat, Verbrechen, Festnahme, verhaften, anklagen, Verurteilung, Überfall, Explosion, Todesopfer, Gewalttat, Raub), military words (Atomwaffe, Luftwaffe), royals and church office (Prinz, Prinzessin, Königin, Königreich, Papst, Bischof), titles and business jargon a student does not need (Funktionär, Staatssekretär, Verwaltungsrat, Geschäftsbereich, Personalkosten, zuführen, Macher), filler and slang (Symbolbild, News, Story, Spitzenreiter, Superstar, schocken, Kippe), heavy medical words (Koma, Tumor, Alkoholtest), and Nachrichten, Medium and Drogen, which are plurals or singulars of words taught elsewhere or plural-only list entries."
+    "Left out of the 359 words allotted for the added cards (47): crime, justice and disaster news words beyond Dieb (Haft, Anklage, Gefängnis, Justiz, Straftat, Verbrechen, Festnahme, verhaften, anklagen, Verurteilung, Überfall, Explosion, Todesopfer, Gewalttat, Raub), military words (Atomwaffe, Luftwaffe), royals and church office (Prinz, Prinzessin, Königin, Königreich, Papst, Bischof), titles and business jargon a student does not need (Funktionär, Staatssekretär, Verwaltungsrat, Geschäftsbereich, Personalkosten, zuführen, Macher), filler and slang (Symbolbild, News, Story, Spitzenreiter, Superstar, schocken, Kippe), heavy medical words (Koma, Tumor, Alkoholtest), and Nachrichten, Medium and Drogen, which are plurals or singulars of words taught elsewhere or plural-only list entries. Also left out: Mitstreiter, Plädoyer and Brauchtum (B2 words) and Arbeitskreis (near-identical to Arbeitsgemeinschaft and Arbeitsgruppe). The allotted word Fremde is taught as Fremder, the person."
   ],
   "id": "B1.1",
   "grammar": [
@@ -14414,7 +14414,7 @@
       "example": {
         "de": "Mein Mitbewohner ist mein Held, weil er den Kühlschrank geputzt hat.",
         "en": "My flatmate is my hero because he cleaned the fridge.",
-        "es": "Mi compañero de piso es mi héroe porque limpió la nevera."
+        "es": "Mi compañero de apartamento es mi héroe porque limpió el refrigerador."
       },
       "sublevel": "B1.1",
       "frequencyRank": 2773
@@ -14566,9 +14566,9 @@
         ]
       },
       "example": {
-        "de": "Ein Passant, den ich nach dem Weg fragte, kam mit mir mit.",
-        "en": "A passer-by whom I asked for directions came along with me.",
-        "es": "Un transeúnte al que pregunté por el camino me acompañó."
+        "de": "Ein Passant, den ich nach dem Weg fragte, kam ein Stück mit.",
+        "en": "A passer-by whom I asked for directions walked part of the way with me.",
+        "es": "Un transeúnte al que pregunté por el camino me acompañó un trecho."
       },
       "sublevel": "B1.1",
       "frequencyRank": 3154
@@ -14718,9 +14718,9 @@
         ]
       },
       "example": {
-        "de": "Ohne unseren Torwart hätten wir keine Chance.",
-        "en": "Without our goalkeeper we would have no chance.",
-        "es": "Sin nuestro portero no tendríamos ninguna oportunidad."
+        "de": "Ohne unseren Torwart haben wir keine Chance.",
+        "en": "Without our goalkeeper we have no chance.",
+        "es": "Sin nuestro portero no tenemos ninguna oportunidad."
       },
       "sublevel": "B1.1",
       "frequencyRank": 3744
@@ -14766,7 +14766,7 @@
           "Ukrainian (man)"
         ],
         "es": [
-          "ucraniano (persona)"
+          "ucraniano (hombre)"
         ]
       },
       "example": {
@@ -15419,8 +15419,8 @@
       },
       "example": {
         "de": "Kohle, Öl und Gas sind fossile Energien.",
-        "en": "Coal, oil and gas are fossil energies.",
-        "es": "El carbón, el petróleo y el gas son energías fósiles."
+        "en": "Coal, oil and gas are fossil sources of energy.",
+        "es": "El carbón, el petróleo y el gas son fuentes de energía fósiles."
       },
       "sublevel": "B1.1",
       "frequencyRank": 4551
@@ -15513,13 +15513,14 @@
           "final (match)"
         ],
         "es": [
+          "final (partido)",
           "partido final"
         ]
       },
       "example": {
-        "de": "Wer gewinnt, kommt ins Endspiel.",
-        "en": "Whoever wins goes through to the final.",
-        "es": "El que gane pasa al partido final."
+        "de": "Die Mannschaft, die heute gewinnt, kommt ins Endspiel.",
+        "en": "The team that wins today goes through to the final.",
+        "es": "El equipo que gane hoy pasa a la final."
       },
       "sublevel": "B1.1",
       "frequencyRank": 4608
@@ -16064,11 +16065,12 @@
       ],
       "translations": {
         "en": [
-          "nuclear power plant"
+          "nuclear power plant",
+          "nuclear power station"
         ],
         "es": [
-          "planta de energía atómica",
-          "central atómica"
+          "central nuclear",
+          "planta nuclear"
         ]
       },
       "example": {
@@ -16378,7 +16380,7 @@
         ]
       },
       "example": {
-        "de": "Für sie ist es ganz alltäglich, mit dem Rad zur Uni zu fahren.",
+        "de": "Dass sie mit dem Rad zur Uni fährt, ist für sie ganz alltäglich.",
         "en": "For her it is quite ordinary to cycle to university.",
         "es": "Para ella es algo muy cotidiano ir en bici a la universidad."
       },
@@ -16462,7 +16464,7 @@
         ]
       },
       "example": {
-        "de": "Der Komponist, dessen Musik wir heute hören, lebte in Leipzig.",
+        "de": "Der Komponist, von dem wir heute Musik hören, lebte in Leipzig.",
         "en": "The composer whose music we are hearing today lived in Leipzig.",
         "es": "El compositor cuya música escuchamos hoy vivió en Leipzig."
       },
@@ -16588,7 +16590,7 @@
       "example": {
         "de": "Das Zusammenleben in der WG braucht viel Toleranz.",
         "en": "Living together in a flat share takes a lot of tolerance.",
-        "es": "La convivencia en el piso compartido requiere mucha tolerancia."
+        "es": "La convivencia en el apartamento compartido requiere mucha tolerancia."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5218
@@ -16632,7 +16634,8 @@
           "rainfall"
         ],
         "es": [
-          "precipitación de lluvia"
+          "precipitación",
+          "lluvia caída"
         ]
       },
       "example": {
@@ -16773,7 +16776,7 @@
       "example": {
         "de": "Die Wohnungsanzeigen findest du in der Rubrik rechts oben.",
         "en": "You can find the flat adverts in the section at the top right.",
-        "es": "Los anuncios de pisos están en la sección de arriba a la derecha."
+        "es": "Los anuncios de apartamentos están en la sección de arriba a la derecha."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5286
@@ -16945,7 +16948,7 @@
       "lemma": "Spektakel",
       "pos": "noun",
       "article": "das",
-      "plural": null,
+      "plural": "Spektakel",
       "themes": [
         "veranstaltung-planen"
       ],
@@ -17102,31 +17105,30 @@
       "frequencyRank": 5399
     },
     {
-      "id": "v-fremde",
-      "lemma": "Fremde",
+      "id": "v-fremder",
+      "lemma": "Fremder",
       "pos": "noun",
-      "article": "die",
-      "plural": null,
+      "article": "der",
+      "plural": "Fremden",
+      "adjectival": true,
       "themes": [
         "leben-im-ausland"
       ],
       "translations": {
         "en": [
-          "foreign parts",
-          "life abroad"
+          "stranger"
         ],
         "es": [
-          "tierra extraña",
-          "el extranjero (literario)"
+          "desconocido (persona)"
         ]
       },
       "example": {
-        "de": "In der Fremde vermisst man oft das Essen von zu Hause.",
-        "en": "Abroad you often miss the food from home.",
-        "es": "En tierra extraña se echa de menos a menudo la comida de casa."
+        "de": "Ein Fremder half mir mit meinem schweren Koffer.",
+        "en": "A stranger helped me with my heavy suitcase.",
+        "es": "Un desconocido me ayudó con mi maleta pesada."
       },
       "sublevel": "B1.1",
-      "frequencyRank": 5416
+      "frequencyRank": 15001
     },
     {
       "id": "v-mittelstand",
@@ -17250,7 +17252,7 @@
       "example": {
         "de": "In unserer WG wirft niemand gern Nahrungsmittel weg.",
         "en": "In our flat share nobody likes throwing food away.",
-        "es": "En nuestro piso a nadie le gusta tirar alimentos."
+        "es": "En nuestro apartamento a nadie le gusta tirar alimentos."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5487
@@ -17327,9 +17329,9 @@
         ]
       },
       "example": {
-        "de": "Wer ein Café eröffnen will, muss ein Gewerbe anmelden.",
-        "en": "If you want to open a café, you have to register a business.",
-        "es": "Quien quiera abrir una cafetería tiene que registrar una actividad comercial."
+        "de": "Für sein kleines Café musste er ein Gewerbe anmelden.",
+        "en": "He had to register a business for his little café.",
+        "es": "Para su pequeña cafetería tuvo que registrar una actividad comercial."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5548
@@ -17538,7 +17540,7 @@
       "example": {
         "de": "Meine muslimische Mitbewohnerin hat uns zum Essen eingeladen.",
         "en": "My Muslim flatmate invited us to a meal.",
-        "es": "Mi compañera de piso musulmana nos invitó a comer."
+        "es": "Mi compañera de apartamento musulmana nos invitó a comer."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5595
@@ -17563,9 +17565,9 @@
         ]
       },
       "example": {
-        "de": "Diese Flaschen sind aus recyceltem Kunststoff.",
-        "en": "These bottles are made of recycled plastic.",
-        "es": "Estas botellas son de plástico reciclado."
+        "de": "Diese Flaschen sind aus Kunststoff.",
+        "en": "These bottles are made of plastic.",
+        "es": "Estas botellas son de plástico."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5622
@@ -17704,7 +17706,7 @@
       "example": {
         "de": "Viele Mieter empören sich über die neuen Kosten.",
         "en": "Many tenants are outraged at the new costs.",
-        "es": "Muchos inquilinos se indignan por los nuevos costes."
+        "es": "Muchos inquilinos se indignan por los nuevos costos."
       },
       "sublevel": "B1.1",
       "frequencyRank": 5688
@@ -17780,7 +17782,7 @@
         ]
       },
       "example": {
-        "de": "Beim Ausflug sind Fahrt und Verpflegung im Preis.",
+        "de": "Beim Ausflug sind Fahrt und Verpflegung im Preis enthalten.",
         "en": "On the trip, transport and meals are included in the price.",
         "es": "En la excursión, el transporte y las comidas van incluidos en el precio."
       },
@@ -18183,7 +18185,7 @@
       },
       "example": {
         "de": "Unser Torwart wehrte den letzten Ball ab.",
-        "en": "Our goalkeeper fended off the last ball.",
+        "en": "Our goalkeeper blocked the last shot.",
         "es": "Nuestro portero rechazó el último balón."
       },
       "sublevel": "B1.1",
@@ -18326,18 +18328,18 @@
       ],
       "translations": {
         "en": [
-          "as a matter of principle",
-          "in principle (on principle)"
+          "in principle",
+          "on principle"
         ],
         "es": [
-          "por principio",
-          "en términos de principios"
+          "en principio",
+          "por principio"
         ]
       },
       "example": {
         "de": "Ich habe prinzipiell nichts gegen Partys, aber nicht in der Prüfungszeit.",
         "en": "In principle I have nothing against parties, but not during the exam period.",
-        "es": "Por principio no tengo nada contra las fiestas, pero no en época de exámenes."
+        "es": "En principio no tengo nada contra las fiestas, pero no en época de exámenes."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6072
@@ -18360,9 +18362,9 @@
         ]
       },
       "example": {
-        "de": "Zur Preisverleihung sollen wir schick angezogen kommen.",
-        "en": "We are supposed to come smartly dressed to the prize-giving.",
-        "es": "A la ceremonia de entrega de premios debemos ir bien vestidos."
+        "de": "Zur Preisverleihung wollen wir uns schick anziehen.",
+        "en": "We want to dress smartly for the prize-giving.",
+        "es": "Para la ceremonia de entrega de premios queremos vestirnos elegantes."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6081
@@ -18814,7 +18816,7 @@
       "example": {
         "de": "Die neue Regel für die Küche ist in unserer WG ziemlich kontrovers.",
         "en": "The new kitchen rule is rather controversial in our flat share.",
-        "es": "La nueva norma de la cocina es bastante polémica en nuestro piso."
+        "es": "La nueva norma de la cocina es bastante polémica en nuestro apartamento."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6308
@@ -18891,7 +18893,7 @@
         ],
         "es": [
           "estirarse",
-          "estirar"
+          "estirar el cuerpo"
         ]
       },
       "example": {
@@ -19176,9 +19178,9 @@
         ]
       },
       "example": {
-        "de": "Es ist schwer, bei diesem Thema objektiv zu bleiben.",
-        "en": "It is hard to stay objective on this topic.",
-        "es": "Es difícil ser objetivo en este tema."
+        "de": "Bei diesem Thema kann ich nicht objektiv bleiben.",
+        "en": "I cannot stay objective on this topic.",
+        "es": "En este tema no puedo ser objetivo."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6534
@@ -19235,7 +19237,7 @@
       "example": {
         "de": "Am Samstag weihen wir unsere neue Wohnung ein.",
         "en": "On Saturday we are having our flat-warming.",
-        "es": "El sábado estrenamos nuestro piso nuevo con una fiesta."
+        "es": "El sábado estrenamos nuestro apartamento nuevo con una fiesta."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6545
@@ -19382,43 +19384,17 @@
           "hit song"
         ],
         "es": [
-          "canción popular alemana"
+          "canción pop alemana",
+          "éxito musical"
         ]
       },
       "example": {
         "de": "Auf der Party liefen nur alte Schlager.",
         "en": "Only old German pop songs were playing at the party.",
-        "es": "En la fiesta solo sonaban viejas canciones populares alemanas."
+        "es": "En la fiesta solo sonaban viejas canciones pop alemanas."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6631
-    },
-    {
-      "id": "v-arbeitskreis",
-      "lemma": "Arbeitskreis",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Arbeitskreise",
-      "themes": [
-        "arbeit-praktikum"
-      ],
-      "translations": {
-        "en": [
-          "working group (of members)",
-          "study circle"
-        ],
-        "es": [
-          "círculo de trabajo",
-          "comisión de estudio"
-        ]
-      },
-      "example": {
-        "de": "Der Arbeitskreis für Umwelt sucht neue Mitglieder.",
-        "en": "The environment working group is looking for new members.",
-        "es": "El círculo de trabajo de medio ambiente busca nuevos miembros."
-      },
-      "sublevel": "B1.1",
-      "frequencyRank": 6660
     },
     {
       "id": "v-brennstoff",
@@ -19544,7 +19520,7 @@
       "example": {
         "de": "Wir wollen den Energieverbrauch in der WG senken.",
         "en": "We want to reduce the energy consumption in our flat share.",
-        "es": "Queremos reducir el consumo de energía en el piso."
+        "es": "Queremos reducir el consumo de energía en el apartamento."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6744
@@ -19600,33 +19576,6 @@
       },
       "sublevel": "B1.1",
       "frequencyRank": 6762
-    },
-    {
-      "id": "v-mitstreiter",
-      "lemma": "Mitstreiter",
-      "pos": "noun",
-      "article": "der",
-      "plural": "Mitstreiter",
-      "themes": [
-        "arbeit-praktikum"
-      ],
-      "translations": {
-        "en": [
-          "fellow campaigner",
-          "comrade-in-arms"
-        ],
-        "es": [
-          "compañero de lucha",
-          "compañero de equipo en una causa"
-        ]
-      },
-      "example": {
-        "de": "Für unsere Initiative suchen wir noch Mitstreiter.",
-        "en": "We are still looking for people to join our initiative.",
-        "es": "Todavía buscamos gente que se una a nuestra iniciativa."
-      },
-      "sublevel": "B1.1",
-      "frequencyRank": 6776
     },
     {
       "id": "v-abliefern",
@@ -19807,7 +19756,7 @@
       },
       "example": {
         "de": "Im Studentenparlament debattierten sie stundenlang über die Mensa.",
-        "en": "In the student parliament they debated about the canteen for hours.",
+        "en": "In the student parliament they debated the canteen for hours.",
         "es": "En el parlamento estudiantil debatieron durante horas sobre el comedor."
       },
       "sublevel": "B1.1",
@@ -19834,7 +19783,7 @@
       "example": {
         "de": "Meine Mitbewohnerin und ich haben viele Gemeinsamkeiten.",
         "en": "My flatmate and I have a lot in common.",
-        "es": "Mi compañera de piso y yo tenemos muchas cosas en común."
+        "es": "Mi compañera de apartamento y yo tenemos muchas cosas en común."
       },
       "sublevel": "B1.1",
       "frequencyRank": 6866
@@ -20318,9 +20267,9 @@
         ]
       },
       "example": {
-        "de": "Das Publikum klatschte so lange, bis die Band eine Zugabe spielte.",
-        "en": "The audience clapped until the band played an encore.",
-        "es": "El público aplaudió hasta que el grupo tocó un bis."
+        "de": "Das Publikum klatschte sehr lange, und dann spielte die Band eine Zugabe.",
+        "en": "The audience clapped for a long time, and then the band played an encore.",
+        "es": "El público aplaudió mucho rato y entonces el grupo tocó un bis."
       },
       "sublevel": "B1.1",
       "frequencyRank": 7142
@@ -20345,9 +20294,9 @@
         ]
       },
       "example": {
-        "de": "Falls es regnet, stellen wir einen Pavillon auf.",
-        "en": "In case it rains, we will put up a gazebo.",
-        "es": "Por si llueve, vamos a montar una carpa."
+        "de": "Wenn es regnet, stellen wir einen Pavillon auf.",
+        "en": "If it rains, we will put up a gazebo.",
+        "es": "Si llueve, vamos a montar una carpa."
       },
       "sublevel": "B1.1",
       "frequencyRank": 7150
@@ -20402,32 +20351,6 @@
       },
       "sublevel": "B1.1",
       "frequencyRank": 7190
-    },
-    {
-      "id": "v-plaedoyer",
-      "lemma": "Plädoyer",
-      "pos": "noun",
-      "article": "das",
-      "plural": "Plädoyers",
-      "themes": [
-        "meinungen"
-      ],
-      "translations": {
-        "en": [
-          "plea (for something)",
-          "closing speech"
-        ],
-        "es": [
-          "alegato"
-        ]
-      },
-      "example": {
-        "de": "Ihr Vortrag war ein Plädoyer für mehr Radwege.",
-        "en": "Her talk was a plea for more cycle paths.",
-        "es": "Su presentación fue un alegato a favor de más carriles para bicicletas."
-      },
-      "sublevel": "B1.1",
-      "frequencyRank": 7223
     },
     {
       "id": "v-spielplan",
@@ -20598,7 +20521,8 @@
           "psychiatric ward"
         ],
         "es": [
-          "psiquiatría"
+          "psiquiatría",
+          "sala de psiquiatría"
         ]
       },
       "example": {
@@ -20927,7 +20851,7 @@
       "example": {
         "de": "Die Musikerin, die unter uns wohnt, übt jeden Abend Cello.",
         "en": "The musician who lives below us practises the cello every evening.",
-        "es": "La música que vive debajo de nosotros practica violonchelo cada noche."
+        "es": "Nuestra vecina de abajo es música y practica el violonchelo cada noche."
       },
       "sublevel": "B1.1",
       "frequencyRank": 7496
@@ -20950,9 +20874,9 @@
         ]
       },
       "example": {
-        "de": "Mit etwas mehr Ehrgeiz hätte er bessere Noten.",
-        "en": "With a bit more ambition he would have better grades.",
-        "es": "Con un poco más de ambición tendría mejores notas."
+        "de": "Er hat wenig Ehrgeiz, deshalb sind seine Noten nicht gut.",
+        "en": "He has little ambition, so his grades are not good.",
+        "es": "Tiene poca ambición, por eso sus notas no son buenas."
       },
       "sublevel": "B1.1",
       "frequencyRank": 7535
@@ -21242,7 +21166,7 @@
         ]
       },
       "example": {
-        "de": "Der Veranstaltungsort ist mit dem Bus gut zu erreichen.",
+        "de": "Den Veranstaltungsort erreicht man gut mit dem Bus.",
         "en": "The venue is easy to reach by bus.",
         "es": "Se llega fácilmente en autobús a la sede del evento."
       },
@@ -21498,10 +21422,12 @@
       ],
       "translations": {
         "en": [
+          "nuclear power plant",
           "nuclear power station"
         ],
         "es": [
-          "central nuclear"
+          "central nuclear",
+          "planta nuclear"
         ]
       },
       "example": {
@@ -21654,9 +21580,9 @@
         ]
       },
       "example": {
-        "de": "Seit ich krank bin, habe ich keinen Appetit mehr.",
-        "en": "Since I have been ill, I have had no appetite.",
-        "es": "Desde que estoy enfermo no tengo apetito."
+        "de": "Ich bin krank und habe keinen Appetit.",
+        "en": "I am ill and have no appetite.",
+        "es": "Estoy enfermo y no tengo apetito."
       },
       "sublevel": "B1.1",
       "frequencyRank": 8269
@@ -21831,9 +21757,9 @@
         ]
       },
       "example": {
-        "de": "Der Aufenthaltsort der vermissten Katze ist jetzt bekannt: unser Keller.",
-        "en": "The whereabouts of the missing cat are now known: our cellar.",
-        "es": "Ya se conoce el paradero del gato desaparecido: nuestro sótano."
+        "de": "Seit Montag kennt niemand seinen Aufenthaltsort.",
+        "en": "Since Monday nobody has known his whereabouts.",
+        "es": "Desde el lunes nadie conoce su paradero."
       },
       "sublevel": "B1.1",
       "frequencyRank": 10071
@@ -22008,37 +21934,12 @@
         ]
       },
       "example": {
-        "de": "Nach dem alten Fisch hatte er eine leichte Vergiftung.",
+        "de": "Von dem alten Fisch hat er eine leichte Vergiftung bekommen.",
         "en": "After the old fish he had a mild case of poisoning.",
         "es": "Después del pescado pasado tuvo una ligera intoxicación."
       },
       "sublevel": "B1.1",
       "frequencyRank": 12048
-    },
-    {
-      "id": "v-brauchtum",
-      "lemma": "Brauchtum",
-      "pos": "noun",
-      "article": "das",
-      "plural": null,
-      "themes": [
-        "leben-im-ausland"
-      ],
-      "translations": {
-        "en": [
-          "customs and traditions"
-        ],
-        "es": [
-          "costumbres y tradiciones"
-        ]
-      },
-      "example": {
-        "de": "Das Museum zeigt das Brauchtum der Region.",
-        "en": "The museum shows the customs of the region.",
-        "es": "El museo muestra las costumbres de la región."
-      },
-      "sublevel": "B1.1",
-      "frequencyRank": 12358
     },
     {
       "id": "v-gastfamilie",
@@ -22173,7 +22074,7 @@
       "lemma": "Kraftstoff",
       "pos": "noun",
       "article": "der",
-      "plural": null,
+      "plural": "Kraftstoffe",
       "themes": [
         "umwelt"
       ],
