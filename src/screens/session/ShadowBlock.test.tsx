@@ -181,6 +181,19 @@ describe("ShadowBlock with a voice", () => {
     }
   });
 
+  it.each(["input", "textarea", "select"])("leaves R and S alone in a %s", async (tag) => {
+    const speech = createFakeSpeech();
+    const record = vi.spyOn(speech, "record");
+    await show({ speech });
+    const field = document.body.appendChild(document.createElement(tag));
+    field.focus();
+    expect(await press("r")).toBe(true);
+    expect(await press("s")).toBe(true);
+    expect(speech.played).toEqual([]);
+    expect(record).not.toHaveBeenCalled();
+    field.remove();
+  });
+
   it("leaves shortcuts such as Ctrl+R alone", async () => {
     const { speech } = await show();
     for (const modifier of ["ctrlKey", "altKey", "metaKey"]) {
@@ -582,10 +595,10 @@ describe("ShadowBlock recording", () => {
   });
 
   it.each([
-    ["en", "offline", /needs a connection/],
-    ["es", "offline", /hace falta conexión/],
+    ["en", "offline", /Offline mode is on.*Settings/],
+    ["es", "offline", /modo sin conexión.*Settings/],
     ["en", "network", /needs a connection/],
-  ] as const)("says in %s, when %s, that writing it down needs a connection, and goes on", async (l1, kind, text) => {
+  ] as const)("says in %s, when %s, why it was not written down, and goes on", async (l1, kind, text) => {
     const { onDone } = await recordOnce([aiError(kind)], { l1, lines: LINES.slice(0, 1) });
     expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.queryByText(/Talk/)).not.toBeInTheDocument();

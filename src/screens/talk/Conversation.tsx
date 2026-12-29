@@ -14,6 +14,7 @@ import { failureText, TEXT } from "./messages";
 import { TurnHints } from "./TurnHints";
 import { useMic } from "./useMic";
 import { record } from "../session/record";
+import { RECORDING_SENT } from "../recording-notice";
 
 interface ConversationProps {
   scenario: TalkScenario;
@@ -279,6 +280,8 @@ export function Conversation({ scenario, sublevel, l1, services, onLeave }: Conv
       {myTurn && (
         <div className="flex flex-col items-start gap-2">
           <p lang={l1}>{TEXT.how[l1]}</p>
+          {/* Until something has been sent: it is news only before the first recording. */}
+          {turns.length === 1 && <p lang={l1}>{RECORDING_SENT[l1]}</p>}
           <Button
             size="lg"
             className="focus-visible:ring-ring"

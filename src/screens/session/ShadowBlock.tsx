@@ -7,6 +7,7 @@ import { useMic } from "../talk/useMic";
 import { TEXT as MIC } from "../talk/messages";
 import { HeardLine, type Take } from "./HeardLine";
 import type { ShadowBlockProps } from "./types";
+import { RECORDING_SENT } from "../recording-notice";
 
 const SLOW = 0.8;
 
@@ -18,10 +19,9 @@ const HOW: Explanation = {
   en: "Listen, then say the line aloud.",
   es: "Escucha y di la frase en voz alta.",
 };
-// What happens to the sound, said before the learner records. The full text is in Settings.
 const RECORDING: Explanation = {
-  en: "You can record yourself; you do not have to. When you are online, the recording is sent to your AI provider, which writes down what you said. The recording stays on this computer too.",
-  es: "Puedes grabarte, pero no es obligatorio. Cuando hay conexión, la grabación se envía a tu proveedor de IA, que escribe lo que has dicho. La grabación también se queda en este equipo.",
+  en: `You can record yourself; you do not have to. ${RECORDING_SENT.en}`,
+  es: `Puedes grabarte, pero no es obligatorio. ${RECORDING_SENT.es}`,
 };
 const FROM_EXAMPLES: Explanation = {
   en: "Today's lines are example sentences from your lessons.",
@@ -209,6 +209,9 @@ export function ShadowBlock({ lines, fromExamples, l1, services, paused, onDone 
       const key = event.key.toLowerCase();
       // On a button, Space and Enter press that button.
       const onControl = event.target instanceof Element && event.target.closest("button, a, input, textarea, select");
+      // In a field, R and S are letters.
+      const typing = event.target instanceof Element && event.target.closest("input, textarea, select");
+      if (typing && (key === "r" || key === "s")) return;
       const act =
         key === "r" && ready
           ? () => play(SLOW)
