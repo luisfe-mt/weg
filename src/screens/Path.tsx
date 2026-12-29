@@ -38,9 +38,9 @@ const NEXT: Record<PathState["next"]["kind"], Record<L1, (id: string, hours: num
   },
   gate: {
     en: (id, hours) =>
-      `You have done 90% of the hours of ${id}. The gate test is not in the app yet, so you cannot take it. Hours left in ${id}: ${hours}.`,
+      `You have done 90% of the hours of ${id}. Open Gate in the menu to take the gate test. Hours left in ${id}: ${hours}.`,
     es: (id, hours) =>
-      `Has hecho el 90% de las horas de ${id}. La prueba final todavía no está en la aplicación, así que no puedes hacerla. Horas que quedan en ${id}: ${hours}.`,
+      `Has hecho el 90% de las horas de ${id}. Abre Gate en el menú para hacer la prueba final. Horas que quedan en ${id}: ${hours}.`,
   },
   finished: {
     en: () => "You have passed the last gate. The path is complete.",

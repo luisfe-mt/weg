@@ -7,6 +7,12 @@ import type { Services } from "./session/types";
 
 type Status = { state: "idle" } | { state: "saved" } | { state: "error"; message: string };
 
+/** Once there is time or a gate run, another sublevel could jump over a gate. */
+const LOCKED: Record<L1, string> = {
+  en: "You have started, so this is locked: changing the sublevel could jump over a gate test.",
+  es: "Ya has empezado, así que está bloqueado: cambiar de subnivel podría saltarse una prueba final.",
+};
+
 const INTRO: Record<L1, string> = {
   en: "Until the placement test exists, pick the sublevel you want to start with.",
   es: "Mientras no exista la prueba de nivel, elige el subnivel por el que quieres empezar.",
@@ -30,6 +36,17 @@ export function Placement({ services }: { services?: Services }) {
   const [current, setCurrent] = useState<string>();
   const [language, setLanguage] = useState<L1>();
   const [status, setStatus] = useState<Status>({ state: "idle" });
+
+  const [locked, setLocked] = useState(false);
+
+  useEffect(() => {
+    if (!services) return;
+    Promise.all([services.ledger.list(), services.settings.get("gateRun")]).then(
+      ([ledger, gateRun]) => setLocked(ledger.length > 0 || gateRun !== undefined),
+      // What cannot be read may hold a start.
+      () => setLocked(true),
+    );
+  }, [services]);
 
   useEffect(() => {
     settings?.get("currentSublevelId").then(
@@ -63,6 +80,12 @@ export function Placement({ services }: { services?: Services }) {
           {INTRO[l1]}
         </p>
       ))}
+      {locked &&
+        (language ? [language] : (["en", "es"] as const)).map((l1) => (
+          <p key={l1} lang={l1}>
+            {LOCKED[l1]}
+          </p>
+        ))}
       <div role="group" aria-label="Starting sublevel" className="flex flex-wrap gap-2">
         {ids.map((id) => (
           <Button
@@ -70,7 +93,7 @@ export function Placement({ services }: { services?: Services }) {
             variant={id === current ? "default" : "outline"}
             className="focus-visible:ring-ring"
             aria-pressed={id === current}
-            disabled={!settings}
+            disabled={!settings || locked}
             onClick={() => pick(id)}
           >
             {id}
