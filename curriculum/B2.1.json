@@ -16529,8 +16529,8 @@
           "further (continuing)"
         ],
         "es": [
-          "más allá",
-          "más (todavía, con nicht)"
+          "más (con negación: nicht weiter)",
+          "adelante (al continuar)"
         ]
       },
       "example": {
@@ -16842,7 +16842,7 @@
       "example": {
         "de": "Wir wollen unser Team mit zwei Werkstudenten verstärken.",
         "en": "We want to strengthen our team with two working students.",
-        "es": "Queremos reforzar nuestro equipo con dos estudiantes empleados a tiempo parcial."
+        "es": "Queremos reforzar nuestro equipo con dos estudiantes que trabajan a tiempo parcial."
       },
       "sublevel": "B2.1",
       "frequencyRank": 991
@@ -17229,7 +17229,7 @@
           "well-founded"
         ],
         "es": [
-          "sólido (bien construido)",
+          "sólido (en el que se puede confiar)",
           "bien fundado"
         ]
       },
@@ -17345,7 +17345,7 @@
           "stationary"
         ],
         "es": [
-          "hospitalario (con ingreso)",
+          "hospitalario (con internamiento)",
           "estacionario"
         ]
       },
@@ -17369,7 +17369,7 @@
           "outpatient"
         ],
         "es": [
-          "ambulatorio (sin ingreso)"
+          "ambulatorio (sin internamiento)"
         ]
       },
       "example": {
@@ -17415,7 +17415,7 @@
         "partizip2": "zugeordnet",
         "auxiliary": "haben",
         "separable": true,
-        "governs": "Dat"
+        "governs": "Dat + Akk"
       },
       "themes": [
         "vorlesung-seminar"
@@ -18235,14 +18235,14 @@
           "dependable"
         ],
         "es": [
-          "fiable (con quien o con lo que se puede contar)",
-          "de confianza (datos, personas)"
+          "confiable (con quien o con lo que se puede contar)",
+          "fiable (datos, personas)"
         ]
       },
       "example": {
         "de": "Wir brauchen verlässliche Zahlen für den Bericht.",
         "en": "We need reliable figures for the report.",
-        "es": "Necesitamos cifras fiables para el informe."
+        "es": "Necesitamos cifras confiables para el informe."
       },
       "sublevel": "B2.1",
       "frequencyRank": 4580
@@ -18565,7 +18565,7 @@
       "example": {
         "de": "Gutes Deutsch ist für diese Stelle unverzichtbar.",
         "en": "Good German is indispensable for this position.",
-        "es": "Un buen alemán es imprescindible para este puesto."
+        "es": "Un buen nivel de alemán es imprescindible para este puesto."
       },
       "sublevel": "B2.1",
       "frequencyRank": 4730
@@ -18720,9 +18720,9 @@
         ]
       },
       "example": {
-        "de": "Ich habe große Achtung vor ihrer Arbeit.",
-        "en": "I have great respect for her work.",
-        "es": "Siento un gran respeto por su trabajo."
+        "de": "Vor seiner Leistung habe ich große Achtung.",
+        "en": "I have great respect for his achievement.",
+        "es": "Siento un gran respeto por su logro."
       },
       "sublevel": "B2.1",
       "frequencyRank": 4785
@@ -19659,8 +19659,8 @@
           "interim"
         ],
         "es": [
-          "tiempo intermedio",
-          "intervalo (de tiempo)"
+          "tiempo intermedio (in der Zwischenzeit: mientras tanto)",
+          "intervalo (entre dos momentos)"
         ]
       },
       "example": {
@@ -19944,7 +19944,7 @@
         ],
         "es": [
           "mucho (ante comparativo)",
-          "con diferencia"
+          "por mucho (ante comparativo)"
         ]
       },
       "example": {
@@ -19971,12 +19971,12 @@
       ],
       "translations": {
         "en": [
-          "to continue (something others began)",
-          "to carry on (a project, a tradition)"
+          "to continue (a project, a tradition)",
+          "to carry on (with something begun)"
         ],
         "es": [
-          "continuar (lo que otros empezaron)",
-          "proseguir (un proyecto, una tradición)"
+          "continuar (un proyecto, una tradición)",
+          "proseguir (algo ya empezado)"
         ]
       },
       "example": {
@@ -21108,8 +21108,8 @@
           "health care reform"
         ],
         "es": [
-          "reforma sanitaria",
-          "reforma de salud"
+          "reforma de salud",
+          "reforma sanitaria"
         ]
       },
       "example": {
@@ -21160,9 +21160,9 @@
         ]
       },
       "example": {
-        "de": "Das Komitee trifft sich einmal im Monat.",
-        "en": "The committee meets once a month.",
-        "es": "El comité se reúne una vez al mes."
+        "de": "Für das Sommerfest gründen wir ein Komitee.",
+        "en": "We are forming a committee for the summer party.",
+        "es": "Formamos un comité para la fiesta de verano."
       },
       "sublevel": "B2.1",
       "frequencyRank": 6414
@@ -21494,9 +21494,9 @@
         ]
       },
       "example": {
-        "de": "Die Zahl der Plätze ist beschränkt.",
-        "en": "The number of places is limited.",
-        "es": "La cantidad de lugares es limitada."
+        "de": "Unser Budget ist leider beschränkt.",
+        "en": "Unfortunately our budget is limited.",
+        "es": "Lamentablemente nuestro presupuesto es limitado."
       },
       "sublevel": "B2.1",
       "frequencyRank": 7166
