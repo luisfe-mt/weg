@@ -13333,10 +13333,10 @@
       ],
       "translations": {
         "en": [
-          "run-up (im Vorfeld: beforehand)"
+          "run-up (time before an event)"
         ],
         "es": [
-          "fase previa (im Vorfeld: de antemano)"
+          "fase previa (antes de un acto o una decisión)"
         ]
       },
       "example": {
@@ -13359,7 +13359,8 @@
           "withdrawal (from a contract or exam)"
         ],
         "es": [
-          "dimisión, renuncia",
+          "dimisión",
+          "renuncia",
           "desistimiento (de un contrato o examen)"
         ]
       },
@@ -13383,8 +13384,10 @@
           "passage (way through)"
         ],
         "es": [
-          "ronda, tanda",
-          "paso, pasaje"
+          "ronda",
+          "tanda",
+          "paso",
+          "pasaje"
         ]
       },
       "example": {
@@ -13406,7 +13409,8 @@
           "moving in"
         ],
         "es": [
-          "mudanza (al entrar en una vivienda), entrada a vivir"
+          "mudanza (al entrar en una vivienda)",
+          "entrada a vivir"
         ]
       },
       "example": {
@@ -13629,13 +13633,14 @@
           "above average"
         ],
         "es": [
-          "superior a la media, por encima del promedio"
+          "superior a la media",
+          "por encima del promedio"
         ]
       },
       "example": {
         "de": "Ihre Noten sind überdurchschnittlich gut.",
         "en": "Her grades are above average.",
-        "es": "Sus notas son mejores que el promedio."
+        "es": "Sus notas son buenas, por encima del promedio."
       },
       "sublevel": "B2.2",
       "frequencyRank": 4443
@@ -13651,7 +13656,8 @@
           "subsidy (to firms or sectors)"
         ],
         "es": [
-          "subvención, subsidio"
+          "subvención",
+          "subsidio"
         ]
       },
       "example": {
@@ -13673,7 +13679,8 @@
           "demolition"
         ],
         "es": [
-          "demolición, derribo"
+          "demolición",
+          "derribo"
         ]
       },
       "example": {
@@ -13695,7 +13702,8 @@
           "structure (large building)"
         ],
         "es": [
-          "construcción, obra arquitectónica"
+          "construcción",
+          "obra arquitectónica"
         ]
       },
       "example": {
@@ -13867,7 +13875,8 @@
           "of the same name"
         ],
         "es": [
-          "del mismo nombre, homónimo"
+          "del mismo nombre",
+          "homónimo"
         ]
       },
       "example": {
@@ -13984,7 +13993,8 @@
           "standstill"
         ],
         "es": [
-          "paralización, punto muerto"
+          "paralización",
+          "punto muerto"
         ]
       },
       "example": {
@@ -14142,7 +14152,8 @@
           "raising (of pay, prices or limits)"
         ],
         "es": [
-          "subida, aumento (de sueldos, precios o límites)"
+          "subida",
+          "aumento (de sueldos, precios o límites)"
         ]
       },
       "example": {
@@ -14278,7 +14289,8 @@
           "to muffle"
         ],
         "es": [
-          "frenar, moderar (expectativas, crecimiento)",
+          "frenar",
+          "moderar (expectativas, crecimiento)",
           "amortiguar"
         ]
       },
@@ -14368,7 +14380,8 @@
           "cut (of prices or taxes)"
         ],
         "es": [
-          "bajada, rebaja (de precios o impuestos)"
+          "bajada",
+          "rebaja (de precios o impuestos)"
         ]
       },
       "example": {
@@ -14494,7 +14507,8 @@
           "pallet"
         ],
         "es": [
-          "gama, abanico",
+          "gama",
+          "abanico",
           "paleta de carga"
         ]
       },
@@ -14703,7 +14717,8 @@
           "to prevent (a threatened harm)"
         ],
         "es": [
-          "evitar, impedir (un daño)"
+          "evitar",
+          "impedir (un daño)"
         ]
       },
       "example": {
@@ -14723,7 +14738,8 @@
           "tax (relating to taxes)"
         ],
         "es": [
-          "fiscal, tributario"
+          "fiscal",
+          "tributario"
         ]
       },
       "example": {
@@ -14745,10 +14761,10 @@
       ],
       "translations": {
         "en": [
-          "foundation stone (den Grundstein legen: to lay the foundations)"
+          "foundation stone (of a building or of something new)"
         ],
         "es": [
-          "primera piedra (den Grundstein legen: sentar las bases)"
+          "primera piedra (de un edificio o de algo nuevo)"
         ]
       },
       "example": {
@@ -14843,7 +14859,8 @@
           "rate (share per period)"
         ],
         "es": [
-          "cuota, plazo (de un pago)",
+          "cuota",
+          "plazo (de un pago)",
           "tasa (porcentaje por periodo)"
         ]
       },
@@ -14888,7 +14905,7 @@
           "relating to construction"
         ],
         "es": [
-          "constructivo (de la construcción)",
+          "de construcción (del edificio)",
           "de obra"
         ]
       },
@@ -14959,7 +14976,8 @@
           "boom (sudden strong growth)"
         ],
         "es": [
-          "auge, boom"
+          "auge",
+          "boom"
         ]
       },
       "example": {
@@ -15005,7 +15023,7 @@
         ],
         "es": [
           "comercial",
-          "profesional (no particular)"
+          "empresarial (no privado)"
         ]
       },
       "example": {
@@ -15234,7 +15252,8 @@
           "limit (maximum amount)"
         ],
         "es": [
-          "límite (máximo permitido), tope"
+          "límite (máximo permitido)",
+          "tope"
         ]
       },
       "example": {
@@ -15265,14 +15284,15 @@
           "to go out (light, fire)"
         ],
         "es": [
-          "caducar, extinguirse (un derecho o contrato)",
+          "caducar",
+          "extinguirse (un derecho o contrato)",
           "apagarse (luz, fuego)"
         ]
       },
       "example": {
         "de": "Ohne Verlängerung erlischt der Vertrag am Jahresende.",
         "en": "Without an extension, the contract expires at the end of the year.",
-        "es": "Sin prórroga, el contrato caduca a final de año."
+        "es": "Sin prórroga, el contrato caduca a fin de año."
       },
       "sublevel": "B2.2",
       "frequencyRank": 6003
@@ -15331,7 +15351,8 @@
           "usable"
         ],
         "es": [
-          "utilizable, aprovechable"
+          "utilizable",
+          "aprovechable"
         ]
       },
       "example": {
@@ -15373,7 +15394,8 @@
           "formerly (in an earlier state)"
         ],
         "es": [
-          "antiguamente, en otro tiempo"
+          "antiguamente",
+          "en otro tiempo"
         ]
       },
       "example": {
@@ -15754,7 +15776,8 @@
           "to absorb (a blow or cost)"
         ],
         "es": [
-          "soportar, superar",
+          "soportar",
+          "superar",
           "asumir (un gasto)"
         ]
       },
@@ -15812,7 +15835,8 @@
         ],
         "es": [
           "ser rentable",
-          "valer la pena, convenir"
+          "valer la pena",
+          "convenir"
         ]
       },
       "example": {
@@ -15967,7 +15991,8 @@
           "to take out of use"
         ],
         "es": [
-          "cerrar, clausurar (una instalación)",
+          "cerrar",
+          "clausurar (una instalación)",
           "dejar fuera de servicio"
         ]
       },
@@ -16049,7 +16074,8 @@
           "release"
         ],
         "es": [
-          "autorización, visto bueno",
+          "autorización",
+          "visto bueno",
           "liberación"
         ]
       },
@@ -16118,7 +16144,8 @@
           "temporary (limited in time)"
         ],
         "es": [
-          "temporal, transitorio"
+          "temporal",
+          "transitorio"
         ]
       },
       "example": {
@@ -16171,7 +16198,8 @@
           "legal threshold"
         ],
         "es": [
-          "valor límite, umbral permitido"
+          "valor límite",
+          "umbral permitido"
         ]
       },
       "example": {
@@ -16220,14 +16248,13 @@
           "for the first time (before a noun)"
         ],
         "es": [
-          "por primera vez (ante un sustantivo)",
-          "primero (que ocurre)"
+          "que ocurre por primera vez (ante un sustantivo)"
         ]
       },
       "example": {
         "de": "Bei erstmaliger Anmeldung brauchen Sie ein Passwort.",
         "en": "When you log in for the first time, you need a password.",
-        "es": "Al registrarse por primera vez necesita una contraseña."
+        "es": "Cuando inicie sesión por primera vez, necesitará una contraseña."
       },
       "sublevel": "B2.2",
       "frequencyRank": 6598
@@ -16244,7 +16271,8 @@
           "informative (gives useful facts)"
         ],
         "es": [
-          "informativo, instructivo"
+          "informativo",
+          "instructivo"
         ]
       },
       "example": {
@@ -16296,7 +16324,8 @@
           "parallel (similarity)"
         ],
         "es": [
-          "paralelismo, semejanza"
+          "paralelismo",
+          "semejanza"
         ]
       },
       "example": {
@@ -16353,7 +16382,8 @@
           "to exceed (be more than)"
         ],
         "es": [
-          "superar, sobrepasar"
+          "superar",
+          "sobrepasar"
         ]
       },
       "example": {
@@ -16405,7 +16435,8 @@
           "announcement (of results or a decision)"
         ],
         "es": [
-          "publicación, comunicación (de resultados o una decisión)"
+          "publicación",
+          "comunicación (de resultados o una decisión)"
         ]
       },
       "example": {
@@ -16614,10 +16645,10 @@
       ],
       "translations": {
         "en": [
-          "test bench (auf dem Prüfstand: under review)"
+          "test bench (also figurative: review)"
         ],
         "es": [
-          "banco de pruebas (auf dem Prüfstand: en revisión)"
+          "banco de pruebas (también en sentido figurado: revisión)"
         ]
       },
       "example": {
@@ -16691,7 +16722,8 @@
           "building permit"
         ],
         "es": [
-          "permiso de obra, licencia de construcción"
+          "permiso de obra",
+          "licencia de construcción"
         ]
       },
       "example": {
@@ -16909,7 +16941,8 @@
           "half of the year"
         ],
         "es": [
-          "mitad del año, semestre natural"
+          "mitad del año",
+          "semestre natural"
         ]
       },
       "example": {
@@ -16989,7 +17022,8 @@
           "stipulation"
         ],
         "es": [
-          "fijación, determinación (de una fecha o norma)"
+          "fijación",
+          "determinación (de una fecha o norma)"
         ]
       },
       "example": {
@@ -17020,7 +17054,8 @@
           "to inspect (as an expert)"
         ],
         "es": [
-          "examinar, evaluar",
+          "examinar",
+          "evaluar",
           "peritar"
         ]
       },
@@ -17274,7 +17309,8 @@
           "change in the law"
         ],
         "es": [
-          "modificación de la ley, reforma legal"
+          "modificación de la ley",
+          "reforma legal"
         ]
       },
       "example": {
@@ -17370,7 +17406,8 @@
           "energy source (fuel or carrier)"
         ],
         "es": [
-          "fuente de energía, portador energético"
+          "fuente de energía",
+          "portador energético"
         ]
       },
       "example": {
