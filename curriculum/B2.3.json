@@ -2,7 +2,7 @@
   "$schema": "../schemas/sublevel.schema.json",
   "order": 9,
   "cefrLevel": "B2",
-  "specVersion": 2,
+  "specVersion": 3,
   "status": "draft",
   "hoursBudget": 100,
   "summary": {
@@ -258,7 +258,7 @@
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened for this spec, so no chapter could be matched to these grammar points. All grammar explanations are original.",
-    "Frequency window 2801-3300: 315 lemmas are taught here and 76 by earlier sublevels (391 of 500). The 109 left out are almost all names, sport, military, crime and politics from the news corpus (Münster, Streitkraft, Haftbefehl, Sanktion, Champion, Halbfinale, Panzer, Hubschrauber, Geisel, erschießen, verhaften, Innenminister, Bundestrainer, Siemens, Mercedes and the like), letters (O, W, T), adjectives of nationality and participles used as adjectives (griechisch, schwedisch, niederländisch, erklärt, angelegt, stehend), plus a few learner words left out for space: Willkommen, Gut, Rollen, Los, Drogen, jeglicher, Ortsteil, Zentralbank, Spital, Gros, Top, Game, News, Gesetze, nieder, Schwarzer, Brite, Italiener, Österreicher, verbuchen, verhängen, vollziehen, büßen, verbrennen, einfahren, ausverkaufen, scheiden, breiten, solid. Share of the 424 not taught earlier: 74%; of the learner-relevant ones about 90%.",
+    "Frequency window 2801-3300: 316 lemmas are taught here and 77 by earlier sublevels (393 of 500). The 107 left out are almost all names, sport, military, crime and politics from the news corpus (Münster, Streitkraft, Haftbefehl, Sanktion, Champion, Halbfinale, Panzer, Hubschrauber, Geisel, erschießen, verhaften, Innenminister, Bundestrainer, Siemens, Mercedes and the like), letters (O, W, T), adjectives of nationality and participles used as adjectives (griechisch, schwedisch, niederländisch, erklärt, angelegt, stehend), plus a few learner words left out for space: Willkommen, Gut, Rollen, Los, Drogen, jeglicher, Ortsteil, Zentralbank, Spital, Gros, Top, Game, News, Gesetze, nieder, Schwarzer, Brite, Italiener, Österreicher, verbuchen, verhängen, vollziehen, büßen, verbrennen, einfahren, ausverkaufen, scheiden, breiten, solid. Share of the 423 not taught earlier: 75%; of the learner-relevant ones about 90%.",
     "Theme words (about 100) were added outside the window: phone, complaint, procedure and register vocabulary and the idiom words Strang, Schlauch, Nagel. Most are not in the frequency list and carry rank 15001 (Rückruf, Anrufbeantworter, Kulanz, Umgangston, Tippfehler and others).",
     "Gate anchors are written, not human-rated: all 60 samples (5 productive tasks, 4 bands, 3 samples each) need a German teacher or trained rater to confirm the bands before the Examiner eval relies on them. The weighted mean of each sample's criterion bands was kept within half a band of its anchor band; several band 1 and band 2 samples sit at the edge of that range.",
     "The speaking anchors are the learner's turns only, joined by line breaks; the partner's turns are left out, so a rater cannot see how well the learner reacted to specific replies. Several transcripts are shorter than a real 5 to 6 minute performance, so timing cannot be judged from them.",
@@ -269,7 +269,9 @@
     "Register claims for a teacher to check: that halt is more southern and relaxed than eben; that in a formal letter Lieber Herr Müller is the wrong choice; that 'Das hätte nicht passieren sollen' and 'dürfen' are both natural in the anchors; the advice to start with Sie when unsure; that wegen dem is called spoken in the drill (wegen des is the formal answer).",
     "Open drills (say, transform with several possible wordings) list a few accepted answers only; the Coach or Generator should accept other natural answers.",
     "No IPA is given for any vocabulary item. No gold corrections were written for this sublevel. The gold bank already holds the scenario ts-b23-bewerbungsgespraech-trainee, which belongs to a different task and is not used in this gate.",
-    "The gate's three speaking tasks use three scenarios that only the gate uses (ts-b23-gate-hotline-falsche-groesse, ts-b23-gate-infotag-plakate and ts-b23-gate-uebergabe-verspaetung). The five practice scenarios (ts-b23-kundenanruf-beschwerde, ts-b23-statusmeldung-teamleiterin, ts-b23-kollege-absprache-konflikt, ts-b23-teambesprechung-urlaubsplanung and ts-b23-neue-aushilfe-einarbeiten) are for the Talk screen only. The anchors of the three speaking tasks were written for the gate scenarios with the same bands as before, and a script checked that no anchor sentence equals or shares a run of six words with a line in any scenario's script or usefulPhrases."
+    "The gate's three speaking tasks use three scenarios that only the gate uses (ts-b23-gate-hotline-falsche-groesse, ts-b23-gate-infotag-plakate and ts-b23-gate-uebergabe-verspaetung). The five practice scenarios (ts-b23-kundenanruf-beschwerde, ts-b23-statusmeldung-teamleiterin, ts-b23-kollege-absprache-konflikt, ts-b23-teambesprechung-urlaubsplanung and ts-b23-neue-aushilfe-einarbeiten) are for the Talk screen only. The anchors of the three speaking tasks were written for the gate scenarios with the same bands as before, and a script checked that no anchor sentence equals or shares a run of six words with a line in any scenario's script or usefulPhrases.",
+    "Issue #11 added 211 cards outside that window, with ranks from about 1000 to 15000: conflict, complaint, opinion and report vocabulary. Of the 224 words allotted, 13 were left out: beschuldigt, abgelehnt, geschädigt, bedroht, ausgesetzt, anfallend and zurückliegend (participles that add too little to their verb; schädigen, anfallen and zurückliegen have no card anywhere), etlich (etliche is already taught), Rache, Anschuldigung and Unschuld (crime and court), Abschreibung (accounting) and Beschimpfung (beschimpfen and Beleidigung cover it).",
+    "The 211 cards of issue #11 are not checked by a teacher. To confirm first: verb forms and government (verbleiben with sein, ersticken with haben or sein, abhängen with abgehangen, verhelfen with Dativ and zu), the plurals Dilemmas, Rechtsstreite, Wertschätzungen, Witterungen and Missachtungen, gefühlt, zugrunde, zweifellos and abermals entered as adverbs, unweit as a preposition with the genitive, and verstorben as a card of its own although versterben has none."
   ],
   "id": "B2.3",
   "grammar": [
@@ -13149,8 +13151,7 @@
           "to disconcert"
         ],
         "es": [
-          "desconcertar (y molestar)",
-          "molestar"
+          "desconcertar (y molestar)"
         ]
       },
       "example": {
@@ -13172,8 +13173,7 @@
           "admission (letting people in)"
         ],
         "es": [
-          "acceso (a un evento o local)",
-          "entrada"
+          "acceso (a un evento o local)"
         ]
       },
       "example": {
@@ -13386,8 +13386,7 @@
           "aura"
         ],
         "es": [
-          "carisma",
-          "presencia"
+          "carisma"
         ]
       },
       "example": {
@@ -13507,7 +13506,7 @@
         ],
         "es": [
           "molesto",
-          "pesado"
+          "fastidioso"
         ]
       },
       "example": {
@@ -13531,7 +13530,7 @@
         ],
         "es": [
           "valoración (reconocimiento a alguien)",
-          "aprecio"
+          "aprecio (que se demuestra)"
         ]
       },
       "example": {
@@ -13559,7 +13558,7 @@
       "example": {
         "de": "Der Kellner in diesem Café ist wirklich flott.",
         "en": "The waiter in this café is really brisk.",
-        "es": "El mesero de esta cafetería es muy ágil."
+        "es": "El camarero de esta cafetería es muy ágil."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6456
@@ -13594,8 +13593,7 @@
       "plural": "Begrenzungen",
       "translations": {
         "en": [
-          "limit (a set maximum)",
-          "restriction"
+          "limit (a set maximum)"
         ],
         "es": [
           "limitación",
@@ -13816,7 +13814,7 @@
         ],
         "es": [
           "mimar",
-          "consentir"
+          "consentir (mimar demasiado)"
         ]
       },
       "example": {
@@ -13962,8 +13960,7 @@
           "marked"
         ],
         "es": [
-          "perceptible (claramente)",
-          "notable"
+          "perceptible (claramente)"
         ]
       },
       "example": {
@@ -14143,7 +14140,7 @@
       "example": {
         "de": "Ein Gast hat die Kellnerin beschimpft, und der Chef hat sofort reagiert.",
         "en": "A guest shouted abuse at the waitress, and the boss reacted immediately.",
-        "es": "Un cliente insultó a la mesera y el jefe reaccionó enseguida."
+        "es": "Un cliente insultó a la camarera y el jefe reaccionó enseguida."
       },
       "sublevel": "B2.3",
       "frequencyRank": 6888
@@ -14311,8 +14308,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "indispensable",
-          "essential"
+          "indispensable"
         ],
         "es": [
           "indispensable"
@@ -14464,11 +14460,11 @@
       "translations": {
         "en": [
           "to take up (time or space)",
-          "to claim"
+          "to claim (for oneself)"
         ],
         "es": [
           "ocupar (tiempo o espacio)",
-          "reclamar"
+          "exigir para sí"
         ]
       },
       "example": {
@@ -14577,8 +14573,7 @@
       "plural": "Bereitstellungen",
       "translations": {
         "en": [
-          "provision (making available)",
-          "supply"
+          "provision (making available)"
         ],
         "es": [
           "puesta a disposición",
@@ -14719,8 +14714,7 @@
           "to put up with (not forbid)"
         ],
         "es": [
-          "tolerar (no prohibir)",
-          "consentir"
+          "tolerar (no prohibir)"
         ]
       },
       "example": {
@@ -14739,12 +14733,10 @@
       "plural": null,
       "translations": {
         "en": [
-          "outward appearance",
-          "look"
+          "outward appearance"
         ],
         "es": [
-          "aspecto (apariencia)",
-          "imagen"
+          "aspecto (apariencia)"
         ]
       },
       "example": {
@@ -14883,7 +14875,7 @@
       "translations": {
         "en": [
           "to deter",
-          "to put off"
+          "to scare off"
         ],
         "es": [
           "disuadir",
@@ -14910,7 +14902,7 @@
       "translations": {
         "en": [
           "upper limit",
-          "cap"
+          "cap (maximum)"
         ],
         "es": [
           "límite máximo",
@@ -15106,7 +15098,7 @@
       "translations": {
         "en": [
           "touch",
-          "contact"
+          "contact (physical)"
         ],
         "es": [
           "contacto (físico)",
@@ -15139,7 +15131,7 @@
         ],
         "es": [
           "reprimir",
-          "contener"
+          "contener (una emoción)"
         ]
       },
       "example": {
@@ -15259,8 +15251,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "challenging",
-          "demanding"
+          "challenging"
         ],
         "es": [
           "desafiante",
@@ -15315,8 +15306,7 @@
           "to say no to (a question)"
         ],
         "es": [
-          "responder que no",
-          "negar"
+          "responder que no"
         ]
       },
       "example": {
@@ -15415,7 +15405,7 @@
       "example": {
         "de": "Eine günstige Wohnung ist hier eine Seltenheit.",
         "en": "A cheap flat is a rarity here.",
-        "es": "Un departamento barato es aquí una rareza."
+        "es": "Un apartamento barato es aquí una rareza."
       },
       "sublevel": "B2.3",
       "frequencyRank": 7799
@@ -15488,7 +15478,7 @@
         ],
         "es": [
           "cautivar",
-          "atar"
+          "atar (con cuerdas)"
         ]
       },
       "example": {
@@ -15594,7 +15584,7 @@
         ],
         "es": [
           "objetar (un fallo)",
-          "señalar como fallo"
+          "poner reparos"
         ]
       },
       "example": {
@@ -15776,7 +15766,7 @@
       "translations": {
         "en": [
           "discrepancy",
-          "disagreement"
+          "inconsistency"
         ],
         "es": [
           "discrepancia"
@@ -15838,8 +15828,8 @@
           "irritation"
         ],
         "es": [
-          "enfado (por algo concreto)",
-          "enojo"
+          "enojo (por algo concreto)",
+          "enfado"
         ]
       },
       "example": {
@@ -15866,7 +15856,8 @@
       ],
       "translations": {
         "en": [
-          "to make a complaint about (a product or bill)"
+          "to make a complaint about (a product or bill)",
+          "to complain about (as a customer)"
         ],
         "es": [
           "reclamar (un producto o una factura)"
@@ -15985,7 +15976,7 @@
         ],
         "es": [
           "atrasado",
-          "vencido"
+          "vencido (que ya debió pagarse o hacerse)"
         ]
       },
       "example": {
@@ -16009,7 +16000,7 @@
         ],
         "es": [
           "reserva (discreción)",
-          "moderación"
+          "comedimiento"
         ]
       },
       "example": {
@@ -16125,8 +16116,7 @@
           "to sift"
         ],
         "es": [
-          "revisar (una cantidad de material)",
-          "examinar"
+          "revisar (una cantidad de material)"
         ]
       },
       "example": {
@@ -16151,7 +16141,7 @@
       "translations": {
         "en": [
           "to locate (something missing)",
-          "to discover"
+          "to find after searching"
         ],
         "es": [
           "localizar (algo perdido)",
@@ -16316,7 +16306,7 @@
       "translations": {
         "en": [
           "to entail",
-          "to cause"
+          "to bring with it"
         ],
         "es": [
           "conllevar",
@@ -16396,7 +16386,7 @@
       "translations": {
         "en": [
           "short speech",
-          "address"
+          "address (a speech)"
         ],
         "es": [
           "discurso breve",
@@ -16680,8 +16670,7 @@
           "to confuse"
         ],
         "es": [
-          "confundir",
-          "desconcertar"
+          "confundir"
         ]
       },
       "example": {
@@ -17184,7 +17173,7 @@
         ],
         "es": [
           "investigar (un asunto)",
-          "ocuparse de"
+          "dar seguimiento a"
         ]
       },
       "example": {
@@ -17279,7 +17268,7 @@
       "translations": {
         "en": [
           "drastic change",
-          "turning point"
+          "turning point (a sharp break)"
         ],
         "es": [
           "corte decisivo",
@@ -17336,7 +17325,7 @@
         ],
         "es": [
           "persona implicada",
-          "participante"
+          "involucrado"
         ]
       },
       "example": {
@@ -17365,7 +17354,7 @@
         ],
         "es": [
           "conmocionar",
-          "sacudir"
+          "sacudir (emocionalmente)"
         ]
       },
       "example": {
@@ -17550,8 +17539,7 @@
           "public attention"
         ],
         "es": [
-          "revuelo (por algo llamativo)",
-          "sensación"
+          "revuelo (por algo llamativo)"
         ]
       },
       "example": {
@@ -17788,7 +17776,7 @@
       "translations": {
         "en": [
           "to understand (someone's reasoning)",
-          "to follow"
+          "to follow (a line of thought)"
         ],
         "es": [
           "comprender (el razonamiento de alguien)"
@@ -17824,7 +17812,7 @@
         ],
         "es": [
           "desprenderse (de un texto)",
-          "resultar"
+          "resultar (deducirse)"
         ]
       },
       "example": {
@@ -17849,7 +17837,7 @@
       "translations": {
         "en": [
           "to order (officially)",
-          "to arrange"
+          "to decree"
         ],
         "es": [
           "ordenar (oficialmente)",
@@ -17928,7 +17916,7 @@
       "translations": {
         "en": [
           "fright",
-          "shock"
+          "shock (sudden fear)"
         ],
         "es": [
           "susto (sobresalto)",
@@ -18031,11 +18019,11 @@
       "translations": {
         "en": [
           "to point out (and show clearly)",
-          "to demonstrate"
+          "to demonstrate (make visible)"
         ],
         "es": [
           "señalar (mostrando con claridad)",
-          "poner de manifiesto"
+          "poner de manifiesto (con pruebas)"
         ]
       },
       "example": {
@@ -18058,7 +18046,7 @@
         ],
         "es": [
           "descuento (de una cantidad)",
-          "deducción"
+          "resta"
         ]
       },
       "example": {
@@ -18083,7 +18071,7 @@
       "translations": {
         "en": [
           "to confess",
-          "to admit"
+          "to admit (own up)"
         ],
         "es": [
           "confesar"
@@ -18143,11 +18131,10 @@
       "translations": {
         "en": [
           "to take over from",
-          "to replace"
+          "to relieve"
         ],
         "es": [
-          "relevar",
-          "sustituir"
+          "relevar"
         ]
       },
       "example": {
@@ -18234,10 +18221,12 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "once again (formal)"
+          "once again (formal)",
+          "again"
         ],
         "es": [
-          "nuevamente (formal)"
+          "nuevamente (formal)",
+          "de nuevo"
         ]
       },
       "example": {
@@ -18394,7 +18383,7 @@
         ],
         "es": [
           "original (fuera de lo común)",
-          "poco común"
+          "extravagante"
         ]
       },
       "example": {
@@ -18466,7 +18455,7 @@
       "translations": {
         "en": [
           "crack",
-          "tear"
+          "tear (rip)"
         ],
         "es": [
           "grieta",
@@ -18490,12 +18479,10 @@
       ],
       "translations": {
         "en": [
-          "speedy (happening soon)",
-          "early"
+          "speedy (happening soon)"
         ],
         "es": [
-          "pronto",
-          "próximo"
+          "pronto"
         ]
       },
       "example": {
@@ -18545,11 +18532,11 @@
       "translations": {
         "en": [
           "used to",
-          "usual"
+          "familiar"
         ],
         "es": [
           "acostumbrado",
-          "habitual"
+          "de siempre"
         ]
       },
       "example": {
@@ -18603,7 +18590,7 @@
         ],
         "es": [
           "en cuestión",
-          "correspondiente"
+          "del que se trata"
         ]
       },
       "example": {
@@ -18668,7 +18655,7 @@
         ],
         "es": [
           "estancarse",
-          "detenerse"
+          "detenerse (a ratos)"
         ]
       },
       "example": {
