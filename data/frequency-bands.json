@@ -1,12 +1,12 @@
 {
-  "description": "Frequency floor per sublevel, checked by scripts/check-coverage.mjs. By the end of a sublevel, the vocabulary taught so far must hold at least minShare of the topRank most frequent lemmas of data/lemma/de-frequency.tsv. The rest of a band is theme words. minShareBySublevel overrides minShare for one sublevel: the B2 and C1 floors are 70% on purpose, because the path is expected to grow toward about rank 8000 by C1.2 in a later step, so these floors are a minimum, not the target. minTextCoverage is the north star's 95% rule applied to the German text of the spec itself.",
+  "description": "Frequency floor per sublevel, checked by scripts/check-coverage.mjs. By the end of a sublevel, the vocabulary taught so far must hold at least minShare of the topRank most frequent lemmas of data/lemma/de-frequency.tsv. The rest of a band is theme words. minShareBySublevel overrides minShare for one sublevel: the B2 and C1 floors are 70% on purpose, because the path is expected to grow toward about rank 8000 by C1.2 in a later step, so these floors are a minimum, not the target. C1.2 is held higher, at 85%, since its own cards are written. minTextCoverage is the north star's 95% rule applied to the German text of the spec itself.",
   "minShare": 0.8,
   "minShareBySublevel": {
     "B2.1": 0.7,
     "B2.2": 0.7,
     "B2.3": 0.7,
     "C1.1": 0.7,
-    "C1.2": 0.7
+    "C1.2": 0.85
   },
   "minTextCoverage": 0.95,
   "topRank": {
