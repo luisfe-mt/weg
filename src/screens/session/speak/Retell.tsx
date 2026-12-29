@@ -11,7 +11,7 @@ import { RECORDING_SENT } from "../../recording-notice";
 import { failureText, TEXT as TALK } from "../../talk/messages";
 import { TurnHints } from "../../talk/TurnHints";
 import { useMic } from "../../talk/useMic";
-import { once, record } from "../record";
+import { notSaved, once, record } from "../record";
 import type { Services } from "../types";
 
 export const MIN_SECONDS = 60;
@@ -41,6 +41,10 @@ const NOT_SAVED: Explanation = {
   en: "Your summary could not be saved.",
   es: "No se ha podido guardar tu resumen.",
 };
+const SAVE_UNSURE: Explanation = {
+  en: "Weg does not know yet whether your summary was saved. Wait a moment and save it again. It is not saved twice.",
+  es: "Weg todavía no sabe si se ha guardado tu resumen. Espera un momento y guárdalo otra vez. No se guarda dos veces.",
+};
 
 interface Take {
   recording: Recording;
@@ -55,15 +59,18 @@ interface RetellProps {
   l1: L1;
   services: Services;
   paused: boolean;
-  /** The learner has confirmed a transcript. */
+  /** A confirmed transcript has been saved. */
   onRetold(): void;
+  /** There is a transcript on screen that is not saved, so leaving would lose it. */
+  onUnsaved(unsaved: boolean): void;
 }
 
-export function Retell({ text, sublevel, l1, services, paused, onRetold }: RetellProps) {
+export function Retell({ text, sublevel, l1, services, paused, onRetold, onUnsaved }: RetellProps) {
   const [take, setTake] = useState<Take>();
   const [used, setUsed] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [notSaved, setNotSaved] = useState(false);
+  const [saveFailed, setSaveFailed] = useState<Explanation>();
+  const write = useRef<() => Promise<void>>(undefined);
   const elapsed = useRef(0);
   /** Raised to disown a transcription under way. */
   const asked = useRef(0);
@@ -127,9 +134,13 @@ export function Retell({ text, sublevel, l1, services, paused, onRetold }: Retel
     }
   }
 
+  function save() {
+    setSaveFailed(undefined);
+    record(services, write.current!).then(onRetold, (e) => setSaveFailed(notSaved(e, NOT_SAVED, SAVE_UNSURE)));
+  }
+
   function use(heard: string, recording: Recording) {
     setUsed(true);
-    onRetold();
     const attempt = {
       at: services.clock.now().toISOString(),
       sublevelId: sublevel.id,
@@ -139,14 +150,15 @@ export function Retell({ text, sublevel, l1, services, paused, onRetold }: Retel
       audioPath: recording.path,
       feedback: null,
     };
-    record(
-      services,
-      once(async () => void (await services.attempts.save(attempt))),
-    ).catch(() => setNotSaved(true));
+    // `once`: saving again after the time limit waits for this save and makes no second one.
+    write.current = once(async () => void (await services.attempts.save(attempt)));
+    save();
   }
 
   const heard = take?.heard?.text;
   const why = take?.failure && failureOf(take.failure.error);
+  const unsaved = !!heard && (!used || !!saveFailed);
+  useEffect(() => onUnsaved(unsaved), [unsaved]);
   return (
     <div className="flex flex-col items-start gap-4">
       <p lang={l1}>{HOW[l1]}</p>
@@ -166,8 +178,13 @@ export function Retell({ text, sublevel, l1, services, paused, onRetold }: Retel
         {take && !take.heard && !take.failure && <p>{TALK.transcribing[l1]}</p>}
         {why === "offline" ? <p>{OFFLINE[l1]}</p> : take?.failure && <p>{failureText(why)[l1]}</p>}
         {heard === "" && <p>{TALK.empty[l1]}</p>}
-        {notSaved && <p>{NOT_SAVED[l1]}</p>}
+        {saveFailed && <p>{saveFailed[l1]}</p>}
       </div>
+      {saveFailed && (
+        <Button className="focus-visible:ring-ring" onClick={save}>
+          Save again
+        </Button>
+      )}
       {micOn && <p className="text-muted-foreground">{seconds} seconds</p>}
       {heard && (
         <>

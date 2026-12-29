@@ -241,7 +241,7 @@ export function ShadowBlock(props: ShadowBlockProps & { moreToCome?: boolean }) 
           onKeyDown={ignoreRepeat}
           onClick={() => onDone("No lines to shadow")}
         >
-          Finish block
+          {moreToCome ? "Go to the conversation" : "Finish block"}
         </Button>
       </div>
     );
