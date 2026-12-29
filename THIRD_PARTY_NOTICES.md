@@ -11,7 +11,7 @@ Weg's own code is under the MIT licence. It ships the work of others, listed her
 - **Wiktionary** contributors, German entries of the English Wiktionary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), as machine-readable data from [kaikki.org](https://kaikki.org/dictionary/German/) (Tatu Ylonen: Wiktextract: Wiktionary as Machine-Readable Structured Data, LREC 2022). Extract of 30 Oct 2026.
 - **Leipzig Corpora Collection**, corpora `deu_news_2023_1M` and `deu_mixed-typical_2011_1M`, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). D. Goldhahn, T. Eckart and U. Quasthoff: Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100 to 200 Languages, LREC 2012. https://wortschatz.uni-leipzig.de
 
-`de-forms.tsv` and `de-frequency.tsv` combine both sources; `de-ipa.tsv` holds Wiktionary text. All three are shared under CC BY-SA 4.0. They are data files, kept apart from the MIT-licensed code.
+`de-forms.tsv` and `de-frequency.tsv` combine both sources; `de-ipa.tsv` and `de-ipa-shown.tsv` hold Wiktionary text. All of them are shared under CC BY-SA 4.0. They are data files, kept apart from the MIT-licensed code.
 
 ### Word pairs (data/word-pairs/pairs.json, CC BY-SA 4.0)
 

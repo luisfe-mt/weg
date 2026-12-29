@@ -121,10 +121,14 @@ function standardSounds(entry) {
   return sounds.filter((short) => !sounds.some((full) => isReducedOf(short, full)));
 }
 
-// One of each pronunciation, in its /phonemic/ writing where the source has one.
-const distinct = (list) => {
+// One of each pronunciation: of equal spellings the /phonemic/ one, then the one tagged standard.
+const distinct = (list, named) => {
+  const rank = (ipa) => (isPhonemic(ipa) ? 2 : 0) + (named.has(ipa) ? 1 : 0);
   const found = new Map();
-  for (const ipa of list) if (!found.has(spelling(ipa)) || ipa.startsWith("/")) found.set(spelling(ipa), ipa);
+  for (const ipa of list) {
+    const kept = found.get(spelling(ipa));
+    if (kept === undefined || rank(ipa) > rank(kept)) found.set(spelling(ipa), ipa);
+  }
   return [...found.values()];
 };
 
@@ -156,9 +160,106 @@ function entriesFor(item, entries) {
 export function pronunciation(item, lemmas) {
   const found = entriesFor(item, lemmas.get(item.lemma) ?? []);
   if (found.length === 0) return { status: "missing", ipa: [], all: [] };
-  const all = distinct(found.flatMap((e) => e.sounds.map((s) => s.ipa)));
+  const sounds = found.flatMap((e) => e.sounds);
+  const named = new Set(sounds.filter((s) => isNamed(s.label)).map((s) => s.ipa));
+  const all = distinct(sounds.map((s) => s.ipa), named);
   if (all.length === 1) return { status: "exists", ipa: all, all };
-  const standard = distinct(found.flatMap(standardSounds));
+  const standard = distinct(found.flatMap(standardSounds), named);
   if (standard.length === 1) return { status: "ambiguous", kind: "variants", ipa: standard, all };
   return { status: "ambiguous", kind: "open", ipa: standard.length > 0 ? standard : all, all };
+}
+
+export const SHOWN_HEADER = "lemma\twords\tipa\tsecond";
+
+// Words whose first line would mislead a learner. An entry only picks a line the source lists
+// (a test fails if that line disappears); it never writes one. Not checked by a teacher.
+const notTheOtherWord = (ipa, other) => ({ ipa, why: `the other stress is another word: ${other}` });
+export const SHOWN_INSTEAD = {
+  so: { ipa: "/zoː/", why: "the first line has a short vowel" },
+  durch: { ipa: "/dʊʁç/", why: "the line tagged Germany is a northern one" },
+  untersagen: { ipa: "[ʔʊntɐˈzaːɡən]", why: "the other lines are southern or lack \"unter\"" },
+  August: { ipa: "/aʊ̯ˈɡʊst/", why: "stressed on the first syllable it is the man's name" },
+  durchfallen: notTheOtherWord("/ˈdʊʁçfalən/", "to fall through a gap, not an exam"),
+  durchsetzen: notTheOtherWord("/ˈdʊrçˌzɛtsən/", "to permeate"),
+  überlassen: notTheOtherWord("/yːbərˈlasən/", "to leave over"),
+  überlegen: notTheOtherWord("/ˌʔyːbɐˈleːɡən/", "to lay something over"),
+  überstehen: notTheOtherWord("/yːbɐˈʃteːən/", "to jut out"),
+  übersetzen: notTheOtherWord("/ˌyːbərˈzɛtsən/", "to ferry across"),
+  umbauen: notTheOtherWord("/ˈʊmˌbaʊ̯ən/", "to build around"),
+  umfassen: notTheOtherWord("/ʔʊmˈfasən/", "to change one's grip"),
+  umgehen: notTheOtherWord("/ˈʊmɡeːən/", "to get round, to avoid"),
+  umstellen: notTheOtherWord("/ˈʊmˌʃtɛlən/", "to surround"),
+  unterschreiben: notTheOtherWord("/ˌʊntəʁˈʃʁaɪ̯bən/", "to write underneath"),
+  wiederholen: notTheOtherWord("/ˌviːdɐˈhoːlən/", "to fetch back"),
+  Modul: { ipa: "/moˈduːl/", why: "/ˈmoːdʊl/ is the mathematical \"der Modul\"" },
+  Dienstagabend: { ipa: "[ˌdiːnstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  Donnerstagabend: { ipa: "[ˌdɔnɐstaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  Sonntagabend: { ipa: "[ˌzɔntaːkˈʔabn̩t]", why: "the other line marks two main stresses" },
+  // the first line would mislead
+  nichts: { ipa: "[nɪçt͡s]", why: "the first line is the colloquial \"nix\"" },
+  besonders: { ipa: "[bəˈzɔndɐs]", why: "the first line is southern" },
+  regnen: { ipa: "/ˈʁeː.ɡnən/", why: "the first line has a southern ending" },
+  gegen: { ipa: "[ˈɡeː.ɡn̩]", why: "the first line lacks the long vowel" },
+  gucken: { ipa: "/ˈɡʊkən/", why: "the first line is \"kucken\"" },
+  vierzehn: { ipa: "/ˈfɪʁt͡seːn/", why: "the first line shortens -zehn" },
+  sechzehn: { ipa: "/ˈzɛçt͡seːn/", why: "the first line shortens -zehn" },
+  beurteilen: { ipa: "[bəˈʔʊʁtaɪ̯lən]", why: "the first line is southern" },
+  Herstellung: { ipa: "[ˈheːɐ̯ˌʃtɛlʊŋ]", why: "\"her-\" has a long vowel" },
+  // stress pairs where one line is not the standard one
+  Büro: { ipa: "/byˈroː/", why: "the other stress is Swiss" },
+  Charakter: { ipa: "/kaˈraktər/", why: "the other line is not the standard singular" },
+  Tunnel: { ipa: "/ˈtʊnəl/", why: "the other stress is southern" },
+  national: { ipa: "/ˌnatsi̯oˈnaːl/", why: "first-syllable stress is only for contrast" },
+  Objekt: { ipa: "/ɔpˈjɛkt/", why: "the other stress is not the German standard" },
+  Konsens: { ipa: "/kɔnˈzɛns/", why: "the other stress is not the standard one" },
+};
+
+// A vowel that carries a syllable, or a consonant marked as carrying one.
+const NUCLEUS = /[aeiouyɛɔɪʊʏøœəɐɑæɒ](?!\u032f)|[\u0329\u030d]/gu;
+/** The stressed syllable, counted from the start and from the end; undefined without a mark. */
+function stressed(ipa) {
+  const at = ipa.indexOf("ˈ");
+  const count = (text) => (text.match(NUCLEUS) ?? []).length;
+  return at < 0 ? undefined : [count(ipa.slice(0, at)), count(ipa.slice(at))];
+}
+// Both counts, so that a dropped schwa ("Interesse" /ɪnˈtrɛsə/) is not taken for another stress.
+function stressDiffers(one, other) {
+  const [a, b] = [stressed(one), stressed(other)];
+  return a !== undefined && b !== undefined && a[0] !== b[0] && a[1] !== b[1];
+}
+
+/**
+ * What a card shows: one transcription, or none. Two only where the source leaves the stressed
+ * syllable open, because one line alone could then be wrong.
+ */
+export function shownIpa(item, lemmas) {
+  const { kind, ipa, all } = pronunciation(item, lemmas);
+  if (all.length === 0) return [];
+  if (Object.hasOwn(SHOWN_INSTEAD, item.lemma)) {
+    const picked = SHOWN_INSTEAD[item.lemma].ipa;
+    return all.includes(picked) ? [picked] : [];
+  }
+  const other = kind === "open" ? ipa.find((line) => stressDiffers(ipa[0], line)) : undefined;
+  return other === undefined ? [ipa[0]] : [ipa[0], other];
+}
+
+/**
+ * What the app shows (data/lemma/de-ipa-shown.tsv), so that the rules above exist only here.
+ * `words` lists what the row answers for: a curriculum part of speech, or "noun:die" where a
+ * gender changes the answer. A second transcription means the two differ in stress.
+ */
+export function formatShown(lemmas) {
+  const lines = [SHOWN_HEADER];
+  for (const [lemma, entries] of lemmas) {
+    const only = new Map([[lemma, entries]]);
+    const shown = (pos, article) => shownIpa({ lemma, pos, article }, only).join("\t");
+    const rows = new Map();
+    const add = (word, ipa) => ipa && rows.set(ipa, [...(rows.get(ipa) ?? []), word]);
+    for (const pos of Object.keys(POS)) add(pos, shown(pos));
+    for (const article of Object.keys(ARTICLE_GENDER)) {
+      if (shown("noun", article) !== shown("noun")) add(`noun:${article}`, shown("noun", article));
+    }
+    for (const [ipa, words] of rows) lines.push(`${lemma}\t${words.join(",")}\t${ipa}`);
+  }
+  return lines.join("\n") + "\n";
 }
