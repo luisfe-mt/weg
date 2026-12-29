@@ -13094,6 +13094,7 @@
           "act (of a play)"
         ],
         "es": [
+          "acto (hecho)",
           "acto (de una obra)"
         ]
       },
@@ -13144,7 +13145,7 @@
       "example": {
         "de": "Gesundheitsdaten sind besonders sensibel.",
         "en": "Health data is particularly sensitive.",
-        "es": "Los datos de salud son especialmente delicados."
+        "es": "Los datos de salud son especialmente sensibles."
       },
       "sublevel": "C1.2",
       "frequencyRank": 4437
@@ -13313,7 +13314,7 @@
           "rhythm"
         ],
         "es": [
-          "ritmo (compás)"
+          "ritmo (cadencia)"
         ]
       },
       "example": {
@@ -13578,7 +13579,7 @@
         ],
         "es": [
           "en adelante",
-          "desde entonces (culto)"
+          "a partir de entonces (culto)"
         ]
       },
       "example": {
@@ -13962,7 +13963,7 @@
       "lemma": "Bogen",
       "pos": "noun",
       "article": "der",
-      "plural": "Bogen",
+      "plural": "Bögen",
       "translations": {
         "en": [
           "arch",
@@ -13973,7 +13974,7 @@
         ]
       },
       "example": {
-        "de": "Die alte Brücke hat drei hohe Bogen.",
+        "de": "Die alte Brücke hat drei hohe Bögen.",
         "en": "The old bridge has three high arches.",
         "es": "El puente antiguo tiene tres arcos altos."
       },
@@ -14131,8 +14132,7 @@
           "subsoil"
         ],
         "es": [
-          "subsuelo",
-          "clandestinidad"
+          "subsuelo"
         ]
       },
       "example": {
@@ -14350,7 +14350,7 @@
         ],
         "es": [
           "intacto",
-          "sin mermar"
+          "que no decae"
         ]
       },
       "example": {
@@ -14411,7 +14411,7 @@
         "present3sg": "mündet",
         "praeteritum3sg": "mündete",
         "partizip2": "gemündet",
-        "auxiliary": "sein",
+        "auxiliary": "haben/sein",
         "separable": false,
         "governs": "in + Akk"
       },
@@ -14798,8 +14798,7 @@
           "breathtaking"
         ],
         "es": [
-          "que quita el aliento",
-          "impresionante (de quitar el aliento)"
+          "que quita el aliento"
         ]
       },
       "example": {
@@ -14996,8 +14995,7 @@
           "consolidation"
         ],
         "es": [
-          "consolidación",
-          "saneamiento (de cuentas)"
+          "consolidación"
         ]
       },
       "example": {
@@ -15148,18 +15146,16 @@
       "plural": null,
       "translations": {
         "en": [
-          "eye level",
-          "equal footing (auf Augenhöhe)"
+          "eye level"
         ],
         "es": [
-          "altura de los ojos",
-          "pie de igualdad"
+          "altura de los ojos"
         ]
       },
       "example": {
-        "de": "Wir möchten mit unseren Partnern auf Augenhöhe sprechen.",
-        "en": "We want to talk to our partners as equals.",
-        "es": "Queremos hablar con nuestros socios en pie de igualdad."
+        "de": "Der Bildschirm sollte auf Augenhöhe stehen.",
+        "en": "The screen should be at eye level.",
+        "es": "La pantalla debe estar a la altura de los ojos."
       },
       "sublevel": "C1.2",
       "frequencyRank": 6539
@@ -15172,7 +15168,7 @@
         "present3sg": "bröckelt",
         "praeteritum3sg": "bröckelte",
         "partizip2": "gebröckelt",
-        "auxiliary": "haben",
+        "auxiliary": "haben/sein",
         "separable": false
       },
       "translations": {
@@ -15205,17 +15201,17 @@
       },
       "translations": {
         "en": [
-          "to scare (off)"
+          "to scare off (mostly negated)"
         ],
         "es": [
-          "asustar",
+          "asustar (sobre todo en negativo)",
           "echar atrás"
         ]
       },
       "example": {
-        "de": "Die hohen Kosten schrecken viele Bewerber.",
-        "en": "The high costs scare many applicants.",
-        "es": "Los altos costos echan atrás a muchos solicitantes."
+        "de": "Auch die hohen Kosten schrecken die Bewerber nicht.",
+        "en": "Even the high costs do not put the applicants off.",
+        "es": "Ni siquiera los altos costos echan atrás a los solicitantes."
       },
       "sublevel": "C1.2",
       "frequencyRank": 6548
@@ -15303,7 +15299,7 @@
           "to smile (quietly amused)"
         ],
         "es": [
-          "sonreír (con picardía)"
+          "sonreír (con gesto divertido)"
         ]
       },
       "example": {
@@ -15779,7 +15775,7 @@
         ],
         "es": [
           "conjurar (un peligro)",
-          "tener en vilo"
+          "mantener absorto"
         ]
       },
       "example": {
@@ -16427,7 +16423,7 @@
           "at the end of the day"
         ],
         "es": [
-          "al fin y al cabo",
+          "al final (después de todo)",
           "a fin de cuentas"
         ]
       },
@@ -17641,8 +17637,7 @@
           "advance (auf dem Vormarsch: gaining ground)"
         ],
         "es": [
-          "avance imparable",
-          "auge (en auge)"
+          "avance (de una tendencia)"
         ]
       },
       "example": {
@@ -17737,8 +17732,8 @@
           "good (a good deal of, colloquial)"
         ],
         "es": [
-          "buen(a) (una buena dosis)",
-          "de lo lindo (coloquial)"
+          "considerable",
+          "buena (una buena dosis)"
         ]
       },
       "example": {
@@ -17767,8 +17762,8 @@
       },
       "example": {
         "de": "Im Rausch des Erfolgs übersah er die Risiken.",
-        "en": "In the intoxication of success he overlooked the risks.",
-        "es": "En la embriaguez del éxito pasó por alto los riesgos."
+        "en": "Carried away by success, he overlooked the risks.",
+        "es": "Embriagado por el éxito, pasó por alto los riesgos."
       },
       "sublevel": "C1.2",
       "frequencyRank": 7932
@@ -17830,7 +17825,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "tangible (evidence)",
+          "solid (evidence)",
           "full-blown (row)"
         ],
         "es": [
@@ -18092,11 +18087,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "tough (chewy or slow-going)",
+          "tough (chewy)",
           "slow-going"
         ],
         "es": [
-          "duro (difícil de masticar o de avanzar)",
+          "duro (difícil de masticar)",
           "lento y pesado"
         ]
       },
