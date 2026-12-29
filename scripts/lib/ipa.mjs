@@ -121,10 +121,14 @@ function standardSounds(entry) {
   return sounds.filter((short) => !sounds.some((full) => isReducedOf(short, full)));
 }
 
-// One of each pronunciation, in its /phonemic/ writing where the source has one.
-const distinct = (list) => {
+// One of each pronunciation: of equal spellings the /phonemic/ one, then the one tagged standard.
+const distinct = (list, named) => {
+  const rank = (ipa) => (isPhonemic(ipa) ? 2 : 0) + (named.has(ipa) ? 1 : 0);
   const found = new Map();
-  for (const ipa of list) if (!found.has(spelling(ipa)) || ipa.startsWith("/")) found.set(spelling(ipa), ipa);
+  for (const ipa of list) {
+    const kept = found.get(spelling(ipa));
+    if (kept === undefined || rank(ipa) > rank(kept)) found.set(spelling(ipa), ipa);
+  }
   return [...found.values()];
 };
 
@@ -156,9 +160,34 @@ function entriesFor(item, entries) {
 export function pronunciation(item, lemmas) {
   const found = entriesFor(item, lemmas.get(item.lemma) ?? []);
   if (found.length === 0) return { status: "missing", ipa: [], all: [] };
-  const all = distinct(found.flatMap((e) => e.sounds.map((s) => s.ipa)));
+  const sounds = found.flatMap((e) => e.sounds);
+  const named = new Set(sounds.filter((s) => isNamed(s.label)).map((s) => s.ipa));
+  const all = distinct(sounds.map((s) => s.ipa), named);
   if (all.length === 1) return { status: "exists", ipa: all, all };
-  const standard = distinct(found.flatMap(standardSounds));
+  const standard = distinct(found.flatMap(standardSounds), named);
   if (standard.length === 1) return { status: "ambiguous", kind: "variants", ipa: standard, all };
   return { status: "ambiguous", kind: "open", ipa: standard.length > 0 ? standard : all, all };
+}
+
+export const SHOWN_HEADER = "lemma\twords\tipa\tsecond";
+
+/**
+ * What the app shows (data/lemma/de-ipa-shown.tsv), so that the rules above exist only here.
+ * `words` lists what the row answers for: a curriculum part of speech, or "noun:die" where a
+ * gender changes the answer. A second transcription means neither is called the right one.
+ */
+export function formatShown(lemmas) {
+  const lines = [SHOWN_HEADER];
+  for (const [lemma, entries] of lemmas) {
+    const only = new Map([[lemma, entries]]);
+    const shown = (pos, article) => pronunciation({ lemma, pos, article }, only).ipa.slice(0, 2).join("\t");
+    const rows = new Map();
+    const add = (word, ipa) => ipa && rows.set(ipa, [...(rows.get(ipa) ?? []), word]);
+    for (const pos of Object.keys(POS)) add(pos, shown(pos));
+    for (const article of Object.keys(ARTICLE_GENDER)) {
+      if (shown("noun", article) !== shown("noun")) add(`noun:${article}`, shown("noun", article));
+    }
+    for (const [ipa, words] of rows) lines.push(`${lemma}\t${words.join(",")}\t${ipa}`);
+  }
+  return lines.join("\n") + "\n";
 }

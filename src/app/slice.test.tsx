@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { StrictMode } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { createLemmaSource } from "@/adapters/lemma-tables";
+import { createPronunciationSource } from "@/adapters/pronunciation-table";
 import { createTestDb } from "@/adapters/sqlite/test-db";
 import App from "@/App";
 import { loadLesson } from "@/screens/session/loadLesson";
@@ -80,6 +81,7 @@ function fakeWorld({ offline = false, noVoice = false }: Options = {}): World {
     clock,
     speech,
     lemmas: createLemmaSource(),
+    pronunciations: createPronunciationSource(),
     grammarCheck: offline ? { check: () => Promise.reject(new Error("no network")) } : createFakeGrammarCheck(TOOL),
     ai: {
       ...base.ai,

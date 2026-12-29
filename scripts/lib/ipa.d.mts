@@ -16,6 +16,8 @@ export function sliceEntry(entry: unknown): IpaEntry | null;
 export function formatIpa(entries: Map<string, IpaEntry[]>): string;
 export function parseIpa(tsv: string): Map<string, IpaEntry[]>;
 export function loadIpaTable(file?: string): Map<string, IpaEntry[]>;
+export const SHOWN_HEADER: string;
+export function formatShown(lemmas: Map<string, IpaEntry[]>): string;
 export function pronunciation(
   item: { lemma: string; pos: string; article?: string; pluralOnly?: boolean },
   lemmas: Map<string, IpaEntry[]>,
