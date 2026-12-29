@@ -907,4 +907,22 @@ describe("SrsBlock, when a save does not return", () => {
     expect(services.reviews.appendWithCard).toHaveBeenCalledTimes(1);
     expect(await ratings(services)).toEqual(["again"]);
   });
+
+  it.each([
+    ["the answer", "answer", "whether your answer was saved", "whether an answer you gave before was saved"],
+    ["the note about a mistake", "errors", "Your answer is saved.", "An answer you gave before is saved."],
+  ] as const)("says what is not known about %s, also at the next word block", async (_name, step, now, later) => {
+    const services = createFakeServices();
+    if (step === "answer") services.reviews.appendWithCard = () => new Promise<never>(() => {});
+    else services.errors.add = () => new Promise<never>(() => {});
+    const view = await reviewing(wohnung, { services });
+    vi.useFakeTimers();
+    await answer("das Haus");
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent(now);
+    view.unmount();
+    await show({ words: [wohnung], services });
+    await limit();
+    expect(screen.getByRole("alert")).toHaveTextContent(later);
+  });
 });

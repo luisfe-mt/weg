@@ -19,8 +19,10 @@ export interface Review {
 /** Append-only: there is no update or delete. */
 export interface ReviewLog {
   append(review: Review): Promise<void>;
-  /** Saves the answered card and its review together: both or neither. */
-  /** The card is left as it is when the stored one is newer; the review is logged either way. */
+  /**
+   * Saves the answered card and its review together: both or neither. The card is left as it is
+   * when the stored one is newer; the review is logged either way.
+   */
   appendWithCard(card: Card, review: Review): Promise<void>;
   /**
    * Oldest first. `since` includes reviews at that instant. `introducedOn`, a local day key, keeps
