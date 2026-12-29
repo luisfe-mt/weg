@@ -6,6 +6,7 @@ import type { Attempt } from "../ports/attempt-store";
 import type { LedgerEntry } from "../ports/ledger-store";
 import type { BlockKind, SessionPlan, SessionProgress } from "../ports/session";
 import { grammarForLesson } from "./drills";
+import type { RemedialPlan } from "./remedial";
 
 /** Minutes of each block in a session of 75, inside the ranges of north star section 6. */
 const SHARES: Record<BlockKind, number> = { srs: 17, grammar: 12, input: 25, speak: 11, write: 10 };
@@ -30,6 +31,8 @@ export interface PlanInput {
   /** The learner's setting; kept between 45 and 120. */
   dailyMinutes: number;
   clock: Clock;
+  /** From `remedialState`: set during the remedial week after a failed gate. */
+  remedial?: RemedialPlan;
   history: {
     /** The whole ledger, all sublevels: it says on which days the learner wrote. */
     ledger: readonly LedgerEntry[];
@@ -39,6 +42,14 @@ export interface PlanInput {
     progress?: SessionProgress;
   };
 }
+
+/** A plan of a remedial week also says so, for Today to name it, and what the session is about. */
+export type TodayPlan = SessionPlan & {
+  remedial?: Pick<
+    RemedialPlan,
+    "session" | "tags" | "unpractisedTags" | "cardItemIds" | "failedSkills"
+  > & { grammarPointId: string | undefined };
+};
 
 /** The grammar ids introduced once `lessons` lessons are done, at one point a lesson. */
 export function grammarIntroducedBy(sublevel: Sublevel, lessons: number): string[] {
@@ -109,6 +120,14 @@ function pickWriteTask(input: PlanInput, today: string): WriteTask | undefined {
   return ready.find((task) => away(task) === 0 && !recent.includes(task.id)) ?? first;
 }
 
+/** The remedial task written longest ago, one never written first. */
+function pickRemedialTask(input: PlanInput, remedial: RemedialPlan, today: string): WriteTask | undefined {
+  const used = usedTasks(input, today);
+  return (input.sublevel.writeTasks ?? [])
+    .filter((task) => remedial.writeTaskIds.includes(task.id))
+    .sort((a, b) => used.lastIndexOf(a.id) - used.lastIndexOf(b.id))[0];
+}
+
 /** Splits whole minutes in proportion to the shares, so that they add up exactly. */
 function split(total: number, kinds: readonly BlockKind[]): number[] {
   const sum = kinds.reduce((all, kind) => all + SHARES[kind], 0);
@@ -121,13 +140,18 @@ function split(total: number, kinds: readonly BlockKind[]): number[] {
 }
 
 /** The same day and history always give the same plan. */
-export function planSession(input: PlanInput): SessionPlan {
+export function planSession(input: PlanInput): TodayPlan {
   const { sublevel, lessonIndex, dailyMinutes, clock, history } = input;
   if (!Number.isInteger(lessonIndex) || lessonIndex < 1) {
     throw new RangeError(`lessonIndex must be a whole number from 1, not ${lessonIndex}`);
   }
   const day = clock.localDay().key;
-  const task = isWriteDay(history.ledger, day) ? pickWriteTask(input, day) : undefined;
+  const remedial = input.remedial?.sublevelId === sublevel.id ? input.remedial : undefined;
+  // Writing that failed at the gate is practised in every remedial session.
+  const writes = remedial?.failedSkills.includes("writing") || isWriteDay(history.ledger, day);
+  const task = writes
+    ? ((remedial && pickRemedialTask(input, remedial, day)) ?? pickWriteTask(input, day))
+    : undefined;
 
   // Without a write block the others share its time, so the session still lasts as long as set.
   const kinds = ORDER.filter((kind) => kind !== "write" || task);
@@ -141,6 +165,16 @@ export function planSession(input: PlanInput): SessionPlan {
     lessonIndex,
     themeId: sublevel.themes[(lessonIndex - 1) % sublevel.themes.length]!.id,
     ...(task && { writeTaskId: task.id }),
+    ...(remedial && {
+      remedial: {
+        session: remedial.session,
+        tags: remedial.tags,
+        unpractisedTags: remedial.unpractisedTags,
+        failedSkills: remedial.failedSkills,
+        cardItemIds: remedial.cardItemIds,
+        grammarPointId: remedial.grammarPointIds[(remedial.session - 1) % remedial.grammarPointIds.length],
+      },
+    }),
     blocks: kinds.map((kind, i) => ({ kind, minutes: minutes[i]!, done: i < finished })),
   };
 }
