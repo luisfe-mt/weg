@@ -13,9 +13,9 @@ const card = (lemma: string): VocabularyItem => {
 };
 
 describe("the word pairs", () => {
-  it("holds the 340 checked pairs, and every judged candidate once", () => {
-    expect(data.pairs).toHaveLength(340);
-    expect(data.notAccepted).toHaveLength(1587 - 340);
+  it("holds the 347 checked pairs, and every judged candidate once", () => {
+    expect(data.pairs).toHaveLength(347);
+    expect(data.notAccepted).toHaveLength(1658 - 347);
   });
 
   it.each([
