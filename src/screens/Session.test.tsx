@@ -35,7 +35,7 @@ const fakeBlock = vi.hoisted(() => (props: BlockProps) => {
 vi.mock("./session/SrsBlock", () => ({ SrsBlock: fakeBlock }));
 vi.mock("./session/GrammarBlock", () => ({ GrammarBlock: fakeBlock }));
 vi.mock("./session/WriteBlock", () => ({ WriteBlock: fakeBlock }));
-vi.mock("./session/ShadowBlock", () => ({ ShadowBlock: fakeBlock }));
+vi.mock("./session/SpeakBlock", () => ({ SpeakBlock: fakeBlock }));
 vi.mock("./session/ReadBlock", () => ({
   ReadBlock: (props: ReadBlockProps) => (
     <>
