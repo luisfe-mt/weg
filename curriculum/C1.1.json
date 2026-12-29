@@ -16317,6 +16317,1234 @@
       },
       "sublevel": "C1.1",
       "frequencyRank": 5455
+    },
+    {
+      "id": "v-beklagter",
+      "lemma": "Beklagter",
+      "pos": "noun",
+      "adjectival": true,
+      "article": "der",
+      "plural": "Beklagten",
+      "translations": {
+        "en": [
+          "defendant (in a civil case)"
+        ],
+        "es": [
+          "demandado"
+        ]
+      },
+      "example": {
+        "de": "Der Beklagte bestritt die Vorwürfe des Klägers.",
+        "en": "The defendant denied the plaintiff's allegations.",
+        "es": "El demandado negó las acusaciones del demandante."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5457,
+      "notes": {
+        "en": "Declined like an adjective: ein Beklagter, eine Beklagte.",
+        "es": "Se declina como un adjetivo: ein Beklagter, eine Beklagte."
+      }
+    },
+    {
+      "id": "v-schuldenbremse",
+      "lemma": "Schuldenbremse",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Schuldenbremsen",
+      "translations": {
+        "en": [
+          "debt brake (limit on government borrowing)"
+        ],
+        "es": [
+          "freno de la deuda (límite al endeudamiento público)"
+        ]
+      },
+      "example": {
+        "de": "Über die Schuldenbremse wird seit Jahren gestritten.",
+        "en": "The debt brake has been a matter of dispute for years.",
+        "es": "El freno de la deuda es objeto de disputa desde hace años."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5500
+    },
+    {
+      "id": "v-vorsorglich",
+      "lemma": "vorsorglich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "precautionary",
+          "as a precaution"
+        ],
+        "es": [
+          "preventivo",
+          "por precaución"
+        ]
+      },
+      "example": {
+        "de": "Ich habe vorsorglich eine Kopie aller Unterlagen gemacht.",
+        "en": "As a precaution, I made a copy of all the documents.",
+        "es": "Por precaución, hice una copia de todos los documentos."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5509
+    },
+    {
+      "id": "v-parameter",
+      "lemma": "Parameter",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Parameter",
+      "translations": {
+        "en": [
+          "parameter"
+        ],
+        "es": [
+          "parámetro"
+        ]
+      },
+      "example": {
+        "de": "Im zweiten Versuch wurde nur ein Parameter verändert.",
+        "en": "Only one parameter was changed in the second experiment.",
+        "es": "En el segundo experimento solo se modificó un parámetro."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5531
+    },
+    {
+      "id": "v-allemal",
+      "lemma": "allemal",
+      "pos": "adverb",
+      "translations": {
+        "en": [
+          "definitely",
+          "any day (informal)"
+        ],
+        "es": [
+          "sin duda",
+          "de sobra"
+        ]
+      },
+      "example": {
+        "de": "Für eine Hausarbeit reicht diese Literatur allemal.",
+        "en": "This literature is definitely enough for a term paper.",
+        "es": "Para un trabajo de curso, esta bibliografía basta de sobra."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5570
+    },
+    {
+      "id": "v-neuerlich",
+      "lemma": "neuerlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "renewed",
+          "fresh (another)"
+        ],
+        "es": [
+          "nuevo (que se repite)",
+          "reiterado"
+        ]
+      },
+      "example": {
+        "de": "Nach neuerlicher Prüfung wurde der Antrag genehmigt.",
+        "en": "After a renewed review, the application was approved.",
+        "es": "Tras una nueva revisión, la solicitud fue aprobada."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5578
+    },
+    {
+      "id": "v-primaer",
+      "lemma": "primär",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "primary",
+          "main"
+        ],
+        "es": [
+          "primario",
+          "principal"
+        ]
+      },
+      "example": {
+        "de": "Unser primäres Ziel ist es, die Wartezeiten zu verkürzen.",
+        "en": "Our primary goal is to shorten the waiting times.",
+        "es": "Nuestro objetivo principal es acortar los tiempos de espera."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5619
+    },
+    {
+      "id": "v-signifikant",
+      "lemma": "signifikant",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "significant (statistically or clearly measurable)"
+        ],
+        "es": [
+          "significativo (estadísticamente o de forma medible)"
+        ]
+      },
+      "example": {
+        "de": "Zwischen den beiden Gruppen gab es keinen signifikanten Unterschied.",
+        "en": "There was no significant difference between the two groups.",
+        "es": "No hubo ninguna diferencia significativa entre los dos grupos."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5666
+    },
+    {
+      "id": "v-entfernt",
+      "lemma": "entfernt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "distant",
+          "remote"
+        ],
+        "es": [
+          "alejado",
+          "lejano"
+        ]
+      },
+      "example": {
+        "de": "Das Labor liegt zwei Kilometer vom Campus entfernt.",
+        "en": "The lab is two kilometres away from the campus.",
+        "es": "El laboratorio está a dos kilómetros del campus."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5689
+    },
+    {
+      "id": "v-vorausgehen",
+      "lemma": "vorausgehen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "geht voraus",
+        "praeteritum3sg": "ging voraus",
+        "partizip2": "vorausgegangen",
+        "auxiliary": "sein",
+        "separable": true,
+        "governs": "Dat"
+      },
+      "translations": {
+        "en": [
+          "to precede"
+        ],
+        "es": [
+          "preceder"
+        ]
+      },
+      "example": {
+        "de": "Der Entscheidung ging eine lange Diskussion voraus.",
+        "en": "A long discussion preceded the decision.",
+        "es": "A la decisión la precedió un largo debate."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5696
+    },
+    {
+      "id": "v-beirat",
+      "lemma": "Beirat",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Beiräte",
+      "translations": {
+        "en": [
+          "advisory board"
+        ],
+        "es": [
+          "consejo asesor",
+          "consejo consultivo"
+        ]
+      },
+      "example": {
+        "de": "Der Beirat berät die Universität bei neuen Studiengängen.",
+        "en": "The advisory board advises the university on new degree programmes.",
+        "es": "El consejo asesor orienta a la universidad sobre las nuevas carreras."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5697
+    },
+    {
+      "id": "v-erringen",
+      "lemma": "erringen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erringt",
+        "praeteritum3sg": "errang",
+        "partizip2": "errungen",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to win",
+          "to achieve (with effort)"
+        ],
+        "es": [
+          "conquistar",
+          "obtener (con esfuerzo)"
+        ]
+      },
+      "example": {
+        "de": "Die neue Liste errang gleich drei Sitze.",
+        "en": "The new list won three seats straight away.",
+        "es": "La nueva lista obtuvo de entrada tres escaños."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5753
+    },
+    {
+      "id": "v-aufsicht",
+      "lemma": "Aufsicht",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "supervision",
+          "invigilator"
+        ],
+        "es": [
+          "supervisión",
+          "vigilancia"
+        ]
+      },
+      "example": {
+        "de": "Während der Klausur führen zwei Personen die Aufsicht.",
+        "en": "Two people supervise during the written exam.",
+        "es": "Durante el examen escrito vigilan dos personas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5757
+    },
+    {
+      "id": "v-gerichtlich",
+      "lemma": "gerichtlich",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "judicial",
+          "through the courts"
+        ],
+        "es": [
+          "judicial"
+        ]
+      },
+      "example": {
+        "de": "Wir wollen den Streit nicht gerichtlich klären.",
+        "en": "We do not want to settle the dispute in court.",
+        "es": "No queremos resolver la disputa por vía judicial."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5760
+    },
+    {
+      "id": "v-enthuellen",
+      "lemma": "enthüllen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "enthüllt",
+        "praeteritum3sg": "enthüllte",
+        "partizip2": "enthüllt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to uncover",
+          "to unveil"
+        ],
+        "es": [
+          "destapar",
+          "desvelar"
+        ]
+      },
+      "example": {
+        "de": "Die Studentenzeitung hat die Fehler in der Abrechnung enthüllt.",
+        "en": "The student newspaper uncovered the errors in the accounts.",
+        "es": "El periódico estudiantil destapó los errores de las cuentas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5821
+    },
+    {
+      "id": "v-bedingt",
+      "lemma": "bedingt",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "conditional",
+          "limited"
+        ],
+        "es": [
+          "condicionado",
+          "relativo"
+        ]
+      },
+      "example": {
+        "de": "Diese Ergebnisse sind nur bedingt vergleichbar.",
+        "en": "These results are only comparable to a limited extent.",
+        "es": "Estos resultados solo son comparables hasta cierto punto."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5829
+    },
+    {
+      "id": "v-explizit",
+      "lemma": "explizit",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "explicit"
+        ],
+        "es": [
+          "explícito"
+        ]
+      },
+      "example": {
+        "de": "In der Prüfungsordnung wird dieser Fall nicht explizit genannt.",
+        "en": "The examination regulations do not mention this case explicitly.",
+        "es": "El reglamento de exámenes no menciona este caso de forma explícita."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5845
+    },
+    {
+      "id": "v-indiz",
+      "lemma": "Indiz",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Indizien",
+      "translations": {
+        "en": [
+          "indication",
+          "piece of circumstantial evidence"
+        ],
+        "es": [
+          "indicio"
+        ]
+      },
+      "example": {
+        "de": "Die hohen Zahlen sind ein Indiz dafür, dass das Angebot gebraucht wird.",
+        "en": "The high figures are an indication that the service is needed.",
+        "es": "Las cifras altas son un indicio de que el servicio es necesario."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5873
+    },
+    {
+      "id": "v-nominierung",
+      "lemma": "Nominierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Nominierungen",
+      "translations": {
+        "en": [
+          "nomination"
+        ],
+        "es": [
+          "nominación"
+        ]
+      },
+      "example": {
+        "de": "Über ihre Nominierung hat sie sich sehr gefreut.",
+        "en": "She was very pleased about her nomination.",
+        "es": "Se alegró mucho de su nominación."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5892
+    },
+    {
+      "id": "v-ausschlaggebend",
+      "lemma": "ausschlaggebend",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "decisive",
+          "deciding (tipping the balance)"
+        ],
+        "es": [
+          "determinante",
+          "decisivo"
+        ]
+      },
+      "example": {
+        "de": "Für meine Zusage war die Lage der Wohnung ausschlaggebend.",
+        "en": "The location of the flat was decisive for my acceptance.",
+        "es": "La ubicación del piso fue determinante para que aceptara."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5893
+    },
+    {
+      "id": "v-einstufen",
+      "lemma": "einstufen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "stuft ein",
+        "praeteritum3sg": "stufte ein",
+        "partizip2": "eingestuft",
+        "auxiliary": "haben",
+        "separable": true,
+        "governs": "als"
+      },
+      "translations": {
+        "en": [
+          "to classify",
+          "to place (at a level)"
+        ],
+        "es": [
+          "clasificar",
+          "asignar a un nivel"
+        ]
+      },
+      "example": {
+        "de": "Das Amt hat meinen Antrag als dringend eingestuft.",
+        "en": "The office classified my application as urgent.",
+        "es": "La oficina clasificó mi solicitud como urgente."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5896
+    },
+    {
+      "id": "v-etwaig",
+      "lemma": "etwaig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "possible",
+          "any (that may arise)"
+        ],
+        "es": [
+          "eventual",
+          "posible (que pueda surgir)"
+        ]
+      },
+      "example": {
+        "de": "Etwaige Fragen beantworten wir nach dem Vortrag.",
+        "en": "We will answer any questions after the talk.",
+        "es": "Las eventuales preguntas las responderemos después de la exposición."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 5897
+    },
+    {
+      "id": "v-kandidieren",
+      "lemma": "kandidieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "kandidiert",
+        "praeteritum3sg": "kandidierte",
+        "partizip2": "kandidiert",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "für + Akk"
+      },
+      "translations": {
+        "en": [
+          "to stand for election"
+        ],
+        "es": [
+          "presentarse como candidato",
+          "postularse"
+        ]
+      },
+      "example": {
+        "de": "Mein Mitbewohner kandidiert für das Studierendenparlament.",
+        "en": "My flatmate is standing for the student parliament.",
+        "es": "Mi compañero de piso se presenta como candidato al parlamento estudiantil."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6050
+    },
+    {
+      "id": "v-beguenstigen",
+      "lemma": "begünstigen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "begünstigt",
+        "praeteritum3sg": "begünstigte",
+        "partizip2": "begünstigt",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to favour",
+          "to encourage"
+        ],
+        "es": [
+          "favorecer"
+        ]
+      },
+      "example": {
+        "de": "Schlechte Lüftung begünstigt die Bildung von Schimmel.",
+        "en": "Poor ventilation encourages mould to form.",
+        "es": "La mala ventilación favorece la aparición de moho."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6077
+    },
+    {
+      "id": "v-einschlaegig",
+      "lemma": "einschlägig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "relevant (to the field)"
+        ],
+        "es": [
+          "pertinente",
+          "especializado en la materia"
+        ]
+      },
+      "example": {
+        "de": "Für die Stelle ist einschlägige Berufserfahrung erwünscht.",
+        "en": "Relevant professional experience is desirable for the position.",
+        "es": "Para el puesto se valora experiencia profesional en la materia."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6122
+    },
+    {
+      "id": "v-bekenntnis",
+      "lemma": "Bekenntnis",
+      "pos": "noun",
+      "article": "das",
+      "plural": "Bekenntnisse",
+      "translations": {
+        "en": [
+          "commitment",
+          "avowal"
+        ],
+        "es": [
+          "profesión de fe",
+          "declaración de compromiso"
+        ]
+      },
+      "example": {
+        "de": "Die Rede war ein klares Bekenntnis zur Freiheit der Forschung.",
+        "en": "The speech was a clear commitment to freedom of research.",
+        "es": "El discurso fue un claro compromiso con la libertad de investigación."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6126
+    },
+    {
+      "id": "v-passiv",
+      "lemma": "passiv",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "passive"
+        ],
+        "es": [
+          "pasivo"
+        ]
+      },
+      "example": {
+        "de": "In der Gruppenarbeit blieb er die ganze Zeit passiv.",
+        "en": "He stayed passive throughout the group work.",
+        "es": "Durante el trabajo en grupo se mantuvo pasivo todo el tiempo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6150
+    },
+    {
+      "id": "v-resolution",
+      "lemma": "Resolution",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Resolutionen",
+      "translations": {
+        "en": [
+          "resolution (formal statement of a body)"
+        ],
+        "es": [
+          "resolución (de una asamblea)"
+        ]
+      },
+      "example": {
+        "de": "Die Vollversammlung hat eine Resolution gegen die Kürzungen verabschiedet.",
+        "en": "The general assembly passed a resolution against the cuts.",
+        "es": "La asamblea general aprobó una resolución contra los recortes."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6152
+    },
+    {
+      "id": "v-unterstellen",
+      "lemma": "unterstellen",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "unterstellt",
+        "praeteritum3sg": "unterstellte",
+        "partizip2": "unterstellt",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat + Akk"
+      },
+      "translations": {
+        "en": [
+          "to insinuate",
+          "to place under the authority of"
+        ],
+        "es": [
+          "atribuir (sin pruebas)",
+          "subordinar"
+        ]
+      },
+      "example": {
+        "de": "Ich will niemandem böse Absichten unterstellen.",
+        "en": "I do not want to accuse anyone of bad intentions.",
+        "es": "No quiero atribuir malas intenciones a nadie."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6164
+    },
+    {
+      "id": "v-feststellung",
+      "lemma": "Feststellung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Feststellungen",
+      "translations": {
+        "en": [
+          "observation",
+          "finding",
+          "determination"
+        ],
+        "es": [
+          "constatación"
+        ]
+      },
+      "example": {
+        "de": "Der Bericht beginnt mit der Feststellung, dass Wohnraum knapp ist.",
+        "en": "The report begins with the observation that housing is scarce.",
+        "es": "El informe comienza con la constatación de que escasea la vivienda."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6199
+    },
+    {
+      "id": "v-wirksamkeit",
+      "lemma": "Wirksamkeit",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "effectiveness",
+          "validity (of a contract)"
+        ],
+        "es": [
+          "eficacia",
+          "validez"
+        ]
+      },
+      "example": {
+        "de": "Die Wirksamkeit der Methode ist noch nicht belegt.",
+        "en": "The effectiveness of the method has not yet been proven.",
+        "es": "La eficacia del método aún no está demostrada."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6201
+    },
+    {
+      "id": "v-volkswirtschaft",
+      "lemma": "Volkswirtschaft",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Volkswirtschaften",
+      "translations": {
+        "en": [
+          "national economy"
+        ],
+        "es": [
+          "economía nacional"
+        ]
+      },
+      "example": {
+        "de": "Deutschland gehört zu den größten Volkswirtschaften der Welt.",
+        "en": "Germany is one of the largest economies in the world.",
+        "es": "Alemania es una de las mayores economías del mundo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6232
+    },
+    {
+      "id": "v-reformieren",
+      "lemma": "reformieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "reformiert",
+        "praeteritum3sg": "reformierte",
+        "partizip2": "reformiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to reform"
+        ],
+        "es": [
+          "reformar (un sistema o institución)"
+        ]
+      },
+      "example": {
+        "de": "Die Fakultät will die Prüfungsordnung reformieren.",
+        "en": "The faculty wants to reform the examination regulations.",
+        "es": "La facultad quiere reformar el reglamento de exámenes."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6241
+    },
+    {
+      "id": "v-belang",
+      "lemma": "Belang",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Belange",
+      "translations": {
+        "en": [
+          "interest",
+          "concern"
+        ],
+        "es": [
+          "interés",
+          "asunto (que concierne)"
+        ]
+      },
+      "example": {
+        "de": "Die Fachschaft vertritt die Belange der Studierenden.",
+        "en": "The student council represents the students' interests.",
+        "es": "El consejo de estudiantes defiende los intereses del alumnado."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6263
+    },
+    {
+      "id": "v-konstellation",
+      "lemma": "Konstellation",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Konstellationen",
+      "translations": {
+        "en": [
+          "constellation",
+          "set of circumstances"
+        ],
+        "es": [
+          "constelación",
+          "combinación de circunstancias"
+        ]
+      },
+      "example": {
+        "de": "In dieser Konstellation ist eine schnelle Einigung unwahrscheinlich.",
+        "en": "With this set of circumstances, a quick agreement is unlikely.",
+        "es": "En esta combinación de circunstancias, un acuerdo rápido es poco probable."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6268
+    },
+    {
+      "id": "v-verabschiedung",
+      "lemma": "Verabschiedung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Verabschiedungen",
+      "translations": {
+        "en": [
+          "passing (of a law)",
+          "farewell"
+        ],
+        "es": [
+          "aprobación (de una ley)",
+          "despedida"
+        ]
+      },
+      "example": {
+        "de": "Bis zur Verabschiedung des Haushalts kann es noch Monate dauern.",
+        "en": "It may be months before the budget is passed.",
+        "es": "Pueden pasar meses hasta la aprobación del presupuesto."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6365
+    },
+    {
+      "id": "v-privatisierung",
+      "lemma": "Privatisierung",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Privatisierungen",
+      "translations": {
+        "en": [
+          "privatisation"
+        ],
+        "es": [
+          "privatización"
+        ]
+      },
+      "example": {
+        "de": "Viele lehnen die Privatisierung der Wohnheime ab.",
+        "en": "Many reject the privatisation of the halls of residence.",
+        "es": "Muchos rechazan la privatización de las residencias."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6382
+    },
+    {
+      "id": "v-kommunalwahl",
+      "lemma": "Kommunalwahl",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Kommunalwahlen",
+      "translations": {
+        "en": [
+          "local election"
+        ],
+        "es": [
+          "elecciones municipales"
+        ]
+      },
+      "example": {
+        "de": "Darf ich als Ausländer bei der Kommunalwahl wählen?",
+        "en": "Am I allowed to vote in the local election as a foreigner?",
+        "es": "¿Puedo votar en las elecciones municipales siendo extranjero?"
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6408
+    },
+    {
+      "id": "v-ideologie",
+      "lemma": "Ideologie",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Ideologien",
+      "translations": {
+        "en": [
+          "ideology"
+        ],
+        "es": [
+          "ideología"
+        ]
+      },
+      "example": {
+        "de": "Der Dozent erklärte, wie eine Ideologie die Sprache prägen kann.",
+        "en": "The lecturer explained how an ideology can shape language.",
+        "es": "El profesor explicó cómo una ideología puede marcar el lenguaje."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6415
+    },
+    {
+      "id": "v-unterbreiten",
+      "lemma": "unterbreiten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "unterbreitet",
+        "praeteritum3sg": "unterbreitete",
+        "partizip2": "unterbreitet",
+        "auxiliary": "haben",
+        "separable": false,
+        "governs": "Dat + Akk"
+      },
+      "translations": {
+        "en": [
+          "to submit",
+          "to put forward (a proposal)"
+        ],
+        "es": [
+          "presentar",
+          "someter (una propuesta)"
+        ]
+      },
+      "example": {
+        "de": "Wir möchten Ihnen folgenden Vorschlag unterbreiten.",
+        "en": "We would like to put the following proposal to you.",
+        "es": "Queremos someter a su consideración la siguiente propuesta."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6490
+    },
+    {
+      "id": "v-anhaltspunkt",
+      "lemma": "Anhaltspunkt",
+      "pos": "noun",
+      "article": "der",
+      "plural": "Anhaltspunkte",
+      "translations": {
+        "en": [
+          "indication",
+          "clue",
+          "point of reference"
+        ],
+        "es": [
+          "pista",
+          "punto de referencia"
+        ]
+      },
+      "example": {
+        "de": "Es gibt keinen Anhaltspunkt dafür, dass die Daten falsch sind.",
+        "en": "There is no indication that the data are wrong.",
+        "es": "No hay ningún indicio de que los datos sean falsos."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6496
+    },
+    {
+      "id": "v-kollektiv",
+      "lemma": "kollektiv",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "collective"
+        ],
+        "es": [
+          "colectivo"
+        ]
+      },
+      "example": {
+        "de": "Die Gruppe traf eine kollektive Entscheidung.",
+        "en": "The group made a collective decision.",
+        "es": "El grupo tomó una decisión colectiva."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6510
+    },
+    {
+      "id": "v-aufrechterhalten",
+      "lemma": "aufrechterhalten",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "erhält aufrecht",
+        "praeteritum3sg": "erhielt aufrecht",
+        "partizip2": "aufrechterhalten",
+        "auxiliary": "haben",
+        "separable": true
+      },
+      "translations": {
+        "en": [
+          "to maintain",
+          "to uphold"
+        ],
+        "es": [
+          "mantener",
+          "sostener"
+        ]
+      },
+      "example": {
+        "de": "Trotz der Kritik hält sie ihre These aufrecht.",
+        "en": "Despite the criticism, she upholds her thesis.",
+        "es": "A pesar de las críticas, mantiene su tesis."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6546
+    },
+    {
+      "id": "v-obligatorisch",
+      "lemma": "obligatorisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "compulsory",
+          "mandatory"
+        ],
+        "es": [
+          "obligatorio"
+        ]
+      },
+      "example": {
+        "de": "Die Teilnahme an der Sicherheitseinweisung ist obligatorisch.",
+        "en": "Attending the safety briefing is mandatory.",
+        "es": "La asistencia a la instrucción de seguridad es obligatoria."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6549
+    },
+    {
+      "id": "v-rekonstruieren",
+      "lemma": "rekonstruieren",
+      "pos": "verb",
+      "verb": {
+        "present3sg": "rekonstruiert",
+        "praeteritum3sg": "rekonstruierte",
+        "partizip2": "rekonstruiert",
+        "auxiliary": "haben",
+        "separable": false
+      },
+      "translations": {
+        "en": [
+          "to reconstruct"
+        ],
+        "es": [
+          "reconstruir (un hecho o proceso)"
+        ]
+      },
+      "example": {
+        "de": "Anhand der E-Mails lässt sich der Ablauf genau rekonstruieren.",
+        "en": "The sequence of events can be reconstructed exactly from the emails.",
+        "es": "A partir de los correos se puede reconstruir con exactitud lo ocurrido."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6628
+    },
+    {
+      "id": "v-zwangslaeufig",
+      "lemma": "zwangsläufig",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "inevitable",
+          "bound to happen"
+        ],
+        "es": [
+          "inevitable",
+          "forzoso"
+        ]
+      },
+      "example": {
+        "de": "Mehr Daten führen nicht zwangsläufig zu besseren Ergebnissen.",
+        "en": "More data do not inevitably lead to better results.",
+        "es": "Más datos no conducen necesariamente a mejores resultados."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6630
+    },
+    {
+      "id": "v-betracht",
+      "lemma": "Betracht",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "consideration (in: in Betracht ziehen)"
+        ],
+        "es": [
+          "consideración (en: in Betracht ziehen)"
+        ]
+      },
+      "example": {
+        "de": "Wir sollten auch eine andere Lösung in Betracht ziehen.",
+        "en": "We should also consider another solution.",
+        "es": "Deberíamos tomar en consideración otra solución."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6634
+    },
+    {
+      "id": "v-umkaempft",
+      "lemma": "umkämpft",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "hotly contested"
+        ],
+        "es": [
+          "disputado",
+          "reñido"
+        ]
+      },
+      "example": {
+        "de": "Günstige Zimmer sind in dieser Stadt stark umkämpft.",
+        "en": "Cheap rooms are fiercely contested in this city.",
+        "es": "En esta ciudad las habitaciones baratas están muy disputadas."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6640
+    },
+    {
+      "id": "v-reduktion",
+      "lemma": "Reduktion",
+      "pos": "noun",
+      "article": "die",
+      "plural": "Reduktionen",
+      "translations": {
+        "en": [
+          "reduction"
+        ],
+        "es": [
+          "reducción"
+        ]
+      },
+      "example": {
+        "de": "Ziel des Projekts ist die Reduktion des Energieverbrauchs.",
+        "en": "The aim of the project is to reduce energy consumption.",
+        "es": "El objetivo del proyecto es la reducción del consumo de energía."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6664
+    },
+    {
+      "id": "v-demographisch",
+      "lemma": "demographisch",
+      "pos": "adjective",
+      "translations": {
+        "en": [
+          "demographic"
+        ],
+        "es": [
+          "demográfico"
+        ]
+      },
+      "example": {
+        "de": "Der demographische Wandel verändert den Arbeitsmarkt.",
+        "en": "Demographic change is altering the labour market.",
+        "es": "El cambio demográfico está transformando el mercado laboral."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6674
+    },
+    {
+      "id": "v-terrorismus",
+      "lemma": "Terrorismus",
+      "pos": "noun",
+      "article": "der",
+      "plural": null,
+      "translations": {
+        "en": [
+          "terrorism"
+        ],
+        "es": [
+          "terrorismo"
+        ]
+      },
+      "example": {
+        "de": "Das Seminar befasst sich mit den Ursachen des Terrorismus.",
+        "en": "The seminar deals with the causes of terrorism.",
+        "es": "El seminario trata de las causas del terrorismo."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6677
+    },
+    {
+      "id": "v-propaganda",
+      "lemma": "Propaganda",
+      "pos": "noun",
+      "article": "die",
+      "plural": null,
+      "translations": {
+        "en": [
+          "propaganda"
+        ],
+        "es": [
+          "propaganda (política)"
+        ]
+      },
+      "example": {
+        "de": "Wir analysieren, wie Propaganda mit Bildern arbeitet.",
+        "en": "We analyse how propaganda works with images.",
+        "es": "Analizamos cómo la propaganda se sirve de las imágenes."
+      },
+      "sublevel": "C1.1",
+      "frequencyRank": 6710
     }
   ],
   "talkScenarios": [
