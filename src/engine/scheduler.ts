@@ -90,12 +90,12 @@ export function dueBounds(clock: Clock): [at: IsoTime, reviewedAfter: IsoTime] {
 }
 
 /**
- * Whether the computer's date now lies behind an answer already given by more than the margin: set
- * back since, or ahead back then. Answers given now would be dated and scheduled from it.
+ * Whether a card in use was last answered more than the margin after now: the computer's date was
+ * set back since, or was ahead back then. Cards, not the log: answering such a card ends it.
  */
-export function clockLooksSetBack(reviews: readonly Pick<Review, "at">[], clock: Clock): boolean {
+export function clockLooksSetBack(cards: readonly Pick<Card, "lastReview" | "suspended">[], clock: Clock): boolean {
   const [, limit] = dueBounds(clock);
-  return reviews.some((review) => review.at > limit);
+  return cards.some((card) => !card.suspended && card.lastReview !== null && card.lastReview > limit);
 }
 
 /** The items answered for the very first time on `day`. */

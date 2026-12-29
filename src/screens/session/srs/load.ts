@@ -20,10 +20,25 @@ export interface Queue {
   course: VocabularyItem[];
 }
 
+/** The starts of the app, known by their services, in which the learner chose to go on. */
+const goingOn = new WeakSet<Services>();
+
+/** Asks no more until the app is started again. Nothing is stored. */
+export function goOnDespiteClock(services: Services): void {
+  goingOn.add(services);
+}
+
+/** The words the block can show: the sublevel's own and those of the ones before it. */
+const reachedWords = (sublevel: Sublevel) =>
+  [...listSublevels().filter((s) => s.order < sublevel.order), sublevel].flatMap((s) => s.vocabulary);
+
 /** Asked before loading, which already saves cards under the computer's date. */
-export async function isClockSetBack({ clock, reviews }: Services): Promise<boolean> {
-  // Only what can be too late is read; the log itself can be long.
-  return clockLooksSetBack(await reviews.list({ since: dueBounds(clock)[1] }), clock);
+export async function isClockSetBack(sublevel: Sublevel, services: Services): Promise<boolean> {
+  if (goingOn.has(services)) return false;
+  const ids = new Set(reachedWords(sublevel).map((item) => item.id));
+  // A card without a word cannot be answered, so it would raise the question for good.
+  const due = await services.cards.due(...dueBounds(services.clock));
+  return clockLooksSetBack(due.filter((card) => ids.has(card.itemId)), services.clock);
 }
 
 export async function loadQueue(sublevel: Sublevel, services: Services): Promise<Queue> {

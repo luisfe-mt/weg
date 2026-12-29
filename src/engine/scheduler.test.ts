@@ -1023,14 +1023,16 @@ it("lets these adverbs in curriculum/ pass for another lemma", () => {
 
 describe("clockLooksSetBack", () => {
   const clock = createFixedClock("2026-02-10T09:00:00.000Z");
+  const card = (lastReview: string | null, suspended = false) => ({ lastReview, suspended });
 
   it.each([
-    ["no answer yet", [], false],
-    ["an answer from before", ["2026-02-09T09:00:00.000Z"], false],
-    ["an answer exactly 24 hours after now", ["2026-02-11T09:00:00.000Z"], false],
-    ["an answer more than 24 hours after now", ["2026-02-09T09:00:00.000Z", "2026-02-11T09:00:00.001Z"], true],
-  ])("with %s", (_name, times, expected) => {
-    expect(clockLooksSetBack(times.map((at) => ({ at })), clock)).toBe(expected);
+    ["no card", [], false],
+    ["cards never answered or answered before", [card(null), card("2026-02-09T09:00:00.000Z")], false],
+    ["a card answered exactly 24 hours after now", [card("2026-02-11T09:00:00.000Z")], false],
+    ["a card answered more than 24 hours after now", [card(null), card("2026-02-11T09:00:00.001Z")], true],
+    ["such a card that is suspended", [card("2027-02-11T09:00:00.000Z", true)], false],
+  ])("with %s", (_name, cards, expected) => {
+    expect(clockLooksSetBack(cards, clock)).toBe(expected);
   });
 });
 

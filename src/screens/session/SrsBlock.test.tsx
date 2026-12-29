@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSublevel, listSublevels } from "@/content/curriculum";
 import type { L1, Sublevel, VocabularyItem } from "@/content/types";
@@ -927,45 +927,67 @@ describe("SrsBlock, when a save does not return", () => {
   });
 });
 
-describe("SrsBlock, when the computer's date is behind the last answers", () => {
+describe("SrsBlock, when words were answered later than the computer's date", () => {
   // The fake clock stands on 15 Jan 2026.
-  async function answeredLater(at: string) {
+  const ahead = (more: Partial<Card> = {}) => ({
+    ...dueCard(wohnung),
+    due: "2028-01-15T09:00:00.000Z",
+    lastReview: "2027-01-15T09:00:00.000Z",
+    ...more,
+  });
+  const asked = () => query("Go on anyway") !== null;
+  async function stored(card: Card) {
     const services = createFakeServices();
-    await services.cards.save([dueCard(wohnung)]);
-    await services.reviews.append({
-      itemId: wohnung.id,
-      direction: "production",
-      rating: "good",
-      at,
-      day: at.slice(0, 10),
-      answeredBy: "self",
-      previousState: "review",
-    });
+    await services.cards.save([card]);
     return services;
+  }
+  /** The block again; `services` itself for the same start of the app, a copy for the next. */
+  async function again(services: Services) {
+    cleanup();
+    await show({ words: [wohnung], services });
   }
 
   it.each([
-    ["en", "Check that the date is right before you go on."],
-    ["es", "Comprueba que la fecha sea correcta antes de seguir."],
-  ] as const)("asks in %s to check the date before anything is saved, and goes on on request", async (l1, line) => {
-    const services = await answeredLater("2027-01-15T09:00:00.000Z");
+    ["en", "If it was wrong before and is right now, just go on"],
+    ["es", "Si estuvo mal antes y ahora está bien, sigue sin más"],
+  ] as const)("asks in %s about the date before anything is saved, and goes on on request", async (l1, line) => {
+    const services = await stored(ahead());
     const addNew = vi.spyOn(services.cards, "addNew");
     await show({ words: [wohnung, bekommen], services, l1 });
     expect(screen.getByRole("alert")).toHaveTextContent(line);
-    expect(screen.getByRole("button", { name: "Go on anyway" })).toHaveFocus();
-    expect(screen.queryByText(/ of /)).not.toBeInTheDocument();
+    expect(button("Go on anyway")).toHaveFocus();
     expect(addNew).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole("button", { name: "Go on anyway" }));
-    await settle();
+    await click("Go on anyway");
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    expect(screen.getByText(/^1 of /)).toBeInTheDocument();
+    expect(page()).toContain("1 of ");
   });
 
-  it("does not ask when the last answer is not more than a day ahead", async () => {
-    const services = await answeredLater("2026-01-16T08:00:00.000Z");
+  it("does not ask again in the same run of the app", async () => {
+    const services = await stored(ahead());
     await show({ words: [wohnung], services });
-    expect(screen.queryByRole("button", { name: "Go on anyway" })).not.toBeInTheDocument();
-    expect(screen.getByText(/^1 of /)).toBeInTheDocument();
+    await click("Go on anyway");
+    await again(services);
+    expect(asked()).toBe(false);
+    await again({ ...services });
+    expect(asked()).toBe(true);
+  });
+
+  it("asks no more, also after a restart, once those words are answered", async () => {
+    const services = await stored(ahead());
+    await show({ words: [wohnung], services });
+    await click("Go on anyway");
+    await answer(germanForm(wohnung));
+    await again({ ...services });
+    expect(asked()).toBe(false);
+  });
+
+  it.each([
+    ["the card is suspended", { suspended: true }],
+    ["the last answer is not more than a day ahead", { lastReview: "2026-01-16T08:00:00.000Z" }],
+    ["the card has no word in the course", { itemId: "v-gone" }],
+  ])("does not ask when %s", async (_name, more) => {
+    await show({ words: [wohnung], services: await stored(ahead(more)) });
+    expect(asked()).toBe(false);
   });
 });

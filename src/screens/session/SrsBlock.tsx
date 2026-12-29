@@ -5,7 +5,7 @@ import { germanForm, review } from "@/engine/scheduler";
 import type { Clock } from "@/ports/clock";
 import type { Rating } from "@/ports/review-log";
 import { ignoreRepeat } from "./srs/keys";
-import { isClockSetBack, loadQueue, type Queue } from "./srs/load";
+import { goOnDespiteClock, isClockSetBack, loadQueue, type Queue } from "./srs/load";
 import { TEXT } from "./srs/messages";
 import { Production } from "./srs/Production";
 import { Recognition } from "./srs/Recognition";
@@ -40,8 +40,6 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   const [loadError, setLoadError] = useState<string>();
   const [attempt, setAttempt] = useState(0);
   const [askClock, setAskClock] = useState(false);
-  /** The learner has seen the question about the date and goes on. Nothing is stored about it. */
-  const clockAccepted = useRef(false);
   const [index, setIndex] = useState(0);
   const [timeUp, setTimeUp] = useState(false);
   /** Where the answer to the card on screen stands; undefined while there is none. */
@@ -63,7 +61,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
   useEffect(() => {
     let left = false;
     const load = async () =>
-      !clockAccepted.current && (await isClockSetBack(services)) ? undefined : loadQueue(sublevel, services);
+      (await isClockSetBack(sublevel, services)) ? undefined : loadQueue(sublevel, services);
     load().then(
       (loaded) => {
         if (left) return;
@@ -224,7 +222,7 @@ export function SrsBlock({ block, sublevel, l1, services, paused, secondsDone, o
     }
     if (askClock) {
       const goOn = () => {
-        clockAccepted.current = true;
+        goOnDespiteClock(services);
         setAskClock(false);
         setAttempt((n) => n + 1);
       };
