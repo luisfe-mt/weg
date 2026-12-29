@@ -13,9 +13,9 @@ const card = (lemma: string): VocabularyItem => {
 };
 
 describe("the word pairs", () => {
-  it("holds the 362 checked pairs, and every judged candidate once", () => {
-    expect(data.pairs).toHaveLength(362);
-    expect(data.notAccepted).toHaveLength(1734 - 362);
+  it("holds the 370 checked pairs, and every judged candidate once", () => {
+    expect(data.pairs).toHaveLength(370);
+    expect(data.notAccepted).toHaveLength(1795 - 370);
   });
 
   it.each([
@@ -97,13 +97,14 @@ describe("the word pairs", () => {
       ["v-circa", "v-zirka", "side-form"],
       ["v-gesondert", "v-separat", "related-meaning"],
       ["v-dulden", "v-hinnehmen", "related-meaning"],
+      ["v-ausschlaggebend", "v-massgeblich", "related-meaning"],
     ]);
     expect(data.sources.wiktionary.attribution).toContain("relation");
   });
 
   it("knows every noun declined like an adjective", () => {
     const flagged = vocabulary.filter((v) => v.pos === "noun" && v.adjectival).map((v) => v.lemma);
-    expect(flagged).toHaveLength(32);
+    expect(flagged).toHaveLength(34);
     expect(flagged).toEqual(expect.arrayContaining(["Geflüchteter", "Vorgesetzter", "Arbeitsloser", "Vortragende"]));
   });
 
