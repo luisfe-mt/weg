@@ -13,9 +13,9 @@ const card = (lemma: string): VocabularyItem => {
 };
 
 describe("the word pairs", () => {
-  it("holds the 245 checked pairs, and every judged candidate once", () => {
-    expect(data.pairs).toHaveLength(245);
-    expect(data.notAccepted).toHaveLength(1157 - 245);
+  it("holds the 247 checked pairs, and every judged candidate once", () => {
+    expect(data.pairs).toHaveLength(247);
+    expect(data.notAccepted).toHaveLength(1158 - 247);
   });
 
   it.each([
@@ -93,6 +93,7 @@ describe("the word pairs", () => {
     expect(related).toEqual([
       ["v-darin", "v-drin", "side-form"],
       ["v-genehmigen", "v-bewilligen", "related-meaning"],
+      ["v-abfahren", "v-losfahren", "related-meaning"],
     ]);
     expect(data.sources.wiktionary.attribution).toContain("relation");
   });

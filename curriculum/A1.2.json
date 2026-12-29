@@ -10537,9 +10537,9 @@
         ]
       },
       "example": {
-        "de": "Heute ist alles grau, und es regnet.",
-        "en": "Everything is grey today, and it is raining.",
-        "es": "Hoy está todo gris y llueve."
+        "de": "Die Wolken sind grau, und es regnet.",
+        "en": "The clouds are grey, and it is raining.",
+        "es": "Las nubes están grises y llueve."
       },
       "sublevel": "A1.2",
       "frequencyRank": 4407
@@ -10583,12 +10583,12 @@
           "road traffic"
         ],
         "es": [
-          "tráfico",
+          "tráfico (en las calles)",
           "tránsito"
         ]
       },
       "example": {
-        "de": "Im Straßenverkehr muss man gut sehen und hören.",
+        "de": "Im Straßenverkehr müssen Sie gut sehen und hören.",
         "en": "In road traffic you have to see and hear well.",
         "es": "En el tráfico hay que ver y oír bien."
       },
@@ -10641,14 +10641,14 @@
           "city railway"
         ],
         "es": [
-          "tren de cercanías",
+          "tren urbano",
           "tren suburbano"
         ]
       },
       "example": {
         "de": "Ich fahre mit der S-Bahn zur Uni.",
         "en": "I go to university by suburban train.",
-        "es": "Voy a la universidad en tren de cercanías."
+        "es": "Voy a la universidad en tren urbano."
       },
       "sublevel": "A1.2",
       "frequencyRank": 4732
@@ -10669,13 +10669,13 @@
         ],
         "es": [
           "acera",
-          "banqueta"
+          "vereda"
         ]
       },
       "example": {
         "de": "Hier dürfen Sie nicht auf dem Gehweg parken.",
         "en": "You must not park on the pavement here.",
-        "es": "Aquí no puede aparcar en la acera."
+        "es": "Aquí no puede estacionar en la acera."
       },
       "sublevel": "A1.2",
       "frequencyRank": 4749
@@ -10748,9 +10748,9 @@
         ]
       },
       "example": {
-        "de": "Auf dem Flohmarkt kann man Schmuck kaufen.",
-        "en": "You can buy jewellery at the flea market.",
-        "es": "En el mercadillo se pueden comprar joyas."
+        "de": "Auf dem Flohmarkt gibt es oft Schmuck.",
+        "en": "There is often jewellery at the flea market.",
+        "es": "En el mercado de pulgas suele haber joyas."
       },
       "sublevel": "A1.2",
       "frequencyRank": 4790
@@ -10767,7 +10767,7 @@
           "pretty"
         ],
         "es": [
-          "bonito",
+          "bonito (de aspecto)",
           "lindo"
         ]
       },
@@ -10851,9 +10851,9 @@
         ]
       },
       "example": {
-        "de": "Der Schlüssel für die Haustür ist in meiner Tasche.",
-        "en": "The key for the front door is in my bag.",
-        "es": "La llave de la puerta de entrada está en mi bolso."
+        "de": "Der Schlüssel für die Haustür ist in der Tasche.",
+        "en": "The key for the front door is in the bag.",
+        "es": "La llave de la puerta de entrada está en el bolso."
       },
       "sublevel": "A1.2",
       "frequencyRank": 4929
@@ -11019,10 +11019,10 @@
       ],
       "translations": {
         "en": [
-          "slim"
+          "slim (of a person's figure)"
         ],
         "es": [
-          "delgado",
+          "delgado (de figura)",
           "esbelto"
         ]
       },
@@ -11046,10 +11046,10 @@
       "translations": {
         "en": [
           "fountain",
-          "well"
+          "well (for water)"
         ],
         "es": [
-          "fuente",
+          "fuente (de agua)",
           "pozo"
         ]
       },
@@ -11076,7 +11076,7 @@
           "rucksack"
         ],
         "es": [
-          "mochila"
+          "mochila (de espalda)"
         ]
       },
       "example": {
@@ -11153,8 +11153,7 @@
           "box"
         ],
         "es": [
-          "caja",
-          "cajón"
+          "caja grande"
         ]
       },
       "example": {
@@ -11179,14 +11178,13 @@
           "shower"
         ],
         "es": [
-          "ducha",
-          "regadera"
+          "ducha"
         ]
       },
       "example": {
         "de": "Die Dusche in der WG ist kaputt.",
         "en": "The shower in the shared flat is broken.",
-        "es": "La ducha del piso compartido está rota."
+        "es": "La ducha del departamento compartido está rota."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5440
@@ -11202,7 +11200,7 @@
       ],
       "translations": {
         "en": [
-          "meal"
+          "meal (breakfast, lunch or dinner)"
         ],
         "es": [
           "comida (desayuno, almuerzo o cena)"
@@ -11231,7 +11229,7 @@
           "batter"
         ],
         "es": [
-          "masa"
+          "masa (de pan o pizza)"
         ]
       },
       "example": {
@@ -11251,10 +11249,10 @@
       ],
       "translations": {
         "en": [
-          "soft"
+          "soft (not hard)"
         ],
         "es": [
-          "suave",
+          "suave (al tacto)",
           "blando"
         ]
       },
@@ -11285,8 +11283,8 @@
           "to turn (off)"
         ],
         "es": [
-          "doblar",
-          "girar"
+          "doblar (al ir por la calle)",
+          "voltear (al ir por la calle)"
         ]
       },
       "example": {
@@ -11319,7 +11317,7 @@
       "example": {
         "de": "Der Aufzug ist heute kaputt.",
         "en": "The lift is out of order today.",
-        "es": "El ascensor está averiado hoy."
+        "es": "El ascensor no funciona hoy."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5648
@@ -11335,18 +11333,16 @@
       ],
       "translations": {
         "en": [
-          "oven",
           "stove (for heating)"
         ],
         "es": [
-          "horno",
-          "estufa (de calefacción)"
+          "estufa (para calentar la casa)"
         ]
       },
       "example": {
-        "de": "Die Pizza ist noch im Ofen.",
-        "en": "The pizza is still in the oven.",
-        "es": "La pizza todavía está en el horno."
+        "de": "Der Ofen im Wohnzimmer ist sehr warm.",
+        "en": "The stove in the living room is very warm.",
+        "es": "La estufa de la sala está muy caliente."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5675
@@ -11391,7 +11387,7 @@
         ],
         "es": [
           "dormitorio",
-          "recámara"
+          "cuarto de dormir"
         ]
       },
       "example": {
@@ -11416,13 +11412,14 @@
           "sports hall"
         ],
         "es": [
-          "polideportivo"
+          "coliseo deportivo",
+          "sala de deportes"
         ]
       },
       "example": {
         "de": "Im Winter spielen wir in der Sporthalle.",
         "en": "In winter we play in the sports hall.",
-        "es": "En invierno jugamos en el polideportivo."
+        "es": "En invierno jugamos en el coliseo deportivo."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5740
@@ -11463,7 +11460,7 @@
       ],
       "translations": {
         "en": [
-          "drop"
+          "drop (of liquid)"
         ],
         "es": [
           "gota"
@@ -11520,9 +11517,9 @@
         ]
       },
       "example": {
-        "de": "Die Vorhänge in meinem Zimmer sind blau.",
-        "en": "The curtains in my room are blue.",
-        "es": "Las cortinas de mi habitación son azules."
+        "de": "Meine Vorhänge sind blau.",
+        "en": "My curtains are blue.",
+        "es": "Mis cortinas son azules."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5870
@@ -11593,13 +11590,13 @@
         ],
         "es": [
           "posada",
-          "mesón"
+          "restaurante campestre"
         ]
       },
       "example": {
-        "de": "Am See gibt es ein Gasthaus, dort kann man gut essen.",
+        "de": "Am See gibt es ein Gasthaus, dort können Sie gut essen.",
         "en": "There is an inn by the lake; you can eat well there.",
-        "es": "Junto al lago hay una posada; allí se come bien."
+        "es": "Junto al lago hay una posada; allí puede comer bien."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5926
@@ -11669,8 +11666,7 @@
           "swimming pool (public baths)"
         ],
         "es": [
-          "piscina",
-          "alberca"
+          "piscina"
         ]
       },
       "example": {
@@ -11745,7 +11741,7 @@
           "seat (in a train, bus or hall)"
         ],
         "es": [
-          "asiento"
+          "asiento (en tren, autobús o sala)"
         ]
       },
       "example": {
@@ -11774,9 +11770,9 @@
         ]
       },
       "example": {
-        "de": "Nach Hause gehe ich langsam, denn meine Muskeln tun weh.",
-        "en": "I am walking home slowly because my muscles ache.",
-        "es": "Vuelvo a casa despacio porque me duelen los músculos."
+        "de": "Meine Muskeln tun heute weh.",
+        "en": "My muscles ache today.",
+        "es": "Hoy me duelen los músculos."
       },
       "sublevel": "A1.2",
       "frequencyRank": 6421
@@ -11804,9 +11800,9 @@
         ]
       },
       "example": {
-        "de": "Auf dem Bauernhof kann man reiten.",
-        "en": "You can ride on the farm.",
-        "es": "En la granja se puede montar a caballo."
+        "de": "Auf dem Bauernhof können wir reiten.",
+        "en": "We can go riding on the farm.",
+        "es": "En la granja podemos montar a caballo."
       },
       "sublevel": "A1.2",
       "frequencyRank": 6450
@@ -11825,13 +11821,13 @@
           "tongue"
         ],
         "es": [
-          "lengua"
+          "lengua (en la boca)"
         ]
       },
       "example": {
-        "de": "Der Tee ist heiß, und jetzt tut meine Zunge weh.",
-        "en": "The tea is hot, and now my tongue hurts.",
-        "es": "El té está caliente y ahora me duele la lengua."
+        "de": "Der Tee war zu heiß, und jetzt tut meine Zunge weh.",
+        "en": "The tea was too hot, and now my tongue hurts.",
+        "es": "El té estaba muy caliente y ahora me duele la lengua."
       },
       "sublevel": "A1.2",
       "frequencyRank": 6467
@@ -11851,7 +11847,7 @@
         ],
         "es": [
           "piscina cubierta",
-          "alberca techada"
+          "piscina techada"
         ]
       },
       "example": {
@@ -11874,11 +11870,11 @@
       "translations": {
         "en": [
           "disco",
-          "club"
+          "club (for dancing)"
         ],
         "es": [
           "discoteca",
-          "antro"
+          "disco"
         ]
       },
       "example": {
@@ -11912,9 +11908,9 @@
         ]
       },
       "example": {
-        "de": "Das Konzert ist zu Ende, und alle klatschen.",
-        "en": "The concert is over, and everyone is clapping.",
-        "es": "El concierto ha terminado y todos aplauden."
+        "de": "Das Konzert ist zu Ende, und die Leute klatschen.",
+        "en": "The concert is over, and people are clapping.",
+        "es": "El concierto ha terminado y la gente aplaude."
       },
       "sublevel": "A1.2",
       "frequencyRank": 6763
@@ -11957,8 +11953,7 @@
           "blond"
         ],
         "es": [
-          "rubio",
-          "güero"
+          "rubio"
         ]
       },
       "example": {
@@ -12058,7 +12053,7 @@
       ],
       "translations": {
         "en": [
-          "lane",
+          "lane (narrow street)",
           "alley"
         ],
         "es": [
@@ -12270,8 +12265,7 @@
           "tomato"
         ],
         "es": [
-          "tomate",
-          "jitomate"
+          "tomate"
         ]
       },
       "example": {
@@ -12348,7 +12342,7 @@
           "clock time"
         ],
         "es": [
-          "hora"
+          "hora (del reloj)"
         ]
       },
       "example": {
@@ -12451,14 +12445,14 @@
           "basin"
         ],
         "es": [
-          "fuente (para servir)",
+          "bol",
           "tazón"
         ]
       },
       "example": {
         "de": "Der Salat ist in der Schüssel.",
         "en": "The salad is in the bowl.",
-        "es": "La ensalada está en el tazón."
+        "es": "La ensalada está en el bol."
       },
       "sublevel": "A1.2",
       "frequencyRank": 7876
@@ -12474,7 +12468,7 @@
       ],
       "translations": {
         "en": [
-          "can",
+          "can (container)",
           "tin"
         ],
         "es": [
@@ -12504,14 +12498,14 @@
           "rental apartment"
         ],
         "es": [
-          "apartamento de alquiler",
-          "departamento en renta"
+          "departamento alquilado",
+          "apartamento de alquiler"
         ]
       },
       "example": {
         "de": "Meine Eltern wohnen in einer Mietwohnung.",
         "en": "My parents live in a rented flat.",
-        "es": "Mis padres viven en un apartamento de alquiler."
+        "es": "Mis padres viven en un departamento alquilado."
       },
       "sublevel": "A1.2",
       "frequencyRank": 7967
@@ -12531,14 +12525,13 @@
           "stove (for cooking)"
         ],
         "es": [
-          "estufa (de cocina)",
-          "cocina"
+          "cocina (el electrodoméstico)"
         ]
       },
       "example": {
         "de": "Der Topf ist schon auf dem Herd.",
         "en": "The pot is already on the cooker.",
-        "es": "La olla ya está en la estufa."
+        "es": "La olla ya está sobre la hornilla."
       },
       "sublevel": "A1.2",
       "frequencyRank": 7969
@@ -12642,7 +12635,7 @@
       "example": {
         "de": "Die WG hat nur ein Badezimmer.",
         "en": "The shared flat has only one bathroom.",
-        "es": "El piso compartido solo tiene un cuarto de baño."
+        "es": "El departamento compartido solo tiene un cuarto de baño."
       },
       "sublevel": "A1.2",
       "frequencyRank": 8069
@@ -12842,9 +12835,9 @@
         ]
       },
       "example": {
-        "de": "Die Matratze in meinem Zimmer ist sehr weich.",
-        "en": "The mattress in my room is very soft.",
-        "es": "El colchón de mi habitación es muy blando."
+        "de": "Meine Matratze ist sehr weich.",
+        "en": "My mattress is very soft.",
+        "es": "Mi colchón es muy blando."
       },
       "sublevel": "A1.2",
       "frequencyRank": 8636
@@ -13070,7 +13063,7 @@
         ],
         "es": [
           "calcetín",
-          "media"
+          "media (para el pie)"
         ]
       },
       "example": {
@@ -13122,8 +13115,7 @@
           "gâteau"
         ],
         "es": [
-          "torta",
-          "tarta"
+          "torta (de varias capas, con crema)"
         ]
       },
       "example": {
@@ -13148,8 +13140,8 @@
           "floor (of a room)"
         ],
         "es": [
-          "piso",
-          "suelo"
+          "piso (dentro de una habitación)",
+          "suelo (dentro de una habitación)"
         ]
       },
       "example": {
@@ -13254,14 +13246,14 @@
           "bathtub"
         ],
         "es": [
-          "tina",
-          "bañera"
+          "bañera",
+          "tina"
         ]
       },
       "example": {
         "de": "Unser Bad hat eine Dusche, aber keine Badewanne.",
         "en": "Our bathroom has a shower but no bathtub.",
-        "es": "Nuestro baño tiene ducha, pero no tina."
+        "es": "Nuestro baño tiene ducha, pero no bañera."
       },
       "sublevel": "A1.2",
       "frequencyRank": 10392
@@ -13304,7 +13296,7 @@
           "pink"
         ],
         "es": [
-          "rosa",
+          "rosa (color)",
           "rosado"
         ]
       },
@@ -13481,11 +13473,11 @@
       ],
       "translations": {
         "en": [
-          "attic",
+          "attic (under the roof)",
           "loft"
         ],
         "es": [
-          "desván",
+          "desván (bajo el techo)",
           "ático"
         ]
       },
@@ -13508,7 +13500,7 @@
       ],
       "translations": {
         "en": [
-          "radiator"
+          "radiator (in a room)"
         ],
         "es": [
           "radiador"
@@ -13533,18 +13525,18 @@
       ],
       "translations": {
         "en": [
-          "trainer",
+          "trainer (shoe)",
           "sneaker"
         ],
         "es": [
-          "tenis",
-          "zapatilla deportiva"
+          "zapatilla deportiva",
+          "tenis"
         ]
       },
       "example": {
         "de": "Für den Sport brauche ich Turnschuhe.",
         "en": "I need trainers for sport.",
-        "es": "Para hacer deporte necesito tenis."
+        "es": "Para hacer deporte necesito zapatillas."
       },
       "sublevel": "A1.2",
       "frequencyRank": 12106
@@ -13641,7 +13633,7 @@
         ],
         "es": [
           "llave del agua",
-          "grifo"
+          "caño"
         ]
       },
       "example": {
@@ -13695,9 +13687,9 @@
         ]
       },
       "example": {
-        "de": "Der Professor ist in seinem Arbeitszimmer.",
-        "en": "The professor is in his study.",
-        "es": "El profesor está en su estudio."
+        "de": "Der Professor ist im Arbeitszimmer.",
+        "en": "The professor is in the study.",
+        "es": "El profesor está en el estudio."
       },
       "sublevel": "A1.2",
       "frequencyRank": 14091
@@ -13716,13 +13708,14 @@
           "cola"
         ],
         "es": [
+          "gaseosa de cola",
           "refresco de cola"
         ]
       },
       "example": {
         "de": "Eine Cola und ein Wasser, bitte.",
         "en": "A cola and a water, please.",
-        "es": "Un refresco de cola y un agua, por favor."
+        "es": "Una gaseosa de cola y un agua, por favor."
       },
       "sublevel": "A1.2",
       "frequencyRank": 14533
@@ -13793,13 +13786,13 @@
         ],
         "es": [
           "estacionamiento de varios pisos",
-          "parking cubierto"
+          "estacionamiento techado"
         ]
       },
       "example": {
         "de": "Sie können im Parkhaus am Bahnhof parken.",
-        "en": "You can park in the multi-storey car park by the station.",
-        "es": "Puede estacionar en el estacionamiento de la estación."
+        "en": "You can leave your car in the multi-storey car park at the station.",
+        "es": "Puede dejar el auto en el estacionamiento de varios pisos de la estación."
       },
       "sublevel": "A1.2",
       "frequencyRank": 5496
