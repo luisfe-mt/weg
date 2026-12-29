@@ -4,23 +4,13 @@ The orchestrator reads this file first after an interruption. The orchestrator u
 
 **Current milestone:** Core loop. **First priority reached:** A2.2 lesson 1 is on `main` (PR #157). LuisFe's first real session is still to come; the steps are in the last two comments on #41.
 
-**In progress:** about 2,500 new vocabulary cards for A1.2 to C1.2 (#6 and #11), one PR per sublevel:
-
-| Sublevel | PR | Sublevel | PR |
-| --- | --- | --- | --- |
-| A1.2 | #233 | B2.1 | #244 |
-| A2.1 | #245 | B2.2 | #242 |
-| A2.2 | #239 | B2.3 | #246 |
-| B1.1 | #234 | C1.1 | #237 |
-| B1.2 | #238 | C1.2 | #241 |
-
-They share `data/word-pairs/pairs.json`, `data/frequency-bands.json` and two pinned tests, so they merge one after another; each writer brings in the newest `main` first. Also open: pronunciation on the cards (PR #247), a clock set far back (#230, PR #240), shadowing follow-ups (PR #248) and the speak block (#53, PR #249). #61 (PR #210) waits for LuisFe on money. The points left on #146 wait for #144.
+**In progress** (30 Dec 2026): the ten vocabulary lists of #6 and #11 are merged, 2,560 new cards for A1.2 to C1.2 (PRs #233, #234, #237, #238, #239, #241, #242, #244, #245 and #246). Every list was read by a second agent; no teacher has checked the German and no native speaker the Spanish. Now running: word pairs across the lists and `topRank` for B2.1 to C1.1; about 150 more C1.2 words, because the path holds 78.5% of the top 8000 and #11 asks for 80%; neutral Spanish in the older texts (#250, part 1: everything except the translations on the cards); the last points of #252. #61 (PR #210) waits for LuisFe on money. The points left on #146 wait for #144.
 
 **On 29 Dec 2026** LuisFe asked for as many agents as possible while they are away for the week. The orchestrator takes this to lift the limit of two builders until they are back. This did not answer the open questions below, so those stay on hold.
 
-**Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) and #170 (PR #206, ordinary A1 sentences count as unknown). What is left is short and listed on each issue; a third round needs LuisFe's yes.
+**Stopped by the two-strikes rule:** #45 (PR #172), #54 (PR #173, three items left), #52 (PR #198, one function left), #50 (PR #205, part 1 of three: mostly a button to remove) #170 (PR #206, ordinary A1 sentences count as unknown) and the follow-ups of #48 (PR #248, one line left). What is left is short and listed on each issue; a third round needs LuisFe's yes.
 
-**Next up:** #250 (Spanish for all Spanish speakers), only after the vocabulary PRs, because it edits the same files. After #11, one PR sets `topRank` in `data/frequency-bands.json` for the upper sublevels. #160 and #97 share files with PRs #144 and #206. #51 waits for #48 and #45, #59 for #54, #62 and the rest of #60 for #50.
+**Next up:** #253 (notes on cards that give the German away) and part 2 of #250 (translations on the cards), after the vocabulary work above, because they edit the same files. #160 and #97 share files with PRs #144 and #206. #51 waits for #48 and #45, #59 for #54, #62 and the rest of #60 for #50.
 
 **Working on this computer:** the repo is on a slow hard disk (F:). Builders run only the test files, lint and validation that concern their change, and CI runs the full check for every push. Nothing is merged without it. On 25 Dec 2026 `main` failed its type check for a while: #180 was merged on a CI result from before #182, and the two did not fit together. PR #190 fixed it. Since then a branch is brought up to date with `main` and checked again before every merge.
 
@@ -101,13 +91,14 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #47 | Talk screen: scenario card, push-to-talk, transcript first, feedback after | #44, #46, #32, #33 | done (PRs #194 and #196); not tried with a real microphone |
 | #195 | Transcription: say how sure the recogniser is, so a gate never judges a guess | #44 | done (PR #201) |
 | #202 | Talk and Write: missing tests and small points from the reviews | #47, #49 | done (PR #209) |
-| #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | in progress: recording and transcript done (PR #235), follow-ups in PR #248; sound hints wait for #45 |
+| #48 | Shadowing v2: record each line, show the transcript and sound hints | #44, #45, #37 | blocked: recording and transcript done (PR #235); the follow-ups, PR #248, failed review twice and wait for LuisFe's yes to a third round; sound hints wait for #45 |
 | #49 | Write screen: exam-format practice and gate writing tasks | #38 | done (PR #199) |
 | #50 | Gate screen v1: the A2.2 gate as a practice score, with a human rating | #42, #43, #44, #32, #33 | blocked: PR #205 (part 1 of 3) failed review twice, waits for LuisFe's yes to a third round |
 | #51 | Azure pronunciation hints in shadowing (learner's own key) | #48, #40 | todo |
 | #52 | Remedial week after a failed gate | #43, #30 | blocked: PR #198 failed review twice, waits for LuisFe's yes to a third round |
 | #113 | Error log: count mistakes both sources see but do not agree how to fix | #102 | done (PRs #213 and #216); on 39 entries, 4 were false (10.3%, rough interval 3 to 24%) |
-| #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | in progress: engine done (PR #236), the block is PR #249 |
+| #53 | Speak block: shadowing, timed retell and conversation days | #47, #48 | done (PRs #236 and #249); not tried with a real microphone |
+| #252 | Speak block: small points from the review of #249 | #53 | in progress: PR #254 merged; three small points are being built; the shared offline text waits for #248 |
 | #184 | Gate: should an off-topic answer be able to pass? | #43 | blocked: waits for LuisFe's decision |
 
 ## Full path + release
@@ -134,12 +125,13 @@ States: `todo`, `in progress`, `done (PR #n)`, `blocked: why`. An open PR counts
 | #221 | Saves outside the session have no time limit | #63 | done (PR #222) |
 | #224 | Late saves: an older card state can overwrite a newer one, and three texts | #221 | done (PR #226) |
 | #227 | Card review fails when the computer clock was set back | #224 | done (PR #228) |
-| #230 | Card store: index test for the new due query, and a clock set far back | #227 | in progress: PR #240 |
-| #250 | Content: Spanish for all Spanish speakers, not only for Spain | #6, #11 | todo |
+| #230 | Card store: index test for the new due query, and a clock set far back | #227 | done (PR #240) |
+| #250 | Content: Spanish for all Spanish speakers, not only for Spain | #6, #11 | in progress: part 1 |
+| #253 | Vocabulary cards: notes in the translation that give the German away | #6, #11 | todo |
 
 ## Without a milestone
 
-#5, #6, #8, #11 and #243 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. For #6 the pronunciation table is on `main` (PR #232). #243 waits for LuisFe.
+#5, #6, #8, #11 and #243 are open. #4 is done (PRs #177 and #188); an agent checked it, not a teacher. For #6 the pronunciation table is on `main` (PR #232) and the cards show it after the answer (PR #247); about 750 of 4,697 items have none yet. #243 waits for LuisFe.
 
 ## Known problem
 
@@ -159,6 +151,7 @@ So neither model that was sampled is fit to write reading texts live. No full ru
 - **Placement items (#54): a third round?** Two reviews asked for changes; three items are left, with proposals on the issue. The orchestrator recommends yes. The placement test (#59) waits for it.
 - **Remedial week after a failed gate (#52): a third round?** Two reviews asked for changes; one function is left, and the reviewer had missed the problem in the first round. The orchestrator recommends yes.
 - **Gate screen, part 1 (#50): a third round?** The first problems are fixed. The button for a new sitting, which the orchestrator had asked for, can be misused and deletes answers; it should go. The orchestrator recommends yes.
+- **Shadowing follow-ups (#48, PR #248): a third round?** Two reviews asked for changes; one line is left, with a proposed fix on the issue. Until then a number counts as different when the recogniser writes it in digits. The orchestrator recommends yes.
 - **Word lookup (#170): a third round?** Two reviews asked for changes; ordinary sentences such as "Ich habe Musik gehört" count as unknown at A1. The orchestrator recommends yes.
 - **Daily AI limit (#61): may Settings ask whether the key costs money?** PR #210 as approved counts every key as paid and stops at 0.09 USD or 100,000 tokens a day, so a free key is stopped too. The orchestrator recommends adding the question: "no" means no money cap; "yes" or no answer keeps it; a conversation already started may finish. This is more work and another review before the merge.
 - **Recording the weekly conversation (#63): what should the consent text say?** It records a second person, so nothing is built before LuisFe agrees to the wording.
