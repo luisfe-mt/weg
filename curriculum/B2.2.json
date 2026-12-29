@@ -13426,11 +13426,11 @@
       "translations": {
         "en": [
           "site (area of land)",
-          "grounds"
+          "grounds (a large plot)"
         ],
         "es": [
-          "recinto",
-          "terreno"
+          "recinto (superficie delimitada)",
+          "terreno (superficie grande)"
         ]
       },
       "example": {
@@ -13460,7 +13460,7 @@
       "example": {
         "de": "Die Küche der WG liegt in einem kleinen Anbau.",
         "en": "The shared flat's kitchen is in a small extension.",
-        "es": "La cocina del piso compartido está en un pequeño anexo."
+        "es": "La cocina de la vivienda compartida está en un pequeño anexo."
       },
       "sublevel": "B2.2",
       "frequencyRank": 4068
@@ -13605,7 +13605,7 @@
           "surplus (money or goods left over)"
         ],
         "es": [
-          "superávit",
+          "superávit (cuando sobra)",
           "excedente"
         ]
       },
@@ -13648,7 +13648,7 @@
       "plural": "Subventionen",
       "translations": {
         "en": [
-          "subsidy"
+          "subsidy (to firms or sectors)"
         ],
         "es": [
           "subvención, subsidio"
@@ -13934,10 +13934,10 @@
       ],
       "translations": {
         "en": [
-          "reduction"
+          "reduction (of an amount)"
         ],
         "es": [
-          "reducción"
+          "reducción (de una cantidad)"
         ]
       },
       "example": {
@@ -14060,7 +14060,7 @@
         ],
         "es": [
           "desplazar",
-          "expulsar"
+          "expulsar (quitar el sitio)"
         ]
       },
       "example": {
@@ -14465,7 +14465,7 @@
       "translations": {
         "en": [
           "rich (with plenty to choose from)",
-          "generous"
+          "generous (of a meal or offer)"
         ],
         "es": [
           "abundante (y con donde elegir)"
@@ -14495,7 +14495,7 @@
         ],
         "es": [
           "gama, abanico",
-          "palé"
+          "paleta de carga"
         ]
       },
       "example": {
@@ -14515,7 +14515,7 @@
       "translations": {
         "en": [
           "assembly (of parts)",
-          "installation"
+          "installation (mounting parts)"
         ],
         "es": [
           "montaje (de piezas)"
@@ -14648,7 +14648,7 @@
           "hook"
         ],
         "es": [
-          "pega, trampa",
+          "trampa (inconveniente oculto)",
           "gancho"
         ]
       },
@@ -14700,7 +14700,7 @@
       "translations": {
         "en": [
           "to avert",
-          "to prevent"
+          "to prevent (a threatened harm)"
         ],
         "es": [
           "evitar, impedir (un daño)"
@@ -14795,10 +14795,10 @@
       ],
       "translations": {
         "en": [
-          "indicator"
+          "indicator (a sign of a development)"
         ],
         "es": [
-          "indicador"
+          "indicador (señal de una evolución)"
         ]
       },
       "example": {
@@ -14820,7 +14820,7 @@
           "regulation (government control)"
         ],
         "es": [
-          "regulación"
+          "regulación (control del Estado)"
         ]
       },
       "example": {
@@ -14844,7 +14844,7 @@
         ],
         "es": [
           "cuota, plazo (de un pago)",
-          "tasa"
+          "tasa (porcentaje por periodo)"
         ]
       },
       "example": {
@@ -14888,7 +14888,7 @@
           "relating to construction"
         ],
         "es": [
-          "constructivo",
+          "constructivo (de la construcción)",
           "de obra"
         ]
       },
@@ -14956,7 +14956,7 @@
       ],
       "translations": {
         "en": [
-          "boom"
+          "boom (sudden strong growth)"
         ],
         "es": [
           "auge, boom"
@@ -15026,7 +15026,7 @@
       "translations": {
         "en": [
           "variable",
-          "flexible"
+          "flexible (not fixed)"
         ],
         "es": [
           "variable"
@@ -15113,7 +15113,7 @@
         ],
         "es": [
           "continuar",
-          "persistir"
+          "persistir (seguir sin terminar)"
         ]
       },
       "example": {
@@ -15185,8 +15185,8 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "powerful",
-          "efficient"
+          "powerful (of a machine or system)",
+          "efficient (able to do a lot)"
         ],
         "es": [
           "potente",
@@ -15370,7 +15370,7 @@
       "pos": "adverb",
       "translations": {
         "en": [
-          "formerly"
+          "formerly (in an earlier state)"
         ],
         "es": [
           "antiguamente, en otro tiempo"
@@ -15416,11 +15416,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "persistent",
+          "persistent (not giving up)",
           "stubborn"
         ],
         "es": [
-          "persistente",
+          "persistente (que no se rinde)",
           "tenaz"
         ]
       },
@@ -15466,12 +15466,12 @@
       ],
       "translations": {
         "en": [
-          "well-known",
+          "well-known (and respected)",
           "notable"
         ],
         "es": [
-          "conocido",
-          "destacado"
+          "conocido (y prestigioso)",
+          "destacado (de renombre)"
         ]
       },
       "example": {
@@ -15596,7 +15596,7 @@
         ],
         "es": [
           "calcular (costos)",
-          "presupuestar"
+          "presupuestar (al planificar)"
         ]
       },
       "example": {
@@ -15615,7 +15615,7 @@
       "plural": null,
       "translations": {
         "en": [
-          "performance",
+          "performance (how much one can do)",
           "capability"
         ],
         "es": [
@@ -15723,7 +15723,7 @@
       "translations": {
         "en": [
           "optimisation",
-          "improvement"
+          "improvement (making the best of something)"
         ],
         "es": [
           "optimización"
@@ -15750,7 +15750,7 @@
       },
       "translations": {
         "en": [
-          "to cope with",
+          "to cope with (withstand)",
           "to absorb (a blow or cost)"
         ],
         "es": [
@@ -15777,11 +15777,11 @@
       ],
       "translations": {
         "en": [
-          "concept",
+          "concept (the overall idea and plan)",
           "overall design"
         ],
         "es": [
-          "concepción",
+          "concepción (planteamiento)",
           "diseño general"
         ]
       },
@@ -15812,7 +15812,7 @@
         ],
         "es": [
           "ser rentable",
-          "merecer la pena, convenir"
+          "valer la pena, convenir"
         ]
       },
       "example": {
@@ -15868,7 +15868,7 @@
           "to test in practice"
         ],
         "es": [
-          "ensayar",
+          "ensayar (un método nuevo)",
           "poner a prueba"
         ]
       },
@@ -15985,11 +15985,11 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "extensive",
+          "extensive (over a wide surface)",
           "covering a large area"
         ],
         "es": [
-          "extenso",
+          "extenso (en superficie)",
           "de gran superficie"
         ]
       },
@@ -16019,17 +16019,17 @@
       "translations": {
         "en": [
           "to entitle",
-          "to authorise"
+          "to authorise (give a right)"
         ],
         "es": [
           "dar derecho (a)",
-          "autorizar"
+          "autorizar (dar un derecho)"
         ]
       },
       "example": {
         "de": "Der Studierendenausweis berechtigt zu einem günstigeren Eintritt.",
         "en": "The student ID entitles you to cheaper admission.",
-        "es": "El carné de estudiante da derecho a una entrada más barata."
+        "es": "El carnet de estudiante da derecho a una entrada más barata."
       },
       "sublevel": "B2.2",
       "frequencyRank": 6502
@@ -16115,7 +16115,7 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "temporary"
+          "temporary (limited in time)"
         ],
         "es": [
           "temporal, transitorio"
@@ -16217,10 +16217,10 @@
       "translations": {
         "en": [
           "first-time",
-          "for the first time"
+          "for the first time (before a noun)"
         ],
         "es": [
-          "por primera vez",
+          "por primera vez (ante un sustantivo)",
           "primero (que ocurre)"
         ]
       },
@@ -16241,7 +16241,7 @@
       ],
       "translations": {
         "en": [
-          "informative"
+          "informative (gives useful facts)"
         ],
         "es": [
           "informativo, instructivo"
@@ -16266,12 +16266,12 @@
       ],
       "translations": {
         "en": [
-          "area of responsibility",
-          "department"
+          "area of responsibility (in a government or company)",
+          "department (of a ministry or company)"
         ],
         "es": [
           "área de competencia",
-          "departamento"
+          "departamento (de un ministerio o empresa)"
         ]
       },
       "example": {
@@ -16350,7 +16350,7 @@
       ],
       "translations": {
         "en": [
-          "to exceed"
+          "to exceed (be more than)"
         ],
         "es": [
           "superar, sobrepasar"
@@ -16424,7 +16424,7 @@
       "plural": "Expansionen",
       "translations": {
         "en": [
-          "expansion"
+          "expansion (growth into new markets)"
         ],
         "es": [
           "expansión"
@@ -16557,10 +16557,10 @@
       "pos": "adjective",
       "translations": {
         "en": [
-          "profitable"
+          "profitable (making money)"
         ],
         "es": [
-          "rentable"
+          "rentable (que deja ganancias)"
         ]
       },
       "example": {
@@ -16810,7 +16810,7 @@
       ],
       "translations": {
         "en": [
-          "consideration",
+          "consideration (taking into account)",
           "taking into account"
         ],
         "es": [
@@ -16935,7 +16935,7 @@
           "split"
         ],
         "es": [
-          "reparto",
+          "reparto (dividir en partes)",
           "división"
         ]
       },
@@ -17016,7 +17016,7 @@
       ],
       "translations": {
         "en": [
-          "to assess",
+          "to assess (as an expert)",
           "to inspect (as an expert)"
         ],
         "es": [
@@ -17146,11 +17146,11 @@
       ],
       "translations": {
         "en": [
-          "to match",
+          "to match (be the same)",
           "to agree (with)"
         ],
         "es": [
-          "coincidir",
+          "coincidir (ser igual)",
           "concordar"
         ]
       },
@@ -17199,10 +17199,10 @@
       "translations": {
         "en": [
           "evident",
-          "apparent"
+          "apparent (can be seen)"
         ],
         "es": [
-          "evidente",
+          "evidente (que se ve)",
           "que se desprende"
         ]
       },
@@ -17225,8 +17225,8 @@
       ],
       "translations": {
         "en": [
-          "agreement",
-          "match"
+          "agreement (being the same or of one opinion)",
+          "match (things being the same)"
         ],
         "es": [
           "coincidencia",
@@ -17296,11 +17296,11 @@
       ],
       "translations": {
         "en": [
-          "explanation",
+          "explanation (added detail)",
           "explanatory note"
         ],
         "es": [
-          "aclaración",
+          "aclaración (que explica un detalle)",
           "nota explicativa"
         ]
       },
@@ -17321,11 +17321,11 @@
       ],
       "translations": {
         "en": [
-          "approximately",
+          "approximately (by estimate)",
           "at a guess"
         ],
         "es": [
-          "aproximadamente",
+          "aproximadamente (según una estimación)",
           "según cálculos"
         ]
       },
@@ -17392,12 +17392,12 @@
       ],
       "translations": {
         "en": [
-          "recording",
+          "recording (of data)",
           "capture (of data or hours)"
         ],
         "es": [
-          "registro",
-          "recogida (de datos u horas)"
+          "registro (de datos)",
+          "recopilación (de datos u horas)"
         ]
       },
       "example": {
