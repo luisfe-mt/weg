@@ -251,7 +251,7 @@
   ],
   "gaps": [
     "The German situations of the talk scenarios (situationDe) are not checked by a teacher.",
-    "Vocabulary band holds 827 lemmas. Words added in specVersion 4 come from a first selection by theme and frequency plus everyday words; the added cards are not checked by a teacher. Left out of that selection: damalig, explodieren, krachen, Graben, seinerzeit, einsehen, Arbeitskraft, Unfallort, Wappen, Arbeitsamt, Volksschule, Gitter, Lokomotivführer, Winzer, Mädel, Bursche, Kerl, Pfennig, Rabatte, WhatsApp, verlieben, erwachen, Demenz, Schuster, Pfarrkirche, Noten and Denkmalschutz (news or administrative language, obsolete or slang words, duplicates, or a reflexive structure not yet taught).",
+    "Vocabulary band holds 822 lemmas. Words added in specVersion 4 come from a first selection by theme and frequency plus everyday words; the added cards are not checked by a teacher. Left out of that selection: damalig, explodieren, krachen, Graben, seinerzeit, einsehen, Arbeitskraft, Unfallort, Wappen, Arbeitsamt, Volksschule, Gitter, Lokomotivführer, Winzer, Mädel, Bursche, Kerl, Pfennig, Rabatte, WhatsApp, verlieben, erwachen, Demenz, Schuster, Pfarrkirche, Noten, Denkmalschutz, Hausaufgaben, Sicherheitslücke, Feierlichkeit, feierlich and Zeremonie (news or administrative language, obsolete or slang words, duplicates, words too hard for this level, or a reflexive structure not yet taught).",
     "Deutsch im Blick is not cited as a source: its table of contents was not opened, so no chapter could be matched to these grammar points. All explanations are original.",
     "Frequency window 401-700: 234 of 300 lemmas are taught here and 33 more by A1.2 (267, 89 percent). Left out: no learner words (Bayer, amtshandeln, Grüne, Ich, Du, Es, B, U), structures of later sublevels (trotz, aufgrund, innerhalb, zufolge, Beamter) and news vocabulary above the level (Verfügung, weisen, sogenannt, somit, ergeben, Umsatz, Bundesregierung, ermitteln, Angriff, äußern, hinzu, Urteil, herrschen, Verfahren, Union, Vorwurf, einsetzen, demnach, Ermittlung, erheblich).",
     "79 items first written for this band were removed because curriculum/A1.2.json already teaches them (among them Prüfung, Krankenkasse, Mensa, WG, Mitbewohner, Kellner and most body and illness words).",
@@ -12522,30 +12522,6 @@
       "frequencyRank": 4244
     },
     {
-      "id": "v-feierlich",
-      "lemma": "feierlich",
-      "pos": "adjective",
-      "themes": [
-        "feste-einladungen"
-      ],
-      "translations": {
-        "en": [
-          "solemn",
-          "festive (formal)"
-        ],
-        "es": [
-          "solemne"
-        ]
-      },
-      "example": {
-        "de": "Die Abschlussfeier war sehr feierlich.",
-        "en": "The graduation ceremony was very solemn.",
-        "es": "La ceremonia de graduación fue muy solemne."
-      },
-      "sublevel": "A2.1",
-      "frequencyRank": 4301
-    },
-    {
       "id": "v-schwangerschaft",
       "lemma": "Schwangerschaft",
       "pos": "noun",
@@ -13367,11 +13343,9 @@
       ],
       "translations": {
         "en": [
-          "to suck",
           "to vacuum (colloquial)"
         ],
         "es": [
-          "chupar",
           "aspirar"
         ]
       },
@@ -13947,10 +13921,10 @@
       ],
       "translations": {
         "en": [
-          "airline (informal name)"
+          "airline"
         ],
         "es": [
-          "aerolínea (término informal)"
+          "aerolínea"
         ]
       },
       "example": {
@@ -15819,7 +15793,7 @@
       "example": {
         "de": "In der Fußgängerzone darf man nicht mit dem Auto fahren.",
         "en": "You are not allowed to drive in the pedestrian zone.",
-        "es": "En la zona peatonal no se puede circular en coche."
+        "es": "En la zona peatonal no se puede circular en auto."
       },
       "sublevel": "A2.1",
       "frequencyRank": 5801
@@ -15876,31 +15850,6 @@
       },
       "sublevel": "A2.1",
       "frequencyRank": 5840
-    },
-    {
-      "id": "v-zeremonie",
-      "lemma": "Zeremonie",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Zeremonien",
-      "themes": [
-        "feste-einladungen"
-      ],
-      "translations": {
-        "en": [
-          "ceremony"
-        ],
-        "es": [
-          "ceremonia"
-        ]
-      },
-      "example": {
-        "de": "Die Zeremonie hat eine Stunde gedauert.",
-        "en": "The ceremony lasted an hour.",
-        "es": "La ceremonia duró una hora."
-      },
-      "sublevel": "A2.1",
-      "frequencyRank": 5847
     },
     {
       "id": "v-duft",
@@ -16579,8 +16528,7 @@
       ],
       "translations": {
         "en": [
-          "herb",
-          "cabbage (regional)"
+          "herb"
         ],
         "es": [
           "hierba (aromática)"
@@ -18116,32 +18064,6 @@
       "frequencyRank": 6914
     },
     {
-      "id": "v-feierlichkeit",
-      "lemma": "Feierlichkeit",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Feierlichkeiten",
-      "themes": [
-        "feste-einladungen"
-      ],
-      "translations": {
-        "en": [
-          "festivity",
-          "celebration (formal)"
-        ],
-        "es": [
-          "festividad"
-        ]
-      },
-      "example": {
-        "de": "Die Feierlichkeiten beginnen am Freitag.",
-        "en": "The festivities begin on Friday.",
-        "es": "Las festividades empiezan el viernes."
-      },
-      "sublevel": "A2.1",
-      "frequencyRank": 6919
-    },
-    {
       "id": "v-kumpel",
       "lemma": "Kumpel",
       "pos": "noun",
@@ -18619,32 +18541,6 @@
       "frequencyRank": 7100
     },
     {
-      "id": "v-sicherheitsluecke",
-      "lemma": "Sicherheitslücke",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Sicherheitslücken",
-      "themes": [
-        "handy-internet"
-      ],
-      "translations": {
-        "en": [
-          "security gap",
-          "vulnerability"
-        ],
-        "es": [
-          "fallo de seguridad"
-        ]
-      },
-      "example": {
-        "de": "Die App hatte eine Sicherheitslücke.",
-        "en": "The app had a security gap.",
-        "es": "La aplicación tenía un fallo de seguridad."
-      },
-      "sublevel": "A2.1",
-      "frequencyRank": 7102
-    },
-    {
       "id": "v-weihnachtszeit",
       "lemma": "Weihnachtszeit",
       "pos": "noun",
@@ -18760,12 +18656,10 @@
       ],
       "translations": {
         "en": [
-          "bunch of flowers",
-          "ostrich"
+          "bunch of flowers"
         ],
         "es": [
-          "ramo (de flores)",
-          "avestruz"
+          "ramo (de flores)"
         ]
       },
       "example": {
@@ -18949,6 +18843,7 @@
         ],
         "es": [
           "maletero",
+          "maletera",
           "cajuela"
         ]
       },
@@ -19868,7 +19763,7 @@
       "example": {
         "de": "Ihr könnt gern bei mir mitfahren.",
         "en": "You are welcome to ride with me.",
-        "es": "Pueden venir conmigo en el coche."
+        "es": "Pueden venir conmigo en el auto."
       },
       "sublevel": "A2.1",
       "frequencyRank": 7608
@@ -20077,32 +19972,6 @@
       },
       "sublevel": "A2.1",
       "frequencyRank": 7726
-    },
-    {
-      "id": "v-hausaufgaben",
-      "lemma": "Hausaufgaben",
-      "pos": "noun",
-      "article": "die",
-      "plural": "Hausaufgaben",
-      "pluralOnly": true,
-      "themes": [
-        "studium"
-      ],
-      "translations": {
-        "en": [
-          "homework"
-        ],
-        "es": [
-          "tarea (de la escuela)"
-        ]
-      },
-      "example": {
-        "de": "Nach der Schule habe ich sofort meine Hausaufgaben gemacht.",
-        "en": "After school I did my homework straight away.",
-        "es": "Después de la escuela hacía la tarea enseguida."
-      },
-      "sublevel": "A2.1",
-      "frequencyRank": 7731
     },
     {
       "id": "v-dankeschoen",
@@ -20753,14 +20622,14 @@
           "power outlet"
         ],
         "es": [
-          "enchufe (de pared)",
-          "tomacorriente"
+          "tomacorriente",
+          "enchufe (de pared)"
         ]
       },
       "example": {
         "de": "Neben dem Bett gibt es keine Steckdose.",
         "en": "There is no socket next to the bed.",
-        "es": "No hay enchufe al lado de la cama."
+        "es": "No hay tomacorriente al lado de la cama."
       },
       "sublevel": "A2.1",
       "frequencyRank": 8442
@@ -21437,7 +21306,7 @@
         ],
         "es": [
           "maíz",
-          "elote"
+          "choclo"
         ]
       },
       "example": {
@@ -21518,7 +21387,7 @@
       "example": {
         "de": "Der Stecker passt nicht in die Steckdose.",
         "en": "The plug does not fit into the socket.",
-        "es": "La clavija no entra en el enchufe."
+        "es": "El enchufe no entra en el tomacorriente."
       },
       "sublevel": "A2.1",
       "frequencyRank": 9912
@@ -22633,6 +22502,7 @@
         ],
         "es": [
           "cesto de basura",
+          "tacho de basura",
           "bote de basura",
           "papelera"
         ]
@@ -22640,7 +22510,7 @@
       "example": {
         "de": "Der Mülleimer in der Küche ist voll.",
         "en": "The kitchen bin is full.",
-        "es": "El bote de basura de la cocina está lleno."
+        "es": "El cesto de basura de la cocina está lleno."
       },
       "sublevel": "A2.1",
       "frequencyRank": 12376
@@ -22909,11 +22779,10 @@
       ],
       "translations": {
         "en": [
-          "acquaintance (getting to know someone)"
+          "acquaintance (someone you have got to know)"
         ],
         "es": [
-          "conocido (persona)",
-          "relación de conocidos"
+          "conocido (alguien a quien acabas de conocer)"
         ]
       },
       "example": {
@@ -23671,14 +23540,15 @@
           "coat hanger"
         ],
         "es": [
-          "gancho para ropa",
-          "percha"
+          "percha",
+          "colgador",
+          "gancho para ropa"
         ]
       },
       "example": {
         "de": "Im Schrank sind nur zwei Kleiderbügel.",
         "en": "There are only two hangers in the wardrobe.",
-        "es": "En el clóset solo hay dos ganchos."
+        "es": "En el clóset solo hay dos colgadores."
       },
       "sublevel": "A2.1",
       "frequencyRank": 15001
@@ -23850,7 +23720,7 @@
         ],
         "es": [
           "pantalón deportivo",
-          "pants"
+          "pantalón de buzo"
         ]
       },
       "example": {
@@ -24184,15 +24054,15 @@
           "light bulb"
         ],
         "es": [
-          "bombillo",
           "foco (bombilla)",
+          "bombillo",
           "bombilla"
         ]
       },
       "example": {
         "de": "Die Glühbirne in meinem Zimmer ist kaputt.",
         "en": "The light bulb in my room has gone.",
-        "es": "La luz de mi cuarto está fundida: hay que cambiar el bombillo."
+        "es": "El foco de mi cuarto está quemado."
       },
       "sublevel": "A2.1",
       "frequencyRank": 15001
@@ -24319,13 +24189,11 @@
       "translations": {
         "en": [
           "basin",
-          "sink",
-          "pool"
+          "sink"
         ],
         "es": [
           "lavabo",
-          "fregadero",
-          "piscina (vaso)"
+          "fregadero"
         ]
       },
       "example": {
@@ -24351,6 +24219,7 @@
           "peel or shell"
         ],
         "es": [
+          "bol",
           "cuenco",
           "cáscara"
         ]
@@ -24358,7 +24227,7 @@
       "example": {
         "de": "Auf dem Tisch steht eine Schale mit Obst.",
         "en": "There is a bowl of fruit on the table.",
-        "es": "En la mesa hay un cuenco con fruta."
+        "es": "En la mesa hay un bol con fruta."
       },
       "sublevel": "A2.1",
       "frequencyRank": 5950
