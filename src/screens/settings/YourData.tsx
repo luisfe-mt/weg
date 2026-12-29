@@ -43,7 +43,14 @@ function detail(message: string): string {
 
 type Result = { path: string; cards?: number; skipped?: number } | { error: string };
 
-export function YourData({ services, l1 }: { services?: Services; l1?: L1 }) {
+interface Props {
+  services?: Services;
+  l1?: L1;
+  /** Progress offers the exports alone: deleting everything stays in Settings. */
+  exportsOnly?: boolean;
+}
+
+export function YourData({ services, l1, exportsOnly }: Props) {
   const data = services?.dataExport;
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Result>();
@@ -112,7 +119,7 @@ export function YourData({ services, l1 }: { services?: Services; l1?: L1 }) {
           )}
         </div>
       )}
-      <DeleteAll data={data} l1={l1} />
+      {!exportsOnly && <DeleteAll data={data} l1={l1} />}
     </section>
   );
 }
