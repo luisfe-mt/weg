@@ -173,7 +173,7 @@ function Run({ lesson, services, onExit }: { lesson: Lesson; services: Services;
         return <ReadBlock {...shared} grammar={grammar!} onShadowLines={takeLines} />;
       }
       case "speak":
-        return speak.lines && <SpeakBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} />;
+        return speak.lines && <SpeakBlock {...shared} lines={speak.lines} fromExamples={speak.fromExamples} onSpoke={visit.spoke} />;
       case "write":
         return <WriteBlock {...shared} />;
     }

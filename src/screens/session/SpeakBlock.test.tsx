@@ -3,11 +3,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSublevel } from "@/content/curriculum";
 import { shadowLines } from "@/engine/reading";
 import { createScriptedAiGateway, type Script } from "@/test/fakes/ai-gateway";
+import { createFixedClock } from "@/test/fakes/clock";
 import { createFakeServices } from "@/test/fakes/services";
 import { createFakeSpeech } from "@/test/fakes/speech";
+import { Session } from "../Session";
+import { SAVE_LIMIT_MS, settled } from "./record";
 import { MAX_SECONDS } from "./speak/Retell";
 import { SpeakBlock } from "./SpeakBlock";
-import type { Services } from "./types";
+import type { Lesson, Services } from "./types";
 
 const sublevel = getSublevel("A2.2");
 const scenario = sublevel.talkScenarios[0]!;
@@ -35,9 +38,13 @@ interface Options {
   /** Whether today has a stored reading text. */
   text?: boolean;
   speech?: ReturnType<typeof createFakeSpeech>;
+  lines?: string[];
+  secondsDone?: number;
+  /** Stored before the block is shown. */
+  before?(services: Services): Promise<unknown>;
 }
 
-async function show({ script, offline = false, talked = [], text = true, speech = createFakeSpeech() }: Options = {}) {
+async function show({ script, offline = false, talked = [], text = true, speech = createFakeSpeech(), lines = LINES, secondsDone = 0, before }: Options = {}) {
   const ai = createScriptedAiGateway(script);
   const services: Services = { ...createFakeServices(), speech, ai };
   await services.settings.set("offlineMode", offline);
@@ -58,7 +65,9 @@ async function show({ script, offline = false, talked = [], text = true, speech 
       createdAt: services.clock.now().toISOString(),
     });
   }
+  await before?.(services);
   const onDone = vi.fn();
+  const onSpoke = vi.fn();
   const block = (paused: boolean) => (
     <SpeakBlock
       block={{ kind: "speak", minutes: 15, done: false }}
@@ -67,14 +76,15 @@ async function show({ script, offline = false, talked = [], text = true, speech 
       l1="en"
       services={services}
       paused={paused}
-      secondsDone={0}
+      secondsDone={secondsDone}
       onDone={onDone}
-      lines={LINES}
+      onSpoke={onSpoke}
+      lines={lines}
     />
   );
   const view = render(block(false));
   await settle();
-  return { ...view, services, ai, speech, onDone, setPaused: (paused: boolean) => view.rerender(block(paused)) };
+  return { ...view, services, ai, speech, onDone, onSpoke, setPaused: (paused: boolean) => view.rerender(block(paused)) };
 }
 
 async function shadow() {
@@ -85,6 +95,177 @@ async function retell() {
   await click("Start retelling");
   await click("Stop");
 }
+
+const HEARD = { text: "Ana wohnt in Köln.", confidence: "sure" as const };
+
+async function toTalk() {
+  await click(scenario.title.en);
+  await click("Start conversation");
+  await click("Start speaking");
+  await click("Stop");
+}
+
+describe("SpeakBlock, follow-ups of #252", () => {
+  it("asks before a transcript that was not used is left behind", async () => {
+    const { onDone } = await show({ script: { transcripts: [HEARD] }, talked: [1, 2, 3] });
+    await shadow();
+    await retell();
+    await click("Finish block");
+    expect(screen.getByRole("alert")).toHaveTextContent("Your summary is not saved");
+    expect(onDone).not.toHaveBeenCalled();
+    await click("Keep my summary");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Use this" })).toBeInTheDocument();
+    await click("Finish block");
+    await click("Discard and go on");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("2 lines");
+  });
+
+  it("counts a retell only once it is saved, and offers to save again", async () => {
+    const { services, onDone } = await show({ script: { transcripts: [HEARD] }, talked: [1, 2, 3] });
+    const { save } = services.attempts;
+    services.attempts.save = () => Promise.reject(new Error("disk full"));
+    await shadow();
+    await retell();
+    await click("Use this");
+    expect(screen.getByText("Your summary could not be saved.")).toBeInTheDocument();
+    await click("Finish block");
+    expect(screen.getByRole("alert")).toHaveTextContent("Your summary is not saved");
+    await click("Keep my summary");
+    services.attempts.save = save;
+    await click("Save again");
+    expect(screen.queryByText("Your summary could not be saved.")).not.toBeInTheDocument();
+    expect(await services.attempts.list({ kind: "retell" })).toHaveLength(1);
+    await click("Finish block");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("2 lines, 1 retell");
+  });
+
+  it("does not claim that a save which timed out has failed", async () => {
+    const { services } = await show({ script: { transcripts: [HEARD] }, talked: [1, 2, 3] });
+    services.attempts.save = () => new Promise(() => {});
+    await shadow();
+    await retell();
+    vi.useFakeTimers();
+    await click("Use this");
+    await act(async () => void (await vi.advanceTimersByTimeAsync(SAVE_LIMIT_MS)));
+    expect(screen.getByText(/does not know yet whether your summary was saved/)).toBeInTheDocument();
+    expect(screen.queryByText("Your summary could not be saved.")).not.toBeInTheDocument();
+  });
+
+  it("without lines says that the button leads to the conversation, and reports the speaking", async () => {
+    const script = { transcripts: [{ text: "Hallo." }], partner: [{ say: scenario.partnerOpening }] };
+    const { onSpoke } = await show({ script, text: false, lines: [] });
+    expect(queryButton("Finish block")).not.toBeInTheDocument();
+    await click("Go to the conversation");
+    await toTalk();
+    expect(onSpoke).not.toHaveBeenCalled();
+    await click("Send");
+    expect(onSpoke).toHaveBeenCalled();
+  });
+
+  it("has one button that says finish on a conversation day", async () => {
+    await show({ text: false });
+    await shadow();
+    await click(scenario.title.en);
+    await click("Start conversation");
+    expect(screen.getAllByRole("button", { name: /finish/i })).toHaveLength(1);
+    expect(queryButton("End role-play")).toBeInTheDocument();
+  });
+
+  const earlier = async (services: Services) => {
+    const at = services.clock.now().toISOString();
+    const [text] = await services.texts.list({ sublevelId: "A2.2" });
+    const base = { at, sublevelId: "A2.2", response: "Ja.", feedback: null };
+    await services.attempts.save({ ...base, kind: "retell", taskId: text!.id, audioPath: "r.webm" });
+    await services.attempts.save({ ...base, kind: "speaking", taskId: scenario.id, audioPath: "t.webm" });
+  };
+
+  it.each([
+    [60, "2 lines, 1 retell, conversation"],
+    [0, "2 lines"],
+  ])("names what was done before leaving, with %i seconds done", async (secondsDone, line) => {
+    const { onDone } = await show({ secondsDone, before: earlier });
+    await shadow();
+    await click("Go to the conversation");
+    await click("Finish block");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith(line);
+  });
+
+  it("does not take the typed summary of the reading block for a retell", async () => {
+    const typed = async (services: Services) => {
+      const [text] = await services.texts.list({ sublevelId: "A2.2" });
+      const at = services.clock.now().toISOString();
+      await services.attempts.save({ at, sublevelId: "A2.2", kind: "retell", taskId: text!.id, response: "Ja.", feedback: null });
+    };
+    const { onDone } = await show({ secondsDone: 60, before: typed, talked: [1, 2, 3] });
+    await shadow();
+    await click("Finish block");
+    expect(onDone).toHaveBeenCalledExactlyOnceWith("2 lines");
+  });
+
+  it.each(["End role-play", "Finish block"])("keeps the turn when %s is pressed while the partner answers", async (name) => {
+    const { services, ai } = await show({ script: { transcripts: [{ text: "Hallo." }] }, text: false });
+    ai.complete = () => new Promise(() => {});
+    await shadow();
+    await toTalk();
+    await click("Send");
+    await click(name);
+    expect(await services.attempts.list({ kind: "speaking" })).toMatchObject([{ response: "Hallo." }]);
+  });
+
+  it.each(["Pause", "hiding the window"])("switches the retell microphone off on %s and saves nothing", async (how) => {
+    const speech = createFakeSpeech();
+    const cancel = vi.fn();
+    const { record } = speech;
+    speech.record = async (kind) => ({ ...(await record(kind)), cancel });
+    const { setPaused, ai } = await show({ speech, talked: [1, 2, 3] });
+    await shadow();
+    await click("Start retelling");
+    if (how === "Pause") setPaused(true);
+    else {
+      vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+      fireEvent(document, new Event("visibilitychange"));
+    }
+    await settle();
+    expect(cancel).toHaveBeenCalled();
+    expect(screen.getByText(/nothing was saved/)).toBeInTheDocument();
+    expect(queryButton("Stop")).not.toBeInTheDocument();
+    expect(ai.calls).toEqual([]);
+    vi.restoreAllMocks();
+  });
+});
+
+describe("speaking time on a day without lines", () => {
+  it("is booked once the learner has sent a turn", async () => {
+    const script = { transcripts: [{ text: "Hallo." }], partner: [{ say: scenario.partnerOpening }] };
+    const clock = createFixedClock();
+    const services: Services = {
+      ...createFakeServices(),
+      clock,
+      speech: createFakeSpeech(),
+      ai: createScriptedAiGateway(script),
+    };
+    const [grammar] = sublevel.grammar;
+    const lesson: Lesson = {
+      plan: { day: "2026-01-15", sublevelId: "A2.2", lessonIndex: 1, themeId: "theme", blocks: [{ kind: "speak", minutes: 15, done: false }] },
+      sublevel,
+      grammar: { ...grammar!, examples: [] },
+      earlierGrammar: [],
+      seed: 1,
+      l1: "en",
+      shadowLines: [],
+    };
+    render(<Session lesson={lesson} services={services} onExit={vi.fn()} />);
+    await settle();
+    await click("Go to the conversation");
+    await toTalk();
+    await click("Send");
+    clock.advance(60_000);
+    await click("Finish block");
+    await settled(services);
+    expect((await services.ledger.list()).map((e) => [e.skill, e.seconds])).toEqual([["speaking", 60]]);
+  });
+});
 
 describe("SpeakBlock", () => {
   it("ends after shadowing on a day with no text and no conversation due", async () => {

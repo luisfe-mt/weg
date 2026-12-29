@@ -65,7 +65,7 @@ function Goals({ goals, l1, onToggle }: { goals: GoalState[]; l1: L1; onToggle(i
 
 type PracticeProps = { services: Services; sublevel: Sublevel; l1: L1 } & Pick<
   Parameters<typeof Conversation>[0],
-  "paused" | "inSession" | "onTurn"
+  "paused" | "inSession" | "onSpoke" | "onTurn"
 >;
 
 /** Choose a situation, then play it. The Talk screen and the speaking block both show this. */
