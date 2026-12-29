@@ -18,7 +18,11 @@ const NO_TALK_OFFLINE: Explanation = {
 };
 const NOT_LOADED: Explanation = {
   en: "The rest of the speaking block could not be loaded.",
-  es: "No se ha podido cargar el resto del bloque de habla.",
+  es: "No se ha podido cargar el resto del bloque de expresión oral.",
+};
+const UNSAVED: Explanation = {
+  en: "Your summary is not saved. If you go on now, it is discarded.",
+  es: "Tu resumen no está guardado. Si sigues ahora, se descarta.",
 };
 const LOADING: Explanation = { en: "Loading…", es: "Cargando…" };
 
@@ -32,12 +36,21 @@ interface Loaded {
 
 type Part = "shadowing" | "retell" | "conversation";
 
-export function SpeakBlock(props: ShadowBlockProps) {
-  const { sublevel, l1, services, lines, fromExamples, paused, onDone } = props;
+/** What was done, for the block's one-line summary. */
+interface Done {
+  shadowing?: string;
+  retell?: boolean;
+  conversation?: boolean;
+}
+
+export function SpeakBlock(props: ShadowBlockProps & { onSpoke?(): void }) {
+  const { sublevel, l1, services, lines, fromExamples, paused, secondsDone, onDone, onSpoke } = props;
   const [loaded, setLoaded] = useState<Loaded>();
   const [index, setIndex] = useState(0);
-  /** For the block's one-line summary. */
-  const done = useRef(new Set<string>());
+  const done = useRef<Done>({});
+  /** The retell holds a transcript that is not saved, and whether to ask about it is open. */
+  const [unsaved, setUnsaved] = useState(false);
+  const [asking, setAsking] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
   const ended = useRef(false);
 
@@ -50,9 +63,18 @@ export function SpeakBlock(props: ShadowBlockProps) {
         fromExamples ? [] : services.texts.list({ sublevelId: sublevel.id }),
       ]);
       // The text the lines come from is today's, also when it was made on an earlier day.
-      const text = texts.find((t) => shadowLines(t.text)[0] === lines[0]);
+      const text = lines[0] ? texts.find((t) => shadowLines(t.text)[0] === lines[0]) : undefined;
       const day = { hasText: !!text, conversations: held.map((a) => a.at) };
       const parts = speakingParts({ ...day, offline: offline ?? false }, services.clock);
+      // Resumed: what the earlier visit saved today is still part of this block.
+      if (secondsDone > 0) {
+        const today = services.clock.localDay().key;
+        const isToday = (at: string) => services.clock.localDay(new Date(at)).key === today;
+        done.current.conversation = held.some((a) => a.sublevelId === sublevel.id && isToday(a.at));
+        // With a recording: the reading block saves its typed summary as a retell too.
+        const retells = text ? await services.attempts.list({ sublevelId: sublevel.id, kind: "retell" }) : [];
+        done.current.retell = retells.some((a) => a.audioPath && a.taskId === text?.id && isToday(a.at));
+      }
       const due = speakingParts({ ...day, offline: false }, services.clock).conversation;
       return { text, conversation: parts.conversation, missed: due && !parts.conversation };
     }
@@ -68,12 +90,17 @@ export function SpeakBlock(props: ShadowBlockProps) {
   // Said above the parts that do run, so that "Finish block" always finishes.
   const note = loaded?.failed ? NOT_LOADED : loaded?.missed ? NO_TALK_OFFLINE : undefined;
   const over = loaded && index >= parts.length;
-  const next = () => setIndex((i) => i + 1);
+  const next = () => {
+    setUnsaved(false);
+    setAsking(false);
+    setIndex((i) => i + 1);
+  };
 
   useEffect(() => {
     if (!over || paused || ended.current) return;
     ended.current = true;
-    onDone([...done.current].join(", "));
+    const { shadowing, retell, conversation } = done.current;
+    onDone([shadowing, retell && "1 retell", conversation && "conversation"].filter(Boolean).join(", "));
   }, [over, paused]);
   useEffect(() => {
     if (index > 0) heading.current?.focus();
@@ -88,7 +115,7 @@ export function SpeakBlock(props: ShadowBlockProps) {
           {...props}
           moreToCome={parts.length > 1}
           onDone={(line) => {
-            done.current.add(line);
+            done.current.shadowing = line;
             next();
           }}
         />
@@ -110,11 +137,32 @@ export function SpeakBlock(props: ShadowBlockProps) {
             l1={l1}
             services={services}
             paused={paused}
-            onRetold={() => done.current.add("1 retell")}
+            onRetold={() => (done.current.retell = true)}
+            onUnsaved={setUnsaved}
           />
-          <Button variant="outline" className="focus-visible:ring-ring" onClick={next}>
-            {parts.length > index + 1 ? "Go to the conversation" : "Finish block"}
-          </Button>
+          {asking && unsaved ? (
+            <div className="flex flex-col items-start gap-3">
+              <p role="alert" lang={l1}>
+                {UNSAVED[l1]}
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button className="focus-visible:ring-ring" autoFocus onClick={() => setAsking(false)}>
+                  Keep my summary
+                </Button>
+                <Button variant="outline" className="focus-visible:ring-ring" onClick={next}>
+                  Discard and go on
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Button
+              variant="outline"
+              className="focus-visible:ring-ring"
+              onClick={() => (unsaved ? setAsking(true) : next())}
+            >
+              {parts.length > index + 1 ? "Go to the conversation" : "Finish block"}
+            </Button>
+          )}
         </>
       )}
       {part === "conversation" && (
@@ -128,7 +176,8 @@ export function SpeakBlock(props: ShadowBlockProps) {
             l1={l1}
             paused={paused}
             inSession
-            onTurn={() => done.current.add("conversation")}
+            onSpoke={onSpoke}
+            onTurn={() => (done.current.conversation = true)}
           />
           <Button variant="outline" className="focus-visible:ring-ring" onClick={next}>
             Finish block

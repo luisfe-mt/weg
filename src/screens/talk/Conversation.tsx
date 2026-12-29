@@ -25,7 +25,9 @@ interface ConversationProps {
   paused?: boolean;
   /** Inside the speaking block, which books the time itself. */
   inSession?: boolean;
-  /** The partner has answered a turn. */
+  /** The learner has sent a turn. */
+  onSpoke?(): void;
+  /** A turn was saved as part of a conversation. */
   onTurn?(): void;
 }
 
@@ -40,7 +42,7 @@ interface Take {
 }
 
 export function Conversation(props: ConversationProps) {
-  const { scenario, sublevel, l1, services, onLeave, paused = false, inSession, onTurn } = props;
+  const { scenario, sublevel, l1, services, onLeave, paused = false, inSession, onSpoke, onTurn } = props;
   const { speech, clock } = services;
   const [turns, setTurns] = useState<Turn[]>([{ speaker: "partner", text: scenario.partnerOpening }]);
   const [take, setTake] = useState<Take>();
@@ -50,6 +52,8 @@ export function Conversation(props: ConversationProps) {
   const [playFailed, setPlayFailed] = useState(false);
   const [timeNotSaved, setTimeNotSaved] = useState(false);
   const [turnNotSaved, setTurnNotSaved] = useState(false);
+  /** The learner's turn the partner is answering. */
+  const unanswered = useRef<Turn>(undefined);
   /** For what arrives later, such as a reply during a pause. */
   const isPaused = useRef(paused);
   isPaused.current = paused;
@@ -109,8 +113,8 @@ export function Conversation(props: ConversationProps) {
   }
 
   /**
-   * Saved once the partner has answered, so that a partner that never does uses up no
-   * conversation day (src/engine/speaking.ts).
+   * Saved once the partner has answered, so that a partner that fails uses up no conversation day
+   * (src/engine/speaking.ts), or when the learner does not wait for the answer.
    */
   function saveTurn({ text, recording }: Turn) {
     onTurn?.();
@@ -126,10 +130,16 @@ export function Conversation(props: ConversationProps) {
     record(services, async () => void (await services.attempts.save(attempt))).catch(() => setTurnNotSaved(true));
   }
 
+  function saveUnanswered() {
+    if (unanswered.current) saveTurn(unanswered.current);
+    unanswered.current = undefined;
+  }
+
   async function reply(history: Turn[]) {
     const { signal } = abort.current;
     setReplying(true);
     setReplyFailure(undefined);
+    unanswered.current = history[history.length - 1];
     try {
       const { say } = await partnerTurn(
         scenario,
@@ -138,10 +148,11 @@ export function Conversation(props: ConversationProps) {
       );
       if (signal.aborted) return;
       setTurns([...history, { speaker: "partner", text: say }]);
-      saveTurn(history[history.length - 1]!);
+      saveUnanswered();
       void play(say);
     } catch (error) {
       if (signal.aborted) return;
+      unanswered.current = undefined;
       setReplyFailure({ why: failureOf(error) });
     }
     setReplying(false);
@@ -153,6 +164,7 @@ export function Conversation(props: ConversationProps) {
     setTurns(history);
     setTake(undefined);
     bookTime();
+    onSpoke?.();
     void reply(history);
   }
 
@@ -162,6 +174,7 @@ export function Conversation(props: ConversationProps) {
   }
 
   function finish() {
+    saveUnanswered();
     mic.cancel();
     abort.current.abort();
     abort.current = new AbortController();
@@ -181,6 +194,7 @@ export function Conversation(props: ConversationProps) {
       () => setVoice({ state: "unavailable" }),
     );
     return () => {
+      saveUnanswered();
       abort.current.abort();
       sound.current?.abort();
     };
@@ -333,7 +347,7 @@ export function Conversation(props: ConversationProps) {
       <div className="flex gap-2">
         {!finished && (
           <Button variant="outline" className="focus-visible:ring-ring" onClick={finish}>
-            Finish conversation
+            {inSession ? "End role-play" : "Finish conversation"}
           </Button>
         )}
         <Button variant="ghost" className="focus-visible:ring-ring" onClick={onLeave}>
