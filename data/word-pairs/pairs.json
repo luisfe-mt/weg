@@ -258,7 +258,17 @@
     {"a":"v-obgleich","b":"v-wenngleich","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"3a3a97dcca"},
     {"a":"v-obgleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/obgleich","judged":"f64982d22d"},
     {"a":"v-obwohl","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wiewohl","judged":"f64982d22d"},
-    {"a":"v-wenngleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wenngleich","judged":"8fbcf3e998"}
+    {"a":"v-wenngleich","b":"v-wiewohl","source":"wiktionary","url":"https://de.wiktionary.org/wiki/wenngleich","judged":"8fbcf3e998"},
+    {"a":"v-aeusserst","b":"v-ueberaus","source":"wiktionary","url":"https://de.wiktionary.org/wiki/%C3%BCberaus","judged":"57a09eda66"},
+    {"a":"v-eignen","b":"v-taugen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/eignen","judged":"f1ef8c2205","note":"eignen is reflexive (sich eignen für), taugen is not (taugen zu)"},
+    {"a":"v-empfindlich","b":"v-sensibel","source":"wiktionary","url":"https://de.wiktionary.org/wiki/sensibel","judged":"278e26112e","note":"empfindlich also means touchy or delicate (of objects); sensibel fits data and topics"},
+    {"a":"v-endlos","b":"v-ewig","source":"wiktionary","url":"https://de.wiktionary.org/wiki/endlos","judged":"184d57c47d"},
+    {"a":"v-erschaffen","b":"v-kreieren","source":"wiktionary","url":"https://de.wiktionary.org/wiki/kreieren","judged":"3d7f06414a"},
+    {"a":"v-erscheinung","b":"v-phaenomen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Ph%C3%A4nomen","judged":"50ef1d5f77"},
+    {"a":"v-fundament","b":"v-grundlage","source":"wiktionary","url":"https://de.wiktionary.org/wiki/Grundlage","judged":"50528f309e"},
+    {"a":"v-hervorragend","b":"v-ueberragend","source":"wiktionary","url":"https://de.wiktionary.org/wiki/%C3%BCberragend","judged":"dbdc030012"},
+    {"a":"v-illustrieren","b":"v-veranschaulichen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/veranschaulichen","judged":"43f76bc5f1"},
+    {"a":"v-indes","b":"v-indessen","source":"wiktionary","url":"https://de.wiktionary.org/wiki/indes","judged":"b464f03b3e"}
   ],
   "notAccepted": [
     {"a":"v-sein-verb","b":"v-lauten","verdict":"no","judged":"276640aafc"},
@@ -1159,6 +1169,27 @@
     {"a":"v-daran","b":"v-davon","verdict":"no","judged":"ec0da7b414"},
     {"a":"v-darauf","b":"v-dran","verdict":"no","judged":"4dcaa3b562"},
     {"a":"v-darueber","b":"v-davon","verdict":"no","judged":"f31a94362b"},
-    {"a":"v-darum","b":"v-davon","verdict":"no","judged":"419bac054e"}
+    {"a":"v-darum","b":"v-davon","verdict":"no","judged":"419bac054e"},
+    {"a":"v-aera","b":"v-zeitalter","verdict":"doubtful","judged":"124449022e"},
+    {"a":"v-akt","b":"v-handlung","verdict":"doubtful","judged":"ee0035c964"},
+    {"a":"v-akt","b":"v-tat","verdict":"no","judged":"ddaeb81c77"},
+    {"a":"v-anlegen","b":"v-erschaffen","verdict":"no","judged":"c8a0af09f5"},
+    {"a":"v-anlegen","b":"v-kreieren","verdict":"no","judged":"9c8d5750bb"},
+    {"a":"v-aufregung","b":"v-wirbel","verdict":"unconfirmed","judged":"eccc6444c2"},
+    {"a":"v-ausgedehnt","b":"v-umfangreich","verdict":"doubtful","judged":"ce3a46541d"},
+    {"a":"v-erklingen","b":"v-klingen","verdict":"doubtful","judged":"d263eb6184"},
+    {"a":"v-erschaffen","b":"v-erstellen","verdict":"no","judged":"a13394729a"},
+    {"a":"v-erstellen","b":"v-kreieren","verdict":"doubtful","judged":"25e56aa3ad"},
+    {"a":"v-erteilen","b":"v-erwecken","verdict":"no","judged":"89fcf44680"},
+    {"a":"v-erwecken","b":"v-geben","verdict":"no","judged":"eca352ea77"},
+    {"a":"v-herausragend","b":"v-ueberragend","verdict":"unconfirmed","judged":"ec77e0ff31"},
+    {"a":"v-herz","b":"v-herzstueck","verdict":"no","judged":"e46e0d4f03"},
+    {"a":"v-hierdurch","b":"v-hiermit","verdict":"doubtful","judged":"570ef23a27"},
+    {"a":"v-indessen","b":"v-jedoch","verdict":"doubtful","judged":"3303605363"},
+    {"a":"v-insbesondere","b":"v-namentlich","verdict":"unconfirmed","judged":"d67045c35e"},
+    {"a":"v-laecheln","b":"v-schmunzeln","verdict":"doubtful","judged":"13eaba4e2f"},
+    {"a":"v-nuance","b":"v-zwischenton","verdict":"unconfirmed","judged":"b8f982064d"},
+    {"a":"v-originell","b":"v-urspruenglich","verdict":"no","judged":"2902c533e2"},
+    {"a":"v-pur","b":"v-schier","verdict":"unconfirmed","judged":"6a7334ef23"}
   ]
 }
