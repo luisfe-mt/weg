@@ -1,0 +1,57 @@
+// Shadowing: where does what was heard differ from the line that was to be said? A comparison of
+// words, never a score (north star, section 6, module 4).
+
+export interface MarkedWord {
+  /** As written, with its punctuation. */
+  word: string;
+  /** No counterpart in the other text. */
+  differs: boolean;
+}
+
+export interface Comparison {
+  /** What was heard: marked words were added or are other words than the line's. */
+  heard: MarkedWord[];
+  /** The line: marked words were left out or heard as something else. */
+  line: MarkedWord[];
+}
+
+/** Capitals and punctuation say nothing about what was spoken. Umlauts and ß stay. */
+const key = (word: string) =>
+  word
+    .normalize("NFC")
+    .toLocaleLowerCase("de")
+    .replace(/[^\p{L}\p{N}]/gu, "");
+
+/** A token of punctuation only, such as a dash, is not a word. */
+const words = (text: string) =>
+  text
+    .split(/\s+/)
+    .map((word) => ({ word, key: key(word) }))
+    .filter((token) => token.key !== "");
+
+export function compareWithLine(line: string, heard: string): Comparison {
+  const a = words(line);
+  const b = words(heard);
+  // The longest common subsequence, so that one word left out or added does not shift the rest.
+  // common[i][j]: how many words a from i and b from j still share.
+  const common = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) {
+    for (let j = b.length - 1; j >= 0; j--) {
+      common[i]![j] =
+        a[i]!.key === b[j]!.key ? common[i + 1]![j + 1]! + 1 : Math.max(common[i + 1]![j]!, common[i]![j + 1]!);
+    }
+  }
+  const inLine = new Set<number>();
+  const inHeard = new Set<number>();
+  for (let i = 0, j = 0; i < a.length && j < b.length; ) {
+    if (a[i]!.key === b[j]!.key) {
+      inLine.add(i++);
+      inHeard.add(j++);
+    } else if (common[i + 1]![j]! >= common[i]![j + 1]!) i++;
+    else j++;
+  }
+  return {
+    heard: b.map(({ word }, j) => ({ word, differs: !inHeard.has(j) })),
+    line: a.map(({ word }, i) => ({ word, differs: !inLine.has(i) })),
+  };
+}
