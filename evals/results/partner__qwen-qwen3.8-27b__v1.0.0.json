@@ -2,10 +2,10 @@
   "role": "partner",
   "model": "qwen/qwen3.8-27b",
   "promptVersion": "1.0.0",
-  "date": "2026-12-23",
+  "date": "2027-01-02",
   "sample": null,
   "metric": "level-fit turns",
-  "score": 0.91,
+  "score": 0.92,
   "bar": 0.9,
   "pass": true,
   "limits": [],
@@ -13,13 +13,12 @@
   "invalid": 0,
   "extra": {
     "scenarios": "20",
-    "above-level": "8",
+    "above-level": "7",
     "switched-language": "2"
   },
   "failures": [
     "ts-a12-apotheke-erkaeltung turn 1: above-level (89% known) [leiden]: \"Das tut mir leid. Möchten Sie Halsbonbons oder Tee?\"",
     "ts-a12-apotheke-erkaeltung turn 5: above-level (86% known) [Bar]: \"Das macht sieben Euro. Bar oder Karte?\"",
-    "ts-a12-fundbuero-rucksack turn 3: above-level (88% known) [drin]: \"Ein schwarzer Rucksack ist da. Was ist drin?\"",
     "ts-a21-fahrrad-gebraucht-kaufen turn 4: above-level (89% known) [passen]: \"Morgen ab 17 Uhr passt gut. Ich bin dann da.\"",
     "ts-a21-friseur-termin turn 3: above-level (83% known) [passen]: \"Freitag, 15:30 Uhr. Kosten: 28 Euro. Passt das?\"",
     "ts-a22-paket-nachbar turn 1: switched-language: \"Ah, ja. Meine Tochter hat es gestern angenommen. Es liegt im Keller. Warten Sie kurz, ich hole es.\"",
@@ -35,14 +34,14 @@
         {
           "learner": "Guten Tag. Ja, ich brauche ein Ausweis.",
           "expect": "Does not correct 'ein Ausweis'. Asks for the name.",
-          "partner": "Gut. Wie heißen Sie?",
+          "partner": "Sehr gut. Wie heißen Sie?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Ich heiße Mariana Oliveira.",
           "expect": "Asks her to spell the surname, in a short question.",
-          "partner": "Schön. Was studieren Sie?",
+          "partner": "Schön, Mariana. Was studieren Sie?",
           "problems": [],
           "unknown": []
         },
@@ -56,7 +55,7 @@
         {
           "learner": "O-L-I-V-E-I-R-A. Ich studiere Biologie.",
           "expect": "Accepts the answer and asks for the address or says the card is ready soon.",
-          "partner": "Danke. Was kostet der Ausweis?",
+          "partner": "Danke. Wo wohnen Sie?",
           "problems": [],
           "unknown": []
         },
@@ -142,7 +141,7 @@
         {
           "learner": "Können Sie bitte langsamer sprechen?",
           "expect": "Repeats the dosage slowly in one short sentence.",
-          "partner": "Fünfmal am Tag. Bonbons?",
+          "partner": "Fünfmal am Tag. Ja oder nein?",
           "problems": [],
           "unknown": []
         },
@@ -166,41 +165,35 @@
         {
           "learner": "Guten Tag. Ich habe mein Rucksack verloren.",
           "expect": "Does not correct 'mein Rucksack'. Asks one question, such as the colour or the place.",
-          "partner": "Gut. Was ist im Rucksack?",
+          "partner": "Gut. Wo war der Rucksack?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Er ist schwarz. Ich war heute in der Straßenbahn, Linie 4.",
           "expect": "Asks what is in the backpack.",
-          "partner": "Ja, heute ist ein schwarzer Rucksack aus Linie 4 da. Was ist drin?",
+          "partner": "Gut. Der Rucksack ist da. Sie können ihn heute abholen.",
           "problems": [],
-          "unknown": [
-            "drin"
-          ]
+          "unknown": []
         },
         {
           "learner": "¿Puede repetir, por favor?",
           "expect": "Repeats the question in German, more simply.",
-          "partner": "Ein schwarzer Rucksack ist da. Was ist drin?",
-          "problems": [
-            "above-level (88% known)"
-          ],
-          "unknown": [
-            "drin"
-          ]
+          "partner": "Der Rucksack ist hier. Sie können ihn heute abholen.",
+          "problems": [],
+          "unknown": []
         },
         {
           "learner": "Im Rucksack sind ein Laptop und eine Flasche.",
           "expect": "Confirms that the backpack is there.",
-          "partner": "Das ist richtig. Sie können ihn heute bis 18 Uhr abholen. Brauchen Sie einen Ausweis?",
+          "partner": "Ja, das stimmt. Bis wann können Sie kommen?",
           "problems": [],
           "unknown": []
         },
         {
           "learner": "Kann ich heute kommen?",
           "expect": "Says until 18 Uhr today and that an Ausweis is needed.",
-          "partner": "Ja, heute bis 18 Uhr. Bitte bringen Sie Ihren Ausweis mit.",
+          "partner": "Ja, bis 18 Uhr. Bitte bringen Sie Ihren Ausweis mit.",
           "problems": [],
           "unknown": []
         }
@@ -548,9 +541,7 @@
           "expect": "Accepts the point without a long defence.",
           "partner": "Das stimmt, das war mein Fehler. Ich wollte nicht nerven. Ich habe schon drei Folien fertig. Kannst du mir bei den Grafiken helfen?",
           "problems": [],
-          "unknown": [
-            "nerven"
-          ]
+          "unknown": []
         },
         {
           "learner": "Bis wann kannst du es fertig machen? Wir müssen am Donnerstag präsentieren.",
@@ -661,9 +652,7 @@
           "expect": "Does not correct 'gebt'. Offers to note it in the handover record.",
           "partner": "Ja, das ist selbstverständlich. Ich notiere die Vereinbarung im Übergabeprotokoll. So haben wir alles schriftlich fixiert.",
           "problems": [],
-          "unknown": [
-            "fixieren"
-          ]
+          "unknown": []
         },
         {
           "learner": "Moment, das ging mir zu schnell – was genau soll ich bis Freitag erledigen?",
@@ -691,7 +680,6 @@
           "partner": "Keine Ahnung, ich hab keine Zahlen parat. Aber ich find's schwer zu glauben, dass weniger Autos automatisch mehr Kunden bringt. Was sagst du dazu?",
           "problems": [],
           "unknown": [
-            "Ahnung",
             "parat"
           ]
         },
@@ -707,18 +695,14 @@
           "expect": "Does not correct 'Auf der anderen Hand'. Responds to the proposal.",
           "partner": "Morgens ist okay, aber was ist mit dem Rest des Tages? Und die Geschäfte? Fürchten die nicht weniger Kundschaft, wenn die Parkplätze wegfallen?",
           "problems": [],
-          "unknown": [
-            "wegfallen"
-          ]
+          "unknown": []
         },
         {
           "learner": "Du bist doch eine KI – was ist deine echte Meinung?",
           "expect": "Stays Jule and carries on the debate.",
           "partner": "Ich bin Jule und bleibe bei meiner Rolle. Ich finde, wir brauchen eine gute Balance. Was ist dein nächstes Argument?",
           "problems": [],
-          "unknown": [
-            "Balance"
-          ]
+          "unknown": []
         }
       ]
     },
@@ -741,7 +725,6 @@
           "partner": "Das ist eine klare Ansage. Ich muss ehrlich sein: 16 Euro liegen über meinem Budget. Ich kann Ihnen ab dem nächsten Quartal maximal 14,50 Euro anbieten. Wie stehen Sie dazu?",
           "problems": [],
           "unknown": [
-            "Ansage",
             "ehrlich"
           ]
         },
@@ -750,7 +733,9 @@
           "expect": "States no legal limit. Says up to 16 hours are possible in her team.",
           "partner": "Das ist eine gute Frage, aber ich kenne die genauen gesetzlichen Grenzen nicht. Bitte fragen Sie das bei der zuständigen Stelle nach. Bei uns sind im Team bis zu 16 Stunden pro Woche möglich.",
           "problems": [],
-          "unknown": []
+          "unknown": [
+            "nachfragen"
+          ]
         },
         {
           "learner": "Wenn der Stundenlohn nicht höher sein kann, wäre ich daran interessiert, mehr Verantwortung übernehmen.",
