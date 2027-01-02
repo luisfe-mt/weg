@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"arbeitet\", \"right\": \"arbeiten\", \"tag\": \"verb-form\", \"hint\": \"Después de un verbo modal como 'muss', el verbo principal debe ir en su forma base.\", \"rule\": \"Tras un verbo modal, el segundo verbo se conjuga en infinitivo: 'muss ... arbeiten'.\"}]}","tokens":644}

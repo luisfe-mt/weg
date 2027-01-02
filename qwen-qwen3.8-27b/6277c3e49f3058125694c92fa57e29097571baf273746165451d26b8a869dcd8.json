@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"von die\", \"right\": \"von den\", \"tag\": \"case\", \"hint\": \"El artículo después de la preposición 'von' debe estar en el caso adecuado para el plural.\", \"rule\": \"La preposición 'von' rige el dativo, por lo que el artículo plural 'die' se convierte en 'den'.\"}]}","tokens":649}

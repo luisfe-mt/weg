@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"sollen\", \"right\": \"sollte\", \"tag\": \"verb-form\", \"hint\": \"Check the verb form in the subordinate clause: it should be singular to match the subject 'man'.\", \"rule\": \"In a subordinate clause with the singular subject 'man', the verb must be in the singular form, such as 'sollte'.\"}]}","tokens":657}

@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"Maßnahmen nimmt\", \"right\": \"Maßnahmen ergreift\", \"tag\": \"lexical\", \"hint\": \"El verbo 'nehmen' no se usa con 'Maßnahmen' en este contexto; busca un verbo más específico para 'adoptar' medidas.\", \"rule\": \"Se usa 'Maßnahmen ergreifen' (adoptar medidas) en lugar de 'Maßnahmen nehmen'.\"}]}","tokens":663}

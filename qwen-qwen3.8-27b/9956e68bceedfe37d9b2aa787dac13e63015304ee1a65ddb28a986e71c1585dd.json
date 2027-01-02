@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"morgen\", \"right\": \"morgen\", \"tag\": \"word-order\", \"hint\": \"In German, time expressions like 'tomorrow' usually come at the very end of the sentence.\", \"rule\": \"Time adverbs such as 'morgen' are placed at the end of the main clause.\"}]}","tokens":643}

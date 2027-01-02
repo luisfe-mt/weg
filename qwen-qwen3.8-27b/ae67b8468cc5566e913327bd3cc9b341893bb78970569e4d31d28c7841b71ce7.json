@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"nicht hat kommen\", \"right\": \"nicht kommen hat\", \"tag\": \"word-order\", \"hint\": \"Revisa la posición del auxiliar en la oración subordinada.\", \"rule\": \"En una oración subordinada, el verbo auxiliar (hat) debe ir al final, después del participio o infinitivo (kommen).\"}]}","tokens":651}

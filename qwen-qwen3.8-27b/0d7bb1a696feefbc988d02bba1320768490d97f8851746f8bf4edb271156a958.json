@@ -1,0 +1,1 @@
+{"content":"{\"errors\": [{\"wrong\": \"das mir\", \"right\": \"der mir\", \"tag\": \"gender\", \"hint\": \"Check the gender of the relative pronoun referring to 'der Mann'.\", \"rule\": \"The relative pronoun must match the gender of the antecedent, so 'der Mann' requires 'der'.\"}]}","tokens":643}
